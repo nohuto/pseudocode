@@ -47,7 +47,7 @@ __int64 __fastcall EngStretchBltNew(
 {
   struct _SURFOBJ *v13; // r10
   struct tagCOLORADJUSTMENT *v14; // r8
-  Gre::Base *v15; // r9
+  struct _POINTL *v15; // r9
   struct _RECTL *v16; // r12
   struct _RECTL *v17; // rdx
   unsigned int v18; // r11d
@@ -144,7 +144,7 @@ __int64 __fastcall EngStretchBltNew(
   LONG v110; // eax
   int v111; // eax
   BOOL (__stdcall *v112)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // rax
-  unsigned __int64 v113; // r9
+  struct _XLATEOBJ *v113; // r9
   stretch *v114; // rdi
   int v115; // eax
   unsigned int v116; // ecx
@@ -202,7 +202,7 @@ __int64 __fastcall EngStretchBltNew(
   unsigned int v168; // [rsp+F0h] [rbp-488h]
   LONG v169; // [rsp+100h] [rbp-478h]
   PVOID *v170; // [rsp+110h] [rbp-468h]
-  unsigned __int64 v171; // [rsp+118h] [rbp-460h]
+  struct _XLATEOBJ *v171; // [rsp+118h] [rbp-460h]
   struct REGION *v172; // [rsp+120h] [rbp-458h] BYREF
   struct _SURFOBJ *v173; // [rsp+128h] [rbp-450h]
   XCLIPOBJ *v174; // [rsp+130h] [rbp-448h]
@@ -218,7 +218,7 @@ __int64 __fastcall EngStretchBltNew(
   char v184; // [rsp+178h] [rbp-400h]
   int v185; // [rsp+17Ch] [rbp-3FCh]
   struct tagCOLORADJUSTMENT *v186; // [rsp+180h] [rbp-3F8h]
-  HSURF v187; // [rsp+188h] [rbp-3F0h]
+  struct _POINTL *v187; // [rsp+188h] [rbp-3F0h]
   unsigned int v188; // [rsp+190h] [rbp-3E8h]
   int v189; // [rsp+194h] [rbp-3E4h]
   __int64 *v190; // [rsp+198h] [rbp-3E0h]
@@ -264,20 +264,20 @@ __int64 __fastcall EngStretchBltNew(
   struct _RECTL v230; // [rsp+328h] [rbp-250h] BYREF
   _BYTE v231[160]; // [rsp+340h] [rbp-238h] BYREF
   _BYTE v232[160]; // [rsp+3E0h] [rbp-198h] BYREF
-  _BYTE v233[4]; // [rsp+480h] [rbp-F8h] BYREF
+  char v233[4]; // [rsp+480h] [rbp-F8h] BYREF
   char v234[156]; // [rsp+484h] [rbp-F4h] BYREF
 
   v175 = (XCLIPOBJ *)a4;
   v181 = a3;
   v13 = a1;
   v173 = a1;
-  v171 = (unsigned __int64)a5;
+  v171 = a5;
   v204 = a3;
   v205 = a4;
   v14 = a6;
   v186 = a6;
-  v15 = (Gre::Base *)a7;
-  v187 = (HSURF)a7;
+  v15 = a7;
+  v187 = a7;
   v16 = a8;
   v17 = a9;
   v156 = a9;
@@ -346,10 +346,10 @@ __int64 __fastcall EngStretchBltNew(
       v24 = *((_QWORD *)v20 + 6);
       v13 = v173;
       v14 = v186;
-      v15 = (Gre::Base *)v187;
+      v15 = v187;
       v18 = a11;
     }
-    if ( !v171 || (v26 = 1, (*(_DWORD *)(v171 + 4) & 8) == 0) )
+    if ( !v171 || (v26 = 1, (v171->flXlate & 8) == 0) )
     {
       v26 = 0;
     }
@@ -388,7 +388,7 @@ __int64 __fastcall EngStretchBltNew(
                (CLIPOBJ *)v175,
                (struct XLATE *)v171,
                v14,
-               v15,
+               (Gre::Base *)v15,
                (Gre::Base *)a8,
                &v17->left,
                v190,
@@ -466,7 +466,7 @@ __int64 __fastcall EngStretchBltNew(
     }
     v188 = v35;
     v37 = *((_DWORD *)v170 + 28);
-    if ( (v37 & 0x40000) == 0 && (v171 && (*(_DWORD *)(v171 + 4) & 1) == 0 || a2->iType) )
+    if ( (v37 & 0x40000) == 0 && (v171 && (v171->flXlate & 1) == 0 || a2->iType) )
     {
       if ( *((_WORD *)v170 + 50) )
       {
@@ -501,7 +501,7 @@ __int64 __fastcall EngStretchBltNew(
                       *((_QWORD *)&v226 + 1) = __PAIR64__(v158, v162);
                       if ( (*((_DWORD *)v20 + 28) & 0x400) != 0 )
                       {
-                        v65 = (*(__int64 (__fastcall **)(SURFOBJ *, struct _SURFOBJ *, _QWORD, unsigned __int64, __int128 *, struct _RECTL *))(v24 + 2832))(
+                        v65 = (*(__int64 (__fastcall **)(SURFOBJ *, struct _SURFOBJ *, _QWORD, struct _XLATEOBJ *, __int128 *, struct _RECTL *))(v24 + 2832))(
                                 v64,
                                 a2,
                                 0LL,
@@ -511,7 +511,7 @@ __int64 __fastcall EngStretchBltNew(
                       }
                       else
                       {
-                        v65 = ((__int64 (__fastcall *)(SURFOBJ *, struct _SURFOBJ *, _QWORD, unsigned __int64, __int128 *, struct _RECTL *))EngCopyBits)(
+                        v65 = ((__int64 (__fastcall *)(SURFOBJ *, struct _SURFOBJ *, _QWORD, struct _XLATEOBJ *, __int128 *, struct _RECTL *))EngCopyBits)(
                                 v64,
                                 a2,
                                 0LL,
@@ -803,7 +803,7 @@ LABEL_37:
           {
             v113 = v171;
           }
-          ((void (__fastcall *)(unsigned __int64, char *, _QWORD, unsigned __int64, __int128 *, struct _RECTL *))v112)(
+          ((void (__fastcall *)(unsigned __int64, char *, _QWORD, struct _XLATEOBJ *, __int128 *, struct _RECTL *))v112)(
             ((unsigned __int64)v183 + 24) & -(__int64)(v183 != 0LL),
             v20 + 24,
             0LL,
@@ -856,7 +856,7 @@ LABEL_37:
           v47 = 0LL;
           if ( !v146 )
           {
-            v47 = (XLATEOBJ *)v171;
+            v47 = v171;
           }
           pxlo = v47;
         }
@@ -1041,11 +1041,11 @@ LABEL_199:
                 {
                   v176 = (BOOL (__stdcall *)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *))v23[354];
                 }
-                ((void (__fastcall *)(PVOID *, unsigned __int64, _BYTE *, unsigned __int64, __int128 *, __int64 *))v176)(
+                ((void (__fastcall *)(PVOID *, unsigned __int64, char *, unsigned __int64, __int128 *, __int64 *))v176)(
                   v57 + 3,
                   ((unsigned __int64)v177 + 24) & -(__int64)(v177 != 0LL),
                   v233,
-                  v171 & -(__int64)(v199 != 0),
+                  (unsigned __int64)v171 & -(__int64)(v199 != 0),
                   &v222,
                   &v160);
               }
@@ -1177,8 +1177,8 @@ LABEL_103:
                             }
                             pxlo = v85;
                           }
-                          v187 = (HSURF)(&stretch::apfnWrite)[*((unsigned int *)v167 + 24)];
-                          hsurf = v187;
+                          v187 = (struct _POINTL *)(&stretch::apfnWrite)[*((unsigned int *)v167 + 24)];
+                          hsurf = (HSURF)v187;
                           if ( v150 )
                           {
                             *((_DWORD *)v83 + 5) = (v188 != 1) - 1;
@@ -1366,15 +1366,15 @@ LABEL_180:
                                                                      v145);
                                 }
                               }
-                              if ( v187 == (HSURF)stretch::vStrWrite01 )
+                              if ( v187 == (struct _POINTL *)stretch::vStrWrite01 )
                               {
                                 stretch::vStrWrite01((LONG *)v89, v95, v167, v182);
                               }
-                              else if ( v187 == (HSURF)stretch::vStrWrite24 )
+                              else if ( v187 == (struct _POINTL *)stretch::vStrWrite24 )
                               {
                                 stretch::vStrWrite24((LONG *)v89, v95, v167, v182);
                               }
-                              else if ( v187 == (HSURF)stretch::vStrWrite32 )
+                              else if ( v187 == (struct _POINTL *)stretch::vStrWrite32 )
                               {
                                 stretch::vStrWrite32((LONG *)v89, v95, v167, v182);
                               }

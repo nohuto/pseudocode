@@ -72,7 +72,7 @@ __int64 __fastcall KseLookupHardwareId(WCHAR *SourceString)
   }
   RtlInitUnicodeString((PUNICODE_STRING)&DestinationString.Buffer, SourceString);
   KsepCacheLock(v3);
-  if ( KsepCacheLookup((__int64)v3, (__int64)v11) )
+  if ( KsepCacheLookup(v3, (__int64)v11) )
   {
     v5 = 0;
   }

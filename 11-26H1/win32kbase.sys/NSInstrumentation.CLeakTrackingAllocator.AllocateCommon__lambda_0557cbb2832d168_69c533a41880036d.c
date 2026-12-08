@@ -21,8 +21,8 @@ PVOID __fastcall NSInstrumentation::CLeakTrackingAllocator::AllocateCommon__lamb
 {
   int v4; // eax
   unsigned __int64 v6; // r14
-  SIZE_T v7; // rdi
-  __int64 v8; // rbx
+  unsigned __int64 v7; // rdi
+  NSInstrumentation::CLeakTrackingAllocator *v8; // rbx
   POOL_EXTENDED_PARAMETER v9; // xmm0
   __int64 v10; // xmm1_8
   __m128i v12; // xmm1
@@ -41,7 +41,7 @@ PVOID __fastcall NSInstrumentation::CLeakTrackingAllocator::AllocateCommon__lamb
   v4 = *(_DWORD *)a1;
   v6 = a3;
   v7 = a2;
-  v8 = (__int64)a1;
+  v8 = a1;
   if ( !*(_DWORD *)a1 )
   {
     v9 = *(POOL_EXTENDED_PARAMETER *)a4;
@@ -71,13 +71,13 @@ LABEL_3:
               1u);
       v14 = (unsigned __int64)v13;
       if ( !v13
-        || (_InterlockedAdd64((volatile signed __int64 *)(v8 + 112), 1uLL),
+        || (_InterlockedAdd64((volatile signed __int64 *)v8 + 14, 1uLL),
             *v13 = v6,
             v14 = (unsigned __int64)(v13 + 2),
             v13 == (_QWORD *)-16LL) )
       {
         NSInstrumentation::CPointerHashTable::LookupInterlockedDecrement(
-          *(NSInstrumentation::CPointerHashTable **)(v8 + 8),
+          *((NSInstrumentation::CPointerHashTable **)v8 + 1),
           v6);
       }
       return (PVOID)v14;
@@ -89,7 +89,7 @@ LABEL_3:
     if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(a1, a3, &v21) )
     {
       v9 = *(POOL_EXTENDED_PARAMETER *)a4;
-      a1 = (NSInstrumentation::CLeakTrackingAllocator *)v8;
+      a1 = v8;
       v10 = *(_QWORD *)(a4 + 16);
       goto LABEL_3;
     }
@@ -112,13 +112,13 @@ LABEL_3:
                               1u);
     if ( v14 )
     {
-      _InterlockedAdd64((volatile signed __int64 *)(v8 + 128), 1uLL);
+      _InterlockedAdd64((volatile signed __int64 *)v8 + 16, 1uLL);
       memset(BackTrace, 0, 0xA0uLL);
       RtlCaptureStackBackTrace(0, 0x14u, (PVOID *)BackTrace, 0LL);
       if ( v15 && (v14 & 0xFFF) + 16 < 0x1000 )
       {
         if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<1>(
-               v8,
+               (__int64)v8,
                (unsigned __int64 *)v14,
                v21,
                BackTrace) )
@@ -126,11 +126,15 @@ LABEL_3:
           return (PVOID)(v14 + 16);
         }
       }
-      else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(v8, v14, v21, BackTrace) )
+      else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(
+                  (__int64)v8,
+                  v14,
+                  v21,
+                  BackTrace) )
       {
         return (PVOID)v14;
       }
-      _InterlockedAdd64((volatile signed __int64 *)(v8 + 136), 1uLL);
+      _InterlockedAdd64((volatile signed __int64 *)v8 + 17, 1uLL);
       _lambda_2af9a864ca5eb776d3057466a2e51944_::_lambda_invoker_cdecl_<void *>((PVOID)v14);
     }
   }

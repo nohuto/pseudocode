@@ -31,7 +31,7 @@ __int64 __fastcall CDefView::_GetUIObjectFromItemArray(
   v10 = 0;
   pv = 0LL;
   hdpa = 0LL;
-  ChildIdArrayFromItemArray = CDefView::_GetChildIdArrayFromItemArray((__int64)this, (__int64 *)a2, &hdpa, &v10, &pv);
+  ChildIdArrayFromItemArray = CDefView::_GetChildIdArrayFromItemArray((__int64)this, a2, &hdpa, &v10, &pv);
   if ( ChildIdArrayFromItemArray >= 0 )
   {
     ChildIdArrayFromItemArray = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, LPVOID, struct _GUID *, _QWORD, void **))(**((_QWORD **)this + 78) + 80LL))(
@@ -50,7 +50,7 @@ __int64 __fastcall CDefView::_GetUIObjectFromItemArray(
   }
   if ( hdpa )
   {
-    DPA_DestroyCallback(hdpa, DPA_ReleaseCB<IChildId>, 0LL);
+    DPA_DestroyCallback(hdpa, (PFNDAENUMCALLBACK)DPA_ReleaseCB<IChildId>, 0LL);
     DPA_Destroy(0LL);
   }
   return (unsigned int)ChildIdArrayFromItemArray;

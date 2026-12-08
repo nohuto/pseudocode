@@ -35,7 +35,7 @@ __int16 *__fastcall NtfsAcquireParentForSystemFile(__int64 a1, __int64 a2)
   int v16; // [rsp+88h] [rbp-B8h]
   __int64 v17; // [rsp+90h] [rbp-B0h]
   __int128 v18; // [rsp+98h] [rbp-A8h] BYREF
-  _QWORD v19[12]; // [rsp+A8h] [rbp-98h] BYREF
+  __int64 v19[12]; // [rsp+A8h] [rbp-98h] BYREF
   char v20; // [rsp+158h] [rbp+18h]
 
   v4 = 0LL;
@@ -102,7 +102,14 @@ __int16 *__fastcall NtfsAcquireParentForSystemFile(__int64 a1, __int64 a2)
     Scb = NtfsCreateScb(a1, v10, 160, &NtfsFileNameIndex, 0, 0LL, 0LL);
     if ( !Scb[328] )
     {
-      NtfsBuildNormalizedNameWithTxfIsolation(a1, *((_QWORD *)Scb + 23), (__int64)Scb, 0, 0LL, 0LL, (_OWORD *)Scb + 41);
+      NtfsBuildNormalizedNameWithTxfIsolation(
+        a1,
+        *((_QWORD *)Scb + 23),
+        (__int64)Scb,
+        0,
+        0LL,
+        0LL,
+        (UNICODE_STRING *)Scb + 41);
     }
     if ( !v8 )
     {

@@ -27,7 +27,7 @@ __int64 __fastcall AccountsSettingsUI::AddProgressUI(
     memset(v10, 0, 24);
     v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
            (__int64)v10,
-           &_ImageBase,
+           (HINSTANCE)&_ImageBase,
            (unsigned int)(v4 + 11403),
            a2);
     if ( v8 >= 0 )

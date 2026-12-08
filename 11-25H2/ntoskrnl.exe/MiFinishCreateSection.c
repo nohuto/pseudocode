@@ -48,25 +48,18 @@ __int64 __fastcall MiFinishCreateSection(__int64 a1)
   __int64 *v26; // rax
   signed __int8 v27; // cf
   __int64 *v28; // r14
-  __int64 v29; // rdx
-  __int64 v30; // r8
-  __int64 v31; // r9
-  _QWORD *v32; // r9
-  unsigned __int64 v33; // rcx
-  unsigned __int64 v34; // rdx
-  unsigned __int64 v35; // r8
-  unsigned __int64 v36; // rax
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // r9
-  int v41; // [rsp+20h] [rbp-68h]
+  _QWORD *v29; // r9
+  unsigned __int64 v30; // rcx
+  unsigned __int64 v31; // rdx
+  unsigned __int64 v32; // r8
+  unsigned __int64 v33; // rax
+  int v34; // [rsp+20h] [rbp-68h]
   PVOID Object; // [rsp+90h] [rbp+8h] BYREF
-  unsigned __int64 v43; // [rsp+98h] [rbp+10h] BYREF
+  unsigned __int64 v36; // [rsp+98h] [rbp+10h] BYREF
 
   v1 = *(__int64 **)(a1 + 64);
   v3 = 0;
-  v43 = 0LL;
+  v36 = 0LL;
   Object = 0LL;
   v4 = *v1;
   *(_QWORD *)(a1 + 120) = v1;
@@ -155,7 +148,7 @@ LABEL_7:
           MmSectionObjectType,
           *(_QWORD *)(a1 + 8),
           *(_BYTE *)(a1 + 72),
-          v41,
+          v34,
           64,
           v12,
           v11,
@@ -242,7 +235,7 @@ LABEL_23:
                                 0LL,
                                 0x10000uLL,
                                 qword_140E2D6B0,
-                                &v43);
+                                &v36);
   if ( EmptyAddressRangeDownTree < 0 )
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E2CE90, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
@@ -253,40 +246,40 @@ LABEL_23:
     v7 = CurrentThread->SpecialApcDisable++ == -1;
     if ( v7 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(1LL, v29, v30, v31);
+      KiCheckForKernelApcDelivery();
     }
     v15 = Object;
     goto LABEL_23;
   }
-  v32 = Object;
-  v33 = v43 >> 12;
-  *((_QWORD *)Object + 3) = v43 >> 12;
-  v32[4] = v33 + ((v18 + 4095) >> 12) - 1;
-  v34 = qword_140E2CE88;
-  v35 = v32[3];
+  v29 = Object;
+  v30 = v36 >> 12;
+  *((_QWORD *)Object + 3) = v36 >> 12;
+  v29[4] = v30 + ((v18 + 4095) >> 12) - 1;
+  v31 = qword_140E2CE88;
+  v32 = v29[3];
   if ( !qword_140E2CE88 )
   {
     goto LABEL_62;
   }
-  while ( v35 <= (*(unsigned int *)(v34 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v34 + 33) << 32))
-       && v35 < (*(unsigned int *)(v34 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v34 + 32) << 32)) )
+  while ( v32 <= (*(unsigned int *)(v31 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v31 + 33) << 32))
+       && v32 < (*(unsigned int *)(v31 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v31 + 32) << 32)) )
   {
-    v36 = *(_QWORD *)v34;
-    if ( !*(_QWORD *)v34 )
+    v33 = *(_QWORD *)v31;
+    if ( !*(_QWORD *)v31 )
     {
       goto LABEL_62;
     }
 LABEL_70:
-    v34 = v36;
+    v31 = v33;
   }
-  v36 = *(_QWORD *)(v34 + 8);
-  if ( v36 )
+  v33 = *(_QWORD *)(v31 + 8);
+  if ( v33 )
   {
     goto LABEL_70;
   }
   v3 = 1;
 LABEL_62:
-  RtlAvlInsertNodeEx((unsigned __int64 *)&qword_140E2CE88, v34, v3, v32);
+  RtlAvlInsertNodeEx((unsigned __int64 *)&qword_140E2CE88, v31, v3, v29);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E2CE90, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2CE90);
@@ -295,7 +288,7 @@ LABEL_62:
   v7 = CurrentThread->SpecialApcDisable++ == -1;
   if ( v7 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v38, v37, v39, v40);
+    KiCheckForKernelApcDelivery();
   }
   v15 = Object;
 LABEL_17:

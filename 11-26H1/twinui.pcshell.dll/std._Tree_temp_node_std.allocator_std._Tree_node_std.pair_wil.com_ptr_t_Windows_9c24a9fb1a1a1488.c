@@ -24,7 +24,7 @@ _QWORD *__fastcall std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair
   v7 = a1[1];
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(v7 + 32),
-    *a4);
+    (struct IInspectable *)*a4);
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
     (__int64 *)(v7 + 40),
     a4 + 1);

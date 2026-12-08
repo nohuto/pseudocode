@@ -61,7 +61,7 @@ __int64 __fastcall LdrpFastpthReloadedDll(__int64 a1, __int16 a2, __int64 a3, __
     String1 = 0LL;
     if ( !a1 )
     {
-      LdrpGetBaseNameFromFullName(0LL, (__int64)&String1);
+      LdrpGetBaseNameFromFullName(0LL, &String1);
       p_String1 = &String1;
     }
     v9 = LdrpHashUnicodeString(&p_String1->Length);
@@ -113,7 +113,7 @@ LABEL_30:
     }
     String1 = 0LL;
     v11 = 0;
-    LdrpGetBaseNameFromFullName(a1, (__int64)&String1);
+    LdrpGetBaseNameFromFullName((UNICODE_STRING *)a1, &String1);
     v16 = LdrpHashUnicodeString(&String1.Length);
     RtlAcquireSRWLockShared(&LdrpModuleDatatableLock);
     LoadedDllByNameLockHeld = LdrpFindLoadedDllByNameLockHeld(&String1, p_String1, v6, a4, v16);
@@ -182,7 +182,7 @@ LABEL_30:
     if ( *(_DWORD *)(*a4 + 268) == 9 )
     {
       Count = -1073740608;
-      LdrpLogEtwHotPatchStatus(LdrpImageEntry + 88, *a4, 0, -1073740608, 2);
+      LdrpLogEtwHotPatchStatus((unsigned __int16 *)(LdrpImageEntry + 88), *a4, 0LL, -1073740608, 2);
     }
     else if ( v11 == 9 )
     {
@@ -265,7 +265,7 @@ LABEL_30:
         }
         else
         {
-          LdrpDrainWorkQueue(0LL);
+          LdrpDrainWorkQueue(0);
           LdrpDecrementModuleLoadCountEx(*a4, 0);
           LdrpDropLastInProgressCount();
         }

@@ -24,8 +24,8 @@ struct COcclusionInfo *__fastcall CTreeData::GetOcclusionInfo(CTreeData *this, u
 {
   __int64 v3; // rdi
   __int64 v4; // rsi
-  __int64 v5; // rax
-  void (__fastcall ***v8)(_QWORD, __int64); // r12
+  struct COcclusionInfo **v5; // rax
+  struct COcclusionInfo *v8; // r12
   __int64 v9; // r8
   char *v11; // rbx
   detail::liberal_expansion_policy *v12; // rcx
@@ -43,7 +43,7 @@ struct COcclusionInfo *__fastcall CTreeData::GetOcclusionInfo(CTreeData *this, u
   __int64 v24; // rsi
   _QWORD *v25; // rbx
   _QWORD *v26; // rdi
-  void (__fastcall ***v27)(_QWORD, __int64); // rax
+  struct COcclusionInfo *v27; // rax
   __int64 v28; // rcx
   __int64 v29; // rbx
   __int64 v30; // rsi
@@ -71,26 +71,26 @@ struct COcclusionInfo *__fastcall CTreeData::GetOcclusionInfo(CTreeData *this, u
   __int128 v52; // [rsp+68h] [rbp+7h] BYREF
   __int64 v53; // [rsp+78h] [rbp+17h]
   __int64 v54; // [rsp+C8h] [rbp+67h]
-  void (__fastcall ***v55)(_QWORD, __int64); // [rsp+E0h] [rbp+7Fh] BYREF
+  struct COcclusionInfo *v55; // [rsp+E0h] [rbp+7Fh] BYREF
 
-  v5 = *((_QWORD *)this + 22);
+  v5 = (struct COcclusionInfo **)*((_QWORD *)this + 22);
   v8 = 0LL;
-  while ( v5 != *((_QWORD *)this + 23) )
+  while ( v5 != *((struct COcclusionInfo ***)this + 23) )
   {
-    if ( *(_DWORD *)(*(_QWORD *)v5 + 32LL) == a2 )
+    if ( *((_DWORD *)*v5 + 8) == a2 )
     {
-      v8 = *(void (__fastcall ****)(_QWORD, __int64))v5;
-      if ( *(_QWORD *)v5 )
+      v8 = *v5;
+      if ( *v5 )
       {
         goto LABEL_5;
       }
       break;
     }
-    v5 += 8LL;
+    ++v5;
   }
   if ( a3 )
   {
-    (*(void (__fastcall **)(_QWORD, void (__fastcall ****)(_QWORD, __int64), _QWORD))(**((_QWORD **)this + 31) + 352LL))(
+    (*(void (__fastcall **)(_QWORD, struct COcclusionInfo **, _QWORD))(**((_QWORD **)this + 31) + 352LL))(
       *((_QWORD *)this + 31),
       &v55,
       a2);
@@ -206,8 +206,8 @@ struct COcclusionInfo *__fastcall CTreeData::GetOcclusionInfo(CTreeData *this, u
     *(_QWORD *)(v48 + 8 * v13) = v27;
     if ( v55 )
     {
-      (**v55)(v55, 1LL);
-      return (struct COcclusionInfo *)v8;
+      (**(void (__fastcall ***)(struct COcclusionInfo *, __int64))v55)(v55, 1LL);
+      return v8;
     }
   }
 LABEL_5:
@@ -225,7 +225,7 @@ LABEL_5:
         {
           break;
         }
-        if ( *(void (__fastcall ****)(_QWORD, __int64))v4 != v8
+        if ( *(struct COcclusionInfo **)v4 != v8
           && (v28 = *(_QWORD *)(*(_QWORD *)v4 + 16LL)) != 0
           && (unsigned __int64)(v3 - v28) >= 0xA )
         {
@@ -286,5 +286,5 @@ LABEL_37:
       }
     }
   }
-  return (struct COcclusionInfo *)v8;
+  return v8;
 }

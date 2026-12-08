@@ -69,10 +69,7 @@ __int64 __fastcall ACPIFilterIrpSetPower(ULONG_PTR a1, _IRP *a2)
       }
       a2->IoStatus.Status = 0;
       _InterlockedAdd((volatile signed __int32 *)(v6 + 728), 1u);
-      ACPIBuildRegRequest(
-        a1,
-        (__int64)a2,
-        (void (__fastcall *)(__int64, __int64, _QWORD))&ACPIDeviceIrpDelayedDeviceOffRequest);
+      ACPIBuildRegRequest(a1, a2, (void (__fastcall *)(__int64, __int64, _QWORD))ACPIDeviceIrpDelayedDeviceOffRequest);
 LABEL_20:
       AMLIDereferenceHandleEx((volatile signed __int32 *)v7);
       return 259LL;
@@ -147,12 +144,12 @@ LABEL_20:
         KeReleaseSpinLock(&AcpiPowerLock, v16);
       }
     }
-    v12 = (void (__fastcall *)(__int64, __int64, __int64))&ACPIDeviceIrpDelayedDeviceOnRequest;
+    v12 = (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpDelayedDeviceOnRequest;
     if ( !v7 )
     {
-      v12 = (void (__fastcall *)(__int64, __int64, __int64))&ACPIDeviceIrpForwardRequest;
+      v12 = (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpForwardRequest;
     }
-    ACPIDeviceIrpDeviceRequest(a1, (__int64)a2, v12);
+    ACPIDeviceIrpDeviceRequest(a1, a2, v12);
     if ( v7 )
     {
       goto LABEL_20;
@@ -164,8 +161,8 @@ LABEL_20:
     _InterlockedAdd((volatile signed __int32 *)(DeviceExtension + 728), 1u);
     ACPIDeviceIrpWarmEjectRequest(
       (_QWORD *)DeviceExtension,
-      (__int64)a2,
-      (void (__fastcall *)(__int64, __int64, __int64))&ACPIDeviceIrpForwardRequest,
+      a2,
+      (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpForwardRequest,
       0);
   }
   else

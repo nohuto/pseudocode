@@ -77,7 +77,7 @@ void __fastcall CMouseProcessor::ProcessMouseButton(
   __int64 v22; // rax
   __int64 v23; // rdx
   __int64 v24; // rcx
-  int v25; // eax
+  __int64 v25; // rax
   __int64 v26; // rax
   char v27; // r9
   char v28; // bl
@@ -290,7 +290,7 @@ LABEL_35:
           *((_DWORD *)this + 1072) = v24;
         }
         *((_BYTE *)this + 4284) = v25;
-        v25 = (unsigned __int8)v25;
+        LODWORD(v25) = (unsigned __int8)v25;
       }
       else
       {
@@ -311,7 +311,7 @@ LABEL_35:
         }
         v25 = v27 == 0;
       }
-      if ( !v25 )
+      if ( !(_DWORD)v25 )
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0

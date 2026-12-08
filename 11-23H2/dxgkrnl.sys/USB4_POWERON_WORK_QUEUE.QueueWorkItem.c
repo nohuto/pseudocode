@@ -101,7 +101,11 @@ __int64 __fastcall USB4_POWERON_WORK_QUEUE::QueueWorkItem(
         ++*(_DWORD *)this;
         KeClearEvent((PRKEVENT)((char *)this + 56));
         MUTEX_LOCK::~MUTEX_LOCK(&v19);
-        IoQueueWorkItemEx(WorkItem, USB4_POWERON_WORK_QUEUE::_HandlePowerOn, DelayedWorkQueue, v7);
+        IoQueueWorkItemEx(
+          WorkItem,
+          (PIO_WORKITEM_ROUTINE_EX)USB4_POWERON_WORK_QUEUE::_HandlePowerOn,
+          DelayedWorkQueue,
+          v7);
         v16 = v18;
         goto LABEL_20;
       }

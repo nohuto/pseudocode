@@ -25,10 +25,10 @@ NTSTATUS __fastcall xxxQueryInformationThread(void *a1, int a2, unsigned int *a3
   PEPROCESS ThreadProcess; // rax
   int v10; // ebx
   __int64 ThreadWin32Thread; // rbx
-  int v12; // edi
-  signed __int32 v13; // eax
+  NTSTATUS v12; // edi
+  unsigned int v13; // eax
   _KTHREAD *v14; // rcx
-  int v15; // r13d
+  unsigned int v15; // r13d
   PEPROCESS v16; // rax
   __int64 v17; // rax
   __int64 v18; // rdi
@@ -111,7 +111,7 @@ NTSTATUS __fastcall xxxQueryInformationThread(void *a1, int a2, unsigned int *a3
         {
           if ( v36 != 7 )
           {
-            v12 = -1073741821;
+            v12 = STATUS_INVALID_INFO_CLASS;
             goto LABEL_19;
           }
 LABEL_30:
@@ -146,7 +146,7 @@ LABEL_30:
           v30 = 0;
           if ( (unsigned int)v4 < 8 )
           {
-            v12 = -1073741811;
+            v12 = STATUS_INVALID_PARAMETER;
           }
           else if ( v24 && (v31 = *(_DWORD *)(v24 + 392)) != 0 )
           {
@@ -154,7 +154,7 @@ LABEL_30:
             if ( v32 > v4 )
             {
               *(_QWORD *)a3 = v32;
-              v12 = -1073741801;
+              v12 = STATUS_NO_MEMORY;
             }
             else
             {
@@ -192,7 +192,7 @@ LABEL_75:
       v13 = _InterlockedCompareExchange((volatile signed __int32 *)(ThreadWin32Thread + 520), 0, 0);
       goto LABEL_75;
     }
-    v12 = -1073741816;
+    v12 = STATUS_INVALID_HANDLE;
     goto LABEL_19;
   }
   v14 = Thread;

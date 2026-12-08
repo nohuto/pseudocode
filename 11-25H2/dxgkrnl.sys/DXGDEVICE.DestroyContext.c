@@ -30,7 +30,7 @@
 void __fastcall DXGDEVICE::DestroyContext(DXGDEVICE *this, struct DXGCONTEXT ***a2, PERESOURCE **a3)
 {
   struct DXGCONTEXT **v6; // rcx
-  struct DXGCONTEXT **v7; // rax
+  struct DXGCONTEXT ****v7; // rax
   _BYTE v8[32]; // [rsp+50h] [rbp-28h] BYREF
 
   if ( !a2 )
@@ -62,11 +62,11 @@ void __fastcall DXGDEVICE::DestroyContext(DXGDEVICE *this, struct DXGCONTEXT ***
   }
   DXGAUTOPUSHLOCKEXCLUSIVE::DXGAUTOPUSHLOCKEXCLUSIVE((DXGAUTOPUSHLOCKEXCLUSIVE *)v8, (struct _KTHREAD **)this + 50);
   v6 = *a2;
-  if ( (*a2)[1] != (struct DXGCONTEXT *)a2 || (v7 = a2[1], *v7 != (struct DXGCONTEXT *)a2) )
+  if ( (*a2)[1] != (struct DXGCONTEXT *)a2 || (v7 = (struct DXGCONTEXT ****)a2[1], *v7 != a2) )
   {
     __fastfail(3u);
   }
-  *v7 = (struct DXGCONTEXT *)v6;
+  *v7 = (struct DXGCONTEXT ***)v6;
   v6[1] = (struct DXGCONTEXT *)v7;
   DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v8);
   DXGCONTEXT::DestroyContext((DXGCONTEXT *)a2, a3);

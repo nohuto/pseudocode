@@ -15,14 +15,14 @@ __int64 __fastcall EtwRegisterEventCallback(__int64 a1, __int64 a2, __int64 a3)
 {
   unsigned int v4; // ebx
   __int64 v5; // rdx
-  __int64 v6; // rcx
+  struct _ETW_SILODRIVERSTATE *v6; // rcx
   unsigned int v7; // r9d
   struct _KTHREAD *CurrentThread; // rax
   unsigned int *v9; // rdi
   _QWORD *Pool2; // rax
 
   v4 = 0;
-  v6 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
+  v6 = (struct _ETW_SILODRIVERSTATE *)*((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
   if ( !v5 || v5 != qword_140FC8408 )
   {
     return 3221225506LL;

@@ -46,7 +46,7 @@ void __fastcall xxxProcessSetWindowPosEvent(__int64 a1)
       }
       v5 += 21;
     }
-    xxxEndDeferWindowPosEx((struct tagSMWP *)v2);
+    xxxEndDeferWindowPosEx((struct tagSMWP *)v2, 0LL);
   }
   Win32FreePool((void *)a1);
 }

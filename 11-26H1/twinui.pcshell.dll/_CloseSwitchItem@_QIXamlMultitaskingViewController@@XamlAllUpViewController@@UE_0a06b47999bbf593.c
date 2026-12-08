@@ -28,7 +28,7 @@ void __fastcall _CloseSwitchItem__QIXamlMultitaskingViewController__XamlAllUpVie
   __int64 *v8; // [rsp+28h] [rbp-38h] BYREF
   __int64 v9; // [rsp+30h] [rbp-30h] BYREF
   __int64 v10; // [rsp+38h] [rbp-28h] BYREF
-  __int128 v11; // [rsp+40h] [rbp-20h] BYREF
+  struct tagRECT v11; // [rsp+40h] [rbp-20h] BYREF
 
   from_cx<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>((winrt *)&v8, a2);
   if ( *(_QWORD *)(a1 + 104)

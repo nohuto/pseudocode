@@ -27,7 +27,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CConnectedSearchSh
   __int64 v6; // r8
   int *v7; // r9
   int CanCastTo; // edi
-  _DWORD *v9; // rdx
+  struct _GUID *v9; // rdx
   struct IUnknown *AsSite; // rax
   _DWORD *v12; // rdx
   CConnectedSearchShellService *v13; // [rsp+40h] [rbp+8h] BYREF

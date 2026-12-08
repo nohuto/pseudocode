@@ -23,7 +23,7 @@ __int64 __fastcall CmGetDeviceCompoundFilters(
   bool v8; // zf
   const DEVPROPKEY *v13; // r15
   int v14; // ebx
-  HANDLE v15; // rcx
+  void *v15; // rcx
   int v16; // r14d
   __int64 v17; // rax
   __int64 v18; // rdx
@@ -116,7 +116,7 @@ LABEL_11:
                                       (__int64)a1,
                                       a2,
                                       Handle,
-                                      (__int64)v13,
+                                      v13,
                                       a5,
                                       a6,
                                       a7,

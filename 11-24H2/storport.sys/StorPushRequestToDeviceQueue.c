@@ -13,7 +13,7 @@
  *     <none>
  */
 
-void __fastcall StorPushRequestToDeviceQueue(__int64 a1, unsigned int a2, signed __int64 a3)
+void __fastcall StorPushRequestToDeviceQueue(__int64 a1, unsigned int a2, _IRP *a3)
 {
   __int64 v4; // rbx
   KIRQL v6; // al
@@ -26,7 +26,7 @@ void __fastcall StorPushRequestToDeviceQueue(__int64 a1, unsigned int a2, signed
   ULONG_PTR v13; // rbx
   unsigned __int32 v14; // edi
   signed __int32 v15; // ecx
-  _SLIST_ENTRY *v16; // rdx
+  _SLIST_ENTRY *p_ThreadListEntry; // rdx
   signed __int32 v17[8]; // [rsp+0h] [rbp-38h] BYREF
 
   v4 = a2;
@@ -56,13 +56,13 @@ LABEL_9:
     }
     if ( **(_DWORD **)(v13 + 24) == 1314278989 )
     {
-      v16 = (_SLIST_ENTRY *)((a3 + 135) & 0xFFFFFFFFFFFFFFF0uLL);
+      p_ThreadListEntry = (_SLIST_ENTRY *)(((unsigned __int64)&a3->Tail.Overlay.DriverContext[1] + 7) & 0xFFFFFFFFFFFFFFF0uLL);
     }
     else
     {
-      v16 = (_SLIST_ENTRY *)(a3 + 32);
+      p_ThreadListEntry = (_SLIST_ENTRY *)&a3->ThreadListEntry;
     }
-    ExpInterlockedPushEntrySList((PSLIST_HEADER)(*(_QWORD *)(v13 + 32) + 16LL * v14), v16);
+    ExpInterlockedPushEntrySList((PSLIST_HEADER)(*(_QWORD *)(v13 + 32) + 16LL * v14), p_ThreadListEntry);
     _InterlockedDecrement((volatile signed __int32 *)(v13 + 64));
   }
   else
@@ -85,7 +85,7 @@ LABEL_9:
     while ( (_DWORD)v11 != _InterlockedCompareExchange((volatile signed __int32 *)(v12 + 48), v10, v11) );
     while ( _InterlockedCompareExchange64(
               (volatile signed __int64 *)(8 * v11 + *(_QWORD *)(*(_QWORD *)(v8 + 64) + 56LL)),
-              a3,
+              (signed __int64)a3,
               0LL) )
     {
       ;

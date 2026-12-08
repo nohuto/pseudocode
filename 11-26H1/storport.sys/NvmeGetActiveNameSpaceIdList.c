@@ -45,6 +45,6 @@ __int64 __fastcall NvmeGetActiveNameSpaceIdList(_SLIST_HEADER *a1, __int64 a2, _
   *(_QWORD *)(ExtendedCommand->QuadPart + 4200) = ExtendedCommand;
   BuildIdentifyCommandGeneric((__int64)a1, ExtendedCommand->QuadPart + 4096, 2, 4096LL, v11, 0, a3, 0, 0);
   v10 = NvmeControllerProcessCommandSync((volatile signed __int32 *)a1, v9, 1);
-  NvmeControllerReclaimExtendedCommand(a1, (__int64)v9);
+  NvmeControllerReclaimExtendedCommand(a1, v9);
   return v10;
 }

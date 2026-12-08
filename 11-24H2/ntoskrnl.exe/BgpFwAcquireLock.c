@@ -66,7 +66,7 @@ void BgpFwAcquireLock()
     {
       if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E65008, 0LL) )
       {
-        KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&qword_140E65008);
+        KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&qword_140E65008);
       }
     }
     else

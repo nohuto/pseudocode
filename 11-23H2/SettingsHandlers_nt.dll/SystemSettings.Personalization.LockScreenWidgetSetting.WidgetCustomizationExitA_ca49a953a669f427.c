@@ -42,9 +42,7 @@ IUnknownVtbl *__fastcall SystemSettings::Personalization::LockScreenWidgetSettin
     v6,
     v4);
   winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v8);
-  winrt::impl::consume_Windows_Data_Json_IJsonValue<winrt::Windows::Data::Json::IJsonObject>::Stringify(
-    (__int64 *)&v9,
-    a2);
+  winrt::impl::consume_Windows_Data_Json_IJsonValue<winrt::Windows::Data::Json::IJsonObject>::Stringify(&v9, a2);
   winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v9);
   return a2;
 }

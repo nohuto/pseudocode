@@ -135,7 +135,7 @@ __int64 __fastcall CmSetKeyFlags(_QWORD *a1, int a2, int a3)
         if ( UnitOfWork )
         {
           CmpTransEnlistUowInKcb(UnitOfWork, v7);
-          v8 = CmpTransEnlistUowInCmTrans((_QWORD *)v26, (__int64)v4);
+          v8 = CmpTransEnlistUowInCmTrans((_QWORD *)v26, (struct _KLOCK_ENTRIES *)v4);
           if ( v8 >= 0 )
           {
             if ( CmpLockIXLockIntent((unsigned int *)(v7 + 248), v26)

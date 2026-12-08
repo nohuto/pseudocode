@@ -9,10 +9,16 @@
  *     DpiFdoIsPostDevice
  */
 
-__int64 __fastcall DpiPnpNotifyGdi(__int64 a1, unsigned __int8 a2, __int64 a3, __int64 a4, char a5, __int64 a6)
+__int64 __fastcall DpiPnpNotifyGdi(
+        struct _DEVICE_OBJECT *a1,
+        unsigned __int8 a2,
+        __int64 a3,
+        __int64 a4,
+        char a5,
+        __int64 a6)
 {
   __int64 v8; // r9
-  __int64 v9; // rdx
+  _QWORD *DeviceExtension; // rdx
   __int64 v10; // rdx
   __int64 v11; // r8
   int v12; // r9d
@@ -36,18 +42,18 @@ __int64 __fastcall DpiPnpNotifyGdi(__int64 a1, unsigned __int8 a2, __int64 a3, _
   {
     if ( !a2 )
     {
-      v9 = *(_QWORD *)(a1 + 64);
-      *((_QWORD *)&v15 + 1) = *(_QWORD *)(v9 + 152);
-      if ( *(_DWORD *)(v9 + 16) == 1953656900 && *(_DWORD *)(v9 + 20) == 2 )
+      DeviceExtension = a1->DeviceExtension;
+      *((_QWORD *)&v15 + 1) = DeviceExtension[19];
+      if ( DeviceExtension[2] == 0x274727044LL )
       {
-        BYTE12(v16) = *(_BYTE *)(v9 + 4040) >> 7;
-        BYTE14(v16) = *(_DWORD *)(v9 + 4120) == 3;
+        BYTE12(v16) = *((_BYTE *)DeviceExtension + 4040) >> 7;
+        BYTE14(v16) = *((_DWORD *)DeviceExtension + 1030) == 3;
       }
     }
   }
   LODWORD(v15) = 7;
   *(_QWORD *)&v16 = v8;
-  BYTE13(v16) = DpiFdoIsPostDevice(a1);
+  BYTE13(v16) = DpiFdoIsPostDevice((__int64)a1);
   HIBYTE(v16) = a5;
   v25 = v10;
   v18 = 0LL;

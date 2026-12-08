@@ -11,6 +11,6 @@ __int64 __fastcall DataPersistence::CApplicationData::GetApplicationId(
         unsigned __int16 **a2)
 {
   return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-           (__int64 *)this + 2,
+           (RTL_SRWLOCK *)this + 2,
            a2);
 }

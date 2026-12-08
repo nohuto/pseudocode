@@ -40,10 +40,10 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerAdd
   struct SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting *v22; // [rsp+20h] [rbp-10h] BYREF
   __int64 v23; // [rsp+28h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
-  void (__fastcall ***v25)(_QWORD, GUID *, _QWORD *); // [rsp+60h] [rbp+30h] BYREF
+  struct IInspectable *v25; // [rsp+60h] [rbp+30h] BYREF
   __int64 v26; // [rsp+68h] [rbp+38h] BYREF
 
-  v25 = (void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a3;
+  v25 = a3;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_SettingsRejuv_Wheels_37282754>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_SettingsRejuv_Wheels_37282754>::GetImpl'::`2'::impl,
     1u,
@@ -73,7 +73,9 @@ LABEL_5:
     v9 = 1163LL;
     goto LABEL_5;
   }
-  wil::try_com_query_nothrow<Windows::Foundation::IPropertyValue,IInspectable * &>(&v26, &v25);
+  wil::try_com_query_nothrow<Windows::Foundation::IPropertyValue,IInspectable * &>(
+    &v26,
+    (void (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v25);
   if ( v26 )
   {
     v23 = v26;

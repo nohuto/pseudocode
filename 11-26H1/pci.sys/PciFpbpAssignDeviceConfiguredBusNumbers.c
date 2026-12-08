@@ -19,7 +19,7 @@ void __fastcall PciFpbpAssignDeviceConfiguredBusNumbers(_DWORD *a1, ULONG_PTR a2
   unsigned int v11; // esi
   unsigned int v12; // r14d
   unsigned __int64 v13; // [rsp+70h] [rbp+40h] BYREF
-  int *v14; // [rsp+78h] [rbp+48h] BYREF
+  RTL_BITMAP *v14; // [rsp+78h] [rbp+48h] BYREF
 
   v3 = (*(_BYTE *)(a3 + 1712) & 2) == 0;
   v14 = 0LL;

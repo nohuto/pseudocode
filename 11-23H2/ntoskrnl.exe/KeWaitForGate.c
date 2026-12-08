@@ -65,7 +65,7 @@ __int64 __fastcall KeWaitForGate(__int64 a1, char a2, char a3)
       SchedulerAssist[5] |= v13;
     }
     CurrentThread->WaitIrql = CurrentIrql;
-    v9 = KiBeginThreadWait((__int64)CurrentThread, a3, a2, 0);
+    v9 = KiBeginThreadWait(CurrentThread, a3, a2, 0);
     if ( v9 )
     {
       break;
@@ -79,7 +79,7 @@ __int64 __fastcall KeWaitForGate(__int64 a1, char a2, char a3)
     {
       *(_DWORD *)(a1 + 4) = 0;
       _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
-      KiFastExitThreadWait(KeGetCurrentPrcb(), (__int64)CurrentThread, 0);
+      KiFastExitThreadWait(KeGetCurrentPrcb(), CurrentThread, 0);
       return v9;
     }
     v10 = *(struct _LIST_ENTRY **)(a1 + 16);
@@ -93,7 +93,7 @@ __int64 __fastcall KeWaitForGate(__int64 a1, char a2, char a3)
     *(_QWORD *)(a1 + 16) = v7;
     _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
     CurrentThread->WaitBlockCount = 1;
-    v9 = KiCommitThreadWait((_DWORD)CurrentThread, (int)CurrentThread + 320, 0, 0, 0LL);
+    v9 = (unsigned int)KiCommitThreadWait(CurrentThread, CurrentThread->WaitBlock, 0, 0LL, 0LL);
   }
   while ( v9 == 256 );
   return v9;

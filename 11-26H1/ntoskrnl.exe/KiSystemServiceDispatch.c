@@ -114,7 +114,7 @@ void __fastcall KiSystemServiceDispatch(__int64 a1, __int64 a2, __int64 a3, __in
         v14 = KeGetCurrentThread();
         if ( (v14->Header.Size & 1) != 0 )
         {
-          KiCopyCounters((__int64)v14);
+          KiCopyCounters(v14);
         }
         if ( *(_WORD *)(v6 + 128) )
         {

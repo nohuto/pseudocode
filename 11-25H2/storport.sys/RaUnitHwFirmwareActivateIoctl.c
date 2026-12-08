@@ -12,7 +12,7 @@
 NTSTATUS __fastcall RaUnitHwFirmwareActivateIoctl(__int64 a1, __int64 a2)
 {
   __int64 v3; // rdx
-  int v4; // ebp
+  NTSTATUS v4; // ebp
   int v6; // ebx
   bool v7; // zf
   unsigned __int64 v8; // rcx
@@ -39,7 +39,7 @@ NTSTATUS __fastcall RaUnitHwFirmwareActivateIoctl(__int64 a1, __int64 a2)
   int v29; // [rsp+20h] [rbp-A8h]
   char v30; // [rsp+60h] [rbp-68h]
   char v31; // [rsp+61h] [rbp-67h]
-  int v32; // [rsp+64h] [rbp-64h]
+  NTSTATUS v32; // [rsp+64h] [rbp-64h]
   unsigned int v33; // [rsp+68h] [rbp-60h]
   GUID Guid; // [rsp+70h] [rbp-58h] BYREF
 
@@ -52,11 +52,11 @@ NTSTATUS __fastcall RaUnitHwFirmwareActivateIoctl(__int64 a1, __int64 a2)
       *(_QWORD *)(a2 + 184) = v3 + 72;
       return IofCallDriver(*(PDEVICE_OBJECT *)(*(_QWORD *)(a1 + 24) + 8LL), (PIRP)a2);
     }
-    v4 = -1073741808;
+    v4 = STATUS_INVALID_DEVICE_REQUEST;
   }
   else
   {
-    v4 = -1073741820;
+    v4 = STATUS_INFO_LENGTH_MISMATCH;
   }
   v32 = v4;
   v6 = 0;

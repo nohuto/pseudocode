@@ -17,7 +17,7 @@ __int64 __fastcall xxxAdviseAck(unsigned int *a1, __int64 *a2, struct tagDDECONV
   bool v5; // zf
   unsigned int v7; // esi
   __int64 v8; // rdx
-  BOOL v9; // ecx
+  _BOOL8 v9; // rcx
   __int64 v10; // r8
   struct tagDDECONV *v11; // rcx
   void *v12; // rdx
@@ -39,7 +39,7 @@ __int64 __fastcall xxxAdviseAck(unsigned int *a1, __int64 *a2, struct tagDDECONV
   }
   else
   {
-    v9 = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
+    LODWORD(v9) = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
   }
   if ( !v9 )
   {

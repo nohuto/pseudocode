@@ -17,34 +17,34 @@
  *     KxReleaseSpinLock
  */
 
-void __fastcall KiAddThreadToReadyQueue(__int64 a1, __int64 a2, __int64 a3, char a4, int a5)
+void __fastcall KiAddThreadToReadyQueue(struct _KPRCB *a1, __int64 a2, __int64 a3, char a4, int a5)
 {
   __int64 v6; // rbx
-  __int64 v8; // rax
+  _BYTE *SchedulerAssist; // rax
   __int64 v9; // r15
   bool v10; // bl
   _QWORD *v11; // rax
   _QWORD *v12; // rdx
-  __int64 v13; // rdx
+  unsigned __int64 SharedReadyQueueMask; // rdx
   _WORD *v14; // rcx
-  unsigned int v15; // ebx
-  __int64 v16; // rax
+  int v15; // ebx
+  __int64 Group; // rax
   __int64 v17; // rcx
-  __int64 v18; // rdi
-  _QWORD *v19; // r14
-  _QWORD *v20; // rax
-  __int64 v21; // rcx
-  _QWORD *v22; // rcx
+  _KSHARED_READY_QUEUE *SharedReadyQueue; // rdi
+  _LIST_ENTRY *v19; // r14
+  struct _LIST_ENTRY *v20; // rax
+  struct _LIST_ENTRY *v21; // rcx
+  struct _LIST_ENTRY *v22; // rcx
   __int64 v23; // rax
   unsigned int v24; // ecx
   unsigned int v25; // eax
   unsigned __int16 v26; // dx
   unsigned __int16 *v27; // rcx
   __int64 v28; // rcx
-  _QWORD *v29; // rcx
-  _QWORD *v30; // rax
-  __int64 v31; // rdx
-  _QWORD *v32; // rdx
+  struct _LIST_ENTRY *v29; // rcx
+  _LIST_ENTRY *v30; // rax
+  struct _LIST_ENTRY *Flink; // rdx
+  struct _LIST_ENTRY *Blink; // rdx
   bool v33; // [rsp+68h] [rbp+20h] BYREF
 
   v6 = a2;
@@ -57,13 +57,13 @@ void __fastcall KiAddThreadToReadyQueue(__int64 a1, __int64 a2, __int64 a3, char
     v6 = *(_QWORD *)(a3 + 104);
     if ( v6 )
     {
-      v6 += *(unsigned int *)(a1 + 216);
+      v6 += a1->ScbOffset;
     }
   }
-  v8 = *(_QWORD *)(a1 + 35000);
-  if ( v8 )
+  SchedulerAssist = a1->SchedulerAssist;
+  if ( SchedulerAssist )
   {
-    *(_BYTE *)(v8 + 16) = 0;
+    SchedulerAssist[16] = 0;
   }
   *(_BYTE *)(a3 + 388) = 1;
   v33 = 0;
@@ -80,7 +80,7 @@ void __fastcall KiAddThreadToReadyQueue(__int64 a1, __int64 a2, __int64 a3, char
   if ( (*(_DWORD *)(a3 + 120) & 0x400000) != 0 )
   {
     v10 = 0;
-    if ( (unsigned int)KiReadGuestSchedulerAssistPriority(a3, 0LL) != *(_DWORD *)(a3 + 1024) )
+    if ( (unsigned int)KiReadGuestSchedulerAssistPriority((struct _KTHREAD *)a3, 0LL) != *(_DWORD *)(a3 + 1024) )
     {
       KxAcquireSpinLock(&KiUpdateVpThreadPriorityLock);
       v11 = (_QWORD *)(a3 + 1008);
@@ -104,48 +104,48 @@ void __fastcall KiAddThreadToReadyQueue(__int64 a1, __int64 a2, __int64 a3, char
       }
     }
   }
-  v13 = *(_QWORD *)(a1 + 34880);
+  SharedReadyQueueMask = a1->SharedReadyQueueMask;
   if ( (*(_DWORD *)(a3 + 120) & 0x2000) == 0
-    || !v13
-    || ((v14 = *(_WORD **)(a3 + 576), v15 = 0, v16 = *(unsigned __int8 *)(a1 + 208), (unsigned __int16)v16 >= *v14)
+    || !SharedReadyQueueMask
+    || ((v14 = *(_WORD **)(a3 + 576), v15 = 0, Group = a1->Group, (unsigned __int16)Group >= *v14)
       ? (v17 = 0LL)
-      : (v17 = *(_QWORD *)&v14[4 * v16 + 4]),
-        (v13 & v17) != v13 || v33) )
+      : (v17 = *(_QWORD *)&v14[4 * Group + 4]),
+        (SharedReadyQueueMask & v17) != SharedReadyQueueMask || v33) )
   {
-    v29 = (_QWORD *)(a3 + 216);
-    v30 = (_QWORD *)(a1 + 16 * (v9 + 2036));
+    v29 = (struct _LIST_ENTRY *)(a3 + 216);
+    v30 = &a1->DispatcherReadyListHead[v9];
     if ( a5 )
     {
-      v31 = *v30;
-      if ( *(_QWORD **)(*v30 + 8LL) != v30 )
+      Flink = v30->Flink;
+      if ( v30->Flink->Blink != v30 )
       {
         goto LABEL_51;
       }
-      *v29 = v31;
+      v29->Flink = Flink;
       *(_QWORD *)(a3 + 224) = v30;
-      *(_QWORD *)(v31 + 8) = v29;
-      *v30 = v29;
-      _bittestandset((signed __int32 *)(a1 + 32476), v9);
+      Flink->Blink = v29;
+      v30->Flink = v29;
+      _bittestandset(&a1->AffinitizedSelectionMask, v9);
     }
     else
     {
-      v32 = (_QWORD *)v30[1];
-      if ( (_QWORD *)*v32 != v30 )
+      Blink = v30->Blink;
+      if ( Blink->Flink != v30 )
       {
         goto LABEL_51;
       }
-      *v29 = v30;
-      *(_QWORD *)(a3 + 224) = v32;
-      *v32 = v29;
-      v30[1] = v29;
+      v29->Flink = v30;
+      *(_QWORD *)(a3 + 224) = Blink;
+      Blink->Flink = v29;
+      v30->Blink = v29;
     }
-    *(_DWORD *)(a1 + 32472) |= 1 << v9;
-    KiUpdateLocalReadyQueueStatisticsOnInsertion(a1, a3);
+    a1->ReadySummary |= 1 << v9;
+    KiUpdateLocalReadyQueueStatisticsOnInsertion((__int64)a1, a3);
     return;
   }
-  v18 = *(_QWORD *)(a1 + 34888);
-  v19 = (_QWORD *)(v18 + 16 * (v9 + 1));
-  while ( _interlockedbittestandset64((volatile signed __int32 *)v18, 0LL) )
+  SharedReadyQueue = a1->SharedReadyQueue;
+  v19 = &SharedReadyQueue->ReadyListHead[v9];
+  while ( _interlockedbittestandset64((volatile signed __int32 *)SharedReadyQueue, 0LL) )
   {
     do
     {
@@ -153,47 +153,47 @@ void __fastcall KiAddThreadToReadyQueue(__int64 a1, __int64 a2, __int64 a3, char
         && (HvlEnlightenments & 0x40) != 0
         && KiCheckVpBackingLongSpinWaitHypercall() )
       {
-        HvlNotifyLongSpinWait(v15);
+        HvlNotifyLongSpinWait();
       }
       else
       {
         _mm_pause();
       }
     }
-    while ( *(_QWORD *)v18 );
+    while ( SharedReadyQueue->Lock );
   }
-  v20 = (_QWORD *)(a3 + 216);
+  v20 = (struct _LIST_ENTRY *)(a3 + 216);
   if ( !a5 )
   {
-    v22 = (_QWORD *)v19[1];
-    if ( (_QWORD *)*v22 == v19 )
+    v22 = v19->Blink;
+    if ( v22->Flink == v19 )
     {
-      *v20 = v19;
+      v20->Flink = v19;
       *(_QWORD *)(a3 + 224) = v22;
-      *v22 = v20;
-      v19[1] = v20;
+      v22->Flink = v20;
+      v19->Blink = v20;
       goto LABEL_42;
     }
 LABEL_51:
     __fastfail(3u);
   }
-  v21 = *v19;
-  if ( *(_QWORD **)(*v19 + 8LL) != v19 )
+  v21 = v19->Flink;
+  if ( v19->Flink->Blink != v19 )
   {
     goto LABEL_51;
   }
-  *v20 = v21;
+  v20->Flink = v21;
   *(_QWORD *)(a3 + 224) = v19;
-  *(_QWORD *)(v21 + 8) = v20;
-  *v19 = v20;
-  _bittestandreset((signed __int32 *)(a1 + 32476), v9);
+  v21->Blink = v20;
+  v19->Flink = v20;
+  _bittestandreset(&a1->AffinitizedSelectionMask, v9);
 LABEL_42:
-  *(_DWORD *)(v18 + 8) |= 1 << v9;
+  SharedReadyQueue->ReadySummary |= 1 << v9;
   *(_DWORD *)(a3 + 536) |= 0x80000000;
-  ++*(_DWORD *)(v18 + 672);
+  ++SharedReadyQueue->ReadyThreadCount;
   v23 = *(unsigned int *)(a3 + 84);
   *(_DWORD *)(a3 + 2288) = v23;
-  *(_QWORD *)(v18 + 680) += v23;
+  SharedReadyQueue->ReadyQueueExpectedRunTime += v23;
   v24 = *(_DWORD *)(a3 + 84);
   *(_BYTE *)(a3 + 1648) = *(_BYTE *)(a3 + 512);
   *(_DWORD *)(a3 + 2292) = v24;
@@ -204,7 +204,7 @@ LABEL_42:
   }
   *(_BYTE *)(a3 + 1650) = v25 >= KiDynamicHeteroCpuPolicyExpectedCycles;
   *(_BYTE *)(a3 + 1649) = *(_BYTE *)(a3 + 516);
-  v26 = *(_WORD *)(v18 + 662);
+  v26 = SharedReadyQueue->Group;
   *(_OWORD *)(a3 + 2304) = 0LL;
   v27 = *(unsigned __int16 **)(a3 + 576);
   *(_WORD *)(a3 + 2312) = v26;
@@ -213,14 +213,14 @@ LABEL_42:
   {
     *(_DWORD *)(a3 + 2292) = KeSoftParkedQueueThreshold;
   }
-  KiAcquireSoftParkElectionLock(v18);
-  *(_QWORD *)(a3 + 2296) = *(_QWORD *)(v18 + 696);
-  ++*(_DWORD *)(v18 + 704);
-  *(_QWORD *)(v18 + 712) += *(unsigned int *)(a3 + 2292);
-  *(_QWORD *)(v18 + 1680) |= *(_QWORD *)(a3 + 2304);
+  KiAcquireSoftParkElectionLock((__int64)SharedReadyQueue);
+  *(_QWORD *)(a3 + 2296) = SharedReadyQueue->SoftParkElectionGeneration;
+  ++SharedReadyQueue->SoftParkElectionThreadCount;
+  SharedReadyQueue->SoftParkElectionRunTime += *(unsigned int *)(a3 + 2292);
+  SharedReadyQueue->SoftParkElectionAffinityStats.AffinitySummary |= *(_QWORD *)(a3 + 2304);
   v28 = *(unsigned __int8 *)(a3 + 1649) + 8 * (*(unsigned __int8 *)(a3 + 1650) + 2LL * *(unsigned __int8 *)(a3 + 1648));
-  *(_QWORD *)(v18 + 8 * v28 + 784) += *(unsigned int *)(a3 + 2292);
-  KiScheduleSoftParkElectionIfNecessary(v18);
-  _InterlockedAnd64((volatile signed __int64 *)(v18 + 688), 0LL);
-  _InterlockedAnd64((volatile signed __int64 *)v18, 0LL);
+  SharedReadyQueue->SoftParkElectionHeteroStats.ExpectedRuntimeByClass[0][0][v28] += *(unsigned int *)(a3 + 2292);
+  KiScheduleSoftParkElectionIfNecessary((__int64)SharedReadyQueue);
+  _InterlockedAnd64((volatile signed __int64 *)&SharedReadyQueue->SoftParkElectionLock, 0LL);
+  _InterlockedAnd64((volatile signed __int64 *)SharedReadyQueue, 0LL);
 }

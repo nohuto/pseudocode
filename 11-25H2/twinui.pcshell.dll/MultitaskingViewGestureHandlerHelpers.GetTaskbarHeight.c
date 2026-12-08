@@ -25,8 +25,8 @@ float __fastcall MultitaskingViewGestureHandlerHelpers::GetTaskbarHeight(
   float *v7; // rbx
   const char *v8; // r9
   void (__fastcall ***v10)(_QWORD, __int64 *, __int64 *); // [rsp+28h] [rbp-19h] BYREF
-  __int128 v11; // [rsp+30h] [rbp-11h] BYREF
-  __int128 v12; // [rsp+40h] [rbp-1h] BYREF
+  struct tagRECT v11; // [rsp+30h] [rbp-11h] BYREF
+  RECT v12; // [rsp+40h] [rbp-1h] BYREF
   tagMONITORINFO mi; // [rsp+50h] [rbp+Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A0h] [rbp+5Fh]
 

@@ -197,7 +197,12 @@ LABEL_30:
   v37 = 0LL;
   v38 = 0;
   Key = v17;
-  v18 = bsearch(&Key, (char *)v29 + v16, v13, 0x1CuLL, RtlpCompareProtectedPolicyEntry);
+  v18 = bsearch(
+          &Key,
+          (char *)v29 + v16,
+          v13,
+          0x1CuLL,
+          (_CoreCrtNonSecureSearchSortCompareFunction)RtlpCompareProtectedPolicyEntry);
 LABEL_29:
   if ( !v18 || !v18[4] )
   {
@@ -238,7 +243,7 @@ LABEL_29:
   }
   NextActivationContextSection = RtlpFindActivationContextSection_FillOutReturnedData(
                                    Flags,
-                                   (__int64)ReturnedData,
+                                   ReturnedData,
                                    v24,
                                    (__int64)v31,
                                    (__int64)v12,

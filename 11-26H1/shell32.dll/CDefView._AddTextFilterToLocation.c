@@ -12,12 +12,12 @@
 
 __int64 __fastcall CDefView::_AddTextFilterToLocation(CDefView *this, const ITEMIDLIST *a2, IUnknown *a3)
 {
-  __int64 *v3; // rdi
+  IUnknown *v3; // rdi
   int v5; // ebx
   __int64 v6; // rdx
   IShellFolder *psf; // [rsp+30h] [rbp-28h] BYREF
 
-  v3 = (__int64 *)((char *)this + 1224);
+  v3 = (IUnknown *)((char *)this + 1224);
   a3->lpVtbl = 0LL;
   if ( *((_QWORD *)this + 153) )
   {

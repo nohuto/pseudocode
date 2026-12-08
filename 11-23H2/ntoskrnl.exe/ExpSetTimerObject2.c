@@ -45,7 +45,7 @@ __int64 __fastcall ExpSetTimerObject2(_QWORD *Object, __int64 *a2, __int64 a3, _
     }
     if ( v7 )
     {
-      KeSetTimer2((__int64)Object, v6, a3, a4);
+      KeSetTimer2((__int64)Object, v6, a3, (PEXT_SET_PARAMETERS)a4);
     }
     else
     {

@@ -86,7 +86,7 @@ LABEL_5:
     LODWORD(v13) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x194,
-                     (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialglobaltools.cpp",
+                     (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialglobaltools.cpp",
                      a4);
     if ( pInputs[0] )
     {

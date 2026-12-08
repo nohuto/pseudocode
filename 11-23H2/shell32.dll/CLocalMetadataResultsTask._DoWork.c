@@ -69,7 +69,7 @@ __int64 __fastcall CLocalMetadataResultsTask::_DoWork(
       {
         ATL::CComQIPtr<IObjectArray,&__s_GUID const _GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9>::CComQIPtr<IObjectArray,&__s_GUID const _GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9>(
           v15,
-          (__int64)v6);
+          v6);
         ((void (__fastcall *)(struct IRowset *, unsigned __int8 *, unsigned __int8 *, __int64, __int128 *))v13->lpVtbl->AddRefRows)(
           v13,
           this[14],

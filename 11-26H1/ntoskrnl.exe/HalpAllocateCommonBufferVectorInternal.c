@@ -45,7 +45,7 @@ __int64 __fastcall HalpAllocateCommonBufferVectorInternal(
   unsigned __int64 v21; // rsi
   unsigned __int64 i; // rcx
   unsigned __int64 v23; // rax
-  PHYSICAL_ADDRESS v24; // rax
+  unsigned __int64 v24; // rax
   unsigned int v25; // ecx
   unsigned __int64 v26; // rdx
   ULONG Flags; // r9d
@@ -164,7 +164,7 @@ LABEL_54:
       goto LABEL_43;
     }
 LABEL_13:
-    v24.QuadPart = a2;
+    v24 = a2;
     v25 = *(_DWORD *)(a1 + 448);
     if ( v25 < 0x40 )
     {
@@ -190,7 +190,7 @@ LABEL_43:
     goto LABEL_54;
   }
   v28.QuadPart = 0LL;
-  v24.QuadPart = 0LL;
+  v24 = 0LL;
   v26 = -1LL;
   Flags = 20;
 LABEL_19:
@@ -199,11 +199,19 @@ LABEL_19:
   *(_QWORD *)(v17 + 16) = v21;
   if ( IdealNode == 0x80000000 )
   {
-    PagesForMdl = MmAllocatePagesForMdlEx(v24, (PHYSICAL_ADDRESS)v26, v28, v29, a4, Flags);
+    PagesForMdl = MmAllocatePagesForMdlEx((PHYSICAL_ADDRESS)v24, (PHYSICAL_ADDRESS)v26, v28, v29, a4, Flags);
   }
   else
   {
-    PagesForMdl = MmAllocatePartitionNodePagesForMdlEx(v24, (PHYSICAL_ADDRESS)v26, v28, v29, a4, IdealNode, Flags, 0LL);
+    PagesForMdl = MmAllocatePartitionNodePagesForMdlEx(
+                    (PHYSICAL_ADDRESS)v24,
+                    (PHYSICAL_ADDRESS)v26,
+                    v28,
+                    v29,
+                    a4,
+                    IdealNode,
+                    Flags,
+                    0LL);
   }
   v15 = PagesForMdl;
   if ( !PagesForMdl )

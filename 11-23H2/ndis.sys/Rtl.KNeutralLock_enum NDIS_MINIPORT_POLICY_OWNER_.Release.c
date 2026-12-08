@@ -14,15 +14,16 @@
  *     ?AcquireExclusive@KLockHolder@@QEAAXXZ
  */
 
-void __fastcall Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(__int64 a1)
+void __fastcall Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(
+        Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER> *a1)
 {
   KLockHolder v2; // [rsp+20h] [rbp-28h] BYREF
 
   v2.m_State = Unlocked;
-  v2.m_Lock = (KPushLockBase *)(a1 + 8);
+  v2.m_Lock = &a1->m_lock;
   v2.m_Region.m_Entered = 0;
   KLockHolder::AcquireExclusive(&v2);
-  *(_DWORD *)a1 = 0;
-  KeSetEvent((PRKEVENT)(a1 + 16), 0, 0);
+  a1->m_owner = MiniportNotOwned;
+  KeSetEvent(&a1->m_isUnowned.m_event, 0, 0);
   KLockHolder::~KLockHolder(&v2);
 }

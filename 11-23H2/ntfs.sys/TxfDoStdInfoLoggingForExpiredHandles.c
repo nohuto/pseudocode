@@ -18,7 +18,7 @@ __int64 __fastcall TxfDoStdInfoLoggingForExpiredHandles(__int64 a1, LONGLONG a2)
   char v7; // si
   char v8; // r15
   _QWORD *v9; // r12
-  _QWORD *v11; // [rsp+48h] [rbp-40h]
+  LONGLONG v11; // [rsp+48h] [rbp-40h]
   unsigned int v13; // [rsp+A0h] [rbp+18h] BYREF
   int v14; // [rsp+A8h] [rbp+20h] BYREF
 
@@ -30,9 +30,9 @@ __int64 __fastcall TxfDoStdInfoLoggingForExpiredHandles(__int64 a1, LONGLONG a2)
   v13 = 0;
   *(_QWORD *)(a1 + 392) = a2;
   NtfsAcquireSharedVcb(a1, *(_QWORD *)(a1 + 96), 0);
-  v11 = (_QWORD *)(a2 + 192);
+  v11 = a2 + 192;
   v9 = *(_QWORD **)(a2 + 192);
-  if ( v9 != v11 )
+  if ( v9 != (_QWORD *)v11 )
   {
     while ( 1 )
     {
@@ -65,7 +65,7 @@ __int64 __fastcall TxfDoStdInfoLoggingForExpiredHandles(__int64 a1, LONGLONG a2)
         v8 = 0;
       }
       v9 = (_QWORD *)*v9;
-      if ( v9 == v11 )
+      if ( v9 == (_QWORD *)v11 )
       {
         break;
       }

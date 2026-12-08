@@ -124,7 +124,9 @@ LABEL_27:
       }
       ExpressDownstreamSwitchPortDisableInterrupts(a1);
       ObfReferenceObject(*(PVOID *)(v4 + 264));
-      PciGetDriverProxyEndpoint(&DeferredRoutine, (__int64)ExpressDownstreamSwitchPortInterruptDpc);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&DeferredRoutine,
+        (__int64)ExpressDownstreamSwitchPortInterruptDpc);
       KeInitializeDpc((PRKDPC)(*(_QWORD *)(v4 + 264) + 200LL), DeferredRoutine, *(PVOID *)(v4 + 264));
       goto LABEL_36;
     }

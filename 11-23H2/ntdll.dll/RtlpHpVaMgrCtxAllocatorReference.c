@@ -12,7 +12,7 @@
 __int64 __fastcall RtlpHpVaMgrCtxAllocatorReference(__int64 a1, __int64 a2, unsigned int a3)
 {
   _RTL_SRWLOCK *v3; // rbp
-  int v7; // edi
+  unsigned int v7; // edi
   __int64 v8; // rax
   __int64 v9; // rbx
   __int16 v10; // ax

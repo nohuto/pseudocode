@@ -12,7 +12,7 @@
 
 char __fastcall KiInSwapProcesses(_QWORD *a1)
 {
-  __int64 v2; // rbx
+  _QWORD *v2; // rbx
   int v3; // edx
   unsigned __int8 CurrentIrql; // di
   _QWORD *v5; // rax
@@ -22,10 +22,10 @@ char __fastcall KiInSwapProcesses(_QWORD *a1)
 
   do
   {
-    v2 = (__int64)(a1 - 15);
+    v2 = a1 - 15;
     a1 = (_QWORD *)*a1;
-    _InterlockedXor((volatile signed __int32 *)(v2 + 264), 6u);
-    MmInSwapProcess(v2);
+    _InterlockedXor((volatile signed __int32 *)v2 + 66, 6u);
+    MmInSwapProcess((__int64)v2);
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(2uLL);
     if ( KiIrqlFlags )
@@ -34,24 +34,24 @@ char __fastcall KiInSwapProcesses(_QWORD *a1)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v3);
     }
     KiAcquireKobjectLockSafe((volatile signed __int32 *)v2);
-    v5 = (_QWORD *)(v2 + 104);
-    v6 = *(_QWORD **)(v2 + 104);
-    if ( v6 == (_QWORD *)(v2 + 104) )
+    v5 = v2 + 13;
+    v6 = (_QWORD *)v2[13];
+    if ( v6 == v2 + 13 )
     {
       v6 = 0LL;
     }
     else
     {
-      if ( (_QWORD *)v6[1] != v5 || (v7 = *(_QWORD **)(v2 + 112), (_QWORD *)*v7 != v5) )
+      if ( (_QWORD *)v6[1] != v5 || (v7 = (_QWORD *)v2[14], (_QWORD *)*v7 != v5) )
       {
         __fastfail(3u);
       }
       *v7 = v6;
       v6[1] = v7;
-      *(_QWORD *)(v2 + 112) = v2 + 104;
+      v2[14] = v2 + 13;
       *v5 = v5;
     }
-    _InterlockedXor((volatile signed __int32 *)(v2 + 264), 4u);
+    _InterlockedXor((volatile signed __int32 *)v2 + 66, 4u);
     _InterlockedAnd((volatile signed __int32 *)v2, 0xFFFFFF7F);
     if ( v6 )
     {

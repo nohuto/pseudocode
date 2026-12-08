@@ -42,11 +42,9 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
   struct _LIST_ENTRY *Blink; // rdx
   ERESOURCE_THREAD OwnerThread; // rdi
   POWNER_ENTRY OwnerTable; // rdi
-  __int64 v10; // rdx
   unsigned int j; // esi
-  POWNER_ENTRY v12; // rcx
-  struct _KTHREAD *v13; // rbp
-  __int64 v14; // rdx
+  POWNER_ENTRY v11; // rcx
+  struct _KTHREAD *v12; // rbp
   __int64 retaddr; // [rsp+48h] [rbp+0h]
 
   if ( (Resource->ReservedLowFlags & 1) != 0 )
@@ -60,7 +58,7 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v3 = 0;
     if ( _interlockedbittestandset(&ExpResourceSpinLock, 0x1Fu) )
@@ -97,7 +95,7 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
   }
   Blink->Flink = Flink;
   Flink->Blink = Blink;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     ExpResourceSpinLock = 0;
   }
@@ -123,7 +121,7 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
   }
   if ( OwnerThread )
   {
-    if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource)
+    if ( ExpResourceEnforcesOwnershipTransfer(Resource)
       && (Resource->OwnerEntry.TableSize & 2) == 0
       && (struct _KTHREAD *)OwnerThread != KeGetCurrentThread() )
     {
@@ -131,8 +129,7 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
     }
     if ( (Resource->OwnerEntry.TableSize & 1) != 0 )
     {
-      LOBYTE(v10) = 1;
-      PsBoostThreadIoEx(OwnerThread, v10, 0LL, 0LL);
+      PsBoostThreadIoEx(OwnerThread, 1, 0, 0LL);
     }
     if ( (Resource->OwnerEntry.TableSize & 4) != 0 )
     {
@@ -149,36 +146,35 @@ LABEL_26:
   {
     for ( j = 1; ; ++j )
     {
-      v12 = Resource->OwnerTable;
-      if ( j >= v12->TableSize )
+      v11 = Resource->OwnerTable;
+      if ( j >= v11->TableSize )
       {
         break;
       }
-      v13 = (struct _KTHREAD *)ExpOwnerEntryToThread(++OwnerTable);
-      if ( v13 )
+      v12 = (struct _KTHREAD *)ExpOwnerEntryToThread(++OwnerTable);
+      if ( v12 )
       {
-        if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource)
+        if ( ExpResourceEnforcesOwnershipTransfer(Resource)
           && (OwnerTable->TableSize & 2) == 0
-          && v13 != KeGetCurrentThread() )
+          && v12 != KeGetCurrentThread() )
         {
-          KeBugCheckEx(0x16Eu, (ULONG_PTR)Resource, (ULONG_PTR)KeGetCurrentThread(), (ULONG_PTR)v13, 2uLL);
+          KeBugCheckEx(0x16Eu, (ULONG_PTR)Resource, (ULONG_PTR)KeGetCurrentThread(), (ULONG_PTR)v12, 2uLL);
         }
         if ( (OwnerTable->TableSize & 1) != 0 )
         {
-          LOBYTE(v14) = 1;
-          PsBoostThreadIoEx(v13, v14, 0LL, 0LL);
+          PsBoostThreadIoEx((__int64)v12, 1, 0, 0LL);
         }
         if ( (OwnerTable->TableSize & 4) != 0 )
         {
-          PsBoostThreadIoQoS((__int64)v13, 1);
+          PsBoostThreadIoQoS((__int64)v12, 1);
         }
         if ( (OwnerTable->TableSize & 2) != 0 )
         {
-          ObDereferenceObjectDeferDeleteWithTag(v13, 'tlfD');
+          ObDereferenceObjectDeferDeleteWithTag(v12, 'tlfD');
         }
       }
     }
-    ExFreePoolWithTag(v12, 0);
+    ExFreePoolWithTag(v11, 0);
   }
   return 0;
 }

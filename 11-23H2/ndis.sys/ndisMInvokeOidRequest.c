@@ -37,7 +37,7 @@ NDIS_STATUS __fastcall ndisMInvokeOidRequest(struct _NDIS_MINIPORT_BLOCK *a1, st
   int (__fastcall *OidRequestHandler)(void *, _NDIS_OID_REQUEST *); // rbx
   struct NDISWATCHDOG__ *v15; // rsi
   UCHAR Type; // al
-  _NDIS_MINIPORT_BLOCK *BaseMiniport; // rcx
+  struct _NDIS_MINIPORT_BLOCK *BaseMiniport; // rcx
   int v18; // edx
   _DEVICE_OBJECT *PhysicalDeviceObject; // rcx
   BOOLEAN v20; // al
@@ -84,7 +84,7 @@ NDIS_STATUS __fastcall ndisMInvokeOidRequest(struct _NDIS_MINIPORT_BLOCK *a1, st
     if ( !ndisOidNeedArmWatchDog(a2, a1) || m_ptr == (NDISWATCHDOG__ *)-1LL )
     {
 LABEL_16:
-      ndisAzTelemetryOidDelivered<_NDIS_MINIPORT_BLOCK>((__int64)a1, (__int64)v10);
+      ndisAzTelemetryOidDelivered<_NDIS_MINIPORT_BLOCK>(a1, (__int64)v10);
       v24 = a1->DriverHandle;
       v25 = v24->UnhookedCharacteristics.__ptr_.__value_;
       if ( !v25 || v25->OidRequestHandler == v24->MiniportDriverCharacteristics.OidRequestHandler )
@@ -201,7 +201,7 @@ LABEL_26:
     }
     else if ( Type == 5 )
     {
-      BaseMiniport = *(_NDIS_MINIPORT_BLOCK **)&a1->Reserved4.Length;
+      BaseMiniport = *(struct _NDIS_MINIPORT_BLOCK **)&a1->Reserved4.Length;
     }
     else
     {

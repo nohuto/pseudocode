@@ -40,7 +40,7 @@ void __fastcall StartupRegKeyNotification::CheckForRemovedStartupApp(StartupRegK
   BYTE Data[4]; // [rsp+70h] [rbp-1h] BYREF
   DWORD cbData; // [rsp+74h] [rbp+3h] BYREF
   __int128 v20; // [rsp+78h] [rbp+7h] BYREF
-  _QWORD v21[3]; // [rsp+88h] [rbp+17h] BYREF
+  LPWSTR v21[3]; // [rsp+88h] [rbp+17h] BYREF
   LPWSTR lpValueName[2]; // [rsp+A0h] [rbp+2Fh] BYREF
   unsigned __int64 v23; // [rsp+B0h] [rbp+3Fh]
   unsigned __int64 v24; // [rsp+B8h] [rbp+47h]

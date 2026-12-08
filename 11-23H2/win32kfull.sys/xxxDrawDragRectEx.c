@@ -43,15 +43,15 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, RECT *lprcSrc2, int a
   unsigned int v9; // r13d
   char v10; // r11
   __int64 v11; // rcx
-  struct tagRECT *v12; // rbx
-  BOOL v13; // edi
+  RECT *v12; // rbx
+  _BOOL8 v13; // rdi
   char v14; // dl
   char v15; // r8
   const char *v16; // r9
   int v17; // eax
   int v18; // eax
   int v19; // eax
-  struct tagRECT v20; // xmm0
+  RECT v20; // xmm0
   __int64 *v21; // r14
   __int64 v22; // rax
   __int64 v23; // rbx
@@ -165,7 +165,7 @@ LABEL_12:
     {
       v12 = a4;
     }
-    v13 = 0;
+    LODWORD(v13) = 0;
     *(_QWORD *)&rcDst.left = v12;
     v97 = *v12;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -204,9 +204,9 @@ LABEL_12:
         v97.bottom,
         v97.right - v97.left,
         v97.bottom - v97.top);
-      v12 = *(struct tagRECT **)&rcDst.left;
+      v12 = *(RECT **)&rcDst.left;
       v10 = 0;
-      v13 = v84;
+      LODWORD(v13) = v84;
     }
     if ( v8 >= 0 && v9 == 3 )
     {
@@ -216,7 +216,7 @@ LABEL_12:
       {
         v18 = *(_DWORD *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 40LL) + 288LL) & 0xF;
         v13 = v18 != 2;
-        v84 = v13;
+        v84 = v18 != 2;
         if ( lprcSrc2 )
         {
           if ( v18 != 2 || (v19 = *((_DWORD *)a1 + 50), v84 = v13, (v19 & 0x20) == 0) )
@@ -334,7 +334,7 @@ LABEL_12:
         v38 = rcDst.left;
         bottom = v96.bottom;
       }
-      xxxSetWindowPos((struct tagWND *)*v21, v38, bottom - v96.top, 532);
+      xxxSetWindowPos((struct tagWND *)*v21, 0LL, v88, v96.top, v38, bottom - v96.top, 532);
       LOBYTE(v47) = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                  && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
                  && WPP_GLOBAL_Control->Level >= 5u;

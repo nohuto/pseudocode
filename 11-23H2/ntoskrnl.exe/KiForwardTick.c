@@ -39,7 +39,7 @@ __int16 __fastcall KiForwardTick(__int64 a1, unsigned int a2, int a3, char a4, _
   int v24; // edx
   int *v25; // rdi
   _WORD *v26; // r15
-  int IsEmptyAffinity; // eax
+  signed int IsEmptyAffinity; // eax
   int v28; // ecx
   __int64 v29; // rcx
   __int64 v30; // rcx
@@ -185,7 +185,10 @@ LABEL_23:
     v6 = a1;
 LABEL_43:
     v26 = 0LL;
-    LOWORD(IsEmptyAffinity) = KiCopyAffinityEx(a5, *(_WORD *)(a5 + 2), (unsigned __int16 *)KeActiveProcessors);
+    LOWORD(IsEmptyAffinity) = KiCopyAffinityEx(
+                                (_KSTATIC_AFFINITY_BLOCK *)a5,
+                                *(_WORD *)(a5 + 2),
+                                (unsigned __int16 *)KeActiveProcessors);
     v25 = (int *)(v6 + 36);
     goto LABEL_30;
   }

@@ -43,7 +43,7 @@ __int64 __fastcall CTSimpleArray<CCommandFolder::CExplorerCommandInfo,4294967294
     CTSimpleArray<CCommandFolder::CExplorerCommandInfo,4294967294,CTPolicyCoTaskMem<CCommandFolder::CExplorerCommandInfo>,CSimpleArrayStandardCompareHelper<CCommandFolder::CExplorerCommandInfo>,CSimpleArrayStandardMergeHelper<CCommandFolder::CExplorerCommandInfo>>::_InternalSetAtIndex<CCommandFolder::CExplorerCommandInfo const &>(
       a1,
       a3,
-      a2);
+      (struct _GUID *)a2);
   }
   return (unsigned int)v3;
 }

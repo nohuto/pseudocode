@@ -27,12 +27,12 @@ __int64 __fastcall CTransitionVisualController::CreateDesktopSnapshotComponent(
         __int64 *a5)
 {
   CAnimatedTransitionVisual *v8; // rsi
-  int v9; // edx
-  int v10; // eax
-  int v11; // eax
-  int v12; // ecx
-  int v13; // eax
-  int v14; // eax
+  LONG v9; // edx
+  LONG v10; // eax
+  LONG v11; // eax
+  LONG v12; // ecx
+  LONG v13; // eax
+  LONG v14; // eax
   __int64 v15; // rbx
   int v16; // eax
   __int64 v17; // r14
@@ -49,8 +49,8 @@ __int64 __fastcall CTransitionVisualController::CreateDesktopSnapshotComponent(
   unsigned __int64 v29; // [rsp+38h] [rbp-18h] BYREF
   unsigned __int64 v30; // [rsp+40h] [rbp-10h] BYREF
   __int64 v31; // [rsp+48h] [rbp-8h]
-  int v32; // [rsp+98h] [rbp+48h]
-  int v33; // [rsp+A0h] [rbp+50h]
+  LONG v32; // [rsp+98h] [rbp+48h]
+  LONG v33; // [rsp+A0h] [rbp+50h]
 
   v8 = 0LL;
   v28 = 0LL;

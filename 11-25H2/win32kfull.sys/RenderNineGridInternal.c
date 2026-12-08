@@ -11,7 +11,7 @@
  */
 
 unsigned __int64 __fastcall RenderNineGridInternal(
-        __int64 a1,
+        SURFOBJ *a1,
         __int64 a2,
         __int64 *a3,
         __int64 *a4,
@@ -28,12 +28,12 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   unsigned __int64 v14; // rbx
   unsigned __int64 result; // rax
   int v16; // edi
-  unsigned __int64 v17; // r10
+  char *pvBits; // r10
   signed int v18; // esi
   unsigned __int64 v19; // rcx
   unsigned __int64 v20; // r13
   int v21; // r11d
-  int v22; // eax
+  LONG lDelta; // eax
   int v23; // r12d
   int v24; // eax
   __int64 v25; // rdx
@@ -76,7 +76,7 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   int v62; // edx
   int v63; // r14d
   int v64; // edi
-  __int64 v65; // r11
+  char *v65; // r11
   __int64 v66; // r15
   int v67; // esi
   int v68; // eax
@@ -86,10 +86,10 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   unsigned __int64 v72; // rsi
   unsigned __int64 v73; // rcx
   unsigned int v74; // r14d
-  __int64 v75; // rdi
+  char *v75; // rdi
   __int64 v76; // r15
   int v77; // r8d
-  void *v78; // rcx
+  char *v78; // rcx
   char *v79; // rdx
   char *v80; // r9
   int v81; // r10d
@@ -105,18 +105,18 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   __int64 v91; // rbx
   int v92; // eax
   int v93; // r12d
-  __int64 v94; // rbx
+  char *v94; // rbx
   __int64 v95; // r14
   int v96; // r15d
   int v97; // r8d
   __int64 v98; // rdi
-  const void *v99; // rdx
+  char *v99; // rdx
   char *v100; // rcx
   char *v101; // r9
   int v102; // eax
   __int64 v103; // rdi
   int v104; // ebx
-  __int64 v105; // r12
+  char *v105; // r12
   int v106; // edx
   __int64 v107; // rax
   int v108; // r15d
@@ -125,10 +125,10 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   int v111; // ecx
   int v112; // edi
   int v113; // r15d
-  unsigned __int64 v114; // rsi
+  char *v114; // rsi
   int v115; // ebx
   __int64 v116; // r14
-  const void *v117; // rdx
+  char *v117; // rdx
   char *v118; // rcx
   char *v119; // r9
   int v120; // r9d
@@ -144,9 +144,9 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   unsigned __int64 v130; // kr18_8
   __int64 v131; // r11
   __int64 v132; // r10
-  __int64 v133; // rcx
+  char *pvScan0; // rcx
   unsigned int *v134; // rdx
-  unsigned int *v135; // r8
+  char *v135; // r8
   __int64 v136; // r9
   unsigned int v137; // ecx
   unsigned int v138; // [rsp+38h] [rbp-D0h]
@@ -159,25 +159,25 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   signed int v145; // [rsp+50h] [rbp-B8h]
   int v146; // [rsp+50h] [rbp-B8h]
   int v147; // [rsp+50h] [rbp-B8h]
-  unsigned __int64 v148; // [rsp+58h] [rbp-B0h]
+  char *v148; // [rsp+58h] [rbp-B0h]
   unsigned __int64 v149; // [rsp+60h] [rbp-A8h]
   int v150; // [rsp+60h] [rbp-A8h]
-  __int64 i; // [rsp+60h] [rbp-A8h]
+  char *i; // [rsp+60h] [rbp-A8h]
   int v152; // [rsp+68h] [rbp-A0h]
   unsigned int v153; // [rsp+68h] [rbp-A0h]
   int v154; // [rsp+70h] [rbp-98h]
   unsigned __int64 v155; // [rsp+78h] [rbp-90h]
-  int v156; // [rsp+80h] [rbp-88h]
-  __int64 v157; // [rsp+88h] [rbp-80h]
+  LONG v156; // [rsp+80h] [rbp-88h]
+  char *v157; // [rsp+88h] [rbp-80h]
   __int64 v158; // [rsp+90h] [rbp-78h]
   int v159; // [rsp+98h] [rbp-70h]
-  int v160; // [rsp+A0h] [rbp-68h]
+  LONG v160; // [rsp+A0h] [rbp-68h]
   int v161; // [rsp+A8h] [rbp-60h] BYREF
   signed int v162; // [rsp+ACh] [rbp-5Ch]
-  __int64 v163; // [rsp+B0h] [rbp-58h]
+  char *v163; // [rsp+B0h] [rbp-58h]
   int v164; // [rsp+B8h] [rbp-50h]
   int v165; // [rsp+BCh] [rbp-4Ch]
-  int v166; // [rsp+C0h] [rbp-48h]
+  LONG v166; // [rsp+C0h] [rbp-48h]
   __int64 v167; // [rsp+C8h] [rbp-40h]
   int v168; // [rsp+D0h] [rbp-38h]
   signed int v169; // [rsp+D4h] [rbp-34h]
@@ -204,8 +204,8 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   unsigned __int64 v190; // [rsp+164h] [rbp+5Ch]
   int v191; // [rsp+174h] [rbp+6Ch]
   int v192; // [rsp+178h] [rbp+70h]
-  int v193; // [rsp+17Ch] [rbp+74h]
-  unsigned __int64 v194; // [rsp+180h] [rbp+78h]
+  LONG cx; // [rsp+17Ch] [rbp+74h]
+  char *v194; // [rsp+180h] [rbp+78h]
   unsigned __int64 v195; // [rsp+188h] [rbp+80h]
   unsigned __int64 v196; // [rsp+190h] [rbp+88h]
   unsigned __int64 v197; // [rsp+198h] [rbp+90h]
@@ -236,30 +236,30 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   }
   memset_0(&v161, 0, 0xF8uLL);
   v16 = v10 - v11;
-  v17 = *(_QWORD *)(a1 + 48);
+  pvBits = (char *)a1->pvBits;
   v18 = v8 - v11;
   LODWORD(v155) = v155 - v14;
   v19 = *(_QWORD *)(a2 + 48);
-  v20 = v17 + *(unsigned int *)(a1 + 40);
+  v20 = (unsigned __int64)&pvBits[a1->cjBits];
   v21 = *(_DWORD *)(a2 + 32);
   v197 = v19 + *(unsigned int *)(a2 + 40);
-  v193 = *(_DWORD *)(a1 + 32);
-  v22 = *(_DWORD *)(a1 + 64);
+  cx = a1->sizlBitmap.cx;
+  lDelta = a1->lDelta;
   v196 = v19;
-  v148 = v17;
-  v204 = v22 / 4;
-  v23 = v22 / 4;
-  v164 = v22 / 4;
+  v148 = pvBits;
+  v204 = lDelta / 4;
+  v23 = lDelta / 4;
+  v164 = lDelta / 4;
   v24 = *(_DWORD *)(a2 + 64);
   v142 = v141 - v14;
-  v194 = v17;
+  v194 = pvBits;
   v195 = v20;
   v205 = v24 / 4;
   v168 = v24 / 4;
   v154 = v16;
   v161 = v16;
   v162 = v18;
-  v157 = *(_QWORD *)(a1 + 56) + 4 * (v204 * (v159 - v142 - 1) - (__int64)v16);
+  v157 = (char *)a1->pvScan0 + 4 * (v204 * (v159 - v142 - 1) - (__int64)v16);
   v25 = *a5;
   v26 = a5[1];
   v27 = a5[2] - v25;
@@ -271,7 +271,7 @@ unsigned __int64 __fastcall RenderNineGridInternal(
     v82 = v23;
     v92 = v23 * (v159 - 1);
     v93 = v142;
-    v94 = v157 + 4 * (v82 * v142 - (__int64)v92);
+    v94 = &v157[4 * (v82 * v142 - (__int64)v92)];
     result = v155;
     v95 = v158 + 4 * (v205 * v142 - v28);
     v96 = a5[3] - v26;
@@ -291,8 +291,8 @@ unsigned __int64 __fastcall RenderNineGridInternal(
       v98 = 4LL * v16;
       while ( 1 )
       {
-        v99 = (const void *)(v98 + v95);
-        v100 = (char *)(v98 + v94);
+        v99 = (char *)(v98 + v95);
+        v100 = &v94[v98];
         if ( v97 <= 0 )
         {
           break;
@@ -302,12 +302,12 @@ unsigned __int64 __fastcall RenderNineGridInternal(
         {
           goto LABEL_65;
         }
-        result = (unsigned __int64)v99 + v97;
-        if ( result <= (unsigned __int64)v99 || (unsigned __int64)v101 > v20 || v17 > (unsigned __int64)v100 )
+        result = (unsigned __int64)&v99[v97];
+        if ( result <= (unsigned __int64)v99 || (unsigned __int64)v101 > v20 || pvBits > v100 )
         {
           goto LABEL_65;
         }
-        if ( (result > v20 || v17 > (unsigned __int64)v99) && (result > v197 || v196 > (unsigned __int64)v99) )
+        if ( (result > v20 || pvBits > v99) && (result > v197 || v196 > (unsigned __int64)v99) )
         {
           goto LABEL_65;
         }
@@ -315,9 +315,9 @@ unsigned __int64 __fastcall RenderNineGridInternal(
         v82 = v204;
         ++v93;
         result = v205;
-        v17 = v148;
+        pvBits = v148;
         v97 = v207;
-        v94 += 4LL * v204;
+        v94 += 4 * v204;
         v95 += 4LL * v205;
         if ( v93 >= v96 )
         {
@@ -381,7 +381,7 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   if ( !v32 && v33 )
   {
     DNG_InitStretch((__int64)v183, v33, v29, v16, v35);
-    v17 = v194;
+    pvBits = v194;
     v34 = v186;
     v31 = v175;
     v16 = v161;
@@ -443,7 +443,7 @@ unsigned __int64 __fastcall RenderNineGridInternal(
           --v42;
         }
         while ( v42 );
-        v17 = v148;
+        pvBits = v148;
       }
     }
     else
@@ -474,7 +474,7 @@ unsigned __int64 __fastcall RenderNineGridInternal(
   if ( !v41 && v138 )
   {
     DNG_InitStretch((__int64)v184, v138, v31, v47, v48);
-    v17 = v194;
+    pvBits = v194;
     v20 = v195;
     v23 = v164;
     v148 = v194;
@@ -531,7 +531,7 @@ unsigned __int64 __fastcall RenderNineGridInternal(
       v199 = 0LL;
       DNG_InitStretch((__int64)&v198, v55, v50, v159 - v58, v159 - v57);
       DNG_StretchCol(&v161, &v198);
-      v17 = v194;
+      pvBits = v194;
       v59 = v161;
       v20 = v195;
       v23 = v164;
@@ -543,7 +543,7 @@ unsigned __int64 __fastcall RenderNineGridInternal(
     goto LABEL_35;
   }
   v102 = v50 - v57 - v55 + v159 - 1;
-  v163 = v157 - 4LL * v204 * v102;
+  v163 = &v157[-4 * v204 * v102];
   v167 = v158 - 4LL * v205 * v102;
   if ( v57 >= v58 )
   {
@@ -555,12 +555,12 @@ LABEL_35:
   do
   {
     DNG_DrawRow((__int64)&v161);
-    v163 += 4LL * v204;
+    v163 += 4 * v204;
     v167 += 4LL * v205;
     --v103;
   }
   while ( v103 );
-  v17 = v194;
+  pvBits = v194;
   v59 = v161;
   v20 = v195;
   v23 = v164;
@@ -582,7 +582,7 @@ LABEL_36:
       result = v155;
       if ( (int)v155 > v144 )
       {
-        v65 = v157 - 4LL * v204 * v62;
+        v65 = &v157[-4 * v204 * v62];
         v66 = v158 - 4LL * v205 * v62;
         v67 = v142;
         if ( (int)v153 > v142 )
@@ -592,7 +592,7 @@ LABEL_36:
         if ( v187 )
         {
           v104 = v139;
-          v105 = v65 + 4 * ((int)(v204 * (v67 - v153)) - (__int64)(v204 * (v64 - 1)));
+          v105 = &v65[4 * ((int)(v204 * (v67 - v153)) - (__int64)(v204 * (v64 - 1)))];
           v163 = v105;
           v106 = (int)(v67 - v153) % v63;
           v107 = v66 + 4 * (v168 * v106 - (__int64)(v205 * (v63 - 1)));
@@ -641,13 +641,13 @@ LABEL_36:
                 v108 = v63;
                 v128 = v167 - 4LL * v205 * v63;
               }
-              v105 = v126 + v163;
+              v105 = &v163[v126];
               v167 = 4LL * v205 + v128;
               v163 += v126;
               --v127;
             }
             while ( v127 );
-            v17 = v194;
+            pvBits = v194;
             v20 = v195;
             v59 = v161;
             v104 = v139;
@@ -656,7 +656,7 @@ LABEL_36:
           }
           v113 = v109;
           result = 4LL * v204 * v63;
-          v114 = v105 - result;
+          v114 = &v105[-result];
           if ( v104 < v109 )
           {
             v113 = v104;
@@ -668,8 +668,8 @@ LABEL_36:
             v116 = 4LL * v59;
             do
             {
-              v117 = (const void *)(v116 + v114);
-              v118 = (char *)(v116 + v105);
+              v117 = &v114[v116];
+              v118 = &v105[v116];
               if ( v115 <= 0 )
               {
                 break;
@@ -679,18 +679,18 @@ LABEL_36:
               {
                 break;
               }
-              result = (unsigned __int64)v117 + v115;
-              if ( result <= (unsigned __int64)v117 || (unsigned __int64)v119 > v20 || v17 > (unsigned __int64)v118 )
+              result = (unsigned __int64)&v117[v115];
+              if ( result <= (unsigned __int64)v117 || (unsigned __int64)v119 > v20 || pvBits > v118 )
               {
                 break;
               }
-              if ( (result > v20 || v17 > (unsigned __int64)v117) && (result > v197 || v196 > (unsigned __int64)v117) )
+              if ( (result > v20 || pvBits > v117) && (result > v197 || v196 > (unsigned __int64)v117) )
               {
                 break;
               }
               memmove(v118, v117, v115);
               ++v112;
-              v17 = v148;
+              pvBits = v148;
               result = 4LL * v204;
               v105 += result;
               v114 += result;
@@ -737,10 +737,10 @@ LABEL_36:
             LODWORD(v73) = v150 + v147 * HIDWORD(v70) + v73;
           }
           v74 = 0;
-          v75 = v65 - 4LL * v23 * v147;
+          v75 = &v65[-4 * v23 * v147];
           result = 4LL * v168 * (int)v73;
           v76 = v66 - result;
-          for ( i = v65 - 4LL * v23 * v140; v75 != i; v75 -= 4LL * v23 )
+          for ( i = &v65[-4 * v23 * v140]; v75 != i; v75 -= 4 * v23 )
           {
             if ( v30 )
             {
@@ -756,23 +756,23 @@ LABEL_36:
             {
               v77 = 4 * v166;
               result = v59 + (__int64)v23;
-              v78 = (void *)(v75 + 4LL * v59);
-              v79 = (char *)(v75 + 4 * result);
+              v78 = &v75[4 * v59];
+              v79 = &v75[4 * result];
               if ( 4 * v166 <= 0 )
               {
                 break;
               }
-              result = (unsigned __int64)v78 + v77;
+              result = (unsigned __int64)&v78[v77];
               if ( result <= (unsigned __int64)v78 )
               {
                 break;
               }
               v80 = &v79[v77];
-              if ( v80 <= v79 || result > v20 || v17 > (unsigned __int64)v78 )
+              if ( v80 <= v79 || result > v20 || pvBits > v78 )
               {
                 break;
               }
-              if ( ((unsigned __int64)v80 > v20 || v17 > (unsigned __int64)v79)
+              if ( ((unsigned __int64)v80 > v20 || pvBits > v79)
                 && ((unsigned __int64)v80 > v197 || v196 > (unsigned __int64)v79) )
               {
                 break;
@@ -785,7 +785,7 @@ LABEL_36:
             {
               v76 -= 4LL * v168 * v30;
             }
-            v17 = v148;
+            pvBits = v148;
             LODWORD(v72) = v72 + v200;
             v59 = v154;
             result = -(__int64)v23;
@@ -809,16 +809,16 @@ LABEL_65:
   }
   v82 = v204;
   v87 = v206 - v60[3];
-  v163 = v157 - 4LL * v204 * (v159 - v144);
+  v163 = &v157[-4 * v204 * (v159 - v144)];
   result = 4LL * v205 * v87;
   v88 = v158 - result;
   v167 = v158 - result;
   if ( v153 == v144 )
   {
     v89 = v153 - v61 - 1;
-    v90 = v157 - 4LL * v204 * (v159 - v144) - 4LL * v204 * v89;
+    v90 = (__int64)&v157[-4 * v204 * (v159 - v144) + -4 * v204 * v89];
     result = 4LL * v205 * v89;
-    v163 = v90;
+    v163 = (char *)v90;
     v167 = v88 - result;
     if ( v61 >= v81 )
     {
@@ -828,7 +828,7 @@ LABEL_65:
     do
     {
       result = DNG_DrawRow((__int64)&v161);
-      v163 += 4LL * v204;
+      v163 += 4 * v204;
       v167 += 4LL * v205;
       --v91;
     }
@@ -876,25 +876,26 @@ LABEL_65:
 LABEL_66:
   v83 = 0LL;
 LABEL_67:
-  if ( a8 && v160 <= *(_DWORD *)(a1 + 36) && v156 <= *(_DWORD *)(a1 + 32) && v160 > 0 )
+  if ( a8 && v160 <= a1->sizlBitmap.cy && v156 <= a1->sizlBitmap.cx && v160 > 0 )
   {
     v131 = (unsigned int)v160;
     result = (unsigned int)(v156 / 2);
     v132 = 4LL * v82;
     do
     {
-      v133 = *(_QWORD *)(a1 + 56);
-      v134 = (unsigned int *)(v133 + v83);
-      v135 = (unsigned int *)(v83 + 4LL * v156 + v133 - 4);
+      pvScan0 = (char *)a1->pvScan0;
+      v134 = (unsigned int *)&pvScan0[v83];
+      v135 = &pvScan0[4 * v156 - 4 + v83];
       if ( v156 / 2 > 0 )
       {
         v136 = (unsigned int)(v156 / 2);
         do
         {
           v137 = *v134++;
-          result = *v135--;
+          result = *(unsigned int *)v135;
+          v135 -= 4;
           *(v134 - 1) = result;
-          v135[1] = v137;
+          *((_DWORD *)v135 + 1) = v137;
           --v136;
         }
         while ( v136 );

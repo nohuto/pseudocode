@@ -30,7 +30,7 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
   int v7; // r13d
   const struct EndpointInfo *v8; // r15
   unsigned int v9; // r12d
-  _UNKNOWN **v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   int v11; // ebx
   __int64 v12; // rbx
   __int64 v13; // rdx
@@ -177,22 +177,22 @@ LABEL_23:
         }
       }
     }
-    v10 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v10 = WPP_GLOBAL_Control;
     goto LABEL_34;
   }
-  v10 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v10 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Eu, (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids, a6);
-    v10 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Eu, (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids, a6);
+    v10 = WPP_GLOBAL_Control;
   }
   v11 = -2005139334;
 LABEL_34:
-  if ( v10 != &WPP_GLOBAL_Control && (*((_DWORD *)v10 + 7) & 0x100) != 0 && *((_BYTE *)v10 + 25) >= 4u )
+  if ( v10 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v10->Flags[0] & 0x100) != 0 && v10->Level >= 4u )
   {
-    WPP_SF_d((__int64)v10[2], 0x1Fu, (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids, v11);
+    WPP_SF_d(v10->Logger, 0x1Fu, (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids, v11);
   }
   ATL::CAtlArray<EndpointInfo *,ATL::CElementTraits<EndpointInfo *>>::~CAtlArray<EndpointInfo *,ATL::CElementTraits<EndpointInfo *>>((void **)&v30);
   EndpointInfo::~EndpointInfo((EndpointInfo *)v36);

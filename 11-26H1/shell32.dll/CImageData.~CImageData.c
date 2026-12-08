@@ -49,7 +49,7 @@ void __fastcall CImageData::~CImageData(CImageData *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 22);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 22);
   CGraphicsInit::~CGraphicsInit((CImageData *)((char *)this + 56));
   *((_QWORD *)this + 4) = &CEncoderInfo::`vftable';
   LocalFree(*((HLOCAL *)this + 6));

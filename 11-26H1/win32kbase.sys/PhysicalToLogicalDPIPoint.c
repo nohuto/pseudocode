@@ -10,18 +10,18 @@
  *     CaptureAndValidateUserModeDpiAwarenessContext
  */
 
-__int64 __fastcall PhysicalToLogicalDPIPoint(__int64 a1, __int64 *a2, unsigned int a3, __int64 *a4)
+__int64 __fastcall PhysicalToLogicalDPIPoint(__int64 a1, struct tagPOINT *a2, unsigned int a3, __int64 *a4)
 {
   unsigned int v5; // edi
   __int64 *CurrentThreadWin32Thread; // rax
   __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // rbx
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // rbx
   __int64 CurrentProcessWin32Process; // rax
-  int (*v13)(void); // rax
-  __int64 v14; // rcx
+  int (*v14)(void); // rax
   __int64 v15; // rax
-  __int64 v16; // rbx
+  struct tagPOINT v16; // rbx
   __int64 v17; // rax
   unsigned __int16 v18; // di
   int v19; // r10d
@@ -58,20 +58,20 @@ __int64 __fastcall PhysicalToLogicalDPIPoint(__int64 a1, __int64 *a2, unsigned i
     CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(a1, a2);
     if ( CurrentThreadWin32Thread )
     {
-      v11 = *CurrentThreadWin32Thread;
+      v12 = *CurrentThreadWin32Thread;
       if ( *CurrentThreadWin32Thread )
       {
-        if ( *(_QWORD *)(v11 + 400) )
+        if ( *(_QWORD *)(v12 + 400) )
         {
-          CaptureAndValidateUserModeDpiAwarenessContext(*CurrentThreadWin32Thread, v9, v10);
+          CaptureAndValidateUserModeDpiAwarenessContext(*CurrentThreadWin32Thread, v9, v11);
         }
-        if ( *(_DWORD *)(v11 + 392) )
+        if ( *(_DWORD *)(v12 + 392) )
         {
-          v5 = *(_DWORD *)(v11 + 392);
+          v5 = *(_DWORD *)(v12 + 392);
         }
         else
         {
-          CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(a1);
+          CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v10);
           if ( CurrentProcessWin32Process && *(_QWORD *)CurrentProcessWin32Process )
           {
             v5 = *(_DWORD *)(CurrentProcessWin32Process + 268);
@@ -81,10 +81,10 @@ __int64 __fastcall PhysicalToLogicalDPIPoint(__int64 a1, __int64 *a2, unsigned i
     }
   }
   if ( (v5 & 0xF) == 2
-    || (v13 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1) + 48) + 3464LL)) == 0LL
-    || v13() < 0 )
+    || (v14 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 3464LL)) == 0LL
+    || v14() < 0 )
   {
-    *(_QWORD *)a1 = *a2;
+    *(struct tagPOINT *)a1 = *a2;
     return 0LL;
   }
   else
@@ -98,10 +98,10 @@ __int64 __fastcall PhysicalToLogicalDPIPoint(__int64 a1, __int64 *a2, unsigned i
       }
     }
     v16 = *a2;
-    v15 = *(_QWORD *)(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v14) + 48) + 3472LL);
+    v15 = *(_QWORD *)(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 3472LL);
     if ( v15 )
     {
-      v15 = ((__int64 (__fastcall *)(__int64, __int64, __int64))v15)(v16, 2LL, 18LL);
+      v15 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))v15)(v16, 2LL, 18LL);
     }
     if ( a4 )
     {
@@ -202,11 +202,11 @@ LABEL_18:
     {
       v33 = *(unsigned __int16 *)(v17 + 60);
     }
-    v36 = ((*(_DWORD *)a2 - (int)v20) >> 31) & 0xFFFFFFFE;
-    v37 = v20 - *(_DWORD *)a2;
+    v36 = ((a2->x - (int)v20) >> 31) & 0xFFFFFFFE;
+    v37 = v20 - a2->x;
     if ( v37 < 0 )
     {
-      v37 = *(_DWORD *)a2 - v20;
+      v37 = a2->x - v20;
     }
     if ( v33 && (v38 = (__int64)(((unsigned __int64)v33 >> 1) + v37 * (unsigned __int64)v18) / v33, v38 <= 0x7FFFFFFF) )
     {
@@ -224,11 +224,11 @@ LABEL_18:
       }
     }
     *(_DWORD *)a1 = v44 + v38;
-    v39 = ((*((_DWORD *)a2 + 1) - DWORD1(v20)) >> 31) & 0xFFFFFFFE;
-    v40 = DWORD1(v20) - *((_DWORD *)a2 + 1);
+    v39 = ((a2->y - DWORD1(v20)) >> 31) & 0xFFFFFFFE;
+    v40 = DWORD1(v20) - a2->y;
     if ( v40 < 0 )
     {
-      v40 = *((_DWORD *)a2 + 1) - DWORD1(v20);
+      v40 = a2->y - DWORD1(v20);
     }
     if ( v33 && (v41 = (__int64)(((unsigned __int64)v33 >> 1) + v40 * (unsigned __int64)v18) / v33, v41 <= 0x7FFFFFFF) )
     {

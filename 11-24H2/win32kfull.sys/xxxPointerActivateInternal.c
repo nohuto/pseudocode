@@ -50,7 +50,7 @@ void __fastcall xxxPointerActivateInternal(
   __int64 v22; // rdx
   __int64 v23; // rax
   __int64 v24[2]; // [rsp+40h] [rbp-30h] BYREF
-  ULONG_PTR v25[2]; // [rsp+50h] [rbp-20h] BYREF
+  RECT v25; // [rsp+50h] [rbp-20h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+60h] [rbp-10h] BYREF
   struct tagPOINT v28; // [rsp+C8h] [rbp+58h] BYREF
 
@@ -84,10 +84,7 @@ LABEL_3:
                 && (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)v24[0] + 16LL) + 40LL) + 288LL) & 0xF) != 2
                 && *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v24[0] + 16LL) + 216LL) )
               {
-                PhysicalToLogicalInPlacePointWithParent(
-                  *(const struct tagWND **)(*(_QWORD *)v24[0] + 16LL),
-                  (int *)&v28,
-                  0LL);
+                PhysicalToLogicalInPlacePointWithParent(*(const struct tagWND **)(*(_QWORD *)v24[0] + 16LL), &v28, 0LL);
               }
             }
             else
@@ -95,9 +92,9 @@ LABEL_3:
               PhysicalToLogicalDPIPointWithHitTest(&v28, &v28, 0LL, v16);
             }
             v21 = LOWORD(v28.x) | (LOWORD(v28.y) << 16);
-            Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v25, *(_QWORD *)(v9 + 128));
+            Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&v25, *(_QWORD *)(v9 + 128));
             xxxMNDismissIfOffMenu(*(_QWORD *)(v9 + 128), v21);
-            Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v25, v22);
+            Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&v25, v22);
             SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v24);
             v6 = a2;
           }

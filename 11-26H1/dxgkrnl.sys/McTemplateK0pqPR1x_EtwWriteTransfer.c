@@ -20,21 +20,21 @@ NTSTATUS McTemplateK0pqPR1x_EtwWriteTransfer(__int64 a1, __int64 a2, __int64 a3,
   va_list v12; // [rsp+80h] [rbp+1Fh]
   __int64 v13; // [rsp+88h] [rbp+27h]
   __int64 v14; // [rsp+C8h] [rbp+67h] BYREF
-  va_list va; // [rsp+C8h] [rbp+67h]
-  __int64 v16; // [rsp+D0h] [rbp+6Fh]
-  __int64 v17; // [rsp+D8h] [rbp+77h]
+  __int64 v15; // [rsp+D0h] [rbp+6Fh]
+  __int64 v16; // [rsp+D8h] [rbp+77h]
   va_list va1; // [rsp+E0h] [rbp+7Fh] BYREF
+  va_list va; // [rsp+C8h] [rbp+67h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v14 = va_arg(va1, _QWORD);
+  v15 = va_arg(va1, _QWORD);
   v16 = va_arg(va1, _QWORD);
-  v17 = va_arg(va1, _QWORD);
   v4 = 1;
   va_copy(v6, va);
   v7 = 8LL;
   v8 = &v4;
-  v10 = v17;
+  v10 = v16;
   va_copy(v12, va1);
   v9 = 4LL;
   v11 = 8LL;

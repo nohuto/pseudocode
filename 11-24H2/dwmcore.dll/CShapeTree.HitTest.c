@@ -9,7 +9,7 @@
 
 __int64 __fastcall CShapeTree::HitTest(
         CShapeTree *this,
-        struct D2D_SIZE_F *a2,
+        const struct D2D_SIZE_F *a2,
         const struct D2D_POINT_2F *a3,
         bool *a4)
 {
@@ -19,7 +19,7 @@ __int64 __fastcall CShapeTree::HitTest(
   __int128 v10; // [rsp+30h] [rbp-18h] BYREF
 
   v10 = 0LL;
-  Bounds = CShapeTree::GetBounds((__int64)this, (float *)a2, (float *)&v10);
+  Bounds = CShapeTree::GetBounds((__int64)this, (struct D2D_SIZE_F *)a2, (float *)&v10);
   v7 = 0;
   if ( Bounds < 0 )
   {

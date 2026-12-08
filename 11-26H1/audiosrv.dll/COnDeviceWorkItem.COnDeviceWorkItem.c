@@ -18,7 +18,7 @@
 _QWORD *__fastcall COnDeviceWorkItem::COnDeviceWorkItem(_QWORD *a1, char *a2, int a3)
 {
   _QWORD *v5; // r15
-  char **v6; // rsi
+  _QWORD *v6; // rsi
   __int64 v7; // rbx
   char *v9; // rcx
   __int64 v10; // rdi
@@ -33,7 +33,7 @@ _QWORD *__fastcall COnDeviceWorkItem::COnDeviceWorkItem(_QWORD *a1, char *a2, in
 
   v5 = a1;
   *a1 = &COnDeviceWorkItem::`vftable';
-  v6 = (char **)(a1 + 1);
+  v6 = a1 + 1;
   a1[1] = ((__int64 (__fastcall *)(void ***))ATL::g_strmgr[3])(&ATL::g_strmgr) + 24;
   if ( !a2 )
   {
@@ -51,13 +51,13 @@ LABEL_5:
     ATL::CSimpleStringT<unsigned short,0>::Empty(v5 + 1);
     goto LABEL_10;
   }
-  v18 = *((_DWORD *)*v6 - 4);
-  v12 = (a2 - *v6) >> 1;
-  if ( (int)((*((_DWORD *)*v6 - 3) - v7) | (1 - *((_DWORD *)*v6 - 2))) < 0 )
+  v18 = *(_DWORD *)(*v6 - 16LL);
+  v12 = (__int64)&a2[-*v6] >> 1;
+  if ( (int)((*(_DWORD *)(*v6 - 12LL) - v7) | (1 - *(_DWORD *)(*v6 - 8LL))) < 0 )
   {
     ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2((const void **)v5 + 1, v7);
   }
-  v9 = *v6;
+  v9 = (char *)*v6;
   v10 = 2LL * (int)v7;
   if ( v12 <= v18 )
   {
@@ -91,7 +91,7 @@ LABEL_7:
   {
     goto LABEL_28;
   }
-  while ( (int)v7 > *((_DWORD *)*v6 - 3) )
+  while ( (int)v7 > *(_DWORD *)(*v6 - 12LL) )
   {
 LABEL_28:
     try
@@ -110,8 +110,8 @@ LABEL_28:
       goto LABEL_10;
     }
   }
-  *((_DWORD *)*v6 - 4) = v7;
-  *(_WORD *)&(*v6)[v10] = 0;
+  *(_DWORD *)(*v6 - 16LL) = v7;
+  *(_WORD *)(v10 + *v6) = 0;
 LABEL_10:
   *((_DWORD *)v5 + 4) = a3;
   return v5;

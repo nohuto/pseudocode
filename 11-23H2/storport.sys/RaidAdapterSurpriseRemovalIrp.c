@@ -83,7 +83,7 @@ NTSTATUS __fastcall RaidAdapterSurpriseRemovalIrp(__int64 a1, _IRP *a2)
     }
     RaidReleaseAdapterRemoveLockAndWait(a1);
     RaidAdapterMarkChildrenMissing(a1);
-    RaidAdapterReleaseResources(a1, (__int64)a2, v8);
+    RaidAdapterReleaseResources(a1, a2, v8);
   }
   if ( StorEtwLoggingEnabled )
   {

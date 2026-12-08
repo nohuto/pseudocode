@@ -81,7 +81,7 @@ void __fastcall SymCryptIntExtendedGcd(
   __int64 v51; // rax
   __int64 v52; // rax
   __int64 v53; // rax
-  __int64 v54; // r15
+  _KTIMER *v54; // r15
   __int64 v55; // rax
   __int64 v56; // r13
   __int64 v57; // rax
@@ -207,7 +207,7 @@ void __fastcall SymCryptIntExtendedGcd(
         if ( a6 )
         {
           v53 = SymCryptIntFromDivisor((__int64)v35);
-          v54 = (__int64)a2;
+          v54 = a2;
           SymCryptIntDivMod((__int64)a2, v33, v53, 0LL, v49, v50);
           v55 = SymCryptIntFromDivisor((__int64)v35);
           SymCryptIntToDivisor(v55, (__int64)v35, 1LL, 0LL, (__int64)v49, v50);
@@ -216,13 +216,13 @@ void __fastcall SymCryptIntExtendedGcd(
         }
         else
         {
-          v54 = (__int64)a2;
+          v54 = a2;
           v56 = v64;
         }
         if ( v36 )
         {
           v57 = SymCryptIntFromDivisor((__int64)v35);
-          SymCryptIntCopyMixedSize(v54, v57);
+          SymCryptIntCopyMixedSize((__int64)v54, v57);
           v58 = SymCryptIntFromDivisor((__int64)v35);
           SymCryptIntToDivisor(v58, (__int64)v35, 1LL, 0LL, (__int64)v49, v50);
           SymCryptIntMulMixedSize(v56, (__int64)a1, v32, (__int64)v49, v50);

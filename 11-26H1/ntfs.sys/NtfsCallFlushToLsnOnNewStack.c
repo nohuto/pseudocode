@@ -19,7 +19,12 @@ __int64 __fastcall NtfsCallFlushToLsnOnNewStack(__int64 a1, __int64 a2, __int64 
   v7[0] = a1;
   v7[1] = a2;
   v7[2] = a3;
-  v4 = KeExpandKernelStackAndCalloutEx(TxfFlushToLsnCallout, v7, 0x3000uLL, 0, *(PVOID *)(v3 + 6608));
+  v4 = KeExpandKernelStackAndCalloutEx(
+         (PEXPAND_STACK_CALLOUT)TxfFlushToLsnCallout,
+         v7,
+         0x3000uLL,
+         0,
+         *(PVOID *)(v3 + 6608));
   if ( (v4 & 0x80000000) != 0 )
   {
     if ( v4 == -1073741801 )

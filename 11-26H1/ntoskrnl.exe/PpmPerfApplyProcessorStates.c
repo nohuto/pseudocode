@@ -38,7 +38,7 @@ __int64 PpmPerfApplyProcessorStates()
   {
     if ( *(_BYTE *)(i + 1446) )
     {
-      RtlOrAffinityEx((struct _KAFFINITY_EX *)(i + 24), &v16, (__int64)&v16);
+      RtlOrAffinityEx((struct _KAFFINITY_EX *)(i + 24), &v16, &v16);
       for ( j = 0; j < *(_DWORD *)(i + 296); ++j )
       {
         v1 = *(_QWORD *)(i + 312) + 1224LL * j;
@@ -92,5 +92,5 @@ LABEL_13:
       break;
     }
   }
-  return PpmCheckQueuePhaseActions((__int64)&v16, 2);
+  return PpmCheckQueuePhaseActions(&v16, 2);
 }

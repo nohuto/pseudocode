@@ -60,7 +60,7 @@ LABEL_10:
       VhdFileName = GetTypeFromPath(*(const unsigned __int16 **)&a2->DiskType, (enum DISC_IMAGE_TYPE_FLAGS *)&v9);
       if ( VhdFileName >= 0 )
       {
-        VhdFileName = _GetStorageTypeForOpenVirtualDisk(v9, (__int64)a2->LastSessionLeadIn);
+        VhdFileName = _GetStorageTypeForOpenVirtualDisk(v9, (_VIRTUAL_STORAGE_TYPE *)a2->LastSessionLeadIn);
       }
     }
     goto LABEL_13;

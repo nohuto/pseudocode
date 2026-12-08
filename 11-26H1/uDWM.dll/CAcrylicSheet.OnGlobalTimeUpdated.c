@@ -28,7 +28,7 @@ __int64 __fastcall CAcrylicSheet::OnGlobalTimeUpdated(CAcrylicSheet *this)
   _BYTE *v11; // rdx
   _BYTE *v12; // rdx
   _BYTE *v14; // rdx
-  _DWORD v15[4]; // [rsp+20h] [rbp-49h] BYREF
+  struct tagPOINT v15[2]; // [rsp+20h] [rbp-49h] BYREF
   _BYTE v16[56]; // [rsp+30h] [rbp-39h] BYREF
   _BYTE *v17; // [rsp+68h] [rbp-1h]
   _BYTE v18[56]; // [rsp+70h] [rbp+7h] BYREF

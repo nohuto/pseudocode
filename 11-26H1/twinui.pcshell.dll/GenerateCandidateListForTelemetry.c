@@ -108,7 +108,7 @@ char *__fastcall GenerateCandidateListForTelemetry(char *a1, __int64 *a2)
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xF3,
-      (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlsnapassistviewhost.cpp",
+      (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlsnapassistviewhost.cpp",
       v5);
     v14 = v21;
     *(_OWORD *)v21 = 0LL;

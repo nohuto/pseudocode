@@ -12,7 +12,7 @@ __int64 __fastcall CEndpointCharacteristics::GetSharedModeEnginePeriodicityForTr
         __int64 a1,
         int a2,
         unsigned __int16 *a3,
-        _QWORD *a4,
+        struct _GUID *a4,
         __int64 *a5,
         int a6,
         _DWORD *a7,
@@ -26,8 +26,8 @@ __int64 __fastcall CEndpointCharacteristics::GetSharedModeEnginePeriodicityForTr
   int v14; // r11d
   __int64 v15; // rbx
   __int64 v16; // rax
-  GUID *v17; // rax
-  GUID v18; // xmm0
+  struct _GUID *v17; // rax
+  struct _GUID v18; // xmm0
   _QWORD *v19; // rax
   _QWORD *v20; // rsi
   _QWORD *v21; // rcx
@@ -56,7 +56,7 @@ __int64 __fastcall CEndpointCharacteristics::GetSharedModeEnginePeriodicityForTr
   __int128 v45; // xmm0
   unsigned __int16 v46; // r9
   unsigned __int16 v47; // r8
-  __int128 v48; // xmm0
+  __m128i v48; // xmm0
   unsigned __int16 **v49; // rax
   _DWORD *v50; // rax
   int v51; // eax
@@ -68,8 +68,8 @@ __int64 __fastcall CEndpointCharacteristics::GetSharedModeEnginePeriodicityForTr
   __int64 v57; // rax
   _BYTE Buf2[40]; // [rsp+20h] [rbp-89h] BYREF
   _BYTE Buf1[40]; // [rsp+48h] [rbp-61h] BYREF
-  GUID v60; // [rsp+70h] [rbp-39h] BYREF
-  GUID v61; // [rsp+80h] [rbp-29h] BYREF
+  struct _GUID v60; // [rsp+70h] [rbp-39h] BYREF
+  struct _GUID v61; // [rsp+80h] [rbp-29h] BYREF
   unsigned __int16 ***v62; // [rsp+90h] [rbp-19h]
   _DWORD *v63; // [rsp+98h] [rbp-11h]
 
@@ -89,10 +89,10 @@ __int64 __fastcall CEndpointCharacteristics::GetSharedModeEnginePeriodicityForTr
       goto LABEL_9;
     }
     v15 = *a5;
-    v16 = *(_QWORD *)(*a5 + 16LL * v13) - *a4;
+    v16 = *(_QWORD *)(*a5 + 16LL * v13) - *(_QWORD *)&a4->Data1;
     if ( !v16 )
     {
-      v16 = *(_QWORD *)(v15 + 16LL * v13 + 8) - a4[1];
+      v16 = *(_QWORD *)(v15 + 16LL * v13 + 8) - *(_QWORD *)a4->Data4;
     }
     if ( !v16 )
     {
@@ -104,11 +104,11 @@ __int64 __fastcall CEndpointCharacteristics::GetSharedModeEnginePeriodicityForTr
   {
 LABEL_9:
     v17 = &v61;
-    v61 = *(GUID *)a4;
+    v61 = *a4;
     goto LABEL_10;
   }
   v51 = 0;
-  v60 = *(GUID *)a4;
+  v60 = *a4;
   while ( 1 )
   {
     if ( v51 >= v14 )
@@ -220,10 +220,10 @@ LABEL_10:
             {
               goto LABEL_49;
             }
-            v48 = *(_OWORD *)a3;
+            v48 = *(__m128i *)a3;
             *(_WORD *)&Buf1[18] = a3[7];
             *(_WORD *)&Buf1[16] = 22;
-            *(_OWORD *)Buf1 = v48;
+            *(__m128i *)Buf1 = v48;
             *(_WORD *)Buf1 = -2;
             v30 = (v46 == 1) + 3;
             *(GUID *)&Buf1[24] = GUID_00000000_0000_0010_8000_00aa00389b71;

@@ -26,7 +26,7 @@ void __fastcall NtfsWriteFcbUsnRecordToJournal(
         __int64 a5,
         __int64 a6)
 {
-  char v10; // si
+  bool v10; // si
   __int64 v11; // r12
   unsigned int v12; // r14d
   __int64 v13; // rdx
@@ -54,10 +54,17 @@ void __fastcall NtfsWriteFcbUsnRecordToJournal(
   __int64 v35; // [rsp+68h] [rbp-E0h]
   unsigned int *v36; // [rsp+70h] [rbp-D8h]
   int *v37; // [rsp+80h] [rbp-C8h]
-  __int64 v38; // [rsp+90h] [rbp-B8h]
-  __int64 v39[19]; // [rsp+B0h] [rbp-98h] BYREF
+  __int64 v38; // [rsp+88h] [rbp-C0h]
+  __int64 v39; // [rsp+90h] [rbp-B8h]
+  __int64 v40[19]; // [rsp+B0h] [rbp-98h] BYREF
+  __int64 v41; // [rsp+158h] [rbp+10h] BYREF
+  unsigned int *v42; // [rsp+160h] [rbp+18h]
+  __int64 v43; // [rsp+168h] [rbp+20h]
 
-  memset(v39, 0, 0x58uLL);
+  v43 = a4;
+  v42 = a3;
+  v41 = a2;
+  memset(v40, 0, 0x58uLL);
   if ( (*(_DWORD *)(*(_QWORD *)(a2 + 96) + 4LL) & 0x80000) == 0 )
   {
     return;
@@ -68,6 +75,7 @@ void __fastcall NtfsWriteFcbUsnRecordToJournal(
     NtfsSnapshotScb((_QWORD *)a1, a4);
   }
   v11 = *(_QWORD *)(a4 + 32);
+  v38 = v11;
   v12 = 4096 - (v11 & 0xFFF);
   if ( a5 && *(int *)(a5 + 248) < 0 )
   {
@@ -108,11 +116,11 @@ void __fastcall NtfsWriteFcbUsnRecordToJournal(
                                                                              - 1LL);
         PoolWithTag = v16 + 4;
         *((_QWORD *)v14 + 18) = v14 + 4;
-        v38 = (__int64)(v14 + 24);
+        v39 = (__int64)(v14 + 24);
         v37 = (int *)(v14 + 2);
         goto LABEL_23;
       }
-      v38 = (__int64)(v16 + 24);
+      v39 = (__int64)(v16 + 24);
       *((_OWORD *)v16 + 6) = 0LL;
       *((_OWORD *)v16 + 7) = 0LL;
       *((_QWORD *)v16 + 16) = 0LL;
@@ -144,7 +152,7 @@ void __fastcall NtfsWriteFcbUsnRecordToJournal(
             PoolWithTag = ExAllocatePoolWithTag(PoolType, v18, 'UFtN');
             v14 = Entry;
             *((_QWORD *)Entry + 18) = PoolWithTag;
-            v38 = (__int64)(Entry + 24);
+            v39 = (__int64)(Entry + 24);
             v21 = Entry + 18;
             v36 = Entry + 18;
             v37 = (int *)(Entry + 2);
@@ -173,9 +181,10 @@ LABEL_23:
             if ( v12 < 0x50 )
             {
               *(_DWORD *)(a1 + 16) |= 0x80000u;
-              NtOfsPutData(a1, a4, -1LL, v12, 0LL);
+              NtOfsPutData(a1, v43, -1LL, v12, 0LL);
               *(_DWORD *)(a1 + 16) &= ~0x80000u;
               v11 += v12;
+              v38 = v11;
               v12 = 0;
               v14 = Entry;
               PoolWithTag = (PVOID)*((_QWORD *)Entry + 18);
@@ -190,7 +199,7 @@ LABEL_23:
                 {
                   v22 = v12;
                 }
-                v38 = (__int64)(v14 + 24);
+                v39 = (__int64)(v14 + 24);
                 v23 = (int *)(v14 + 2);
               }
               else
@@ -203,7 +212,7 @@ LABEL_23:
                        v22,
                        (int)v14,
                        Length,
-                       v38,
+                       v39,
                        v14);
               v14 = Entry;
             }
@@ -221,11 +230,12 @@ LABEL_23:
               *(_QWORD *)(*((_QWORD *)v14 + 18) + 40LL) = v11;
               *(_WORD *)(*((_QWORD *)v14 + 18) + 62LL) = 16;
               *(_DWORD *)(a1 + 16) |= 0x80000u;
-              NtOfsPutData(a1, a4, -1LL, *v14, *((char **)v14 + 18));
+              NtOfsPutData(a1, v43, -1LL, *v14, *((char **)v14 + 18));
               v24 = *(_DWORD *)(a1 + 16) & 0xFFF7FFFF;
               *(_DWORD *)(a1 + 16) = v24;
               v14 = Entry;
               v11 += *Entry;
+              v38 = v11;
               v12 = 4096 - (v11 & 0xFFF);
               if ( !Entry[2] )
               {
@@ -234,9 +244,10 @@ LABEL_23:
               if ( v12 < 0x50 )
               {
                 *(_DWORD *)(a1 + 16) = v24 | 0x80000;
-                NtOfsPutData(a1, a4, -1LL, v12, 0LL);
+                NtOfsPutData(a1, v43, -1LL, v12, 0LL);
                 *(_DWORD *)(a1 + 16) &= ~0x80000u;
                 v11 += v12;
+                v38 = v11;
                 v14 = Entry;
               }
               v25 = FsLibRangeTrackBufferExtents(
@@ -284,14 +295,15 @@ LABEL_46:
   if ( v12 < *a3 )
   {
     *(_DWORD *)(a1 + 16) |= 0x80000u;
-    NtOfsPutData(a1, a4, -1LL, v12, 0LL);
+    NtOfsPutData(a1, v43, -1LL, v12, 0LL);
     *(_DWORD *)(a1 + 16) &= ~0x80000u;
     v11 += v12;
+    v38 = v11;
   }
   *((_QWORD *)a3 + 3) = v11;
   *((_QWORD *)a3 + 4) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
   *(_DWORD *)(a1 + 16) |= 0x80000u;
-  NtOfsPutData(a1, a4, -1LL, *a3, (char *)a3);
+  NtOfsPutData(a1, v43, -1LL, *a3, (char *)a3);
   *(_DWORD *)(a1 + 16) &= ~0x80000u;
   if ( (a3[10] & 0x200) == 0 )
   {
@@ -304,40 +316,47 @@ LABEL_46:
       }
       if ( (a3[10] & 0x80000000) != 0 )
       {
-        if ( (unsigned __int8)NtfsLookupInFileRecord(a1, a2, 0LL, 0LL, 0, 0LL, 0, (__int64)v39) )
+        v41 = v38;
+        if ( !NtfsLookupInFileRecord(
+                (_LIST_ENTRY *)a1,
+                a2,
+                (const UNICODE_STRING *)(a2 + 8),
+                16LL,
+                0LL,
+                0LL,
+                0,
+                0LL,
+                0,
+                (__int64)v40) )
         {
-          LODWORD(Lengthb) = 8;
-          NtfsChangeAttributeValue(a1, a2, Lengthb, 0, 0, 0, 0, (__int64)v39);
-        }
-        else
-        {
-          v10 = -114;
           NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0xA3002B1A8ELL, v29, (_DWORD *)(a2 + 8), a2, 0);
           NtfsAttachRepairInfoPriv(a1, 256, 0LL, (_LIST_ENTRY *)0xA3002B1A8ELL);
           if ( NtfsStatusDebugFlags )
           {
             NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x2B1A8Eu);
           }
-          NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 2824846LL);
+          NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 2824846LL);
         }
+        LODWORD(Lengthb) = 8;
+        NtfsChangeAttributeValue(a1, a2, 0x40u, &v41, Lengthb, 0, 0, 0, 0, v40);
       }
     }
   }
   if ( v10 )
   {
-    if ( v39[2] )
+    if ( v40[2] )
     {
-      CcUnpinData((PVOID)v39[2]);
-      v39[2] = 0LL;
+      CcUnpinData((PVOID)v40[2]);
+      v40[2] = 0LL;
     }
-    if ( v39[5] )
+    if ( v40[5] )
     {
-      CcUnpinData((PVOID)v39[5]);
-      v39[5] = 0LL;
+      CcUnpinData((PVOID)v40[5]);
+      v40[5] = 0LL;
     }
-    if ( v39[9] )
+    if ( v40[9] )
     {
-      CcUnpinData((PVOID)v39[9]);
+      CcUnpinData((PVOID)v40[9]);
     }
   }
 }

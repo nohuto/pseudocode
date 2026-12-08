@@ -42,8 +42,8 @@ __int64 __fastcall TcpEnumerateConnections(
   KIRQL v17; // r14
   __int64 v18; // r10
   __int64 v19; // r8
-  __int64 v20; // rbx
-  __int64 v21; // rbx
+  unsigned __int64 v20; // rbx
+  unsigned __int64 v21; // rbx
   int v22; // eax
   __int64 QoSFlowHandle; // rax
   __int64 v24; // rsi
@@ -67,8 +67,8 @@ __int64 __fastcall TcpEnumerateConnections(
   const IN6_ADDR *v42; // rdx
   USHORT v43; // r9
   __int64 v44; // r10
-  __int64 v45; // rbx
-  __int64 v46; // rcx
+  unsigned __int64 v45; // rbx
+  unsigned __int64 v46; // rcx
   signed __int64 v47; // rax
   signed __int64 v48; // rax
   PKSPIN_LOCK v49; // rbx
@@ -86,7 +86,7 @@ __int64 __fastcall TcpEnumerateConnections(
   const IN6_ADDR *v61; // rdx
   USHORT Blink; // r9
   __int64 v63; // r10
-  __int64 v64; // r8
+  unsigned __int64 v64; // r8
   signed __int64 v65; // rax
   signed __int64 v66; // rax
   __int64 *CompartmentContext; // rax

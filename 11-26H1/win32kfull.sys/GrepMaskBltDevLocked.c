@@ -55,7 +55,7 @@ __int64 __fastcall GrepMaskBltDevLocked(
   __int64 inited; // rax
   int v23; // ecx
   int v24; // ecx
-  int v25; // ebx
+  LONG v25; // ebx
   int v26; // eax
   char v27; // r9
   unsigned int v28; // eax

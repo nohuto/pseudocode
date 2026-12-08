@@ -32,7 +32,7 @@ __int64 __fastcall KeyboardHosting::TextUIController::OnCommand(
         const struct _GUID *a3)
 {
   int FrameWrapper; // ebx
-  GUID v7; // xmm6
+  struct _GUID v7; // xmm6
   __int64 v8; // rax
   __int64 v9; // xmm0_8
   __int64 v10; // rcx
@@ -51,7 +51,7 @@ __int64 __fastcall KeyboardHosting::TextUIController::OnCommand(
   __int64 v24; // [rsp+48h] [rbp-C0h] BYREF
   __int64 v25; // [rsp+50h] [rbp-B8h] BYREF
   __int64 v26; // [rsp+58h] [rbp-B0h] BYREF
-  GUID v27; // [rsp+60h] [rbp-A8h]
+  struct _GUID v27; // [rsp+60h] [rbp-A8h]
   Microsoft::WRL::Details *v28; // [rsp+70h] [rbp-98h]
   RTL_SRWLOCK **v29; // [rsp+78h] [rbp-90h]
   void **v30; // [rsp+80h] [rbp-88h] BYREF

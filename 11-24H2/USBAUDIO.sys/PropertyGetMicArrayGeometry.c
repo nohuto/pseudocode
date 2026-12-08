@@ -12,7 +12,7 @@ __int64 __fastcall PropertyGetMicArrayGeometry(_IRP *a1, __int64 a2, void *a3)
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int Options; // ebx
   unsigned int Length; // ebp
-  PKSFILTER FilterFromIrp; // rax
+  struct _KSFILTER *FilterFromIrp; // rax
   int MicArrayGeometryInfo; // ebx
   int v11; // ecx
   ULONG_PTR v12; // rdi

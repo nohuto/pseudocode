@@ -58,10 +58,10 @@ __int64 __fastcall CRotationManagerSync::LockAutoRotation(CRotationManagerSync *
         CRotationManagerSync::_SetActiveProcessForRotation((CRotationManagerSync *)((char *)this - 80), Ptr_high, v3);
         *((_DWORD *)this + 4) = HIDWORD(CApplicationManagerUtility::g_pIAMGlobals[11].Ptr);
       }
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         v10 = v4;
-        WPP_SF_dL(*((_QWORD *)WPP_GLOBAL_Control + 2), Ptr_high, v3, *((_DWORD *)this + 7), v10);
+        WPP_SF_dL(WPP_GLOBAL_Control->Logger, Ptr_high, v3, *((_DWORD *)this + 7), v10);
       }
     }
     ReleaseSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);

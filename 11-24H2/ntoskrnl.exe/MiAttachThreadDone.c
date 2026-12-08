@@ -33,7 +33,7 @@ __int64 __fastcall MiAttachThreadDone(__int64 a1)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v3 = 0;
     if ( _interlockedbittestandset(&dword_140E37540, 0x1Fu) )
@@ -73,7 +73,7 @@ __int64 __fastcall MiAttachThreadDone(__int64 a1)
   }
   if ( CurrentIrql == 17 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
       || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
       dword_140E37540 = 0;
@@ -85,7 +85,7 @@ __int64 __fastcall MiAttachThreadDone(__int64 a1)
   }
   else
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       dword_140E37540 = 0;
     }

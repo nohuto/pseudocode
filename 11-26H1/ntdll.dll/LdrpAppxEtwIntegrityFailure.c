@@ -11,7 +11,7 @@
 
 NTSTATUS __fastcall LdrpAppxEtwIntegrityFailure(int a1, __int64 a2, __int64 a3)
 {
-  const char *v3; // rbx
+  EVENT_DESCRIPTOR *v3; // rbx
   __int64 v4; // rcx
   __int64 v5; // rax
   NTSTATUS result; // eax
@@ -30,14 +30,14 @@ NTSTATUS __fastcall LdrpAppxEtwIntegrityFailure(int a1, __int64 a2, __int64 a3)
   RegHandle = 0LL;
   if ( a1 == -1073740673 )
   {
-    v3 = "\v";
+    v3 = (EVENT_DESCRIPTOR *)"\v";
   }
   else
   {
-    v3 = (const char *)&AppModelLibraryLoadFailureSystemBinary;
+    v3 = (EVENT_DESCRIPTOR *)&AppModelLibraryLoadFailureSystemBinary;
     if ( a1 != -1073740674 )
     {
-      v3 = (const char *)&AppModelLibraryLoadFailureApplicationBinary;
+      v3 = (EVENT_DESCRIPTOR *)&AppModelLibraryLoadFailureApplicationBinary;
     }
   }
   v4 = -1LL;
@@ -63,7 +63,7 @@ NTSTATUS __fastcall LdrpAppxEtwIntegrityFailure(int a1, __int64 a2, __int64 a3)
   result = EtwEventRegister(&AppModelRuntimeProviderId, 0LL, 0LL, &RegHandle);
   if ( !result )
   {
-    EtwpEventWriteFull(RegHandle, (__int64)v3, 0LL, 0, 0, 0LL, 0LL, 3u, (__int64)&v8);
+    EtwpEventWriteFull(RegHandle, v3, 0LL, 0, 0, 0LL, 0LL, 3u, (__int64)&v8);
     return EtwEventUnregister(RegHandle);
   }
   return result;

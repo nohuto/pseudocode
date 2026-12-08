@@ -158,69 +158,67 @@ __int64 __fastcall bDynamicModeChange(HDEV a1, HDEV a2, __int64 a3, __int64 a4)
   __int64 v131; // r9
   __int64 v132; // rdx
   __int64 v133; // rcx
-  __int64 v134; // r8
-  __int64 v135; // r9
-  int (*v136)(void); // rax
-  __int64 v137; // rdx
-  __int64 v138; // r8
-  __int64 v139; // r9
-  __int64 v140; // rcx
-  void (__fastcall *v141)(HDEV, HDEV); // rax
-  __int64 v142; // rdx
-  __int64 v143; // r8
-  __int64 v144; // r9
-  __int64 v145; // rdx
-  __int64 v146; // r8
-  __int64 v147; // r9
-  unsigned int v149; // [rsp+48h] [rbp-79h]
-  struct PDEV *v150; // [rsp+50h] [rbp-71h] BYREF
-  struct PDEV *v151; // [rsp+58h] [rbp-69h] BYREF
-  bool *v152; // [rsp+60h] [rbp-61h] BYREF
-  __int64 v153; // [rsp+68h] [rbp-59h] BYREF
-  __int64 v154; // [rsp+70h] [rbp-51h]
-  int v155; // [rsp+78h] [rbp-49h]
-  int v156; // [rsp+7Ch] [rbp-45h]
-  DC *v157; // [rsp+80h] [rbp-41h] BYREF
-  struct SURFACE *v158; // [rsp+88h] [rbp-39h]
-  __int64 v159; // [rsp+90h] [rbp-31h] BYREF
-  __int64 v160; // [rsp+98h] [rbp-29h]
-  struct tagSIZE v161; // [rsp+A0h] [rbp-21h]
-  ULONG_PTR v162; // [rsp+A8h] [rbp-19h]
-  PVOID v163; // [rsp+B0h] [rbp-11h]
-  __int64 v164; // [rsp+B8h] [rbp-9h]
-  ULONG_PTR v165; // [rsp+C0h] [rbp-1h]
-  struct BRUSH *v166; // [rsp+C8h] [rbp+7h] BYREF
-  _OWORD v167[2]; // [rsp+D0h] [rbp+Fh] BYREF
-  bool v168; // [rsp+140h] [rbp+7Fh] BYREF
+  int (*v134)(void); // rax
+  __int64 v135; // rdx
+  __int64 v136; // r8
+  __int64 v137; // r9
+  __int64 v138; // rcx
+  void (__fastcall *v139)(HDEV, HDEV); // rax
+  __int64 v140; // rdx
+  __int64 v141; // r8
+  __int64 v142; // r9
+  __int64 v143; // rdx
+  __int64 v144; // r8
+  __int64 v145; // r9
+  unsigned int v147; // [rsp+48h] [rbp-79h]
+  struct PDEV *v148; // [rsp+50h] [rbp-71h] BYREF
+  struct PDEV *v149; // [rsp+58h] [rbp-69h] BYREF
+  bool *v150; // [rsp+60h] [rbp-61h] BYREF
+  __int64 v151; // [rsp+68h] [rbp-59h] BYREF
+  __int64 v152; // [rsp+70h] [rbp-51h]
+  int v153; // [rsp+78h] [rbp-49h]
+  int v154; // [rsp+7Ch] [rbp-45h]
+  DC *v155; // [rsp+80h] [rbp-41h] BYREF
+  struct SURFACE *v156; // [rsp+88h] [rbp-39h]
+  __int64 v157; // [rsp+90h] [rbp-31h] BYREF
+  __int64 v158; // [rsp+98h] [rbp-29h]
+  struct tagSIZE v159; // [rsp+A0h] [rbp-21h]
+  ULONG_PTR v160; // [rsp+A8h] [rbp-19h]
+  PVOID v161; // [rsp+B0h] [rbp-11h]
+  __int64 v162; // [rsp+B8h] [rbp-9h]
+  ULONG_PTR v163; // [rsp+C0h] [rbp-1h]
+  struct BRUSH *v164; // [rsp+C8h] [rbp+7h] BYREF
+  _OWORD v165[2]; // [rsp+D0h] [rbp+Fh] BYREF
+  bool v166; // [rsp+140h] [rbp+7Fh] BYREF
 
   v4 = a3;
-  v153 = 0LL;
+  v151 = 0LL;
   v7 = 0;
+  v155 = 0LL;
+  v162 = *(_QWORD *)(W32GetSessionState(a1, a2, a3, a4) + 88);
   v157 = 0LL;
-  v164 = *(_QWORD *)(W32GetSessionState(a1, a2, a3, a4) + 88);
-  v159 = 0LL;
   if ( !(unsigned int)bDynamicMatchEnoughForModeChange(a1, a2, v8, v9) )
   {
     return v7;
   }
-  v163 = PALLOCNOZ(0x850uLL, 1886221383LL, v10);
-  v14 = (__int64)v163;
-  if ( !v163 )
+  v161 = PALLOCNOZ(0x850uLL, 1886221383LL, v10);
+  v14 = (__int64)v161;
+  if ( !v161 )
   {
     return v7;
   }
   v15 = (_DWORD)a2[10] & 0x400;
-  v150 = (struct PDEV *)a1;
-  v155 = v15;
+  v148 = (struct PDEV *)a1;
+  v153 = v15;
   v16 = (_DWORD)a1[10] & 0x400;
-  v151 = (struct PDEV *)a2;
-  v156 = v16;
+  v149 = (struct PDEV *)a2;
+  v154 = v16;
   if ( (int)IsvDisableSynchronizeSupported(1024LL, v11, v12, v13) >= 0 )
   {
     vDisableSynchronize((__int64)a2, v17, v18, v19);
     vDisableSynchronize((__int64)a1, v20, v21, v22);
   }
-  v168 = *((_DWORD *)a1 + 536) * *((_DWORD *)a1 + 537) != *((_DWORD *)a2 + 536) * *((_DWORD *)a2 + 537);
+  v166 = *((_DWORD *)a1 + 536) * *((_DWORD *)a1 + 537) != *((_DWORD *)a2 + 536) * *((_DWORD *)a2 + 537);
   if ( !(unsigned int)bDynamicProcessAllDriverRealizations((__int64)a2, 0LL, 1, v19)
     || !(unsigned int)bDynamicProcessAllDriverRealizations((__int64)a1, (__int64)a2, v4, v23) )
   {
@@ -236,10 +234,10 @@ __int64 __fastcall bDynamicModeChange(HDEV a1, HDEV a2, __int64 a3, __int64 a4)
     v27 = (bool *)*((_QWORD *)a1 + 267);
   }
   v28 = (struct SURFACE *)*((_QWORD *)a1 + 318);
-  v162 = *((_QWORD *)a1 + 224);
-  v160 = *((_QWORD *)a1 + 223);
-  v152 = v27;
-  v158 = v28;
+  v160 = *((_QWORD *)a1 + 224);
+  v158 = *((_QWORD *)a1 + 223);
+  v150 = v27;
+  v156 = v28;
   if ( _bittest((const signed __int32 *)a2 + 10, 0x11u) )
   {
     v29 = *(struct tagSIZE *)(a2 + 425);
@@ -249,14 +247,14 @@ __int64 __fastcall bDynamicModeChange(HDEV a1, HDEV a2, __int64 a3, __int64 a4)
     v29 = (struct tagSIZE)*((_QWORD *)a2 + 267);
   }
   v30 = (struct SURFACE *)*((_QWORD *)a2 + 318);
-  v165 = *((_QWORD *)a2 + 224);
-  v154 = *((_QWORD *)a2 + 223);
-  v161 = v29;
+  v163 = *((_QWORD *)a2 + 224);
+  v152 = *((_QWORD *)a2 + 223);
+  v159 = v29;
   if ( v29.cx < (int)v27 || v29.cy < SHIDWORD(v27) )
   {
     v26 = bDynamicIntersectVisRect(v28, v29, (__int64)v28, v25) & 1;
   }
-  if ( (int)v27 < v29.cx || SHIDWORD(v152) < v161.cy )
+  if ( (int)v27 < v29.cx || SHIDWORD(v150) < v159.cy )
   {
     LODWORD(v26) = bDynamicIntersectVisRect(v30, (struct tagSIZE)v27, (__int64)v28, v25) & v26;
   }
@@ -271,29 +269,29 @@ LABEL_112:
       v7 = 0;
       goto LABEL_113;
     }
-    LODWORD(v26) = v31(v160, v154);
+    LODWORD(v26) = v31(v158, v152);
   }
   if ( !(_DWORD)v26 )
   {
     goto LABEL_112;
   }
   LOBYTE(v24) = 1;
-  v149 = HmgSafeNextObjt(0LL, v24, &v157, v25);
-  v33 = v149;
-  if ( v149 )
+  v147 = HmgSafeNextObjt(0LL, v24, &v155, v25);
+  v33 = v147;
+  if ( v147 )
   {
-    v34 = v158;
+    v34 = v156;
     while ( 1 )
     {
-      v35 = v157;
-      if ( (*((_DWORD *)v157 + 9) & 0x2000) != 0 )
+      v35 = v155;
+      if ( (*((_DWORD *)v155 + 9) & 0x2000) != 0 )
       {
         goto LABEL_42;
       }
-      v36 = (struct SURFACE *)*((_QWORD *)v157 + 62);
+      v36 = (struct SURFACE *)*((_QWORD *)v155 + 62);
       if ( v36 == v34 )
       {
-        DC::pSurface(v157, v30);
+        DC::pSurface(v155, v30);
         *((struct tagSIZE *)v35 + 64) = v29;
       }
       else
@@ -302,10 +300,10 @@ LABEL_112:
         {
           goto LABEL_33;
         }
-        DC::pSurface(v157, v34);
+        DC::pSurface(v155, v34);
         *((_QWORD *)v35 + 64) = v27;
       }
-      v33 = v149;
+      v33 = v147;
       *((_DWORD *)v35 + 79) |= 0xFu;
 LABEL_33:
       v32 = *((unsigned int *)v35 + 9);
@@ -317,19 +315,19 @@ LABEL_33:
       {
         LODWORD(v32) = v32 & 0xFFFF7FFF;
       }
-      v37 = v160;
+      v37 = v158;
       *((_DWORD *)v35 + 9) = v32;
       v38 = *((_QWORD *)v35 + 3);
       if ( v38 == v37 )
       {
-        *((_QWORD *)v35 + 3) = v154;
+        *((_QWORD *)v35 + 3) = v152;
         *(_DWORD *)((struct HDEV__ *)v35 + 18) = a2[452];
         v39 = *((_DWORD *)a2 + 528);
 LABEL_41:
         *((_DWORD *)v35 + 19) = v39;
         goto LABEL_42;
       }
-      if ( v38 == v154 )
+      if ( v38 == v152 )
       {
         *((_QWORD *)v35 + 3) = v37;
         *(_DWORD *)((struct HDEV__ *)v35 + 18) = a1[452];
@@ -338,18 +336,18 @@ LABEL_41:
       }
 LABEL_42:
       LOBYTE(v32) = 1;
-      v149 = HmgSafeNextObjt((unsigned int)v33, v32, &v157, v33);
-      v33 = v149;
-      if ( !v149 )
+      v147 = HmgSafeNextObjt((unsigned int)v33, v32, &v155, v33);
+      v33 = v147;
+      if ( !v147 )
       {
-        v14 = (__int64)v163;
+        v14 = (__int64)v161;
         break;
       }
     }
   }
   LOBYTE(v32) = 5;
-  v40 = HmgSafeNextObjt(0LL, v32, &v153, v33);
-  v43 = v158;
+  v40 = HmgSafeNextObjt(0LL, v32, &v151, v33);
+  v43 = v156;
   while ( 1 )
   {
     v44 = v40;
@@ -357,28 +355,28 @@ LABEL_42:
     {
       break;
     }
-    v152 = &v168;
-    if ( !bDynamicModeChange_::_64_::_lambda_1_::operator()(&v152, v153, (__int64)v43, &v150, &v151) )
+    v150 = &v166;
+    if ( !bDynamicModeChange_::_64_::_lambda_1_::operator()(&v150, v151, (__int64)v43, &v148, &v149) )
     {
-      bDynamicModeChange_::_64_::_lambda_1_::operator()(&v152, v153, (__int64)v30, &v151, &v150);
+      bDynamicModeChange_::_64_::_lambda_1_::operator()(&v150, v151, (__int64)v30, &v149, &v148);
     }
     LOBYTE(v45) = 5;
-    v40 = HmgSafeNextObjt(v44, v45, &v153, v46);
+    v40 = HmgSafeNextObjt(v44, v45, &v151, v46);
   }
   for ( i = 0LL; ; i = v54 )
   {
     LOBYTE(v41) = 28;
-    v54 = HmgSafeNextObjt(i, v41, &v159, v42);
+    v54 = HmgSafeNextObjt(i, v41, &v157, v42);
     if ( !v54 )
     {
       break;
     }
-    v48 = *(HDEV *)(v159 + 40);
+    v48 = *(HDEV *)(v157 + 40);
     if ( v48 == a1 )
     {
-      *(_QWORD *)(v159 + 40) = a2;
-      PDEVOBJ::vReferencePdev((PDEVOBJ *)&v151, v41, v53, v42);
-      v52 = &v150;
+      *(_QWORD *)(v157 + 40) = a2;
+      PDEVOBJ::vReferencePdev((PDEVOBJ *)&v149, v41, v53, v42);
+      v52 = &v148;
     }
     else
     {
@@ -386,19 +384,19 @@ LABEL_42:
       {
         continue;
       }
-      *(_QWORD *)(v159 + 40) = a1;
-      PDEVOBJ::vReferencePdev((PDEVOBJ *)&v150, v41, v53, v42);
-      v52 = &v151;
+      *(_QWORD *)(v157 + 40) = a1;
+      PDEVOBJ::vReferencePdev((PDEVOBJ *)&v148, v41, v53, v42);
+      v52 = &v149;
     }
     PDEVOBJ::vUnreferencePdev((HDEV *)v52, v49, v50, v51);
   }
   vChangeWndObjs(v43, a1, v30, a2);
-  v55 = v164;
-  v166 = (struct BRUSH *)HmgShareLockEx(*(_QWORD *)(v164 + 56), 16, 0);
-  memset(v167, 0, sizeof(v167));
+  v55 = v162;
+  v164 = (struct BRUSH *)HmgShareLockEx(*(_QWORD *)(v162 + 56), 16, 0);
+  memset(v165, 0, sizeof(v165));
   PushThreadGuardedObject(
-    v167,
-    (__int64)&v166,
+    v165,
+    (__int64)&v164,
     (__int64)UnexpectedThreadTerminationHandler<HmgShareLockResult<BRUSH>>::OnUnexpectedThreadTerminationStatic);
   *(_QWORD *)(v14 + 976) = v14 + 544;
   *(_DWORD *)(v14 + 728) = 0;
@@ -406,12 +404,12 @@ LABEL_42:
   v56 = *(_QWORD *)(v14 + 976);
   *(_DWORD *)(v14 + 120) = 0;
   *(_QWORD *)(v56 + 248) = 0LL;
-  v57 = v165;
-  EBRUSHOBJ::vInitBrush((unsigned int *)a1 + 390, v14, (__int64)v166, *(_QWORD *)(v55 + 3768), v165, (__int64)v30, 1u);
-  EBRUSHOBJ::vInitBrush((unsigned int *)a2 + 390, v14, (__int64)v166, *(_QWORD *)(v55 + 3768), v162, (__int64)v43, 1u);
-  *((_QWORD *)a2 + 224) = v162;
-  *((_QWORD *)a2 + 223) = v160;
-  v58 = v154;
+  v57 = v163;
+  EBRUSHOBJ::vInitBrush((unsigned int *)a1 + 390, v14, (__int64)v164, *(_QWORD *)(v55 + 3768), v163, (__int64)v30, 1u);
+  EBRUSHOBJ::vInitBrush((unsigned int *)a2 + 390, v14, (__int64)v164, *(_QWORD *)(v55 + 3768), v160, (__int64)v43, 1u);
+  *((_QWORD *)a2 + 224) = v160;
+  *((_QWORD *)a2 + 223) = v158;
+  v58 = v152;
   *((_QWORD *)a2 + 318) = v43;
   *((_QWORD *)a1 + 223) = v58;
   *((_QWORD *)a1 + 318) = v30;
@@ -813,34 +811,33 @@ LABEL_67:
   *((_QWORD *)a1 + 332) = *(_QWORD *)v14;
   (*((void (__fastcall **)(_QWORD, HDEV))a2 + 336))(*((_QWORD *)a2 + 223), a2);
   (*((void (__fastcall **)(_QWORD, HDEV))a1 + 336))(*((_QWORD *)a1 + 223), a1);
-  PDEVOBJ::bDisabled((PDEVOBJ *)&v150, v155);
-  PDEVOBJ::bDisabled((PDEVOBJ *)&v151, v156);
+  PDEVOBJ::bDisabled((PDEVOBJ *)&v148, v153);
+  PDEVOBJ::bDisabled((PDEVOBJ *)&v149, v154);
   vResetSurfacePalette(a1, v126, v127, v128);
   vResetSurfacePalette(a2, v129, v130, v131);
-  v136 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v133, v132, v134, v135) + 24) + 1608LL);
-  if ( v136 )
+  v134 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v133, v132) + 24) + 1608LL);
+  if ( v134 )
   {
-    if ( v136() >= 0 )
+    if ( v134() >= 0 )
     {
-      v141 = *(void (__fastcall **)(HDEV, HDEV))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v140, v137, v138, v139) + 24)
-                                               + 1616LL);
-      if ( v141 )
+      v139 = *(void (__fastcall **)(HDEV, HDEV))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v138, v135) + 24) + 1616LL);
+      if ( v139 )
       {
-        v141(a1, a2);
+        v139(a1, a2);
       }
     }
   }
   ++*(_DWORD *)(v55 + 3640);
   v7 = 1;
-  if ( v166 )
+  if ( v164 )
   {
-    DEC_SHARE_REF_CNT_LAZY0((struct HOBJ__ **)v166, v137, v138, v139);
-    v166 = 0LL;
+    DEC_SHARE_REF_CNT_LAZY0((struct HOBJ__ **)v164, v135, v136, v137);
+    v164 = 0LL;
   }
-  PopThreadGuardedObject(v167);
+  PopThreadGuardedObject(v165);
 LABEL_113:
   GreDeleteFastMutex((char *)v14);
-  vEnableSynchronize((__int64)a2, v142, v143, v144);
-  vEnableSynchronize((__int64)a1, v145, v146, v147);
+  vEnableSynchronize((__int64)a2, v140, v141, v142);
+  vEnableSynchronize((__int64)a1, v143, v144, v145);
   return v7;
 }

@@ -117,14 +117,14 @@ LABEL_14:
     }
   }
 LABEL_19:
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v15 = (__int64)*a3;
     v16 = DebugStringPopupHwnd((_QWORD *)this + 29);
     LODWORD(ppv) = v8;
-    WPP_SF_qdsq(*((_QWORD *)WPP_GLOBAL_Control + 12), v17, v18, this, ppv, v16, v15);
+    WPP_SF_qdsq(WPP_GLOBAL_Control[2].Logger, v17, v18, this, ppv, v16, v15);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v21);
   return (unsigned int)v8;

@@ -100,7 +100,7 @@ ULONG64 __stdcall KeQueryTotalCycleTimeThread(PKTHREAD Thread, PULONG64 CycleTim
   signed __int32 v76; // eax
   signed __int32 v77; // ett
   int v78; // ebx
-  __int64 v79; // r14
+  struct _KPRCB *v79; // r14
   volatile __int64 *v80; // r15
   __int64 NextProcessor; // r12
   unsigned __int64 v82; // rcx
@@ -402,7 +402,7 @@ LABEL_10:
       }
       if ( KiHgsPlusEnabled )
       {
-        KiUpdateThreadHgsFeedback(CurrentPrcb, (__int64)Thread, v8, 0);
+        KiUpdateThreadHgsFeedback(CurrentPrcb, Thread, v8, 0);
       }
       if ( CurrentPrcb->CyclesByThreadType
         && Thread->Process != (_KPROCESS *)&KiInitialProcess
@@ -439,7 +439,7 @@ LABEL_10:
         }
         if ( Thread->WaitBlock[0].SparePtr )
         {
-          KiEndCounterAccumulation((__int64)Thread);
+          KiEndCounterAccumulation(Thread);
         }
       }
     }
@@ -549,7 +549,7 @@ LABEL_10:
       {
         if ( KiHwCountersCount )
         {
-          v57 = (unsigned int *)&KiHwCounters;
+          v57 = KiHwCounters;
           v58 = (unsigned int)KiHwCountersCount;
           v59 = v55 + 6;
           v60 = 1LL;
@@ -595,7 +595,7 @@ LABEL_10:
     _enable();
     return v114;
   }
-  KiAcquireThreadLockRaiseToDpc((__int64)Thread, v102);
+  KiAcquireThreadLockRaiseToDpc(Thread, v102);
   while ( 1 )
   {
     while ( 1 )
@@ -614,9 +614,9 @@ LABEL_10:
           NextProcessor = Thread->NextProcessor;
           if ( (int)NextProcessor >= 0 )
           {
-            v79 = *((_QWORD *)&KiProcessorBlock + NextProcessor);
+            v79 = (struct _KPRCB *)*((_QWORD *)&KiProcessorBlock + NextProcessor);
             KiAcquirePrcbLocksForIsolationUnit(v79, 0, (unsigned __int64 *)&v103);
-            if ( Thread == *(PKTHREAD *)(v79 + 16) )
+            if ( Thread == v79->NextThread )
             {
               goto LABEL_129;
             }
@@ -649,9 +649,9 @@ LABEL_10:
         v86 = Thread->NextProcessor;
         if ( (int)v86 >= 0 )
         {
-          v79 = *((_QWORD *)&KiProcessorBlock + v86);
+          v79 = (struct _KPRCB *)*((_QWORD *)&KiProcessorBlock + v86);
           KiAcquirePrcbLocksForIsolationUnit(v79, 0, (unsigned __int64 *)&v103);
-          if ( Thread == *(PKTHREAD *)(v79 + 8) )
+          if ( Thread == v79->CurrentThread )
           {
             goto LABEL_129;
           }
@@ -667,7 +667,7 @@ LABEL_10:
       {
         break;
       }
-      v79 = *((_QWORD *)&KiProcessorBlock + v94);
+      v79 = (struct _KPRCB *)*((_QWORD *)&KiProcessorBlock + v94);
       KiAcquirePrcbLocksForIsolationUnit(v79, 0, (unsigned __int64 *)&v103);
       if ( Thread->WaitBlockFill6[68] == 1 && Thread->NextProcessor == (_DWORD)v94 )
       {
@@ -720,12 +720,12 @@ LABEL_129:
     }
     *CycleTimeStamp = __rdtsc();
     CycleTime = Thread->CycleTime;
-    KiReleaseThreadStateLock(v82, v79, &v103, (__int64)v80, (volatile signed __int64 **)&v104);
+    KiReleaseThreadStateLock(v82, (__int64)v79, &v103, (__int64)v80, (volatile signed __int64 **)&v104);
     Thread->ThreadLock = 0LL;
     goto LABEL_133;
   }
   v87 = Thread->NextProcessor;
-  KiReleaseThreadStateLock(v82, v79, &v103, (__int64)v80, (volatile signed __int64 **)&v104);
+  KiReleaseThreadStateLock(v82, (__int64)v79, &v103, (__int64)v80, (volatile signed __int64 **)&v104);
   Thread->ThreadLock = 0LL;
   v118 = 2097153LL;
   memset_0(v119, 0, 0x100uLL);
@@ -756,8 +756,8 @@ LABEL_147:
   v117 = xHalTimerWatchdogStop;
   v116 = 0LL;
   v115 = 0LL;
-  KiIpiSendRequest((__int64)KeGetCurrentPrcb(), 0, (char *)&v118, &v115, 5LL);
-  KiIpiStallOnPacketTargetsPrcb(v93, (__int64)KeGetCurrentPrcb());
+  KiIpiSendRequest(KeGetCurrentPrcb(), 0, (_KSTATIC_AFFINITY_BLOCK *)&v118, &v115, 5LL);
+  KiIpiStallOnPacketTargetsPrcb(v93, KeGetCurrentPrcb());
   *CycleTimeStamp = __rdtsc();
   CycleTime = Thread->CycleTime;
 LABEL_133:

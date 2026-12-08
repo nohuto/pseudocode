@@ -170,7 +170,7 @@ __int64 __fastcall NtfsEventLogCorruption(__int64 a1, __int64 a2, __int64 *a3, u
     v41 = 1;
   }
   v49 = *(unsigned __int16 *)(v11 + 2);
-  NtfsRepairGetVolumeId(a1, a2, 0, (__int64)&DestinationString, &v40);
+  NtfsRepairGetVolumeId(a1, a2, 0, &DestinationString, &v40);
   Length = DestinationString.Length;
   if ( !DestinationString.Length )
   {

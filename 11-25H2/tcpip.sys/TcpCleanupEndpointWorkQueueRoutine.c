@@ -34,7 +34,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
   __int64 v5; // rax
   PIO_WORKITEM *v6; // rcx
   __int64 v7; // rax
-  __int64 (__fastcall *v8)(); // rax
+  void (__fastcall *v8)(__int64); // rax
   __int64 v9; // rcx
   int *v10; // rax
   int v11; // esi
@@ -55,7 +55,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
   __int64 v26; // rax
   PIO_WORKITEM *v27; // rcx
   __int64 v28; // rax
-  __int64 (__fastcall *v29)(); // rax
+  void (__fastcall *v29)(__int64); // rax
   void *v30; // rcx
   __int64 v31; // r9
   __int64 v32; // rcx
@@ -108,7 +108,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
       v7 = *(_QWORD *)(v5 + 48);
       v49 = 0LL;
       v46 = v6;
-      v8 = *(__int64 (__fastcall **)())(v7 + 152);
+      v8 = *(void (__fastcall **)(__int64))(v7 + 152);
       if ( v8 == IpNlpDereferenceLocalAddress )
       {
         IppDereferenceNlClient(v6);
@@ -116,7 +116,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
       }
       else
       {
-        ((void (__fastcall *)(PIO_WORKITEM **))v8)(&v46);
+        v8((__int64)&v46);
       }
     }
     v9 = *(_QWORD *)(v3 + 104);
@@ -225,7 +225,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
       v27 = *(PIO_WORKITEM **)(v26 + 40);
       v28 = *(_QWORD *)(v26 + 48);
       v45[0] = v27;
-      v29 = *(__int64 (__fastcall **)())(v28 + 224);
+      v29 = *(void (__fastcall **)(__int64))(v28 + 224);
       if ( v29 == IpNlpDereferenceCompartment )
       {
         IppDereferenceNlClient(v27);
@@ -233,7 +233,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
       }
       else
       {
-        ((void (__fastcall *)(_QWORD *))v29)(v45);
+        v29((__int64)v45);
       }
     }
     if ( *(_QWORD *)(v3 + 288) )

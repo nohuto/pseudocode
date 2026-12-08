@@ -23,7 +23,7 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::ScreenRotatio
 {
   char v2; // bp
   __int64 v3; // rcx
-  void (__fastcall ***v4)(_QWORD, __int64 *, __int64 *); // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   char v5; // r14
   _QWORD *v6; // rax
   __int64 v7; // r14
@@ -32,17 +32,17 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::ScreenRotatio
   int v10; // eax
   int v11; // [rsp+20h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  void (__fastcall ***v13)(_QWORD, __int64 *, __int64 *); // [rsp+58h] [rbp+10h] BYREF
+  struct IUnknown v13; // [rsp+58h] [rbp+10h] BYREF
 
   v2 = 0;
-  LODWORD(v13) = 0;
+  LODWORD(v13.lpVtbl) = 0;
   if ( winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition::Captured((winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition *)this) )
   {
-    v4 = v13;
+    lpVtbl = v13.lpVtbl;
     goto LABEL_5;
   }
-  v4 = 0LL;
-  v13 = 0LL;
+  lpVtbl = 0LL;
+  v13.lpVtbl = 0LL;
   v2 = 1;
   if ( !winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(v3 + 48), &v13) )
   {
@@ -52,9 +52,9 @@ LABEL_5:
   }
   v5 = 1;
 LABEL_6:
-  if ( (v2 & 1) != 0 && v4 )
+  if ( (v2 & 1) != 0 && lpVtbl )
   {
-    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v13);
+    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v13);
   }
   if ( v5 )
   {
@@ -80,7 +80,7 @@ LABEL_6:
         (const char *)(unsigned int)v10,
         v11);
     }
-    if ( v13 )
+    if ( v13.lpVtbl )
     {
       winrt::com_ptr<IBitmapManager>::unconditional_release_ref((__int64 *)&v13);
     }

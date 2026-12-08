@@ -115,7 +115,7 @@ LABEL_3:
     {
       if ( *v13 )
       {
-        winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)this + 27);
+        winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)this + 27);
       }
       v14 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))v12;
       *(_QWORD *)v12 = 0LL;
@@ -231,7 +231,7 @@ LABEL_3:
   }
   catch ( ... )
   {
-    v23 = (const char *)*(unsigned int *)winrt::to_hresult(&v25);
+    v23 = (const char *)(unsigned int)*winrt::to_hresult(&v25);
     LODWORD(v25) = (_DWORD)v23;
     if ( (int)v23 < 0 )
     {

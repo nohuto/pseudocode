@@ -22,7 +22,7 @@ BOOLEAN __stdcall PsDisableImpersonation(PETHREAD Thread, PSE_IMPERSONATION_STAT
     goto LABEL_2;
   }
   CurrentThread = KeGetCurrentThread();
-  PspLockThreadSecurityExclusive((__int64)Thread, (__int64)CurrentThread);
+  PspLockThreadSecurityExclusive((__int64)Thread, CurrentThread);
   if ( !_interlockedbittestandreset((volatile signed __int32 *)&Thread[1].SwapListEntry + 2, 3u) )
   {
     PspUnlockThreadSecurityExclusive((__int64)Thread, (__int64)CurrentThread);

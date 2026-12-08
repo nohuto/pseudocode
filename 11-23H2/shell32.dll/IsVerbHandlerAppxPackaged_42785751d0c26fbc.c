@@ -17,7 +17,7 @@ bool __fastcall IsVerbHandlerAppxPackaged(struct IQueryAssociations *a1, const u
   __int64 *v6; // rbx
   const unsigned __int16 *v7; // rdx
   struct IAssociationArray *v9; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v10; // [rsp+28h] [rbp-10h] BYREF
+  struct _GUID v10; // [rsp+28h] [rbp-10h] BYREF
 
   lpVtbl = a1->lpVtbl;
   v4 = 0;

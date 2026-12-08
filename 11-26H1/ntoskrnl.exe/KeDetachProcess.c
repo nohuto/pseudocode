@@ -13,6 +13,6 @@ void KeDetachProcess(void)
   CurrentThread = KeGetCurrentThread();
   if ( CurrentThread->ApcStateIndex )
   {
-    KiDetachProcess((__int64)&CurrentThread->600, 0);
+    KiDetachProcess(&CurrentThread->SavedApcState, 0);
   }
 }

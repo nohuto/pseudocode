@@ -153,17 +153,17 @@ LABEL_82:
 LABEL_32:
         v13 = v8 + 69;
         v14 = *(_QWORD *)(v8 + 69);
-        v15 = HeapGuid - v14;
-        if ( HeapGuid == v14 )
+        v15 = *(_QWORD *)&HeapGuid.Data1 - v14;
+        if ( *(_QWORD *)&HeapGuid.Data1 == v14 )
         {
-          v15 = 0x4AA2F2756B3425A8LL - *(_QWORD *)(v8 + 71);
+          v15 = *(_QWORD *)HeapGuid.Data4 - *(_QWORD *)(v8 + 71);
         }
         if ( v15 )
         {
-          v17 = CritSecGuid - v14;
-          if ( CritSecGuid == v14 )
+          v17 = *(_QWORD *)&CritSecGuid.Data1 - v14;
+          if ( *(_QWORD *)&CritSecGuid.Data1 == v14 )
           {
-            v17 = 0x6B81390EF58D1581LL - *(_QWORD *)(v8 + 71);
+            v17 = *(_QWORD *)CritSecGuid.Data4 - *(_QWORD *)(v8 + 71);
           }
           if ( v17 )
           {

@@ -11,7 +11,7 @@
 bool __fastcall AuthzBasepSecurityAttributePresent(__int64 a1, const UNICODE_STRING *a2)
 {
   const void **v2; // rbx
-  const void **v3; // rdi
+  __int64 v3; // rdi
   const void **v4; // rsi
   const void **v6; // r14
   char v7; // r15
@@ -20,17 +20,17 @@ bool __fastcall AuthzBasepSecurityAttributePresent(__int64 a1, const UNICODE_STR
   char v12; // al
 
   v2 = *(const void ***)(a1 + 8);
-  v3 = (const void **)(a1 + 8);
+  v3 = a1 + 8;
   v4 = 0LL;
   v6 = 0LL;
   v7 = 0;
-  while ( v2 != v3 )
+  while ( v2 != (const void **)v3 )
   {
     v6 = v2;
     v11 = v2 + 4;
     if ( KeGetCurrentIrql() >= 2u )
     {
-      v12 = AuthzBasepEqualUnicodeStringCaseSensitive(v11, (__int64)a2);
+      v12 = AuthzBasepEqualUnicodeStringCaseSensitive(v11, a2);
     }
     else
     {

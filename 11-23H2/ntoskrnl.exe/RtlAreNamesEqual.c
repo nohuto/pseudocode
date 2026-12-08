@@ -56,12 +56,12 @@ BOOLEAN __stdcall RtlAreNamesEqual(
       }
       return 0;
     }
-    v10 = RtlpUpcaseUnicodeStringPrivate((__int64)&UnicodeString, &ConstantNameA->Length);
+    v10 = RtlpUpcaseUnicodeStringPrivate(&UnicodeString, &ConstantNameA->Length);
     if ( v10 < 0 )
     {
       RtlRaiseStatus(v10);
     }
-    v11 = RtlpUpcaseUnicodeStringPrivate((__int64)&v15, &v6->Length);
+    v11 = RtlpUpcaseUnicodeStringPrivate(&v15, &v6->Length);
     ConstantNameA = &UnicodeString;
     v12 = v11;
     if ( v11 < 0 )

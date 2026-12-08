@@ -50,7 +50,7 @@ void __fastcall ExStartStopWorkQueueProvider(int a1)
     }
     v5 = 0LL;
     v7 = 0LL;
-    KeCancelTimer2((__int64)&ExpWorkQueueHealthMonitorTimer);
+    KeCancelTimer2(&ExpWorkQueueHealthMonitorTimer);
     ExWaitForRundownProtectionRelease(&ExpWorkQueueHealthMetricsLogRundown);
     Pool2 = (_QWORD *)ExpWorkQueueHealthMetricsLogBuffer;
     if ( ExpWorkQueueHealthMetricsLogBuffer )

@@ -14,11 +14,11 @@ LPVOID __fastcall ServerWMsg_midl_user_allocate(SIZE_T dwBytes)
   ProcessHeap = GetProcessHeap();
   v3 = HeapAlloc(ProcessHeap, 0, dwBytes);
   if ( !v3
-    && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_809920f00406303c4ef054ac00db20a5_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_809920f00406303c4ef054ac00db20a5_Traceguids);
   }
   return v3;
 }

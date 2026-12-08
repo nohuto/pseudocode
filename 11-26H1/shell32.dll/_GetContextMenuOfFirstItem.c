@@ -70,10 +70,10 @@ LABEL_9:
         goto LABEL_12;
       }
     }
-    v7 = BindCtx_AddObjectParam_4((__int64)ppbc, (__int64)L"UI During Binding", v10);
+    v7 = BindCtx_AddObjectParam_4(ppbc, (__int64)L"UI During Binding", v10);
     if ( v7 < 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)&ppbc);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&ppbc);
     }
     goto LABEL_9;
   }

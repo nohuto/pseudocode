@@ -34,9 +34,7 @@ __int64 __fastcall Windows::Internal::FamilySafety::AppLimits::AppAudioMonitor::
   __int128 v16; // [rsp+40h] [rbp-29h] BYREF
   __int64 v17; // [rsp+50h] [rbp-19h]
   unsigned __int64 v18; // [rsp+58h] [rbp-11h]
-  _BYTE v19[16]; // [rsp+60h] [rbp-9h] BYREF
-  __int64 v20; // [rsp+70h] [rbp+7h]
-  void *v21[4]; // [rsp+80h] [rbp+17h] BYREF
+  _RTL_CRITICAL_SECTION v19; // [rsp+60h] [rbp-9h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
   pSessionId[1] = HIDWORD(a2);
@@ -64,29 +62,29 @@ __int64 __fastcall Windows::Internal::FamilySafety::AppLimits::AppAudioMonitor::
     TryGetProcessExePathAndAppId(&v16, a3);
     if ( v17 )
     {
-      if ( !v20 )
+      if ( !v19.OwningThread )
       {
         v9 = (const WCHAR *)&v16;
         if ( v18 > 7 )
         {
           v9 = (const WCHAR *)v16;
         }
-        AppIdForSpecialCategoryApp = GetAppIdForSpecialCategoryApp((__int64)v21, v9, a3);
-        std::wstring::operator=((__int64)v19, AppIdForSpecialCategoryApp);
-        std::wstring::_Tidy_deallocate(v21);
-        if ( !v20 )
+        AppIdForSpecialCategoryApp = GetAppIdForSpecialCategoryApp((__int64)&v19.SpinCount, v9, a3);
+        std::wstring::operator=((__int64)&v19, AppIdForSpecialCategoryApp);
+        std::wstring::_Tidy_deallocate((void **)&v19.SpinCount);
+        if ( !v19.OwningThread )
         {
           v11 = &v16;
           if ( v18 > 7 )
           {
             v11 = (__int128 *)v16;
           }
-          v12 = ComputeAppIdFromExePath(v21, v11);
-          std::wstring::operator=((__int64)v19, (__int64)v12);
-          std::wstring::_Tidy_deallocate(v21);
+          v12 = ComputeAppIdFromExePath(&v19.SpinCount, v11);
+          std::wstring::operator=((__int64)&v19, (__int64)v12);
+          std::wstring::_Tidy_deallocate((void **)&v19.SpinCount);
         }
       }
-      std::wstring::wstring(a2, (__int64)v19);
+      std::wstring::wstring(a2, &v19);
     }
     else
     {

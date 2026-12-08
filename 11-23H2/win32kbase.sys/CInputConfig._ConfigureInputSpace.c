@@ -44,7 +44,7 @@ __int64 __fastcall CInputConfig::_ConfigureInputSpace(CInputConfig *this, struct
   POOL_FLAGS v21; // r10
   __int64 CurrentProcessWin32Process; // rax
   __int64 *v23; // [rsp+20h] [rbp-99h] BYREF
-  ULONG *p_Tag; // [rsp+28h] [rbp-91h]
+  void *p_Tag; // [rsp+28h] [rbp-91h]
   CInputConfig *v25; // [rsp+30h] [rbp-89h]
   CInputConfig *v26; // [rsp+38h] [rbp-81h]
   __m128i BackTrace[13]; // [rsp+40h] [rbp-79h] BYREF
@@ -63,7 +63,7 @@ __int64 __fastcall CInputConfig::_ConfigureInputSpace(CInputConfig *this, struct
   KeEnterCriticalRegion();
   ExAcquireResourceSharedLite(CInputConfig::slock, 1u);
   v5 = *(CInputConfig **)this;
-  p_Tag = (ULONG *)this;
+  p_Tag = this;
   v25 = v5;
   for ( i = *(CInputConfig **)v5; ; i = *(CInputConfig **)i )
   {

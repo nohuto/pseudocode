@@ -23,7 +23,7 @@ __int64 __fastcall RtlpCopyAces(
         char a11,
         int a12,
         unsigned int *a13,
-        __int64 a14)
+        PACL a14)
 {
   char v14; // r11
   char v15; // si
@@ -31,9 +31,9 @@ __int64 __fastcall RtlpCopyAces(
   _DWORD *v17; // r10
   unsigned __int8 v18; // al
   __int64 v19; // r8
-  __int64 v20; // r9
+  PACL v20; // r9
   unsigned int v21; // eax
-  int *v22; // rbx
+  PACL v22; // rbx
   __int64 v23; // r13
   unsigned int v24; // ecx
   unsigned int v25; // r12d
@@ -41,10 +41,10 @@ __int64 __fastcall RtlpCopyAces(
   int v27; // ecx
   _DWORD *v28; // rdx
   int v29; // ecx
-  unsigned int v30; // eax
+  unsigned int AclRevision; // eax
   int v31; // r8d
   int v32; // eax
-  signed __int64 v34; // r14
+  __int64 v34; // r14
   int v35; // ecx
   char v36; // r8
   char v37; // al
@@ -72,7 +72,7 @@ __int64 __fastcall RtlpCopyAces(
   v48 = a7;
   v47 = a8;
   v46 = a9;
-  v18 = *(_BYTE *)a14 - 2;
+  v18 = a14->AclRevision - 2;
   v44 = a3;
   v19 = a1;
   v45 = a2;
@@ -82,22 +82,22 @@ __int64 __fastcall RtlpCopyAces(
   {
     return 3221225560LL;
   }
-  v20 = a14 + 8;
+  v20 = a14 + 1;
   v21 = 0;
-  v22 = (int *)(a14 + 8);
-  while ( v21 < *(unsigned __int16 *)(a14 + 4) )
+  v22 = a14 + 1;
+  while ( v21 < a14->AceCount )
   {
-    if ( (unsigned __int64)v22 >= a14 + (unsigned __int64)*(unsigned __int16 *)(a14 + 2) )
+    if ( v22 >= (PACL)((char *)a14 + a14->AclSize) )
     {
       return 3221225597LL;
     }
     ++v21;
-    v22 = (int *)((char *)v22 + *((unsigned __int16 *)v22 + 1));
+    v22 = (PACL)((char *)v22 + v22->AclSize);
   }
   v23 = a1 + 8;
   v24 = 0;
   v25 = 0;
-  if ( (unsigned __int64)v22 > a14 + (unsigned __int64)*(unsigned __int16 *)(a14 + 2) )
+  if ( v22 > (PACL)((char *)a14 + a14->AclSize) )
   {
     v22 = 0LL;
   }
@@ -115,13 +115,13 @@ __int64 __fastcall RtlpCopyAces(
       {
         goto LABEL_30;
       }
-      for ( i = 0; i < *(unsigned __int16 *)(a14 + 4); ++i )
+      for ( i = 0; i < a14->AceCount; ++i )
       {
-        if ( *(_BYTE *)v20 == 17 )
+        if ( v20->AclRevision == 17 )
         {
           goto LABEL_31;
         }
-        v20 += *(unsigned __int16 *)(v20 + 2);
+        v20 = (PACL)((char *)v20 + v20->AclSize);
       }
     }
     else if ( a12 == 3 )
@@ -143,15 +143,14 @@ LABEL_34:
         if ( !a5 )
         {
           v34 = *(unsigned __int16 *)(v23 + 2);
-          if ( v22 && v34 <= a14 + *(unsigned __int16 *)(a14 + 2) - (_QWORD)v22 )
+          if ( v22 && v34 <= (__int64)a14 + a14->AclSize - (_QWORD)v22 )
           {
             if ( !v15 )
             {
               memmove(v22, (const void *)v23, *(unsigned __int16 *)(v23 + 2));
-              if ( (*(_BYTE *)v22 < 0xBu || (unsigned __int8)(*(_BYTE *)v22 - 13) <= 1u)
-                && (*((_BYTE *)v22 + 1) & 8) == 0 )
+              if ( (v22->AclRevision < 0xBu || (unsigned __int8)(v22->AclRevision - 13) <= 1u) && (v22->Sbz1 & 8) == 0 )
               {
-                v27 = v22[1];
+                v27 = *(_DWORD *)&v22->AceCount;
                 v28 = v45;
                 if ( v27 < 0 )
                 {
@@ -170,9 +169,9 @@ LABEL_34:
                   v27 |= v45[3];
                 }
                 v29 = v27 & 0xFFFFFFF;
-                v22[1] = v29;
-                v30 = *(unsigned __int8 *)v22;
-                if ( (unsigned __int8)v30 <= 0xAu && (v31 = 1651, _bittest(&v31, v30)) )
+                *(_DWORD *)&v22->AceCount = v29;
+                AclRevision = v22->AclRevision;
+                if ( (unsigned __int8)AclRevision <= 0xAu && (v31 = 1651, _bittest(&v31, AclRevision)) )
                 {
                   v32 = v28[3];
                 }
@@ -180,14 +179,14 @@ LABEL_34:
                 {
                   v32 = v28[3] | 0x1000000;
                 }
-                v22[1] = v29 & v32;
+                *(_DWORD *)&v22->AceCount = v29 & v32;
               }
               v14 = a4;
-              *((_BYTE *)v22 + 1) &= ~a4;
+              v22->Sbz1 &= ~a4;
 LABEL_27:
-              ++*(_WORD *)(a14 + 4);
+              ++a14->AceCount;
 LABEL_28:
-              v22 = (int *)((char *)v22 + (unsigned int)v34);
+              v22 = (PACL)((char *)v22 + (unsigned int)v34);
 LABEL_29:
               v24 = *(_DWORD *)&v42[7];
               v25 += v34;
@@ -196,7 +195,7 @@ LABEL_29:
               goto LABEL_30;
             }
 LABEL_57:
-            v22 = (int *)(a14 + *(unsigned __int16 *)(a14 + 2));
+            v22 = (PACL)((char *)a14 + a14->AclSize);
             goto LABEL_29;
           }
 LABEL_56:
@@ -232,7 +231,7 @@ LABEL_56:
                   0,
                   &v43,
                   &v42[3],
-                  a14,
+                  (__int64)a14,
                   0LL,
                   &v42[2],
                   v42) )
@@ -254,7 +253,7 @@ LABEL_49:
           else
           {
             v14 = a4;
-            *((_BYTE *)v22 + 1) &= ~a4;
+            v22->Sbz1 &= ~a4;
             v35 = *(_DWORD *)&v42[3];
           }
         }
@@ -273,7 +272,7 @@ LABEL_49:
         {
           if ( !v15 )
           {
-            *((_BYTE *)v22 + 1) = ~v14 & (*((_BYTE *)v22 + 1) | *(_BYTE *)(v23 + 1) & 0x1F);
+            v22->Sbz1 = ~v14 & (v22->Sbz1 | *(_BYTE *)(v23 + 1) & 0x1F);
             goto LABEL_28;
           }
           goto LABEL_57;
@@ -285,7 +284,7 @@ LABEL_51:
           {
             goto LABEL_28;
           }
-          v22 = (int *)(a14 + *(unsigned __int16 *)(a14 + 2));
+          v22 = (PACL)((char *)a14 + a14->AclSize);
           goto LABEL_29;
         }
         LODWORD(v34) = *(unsigned __int16 *)(v23 + 2) + (_DWORD)v34;
@@ -293,7 +292,7 @@ LABEL_51:
         {
           return 3221225597LL;
         }
-        if ( *(unsigned __int16 *)(v23 + 2) <= a14 + *(unsigned __int16 *)(a14 + 2) - (_QWORD)v43 )
+        if ( *(unsigned __int16 *)(v23 + 2) <= (__int64)a14 + a14->AclSize - (_QWORD)v43 )
         {
           if ( !v15 )
           {
@@ -313,7 +312,7 @@ LABEL_51:
       goto LABEL_34;
     }
 LABEL_30:
-    v20 = a14 + 8;
+    v20 = a14 + 1;
     v19 = v50;
     ++v24;
     v23 += *(unsigned __int16 *)(v23 + 2);

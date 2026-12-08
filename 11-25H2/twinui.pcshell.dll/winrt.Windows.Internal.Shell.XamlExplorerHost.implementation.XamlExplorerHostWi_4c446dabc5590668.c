@@ -27,7 +27,7 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerH
         const struct winrt::Windows::Foundation::Rect *a3,
         int a4)
 {
-  __int64 *v8; // r12
+  RTL_SRWLOCK *v8; // r12
   const char *v9; // r9
   int v10; // r14d
   int v11; // r15d
@@ -69,7 +69,7 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerH
   *(_QWORD *)this = &winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK::`vftable'{for `winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow_WASDK,winrt::Windows::Foundation::IClosable,IXamlExplorerHostWindowLocal>>'};
   *((_QWORD *)this + 3) = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK>::`vftable'{for `winrt::impl::root_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow_WASDK,winrt::Windows::Foundation::IClosable,IXamlExplorerHostWindowLocal>'};
   *((_QWORD *)this + 5) = 0LL;
-  v8 = (__int64 *)((char *)this + 48);
+  v8 = (RTL_SRWLOCK *)((char *)this + 48);
   *((_QWORD *)this + 6) = 0LL;
   *((_WORD *)this + 28) = 0;
   *((_QWORD *)this + 8) = 0LL;
@@ -139,9 +139,11 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerH
   v33 = 0LL;
   v15 = winrt::Microsoft::UI::s_impl(v14, &v36);
   winrt::check_hresult(&v28, v15, &v32);
-  winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Child(v8, &v36);
+  winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Child(
+    (struct IUnknown *)v8,
+    &v36);
   v16 = winrt::impl::consume_Windows_UI_Internal_Input_IInputSiteStatics<winrt::Windows::UI::Internal::Input::IInputSiteStatics>::GetForCurrentProcess(
-          v8,
+          (__int64 *)v8,
           &v30);
   v18 = winrt::impl::consume_Microsoft_UI_Content_IDesktopSiteBridge<winrt::Microsoft::UI::Content::DesktopChildSiteBridge>::WindowId(
           (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v16,
@@ -158,7 +160,7 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerH
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ExplorerSmoothResize>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ExplorerSmoothResize>::GetImpl'::`2'::impl) )
   {
     v20 = (SmoothResize *)winrt::impl::consume_Windows_UI_Internal_Input_IInputSiteStatics<winrt::Windows::UI::Internal::Input::IInputSiteStatics>::GetForCurrentProcess(
-                            v8,
+                            (__int64 *)v8,
                             &v31);
     SmoothResize::TryEnable(v20, v21);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);

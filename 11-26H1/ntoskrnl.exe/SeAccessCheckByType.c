@@ -65,14 +65,14 @@ __int64 __fastcall SeAccessCheckByType(
         char *a5,
         unsigned int a6,
         void *a7,
-        _DWORD *a8,
+        PPRIVILEGE_SET a8,
         _DWORD *a9,
         _DWORD *a10,
         _DWORD *a11,
         char a12)
 {
   void *v13; // r9
-  _DWORD *v14; // r11
+  _DWORD *p_PrivilegeCount; // r11
   _DWORD *v15; // rcx
   _DWORD *v16; // r10
   int v17; // r14d
@@ -111,7 +111,7 @@ __int64 __fastcall SeAccessCheckByType(
   __int64 v51; // rcx
   unsigned int k; // eax
   __int64 v53; // rbx
-  int v54; // ebx
+  unsigned int v54; // ebx
   __int16 v55; // cx
   __int64 v56; // rax
   ACL *v57; // rcx
@@ -233,7 +233,7 @@ __int64 __fastcall SeAccessCheckByType(
   v138 = a5;
   v124 = a6;
   v139 = a7;
-  v14 = a8;
+  p_PrivilegeCount = &a8->PrivilegeCount;
   v126 = a8;
   v150 = a9;
   v15 = a10;
@@ -279,7 +279,7 @@ __int64 __fastcall SeAccessCheckByType(
     v13 = *(void **)v141;
     v15 = v125;
     v16 = Address;
-    v14 = v126;
+    p_PrivilegeCount = v126;
   }
   else
   {
@@ -307,11 +307,11 @@ __int64 __fastcall SeAccessCheckByType(
     v23 = 4LL * a6;
     ProbeForWrite(v16, v23, 4u);
     ProbeForWrite(v125, v23, 4u);
-    v14 = v126;
+    p_PrivilegeCount = v126;
   }
-  if ( v14 && v128 >= 0x14 )
+  if ( p_PrivilegeCount && v128 >= 0x14 )
   {
-    RtlWriteULongToUser(v14, 0);
+    RtlWriteULongToUser(p_PrivilegeCount, 0);
   }
   RtlCopyFromUser(&Destination, v139, 0x10uLL);
   v13 = *(void **)v141;
@@ -652,7 +652,7 @@ LABEL_111:
                 v137 = v57;
                 if ( v57 )
                 {
-                  ScopedPolicySid = (void *)SepGetScopedPolicySid((__int64)v57);
+                  ScopedPolicySid = (void *)SepGetScopedPolicySid(v57);
                   if ( ScopedPolicySid )
                   {
                     Cap = SepRmReferenceFindCap(ScopedPolicySid, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v147);
@@ -946,7 +946,7 @@ LABEL_185:
               if ( !v142 )
               {
                 LODWORD(v73) = (unsigned __int8)v73;
-                if ( (int)AuthzBasepInitializeResourceClaimsFromSacl((__int64)v137, &v142) < 0 )
+                if ( (int)AuthzBasepInitializeResourceClaimsFromSacl(v137, &v142) < 0 )
                 {
                   LODWORD(v73) = 1;
                 }

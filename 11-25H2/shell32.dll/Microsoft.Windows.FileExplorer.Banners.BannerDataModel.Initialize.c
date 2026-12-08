@@ -49,7 +49,10 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerDataModel::I
   }
   *((_DWORD *)v1 + 20) = SHGlobalCounterGetValue(GLOBALCOUNTER_BANNERS_DATAMODEL_CACHE_MACHINEWIDE);
   SHGlobalCounterIncrement(GLOBALCOUNTER_BANNERS_DATAMODEL_CACHE_MACHINEWIDE);
-  ThreadpoolTimer = CreateThreadpoolTimer(lambda_246b91cc72685d5810e10b9011c3a432_::_lambda_invoker_cdecl_, v1, 0LL);
+  ThreadpoolTimer = CreateThreadpoolTimer(
+                      (PTP_TIMER_CALLBACK)lambda_246b91cc72685d5810e10b9011c3a432_::_lambda_invoker_cdecl_,
+                      v1,
+                      0LL);
   wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(
     (_TP_TIMER **)v1 + 8,
     ThreadpoolTimer);

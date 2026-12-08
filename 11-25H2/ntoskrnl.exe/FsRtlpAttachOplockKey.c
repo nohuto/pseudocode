@@ -59,12 +59,12 @@ __int64 __fastcall FsRtlpAttachOplockKey(IRP *a1)
     {
       return 0LL;
     }
-    v7 = IoSetOplockKeyContext((__int64)CurrentStackLocation->FileObject, (__int128 *)EcpContext, 1u);
+    v7 = IoSetOplockKeyContext(CurrentStackLocation->FileObject, (__int128 *)EcpContext, 1u);
     FsRtlFreeExtraCreateParameter(EcpContext);
   }
   else
   {
-    v7 = IoSetOplockKeyContext((__int64)CurrentStackLocation->FileObject, (__int128 *)EcpContext, 2u);
+    v7 = IoSetOplockKeyContext(CurrentStackLocation->FileObject, (__int128 *)EcpContext, 2u);
     FsRtlAcknowledgeEcp(EcpContext);
   }
   if ( v7 == -1073741823 )

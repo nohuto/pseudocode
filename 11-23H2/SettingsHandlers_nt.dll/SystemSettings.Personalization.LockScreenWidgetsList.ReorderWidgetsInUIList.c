@@ -51,7 +51,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::ReorderW
   int v5; // eax
   int v6; // eax
   SystemSettings::Personalization::LockScreenWidgetsList *v7; // rdi
-  signed int *v8; // rsi
+  int *v8; // rsi
   __int64 v9; // rcx
   int Size; // eax
   unsigned int v11; // r12d
@@ -84,7 +84,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::ReorderW
   __int64 *v38; // [rsp+38h] [rbp-140h] BYREF
   volatile signed __int32 *v39; // [rsp+40h] [rbp-138h] BYREF
   __int64 v40; // [rsp+48h] [rbp-130h] BYREF
-  signed int v41; // [rsp+50h] [rbp-128h] BYREF
+  int v41; // [rsp+50h] [rbp-128h] BYREF
   volatile signed __int32 *v42; // [rsp+58h] [rbp-120h] BYREF
   __int64 *v43; // [rsp+60h] [rbp-118h] BYREF
   __int128 v44; // [rsp+68h] [rbp-110h] BYREF
@@ -130,7 +130,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::ReorderW
   v7 = v3;
   v50 = v3;
   v51 = 1;
-  v8 = (signed int *)((char *)v3 + 264);
+  v8 = (int *)((char *)v3 + 264);
   if ( *((_DWORD *)v3 + 66) == a2 || *v8 == -1 )
   {
     tip2::tip_test<tip2::details::merged_data<SystemSettings::Personalization::_tip_ReorderWidgetsInUIListTest,SystemSettings::Personalization::_tip_ReorderWidgetsInUIListTest>>::complete((__int64 *)&v39);

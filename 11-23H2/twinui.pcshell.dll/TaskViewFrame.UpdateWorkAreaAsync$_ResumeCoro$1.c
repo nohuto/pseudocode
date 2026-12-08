@@ -116,11 +116,11 @@ LABEL_8:
                                   *(_QWORD *)(a1 + 176))[1];
         v12 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::DynamicSafeWorkArea(
                          (_QWORD *)(a1 + 72),
-                         (_OWORD *)(a1 + 184))
+                         (RECT *)(a1 + 184))
             + 1;
         v13 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::DynamicSafeWorkArea(
                          (_QWORD *)(a1 + 72),
-                         (_OWORD *)(a1 + 200));
+                         (RECT *)(a1 + 200));
         XamlSwitcherTelemetry::WorkAreaUpdate<float &,float &,float,float,double &>(
           (float *)(v4 + 60),
           (float *)(v4 + 52),

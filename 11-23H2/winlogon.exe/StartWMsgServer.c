@@ -13,7 +13,7 @@
 __int64 StartWMsgServer()
 {
   unsigned int v0; // ebx
-  CUser *v1; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v1; // rcx
   unsigned __int16 v2; // dx
   wchar_t pszDest[40]; // [rsp+40h] [rbp-68h] BYREF
 
@@ -21,9 +21,9 @@ __int64 StartWMsgServer()
   if ( v0 )
   {
     v1 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v2 = 21;
       goto LABEL_13;
@@ -36,9 +36,9 @@ __int64 StartWMsgServer()
     if ( v0 )
     {
       v1 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v2 = 22;
         goto LABEL_13;
@@ -51,9 +51,9 @@ __int64 StartWMsgServer()
       if ( v0 )
       {
         v1 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v2 = 23;
           goto LABEL_13;
@@ -67,9 +67,9 @@ __int64 StartWMsgServer()
         if ( v0 )
         {
           v1 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v2 = 24;
             goto LABEL_13;
@@ -81,9 +81,9 @@ __int64 StartWMsgServer()
           if ( v0 )
           {
             v1 = WPP_GLOBAL_Control;
-            if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+              && WPP_GLOBAL_Control->Level >= 2u )
             {
               v2 = 25;
               goto LABEL_13;
@@ -100,13 +100,13 @@ __int64 StartWMsgServer()
             if ( v0 )
             {
               v1 = WPP_GLOBAL_Control;
-              if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-                && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+                && WPP_GLOBAL_Control->Level >= 2u )
               {
                 v2 = 26;
 LABEL_13:
-                WPP_SF_d(*((_QWORD *)v1 + 2), v2, (__int64)&WPP_809920f00406303c4ef054ac00db20a5_Traceguids, v0);
+                WPP_SF_d(v1->Logger, v2, (__int64)&WPP_809920f00406303c4ef054ac00db20a5_Traceguids, v0);
               }
             }
           }

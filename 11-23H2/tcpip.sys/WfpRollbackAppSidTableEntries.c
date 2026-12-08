@@ -21,7 +21,7 @@ void WfpRollbackAppSidTableEntries()
   Enumerator_24 = 0LL;
   RtlInitEnumerationHashTable(appSidTable, (PRTL_DYNAMIC_HASH_TABLE_ENUMERATOR)((char *)&HashTable + 8));
   *(_QWORD *)&HashTable = v0;
-  while ( WfpHashtableIteratorGetNext((__int64)&HashTable, &v4) )
+  while ( WfpHashtableIteratorGetNext((_RTL_DYNAMIC_HASH_TABLE_ENUMERATOR *)&HashTable, &v4) )
   {
     BYTE4(v4[2].Linkage.Flink) = 0;
   }

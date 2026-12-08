@@ -104,7 +104,7 @@ __int64 __fastcall CWindowNode::CollectOcclusion(
   unsigned int v65; // r13d
   int v66; // r12d
   __int64 v67; // rbx
-  const struct CMILMatrix *v68; // r9
+  CWindowNode *v68; // r9
   signed __int32 v69; // eax
   __int64 v70; // rcx
   int CurrentRenderingRealization; // eax

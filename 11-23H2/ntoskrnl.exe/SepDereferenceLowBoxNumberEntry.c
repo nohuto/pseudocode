@@ -74,7 +74,7 @@ __int64 __fastcall SepDereferenceLowBoxNumberEntry(unsigned int a1, __int64 a2)
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v9, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)PushLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)PushLock);
     }
     KeAbPostRelease((ULONG_PTR)PushLock);
     KeLeaveCriticalRegion();
@@ -94,7 +94,7 @@ __int64 __fastcall SepDereferenceLowBoxNumberEntry(unsigned int a1, __int64 a2)
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)PushLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)PushLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)PushLock);
     }
     KeAbPostRelease((ULONG_PTR)PushLock);
     KeLeaveCriticalRegion();

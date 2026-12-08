@@ -19,7 +19,7 @@ __int64 __fastcall MxInitializePfnsForValidMappings(__int64 a1)
   int v6; // ecx
   int v7; // edx
   __int64 result; // rax
-  unsigned int v9; // [rsp+38h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+38h] [rbp+10h] BYREF
 
   MxWalkBootPageTables(a1, 2);
   MiIssueFlushTbEntire(0, -1);
@@ -36,7 +36,7 @@ __int64 __fastcall MxInitializePfnsForValidMappings(__int64 a1)
     LOBYTE(v2) = 2;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v2);
   }
-  v9 = 0;
+  v9.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
   {
     do

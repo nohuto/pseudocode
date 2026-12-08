@@ -19,8 +19,8 @@
 
 void __fastcall SeLogAccessFailure(char *Object, __int64 a2, __int64 a3, ULONGLONG a4, __int64 a5, char a6, char a7)
 {
-  ULONGLONG v7; // r13
-  char *v8; // rdi
+  __int64 v7; // r13
+  ULONG_PTR v8; // rdi
   bool v9; // cl
   bool v10; // zf
   const wchar_t *v11; // rax
@@ -158,7 +158,7 @@ void __fastcall SeLogAccessFailure(char *Object, __int64 a2, __int64 a3, ULONGLO
   __int64 v143; // [rsp+148h] [rbp+48h]
   int *v144; // [rsp+150h] [rbp+50h]
   __int64 v145; // [rsp+158h] [rbp+58h]
-  char *v146; // [rsp+160h] [rbp+60h]
+  ULONG_PTR v146; // [rsp+160h] [rbp+60h]
   __int64 v147; // [rsp+168h] [rbp+68h]
   int *v148; // [rsp+170h] [rbp+70h]
   __int64 v149; // [rsp+178h] [rbp+78h]
@@ -177,7 +177,7 @@ void __fastcall SeLogAccessFailure(char *Object, __int64 a2, __int64 a3, ULONGLO
   v7 = a5;
   v125 = a4;
   v122 = 0LL;
-  v8 = Object;
+  v8 = (ULONG_PTR)Object;
   v119 = 0LL;
   v126 = 0LL;
   v120 = 0LL;
@@ -202,25 +202,25 @@ void __fastcall SeLogAccessFailure(char *Object, __int64 a2, __int64 a3, ULONGLO
   if ( Object )
   {
     v9 = 0;
-    v109 = *((_DWORD *)v8 + 48);
-    v110 = *((_DWORD *)v8 + 49);
+    v109 = *(_DWORD *)(v8 + 192);
+    v110 = *(_DWORD *)(v8 + 196);
   }
   else
   {
-    v8 = (char *)PsReferenceEffectiveToken((__int64)KeGetCurrentThread(), 0x67446553u, &v109, &v101, &v110, 0LL);
+    v8 = PsReferenceEffectiveToken((__int64)KeGetCurrentThread(), 0x67446553u, &v109, &v101, &v110, 0LL);
     if ( !v8 )
     {
       return;
     }
     v9 = 1;
   }
-  v10 = (*((_DWORD *)v8 + 50) & 0x1000000) == 0;
+  v10 = (*(_DWORD *)(v8 + 200) & 0x1000000) == 0;
   v101 = v9;
   if ( v10 )
   {
     if ( v9 )
     {
-      ObfDereferenceObjectWithTag(v8, 'gDeS');
+      ObfDereferenceObjectWithTag((PVOID)v8, 'gDeS');
     }
     return;
   }
@@ -302,7 +302,7 @@ void __fastcall SeLogAccessFailure(char *Object, __int64 a2, __int64 a3, ULONGLO
   v143 = 4LL;
   v145 = 4LL;
   v147 = 4LL;
-  v23 = *((_QWORD *)v8 + 135);
+  v23 = *(_QWORD *)(v8 + 1080);
   if ( v23 )
   {
     v24 = (int *)(v23 + 40);
@@ -314,14 +314,14 @@ void __fastcall SeLogAccessFailure(char *Object, __int64 a2, __int64 a3, ULONGLO
   v148 = v24;
   v149 = 4LL;
   v113 = 1;
-  v25 = 4 * *(unsigned __int8 *)(**((_QWORD **)v8 + 19) + 1LL) + 12;
+  v25 = 4 * *(unsigned __int8 *)(**(_QWORD **)(v8 + 152) + 1LL) + 12;
   Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v25, 'iSeS');
   P = Pool2;
   v27 = Pool2;
   if ( Pool2 )
   {
-    *Pool2 = *(_DWORD *)(*((_QWORD *)v8 + 19) + 8LL);
-    memmove(Pool2 + 1, **((const void ***)v8 + 19), 4LL * *(unsigned __int8 *)(**((_QWORD **)v8 + 19) + 1LL) + 8);
+    *Pool2 = *(_DWORD *)(*(_QWORD *)(v8 + 152) + 8LL);
+    memmove(Pool2 + 1, **(const void ***)(v8 + 152), 4LL * *(unsigned __int8 *)(**(_QWORD **)(v8 + 152) + 1LL) + 8);
     v153 = v25;
     v28 = &v113;
     v29 = 12;
@@ -350,7 +350,7 @@ void __fastcall SeLogAccessFailure(char *Object, __int64 a2, __int64 a3, ULONGLO
   }
   v151 = 4LL;
   v150 = v28;
-  v37 = *((_QWORD *)v8 + 98);
+  v37 = *(_QWORD *)(v8 + 784);
   *v31 = 4;
   *v32 = 0;
   v38 = 3;
@@ -358,7 +358,7 @@ void __fastcall SeLogAccessFailure(char *Object, __int64 a2, __int64 a3, ULONGLO
   {
     v108 = 3;
     *v30 = &v115;
-    v81 = *((_QWORD *)v8 + 98);
+    v81 = *(_QWORD *)(v8 + 784);
     v82 = *(unsigned __int8 *)(v81 + 1);
     *(_DWORD *)v36 = 0;
     v39 = 2;
@@ -372,7 +372,7 @@ void __fastcall SeLogAccessFailure(char *Object, __int64 a2, __int64 a3, ULONGLO
     v39 = 1;
   }
   v112 = v39 + v29;
-  if ( !*((_DWORD *)v8 + 200) )
+  if ( !*(_DWORD *)(v8 + 800) )
   {
     v40 = 2LL * (unsigned int)(v39 + v29);
     v121 = 0LL;
@@ -384,13 +384,13 @@ LABEL_31:
   }
   v106 = 0;
   v83 = 0;
-  v84 = *((_DWORD *)v8 + 200);
+  v84 = *(_DWORD *)(v8 + 800);
   if ( v84 )
   {
     for ( i = 0; i < v84; ++i )
     {
       v86 = i;
-      v83 += 4 * *(unsigned __int8 *)(*(_QWORD *)(*((_QWORD *)v8 + 99) + 16 * v86) + 1LL) + 12;
+      v83 += 4 * *(unsigned __int8 *)(*(_QWORD *)(*(_QWORD *)(v8 + 792) + 16 * v86) + 1LL) + 12;
     }
   }
   v87 = ExAllocatePool2(POOL_FLAG_PAGED, v83, 'iSeS');
@@ -398,7 +398,7 @@ LABEL_31:
   v88 = v87;
   if ( v87 )
   {
-    v89 = *((_DWORD *)v8 + 200);
+    v89 = *(_DWORD *)(v8 + 800);
     v106 = v89;
     if ( v89 )
     {
@@ -407,12 +407,12 @@ LABEL_31:
       do
       {
         v94 = 2LL * v93;
-        *v92 = *(_DWORD *)(*((_QWORD *)v8 + 99) + 16LL * v93 + 8);
-        v95 = *(unsigned __int8 **)(*((_QWORD *)v8 + 99) + 16LL * v93);
+        *v92 = *(_DWORD *)(*(_QWORD *)(v8 + 792) + 16LL * v93 + 8);
+        v95 = *(unsigned __int8 **)(*(_QWORD *)(v8 + 792) + 16LL * v93);
         memmove(v92 + 1, v95, 4LL * v95[1] + 8);
         ++v93;
         v89 = v106;
-        v92 += *(unsigned __int8 *)(*(_QWORD *)(*((_QWORD *)v8 + 99) + 8 * v94) + 1LL) + 3;
+        v92 += *(unsigned __int8 *)(*(_QWORD *)(*(_QWORD *)(v8 + 792) + 8 * v94) + 1LL) + 3;
       }
       while ( v93 < v106 );
       v13 = v123;
@@ -653,7 +653,7 @@ LABEL_51:
   }
   if ( v101 )
   {
-    ObfDereferenceObjectWithTag(v8, 'gDeS');
+    ObfDereferenceObjectWithTag((PVOID)v8, 'gDeS');
   }
   if ( v102[0] )
   {

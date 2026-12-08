@@ -18,7 +18,7 @@ __int64 __fastcall CTSimpleArray<CAutoMemPtr<TIME_ZONE_INFORMATION_EX>,429496729
   unsigned __int64 *v9; // r12
   unsigned __int64 v10; // rbp
   __int64 v11; // rax
-  _QWORD *v12; // rcx
+  __int64 *v12; // rcx
   __int64 v13; // rax
 
   v3 = a1 + 1;
@@ -49,7 +49,7 @@ __int64 __fastcall CTSimpleArray<CAutoMemPtr<TIME_ZONE_INFORMATION_EX>,429496729
   }
   v11 = *a1;
   *v3 = v10;
-  v12 = (_QWORD *)(v11 + 8 * a3);
+  v12 = (__int64 *)(v11 + 8 * a3);
   if ( v12 )
   {
     *v12 = 0LL;

@@ -48,7 +48,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowData::Get
   v21 = SRWLock;
   std::unordered_set<winrt::guid>::unordered_set<winrt::guid>((__int64)&v17);
   winrt::impl::consume_Windows_Internal_UI_Shell_IWindowTabDataModel<winrt::Windows::Internal::UI::Shell::IWindowTabDataModel>::Tabs(
-    (__int64 *)&SRWLock[2],
+    SRWLock + 2,
     &v14);
   v6 = 0;
   v7 = winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::UI::Shell::WindowTabView>,winrt::Windows::Internal::UI::Shell::WindowTabView>::Size(&v14);

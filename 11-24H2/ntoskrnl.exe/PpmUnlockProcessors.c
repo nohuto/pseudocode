@@ -57,7 +57,7 @@ LABEL_2:
       {
         KeAddProcessorAffinityEx((unsigned __int16 *)&v14, v10);
       }
-      KeInterlockedClearProcessorAffinityEx(v12 + 72, Number);
+      KeInterlockedClearProcessorAffinityEx((struct _KAFFINITY_EX *)(v12 + 72), Number);
       result = KeRemoveProcessorAffinityEx(a1, v10);
       goto LABEL_2;
     }

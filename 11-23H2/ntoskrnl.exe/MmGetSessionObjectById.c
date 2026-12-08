@@ -48,7 +48,7 @@ void *__fastcall MmGetSessionObjectById(unsigned int a1)
     {
       ObfReferenceObjectWithTag(v1, 'tlfD');
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -65,7 +65,7 @@ void *__fastcall MmGetSessionObjectById(unsigned int a1)
         SchedulerAssist[5] &= v10;
         if ( v11 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

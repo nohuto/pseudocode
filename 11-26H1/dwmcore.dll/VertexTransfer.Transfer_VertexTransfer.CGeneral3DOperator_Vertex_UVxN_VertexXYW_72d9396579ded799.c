@@ -16,7 +16,7 @@ struct D2DQuaternion *__fastcall VertexTransfer::Transfer_VertexTransfer::CGener
 {
   struct D2D_POINT_2F *v3; // r15
   __int64 v6; // rax
-  CMILMatrix *v7; // rdx
+  float *v7; // rdx
   float *v8; // r9
   unsigned int v9; // r12d
   unsigned int v10; // esi
@@ -49,7 +49,7 @@ struct D2DQuaternion *__fastcall VertexTransfer::Transfer_VertexTransfer::CGener
   if ( v15 && v8 )
   {
     result = CalculateTBNFrameFrom3Vertices((struct D2DQuaternion *)&si128, (__int64)v3, (__int64 *)(a1 + 8), a3, v8);
-    v7 = (CMILMatrix *)a2;
+    v7 = a2;
     si128 = *(__m128i *)result;
   }
   if ( v9 )
@@ -63,11 +63,11 @@ struct D2DQuaternion *__fastcall VertexTransfer::Transfer_VertexTransfer::CGener
         (const struct D2D_POINT_2F *)v16,
         (const struct D2D_POINT_2F *)(*(_QWORD *)(a1 + 24) + (int)(*(_DWORD *)(a1 + 32) * v10)),
         *(_DWORD *)(a1 + 40),
-        v7,
+        (CMILMatrix *)v7,
         v17);
       *(_DWORD *)(v17 + 12) = *(_DWORD *)(v16 + 12);
       result = VertexTransfer::TransformDeviceSpacePositionAndNormal(v3, (CMILMatrix *)a3, &si128, v17);
-      v7 = (CMILMatrix *)a2;
+      v7 = a2;
       ++v3;
       ++v10;
     }

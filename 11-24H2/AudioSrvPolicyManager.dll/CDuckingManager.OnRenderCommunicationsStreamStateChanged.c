@@ -79,14 +79,14 @@ __int64 __fastcall CDuckingManager::OnRenderCommunicationsStreamStateChanged(
     wil::try_com_query_to<IDuckingController,IAudioStreamInfo * &>(&v21, (__int64)&v20);
     v16 = wil::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>(
             &v21,
-            a2);
+            (_RTL_CRITICAL_SECTION *)a2);
     v17 = *v16;
     *v16 = 0LL;
     v27 = v17;
     v28 = v6;
     wil::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>(
       v29,
-      (__int64)v20);
+      v20);
     v22 = off_180055978;
     v18 = v27;
     v27 = 0LL;
@@ -117,14 +117,14 @@ __int64 __fastcall CDuckingManager::OnRenderCommunicationsStreamStateChanged(
     wil::try_com_query_to<IDuckingController,IAudioStreamInfo * &>(&v21, (__int64)&v20);
     v10 = wil::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>(
             &v21,
-            a2);
+            (_RTL_CRITICAL_SECTION *)a2);
     v11 = *v10;
     *v10 = 0LL;
     v27 = v11;
     v28 = v6;
     wil::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>(
       v29,
-      (__int64)v20);
+      v20);
     v22 = off_1800559A8;
     v12 = v27;
     v27 = 0LL;

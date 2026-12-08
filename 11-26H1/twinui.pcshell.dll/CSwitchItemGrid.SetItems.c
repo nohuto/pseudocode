@@ -66,7 +66,7 @@ LABEL_16:
     {
       v21 = 0LL;
       v11 = *(__int64 (__fastcall **)(struct IObservableObjectArray *, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
-      v12 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v21);
+      v12 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v21);
       v13 = v11(a2, i, &GUID_00000000_0000_0000_c000_000000000046, v12);
       v14 = v13;
       if ( v13 < 0 )

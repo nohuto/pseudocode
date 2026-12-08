@@ -20,7 +20,7 @@
 __int64 __fastcall WfpNlShimDiscoverPhysicalNexthopInterface(int a1, __int64 *a2)
 {
   __int64 *v3; // r14
-  __int16 *v4; // rdx
+  IN6_ADDR *v4; // rdx
   char *v6; // rdi
   int v7; // ecx
   unsigned int v8; // edi
@@ -38,12 +38,12 @@ __int64 __fastcall WfpNlShimDiscoverPhysicalNexthopInterface(int a1, __int64 *a2
   Context = 0LL;
   v3 = a2 + 7;
   v19 = 0LL;
-  v4 = (__int16 *)a2[4];
+  v4 = (IN6_ADDR *)a2[4];
   v6 = (char *)*v3;
   v7 = *(_DWORD *)(*(_QWORD *)(a2[2] + 48) + 16LL);
   if ( !v4 )
   {
-    v4 = (__int16 *)*MEMORY[0x10];
+    v4 = (IN6_ADDR *)*MEMORY[0x10];
   }
   if ( (unsigned int)(v7 - 13) > 1 )
   {
@@ -51,10 +51,10 @@ __int64 __fastcall WfpNlShimDiscoverPhysicalNexthopInterface(int a1, __int64 *a2
     {
       return (unsigned int)-1073741822;
     }
-    if ( *v4 == 544 )
+    if ( v4->u.Word[0] == 544 )
     {
       LOBYTE(v17) = 0;
-      if ( !(unsigned int)WfpQueryRealNextHopInterface(11, v4, 0, (__int64 *)&Context, &v17) )
+      if ( !(unsigned int)WfpQueryRealNextHopInterface(11, v4, 0, (__int64 *)&Context, (_LOCK_STATE_EX *)&v17) )
       {
         if ( !(_BYTE)v17 )
         {

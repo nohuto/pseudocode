@@ -2941,7 +2941,7 @@ LABEL_165:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_P3D_RENDERING_Start,
         v411,
         1u,
@@ -2955,7 +2955,7 @@ LABEL_165:
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
       {
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_P3D_RENDERING_Stop,
           v412,
           1u,

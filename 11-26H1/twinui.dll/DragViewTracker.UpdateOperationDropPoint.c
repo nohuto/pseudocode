@@ -13,7 +13,7 @@
 
 __int64 __fastcall DragViewTracker::UpdateOperationDropPoint(RTL_SRWLOCK *this, struct _GUID *a2, struct tagPOINT a3)
 {
-  DragViewTracker *v4; // rdi
+  RTL_SRWLOCK *v4; // rdi
   _QWORD *v6; // rcx
   _QWORD *v7; // rax
   _QWORD *v8; // r8
@@ -25,9 +25,9 @@ __int64 __fastcall DragViewTracker::UpdateOperationDropPoint(RTL_SRWLOCK *this, 
   __int64 v15; // [rsp+40h] [rbp+8h] BYREF
   RTL_SRWLOCK *v16; // [rsp+58h] [rbp+20h] BYREF
 
-  v4 = (DragViewTracker *)this;
+  v4 = this;
   wil::AcquireSRWLockExclusive(&v16, this + 9);
-  v4 = (DragViewTracker *)((char *)v4 + 48);
+  v4 += 6;
   std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
     (__int64)v4,
     &v12);

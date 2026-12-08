@@ -40,7 +40,7 @@ void __fastcall MiInsertHugeRangeInList(unsigned __int16 *a1, __int64 a2, char a
   int v16; // ebx
   __int64 v17; // rax
   unsigned __int64 *v18; // [rsp+20h] [rbp-58h]
-  unsigned int v19; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v19; // [rsp+80h] [rbp+8h] BYREF
   __int64 v20; // [rsp+88h] [rbp+10h]
   unsigned __int8 v21; // [rsp+90h] [rbp+18h]
   __int64 v22; // [rsp+98h] [rbp+20h]
@@ -93,7 +93,7 @@ LABEL_18:
     v15 = v20;
     goto LABEL_19;
   }
-  v19 = 0;
+  v19.Value = 0;
   ColorHeadHugeRangeBase += 2 * ((unsigned int)(unsigned __int8)v3 % dword_140E2DB40[0]);
   if ( _interlockedbittestandset64(ColorHeadHugeRangeBase, 3uLL) )
   {

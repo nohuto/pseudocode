@@ -146,7 +146,7 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   v6 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>(
                     (winrt *)&v66,
                     v67);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 18, v6);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 18, v6);
   if ( v66 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v66);
@@ -218,7 +218,7 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   }
   winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v69);
   *(_QWORD *)&v58 = (char *)this - 40;
-  *((_QWORD *)&v58 + 1) = &winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnArrangedWindowResizeStarted;
+  *((_QWORD *)&v58 + 1) = winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnArrangedWindowResizeStarted;
   LODWORD(v63) = 0;
   HIDWORD(v63) = DWORD1(v72);
   v15 = operator new(40LL);
@@ -470,7 +470,7 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   {
     v87 = 0LL;
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 19, (__int64 *)&v87);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 19, (__int64 *)&v87);
   if ( v87 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v87);

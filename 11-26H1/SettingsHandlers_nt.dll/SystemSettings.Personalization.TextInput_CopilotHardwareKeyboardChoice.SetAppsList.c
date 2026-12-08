@@ -70,7 +70,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
   RTL_SRWLOCK *v28; // r13
   __int64 **v29; // rdi
   __int64 *v30; // rdx
-  __int64 *v31; // rbx
+  RTL_SRWLOCK **v31; // rbx
   signed int v32; // eax
   RTL_SRWLOCK *v33; // rbx
   DWORD v34; // edx
@@ -86,7 +86,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
   __int128 v45; // [rsp+50h] [rbp-B0h]
   __int64 *v46; // [rsp+68h] [rbp-98h] BYREF
   RTL_SRWLOCK *v47; // [rsp+70h] [rbp-90h] BYREF
-  volatile signed __int32 *v48; // [rsp+78h] [rbp-88h] BYREF
+  struct IUnknown v48; // [rsp+78h] [rbp-88h] BYREF
   RTL_SRWLOCK v49; // [rsp+80h] [rbp-80h] BYREF
   std::_Ref_count_base *v50[2]; // [rsp+88h] [rbp-78h]
   __int64 v51; // [rsp+98h] [rbp-68h] BYREF
@@ -248,7 +248,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
             }
             wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
               &v53,
-              (__int64)v72);
+              v72);
             std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::push_back(
               (__int64 **)a2,
               &v53);
@@ -257,7 +257,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
             winrt::handle_type<winrt::impl::hstring_traits>::close(&v54);
             winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v55);
             winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v59);
-            winrt::handle_type<winrt::impl::hstring_traits>::close(&v48);
+            winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v48);
             _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v49);
           }
         }
@@ -284,7 +284,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
       v30);
     v29[1] = *v29;
   }
-  v31 = (__int64 *)v28[1].Ptr;
+  v31 = (RTL_SRWLOCK **)v28[1].Ptr;
   while ( v31 != v28->Ptr )
   {
     wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
@@ -324,7 +324,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
           &v72);
   winrt::check_hresult((signed int *)&v71, v32, (unsigned int *)&v44);
   v33 = v72;
-  v48 = (volatile signed __int32 *)v72;
+  v48.lpVtbl = (IUnknownVtbl *)v72;
   LOBYTE(v71) = 0;
   v36 = wil::details::WaitForCompletion<Windows::Foundation::IAsyncOperation<bool> *>(v72, v34, v35);
   if ( v36 >= 0 )

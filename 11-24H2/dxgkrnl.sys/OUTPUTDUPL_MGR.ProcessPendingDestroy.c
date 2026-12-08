@@ -22,7 +22,7 @@ void __fastcall OUTPUTDUPL_MGR::ProcessPendingDestroy(struct _KTHREAD **this, st
   unsigned __int64 *v8; // rdi
   __int64 v9; // rdx
   __int64 v10; // r8
-  struct _KTHREAD *v11; // r14
+  struct _KTHREAD **v11; // r14
   struct _KTHREAD *v12; // rsi
   struct _KTHREAD *v13; // rbx
   struct _KTHREAD *v14; // rcx
@@ -72,10 +72,10 @@ void __fastcall OUTPUTDUPL_MGR::ProcessPendingDestroy(struct _KTHREAD **this, st
     DXGPUSHLOCK::LogEvent((DXGPUSHLOCK *)(this + 3), v9, v10);
     ExAcquirePushLockExclusiveEx((PULONG_PTR)this + 3, 0);
   }
-  v11 = (struct _KTHREAD *)(this + 7);
+  v11 = this + 7;
   this[4] = KeGetCurrentThread();
   v12 = this[7];
-  while ( v12 != v11 )
+  while ( v12 != (struct _KTHREAD *)v11 )
   {
     v13 = v12;
     v12 = *(struct _KTHREAD **)v12;

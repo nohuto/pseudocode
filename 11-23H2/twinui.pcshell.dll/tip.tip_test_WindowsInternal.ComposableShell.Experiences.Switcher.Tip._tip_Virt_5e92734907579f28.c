@@ -35,7 +35,7 @@ __int64 __fastcall tip::tip_test<WindowsInternal::ComposableShell::Experiences::
                                  &v11);
   v9 = (__int64)v5 + 16;
   v10 = v5;
-  std::shared_ptr<KBViewInfo>::operator=(a1, &v9);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, &v9);
   if ( v10 )
   {
     std::_Ref_count_base::_Decref(v10);
@@ -46,7 +46,7 @@ __int64 __fastcall tip::tip_test<WindowsInternal::ComposableShell::Experiences::
     v7 = (std::_Ref_count_base *)std::_Ref_count_obj2<tip::details::test_merged_data<WindowsInternal::ComposableShell::Experiences::Switcher::Tip::_tip_VirtualDesktopRearrangeTest>>::_Ref_count_obj2<tip::details::test_merged_data<WindowsInternal::ComposableShell::Experiences::Switcher::Tip::_tip_VirtualDesktopRearrangeTest>>((__int64)v6);
     v9 = (__int64)v7 + 16;
     v10 = v7;
-    std::shared_ptr<KBViewInfo>::operator=(a1, &v9);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, &v9);
     if ( v10 )
     {
       std::_Ref_count_base::_Decref(v10);

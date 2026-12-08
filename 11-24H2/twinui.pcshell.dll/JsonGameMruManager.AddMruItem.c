@@ -121,7 +121,7 @@ LABEL_16:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x92,
-      (unsigned int)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
+      (__int64)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
       v14);
     v2 = a2;
   }

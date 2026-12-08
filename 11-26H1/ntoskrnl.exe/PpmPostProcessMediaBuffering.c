@@ -28,7 +28,7 @@ void PpmPostProcessMediaBuffering()
     memset_0(&v0.8, 0, sizeof(v0.8));
     if ( (unsigned int)RtlpSubtractAffinityEx(&KeActiveProcessors, &v1, &v0, v0.Size) )
     {
-      PopExecuteOnTargetProcessors((__int64)&v0, (__int64)PpmResetInterruptRate, 0LL, 0LL);
+      PopExecuteOnTargetProcessors(&v0, (__int64)PpmResetInterruptRate, 0LL, 0LL);
     }
   }
 }

@@ -17,13 +17,13 @@ __int64 __fastcall TR_AcquireSecureSegments(__int64 a1, unsigned int a2, __int64
   unsigned int v4; // ebx
   __int64 v6; // rax
   int v9; // r13d
-  _QWORD *Pool2; // rax
-  _QWORD *v11; // rcx
-  _QWORD *v12; // rax
-  int v13; // edx
+  __int64 *Pool2; // rax
+  __int64 *v11; // rcx
+  __int64 *v12; // rax
+  unsigned int v13; // edx
   unsigned int v14; // r8d
   unsigned int v15; // eax
-  unsigned int v16; // ebx
+  int v16; // ebx
   __int64 v17; // rax
   __int64 v18; // rax
   int v19; // ebx
@@ -44,13 +44,13 @@ __int64 __fastcall TR_AcquireSecureSegments(__int64 a1, unsigned int a2, __int64
   int MessageGuida; // [rsp+20h] [rbp-49h]
   int MessageGuidb; // [rsp+20h] [rbp-49h]
   _QWORD *v37; // [rsp+40h] [rbp-29h] BYREF
-  _QWORD **v38; // [rsp+48h] [rbp-21h]
+  __int64 *v38; // [rsp+48h] [rbp-21h]
   __int64 i; // [rsp+50h] [rbp-19h]
-  __int128 v40; // [rsp+58h] [rbp-11h] BYREF
+  GUID v40; // [rsp+58h] [rbp-11h] BYREF
   __int128 v41; // [rsp+68h] [rbp-1h]
   __int128 v42; // [rsp+78h] [rbp+Fh]
 
-  v38 = &v37;
+  v38 = (__int64 *)&v37;
   v3 = 0LL;
   v4 = 0;
   v37 = &v37;
@@ -58,31 +58,31 @@ __int64 __fastcall TR_AcquireSecureSegments(__int64 a1, unsigned int a2, __int64
   v40 = 0LL;
   v41 = 0LL;
   v42 = 0LL;
-  for ( i = *(_QWORD *)(v6 + 120); v4 < a2; v38 = (_QWORD **)v11 )
+  for ( i = *(_QWORD *)(v6 + 120); v4 < a2; v38 = v11 )
   {
     v9 = *(_DWORD *)(a1 + 20);
-    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)(v9 + 88), 'ICHX');
+    Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)(v9 + 88), 'ICHX');
     v11 = Pool2;
     if ( !Pool2 )
     {
       goto LABEL_15;
     }
     *((_DWORD *)Pool2 + 10) = v9 + 88;
-    Pool2[2] = Pool2 + 11;
+    Pool2[2] = (__int64)(Pool2 + 11);
     *((_DWORD *)Pool2 + 11) = v9;
     *((_DWORD *)Pool2 + 16) = 828862034;
     Pool2[9] = a1;
     *((_DWORD *)Pool2 + 20) = 2;
     v12 = v38;
-    if ( *v38 != &v37 )
+    if ( (_QWORD **)*v38 != &v37 )
     {
 LABEL_38:
       __fastfail(3u);
     }
-    v11[1] = v38;
-    *v11 = &v37;
+    v11[1] = (__int64)v38;
+    *v11 = (__int64)&v37;
     ++v4;
-    *v12 = v11;
+    *v12 = (__int64)v11;
   }
   v13 = -1;
   v14 = 8 * a2 + 8;
@@ -111,7 +111,7 @@ LABEL_15:
   v18 = *(_QWORD *)(a1 + 40);
   v40 = 0LL;
   DWORD2(v42) = a2;
-  v19 = SecureChannel_SendRequestSynchronously(*(_QWORD *)(v18 + 112), &v40, 48LL, v3, v16);
+  v19 = SecureChannel_SendRequestSynchronously(*(_QWORD *)(v18 + 112), &v40, 48, (__int64)v3, v16);
   if ( v19 >= 0 )
   {
     v19 = *v3;
@@ -151,9 +151,9 @@ LABEL_15:
         {
           **(_QWORD **)(a3 + 8) = v37;
           v37[1] = *(_QWORD *)(a3 + 8);
-          *v38 = (_QWORD *)a3;
+          *v38 = a3;
           *(_QWORD *)(a3 + 8) = v38;
-          v38 = &v37;
+          v38 = (__int64 *)&v37;
           v37 = &v37;
         }
         v19 = 0;

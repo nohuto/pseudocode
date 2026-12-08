@@ -17,7 +17,7 @@ __int64 __fastcall PopPowerAggregatorScreenOffExitStateHandler(__int64 a1)
 
   if ( *(_QWORD *)(a1 + 64) == *(_QWORD *)(a1 + 32) )
   {
-    PopReleaseRwLock(&PopPowerAggregatorLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
     v3 = PopPdcAreAllPhasesDisengaged();
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerAggregatorLock);
     if ( v3 )

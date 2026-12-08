@@ -6,23 +6,23 @@
  *     <none>
  */
 
-__int64 __fastcall StringFromGuid(unsigned int *a1, __int64 a2)
+__int64 __fastcall StringFromGuid(unsigned int *a1, UNICODE_STRING *a2)
 {
-  wchar_t *Pool2; // rax
-  unsigned __int64 v6; // rdx
+  WCHAR *Pool2; // rax
+  unsigned __int64 MaximumLength; // rdx
 
-  *(_WORD *)(a2 + 2) = 78;
-  Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x4EuLL, 'kgMS');
-  *(_QWORD *)(a2 + 8) = Pool2;
+  a2->MaximumLength = 78;
+  Pool2 = (WCHAR *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x4EuLL, 'kgMS');
+  a2->Buffer = Pool2;
   if ( !Pool2 )
   {
     return 3221225626LL;
   }
-  v6 = *(unsigned __int16 *)(a2 + 2);
-  *(_WORD *)a2 = 76;
+  MaximumLength = a2->MaximumLength;
+  a2->Length = 76;
   swprintf_s(
     Pool2,
-    v6 >> 1,
+    MaximumLength >> 1,
     L"{%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x}",
     *a1,
     *((unsigned __int16 *)a1 + 2),

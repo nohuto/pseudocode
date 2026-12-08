@@ -23,7 +23,7 @@ __int64 __fastcall CImmersiveWindowManager::HandleDestruction(
   unsigned int v10; // r15d
   void (__fastcall *v11)(_QWORD, GUID *, _QWORD); // rbx
   __int64 v12; // r8
-  void (__fastcall ***v14)(_QWORD, _QWORD, _QWORD); // [rsp+20h] [rbp-49h] BYREF
+  void (__fastcall ***v14)(_QWORD, GUID *, _QWORD); // [rsp+20h] [rbp-49h] BYREF
   unsigned __int64 v15; // [rsp+28h] [rbp-41h] BYREF
   _BYTE v16[80]; // [rsp+30h] [rbp-39h] BYREF
 
@@ -50,7 +50,7 @@ __int64 __fastcall CImmersiveWindowManager::HandleDestruction(
       v12,
       &v15);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
-    v14 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))a2;
+    v14 = a2;
     if ( a2 )
     {
       ((void (__fastcall *)(void (__fastcall ***)(_QWORD, GUID *, _QWORD)))(*a2)[1])(a2);

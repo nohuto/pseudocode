@@ -21,7 +21,7 @@ char __fastcall WfpGetConnectionContext(
         __int16 a6,
         char *a7,
         char a8,
-        __int64 a9,
+        NET_BUFFER_LIST *a9,
         unsigned __int8 *a10,
         int a11,
         char a12,
@@ -38,12 +38,12 @@ char __fastcall WfpGetConnectionContext(
   __int64 TupleStateEntry; // rax
   BOOL v25; // r9d
   __int64 v27; // [rsp+70h] [rbp-71h] BYREF
-  __int64 v28; // [rsp+78h] [rbp-69h]
+  NET_BUFFER_LIST *v28; // [rsp+78h] [rbp-69h]
   __int64 v29; // [rsp+80h] [rbp-61h]
   __int64 *v30; // [rsp+88h] [rbp-59h]
   __int64 v31; // [rsp+90h] [rbp-51h]
   char *v32; // [rsp+98h] [rbp-49h]
-  __int64 v33; // [rsp+A0h] [rbp-41h]
+  _BYTE *v33; // [rsp+A0h] [rbp-41h]
   _OWORD Buf1[2]; // [rsp+A8h] [rbp-39h] BYREF
   __int64 v35; // [rsp+C8h] [rbp-19h]
 
@@ -57,7 +57,7 @@ char __fastcall WfpGetConnectionContext(
   v32 = a7;
   v28 = a9;
   v30 = a17;
-  v33 = (__int64)a18;
+  v33 = a18;
   v35 = 0LL;
   memset(Buf1, 0, sizeof(Buf1));
   if ( a2 == 6 )
@@ -96,7 +96,7 @@ char __fastcall WfpGetConnectionContext(
     if ( *a1 )
     {
       LODWORD(TupleStateEntry) = *(_DWORD *)(TupleStateEntry + 48);
-      if ( (TupleStateEntry & 0x10) != 0 && (*(_DWORD *)(a9 + 136) & 0x100000) != 0 )
+      if ( (TupleStateEntry & 0x10) != 0 && (a9->Flags & 0x100000) != 0 )
       {
         *a16 = 1;
       }
@@ -134,18 +134,18 @@ LABEL_25:
   {
     v25 = a10 == 0LL;
   }
-  LODWORD(TupleStateEntry) = IsICMPError(a3, a10, a9, v25, (__int64)a17);
+  LODWORD(TupleStateEntry) = IsICMPError(a3, a10, (__int64)a9, v25, (__int64)a17);
   if ( !(_DWORD)TupleStateEntry )
   {
     v22 = v30;
     a4 = v31;
     v19 = v32;
-    v20 = (_BYTE *)v33;
+    v20 = v33;
     goto LABEL_25;
   }
   if ( a12 )
   {
-    WfpCheckForTupleStateOnIcmpError(a3, v28, a1, a14);
+    WfpCheckForTupleStateOnIcmpError(a3, (__int64)v28, a1, a14);
   }
   TupleStateEntry = v29;
   *a16 = 1;

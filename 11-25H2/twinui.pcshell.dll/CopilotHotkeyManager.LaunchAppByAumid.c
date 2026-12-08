@@ -64,7 +64,7 @@ char __fastcall CopilotHotkeyManager::LaunchAppByAumid(__int64 a1, const WCHAR *
     CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID const &,unsigned short const * const &,unsigned int,unsigned int,_GUID &>(
       &v13,
       &v12,
-      &v9,
+      (struct IUnknown *)&v9,
       &v8,
       (__int128 *)(a1 + 180));
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v10);

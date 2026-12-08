@@ -8,16 +8,16 @@
  *     RealPredecessor
  */
 
-__int64 __fastcall RtlDeleteElementGenericTableAvlEx(__int64 a1, _QWORD *a2)
+__int64 __fastcall RtlDeleteElementGenericTableAvlEx(PRTL_AVL_TABLE a1, _QWORD *a2)
 {
-  if ( a2 == *(_QWORD **)(a1 + 56) )
+  if ( a2 == (_QWORD *)a1->RestartKey )
   {
-    *(_QWORD *)(a1 + 56) = RealPredecessor(a2);
+    a1->RestartKey = (_RTL_BALANCED_LINKS *)RealPredecessor(a2);
   }
-  ++*(_DWORD *)(a1 + 64);
-  DeleteNodeFromTree(a1, (__int64)a2);
-  --*(_DWORD *)(a1 + 44);
-  *(_DWORD *)(a1 + 40) = 0;
-  *(_QWORD *)(a1 + 32) = 0LL;
-  return (*(__int64 (__fastcall **)(__int64, _QWORD *))(a1 + 88))(a1, a2);
+  ++a1->DeleteCount;
+  DeleteNodeFromTree((__int64)a1, (__int64)a2);
+  --a1->NumberGenericTableElements;
+  a1->WhichOrderedElement = 0;
+  a1->OrderedPointer = 0LL;
+  return ((__int64 (__fastcall *)(PRTL_AVL_TABLE, _QWORD *))a1->FreeRoutine)(a1, a2);
 }

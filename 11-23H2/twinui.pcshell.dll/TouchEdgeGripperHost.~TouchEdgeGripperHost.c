@@ -49,7 +49,7 @@ void __fastcall TouchEdgeGripperHost::~TouchEdgeGripperHost(TouchEdgeGripperHost
   }
   if ( *((_QWORD *)this + 6) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 6);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 6);
   }
   v5 = (char *)*((_QWORD *)this + 5);
   if ( (unsigned __int64)(v5 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )

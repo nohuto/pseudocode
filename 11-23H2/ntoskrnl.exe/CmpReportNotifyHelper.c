@@ -18,10 +18,10 @@
 void __fastcall CmpReportNotifyHelper(__int64 a1, __int64 a2, __int64 a3, int a4, __int128 *a5)
 {
   __int16 v6; // dx
-  volatile signed __int64 *v10; // r15
+  _EX_RUNDOWN_REF *v10; // r15
   __int64 KcbAtLayerHeight; // rsi
-  __int64 v12; // rax
-  __int64 v13; // rbx
+  __int64 *v12; // rax
+  __int64 *v13; // rbx
   unsigned __int8 CurrentIrql; // r12
   __int64 i; // rbx
   __int64 v16; // rdx
@@ -41,17 +41,17 @@ void __fastcall CmpReportNotifyHelper(__int64 a1, __int64 a2, __int64 a3, int a4
   v6 = *(_WORD *)(a1 + 2);
   v28[1] = v28;
   v28[0] = v28;
-  v10 = (volatile signed __int64 *)(a2 + 1680);
+  v10 = (_EX_RUNDOWN_REF *)(a2 + 1680);
   KcbAtLayerHeight = CmpGetKcbAtLayerHeight(a1, v6);
-  v12 = KeAbPreAcquire(a2 + 1680, 0LL, 0LL);
+  v12 = (__int64 *)KeAbPreAcquire(a2 + 1680, 0LL);
   v13 = v12;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 1680), 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(a2 + 1680, v12, a2 + 1680);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(a2 + 1680), v12, a2 + 1680);
   }
   if ( v13 )
   {
-    *(_BYTE *)(v13 + 18) = 1;
+    *((_BYTE *)v13 + 18) = 1;
   }
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(1uLL);
@@ -98,12 +98,12 @@ void __fastcall CmpReportNotifyHelper(__int64 a1, __int64 a2, __int64 a3, int a4
       SchedulerAssist[5] &= v26;
       if ( v27 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(CurrentIrql);
-  if ( (_InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v10);
   }

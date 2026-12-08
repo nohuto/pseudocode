@@ -14,12 +14,12 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _QWORD *a3)
 {
   BOOL IsEqualGUID; // eax
-  _DWORD *v5; // rcx
+  struct _GUID *v5; // rcx
   _QWORD *v6; // r10
   __int64 v7; // r11
   unsigned int v8; // r8d
-  _DWORD *v9; // rcx
-  _DWORD *v10; // rcx
+  struct _GUID *v9; // rcx
+  struct _GUID *v10; // rcx
   _DWORD *v11; // r9
 
   if ( *a2 == 56
@@ -32,7 +32,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   else
   {
-    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_3da63696_768a_4297_9ca1_ba5ebb8c2651);
+    IsEqualGUID = InlineIsEqualGUID((struct _GUID *)a2, &GUID_3da63696_768a_4297_9ca1_ba5ebb8c2651);
     v8 = 0;
     if ( IsEqualGUID
       || InlineIsEqualGUID(v5, &GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0)

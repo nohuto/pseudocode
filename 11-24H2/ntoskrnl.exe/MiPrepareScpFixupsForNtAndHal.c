@@ -16,14 +16,14 @@ int __fastcall MiPrepareScpFixupsForNtAndHal(__int64 a1)
   const char *v5; // rax
   unsigned int v6; // edx
   char *v8; // rax
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+  PIMAGE_NT_HEADERS v9; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = *(_QWORD *)(a1 + 16);
   v2 = *(_QWORD *)(a1 + 240);
   v9 = 0LL;
   dword_140E2D8B8 = *(_DWORD *)(v2 + 3500) >> 12;
   v4 = *(char **)(v1 + 48);
-  RtlImageNtHeaderEx(1u, v4, 0LL, (PIMAGE_NT_HEADERS *)&v9);
+  RtlImageNtHeaderEx(1u, v4, 0LL, &v9);
   v5 = RtlLookupImageSectionByName(v9, "KSCP");
   v6 = ((*((_DWORD *)v5 + 2) & 0xFFF) != 0) + (*((_DWORD *)v5 + 2) >> 12);
   if ( v6 > dword_140E2D8B8 )

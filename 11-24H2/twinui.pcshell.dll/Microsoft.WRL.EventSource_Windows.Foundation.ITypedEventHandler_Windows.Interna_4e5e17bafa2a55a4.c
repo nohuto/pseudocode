@@ -72,10 +72,10 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
     *a4 = a2;
     Microsoft::WRL::Details::EventTargetArray::AddTail(v15, a2, a3);
     AcquireSRWLockExclusive((PSRWLOCK)(a1 + 8));
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v19, (char *)a1);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v19, (RTL_SRWLOCK *)a1);
     Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
       (volatile signed __int32 **)a1,
-      (char *)&v18);
+      (RTL_SRWLOCK *)&v18);
     if ( a1 != -8 )
     {
       ReleaseSRWLockExclusive((PSRWLOCK)(a1 + 8));

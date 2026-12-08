@@ -18,7 +18,7 @@
 
 __int64 __fastcall CD3DDevice::CreateRenderTargetBitmap(
         __int64 a1,
-        __int64 *a2,
+        struct ID3D11Texture2D *a2,
         unsigned int a3,
         int a4,
         int a5,
@@ -26,8 +26,8 @@ __int64 __fastcall CD3DDevice::CreateRenderTargetBitmap(
         struct IRenderTargetBitmap **a7)
 {
   struct IDeviceTextureTarget *v9; // rbx
-  __int64 v10; // rax
-  void (__fastcall *v13)(__int64 *, __int128 *); // rax
+  struct ID3D11Texture2DVtbl *lpVtbl; // rax
+  void (__stdcall *GetDesc)(ID3D11Texture2D *, D3D11_TEXTURE2D_DESC *); // rax
   int v14; // edi
   unsigned int v15; // edi
   int v17; // eax
@@ -50,12 +50,12 @@ __int64 __fastcall CD3DDevice::CreateRenderTargetBitmap(
   *a7 = 0LL;
   v9 = 0LL;
   v29 = 0;
-  v10 = *a2;
+  lpVtbl = a2->lpVtbl;
   v21[0] = 0LL;
   v26 = 0LL;
-  v13 = *(void (__fastcall **)(__int64 *, __int128 *))(v10 + 80);
+  GetDesc = lpVtbl->GetDesc;
   v27 = 0LL;
-  v13(a2, &v26);
+  ((void (__fastcall *)(struct ID3D11Texture2D *, __int128 *))GetDesc)(a2, &v26);
   if ( (v28 & 0x20) != 0 )
   {
     v21[1] = (struct IDeviceTextureTarget *)__PAIR64__(a3, v27);

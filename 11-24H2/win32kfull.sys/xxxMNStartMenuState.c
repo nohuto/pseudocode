@@ -168,7 +168,7 @@ LABEL_16:
     **(_DWORD **)v29[0] = **(_DWORD **)v29[0] & 0xFFBFFFFF | ((*(_BYTE *)(v24 + 25) & 0x20) << 17);
   }
   Win32HM_LockIntoThread<0>((__int64)v8, (__int64)a1, BugCheckParameter3);
-  xxxSendTransformableMessageTimeout(a1, 0x211u, 0, 0, 0LL, 1, 1);
+  xxxSendTransformableMessageTimeout((const struct tagTHREADINFO **)a1, 529LL, 0LL, 0LL, 0, 0, 0LL, 1u, 1);
   Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v26);
   v28 = v34;
   if ( !v34 || (unsigned int)xxxUnlockMenuStateInternal(v34, 0LL) )

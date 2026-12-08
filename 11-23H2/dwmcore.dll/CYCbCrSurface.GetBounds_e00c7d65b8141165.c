@@ -15,7 +15,7 @@ __int64 __fastcall CYCbCrSurface::GetBounds(__int64 a1, __int64 a2, _QWORD *a3)
   result = 0LL;
   if ( v3 )
   {
-    return CCompositionSurfaceBitmap::GetBounds(v3 + 224, a2, (__int64)a3);
+    return CCompositionSurfaceBitmap::GetBounds(v3 + 224, (const struct D2D_SIZE_F *)a2, (__int64)a3);
   }
   a3[1] = 0LL;
   *a3 = 0LL;

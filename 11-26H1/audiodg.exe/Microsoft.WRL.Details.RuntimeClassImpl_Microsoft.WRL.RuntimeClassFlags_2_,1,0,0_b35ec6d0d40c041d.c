@@ -9,7 +9,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ICrossProcessEventManager>::QueryInterface(
         __int64 a1,
-        _DWORD *a2,
+        GUID *a2,
         _QWORD *a3)
 {
   unsigned int v3; // ebx
@@ -17,21 +17,21 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
 
   v3 = 0;
   *a3 = 0LL;
-  if ( *a2 )
+  if ( a2->Data1 )
   {
-    if ( *a2 != -991493068 || a2[1] != 1097547901 || a2[2] != 395820692 )
+    if ( a2->Data1 != -991493068 || *(_DWORD *)&a2->Data2 != 1097547901 || *(_DWORD *)a2->Data4 != 395820692 )
     {
       return (unsigned int)-2147467262;
     }
-    v5 = a2[3] == -77229897;
+    v5 = *(_DWORD *)&a2->Data4[4] == -77229897;
   }
   else
   {
-    if ( a2[1] || a2[2] != 192 )
+    if ( *(_DWORD *)&a2->Data2 || *(_DWORD *)a2->Data4 != 192 )
     {
       return (unsigned int)-2147467262;
     }
-    v5 = a2[3] == 1174405120;
+    v5 = *(_DWORD *)&a2->Data4[4] == 1174405120;
   }
   if ( v5 )
   {

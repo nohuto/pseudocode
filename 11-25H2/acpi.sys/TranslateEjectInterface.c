@@ -10,11 +10,11 @@
  *     PnpBiosResourcesToNtResources
  */
 
-__int64 __fastcall TranslateEjectInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall TranslateEjectInterface(ULONG_PTR a1, PIRP a2)
 {
   __int64 DeviceExtension; // r14
-  __int64 v5; // rsi
-  int v6; // ebx
+  _LARGE_INTEGER ByteOffset; // rsi
+  int Status; // ebx
   unsigned int v7; // r9d
   unsigned int v8; // r10d
   __int64 v9; // rdx
@@ -31,11 +31,11 @@ __int64 __fastcall TranslateEjectInterface(ULONG_PTR a1, __int64 a2)
   v15 = 0;
   v17 = 0LL;
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  v5 = *(_QWORD *)(*(_QWORD *)(a2 + 184) + 24LL);
+  ByteOffset = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset;
   if ( (int)ACPIGet(DeviceExtension, 1397900127, 268501000, 0LL, 0, 0LL, 0LL, (__int64)P, (__int64)&v15) >= 0 )
   {
-    v6 = PnpBiosResourcesToNtResources(a1, (_BYTE *)P[0], 1LL, (__int64 *)&v16);
-    if ( v6 < 0 )
+    Status = PnpBiosResourcesToNtResources(a1, (_BYTE *)P[0], 1LL, (__int64 *)&v16);
+    if ( Status < 0 )
     {
       goto LABEL_17;
     }
@@ -58,25 +58,25 @@ __int64 __fastcall TranslateEjectInterface(ULONG_PTR a1, __int64 a2)
             {
               *Pool2 = *(_QWORD *)(DeviceExtension + 760);
               Pool2[3] = v16;
-              v6 = BuildTranslatorRanges((__int64)Pool2, (_DWORD *)Pool2 + 2, Pool2 + 2);
-              if ( v6 < 0 )
+              Status = BuildTranslatorRanges((__int64)Pool2, (_DWORD *)Pool2 + 2, Pool2 + 2);
+              if ( Status < 0 )
               {
                 ExFreePoolWithTag(v11, 0);
               }
               else
               {
-                *(_DWORD *)v5 = 65584;
-                *(_QWORD *)(v5 + 8) = v11;
-                AcpiGetDriverProxyEndpoint((_QWORD *)(v5 + 16), (__int64)AcpiInterfaceDereference);
-                AcpiGetDriverProxyEndpoint((_QWORD *)(v5 + 24), v12);
-                AcpiGetDriverProxyEndpoint((_QWORD *)(v5 + 32), (__int64)&TranslateBridgeResources);
-                AcpiGetDriverProxyEndpoint((_QWORD *)(v5 + 40), (__int64)&TranslateBridgeRequirements);
-                v6 = 0;
+                *(_DWORD *)ByteOffset.QuadPart = 65584;
+                *(_QWORD *)(ByteOffset.QuadPart + 8) = v11;
+                AcpiGetDriverProxyEndpoint((_QWORD *)(ByteOffset.QuadPart + 16), (__int64)AcpiInterfaceDereference);
+                AcpiGetDriverProxyEndpoint((_QWORD *)(ByteOffset.QuadPart + 24), v12);
+                AcpiGetDriverProxyEndpoint((_QWORD *)(ByteOffset.QuadPart + 32), (__int64)TranslateBridgeResources);
+                AcpiGetDriverProxyEndpoint((_QWORD *)(ByteOffset.QuadPart + 40), (__int64)TranslateBridgeRequirements);
+                Status = 0;
               }
             }
             else
             {
-              v6 = -1073741670;
+              Status = -1073741670;
             }
             goto LABEL_17;
           }
@@ -85,7 +85,7 @@ __int64 __fastcall TranslateEjectInterface(ULONG_PTR a1, __int64 a2)
       }
     }
   }
-  v6 = *(_DWORD *)(a2 + 48);
+  Status = a2->IoStatus.Status;
 LABEL_17:
   if ( P[0] )
   {
@@ -95,5 +95,5 @@ LABEL_17:
   {
     ExFreePoolWithTag(v16, 0);
   }
-  return (unsigned int)v6;
+  return (unsigned int)Status;
 }

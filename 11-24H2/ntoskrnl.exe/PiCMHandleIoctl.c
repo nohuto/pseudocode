@@ -83,7 +83,7 @@ __int64 __fastcall PiCMHandleIoctl(
   __int64 (__fastcall *v37)(PVOID, unsigned __int16 *, __int64, int, int, __int64); // [rsp+78h] [rbp-88h]
   _QWORD v38[2]; // [rsp+80h] [rbp-80h] BYREF
   __int128 v39; // [rsp+90h] [rbp-70h]
-  __int64 v40; // [rsp+A0h] [rbp-60h]
+  const DEVPROPKEY *v40; // [rsp+A0h] [rbp-60h]
   int *v41; // [rsp+A8h] [rbp-58h]
   char *v42; // [rsp+B0h] [rbp-50h]
   ULONG v43; // [rsp+B8h] [rbp-48h]
@@ -492,7 +492,7 @@ LABEL_50:
       v13 = v35;
     }
     v24 = *(_QWORD **)&PiPnpRtlCtx;
-    v40 = (__int64)&v48[1] + 4;
+    v40 = (const DEVPROPKEY *)((char *)&v48[1] + 4);
     v36 = *(_QWORD **)&PiPnpRtlCtx;
     v41 = (int *)&v34;
     v25 = *(__int64 (__fastcall **)(PVOID, unsigned __int16 *, __int64, int, int, __int64))(*(_QWORD *)&PiPnpRtlCtx

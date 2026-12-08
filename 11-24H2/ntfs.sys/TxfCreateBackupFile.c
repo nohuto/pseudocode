@@ -60,7 +60,7 @@ void __fastcall TxfCreateBackupFile(_LIST_ENTRY *a1, LONGLONG a2, _QWORD *a3)
     v16,
     0,
     ((*(_DWORD *)(v17 + 4) >> 20) & 1) == 0,
-    v20,
+    (CLFS_LSN *)v20,
     0LL,
     0LL,
     0LL,

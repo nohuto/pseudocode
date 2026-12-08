@@ -12,14 +12,14 @@
  *     <none>
  */
 
-char __fastcall KiIsThreadStateControlledByProcessor(__int64 a1, __int64 a2)
+char __fastcall KiIsThreadStateControlledByProcessor(__int64 a1, struct _KPRCB *a2)
 {
   int v2; // r8d
   char result; // al
   char v4; // cl
 
   v2 = *(unsigned __int8 *)(a1 + 388);
-  if ( *(_DWORD *)(a1 + 536) != *(_DWORD *)(a2 + 36) )
+  if ( *(_DWORD *)(a1 + 536) != a2->Number )
   {
     return 0;
   }

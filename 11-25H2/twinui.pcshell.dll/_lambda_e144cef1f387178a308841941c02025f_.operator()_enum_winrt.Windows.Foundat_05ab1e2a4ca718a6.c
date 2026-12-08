@@ -43,7 +43,7 @@ void __fastcall lambda_e144cef1f387178a308841941c02025f_::operator()_enum_winrt:
   __int64 v18; // [rsp+60h] [rbp-21h] BYREF
   _QWORD v19[3]; // [rsp+70h] [rbp-11h] BYREF
   _BYTE v20[64]; // [rsp+88h] [rbp+7h] BYREF
-  volatile signed __int32 *v21; // [rsp+E8h] [rbp+67h] BYREF
+  RECT v21; // [rsp+E8h] [rbp+67h] BYREF
   __int64 v22; // [rsp+F8h] [rbp+77h] BYREF
 
   v22 = a3;
@@ -54,12 +54,12 @@ void __fastcall lambda_e144cef1f387178a308841941c02025f_::operator()_enum_winrt:
   LOBYTE(v22) = winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<bool>,bool>::GetResults(a2);
   *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>::operator->(
                 v5,
-                &v21)
+                (volatile signed __int32 **)&v21)
   + 290) = v22;
-  tip2::test_data_control<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>::~test_data_control<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>(&v21);
+  tip2::test_data_control<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>::~test_data_control<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>((volatile signed __int32 **)&v21);
   TouchEdgeGestureTelemetry::StartAnimationResult<bool &>((char *)&v22);
   v6 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-         (__int64 *)(*a1 + 112LL),
+         (RTL_SRWLOCK *)(*a1 + 112LL),
          &v21);
   v15[0] = *winrt::impl::consume_Windows_UI_Internal_Input_IInputGestureOperation<winrt::Windows::UI::Internal::Input::IInputGestureOperation>::AnimationData(
               a1 + 1,

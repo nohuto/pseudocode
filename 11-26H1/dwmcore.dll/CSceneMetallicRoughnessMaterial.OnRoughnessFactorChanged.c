@@ -11,15 +11,15 @@
 
 void __fastcall CSceneMetallicRoughnessMaterial::OnRoughnessFactorChanged(CSceneMetallicRoughnessMaterial *this)
 {
-  __int64 v2; // rax
+  ULONGLONG Ptr; // rax
   struct ISpectreMaterial *v3; // rdx
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = **((_QWORD **)this + 10);
-  v4 = v2;
-  while ( v2 != *((_QWORD *)this + 10) )
+  Ptr = **((_QWORD **)this + 10);
+  v4.Ptr = Ptr;
+  while ( Ptr != *((_QWORD *)this + 10) )
   {
-    v3 = *(struct ISpectreMaterial **)(v2 + 40);
+    v3 = *(struct ISpectreMaterial **)(Ptr + 40);
     if ( v3 )
     {
       CSceneMetallicRoughnessMaterial::ApplyMetallicRoughnessFactorToSpectreResource(this, v3);
@@ -33,6 +33,6 @@ void __fastcall CSceneMetallicRoughnessMaterial::OnRoughnessFactorChanged(CScene
         0LL);
     }
     std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v4);
-    v2 = v4;
+    Ptr = v4.Ptr;
   }
 }

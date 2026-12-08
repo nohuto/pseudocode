@@ -10,6 +10,6 @@ _QWORD *__fastcall WindowEventDispatcher::GetForegroundOperations(__int64 a1, _Q
 {
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     a2,
-    *(_QWORD *)(a1 + 288));
+    *(struct IInspectable **)(a1 + 288));
   return a2;
 }

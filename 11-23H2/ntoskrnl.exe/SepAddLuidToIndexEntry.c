@@ -21,7 +21,7 @@
 
 __int64 __fastcall SepAddLuidToIndexEntry(__int64 *a1, unsigned __int64 *a2, _RTL_DYNAMIC_HASH_TABLE_ENTRY **a3)
 {
-  ULONG_PTR *v4; // rbx
+  __int64 *v4; // rbx
   _RTL_DYNAMIC_HASH_TABLE_ENTRY *Pool2; // rbp
   struct _KTHREAD *CurrentThread; // rax
   ULONG_PTR v7; // r12
@@ -29,7 +29,7 @@ __int64 __fastcall SepAddLuidToIndexEntry(__int64 *a1, unsigned __int64 *a2, _RT
   ULONG ClearBitsAndSet; // edi
   int v10; // ebx
   unsigned __int64 Signature; // rax
-  volatile signed __int64 *v12; // rdi
+  _EX_RUNDOWN_REF *v12; // rdi
   char v13; // r14
   ULONG v15; // esi
   PVOID v16; // rdi
@@ -37,7 +37,7 @@ __int64 __fastcall SepAddLuidToIndexEntry(__int64 *a1, unsigned __int64 *a2, _RT
   _RTL_DYNAMIC_HASH_TABLE *HashTable; // [rsp+70h] [rbp+18h]
 
   *a3 = 0LL;
-  v4 = (ULONG_PTR *)a1;
+  v4 = a1;
   Pool2 = (_RTL_DYNAMIC_HASH_TABLE_ENTRY *)ExAllocatePool2(POOL_FLAG_PAGED, 0x38uLL, 'tDeS');
   if ( !Pool2 )
   {
@@ -80,7 +80,7 @@ LABEL_17:
       v8->Buffer = (unsigned int *)v16;
       RtlClearAllBits(v8);
       RtlSetBits(v8, 0, v15 - 64);
-      v4 = (ULONG_PTR *)a1;
+      v4 = a1;
       ClearBitsAndSet = RtlFindClearBitsAndSet(v8, 1u, 0);
     }
   }
@@ -105,7 +105,7 @@ LABEL_17:
   *a3 = Pool2;
   *a2 = Signature;
 LABEL_7:
-  v12 = (volatile signed __int64 *)SeLuidToIndexMapping;
+  v12 = (_EX_RUNDOWN_REF *)SeLuidToIndexMapping;
   v13 = _InterlockedExchangeAdd64((volatile signed __int64 *)SeLuidToIndexMapping, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v13 & 2) != 0 && (v13 & 4) == 0 )
   {

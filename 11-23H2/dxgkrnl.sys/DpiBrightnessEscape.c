@@ -180,7 +180,7 @@ LABEL_64:
       *v14 = v36 != 0;
       if ( v5 )
       {
-        DpiCallDrvSetBacklightOptimizationLevel((__int64)a1, v5, 0);
+        DpiCallDrvSetBacklightOptimizationLevel(a1, v5, 0);
       }
       return v3;
     }
@@ -203,7 +203,7 @@ LABEL_64:
           v37 = 1;
           v28(v29, &v37);
         }
-        DpiCallDrvSetBrightness((__int64)a1, DeviceExtension[4403]);
+        DpiCallDrvSetBrightness(a1, DeviceExtension[4403]);
       }
       return v3;
     }
@@ -237,7 +237,7 @@ LABEL_33:
     }
     else
     {
-      return (unsigned int)DpiCallDrvSetBacklightOptimizationLevel((__int64)a1, v5, Value);
+      return (unsigned int)DpiCallDrvSetBacklightOptimizationLevel(a1, v5, Value);
     }
   }
   v15 = Type - 1;
@@ -298,7 +298,7 @@ LABEL_33:
   {
     if ( !v6 )
     {
-      return (unsigned int)DpiCallDrvSetBrightness((__int64)a1, a2->PossibleLevels.LevelCount);
+      return (unsigned int)DpiCallDrvSetBrightness(a1, a2->PossibleLevels.LevelCount);
     }
     v20 = (unsigned int (__fastcall *)(_QWORD, _QWORD, D3DKMT_BRIGHTNESS_POSSIBLE_LEVELS *))*((_QWORD *)v6 + 4);
     return v20(*((_QWORD *)v6 + 1), a2->ChildUid, &a2->PossibleLevels);

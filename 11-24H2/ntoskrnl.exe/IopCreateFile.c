@@ -60,92 +60,91 @@ __int64 __fastcall IopCreateFile(
         __int16 *Src)
 {
   int v16; // r13d
-  int v17; // ecx
-  int v18; // eax
+  char v17; // cl
+  char v18; // al
   struct _KPRCB *CurrentPrcb; // r15
   _GENERAL_LOOKASIDE *P; // r14
   PSLIST_ENTRY v21; // rbx
   _GENERAL_LOOKASIDE *L; // r14
-  char *v23; // r8
+  __int64 v23; // rcx
   __int64 v24; // rcx
-  __int64 v25; // rcx
-  HANDLE v26; // rax
-  _QWORD *v27; // r14
-  ULONG v28; // r15d
-  int v29; // edx
-  NTSTATUS *v30; // r12
-  _SLIST_ENTRY *v31; // r14
-  KPROCESSOR_MODE v32; // r13
-  _OWORD *v33; // r14
-  char *v34; // rax
+  HANDLE v25; // rax
+  _QWORD *v26; // r14
+  ULONG v27; // r15d
+  int v28; // edx
+  NTSTATUS *v29; // r12
+  _SLIST_ENTRY *v30; // r14
+  char v31; // r13
+  _OWORD *v32; // r14
+  char *v33; // rax
   NTSTATUS Parameter; // r15d
   struct _KTHREAD *CurrentThread; // rax
-  int v37; // r14d
-  void *v38; // rcx
+  int v36; // r14d
+  void *v37; // rcx
   int Next; // r15d
+  void *v39; // rcx
   void *v40; // rcx
-  void *v41; // rcx
-  struct _KPRCB *v42; // rdx
-  _GENERAL_LOOKASIDE *v43; // rcx
-  _QWORD *v45; // r15
-  ULONG v46; // r14d
-  int v47; // ecx
-  __int64 v48; // rcx
-  __int64 v49; // rax
-  size_t v50; // r8
+  struct _KPRCB *v41; // rdx
+  _GENERAL_LOOKASIDE *v42; // rcx
+  _QWORD *v44; // r15
+  ULONG v45; // r14d
+  int v46; // ecx
+  __int64 v47; // rcx
+  __int64 v48; // rax
+  size_t v49; // r8
   _KPROCESS *Process; // rax
-  __int16 v52; // ax
-  char v53; // al
-  bool v54; // zf
-  struct _KPRCB *v55; // rdx
-  _GENERAL_LOOKASIDE *v56; // rcx
-  struct _KPRCB *v57; // rdx
-  _GENERAL_LOOKASIDE *v58; // rcx
-  _OWORD *v59; // rax
-  struct _KPRCB *v60; // rdx
-  _GENERAL_LOOKASIDE *v61; // rcx
-  _OWORD *v62; // rax
-  SIZE_T v63; // r12
-  unsigned __int64 v64; // rax
-  PVOID v65; // rax
-  int v66; // eax
-  struct _KPRCB *v67; // rdx
-  _GENERAL_LOOKASIDE *v68; // rcx
-  struct _KPRCB *v69; // rdx
-  _GENERAL_LOOKASIDE *v70; // rcx
+  __int16 v51; // ax
+  char v52; // al
+  bool v53; // zf
+  struct _KPRCB *v54; // rdx
+  _GENERAL_LOOKASIDE *v55; // rcx
+  struct _KPRCB *v56; // rdx
+  _GENERAL_LOOKASIDE *v57; // rcx
+  _OWORD *v58; // rax
+  struct _KPRCB *v59; // rdx
+  _GENERAL_LOOKASIDE *v60; // rcx
+  _OWORD *v61; // rax
+  SIZE_T v62; // r12
+  unsigned __int64 v63; // rax
+  PVOID v64; // rax
+  int v65; // eax
+  struct _KPRCB *v66; // rdx
+  _GENERAL_LOOKASIDE *v67; // rcx
+  struct _KPRCB *v68; // rdx
+  _GENERAL_LOOKASIDE *v69; // rcx
   PVOID Pool2; // rax
-  struct _KPRCB *v72; // rdx
-  _GENERAL_LOOKASIDE *v73; // rcx
-  NTSTATUS v74; // r14d
-  _OWORD *v75; // rax
+  struct _KPRCB *v71; // rdx
+  _GENERAL_LOOKASIDE *v72; // rcx
+  int v73; // r14d
+  _OWORD *v74; // rax
+  char v75; // al
   char v76; // al
-  char v77; // al
-  int v78; // r13d
-  unsigned int v79; // [rsp+40h] [rbp-88h]
-  ULONG v80; // [rsp+48h] [rbp-80h]
-  KPROCESSOR_MODE PreviousMode[4]; // [rsp+58h] [rbp-70h]
-  int v82; // [rsp+5Ch] [rbp-6Ch]
-  _QWORD *v83; // [rsp+60h] [rbp-68h]
+  int v77; // r13d
+  unsigned int v78; // [rsp+40h] [rbp-88h]
+  ULONG v79; // [rsp+48h] [rbp-80h]
+  char PreviousMode; // [rsp+58h] [rbp-70h]
+  int v81; // [rsp+5Ch] [rbp-6Ch]
+  _QWORD *v82; // [rsp+60h] [rbp-68h]
   PECP_LIST EcpList; // [rsp+68h] [rbp-60h] BYREF
-  _OWORD *v85; // [rsp+70h] [rbp-58h]
+  _OWORD *v84; // [rsp+70h] [rbp-58h]
   HANDLE Handle; // [rsp+78h] [rbp-50h] BYREF
-  int v87; // [rsp+84h] [rbp-44h]
-  struct _KTHREAD *v88; // [rsp+88h] [rbp-40h]
-  int v93; // [rsp+138h] [rbp+70h]
+  int v86; // [rsp+84h] [rbp-44h]
+  struct _KTHREAD *v87; // [rsp+88h] [rbp-40h]
+  int v92; // [rsp+138h] [rbp+70h]
 
-  v87 = a14;
+  v86 = a14;
   v16 = a9;
-  v85 = 0LL;
+  v84 = 0LL;
   EcpList = 0LL;
-  v82 = 0;
+  v81 = 0;
   Handle = 0LL;
   v17 = 0;
-  v18 = (unsigned __int8)KeGetCurrentThread()->PreviousMode;
+  v18 = KeGetCurrentThread()->PreviousMode;
   if ( (a14 & 0x100) == 0 )
   {
     v17 = v18;
   }
-  *(_DWORD *)PreviousMode = v17;
+  PreviousMode = v17;
   CurrentPrcb = KeGetCurrentPrcb();
   P = CurrentPrcb->PPLookasideList[8].P;
   ++P->TotalAllocates;
@@ -167,8 +166,7 @@ __int64 __fastcall IopCreateFile(
     return 3221225626LL;
   }
   LODWORD(v21->Next) = CurrentPrcb->Number;
-  v23 = (char *)*(unsigned int *)PreviousMode;
-  if ( !PreviousMode[0] && (a14 & 0x200) == 0 )
+  if ( !PreviousMode && (a14 & 0x200) == 0 )
   {
     goto LABEL_9;
   }
@@ -185,25 +183,25 @@ __int64 __fastcall IopCreateFile(
     || (a9 & 0x110000) == 0x110000
     || (a9 & 8) != 0 && (a2 & 4) != 0 )
   {
-    goto LABEL_193;
+    goto LABEL_192;
   }
   if ( IopFailZeroAccessCreate && !a2 )
   {
-    v67 = KeGetCurrentPrcb();
-    v68 = v67->PPLookasideList[8].P;
-    ++v68->TotalFrees;
-    if ( LOWORD(v68->ListHead.Alignment) < v68->Depth
-      || (++v68->FreeMisses,
-          v68 = v67->PPLookasideList[8].L,
-          ++v68->TotalFrees,
-          LOWORD(v68->ListHead.Alignment) < v68->Depth) )
+    v66 = KeGetCurrentPrcb();
+    v67 = v66->PPLookasideList[8].P;
+    ++v67->TotalFrees;
+    if ( LOWORD(v67->ListHead.Alignment) < v67->Depth
+      || (++v67->FreeMisses,
+          v67 = v66->PPLookasideList[8].L,
+          ++v67->TotalFrees,
+          LOWORD(v67->ListHead.Alignment) < v67->Depth) )
     {
-      RtlpInterlockedPushEntrySList(&v68->ListHead, v21);
+      RtlpInterlockedPushEntrySList(&v67->ListHead, v21);
     }
     else
     {
-      ++v68->FreeMisses;
-      if ( (void (__stdcall *)(PVOID))v68->FreeEx == ExFreePool )
+      ++v67->FreeMisses;
+      if ( (void (__stdcall *)(PVOID))v67->FreeEx == ExFreePool )
       {
         ExFreePool(v21);
       }
@@ -226,13 +224,13 @@ __int64 __fastcall IopCreateFile(
         || (a7 & 4) != 0
         || a8 - 1 > 2 )
       {
-        goto LABEL_193;
+        goto LABEL_192;
       }
       break;
     case 2:
       if ( !a13 || (a7 & 0xFFFFFFFD) == 0 || (a7 & 4) != 0 || a8 != 2 )
       {
-        goto LABEL_193;
+        goto LABEL_192;
       }
       break;
     default:
@@ -240,70 +238,70 @@ __int64 __fastcall IopCreateFile(
   }
   if ( (a9 & 0xFFFFFFCD) != 0 )
   {
-    goto LABEL_193;
+    goto LABEL_192;
   }
 LABEL_9:
-  if ( !PreviousMode[0] )
+  if ( !PreviousMode )
   {
     v16 = a9 & 0x7FFFFFFF;
     if ( a9 >= 0 )
     {
       v16 = a9;
     }
-    v29 = v87 | 0x400;
+    v28 = v86 | 0x400;
     if ( a9 >= 0 )
     {
-      v29 = v87;
+      v28 = v86;
     }
-    v93 = v29;
+    v92 = v28;
     if ( a5 )
     {
       if ( (__int64)*a5 < 0 )
       {
-        goto LABEL_193;
+        goto LABEL_192;
       }
       Handle = *a5;
     }
     if ( (v16 & 0x10000000) == 0 )
     {
       *((_QWORD *)&v21[13].Next + 1) = 0LL;
-      v45 = a10;
-      v46 = NumberOfBytes;
+      v44 = a10;
+      v45 = NumberOfBytes;
 LABEL_72:
-      if ( !v45 || !v46 )
+      if ( !v44 || !v45 )
       {
         *((_QWORD *)&v21[4].Next + 1) = 0LL;
         goto LABEL_25;
       }
-      Pool2 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, v46, 'aEoI');
+      Pool2 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, v45, 'aEoI');
       *((_QWORD *)&v21[4].Next + 1) = Pool2;
       if ( Pool2 )
       {
-        LODWORD(v21[5].Next) = v46;
-        memmove(Pool2, v45, v46);
-        v30 = a4;
-        v74 = IoCheckEaBufferValidity(*((PFILE_FULL_EA_INFORMATION *)&v21[4].Next + 1), v46, (PULONG)a4 + 2);
-        v79 = v74;
-        if ( v74 < 0 )
+        LODWORD(v21[5].Next) = v45;
+        memmove(Pool2, v44, v45);
+        v29 = a4;
+        v73 = IoCheckEaBufferValidity(*((PFILE_FULL_EA_INFORMATION *)&v21[4].Next + 1), v45, (PULONG)a4 + 2);
+        v78 = v73;
+        if ( v73 < 0 )
         {
           ExFreePoolWithTag(*((PVOID *)&v21[4].Next + 1), 0);
-          *a4 = v74;
+          *a4 = v73;
 LABEL_62:
-          v42 = KeGetCurrentPrcb();
-          v43 = v42->PPLookasideList[8].P;
-          ++v43->TotalFrees;
-          if ( LOWORD(v43->ListHead.Alignment) < v43->Depth
-            || (++v43->FreeMisses,
-                v43 = v42->PPLookasideList[8].L,
-                ++v43->TotalFrees,
-                LOWORD(v43->ListHead.Alignment) < v43->Depth) )
+          v41 = KeGetCurrentPrcb();
+          v42 = v41->PPLookasideList[8].P;
+          ++v42->TotalFrees;
+          if ( LOWORD(v42->ListHead.Alignment) < v42->Depth
+            || (++v42->FreeMisses,
+                v42 = v41->PPLookasideList[8].L,
+                ++v42->TotalFrees,
+                LOWORD(v42->ListHead.Alignment) < v42->Depth) )
           {
-            RtlpInterlockedPushEntrySList(&v43->ListHead, v21);
+            RtlpInterlockedPushEntrySList(&v42->ListHead, v21);
           }
           else
           {
-            ++v43->FreeMisses;
-            if ( (void (__stdcall *)(PVOID))v43->FreeEx == ExFreePool )
+            ++v42->FreeMisses;
+            if ( (void (__stdcall *)(PVOID))v42->FreeEx == ExFreePool )
             {
               ExFreePool(v21);
             }
@@ -312,9 +310,9 @@ LABEL_62:
               guard_dispatch_icall_no_overrides(v21);
             }
           }
-          return v79;
+          return v78;
         }
-        v29 = v93;
+        v28 = v92;
 LABEL_26:
         LODWORD(v21->Next) = 14680072;
         LODWORD(v21[2].Next) = 0;
@@ -326,41 +324,41 @@ LABEL_26:
         *((_DWORD *)&v21[5].Next + 2) = a8;
         *((_WORD *)&v21[8].Next + 4) = 0;
         *((_BYTE *)&v21[8].Next + 10) = 0;
-        HIDWORD(v21[5].Next) = v29;
+        HIDWORD(v21[5].Next) = v28;
         *((_QWORD *)&v21[2].Next + 1) = 0LL;
-        v31 = a3;
+        v30 = a3;
         v21[3].Next = a3;
         *((_DWORD *)&v21[7].Next + 2) = a12;
         v21[8].Next = a13;
         *((_DWORD *)&v21[9].Next + 2) = a15;
-        v32 = PreviousMode[0];
-        *((_BYTE *)&v21[9].Next + 12) = PreviousMode[0];
+        v31 = PreviousMode;
+        *((_BYTE *)&v21[9].Next + 12) = PreviousMode;
         v21[10] = 0LL;
         v21[11] = 0LL;
         LOWORD(v21[10].Next) = 40;
         v21[12].Next = (_SLIST_ENTRY *)1;
         if ( Src )
         {
-          v50 = *Src;
-          if ( v50 > 0x28 )
+          v49 = *Src;
+          if ( v49 > 0x28 )
           {
-            v50 = 40LL;
+            v49 = 40LL;
           }
-          memmove(&v21[10], Src, v50);
+          memmove(&v21[10], Src, v49);
         }
-        if ( !v85 )
+        if ( !v84 )
         {
           goto LABEL_44;
         }
         EcpList = (PECP_LIST)*((_QWORD *)&v21[10].Next + 1);
-        v33 = 0LL;
-        v34 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 0x6CuLL, 'jSoI');
-        if ( !v34 )
+        v32 = 0LL;
+        v33 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 0x6CuLL, 'jSoI');
+        if ( !v33 )
         {
           Parameter = STATUS_INSUFFICIENT_RESOURCES;
-          v79 = -1073741670;
-LABEL_158:
-          if ( v82 )
+          v78 = -1073741670;
+LABEL_157:
+          if ( v81 )
           {
             FsRtlFreeExtraCreateParameterList(EcpList);
             *((_QWORD *)&v21[10].Next + 1) = 0LL;
@@ -369,77 +367,77 @@ LABEL_158:
           {
             IopCleanupExtraCreateParameters((__int64)v21);
           }
-          if ( v33 )
+          if ( v32 )
           {
-            FsRtlFreeExtraCreateParameter(v33);
+            FsRtlFreeExtraCreateParameter(v32);
           }
-          v41 = (void *)*((_QWORD *)&v21[4].Next + 1);
-          if ( v41 )
+          v40 = (void *)*((_QWORD *)&v21[4].Next + 1);
+          if ( v40 )
           {
-            ExFreePoolWithTag(v41, 0);
+            ExFreePoolWithTag(v40, 0);
           }
-          *v30 = Parameter;
+          *v29 = Parameter;
           goto LABEL_62;
         }
-        *(_QWORD *)v34 = 1215324997LL;
-        *((_QWORD *)v34 + 2) = 0LL;
-        *((_QWORD *)v34 + 1) = 0LL;
-        *(GUID *)(v34 + 24) = GUID_ECP_DUAL_OPLOCK_KEY;
-        *((_QWORD *)v34 + 5) = 0LL;
-        *((_DWORD *)v34 + 12) = 2;
-        *((_DWORD *)v34 + 13) = 108;
-        *((_QWORD *)v34 + 7) = 0LL;
-        *((_QWORD *)v34 + 8) = 0LL;
-        v33 = v34 + 72;
-        v75 = v85;
-        *v33 = *v85;
-        v33[1] = v75[1];
-        if ( *(_DWORD *)v33
-          || *((_WORD *)v33 + 2)
-          || *((_WORD *)v33 + 3)
-          || *((_BYTE *)v33 + 8)
-          || *((_BYTE *)v33 + 9)
-          || *((_BYTE *)v33 + 10)
-          || *((_BYTE *)v33 + 11)
-          || *((_BYTE *)v33 + 12)
-          || *((_BYTE *)v33 + 13)
-          || *((_BYTE *)v33 + 14)
-          || (v76 = 0, *((_BYTE *)v33 + 15)) )
+        *(_QWORD *)v33 = 1215324997LL;
+        *((_QWORD *)v33 + 2) = 0LL;
+        *((_QWORD *)v33 + 1) = 0LL;
+        *(GUID *)(v33 + 24) = GUID_ECP_DUAL_OPLOCK_KEY;
+        *((_QWORD *)v33 + 5) = 0LL;
+        *((_DWORD *)v33 + 12) = 2;
+        *((_DWORD *)v33 + 13) = 108;
+        *((_QWORD *)v33 + 7) = 0LL;
+        *((_QWORD *)v33 + 8) = 0LL;
+        v32 = v33 + 72;
+        v74 = v84;
+        *v32 = *v84;
+        v32[1] = v74[1];
+        if ( *(_DWORD *)v32
+          || *((_WORD *)v32 + 2)
+          || *((_WORD *)v32 + 3)
+          || *((_BYTE *)v32 + 8)
+          || *((_BYTE *)v32 + 9)
+          || *((_BYTE *)v32 + 10)
+          || *((_BYTE *)v32 + 11)
+          || *((_BYTE *)v32 + 12)
+          || *((_BYTE *)v32 + 13)
+          || *((_BYTE *)v32 + 14)
+          || (v75 = 0, *((_BYTE *)v32 + 15)) )
+        {
+          v75 = 1;
+        }
+        *((_BYTE *)v32 + 32) = v75;
+        if ( *((_DWORD *)v32 + 4)
+          || *((_WORD *)v32 + 10)
+          || *((_WORD *)v32 + 11)
+          || *((_BYTE *)v32 + 24)
+          || *((_BYTE *)v32 + 25)
+          || *((_BYTE *)v32 + 26)
+          || *((_BYTE *)v32 + 27)
+          || *((_BYTE *)v32 + 28)
+          || *((_BYTE *)v32 + 29)
+          || *((_BYTE *)v32 + 30)
+          || (v76 = 0, *((_BYTE *)v32 + 31)) )
         {
           v76 = 1;
         }
-        *((_BYTE *)v33 + 32) = v76;
-        if ( *((_DWORD *)v33 + 4)
-          || *((_WORD *)v33 + 10)
-          || *((_WORD *)v33 + 11)
-          || *((_BYTE *)v33 + 24)
-          || *((_BYTE *)v33 + 25)
-          || *((_BYTE *)v33 + 26)
-          || *((_BYTE *)v33 + 27)
-          || *((_BYTE *)v33 + 28)
-          || *((_BYTE *)v33 + 29)
-          || *((_BYTE *)v33 + 30)
-          || (v77 = 0, *((_BYTE *)v33 + 31)) )
-        {
-          v77 = 1;
-        }
-        *((_BYTE *)v33 + 33) = v77;
+        *((_BYTE *)v32 + 33) = v76;
         if ( EcpList )
         {
-          v78 = 0;
+          v77 = 0;
         }
         else
         {
           Parameter = FsRtlAllocateExtraCreateParameterList(0, &EcpList);
-          v79 = Parameter;
+          v78 = Parameter;
           if ( Parameter < 0 )
           {
-LABEL_157:
+LABEL_156:
             if ( Parameter < 0 )
             {
-              goto LABEL_158;
+              goto LABEL_157;
             }
-            v31 = a3;
+            v30 = a3;
 LABEL_44:
             if ( v21[12].Next == (_SLIST_ENTRY *)1 )
             {
@@ -450,15 +448,22 @@ LABEL_44:
             CurrentThread = KeGetCurrentThread();
             ++CurrentThread->OtherOperationCount;
             __incgsdword(0x2EE4u);
-            LOBYTE(v23) = v32;
-            v37 = ObOpenObjectByNameEx(v31, IoFileObjectType, v23, 0LL, a2, v21, v21[12].Next, &Handle);
-            v79 = v37;
-            v38 = (void *)*((_QWORD *)&v21[4].Next + 1);
-            if ( v38 )
+            v36 = ObOpenObjectByNameEx(
+                    (__int64)v30,
+                    (struct _OBJECT_TYPE *)IoFileObjectType,
+                    v31,
+                    0LL,
+                    a2,
+                    (__int64)v21,
+                    (PESILO)v21[12].Next,
+                    &Handle);
+            v78 = v36;
+            v37 = (void *)*((_QWORD *)&v21[4].Next + 1);
+            if ( v37 )
             {
-              ExFreePoolWithTag(v38, 0);
+              ExFreePoolWithTag(v37, 0);
             }
-            if ( v82 )
+            if ( v81 )
             {
               FsRtlFreeExtraCreateParameterList(EcpList);
               *((_QWORD *)&v21[10].Next + 1) = 0LL;
@@ -468,108 +473,108 @@ LABEL_44:
               IopCleanupExtraCreateParameters((__int64)v21);
             }
             Next = (int)v21[2].Next;
-            if ( v37 >= 0 )
+            if ( v36 >= 0 )
             {
               if ( Next == -1096154543 )
               {
                 *(_DWORD *)(*((_QWORD *)&v21->Next + 1) + 80LL) |= 0x40000u;
                 *(_DWORD *)(*((_QWORD *)&v21->Next + 1) + 80LL) &= ~0x2000000u;
                 *a1 = Handle;
-                *((_QWORD *)v30 + 1) = *((_QWORD *)&v21[1].Next + 1);
-                *v30 = (NTSTATUS)v21[1].Next;
-                v79 = (unsigned int)v21[1].Next;
+                *((_QWORD *)v29 + 1) = *((_QWORD *)&v21[1].Next + 1);
+                *v29 = (NTSTATUS)v21[1].Next;
+                v78 = (unsigned int)v21[1].Next;
 LABEL_53:
                 if ( Next == -1096154543 )
                 {
-                  v40 = (void *)*((_QWORD *)&v21->Next + 1);
-                  if ( v40 )
+                  v39 = (void *)*((_QWORD *)&v21->Next + 1);
+                  if ( v39 )
                   {
-                    ObfDereferenceObject(v40);
+                    ObfDereferenceObject(v39);
                   }
                 }
                 goto LABEL_62;
               }
-              ObCloseHandle(Handle, v32);
-              v37 = -1073741788;
-              v79 = -1073741788;
+              ObCloseHandle(Handle, v31);
+              v36 = -1073741788;
+              v78 = -1073741788;
             }
-            v47 = (int)v21[1].Next;
-            if ( v47 < 0 )
+            v46 = (int)v21[1].Next;
+            if ( v46 < 0 )
             {
-              v37 = (int)v21[1].Next;
-              v79 = v37;
-              if ( (v47 & 0xC0000000) == 0x80000000 || v47 == -1073741191 )
+              v36 = (int)v21[1].Next;
+              v78 = v36;
+              if ( (v46 & 0xC0000000) == 0x80000000 || v46 == -1073741191 )
               {
-                *v30 = v47;
-                *((_QWORD *)v30 + 1) = *((_QWORD *)&v21[1].Next + 1);
+                *v29 = v46;
+                *((_QWORD *)v29 + 1) = *((_QWORD *)&v21[1].Next + 1);
               }
             }
             else
             {
-              v48 = *((_QWORD *)&v21->Next + 1);
-              if ( v48 )
+              v47 = *((_QWORD *)&v21->Next + 1);
+              if ( v47 )
               {
                 if ( Next == -1096154543 )
                 {
-                  if ( (*(_DWORD *)(v48 + 80) & 0x40000) == 0 )
+                  if ( (*(_DWORD *)(v47 + 80) & 0x40000) == 0 )
                   {
                     IopCloseFile(0LL, *((struct _FILE_OBJECT **)&v21->Next + 1), 1LL, 1LL);
                   }
                 }
                 else
                 {
-                  if ( *(_WORD *)(v48 + 88) )
+                  if ( *(_WORD *)(v47 + 88) )
                   {
-                    ExFreePoolWithTag(*(PVOID *)(v48 + 96), 0);
+                    ExFreePoolWithTag(*(PVOID *)(v47 + 96), 0);
                   }
                   *(_QWORD *)(*((_QWORD *)&v21->Next + 1) + 8LL) = 0LL;
                   ObfDereferenceObject(*((PVOID *)&v21->Next + 1));
                 }
               }
             }
-            if ( v37 == -1073741772 )
+            if ( v36 == -1073741772 )
             {
-              v49 = *((_QWORD *)&v21[1].Next + 1);
-              if ( v49 == 2684354563LL || v49 == 2684354572LL || v49 == 2684354585LL )
+              v48 = *((_QWORD *)&v21[1].Next + 1);
+              if ( v48 == 2684354563LL || v48 == 2684354572LL || v48 == 2684354585LL )
               {
-                v79 = -1073741184;
+                v78 = -1073741184;
               }
             }
             goto LABEL_53;
           }
-          v78 = 1;
-          v82 = 1;
+          v77 = 1;
+          v81 = 1;
           *((_QWORD *)&v21[10].Next + 1) = EcpList;
         }
-        Parameter = FsRtlInsertExtraCreateParameter(EcpList, v33);
-        v79 = Parameter;
+        Parameter = FsRtlInsertExtraCreateParameter(EcpList, v32);
+        v78 = Parameter;
         if ( Parameter >= 0 )
         {
-          v33 = 0LL;
-          if ( v78 )
+          v32 = 0LL;
+          if ( v77 )
           {
             Parameter = FsRtlpPrepareExtraCreateParametersForCreate((ULONG_PTR)EcpList);
-            v79 = Parameter;
+            v78 = Parameter;
           }
         }
-        v32 = PreviousMode[0];
-        goto LABEL_157;
+        v31 = PreviousMode;
+        goto LABEL_156;
       }
-      v72 = KeGetCurrentPrcb();
-      v73 = v72->PPLookasideList[8].P;
-      ++v73->TotalFrees;
-      if ( LOWORD(v73->ListHead.Alignment) < v73->Depth
-        || (++v73->FreeMisses,
-            v73 = v72->PPLookasideList[8].L,
-            ++v73->TotalFrees,
-            LOWORD(v73->ListHead.Alignment) < v73->Depth) )
+      v71 = KeGetCurrentPrcb();
+      v72 = v71->PPLookasideList[8].P;
+      ++v72->TotalFrees;
+      if ( LOWORD(v72->ListHead.Alignment) < v72->Depth
+        || (++v72->FreeMisses,
+            v72 = v71->PPLookasideList[8].L,
+            ++v72->TotalFrees,
+            LOWORD(v72->ListHead.Alignment) < v72->Depth) )
       {
-        RtlpInterlockedPushEntrySList(&v73->ListHead, v21);
+        RtlpInterlockedPushEntrySList(&v72->ListHead, v21);
       }
       else
       {
-        ++v73->FreeMisses;
-        if ( (void (__stdcall *)(PVOID))v73->FreeEx == ExFreePool )
+        ++v72->FreeMisses;
+        if ( (void (__stdcall *)(PVOID))v72->FreeEx == ExFreePool )
         {
           ExFreePool(v21);
         }
@@ -583,30 +588,30 @@ LABEL_53:
     if ( (unsigned int)NumberOfBytes >= 0x18 )
     {
       *((_QWORD *)&v21[13].Next + 1) = *a10;
-      v45 = (_QWORD *)a10[1];
-      v46 = *((_DWORD *)a10 + 4);
+      v44 = (_QWORD *)a10[1];
+      v45 = *((_DWORD *)a10 + 4);
       if ( (unsigned int)NumberOfBytes >= 0x20 )
       {
-        v85 = (_OWORD *)a10[3];
+        v84 = (_OWORD *)a10[3];
       }
       goto LABEL_72;
     }
-LABEL_193:
-    v69 = KeGetCurrentPrcb();
-    v70 = v69->PPLookasideList[8].P;
-    ++v70->TotalFrees;
-    if ( LOWORD(v70->ListHead.Alignment) < v70->Depth
-      || (++v70->FreeMisses,
-          v70 = v69->PPLookasideList[8].L,
-          ++v70->TotalFrees,
-          LOWORD(v70->ListHead.Alignment) < v70->Depth) )
+LABEL_192:
+    v68 = KeGetCurrentPrcb();
+    v69 = v68->PPLookasideList[8].P;
+    ++v69->TotalFrees;
+    if ( LOWORD(v69->ListHead.Alignment) < v69->Depth
+      || (++v69->FreeMisses,
+          v69 = v68->PPLookasideList[8].L,
+          ++v69->TotalFrees,
+          LOWORD(v69->ListHead.Alignment) < v69->Depth) )
     {
-      RtlpInterlockedPushEntrySList(&v70->ListHead, v21);
+      RtlpInterlockedPushEntrySList(&v69->ListHead, v21);
     }
     else
     {
-      ++v70->FreeMisses;
-      if ( (void (__stdcall *)(PVOID))v70->FreeEx == ExFreePool )
+      ++v69->FreeMisses;
+      if ( (void (__stdcall *)(PVOID))v69->FreeEx == ExFreePool )
       {
         ExFreePool(v21);
       }
@@ -617,121 +622,117 @@ LABEL_193:
     }
     return 3221225485LL;
   }
-  v24 = 0x7FFFFFFF0000LL;
+  v23 = 0x7FFFFFFF0000LL;
   if ( (unsigned __int64)a1 < 0x7FFFFFFF0000LL )
   {
-    v24 = (__int64)a1;
+    v23 = (__int64)a1;
   }
-  *(_QWORD *)v24 = *(_QWORD *)v24;
-  v25 = 0x7FFFFFFF0000LL;
+  *(_QWORD *)v23 = *(_QWORD *)v23;
+  v24 = 0x7FFFFFFF0000LL;
   if ( (unsigned __int64)a4 < 0x7FFFFFFF0000LL )
   {
-    v25 = (__int64)a4;
+    v24 = (__int64)a4;
   }
-  *(_DWORD *)v25 = *(_DWORD *)v25;
+  *(_DWORD *)v24 = *(_DWORD *)v24;
   if ( a5 )
   {
     if ( ((unsigned __int8)a5 & 3) != 0 )
     {
       ExRaiseDatatypeMisalignment();
     }
-    v26 = *a5;
+    v25 = *a5;
     Handle = *a5;
   }
   else
   {
     Handle = 0LL;
-    v26 = 0LL;
+    v25 = 0LL;
   }
-  if ( (__int64)v26 < 0 )
+  if ( (__int64)v25 < 0 )
   {
     RtlRaiseStatus(STATUS_INVALID_PARAMETER);
   }
   if ( (a9 & 0x10000000) == 0 )
   {
     *((_QWORD *)&v21[13].Next + 1) = 0LL;
-    v27 = a10;
-    v83 = a10;
-    v28 = NumberOfBytes;
-    v80 = NumberOfBytes;
+    v26 = a10;
+    v82 = a10;
+    v27 = NumberOfBytes;
+    v79 = NumberOfBytes;
 LABEL_23:
     *((_QWORD *)&v21[4].Next + 1) = 0LL;
-    if ( v27 && v28 )
+    if ( v26 && v27 )
     {
-      if ( ((unsigned __int8)v27 & 3) != 0 )
+      if ( ((unsigned __int8)v26 & 3) != 0 )
       {
         ExRaiseDatatypeMisalignment();
       }
-      v63 = v28;
-      v64 = (unsigned __int64)v27 + v28;
-      if ( v64 > 0x7FFFFFFF0000LL || v64 < (unsigned __int64)v27 )
+      v62 = v27;
+      v63 = (unsigned __int64)v26 + v27;
+      if ( v63 > 0x7FFFFFFF0000LL || v63 < (unsigned __int64)v26 )
       {
-        v27 = v83;
-        v28 = v80;
+        v26 = v82;
+        v27 = v79;
       }
-      v65 = ExAllocatePool2(
+      v64 = ExAllocatePool2(
               POOL_FLAG_USE_QUOTA|POOL_FLAG_UNINITIALIZED|POOL_FLAG_RAISE_ON_FAILURE|POOL_FLAG_NON_PAGED,
-              v63,
+              v62,
               'aEoI');
-      *((_QWORD *)&v21[4].Next + 1) = v65;
-      LODWORD(v21[5].Next) = v28;
-      memmove(v65, v27, v63);
-      v30 = a4;
-      v66 = IoCheckEaBufferValidity(*((PFILE_FULL_EA_INFORMATION *)&v21[4].Next + 1), v28, (PULONG)a4 + 2);
-      if ( v66 < 0 )
+      *((_QWORD *)&v21[4].Next + 1) = v64;
+      LODWORD(v21[5].Next) = v27;
+      memmove(v64, v26, v62);
+      v29 = a4;
+      v65 = IoCheckEaBufferValidity(*((PFILE_FULL_EA_INFORMATION *)&v21[4].Next + 1), v27, (PULONG)a4 + 2);
+      if ( v65 < 0 )
       {
-        *a4 = v66;
-        RtlRaiseStatus(v66);
+        *a4 = v65;
+        RtlRaiseStatus(v65);
       }
-      v29 = a14;
+      v28 = a14;
       goto LABEL_26;
     }
-    v29 = a14;
+    v28 = a14;
 LABEL_25:
-    v30 = a4;
+    v29 = a4;
     LODWORD(v21[5].Next) = 0;
     goto LABEL_26;
   }
   if ( a10 )
   {
-    v88 = KeGetCurrentThread();
-    Process = v88->ApcState.Process;
+    v87 = KeGetCurrentThread();
+    Process = v87->ApcState.Process;
     if ( !Process[1].ReadyTime )
     {
-      goto LABEL_95;
+      goto LABEL_127;
     }
-    v52 = WORD2(Process[3].PerProcessorCycleTimes);
-    if ( v52 == 332 || (v54 = v52 == 452, v53 = 0, v54) )
+    v51 = WORD2(Process[3].PerProcessorCycleTimes);
+    if ( v51 == 332 || (v53 = v51 == 452, v52 = 0, v53) )
     {
-      v53 = 1;
+      v52 = 1;
     }
-    if ( v53 )
+    if ( v52 )
     {
-      if ( (_DWORD)NumberOfBytes )
+      if ( (_DWORD)NumberOfBytes && ((unsigned __int8)a10 & 3) != 0 )
       {
-        if ( ((unsigned __int8)a10 & 3) != 0 )
-        {
-          ExRaiseDatatypeMisalignment();
-        }
-        v23 = (char *)a10 + (unsigned int)NumberOfBytes;
+        ExRaiseDatatypeMisalignment();
       }
       if ( (unsigned int)NumberOfBytes < 0x10 )
       {
-        v57 = KeGetCurrentPrcb();
-        v58 = v57->PPLookasideList[8].P;
-        ++v58->TotalFrees;
-        if ( LOWORD(v58->ListHead.Alignment) < v58->Depth
-          || (++v58->FreeMisses,
-              v58 = v57->PPLookasideList[8].L,
-              ++v58->TotalFrees,
-              LOWORD(v58->ListHead.Alignment) < v58->Depth) )
+        v56 = KeGetCurrentPrcb();
+        v57 = v56->PPLookasideList[8].P;
+        ++v57->TotalFrees;
+        if ( LOWORD(v57->ListHead.Alignment) < v57->Depth
+          || (++v57->FreeMisses,
+              v57 = v56->PPLookasideList[8].L,
+              ++v57->TotalFrees,
+              LOWORD(v57->ListHead.Alignment) < v57->Depth) )
         {
-          RtlpInterlockedPushEntrySList(&v58->ListHead, v21);
+          RtlpInterlockedPushEntrySList(&v57->ListHead, v21);
         }
         else
         {
-          ++v58->FreeMisses;
-          if ( (void (__stdcall *)(PVOID))v58->FreeEx == ExFreePool )
+          ++v57->FreeMisses;
+          if ( (void (__stdcall *)(PVOID))v57->FreeEx == ExFreePool )
           {
             ExFreePool(v21);
           }
@@ -743,53 +744,49 @@ LABEL_25:
         return 3221225485LL;
       }
       *((_QWORD *)&v21[13].Next + 1) = *a10;
-      v27 = (_QWORD *)*((unsigned int *)a10 + 2);
-      v83 = v27;
-      v28 = *((_DWORD *)a10 + 3);
-      v80 = v28;
+      v26 = (_QWORD *)*((unsigned int *)a10 + 2);
+      v82 = v26;
+      v27 = *((_DWORD *)a10 + 3);
+      v79 = v27;
       if ( (unsigned int)NumberOfBytes < 0x18 )
       {
         goto LABEL_23;
       }
-      v59 = (_OWORD *)*((unsigned int *)a10 + 4);
-      v85 = v59;
-      if ( !v59 )
+      v58 = (_OWORD *)*((unsigned int *)a10 + 4);
+      v84 = v58;
+      if ( !v58 )
       {
         goto LABEL_23;
       }
-      if ( ((unsigned __int8)v59 & 3) != 0 )
+      if ( ((unsigned __int8)v58 & 3) != 0 )
       {
         ExRaiseDatatypeMisalignment();
       }
     }
     else
     {
-LABEL_95:
-      if ( (_DWORD)NumberOfBytes )
+LABEL_127:
+      if ( (_DWORD)NumberOfBytes && ((unsigned __int8)a10 & 3) != 0 )
       {
-        if ( ((unsigned __int8)a10 & 3) != 0 )
-        {
-          ExRaiseDatatypeMisalignment();
-        }
-        v23 = (char *)a10 + (unsigned int)NumberOfBytes;
+        ExRaiseDatatypeMisalignment();
       }
       if ( (unsigned int)NumberOfBytes < 0x18 )
       {
-        v60 = KeGetCurrentPrcb();
-        v61 = v60->PPLookasideList[8].P;
-        ++v61->TotalFrees;
-        if ( LOWORD(v61->ListHead.Alignment) < v61->Depth
-          || (++v61->FreeMisses,
-              v61 = v60->PPLookasideList[8].L,
-              ++v61->TotalFrees,
-              LOWORD(v61->ListHead.Alignment) < v61->Depth) )
+        v59 = KeGetCurrentPrcb();
+        v60 = v59->PPLookasideList[8].P;
+        ++v60->TotalFrees;
+        if ( LOWORD(v60->ListHead.Alignment) < v60->Depth
+          || (++v60->FreeMisses,
+              v60 = v59->PPLookasideList[8].L,
+              ++v60->TotalFrees,
+              LOWORD(v60->ListHead.Alignment) < v60->Depth) )
         {
-          RtlpInterlockedPushEntrySList(&v61->ListHead, v21);
+          RtlpInterlockedPushEntrySList(&v60->ListHead, v21);
         }
         else
         {
-          ++v61->FreeMisses;
-          if ( (void (__stdcall *)(PVOID))v61->FreeEx == ExFreePool )
+          ++v60->FreeMisses;
+          if ( (void (__stdcall *)(PVOID))v60->FreeEx == ExFreePool )
           {
             ExFreePool(v21);
           }
@@ -801,47 +798,47 @@ LABEL_95:
         return 3221225485LL;
       }
       *((_QWORD *)&v21[13].Next + 1) = *a10;
-      v27 = (_QWORD *)a10[1];
-      v83 = v27;
-      v28 = *((_DWORD *)a10 + 4);
-      v80 = v28;
+      v26 = (_QWORD *)a10[1];
+      v82 = v26;
+      v27 = *((_DWORD *)a10 + 4);
+      v79 = v27;
       if ( (unsigned int)NumberOfBytes < 0x20 )
       {
         goto LABEL_23;
       }
-      v62 = (_OWORD *)a10[3];
-      v85 = v62;
-      if ( !v62 )
+      v61 = (_OWORD *)a10[3];
+      v84 = v61;
+      if ( !v61 )
       {
         goto LABEL_23;
       }
-      if ( ((unsigned __int8)v62 & 3) != 0 )
+      if ( ((unsigned __int8)v61 & 3) != 0 )
       {
         ExRaiseDatatypeMisalignment();
       }
     }
-    if ( (unsigned __int64)(v85 + 2) > 0x7FFFFFFF0000LL || v85 + 2 < v85 )
+    if ( (unsigned __int64)(v84 + 2) > 0x7FFFFFFF0000LL || v84 + 2 < v84 )
     {
-      v28 = v80;
-      v27 = v83;
+      v27 = v79;
+      v26 = v82;
     }
     goto LABEL_23;
   }
-  v55 = KeGetCurrentPrcb();
-  v56 = v55->PPLookasideList[8].P;
-  ++v56->TotalFrees;
-  if ( LOWORD(v56->ListHead.Alignment) < v56->Depth
-    || (++v56->FreeMisses,
-        v56 = v55->PPLookasideList[8].L,
-        ++v56->TotalFrees,
-        LOWORD(v56->ListHead.Alignment) < v56->Depth) )
+  v54 = KeGetCurrentPrcb();
+  v55 = v54->PPLookasideList[8].P;
+  ++v55->TotalFrees;
+  if ( LOWORD(v55->ListHead.Alignment) < v55->Depth
+    || (++v55->FreeMisses,
+        v55 = v54->PPLookasideList[8].L,
+        ++v55->TotalFrees,
+        LOWORD(v55->ListHead.Alignment) < v55->Depth) )
   {
-    RtlpInterlockedPushEntrySList(&v56->ListHead, v21);
+    RtlpInterlockedPushEntrySList(&v55->ListHead, v21);
   }
   else
   {
-    ++v56->FreeMisses;
-    if ( (void (__stdcall *)(PVOID))v56->FreeEx == ExFreePool )
+    ++v55->FreeMisses;
+    if ( (void (__stdcall *)(PVOID))v55->FreeEx == ExFreePool )
     {
       ExFreePool(v21);
     }

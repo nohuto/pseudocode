@@ -23,7 +23,7 @@ void __fastcall StopTraceCollectionCallBack(
   struct TraceLoggingCorrelationVector *v9; // [rsp+20h] [rbp-18h] BYREF
   RTL_SRWLOCK *v10; // [rsp+28h] [rbp-10h] BYREF
   unsigned __int16 *v11; // [rsp+48h] [rbp+10h] BYREF
-  char v12; // [rsp+58h] [rbp+20h] BYREF
+  struct _WNF_STATE_NAME v12; // [rsp+58h] [rbp+20h] BYREF
 
   v5 = (RTL_SRWLOCK *)(*((_QWORD *)Context + 3) + 64LL);
   AcquireSRWLockExclusive(v5);
@@ -31,7 +31,7 @@ void __fastcall StopTraceCollectionCallBack(
   if ( WaitResult )
   {
     v7 = *((_QWORD *)Context + 3);
-    v12 = 0;
+    LOBYTE(v12.Value) = 0;
     LODWORD(v11) = -2146893770;
     *(_BYTE *)(v7 + 72) = 0;
     v9 = *(struct TraceLoggingCorrelationVector **)(*((_QWORD *)Context + 3) + 80LL);

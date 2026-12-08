@@ -14,7 +14,7 @@
 
 __int64 __fastcall KeInsertQueueEx(__int64 a1, _QWORD *a2, int a3, char a4)
 {
-  int v4; // r12d
+  char v4; // r12
   _QWORD *v5; // rsi
   int v6; // r15d
   BOOL v7; // r13d
@@ -29,8 +29,8 @@ __int64 __fastcall KeInsertQueueEx(__int64 a1, _QWORD *a2, int a3, char a4)
   _DWORD *SchedulerAssist; // r9
   __int64 v20; // rdx
   char IsThreadRunning; // al
-  char v22; // [rsp+70h] [rbp+8h]
-  int v23; // [rsp+80h] [rbp+18h]
+  unsigned __int8 v22; // [rsp+70h] [rbp+8h]
+  unsigned int v23; // [rsp+80h] [rbp+18h]
   unsigned int v24; // [rsp+88h] [rbp+20h]
 
   v23 = a3;
@@ -56,9 +56,9 @@ __int64 __fastcall KeInsertQueueEx(__int64 a1, _QWORD *a2, int a3, char a4)
   }
   CurrentPrcb = KeGetCurrentPrcb();
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)a2, IsThreadRunning);
   }
   if ( v6 )
@@ -86,7 +86,7 @@ __int64 __fastcall KeInsertQueueEx(__int64 a1, _QWORD *a2, int a3, char a4)
   {
     if ( (*(_DWORD *)(a1 + 40) < *(_DWORD *)(a1 + 44) || v14)
       && (*(_QWORD *)(CurrentThread + 232) != a1 || *(_BYTE *)(CurrentThread + 643) != 15)
-      && KiWakeQueueWaiter((__int64)CurrentPrcb, a1, (__int64)a2) )
+      && KiWakeQueueWaiter(CurrentPrcb, (PRKQUEUE)a1, (__int64)a2) )
     {
       *a2 = 0LL;
       goto LABEL_15;
@@ -114,6 +114,6 @@ LABEL_15:
   {
     v4 = 3;
   }
-  KiExitDispatcher((_DWORD)CurrentPrcb, v4, 1, v23, v22);
+  KiExitDispatcher(CurrentPrcb, v4, (_PROCESSOR_NUMBER)1, v23, v22);
   return v24;
 }

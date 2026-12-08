@@ -43,7 +43,7 @@ void __fastcall IppProcessDeliverList(__int64 a1, int a2, __int64 a3, __int64 a4
   int v28; // ecx
   int v29; // ecx
   _QWORD *v30; // rax
-  __int64 v31; // r11
+  unsigned __int8 *v31; // r11
   _QWORD *v32; // r14
   int v33; // r10d
   __int64 v34; // rax
@@ -104,7 +104,7 @@ void __fastcall IppProcessDeliverList(__int64 a1, int a2, __int64 a3, __int64 a4
         }
         if ( (v30[22] & 0x10) != 0 )
         {
-          v33 = v31;
+          v33 = (int)v31;
         }
         else
         {
@@ -113,17 +113,17 @@ void __fastcall IppProcessDeliverList(__int64 a1, int a2, __int64 a3, __int64 a4
         v34 = IppInspectLocalDatagramsIn(
                 *((_DWORD *)*v11 + 6),
                 v30[4],
-                v30[3],
-                *(_QWORD *)(v30[27] + 8LL),
+                (void *)v30[3],
+                *(int ***)(v30[27] + 8LL),
                 v33,
                 v30[2] & 1,
                 *((unsigned __int16 *)v11[5] + 2),
                 v31,
                 *((_DWORD *)v30 + 12),
                 v41,
-                *(_QWORD *)(v8 + 64),
+                *(KSPIN_LOCK **)(v8 + 64),
                 (__int64)v30,
-                v30[1]);
+                (NET_BUFFER_LIST *)v30[1]);
         if ( (int)v34 < 1 )
         {
           *v43 = v32;

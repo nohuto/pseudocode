@@ -37,22 +37,20 @@ __int64 __fastcall MiGetPerfectColorHeadPage(__int64 a1)
   unsigned int v10; // ebp
   unsigned int v11; // r14d
   LONG *v12; // rcx
-  unsigned int v13; // ebx
-  __int64 v14; // rdx
-  unsigned __int64 v16; // rdx
-  _QWORD *v17; // r8
-  unsigned __int64 v18; // r9
-  int v19; // [rsp+20h] [rbp-E8h]
-  __int64 v20; // [rsp+28h] [rbp-E0h]
-  unsigned int v22[36]; // [rsp+40h] [rbp-C8h] BYREF
+  unsigned __int64 v14; // rdx
+  _QWORD *v15; // r8
+  unsigned __int64 v16; // r9
+  int v17; // [rsp+20h] [rbp-E8h]
+  __int64 v18; // [rsp+28h] [rbp-E0h]
+  unsigned int v20[36]; // [rsp+40h] [rbp-C8h] BYREF
 
-  memset_0(v22, 0, sizeof(v22));
+  memset_0(v20, 0, sizeof(v20));
   v2 = *(_QWORD *)a1;
   v3 = *(_DWORD *)(a1 + 28);
   v4 = *(_DWORD *)(a1 + 32);
-  v19 = **(_DWORD **)(a1 + 16);
-  v20 = *(_QWORD *)a1;
-  v6 = 88LL * (unsigned __int8)v3 + MiGetColorHeadBase(*(_QWORD *)a1, v3, v19, (v3 >> 18) & 3);
+  v17 = **(_DWORD **)(a1 + 16);
+  v18 = *(_QWORD *)a1;
+  v6 = 88LL * (unsigned __int8)v3 + MiGetColorHeadBase(*(_QWORD *)a1, v3, v17, (v3 >> 18) & 3);
   while ( 1 )
   {
     while ( 1 )
@@ -93,8 +91,7 @@ __int64 __fastcall MiGetPerfectColorHeadPage(__int64 a1)
         }
         if ( KiIrqlFlags )
         {
-          LOBYTE(v5) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
       }
@@ -119,7 +116,7 @@ __int64 __fastcall MiGetPerfectColorHeadPage(__int64 a1)
           }
           while ( *(__int64 *)(v8 + 24) < 0 );
         }
-        v2 = v20;
+        v2 = v18;
       }
       else if ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
       {
@@ -127,15 +124,14 @@ __int64 __fastcall MiGetPerfectColorHeadPage(__int64 a1)
         {
           if ( KiIrqlFlags )
           {
-            LOBYTE(v5) = CurrentIrql;
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
           }
           __writecr8(CurrentIrql);
         }
         return 0LL;
       }
 LABEL_20:
-      if ( (*(_BYTE *)(v8 + 34) & 7) == v19 )
+      if ( (*(_BYTE *)(v8 + 34) & 7) == v17 )
       {
         v5 = *(_QWORD *)(v2 + 14984);
         if ( *((_QWORD *)qword_140E30208 + ((*(_QWORD *)(v8 + 40) >> 43) & 0x3FFLL)) == v5 )
@@ -182,24 +178,23 @@ LABEL_20:
     {
       MiUnlockPage(48 * v7 - 0x220000000000LL, CurrentIrql);
     }
-    v2 = v20;
+    v2 = v18;
   }
-  v13 = v4 | 0x100;
-  if ( (unsigned int)MiUnlinkFreeOrZeroedPage(v7, v6, v13) )
+  if ( (unsigned int)MiUnlinkFreeOrZeroedPage(v7, v6, v4 | 0x100) )
   {
     _InterlockedAnd64((volatile signed __int64 *)(v8 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-    if ( (v13 & 2) == 0 && MiColorHasSlists(*(_DWORD *)(a1 + 28)) && *(_QWORD *)(v6 + 16) != 0x3FFFFFFFFFLL )
+    if ( (v4 & 2) == 0 && MiColorHasSlists(*(_DWORD *)(a1 + 28)) && *(_QWORD *)(v6 + 16) != 0x3FFFFFFFFFLL )
     {
-      *(_OWORD *)v22 = 0LL;
-      v22[0] = 129;
+      *(_OWORD *)v20 = 0LL;
+      v20[0] = 129;
       if ( (HvlEnlightenments & 0x200000) != 0 && (unsigned int)MiIsFreeZeroPfnCold(48 * v7 - 0x220000000000LL) )
       {
-        MiAddPageToHeatList(v22, v7, 3);
+        MiAddPageToHeatList(v20, v7, 3);
       }
-      MiReplenishPageSlist(v20, v19, *(_DWORD *)(a1 + 28), v22);
-      if ( v22[1] )
+      MiReplenishPageSlist(v18, v17, *(_DWORD *)(a1 + 28), v20);
+      if ( v20[1] )
       {
-        MiIssuePageHeatList(v22, v16, v17, v18);
+        MiIssuePageHeatList(v20, v14, v15, v16);
       }
     }
     ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v6 + 32));
@@ -207,8 +202,7 @@ LABEL_20:
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v14) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v14);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
     }
@@ -217,7 +211,7 @@ LABEL_20:
   else
   {
     ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v6 + 32));
-    if ( (v13 & 2) != 0 )
+    if ( (v4 & 2) != 0 )
     {
       _InterlockedAnd64((volatile signed __int64 *)(v8 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }

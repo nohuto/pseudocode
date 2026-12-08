@@ -92,7 +92,7 @@ __int64 __fastcall CAppViewManager::_AddPresentedWindowCallbackTrigger(
         if ( v12 >= 0 )
         {
           *v9 = *(_DWORD *)(v11 + 40);
-          if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0 )
+          if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
           {
             v22 = 0LL;
             v23 = 0LL;
@@ -102,14 +102,12 @@ __int64 __fastcall CAppViewManager::_AddPresentedWindowCallbackTrigger(
             Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v22);
             v23 = -1LL;
             v24 = -1LL;
-            if ( v18(v17, &v22) >= 0
-              && (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-              && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+            if ( v18(v17, &v22) >= 0 && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
             {
               v21 = *v9;
               v20 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64)))(*a3)[20])(a3);
               WPP_SF_Sdd(
-                *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+                WPP_GLOBAL_Control->Logger,
                 0x1Eu,
                 &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids,
                 v22,

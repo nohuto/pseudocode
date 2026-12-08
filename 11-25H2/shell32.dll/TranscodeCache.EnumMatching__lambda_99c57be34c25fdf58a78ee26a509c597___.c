@@ -23,7 +23,7 @@ int __fastcall TranscodeCache::EnumMatching__lambda_99c57be34c25fdf58a78ee26a509
     {
       if ( (FindFileData.dwFileAttributes & 0x10) == 0 )
       {
-        lambda_99c57be34c25fdf58a78ee26a509c597_::operator()(a2, (__int64)&FindFileData);
+        lambda_99c57be34c25fdf58a78ee26a509c597_::operator()(a2, &FindFileData);
       }
     }
     while ( FindNextFileW(v5, &FindFileData) );

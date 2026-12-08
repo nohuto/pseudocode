@@ -9,7 +9,7 @@
  *     RtlWideCharArrayCopyWorker
  */
 
-__int64 __fastcall RtlUnicodeStringCopy(_WORD *a1, __int64 a2)
+__int64 __fastcall RtlUnicodeStringCopy(_UNICODE_STRING *a1, __int64 a2)
 {
   __int64 result; // rax
   __int16 v5; // r11
@@ -29,7 +29,7 @@ __int64 __fastcall RtlUnicodeStringCopy(_WORD *a1, __int64 a2)
       result = RtlWideCharArrayCopyWorker(v8[0], v7, &v9, v6, v10);
       v5 = v9;
     }
-    *a1 = 2 * v5;
+    a1->Length = 2 * v5;
   }
   return result;
 }

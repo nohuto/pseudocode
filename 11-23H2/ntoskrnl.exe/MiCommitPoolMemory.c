@@ -24,7 +24,7 @@ __int64 __fastcall MiCommitPoolMemory(__int64 a1)
   unsigned __int64 v2; // rdi
   unsigned __int8 CurrentIrql; // dl
   __int64 v4; // rbp
-  __int64 v5; // rcx
+  _KPROCESS *v5; // rcx
   unsigned int v6; // esi
   unsigned __int64 v7; // rdx
   unsigned __int16 v8; // ax
@@ -37,15 +37,15 @@ __int64 __fastcall MiCommitPoolMemory(__int64 a1)
   unsigned __int64 v16; // rdx
   int ZeroedPageTables; // eax
   unsigned __int8 v18; // dl
-  __int64 v19; // rcx
+  _KPROCESS *v19; // rcx
   unsigned __int8 v20; // dl
-  __int64 v21; // rcx
+  _KPROCESS *v21; // rcx
   _DWORD *v22; // r10
   __int64 v23; // r8
   _DWORD *v24; // r10
   __int64 v25; // r8
   _DWORD *v26; // r9
-  __int64 v27; // rcx
+  _KPROCESS *v27; // rcx
   __int64 v28; // r8
   int v29; // eax
   unsigned int v30; // r9d
@@ -67,7 +67,7 @@ __int64 __fastcall MiCommitPoolMemory(__int64 a1)
     }
     SchedulerAssist[5] |= v14;
   }
-  v5 = *(_QWORD *)(a1 + 48);
+  v5 = *(_KPROCESS **)(a1 + 48);
   *(_BYTE *)(a1 + 76) = CurrentIrql;
   MiLockWorkingSetShared(v5);
   v6 = 0;
@@ -80,7 +80,7 @@ __int64 __fastcall MiCommitPoolMemory(__int64 a1)
       *(_QWORD *)(a1 + 64) = 0LL;
     }
     if ( *(_BYTE *)(a1 + 76) < 2u
-      && ((*(_DWORD *)MiGetSharedVm(*(_QWORD *)(a1 + 48)) & 0x40000000) != 0 || KeShouldYieldProcessor()) )
+      && ((*(_DWORD *)MiGetSharedVm(*(_MMSUPPORT_FULL **)(a1 + 48)) & 0x40000000) != 0 || KeShouldYieldProcessor()) )
     {
       MiUnlockPoolCommitWs(a1);
       v20 = KeGetCurrentIrql();
@@ -98,7 +98,7 @@ __int64 __fastcall MiCommitPoolMemory(__int64 a1)
         }
         v24[5] |= v25;
       }
-      v21 = *(_QWORD *)(a1 + 48);
+      v21 = *(_KPROCESS **)(a1 + 48);
       *(_BYTE *)(a1 + 76) = v20;
       MiLockWorkingSetShared(v21);
     }
@@ -135,7 +135,7 @@ __int64 __fastcall MiCommitPoolMemory(__int64 a1)
           }
           v26[5] |= v4;
         }
-        v27 = *(_QWORD *)(a1 + 48);
+        v27 = *(_KPROCESS **)(a1 + 48);
         *(_BYTE *)(a1 + 76) = v18;
         MiLockWorkingSetShared(v27);
         break;
@@ -154,7 +154,7 @@ __int64 __fastcall MiCommitPoolMemory(__int64 a1)
         }
         v22[5] |= v23;
       }
-      v19 = *(_QWORD *)(a1 + 48);
+      v19 = *(_KPROCESS **)(a1 + 48);
       *(_BYTE *)(a1 + 76) = v18;
       MiLockWorkingSetShared(v19);
     }

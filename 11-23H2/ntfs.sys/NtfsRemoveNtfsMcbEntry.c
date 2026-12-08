@@ -16,7 +16,7 @@
 
 NTSTATUS __fastcall NtfsRemoveNtfsMcbEntry(_QWORD *a1, __int64 a2, unsigned __int64 a3)
 {
-  __int64 v6; // rbx
+  signed __int64 v6; // rbx
   unsigned __int64 i; // rsi
   __int64 v8; // rdx
   __int64 v9; // rcx

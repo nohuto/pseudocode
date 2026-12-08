@@ -209,7 +209,7 @@ LABEL_55:
             *(_OWORD *)v27 = 0LL;
             *((_OWORD *)v27 + 1) = 0LL;
             *((_OWORD *)v27 + 2) = 0LL;
-            CopyKnobInformationToIoctl((__int64)v27, (__int64)&v33);
+            CopyKnobInformationToIoctl((__int64)v27, &v33);
             *v6 = 48;
           }
           else

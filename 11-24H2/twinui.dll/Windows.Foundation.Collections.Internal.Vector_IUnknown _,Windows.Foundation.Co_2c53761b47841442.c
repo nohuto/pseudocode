@@ -20,7 +20,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<IUnknown *
 {
   volatile signed __int32 *v4; // r14
   char v5; // bp
-  __int64 (__fastcall *v6)(__int64, GUID *, __int64 *); // rax
+  __int64 (__fastcall *v6)(struct IUnknown *, GUID *, __int64 *); // rax
   int v7; // eax
   volatile signed __int32 *v8; // rax
   Windows::Internal::Details::Git *v9; // rcx
@@ -55,17 +55,17 @@ LABEL_42:
     goto LABEL_12;
   }
   v29 = 0LL;
-  v6 = **(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))a2;
-  if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface )
+  v6 = **(__int64 (__fastcall ***)(struct IUnknown *, GUID *, __int64 *))a2;
+  if ( v6 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface )
   {
     v7 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface(
-           (__int64)a2,
+           (struct IUnknown *)a2,
            &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
            &v29);
   }
   else
   {
-    v7 = v6((__int64)a2, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, &v29);
+    v7 = v6((struct IUnknown *)a2, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, &v29);
   }
   if ( v7 >= 0 )
   {

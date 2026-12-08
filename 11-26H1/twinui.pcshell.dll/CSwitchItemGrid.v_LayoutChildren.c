@@ -31,7 +31,7 @@ void __fastcall CSwitchItemGrid::v_LayoutChildren(CSwitchItemGrid *this)
   __int64 v10; // [rsp+30h] [rbp-D0h] BYREF
   __int64 v11; // [rsp+38h] [rbp-C8h] BYREF
   int v12; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 v13[2]; // [rsp+48h] [rbp-B8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+48h] [rbp-B8h] BYREF
   RECT v14; // [rsp+58h] [rbp-A8h] BYREF
   _DWORD v15[128]; // [rsp+70h] [rbp-90h] BYREF
   __int64 v16; // [rsp+270h] [rbp+170h]
@@ -53,7 +53,7 @@ void __fastcall CSwitchItemGrid::v_LayoutChildren(CSwitchItemGrid *this)
   {
     v10 = *((_QWORD *)this + 107);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v10);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v13, &v10, (__int64)&GUID_NULL, 0LL);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v13, &v10, (__int64)&GUID_NULL, 0LL);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
     *(_QWORD *)&v14.left = 0LL;
     v14.right = *((_DWORD *)this + 16) - *((_DWORD *)this + 14);
@@ -123,6 +123,6 @@ void __fastcall CSwitchItemGrid::v_LayoutChildren(CSwitchItemGrid *this)
     }
     *((_BYTE *)this + 940) = 0;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v13);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v13);
   }
 }

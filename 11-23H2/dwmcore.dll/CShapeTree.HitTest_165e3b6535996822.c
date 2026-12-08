@@ -21,7 +21,7 @@ __int64 __fastcall CShapeTree::HitTest(
   __int128 v10; // [rsp+30h] [rbp-38h] BYREF
 
   v10 = 0LL;
-  Bounds = CShapeTree::GetBounds((__int64)this, (float *)a2, (float *)&v10);
+  Bounds = CShapeTree::GetBounds((__int64)this, a2, (float *)&v10);
   v8 = Bounds;
   if ( Bounds < 0 )
   {

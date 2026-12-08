@@ -11,7 +11,7 @@ __int64 __fastcall Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Wind
         char a2)
 {
   *(_DWORD *)(a1 + 60) = -1073741823;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 32));
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 32));
   if ( (a2 & 1) != 0 )
   {
     operator delete(a1);

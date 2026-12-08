@@ -18,6 +18,7 @@ __int64 __fastcall EfsEncryptDir(__int64 a1, char a2, __int64 a3, _LIST_ENTRY *a
   int v7; // esi
   __int16 *v8; // rbx
   __int64 v9; // r8
+  _BOOL8 v10; // rcx
   __int16 *v11; // [rsp+68h] [rbp-28h] BYREF
   unsigned __int64 *v12; // [rsp+70h] [rbp-20h] BYREF
   unsigned int v13; // [rsp+A0h] [rbp+10h] BYREF
@@ -40,7 +41,15 @@ __int64 __fastcall EfsEncryptDir(__int64 a1, char a2, __int64 a3, _LIST_ENTRY *a
     {
       NtOfsSetLength(a4, (__int64)v11, v13);
       NtOfsPutData((__int64)a4, (__int64)v8, 0LL, v13, v12);
-      if ( !v8 || (unsigned __int8)XboxCryptoSupported() || (unsigned __int16)(*v8 - 1795) > 2u )
+      if ( !v8 || (unsigned __int8)XboxCryptoSupported() )
+      {
+        LODWORD(v10) = 1;
+      }
+      else
+      {
+        v10 = (unsigned __int16)(*v8 - 1795) > 2u;
+      }
+      if ( v10 )
       {
         NtOfsFlushAttribute(a4, (__int64)v8, 0);
       }

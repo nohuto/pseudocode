@@ -66,7 +66,7 @@ LABEL_21:
 LABEL_8:
   if ( !a2 )
   {
-    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v15);
+    result = (__int64)KxReleaseQueuedSpinLock(&v15);
     OldIrql = v15.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -83,7 +83,7 @@ LABEL_8:
         SchedulerAssist[5] &= result;
         if ( v14 )
         {
-          result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

@@ -64,7 +64,7 @@ __int64 __fastcall CFolderMenu::QueryContextMenu(
       }
     }
   }
-  SafeRelease<IViewSettings>((__int64 *)&v16);
+  SafeRelease<IViewSettings>((IUnknown *)&v16);
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
   {
     McGenEventWrite_EtwEventWriteTransfer(v12, &Shell32_SubCommandMenu_Enumerate_Stop, v13, 1u, &v17);

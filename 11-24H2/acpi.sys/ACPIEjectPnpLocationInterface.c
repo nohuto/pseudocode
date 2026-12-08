@@ -10,12 +10,12 @@
  *     ACPIInternalGetDeviceExtension
  */
 
-__int64 __fastcall ACPIEjectPnpLocationInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall ACPIEjectPnpLocationInterface(ULONG_PTR a1, _IRP *a2)
 {
-  __int64 v2; // rdi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdi
   __int64 DeviceExtension; // rbp
   unsigned int v5; // ebx
-  __int64 v7; // rdi
+  _LARGE_INTEGER ByteOffset; // rdi
   char *Pool2; // rax
   __int128 v9; // xmm1
   __int64 (__fastcall *v10)(); // xmm0_8
@@ -24,18 +24,19 @@ __int64 __fastcall ACPIEjectPnpLocationInterface(ULONG_PTR a1, __int64 a2)
   __int128 v13; // [rsp+30h] [rbp-28h] BYREF
   __int64 (__fastcall *v14[3])(); // [rsp+40h] [rbp-18h] BYREF
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  if ( *(_WORD *)(v2 + 16) >= 0x28u && *(_WORD *)(v2 + 18) )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size >= 0x28u
+    && CurrentStackLocation->Parameters.QueryInterface.Version )
   {
-    v7 = *(_QWORD *)(v2 + 24);
+    ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
     Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 0x38uLL, 'FpcA');
     v5 = 0;
     if ( Pool2 )
     {
       *(_QWORD *)Pool2 = DeviceExtension;
       *((_DWORD *)Pool2 + 12) = 0;
-      if ( *(_DWORD *)(a2 + 48) )
+      if ( a2->IoStatus.Status )
       {
         *(_OWORD *)(Pool2 + 8) = 0LL;
         *(_OWORD *)(Pool2 + 24) = 0LL;
@@ -43,22 +44,22 @@ __int64 __fastcall ACPIEjectPnpLocationInterface(ULONG_PTR a1, __int64 a2)
       }
       else
       {
-        *(_OWORD *)(Pool2 + 8) = *(_OWORD *)v7;
-        *(_OWORD *)(Pool2 + 24) = *(_OWORD *)(v7 + 16);
-        *((_QWORD *)Pool2 + 5) = *(_QWORD *)(v7 + 32);
+        *(_OWORD *)(Pool2 + 8) = *(_OWORD *)ByteOffset.QuadPart;
+        *(_OWORD *)(Pool2 + 24) = *(_OWORD *)(ByteOffset.QuadPart + 16);
+        *((_QWORD *)Pool2 + 5) = *(_QWORD *)(ByteOffset.QuadPart + 32);
       }
-      v14[0] = ACPIGetPnpLocationString;
+      v14[0] = (__int64 (__fastcall *)())ACPIGetPnpLocationString;
       v13 = *(_OWORD *)&off_140074028;
       AcpiGetDriverProxyEndpoint(v14, (__int64)ACPIGetPnpLocationString);
       AcpiGetDriverProxyEndpoint(&v13, (__int64)ACPIReferencePnpLocationInterface);
       AcpiGetDriverProxyEndpoint((_QWORD *)&v13 + 1, (__int64)ACPIDereferencePnpLocationInterface);
       v9 = v13;
-      *(_OWORD *)v7 = PnpLocationInterface;
+      *(_OWORD *)ByteOffset.QuadPart = PnpLocationInterface;
       v10 = v14[0];
-      *(_OWORD *)(v7 + 16) = v9;
-      *(_QWORD *)(v7 + 32) = v10;
-      v11 = *(void (__fastcall **)(__int64))(v7 + 16);
-      *(_QWORD *)(v7 + 8) = v12;
+      *(_OWORD *)(ByteOffset.QuadPart + 16) = v9;
+      *(_QWORD *)(ByteOffset.QuadPart + 32) = v10;
+      v11 = *(void (__fastcall **)(__int64))(ByteOffset.QuadPart + 16);
+      *(_QWORD *)(ByteOffset.QuadPart + 8) = v12;
       v11(v12);
     }
     else

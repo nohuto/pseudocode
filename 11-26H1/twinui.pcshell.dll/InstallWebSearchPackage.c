@@ -57,7 +57,7 @@ __int64 __fastcall InstallWebSearchPackage(_QWORD *a1, _QWORD *a2, volatile sign
   void **v13; // rcx
   __int64 *v14; // rax
   __int64 **v15; // rax
-  __int64 *v16; // rax
+  struct IUnknown *v16; // rax
   void **v17; // rcx
   const struct winrt::Windows::ApplicationModel::PackageVersion *v18; // r8
   int v19; // eax
@@ -67,15 +67,15 @@ __int64 __fastcall InstallWebSearchPackage(_QWORD *a1, _QWORD *a2, volatile sign
   char IsRegistered; // si
   __int64 *v24; // rax
   volatile signed __int32 *v25; // rbx
-  __int64 *v26; // rax
+  RTL_SRWLOCK *v26; // rax
   int v27; // eax
   int v28; // ebx
   const char *v29; // r9
   int v31; // [rsp+20h] [rbp-178h]
-  __int64 (__fastcall ***v32)(_QWORD, void *, __int64 *); // [rsp+50h] [rbp-148h] BYREF
+  struct IUnknown v32; // [rsp+50h] [rbp-148h] BYREF
   unsigned __int16 v33[4]; // [rsp+58h] [rbp-140h] BYREF
-  volatile signed __int32 *v34; // [rsp+60h] [rbp-138h] BYREF
-  __int64 v35; // [rsp+68h] [rbp-130h] BYREF
+  struct IUnknown v34; // [rsp+60h] [rbp-138h] BYREF
+  struct IUnknown v35; // [rsp+68h] [rbp-130h] BYREF
   __int64 *v36; // [rsp+70h] [rbp-128h] BYREF
   __int64 (__fastcall ***v37)(_QWORD, GUID *, __int64 *); // [rsp+78h] [rbp-120h] BYREF
   __int64 v38; // [rsp+80h] [rbp-118h] BYREF
@@ -108,7 +108,7 @@ __int64 __fastcall InstallWebSearchPackage(_QWORD *a1, _QWORD *a2, volatile sign
       (__int64 **)&v41,
       &v40,
       v46,
-      (__int64 *)&hstringHeader);
+      &hstringHeader);
     v6 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
            &v40,
            &v32);
@@ -153,9 +153,9 @@ __int64 __fastcall InstallWebSearchPackage(_QWORD *a1, _QWORD *a2, volatile sign
       v15 = (__int64 **)winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::Current(
                           v14,
                           (winrt *)&v39);
-      v16 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-              v15,
-              &v32);
+      v16 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                                 v15,
+                                 &v32);
       winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::Position(v16, &v34);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v32);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v39);
@@ -163,8 +163,8 @@ __int64 __fastcall InstallWebSearchPackage(_QWORD *a1, _QWORD *a2, volatile sign
       *(_OWORD *)v46 = 0LL;
       v47 = 0LL;
       v48 = 0LL;
-      v31 = WORD1(v34);
-      StringCchPrintfW(v46, 24LL, L"%d.%d.%d.%d", (unsigned __int16)v34);
+      v31 = WORD1(v34.lpVtbl);
+      StringCchPrintfW(v46, 24LL, L"%d.%d.%d.%d", LOWORD(v34.lpVtbl));
       v17 = (void **)(*tip2::tip_test<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>>::operator->(
                          v3,
                          (__int64 *)&v32)
@@ -210,7 +210,11 @@ __int64 __fastcall InstallWebSearchPackage(_QWORD *a1, _QWORD *a2, volatile sign
           (const struct winrt::param::hstring *)v46);
         winrt::Windows::Foundation::IUnknown::as<Windows::Foundation::IUriRuntimeClass>(&v32, &v35);
         v37 = 0LL;
-        v20 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, _QWORD))(*(_QWORD *)v38 + 184LL))(v38, v35, 0LL, 0LL);
+        v20 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *, _QWORD, _QWORD))(*(_QWORD *)v38 + 184LL))(
+                v38,
+                v35.lpVtbl,
+                0LL,
+                0LL);
         if ( v20 < 0 )
         {
           wil::details::in1diag3::Throw_Hr(
@@ -255,15 +259,15 @@ __int64 __fastcall InstallWebSearchPackage(_QWORD *a1, _QWORD *a2, volatile sign
           *((_DWORD *)v25 + 79) = *winrt::impl::consume_Windows_Management_Deployment_IDeploymentResult<winrt::Windows::Management::Deployment::IDeploymentResult>::ExtendedErrorCode(
                                      (__int64 *)&v36,
                                      &v34);
-          v26 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-                  &v36,
-                  &v34);
+          v26 = (RTL_SRWLOCK *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                                 &v36,
+                                 &v34);
           winrt::hstring::operator std::basic_string_view<unsigned short>(v26, &hstringHeader);
           std::wstring::assign(
             (void **)v25 + 40,
             hstringHeader.Reserved.Reserved1,
             *(unsigned __int64 *)&hstringHeader.Reserved.Reserved2[8]);
-          winrt::handle_type<winrt::impl::hstring_traits>::close(&v34);
+          winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v34);
         }
         tip2::test_data_control<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>>::~test_data_control<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>>(&v39);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v36);
@@ -275,9 +279,9 @@ __int64 __fastcall InstallWebSearchPackage(_QWORD *a1, _QWORD *a2, volatile sign
         {
           winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref((__int64 *)&v37);
         }
-        if ( v35 )
+        if ( v35.lpVtbl )
         {
-          winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref(&v35);
+          winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref((__int64 *)&v35);
         }
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v32);
         if ( v38 )

@@ -79,7 +79,7 @@ LABEL_6:
   {
     MiWritePteShadow((__int64)v5);
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v14);
+  result = (__int64)KxReleaseQueuedSpinLock(&v14);
   OldIrql = v14.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -96,7 +96,7 @@ LABEL_6:
       SchedulerAssist[5] &= result;
       if ( v13 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -11,11 +11,12 @@
 __int64 __fastcall CAdapter::AddSignalToContext(CAdapter *this, unsigned int a2, int a3, __int64 a4)
 {
   __int64 v7; // r8
-  _QWORD v9[58]; // [rsp+20h] [rbp-1E8h] BYREF
+  struct _D3DKMT_SIGNALSYNCHRONIZATIONOBJECT2 v9; // [rsp+20h] [rbp-1E8h] BYREF
 
-  memset(v9, 0, sizeof(v9));
-  v9[0] = a2 | 0x100000000LL;
-  LODWORD(v9[1]) = a3;
-  v9[50] = a4;
-  return DxgkSignalSynchronizationObjectInternal((__int64)v9, 0, v7, 0);
+  memset(&v9, 0, sizeof(v9));
+  v9.hContext = a2;
+  v9.ObjectCount = 1;
+  v9.ObjectHandleArray[0] = a3;
+  v9.Fence.FenceValue = a4;
+  return DxgkSignalSynchronizationObjectInternal(&v9, 0, v7, 0);
 }

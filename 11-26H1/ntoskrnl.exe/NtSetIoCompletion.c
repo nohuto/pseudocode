@@ -33,7 +33,7 @@ NTSTATUS NtSetIoCompletion(
   {
     v9 = Object;
     v10 = IoSetIoCompletionEx2(
-            (__int64)Object,
+            (PDEVICE_OBJECT)Object,
             (__int64)KeyContext,
             (__int64)ApcContext,
             IoStatus,

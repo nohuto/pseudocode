@@ -11,11 +11,11 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsQueryInformationForQueryOpen(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall NtfsQueryInformationForQueryOpen(__int64 a1, PIRP a2, __int64 a3)
 {
   unsigned int *v3; // rax
   int v5; // r8d
-  __int64 v6; // rsi
+  ULONG_PTR v6; // rsi
   unsigned int v9; // r14d
   __int64 result; // rax
   int v11; // r8d
@@ -23,12 +23,12 @@ __int64 __fastcall NtfsQueryInformationForQueryOpen(__int64 a1, __int64 a2, __in
   int v13; // r8d
   _DWORD *v14; // r12
   __int64 v15; // r15
-  char *v16; // rcx
-  char v17; // al
-  char PreviousMode; // al
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
+  UCHAR MajorFunction; // al
+  char RequestorMode; // al
   unsigned int v19; // edi
   unsigned int v20; // r8d
-  int v21; // edx
+  ULONG Options; // edx
   unsigned __int64 v22; // rax
   __int64 v23; // r8
   __int64 v24; // [rsp+C0h] [rbp+18h] BYREF
@@ -41,7 +41,7 @@ __int64 __fastcall NtfsQueryInformationForQueryOpen(__int64 a1, __int64 a2, __in
   if ( v5 == 34 )
   {
     NtfsFillNetworkOpenInfo(a1, a3, 0LL, *(_QWORD *)(a3 + 136), *(_QWORD *)(a3 + 104), 0LL);
-    *(_QWORD *)(a2 + 56) = 56LL;
+    a2->IoStatus.Information = 56LL;
     **(_DWORD **)(a3 + 144) = 56;
     return 0LL;
   }
@@ -57,7 +57,7 @@ __int64 __fastcall NtfsQueryInformationForQueryOpen(__int64 a1, __int64 a2, __in
       &v24,
       0LL,
       1);
-    *(_QWORD *)(a2 + 56) = 72LL;
+    a2->IoStatus.Information = 72LL;
     result = 0LL;
     **(_DWORD **)(a3 + 144) = 72;
     return result;
@@ -82,65 +82,65 @@ LABEL_21:
 LABEL_22:
         **(_DWORD **)(a3 + 144) = 0;
 LABEL_17:
-        *(_QWORD *)(a2 + 56) = v6;
+        a2->IoStatus.Information = v6;
         return v19;
       }
       if ( a2 )
       {
-        v16 = *(char **)(a2 + 184);
-        v17 = *v16;
-        if ( !*v16 )
+        CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+        MajorFunction = CurrentStackLocation->MajorFunction;
+        if ( !CurrentStackLocation->MajorFunction )
         {
-          if ( (v16[2] & 1) != 0 )
+          if ( (CurrentStackLocation->Flags & 1) != 0 )
           {
             goto LABEL_30;
           }
-          PreviousMode = *(_BYTE *)(a2 + 64);
+          RequestorMode = a2->RequestorMode;
           goto LABEL_12;
         }
-        if ( v17 == 13 )
+        if ( MajorFunction == 13 )
         {
-          if ( !*(_BYTE *)(a2 + 64) && v16[1] == 4 )
+          if ( !a2->RequestorMode && CurrentStackLocation->MinorFunction == 4 )
           {
             goto LABEL_13;
           }
           goto LABEL_30;
         }
-        if ( v17 == 6 )
+        if ( MajorFunction == 6 )
         {
-          v21 = *((_DWORD *)v16 + 4);
-          v22 = (unsigned int)(v21 - 10);
+          Options = CurrentStackLocation->Parameters.Create.Options;
+          v22 = Options - 10;
           if ( (unsigned int)v22 <= 0x3E )
           {
             v23 = 0x4080000000000003LL;
             if ( _bittest64(&v23, v22) )
             {
-              PreviousMode = (v16[2] & 1) == 0;
+              RequestorMode = (CurrentStackLocation->Flags & 1) == 0;
               goto LABEL_12;
             }
           }
-          if ( v21 == 71 && (v16[2] & 1) != 0 )
+          if ( Options == 71 && (CurrentStackLocation->Flags & 1) != 0 )
           {
             goto LABEL_30;
           }
         }
-        else if ( v17 == 5 && *((_DWORD *)v16 + 4) == 71 )
+        else if ( MajorFunction == 5 && CurrentStackLocation->Parameters.Create.Options == 71 )
         {
-          if ( (v16[2] & 1) != 0 )
+          if ( (CurrentStackLocation->Flags & 1) != 0 )
           {
             goto LABEL_30;
           }
-          PreviousMode = *(_BYTE *)(a2 + 64);
+          RequestorMode = a2->RequestorMode;
           goto LABEL_12;
         }
-        PreviousMode = *(_BYTE *)(a2 + 64);
+        RequestorMode = a2->RequestorMode;
       }
       else
       {
-        PreviousMode = ExGetPreviousMode();
+        RequestorMode = ExGetPreviousMode();
       }
 LABEL_12:
-      if ( !PreviousMode )
+      if ( !RequestorMode )
       {
 LABEL_13:
         *v14 = 0;
@@ -179,7 +179,7 @@ LABEL_30:
       result = NtfsQueryStatBasicInfo(a1, 0LL, *(_QWORD *)(a3 + 104), *(_QWORD **)(a3 + 136), &v24, 0LL);
       if ( (int)result >= 0 )
       {
-        *(_QWORD *)(a2 + 56) = 104LL;
+        a2->IoStatus.Information = 104LL;
         **(_DWORD **)(a3 + 144) = 104;
       }
     }
@@ -204,7 +204,7 @@ LABEL_30:
                0LL);
     if ( (int)result >= 0 )
     {
-      *(_QWORD *)(a2 + 56) = 96LL;
+      a2->IoStatus.Information = 96LL;
       **(_DWORD **)(a3 + 144) = 96;
     }
   }

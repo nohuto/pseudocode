@@ -17,54 +17,59 @@
 void __fastcall HANDLELOCK::vLockHandle(__int64 *a1, unsigned int a2, char a3)
 {
   __int64 *CurrentThreadWin32ThreadAndEnterCriticalRegion; // rdi
-  __int64 v7; // rax
-  __int64 v8; // rdi
-  __int64 v9; // r14
-  unsigned int *v10; // rax
-  __int64 v11; // rax
-  unsigned int v12; // ebx
-  __int64 v13; // rdx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // r8
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rax
+  __int64 v13; // rdi
+  __int64 v14; // r14
+  __int64 v15; // rax
+  __int64 v16; // rax
+  unsigned int v17; // ebx
+  __int64 v18; // rdx
   unsigned __int64 i; // rcx
   __int64 CurrentProcess; // rax
   int ProcessSessionId; // ebx
   __int64 CurrentThreadProcess; // rax
-  __int64 v18; // r8
-  __int64 v19; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v23; // r8
+  __int64 v24; // [rsp+60h] [rbp+8h] BYREF
 
-  v19 = 0LL;
-  CurrentThreadWin32ThreadAndEnterCriticalRegion = (__int64 *)PsGetCurrentThreadWin32ThreadAndEnterCriticalRegion((__int64)&v19);
-  if ( (!(unsigned __int8)KeIsAttachedProcess()
-     || (CurrentProcess = PsGetCurrentProcess(),
+  v24 = 0LL;
+  CurrentThreadWin32ThreadAndEnterCriticalRegion = (__int64 *)PsGetCurrentThreadWin32ThreadAndEnterCriticalRegion((__int64)&v24);
+  if ( (!(unsigned __int8)KeIsAttachedProcess(v8, v7, v9)
+     || (CurrentProcess = PsGetCurrentProcess(v11, v10),
          ProcessSessionId = PsGetProcessSessionIdEx(CurrentProcess),
          CurrentThreadProcess = PsGetCurrentThreadProcess(),
          ProcessSessionId == (unsigned int)PsGetProcessSessionIdEx(CurrentThreadProcess)))
     && CurrentThreadWin32ThreadAndEnterCriticalRegion
-    && (v7 = *CurrentThreadWin32ThreadAndEnterCriticalRegion) != 0 )
+    && (v12 = *CurrentThreadWin32ThreadAndEnterCriticalRegion) != 0 )
   {
-    v8 = v7 + 8;
-    if ( v7 != -8 )
+    v13 = v12 + 8;
+    if ( v12 != -8 )
     {
-      v9 = *(_QWORD *)(v7 + 72);
+      v14 = *(_QWORD *)(v12 + 72);
       goto LABEL_6;
     }
   }
   else
   {
-    v8 = 0LL;
+    v13 = 0LL;
   }
-  v9 = 0LL;
+  v14 = 0LL;
 LABEL_6:
-  v10 = (unsigned int *)a1[2];
+  v15 = a1[2];
   *((_DWORD *)a1 + 2) = 1;
-  v11 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)v10 + 1) + 40LL))(*((_QWORD *)v10 + 1), a2);
-  *a1 = v11;
-  if ( v11 )
+  v16 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(v15 + 8) + 40LL))(*(_QWORD *)(v15 + 8), a2);
+  *a1 = v16;
+  if ( v16 )
   {
-    _m_prefetchw((const void *)(v11 + 8));
+    _m_prefetchw((const void *)(v16 + 8));
     if ( (a3 & 1) == 0 )
     {
-      v12 = *(_DWORD *)(v11 + 8) & 0xFFFFFFFE;
-      if ( v12 != (v19 & 0xFFFFFFFC) && v12 && (!v9 || v12 != (unsigned int)UMPDGetThreadClientPID(v8)) )
+      v17 = *(_DWORD *)(v16 + 8) & 0xFFFFFFFE;
+      if ( v17 != (v24 & 0xFFFFFFFC) && v17 && (!v14 || v17 != (unsigned int)UMPDGetThreadClientPID(v13)) )
       {
         if ( (a3 & 8) == 0 )
         {
@@ -72,9 +77,9 @@ LABEL_14:
           HANDLELOCK::vUnlock((HANDLELOCK *)a1);
           return;
         }
-        v18 = 1LL;
+        v23 = 1LL;
 LABEL_30:
-        GrepCaptureLiveMemoryDump(0x190u, 56LL, v18, 0LL, 0LL, 0);
+        GrepCaptureLiveMemoryDump(0x190u, 56LL, v23, 0LL, 0LL, 0);
         goto LABEL_14;
       }
     }
@@ -83,16 +88,16 @@ LABEL_30:
                        *(unsigned int *)*a1)
                    + 14) & 0x20) != 0 )
     {
-      if ( v8 )
+      if ( v13 )
       {
-        v13 = *(_QWORD *)(v8 + 328);
-        if ( v13 )
+        v18 = *(_QWORD *)(v13 + 328);
+        if ( v18 )
         {
-          if ( *(_BYTE *)(v13 + 80) )
+          if ( *(_BYTE *)(v18 + 80) )
           {
-            for ( i = 0LL; i < *(_QWORD *)(v13 + 24); ++i )
+            for ( i = 0LL; i < *(_QWORD *)(v18 + 24); ++i )
             {
-              if ( *(_DWORD *)(*(_QWORD *)(v13 + 40) + 4 * i) == a2 )
+              if ( *(_DWORD *)(*(_QWORD *)(v18 + 40) + 4 * i) == a2 )
               {
                 return;
               }
@@ -105,7 +110,7 @@ LABEL_30:
       {
         goto LABEL_14;
       }
-      v18 = 6LL;
+      v23 = 6LL;
       goto LABEL_30;
     }
   }

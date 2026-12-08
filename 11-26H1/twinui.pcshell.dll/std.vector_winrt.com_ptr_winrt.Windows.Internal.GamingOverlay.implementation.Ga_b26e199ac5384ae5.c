@@ -33,7 +33,7 @@ __int64 *__fastcall std::vector<winrt::com_ptr<winrt::Windows::Internal::GamingO
   _QWORD *v19; // rcx
   _QWORD v21[3]; // [rsp+20h] [rbp-68h] BYREF
   __int64 *v22; // [rsp+38h] [rbp-50h]
-  _QWORD *v23; // [rsp+40h] [rbp-48h]
+  __int64 *v23; // [rsp+40h] [rbp-48h]
 
   v3 = 0x1FFFFFFFFFFFFFFFLL;
   v5 = ((__int64)a2 - *a1) >> 3;

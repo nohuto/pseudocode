@@ -61,7 +61,7 @@ __int64 __fastcall IopWriteFileGather(
   unsigned int *v29; // r13
   __int64 v30; // rbx
   struct _MDL *Mdl; // rax
-  unsigned __int64 v32; // r15
+  struct _MDL *v32; // r15
   __int64 v33; // r12
   __int64 v34; // rax
   _FILE_SEGMENT_ELEMENT *v35; // r15
@@ -83,12 +83,12 @@ __int64 __fastcall IopWriteFileGather(
   _SLIST_ENTRY *v52; // [rsp+48h] [rbp-90h]
   __int64 ULong64FromUser; // [rsp+58h] [rbp-80h]
   _FILE_SEGMENT_ELEMENT *P; // [rsp+60h] [rbp-78h]
-  unsigned int v55; // [rsp+68h] [rbp-70h]
+  int v55; // [rsp+68h] [rbp-70h]
   PVOID v56; // [rsp+70h] [rbp-68h] BYREF
   PFILE_SEGMENT_ELEMENT SegmentArray; // [rsp+78h] [rbp-60h]
   PDEVICE_OBJECT DeviceObject; // [rsp+80h] [rbp-58h]
   PVOID v59; // [rsp+88h] [rbp-50h]
-  unsigned int v60; // [rsp+90h] [rbp-48h]
+  int v60; // [rsp+90h] [rbp-48h]
   struct _KTHREAD *CurrentThread; // [rsp+98h] [rbp-40h]
   __int64 v63; // [rsp+F0h] [rbp+18h] BYREF
   _SLIST_ENTRY *v64; // [rsp+F8h] [rbp+20h]
@@ -275,7 +275,7 @@ LABEL_69:
   }
   if ( !Object )
   {
-    IopResetEvent((__int64)BugCheckParameter2);
+    IopResetEvent(BugCheckParameter2);
   }
   v26 = DeviceObject;
   v27 = IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, v50);
@@ -323,7 +323,7 @@ LABEL_69:
   if ( Length )
   {
     Mdl = IoAllocateMdl(Pool2->Buffer, Length, 0, 1u, (PIRP)Irp);
-    v32 = (unsigned __int64)Mdl;
+    v32 = Mdl;
     if ( !Mdl )
     {
       RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);

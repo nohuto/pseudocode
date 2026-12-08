@@ -23,7 +23,7 @@ __int64 __fastcall CStreamInstance::ConnectToRightSubmix(signed __int64 this, st
   int v5; // eax
   unsigned int v6; // edi
   __int64 v7; // rdi
-  char *v8; // rsi
+  signed __int64 v8; // rsi
   _QWORD *v9; // rdi
   _QWORD *v10; // rax
   __int64 v11; // rcx
@@ -41,13 +41,13 @@ __int64 __fastcall CStreamInstance::ConnectToRightSubmix(signed __int64 this, st
   _QWORD *v24; // rax
   __int64 v25; // rcx
   __int64 v26; // [rsp+40h] [rbp-29h] BYREF
-  __int64 (__fastcall ***v27)(_QWORD, GUID *, _QWORD *); // [rsp+48h] [rbp-21h] BYREF
+  struct ISubmix *v27; // [rsp+48h] [rbp-21h] BYREF
   _RTL_CRITICAL_SECTION *v28[2]; // [rsp+50h] [rbp-19h] BYREF
   _QWORD v29[2]; // [rsp+60h] [rbp-9h] BYREF
   _QWORD v30[2]; // [rsp+70h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
-  v27 = (__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *))a2;
+  v27 = a2;
   v4 = (_RTL_CRITICAL_SECTION *)(this + 216);
   EnterCriticalSection((LPCRITICAL_SECTION)(this + 216));
   v28[0] = v4;
@@ -72,7 +72,7 @@ __int64 __fastcall CStreamInstance::ConnectToRightSubmix(signed __int64 this, st
   else
   {
     v7 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v26 + 48LL))(v26);
-    v8 = (char *)(this - 8);
+    v8 = this - 8;
     if ( (*(__int64 (__fastcall **)(signed __int64))(*(_QWORD *)(this - 8) + 128LL))(this - 8) != v7 )
     {
       wil::details::in1diag3::Return_Hr(
@@ -184,7 +184,9 @@ LABEL_21:
       else
       {
         wil::com_ptr_t<Windows::Foundation::Collections::IVector<Windows::Media::Devices::AudioDeviceModule *>,wil::err_returncode_policy>::reset((__int64 *)(this + 96));
-        v17 = wil::com_copy_to_nothrow<ISubmixInternal,ISubmix * &>(&v27, (_QWORD *)(this + 96));
+        v17 = wil::com_copy_to_nothrow<ISubmixInternal,ISubmix * &>(
+                (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v27,
+                (_QWORD *)(this + 96));
         v6 = v17;
         if ( v17 >= 0 )
         {
@@ -195,7 +197,7 @@ LABEL_21:
             && (*((_DWORD *)v19 + 4) & 0x200LL) != 0
             && (*((_QWORD *)v19 + 3) & 0x200LL) == *((_QWORD *)v19 + 3) )
           {
-            v27 = *(__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))(this + 264);
+            v27 = *(struct ISubmix **)(this + 264);
             v28[0] = (_RTL_CRITICAL_SECTION *)a2;
             v29[0] = this - 8;
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>>(

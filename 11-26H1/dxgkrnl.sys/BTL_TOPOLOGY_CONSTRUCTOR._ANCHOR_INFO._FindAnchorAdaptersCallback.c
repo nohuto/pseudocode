@@ -29,7 +29,7 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
         struct DXGADAPTER *a1,
         _DWORD *a2)
 {
-  __int64 v2; // r12
+  _DWORD *v2; // r12
   __int64 v4; // rcx
   __int64 v5; // rdx
   VIDPN_MGR *v6; // r14
@@ -76,7 +76,7 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
   _QWORD *v49; // [rsp+110h] [rbp+77h] BYREF
   __int64 v50; // [rsp+118h] [rbp+7Fh] BYREF
 
-  v2 = (__int64)a2;
+  v2 = a2;
   AdapterPreference = BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_GetAdapterPreference((__int64)a1);
   if ( AdapterPreference < *(_DWORD *)(v5 + 36) )
   {
@@ -112,7 +112,7 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
     v13 = v49 + 12;
     if ( v49 == (_QWORD *)-96LL )
     {
-      WdLogSingleEntry5(2LL, ClientVidPn, (__int64)a1, *((int *)a1 + 104), *((unsigned int *)a1 + 103), v2);
+      WdLogSingleEntry5(2LL, ClientVidPn, (__int64)a1, *((int *)a1 + 104), *((unsigned int *)a1 + 103), (__int64)v2);
       WdLogGlobalForLineNumber = 676;
       auto_rc<DMMVIDPN>::reset((__int64 *)&v49, 0LL);
       auto_rc<DMMVIDPN>::reset(&v50, 0LL);
@@ -154,7 +154,10 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
       if ( DMMVIDEOPRESENTTARGET::IsMonitorConnected(NextTarget, (enum _DMM_VIDPN_MONITOR_TYPE *)&v38) )
       {
         if ( !*((_DWORD *)NextTarget + 23)
-          && BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_IsBetterAnchorTarget(v2, (__int64)a1, (__int64)NextTarget) )
+          && BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_IsBetterAnchorTarget(
+               (__int64)v2,
+               (__int64)a1,
+               (__int64)NextTarget) )
         {
           break;
         }
@@ -337,7 +340,7 @@ LABEL_55:
         }
         ApplyPermissionWithinThisScope::~ApplyPermissionWithinThisScope((ApplyPermissionWithinThisScope *)v47, v33, v34);
         LOBYTE(v50) = v30;
-        v2 = (__int64)a2;
+        v2 = a2;
         goto LABEL_14;
       }
       LOBYTE(v50) = v27 == 0;
@@ -346,7 +349,7 @@ LABEL_55:
     v36 = 1;
     goto LABEL_55;
   }
-  WdLogSingleEntry5(2LL, ClientVidPn, (__int64)a1, *((int *)a1 + 104), *((unsigned int *)a1 + 103), v2);
+  WdLogSingleEntry5(2LL, ClientVidPn, (__int64)a1, *((int *)a1 + 104), *((unsigned int *)a1 + 103), (__int64)v2);
   WdLogGlobalForLineNumber = 663;
   if ( v49 )
   {

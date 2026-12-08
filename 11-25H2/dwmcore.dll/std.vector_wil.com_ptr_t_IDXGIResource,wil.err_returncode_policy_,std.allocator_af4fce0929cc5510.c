@@ -12,7 +12,7 @@ CGlobalDrawingContext **__fastcall std::vector<wil::com_ptr_t<IDXGIResource,wil:
         __int64 a1,
         __int64 *a2)
 {
-  __int64 v3; // rcx
+  CGlobalDrawingContext **v3; // rcx
 
   if ( *(_QWORD *)(a1 + 8) == *(_QWORD *)(a1 + 16) )
   {
@@ -23,8 +23,8 @@ CGlobalDrawingContext **__fastcall std::vector<wil::com_ptr_t<IDXGIResource,wil:
   }
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     *(_QWORD **)(a1 + 8),
-    *a2);
-  v3 = *(_QWORD *)(a1 + 8);
-  *(_QWORD *)(a1 + 8) = v3 + 8;
-  return (CGlobalDrawingContext **)v3;
+    (struct ID3D11Texture2D *)*a2);
+  v3 = *(CGlobalDrawingContext ***)(a1 + 8);
+  *(_QWORD *)(a1 + 8) = v3 + 1;
+  return v3;
 }

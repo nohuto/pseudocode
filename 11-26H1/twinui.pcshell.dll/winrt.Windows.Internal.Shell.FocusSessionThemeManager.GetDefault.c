@@ -17,7 +17,7 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::FocusSessionThemeManager::Ge
   {
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::Shell::FocusSessionThemeManager,winrt::Windows::Internal::Shell::IFocusSessionThemeManagerStatics>,
-      a1);
+      (struct IUnknown *)a1);
     _InterlockedDecrement64(&qword_18092DC98);
   }
   else

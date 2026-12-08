@@ -28,7 +28,7 @@ __int64 __fastcall HalpMapTransferV2(__int64 a1, __int64 a2, _QWORD *a3, __int64
   bool v21; // zf
   __int64 v22; // [rsp+40h] [rbp-20h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-18h] BYREF
-  _QWORD *v24; // [rsp+A0h] [rbp+40h]
+  unsigned int *v24; // [rsp+A0h] [rbp+40h]
 
   result = 0LL;
   v22 = 0LL;
@@ -36,7 +36,7 @@ __int64 __fastcall HalpMapTransferV2(__int64 a1, __int64 a2, _QWORD *a3, __int64
   if ( *a5 )
   {
     v11 = !a1 || *(_BYTE *)(a1 + 441);
-    v24 = (_QWORD *)a3[7];
+    v24 = (unsigned int *)a3[7];
     if ( a1 && *(_BYTE *)(a1 + 442) )
     {
       v12 = a6;
@@ -63,7 +63,7 @@ __int64 __fastcall HalpMapTransferV2(__int64 a1, __int64 a2, _QWORD *a3, __int64
         a4,
         v22,
         v14);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

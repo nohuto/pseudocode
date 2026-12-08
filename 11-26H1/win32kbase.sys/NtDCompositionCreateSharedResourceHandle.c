@@ -54,7 +54,7 @@ __int64 __fastcall NtDCompositionCreateSharedResourceHandle(void *a1, _QWORD *a2
       ObfDereferenceObject(v8);
       if ( SharedResourceObject >= 0 )
       {
-        RtlWriteULong64ToUser(a2, (__int64)Handle);
+        RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a2, (__int64)Handle);
       }
     }
   }

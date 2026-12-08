@@ -93,7 +93,7 @@ __int64 __fastcall IoQueueWorkItem2(
     v12 = ExTryQueueWorkItemFromIo(v18, a3, v19);
     if ( v12 < 0 )
     {
-      IopQueueWorkItemNotInsertedEpilog(a1);
+      IopQueueWorkItemNotInsertedEpilog((PIO_WORKITEM)a1);
     }
   }
   else

@@ -29,12 +29,12 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-void __fastcall IopResetEvent(__int64 a1)
+void __fastcall IopResetEvent(struct _FILE_OBJECT *a1)
 {
   unsigned __int8 CurrentIrql; // di
   unsigned int v3; // esi
 
-  if ( (*(_DWORD *)(a1 + 80) & 0x4000000) == 0 )
+  if ( (a1->Flags & 0x4000000) == 0 )
   {
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(2uLL);
@@ -43,7 +43,7 @@ void __fastcall IopResetEvent(__int64 a1)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
     v3 = 0;
-    if ( _interlockedbittestandset((volatile signed __int32 *)(a1 + 152), 7u) )
+    if ( _interlockedbittestandset(&a1->Event.Header.Lock, 7u) )
     {
       do
       {
@@ -58,11 +58,10 @@ void __fastcall IopResetEvent(__int64 a1)
           _mm_pause();
         }
       }
-      while ( (*(_DWORD *)(a1 + 152) & 0x80u) != 0
-           || _interlockedbittestandset((volatile signed __int32 *)(a1 + 152), 7u) );
+      while ( (a1->Event.Header.Lock & 0x80u) != 0 || _interlockedbittestandset(&a1->Event.Header.Lock, 7u) );
     }
-    *(_DWORD *)(a1 + 156) = 0;
-    _InterlockedAnd((volatile signed __int32 *)(a1 + 152), 0xFFFFFF7F);
+    a1->Event.Header.SignalState = 0;
+    _InterlockedAnd(&a1->Event.Header.Lock, 0xFFFFFF7F);
     if ( KiIrqlFlags )
     {
       KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

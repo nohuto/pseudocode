@@ -169,7 +169,7 @@ LABEL_25:
       }
       v22 = (*(_QWORD *)(v10 + 40) >> 43) & 0x3FFLL;
       v23 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + v22);
-      if ( v21 && !(unsigned int)MiChargeCommit(*((_QWORD *)qword_140E2EF88 + v22), 1LL, 4LL, 0x8000000000000000uLL) )
+      if ( v21 && !(unsigned int)MiChargeCommit(*((ULONG_PTR **)qword_140E2EF88 + v22), 1uLL, 4) )
       {
         goto LABEL_37;
       }
@@ -245,7 +245,7 @@ LABEL_37:
         {
           do
           {
-            KeYieldProcessorEx((unsigned int *)(v2 + 4));
+            KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)(v2 + 4));
           }
           while ( *(__int64 *)(v10 + 24) < 0 );
         }

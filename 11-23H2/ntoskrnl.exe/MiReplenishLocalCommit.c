@@ -6,14 +6,14 @@
  *     MiSyncCommitSignals
  */
 
-int __fastcall MiReplenishLocalCommit(__int64 a1, __int64 a2, unsigned __int64 a3, __int64 a4)
+int __fastcall MiReplenishLocalCommit(__int64 a1, struct _KPRCB *a2, unsigned __int64 a3, __int64 a4)
 {
   unsigned __int64 v5; // rsi
   signed __int64 v8; // rax
   unsigned __int64 v9; // rax
   unsigned __int64 *v10; // rdx
   unsigned __int64 v11; // rax
-  __int64 v12; // r8
+  __int64 CachedCommit; // r8
   unsigned __int64 i; // rax
   unsigned __int64 v14; // rcx
   unsigned __int64 v15; // r8
@@ -33,16 +33,19 @@ int __fastcall MiReplenishLocalCommit(__int64 a1, __int64 a2, unsigned __int64 a
     {
       *(_QWORD *)(a1 + 0x4000) = v5;
     }
-    _m_prefetchw((const void *)(a2 + 34456));
-    v12 = *(unsigned int *)(a2 + 34456);
-    for ( i = a4 + v12; i <= 0x200; i = (int)v8 + a4 )
+    _m_prefetchw((const void *)&a2->CachedCommit);
+    CachedCommit = a2->CachedCommit;
+    for ( i = a4 + CachedCommit; i <= 0x200; i = (int)v8 + a4 )
     {
-      LODWORD(v8) = _InterlockedCompareExchange((volatile signed __int32 *)(a2 + 34456), a4 + v12, v12);
-      if ( (int)v8 == v12 )
+      LODWORD(v8) = _InterlockedCompareExchange(
+                      (volatile signed __int32 *)&a2->CachedCommit,
+                      a4 + CachedCommit,
+                      CachedCommit);
+      if ( (int)v8 == CachedCommit )
       {
         return v8;
       }
-      v12 = (int)v8;
+      CachedCommit = (int)v8;
     }
     v14 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 17576), -a4);
     v15 = *(_QWORD *)(a1 + 16416);

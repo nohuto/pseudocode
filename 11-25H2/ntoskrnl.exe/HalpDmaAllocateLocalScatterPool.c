@@ -30,7 +30,7 @@ __int64 __fastcall HalpDmaAllocateLocalScatterPool(PHYSICAL_ADDRESS *a1, unsigne
   __int64 v12; // r12
   void *v13; // rax
   __int64 v14; // rcx
-  __int64 *v15; // rsi
+  PHYSICAL_ADDRESS *v15; // rsi
   __int64 ScatterPagesFromScatterPool; // rax
   __int64 v17; // rcx
   int v18; // r9d
@@ -94,7 +94,7 @@ __int64 __fastcall HalpDmaAllocateLocalScatterPool(PHYSICAL_ADDRESS *a1, unsigne
 LABEL_11:
   if ( (_DWORD)v8 != a2 )
   {
-    v15 = (__int64 *)&a1[20];
+    v15 = a1 + 20;
     ScatterPagesFromScatterPool = HalpDmaAllocateScatterPagesFromScatterPool(
                                     v6,
                                     a1[20].QuadPart,
@@ -116,7 +116,7 @@ LABEL_11:
           --v20;
         }
         while ( v20 );
-        v15 = (__int64 *)&a1[20];
+        v15 = a1 + 20;
       }
       v4 = HalpDmaPrependTranslations(ScatterPagesFromScatterPool, v18, v4);
       LODWORD(v8) = v21 + v8;
@@ -125,7 +125,7 @@ LABEL_11:
     {
       ScatterPagesFromContiguousPool = HalpDmaAllocateScatterPagesFromContiguousPool(
                                          v17,
-                                         *v15,
+                                         v15->QuadPart,
                                          a2 - (unsigned int)v8,
                                          0LL,
                                          1,

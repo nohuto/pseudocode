@@ -17,7 +17,7 @@
 
 void __fastcall xxxShowOwnedWindows(__int64 a1, int a2, __int64 a3)
 {
-  __int64 v4; // r14
+  void **v4; // r14
   __int64 DesktopWindow; // rax
   struct tagBWL *v6; // rax
   __int64 v7; // rdx
@@ -41,7 +41,7 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, int a2, __int64 a3)
   ULONG_PTR BugCheckParameter3[9]; // [rsp+20h] [rbp-48h] BYREF
   struct tagBWL *v26; // [rsp+70h] [rbp+8h]
 
-  v4 = a2;
+  v4 = (void **)a2;
   if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 31LL) & 0xC0) != 0x40 )
   {
     DesktopWindow = GetDesktopWindow(a1);
@@ -157,12 +157,12 @@ LABEL_41:
                 GreCombineRgn(a3, a3, RectRgnIndirect, 2LL);
                 GreDeleteObject(RectRgnIndirect);
                 SetOrClrWF(1, v12, 0x140u, 1);
-                SetVisible(v12, 0LL);
+                SetVisible((__int64)v12, 0);
               }
               else
               {
                 Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v12);
-                xxxSendMessage(v12, 24LL, (unsigned int)v4 >= 3, v4);
+                xxxSendMessage((_SLIST_HEADER **)v12, 24LL, (unsigned int)v4 >= 3, v4);
                 Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v23);
               }
             }

@@ -18,12 +18,12 @@ __int64 __fastcall AlpcpInsertCompletionListEntry(__int64 a1, int a2)
   unsigned __int64 v8; // rcx
   unsigned __int64 v9; // rdi
   signed __int64 v10; // rax
-  volatile signed __int64 *v11; // rsi
+  _EX_RUNDOWN_REF *v11; // rsi
   unsigned __int64 v12; // rdx
   unsigned __int64 v13; // rdx
   __int64 v14; // r8
   signed __int64 v15; // rax
-  __int64 v17; // rdi
+  _EX_RUNDOWN_REF *v17; // rdi
 
   v2 = *(_QWORD *)(a1 + 360);
   v3 = 0;
@@ -41,10 +41,10 @@ __int64 __fastcall AlpcpInsertCompletionListEntry(__int64 a1, int a2)
         **(_DWORD **)(v2 + 88) = v4;
         v9 = v8 & 0xFFFF000000000000uLL;
         v10 = _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 64), v8 & 0xFFFF000000000000uLL, v8);
-        v11 = (volatile signed __int64 *)(*(_QWORD *)(a1 + 360) + 24LL);
+        v11 = (_EX_RUNDOWN_REF *)(*(_QWORD *)(a1 + 360) + 24LL);
         if ( v10 == v8 )
         {
-          if ( (_InterlockedExchangeAdd64(v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
             ExfTryToWakePushLock(v11);
           }
@@ -52,7 +52,7 @@ __int64 __fastcall AlpcpInsertCompletionListEntry(__int64 a1, int a2)
           _InterlockedIncrement((volatile signed __int32 *)(v6 + 128));
           return v9 < 0x1000000000000LL ? 3 : 1;
         }
-        if ( (_InterlockedExchangeAdd64(v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+        if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
           ExfTryToWakePushLock(v11);
         }
@@ -66,20 +66,20 @@ __int64 __fastcall AlpcpInsertCompletionListEntry(__int64 a1, int a2)
               v14 = (v13 >> 24) & 0xFFFFFF,
               v14 == (v13 & 0xFFFFFF)) )
         {
-          v17 = *(_QWORD *)(a1 + 360);
-          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v17 + 24), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          v17 = *(_EX_RUNDOWN_REF **)(a1 + 360);
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v17[3], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)(v17 + 24));
+            ExfTryToWakePushLock(v17 + 3);
           }
-          KeAbPostRelease(v17 + 24);
+          KeAbPostRelease((ULONG_PTR)&v17[3]);
           return 0LL;
         }
         *(_DWORD *)(*(_QWORD *)(v2 + 88) + 4 * v14) = v4;
         v15 = _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 64), v13, v8);
-        v11 = (volatile signed __int64 *)(*(_QWORD *)(a1 + 360) + 24LL);
+        v11 = (_EX_RUNDOWN_REF *)(*(_QWORD *)(a1 + 360) + 24LL);
         if ( v15 == v8 )
         {
-          if ( (_InterlockedExchangeAdd64(v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
             ExfTryToWakePushLock(v11);
           }
@@ -87,7 +87,7 @@ __int64 __fastcall AlpcpInsertCompletionListEntry(__int64 a1, int a2)
           _InterlockedIncrement((volatile signed __int32 *)(v6 + 128));
           return 1LL;
         }
-        if ( (_InterlockedExchangeAdd64(v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+        if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
           ExfTryToWakePushLock(v11);
         }

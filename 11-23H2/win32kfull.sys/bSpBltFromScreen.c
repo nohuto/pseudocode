@@ -125,7 +125,7 @@ __int64 __fastcall bSpBltFromScreen(
       return 1LL;
     }
     v75 = rclBounds;
-    ERECTL::operator*=(&v75.left, &a6->left);
+    ERECTL::operator*=(&v75.left, (XLATEOBJ *)a6);
     v11 = &v75;
     v52 = &v75;
   }

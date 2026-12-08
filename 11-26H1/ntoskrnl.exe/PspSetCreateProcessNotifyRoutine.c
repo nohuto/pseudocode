@@ -18,7 +18,7 @@
 __int64 __fastcall PspSetCreateProcessNotifyRoutine(unsigned __int64 a1, unsigned int a2)
 {
   __int64 v2; // rbx
-  int v3; // esi
+  unsigned int v3; // esi
   struct _KTHREAD *CurrentThread; // r14
   __int64 i; // rbp
   _EX_RUNDOWN_REF *v7; // rax
@@ -38,7 +38,7 @@ __int64 __fastcall PspSetCreateProcessNotifyRoutine(unsigned __int64 a1, unsigne
     {
       if ( (unsigned int)i >= 0x40 )
       {
-        KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+        KiLeaveCriticalRegionUnsafe(CurrentThread);
         return 3221225594LL;
       }
       v7 = ExReferenceCallBackBlock(&PspCreateProcessNotifyRoutine[i]);
@@ -57,7 +57,7 @@ __int64 __fastcall PspSetCreateProcessNotifyRoutine(unsigned __int64 a1, unsigne
           }
           _InterlockedDecrement(v12);
           ExDereferenceCallBackBlock(&PspCreateProcessNotifyRoutine[i], v8);
-          KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+          KiLeaveCriticalRegionUnsafe(CurrentThread);
           ExWaitForRundownProtectionRelease(v8);
           ExFreePoolWithTag(v8, 0);
           return 0LL;

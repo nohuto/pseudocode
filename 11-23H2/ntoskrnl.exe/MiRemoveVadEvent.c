@@ -20,7 +20,7 @@ void __fastcall MiRemoveVadEvent(__int64 a1, _QWORD *a2)
 
   v4 = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
-  SharedVm = (LONG *)MiGetSharedVm((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26]);
   v7 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
   v8 = *(_QWORD *)(a1 + 56);
@@ -51,5 +51,5 @@ void __fastcall MiRemoveVadEvent(__int64 a1, _QWORD *a2)
     }
   }
 LABEL_8:
-  MiUnlockWorkingSetExclusive((__int64)&Process[1].ActiveProcessors.StaticBitmap[26], v7);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26], v7);
 }

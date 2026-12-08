@@ -21,8 +21,8 @@ __int64 __fastcall CBaseStreamGroupProxy::UpdateStreamResourcePriority(
   unsigned int v11; // r13d
   PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rdx
   PRTL_CRITICAL_SECTION_DEBUG v13; // r8
-  __int64 i; // rcx
-  __int64 *v15; // rax
+  _RTL_CRITICAL_SECTION *i; // rcx
+  _RTL_CRITICAL_SECTION **p_OwningThread; // rax
   int v16; // eax
   unsigned int v17; // edi
   int v18; // eax
@@ -40,12 +40,12 @@ __int64 __fastcall CBaseStreamGroupProxy::UpdateStreamResourcePriority(
   {
     DebugInfo = OwningThread[1].DebugInfo;
     v13 = DebugInfo;
-    for ( i = (__int64)DebugInfo->CriticalSection; !*(_BYTE *)(i + 25); i = *v15 )
+    for ( i = DebugInfo->CriticalSection; !BYTE1(i->LockSemaphore); i = *p_OwningThread )
     {
-      v15 = (__int64 *)(i + 16);
-      if ( *(_DWORD *)(i + 28) >= a4 )
+      p_OwningThread = (_RTL_CRITICAL_SECTION **)&i->OwningThread;
+      if ( HIDWORD(i->LockSemaphore) >= a4 )
       {
-        v15 = (__int64 *)i;
+        p_OwningThread = (_RTL_CRITICAL_SECTION **)i;
         v13 = (PRTL_CRITICAL_SECTION_DEBUG)i;
       }
     }
@@ -57,7 +57,7 @@ __int64 __fastcall CBaseStreamGroupProxy::UpdateStreamResourcePriority(
       std::_Tree<std::_Tmap_traits<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,unsigned long>>,0>>::erase<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,unsigned long>>>>,0>(
         &OwningThread[1].DebugInfo,
         &v23,
-        (__int64 *)v13);
+        v13);
     }
   }
   if ( a2 <= 1

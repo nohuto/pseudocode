@@ -126,7 +126,7 @@ __int64 __fastcall CMenuStaticToolbar::v_GetSubMenu(
       v20 = (IUnknown *)*ppvOut;
       if ( *ppvOut )
       {
-        SafeRelease<IUpdatableItemSet>((__int64 *)v10);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)v10);
         *v10 = v20;
         ((void (__fastcall *)(IUnknown *))v20->lpVtbl->AddRef)(v20);
         v22 = 0LL;

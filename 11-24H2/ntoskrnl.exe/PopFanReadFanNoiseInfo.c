@@ -19,7 +19,7 @@ __int64 __fastcall PopFanReadFanNoiseInfo(int a1, __int64 a2, int a3)
   __int64 i; // rdi
   int v10; // [rsp+30h] [rbp-88h] BYREF
   int v11; // [rsp+34h] [rbp-84h] BYREF
-  _BYTE v12[32]; // [rsp+40h] [rbp-78h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v12[2]; // [rsp+40h] [rbp-78h] BYREF
   int *v13; // [rsp+60h] [rbp-58h]
   __int64 v14; // [rsp+68h] [rbp-50h]
   int *v15; // [rsp+70h] [rbp-48h]
@@ -66,9 +66,9 @@ __int64 __fastcall PopFanReadFanNoiseInfo(int a1, __int64 a2, int a3)
       }
       ++v5;
     }
-    PopReleaseRwLock((signed __int64 *)(i + 400));
+    PopReleaseRwLock((UNICODE_STRING *)(i + 400));
   }
-  PopReleaseRwLock(&PopPolicyDeviceLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
   if ( v5 != 1 )
   {
     if ( (unsigned int)dword_140E07748 > 2 )
@@ -79,7 +79,7 @@ __int64 __fastcall PopFanReadFanNoiseInfo(int a1, __int64 a2, int a3)
       v16 = 4LL;
       v15 = &v11;
       v11 = v5;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E07748, &byte_14004E5FF, 0LL, 0LL, 4, v12);
+      tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E07748, (unsigned __int8 *)byte_14004E5FF, 0LL, 0LL, 4u, v12);
     }
     return (unsigned int)-1073741823;
   }

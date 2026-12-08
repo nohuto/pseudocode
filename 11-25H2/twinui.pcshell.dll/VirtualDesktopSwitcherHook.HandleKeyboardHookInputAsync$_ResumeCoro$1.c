@@ -49,7 +49,7 @@ void __fastcall VirtualDesktopSwitcherHook::HandleKeyboardHookInputAsync__Resume
           v2);
       }
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        (__int64 *)(v1 + 16),
+        (HSTRING_HEADER *)(v1 + 16),
         (__int64 *)VirtualDesktopSwitcherHook::s_vdsHookData);
       *(_QWORD *)(v1 + 24) = *(_QWORD *)(VirtualDesktopSwitcherHook::s_vdsHookData + 8);
       winrt::Windows::Foundation::IUnknown::add_ref((winrt::impl::implements_delegate_base **)(v1 + 24));

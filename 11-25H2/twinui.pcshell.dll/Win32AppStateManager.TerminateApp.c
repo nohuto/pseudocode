@@ -63,7 +63,7 @@ void __fastcall Win32AppStateManager::TerminateApp(__int64 a1, _WORD *a2, int a3
     {
       v9 = wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
              &v19,
-             a1);
+             (struct IInspectable *)a1);
       v21 = a1;
       v10 = *v9;
       *v9 = 0LL;

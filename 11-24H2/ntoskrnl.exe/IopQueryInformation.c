@@ -15,7 +15,7 @@ NTSTATUS __fastcall IopQueryInformation(__int64 a1, struct _DEVICE_OBJECT *a2, _
 {
   unsigned int *v8; // rdi
   _BYTE *v9; // r12
-  int v10; // r14d
+  NTSTATUS v10; // r14d
   PFAST_IO_DISPATCH FastIoDispatch; // rcx
   ULONG_PTR FastIoQueryOpen; // r13
   NTSTATUS result; // eax
@@ -46,7 +46,7 @@ NTSTATUS __fastcall IopQueryInformation(__int64 a1, struct _DEVICE_OBJECT *a2, _
             DriverObject = a2->DriverObject;
             if ( MmIsDriverVerifying(DriverObject) )
             {
-              v8 = VfFastIoSnapState((__int64)DriverObject);
+              v8 = VfFastIoSnapState(DriverObject);
             }
           }
           *v9 = guard_dispatch_icall_no_overrides(a3);

@@ -18,146 +18,133 @@ __int64 __fastcall xxxChangeForegroundKeyboardTable(struct tagKL *a1, struct tag
   __int64 v6; // rdx
   __int64 v7; // rcx
   __int64 v8; // r8
-  __int64 v9; // r8
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
   __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // rcx
-  bool v22; // bl
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 v25; // r8
+  __int64 v14; // r8
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // rcx
+  bool v18; // bl
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rax
+  int v24; // ebx
+  __int64 v25; // rax
   __int64 v26; // rdx
   __int64 v27; // rcx
-  __int64 v28; // r8
-  __int64 v29; // rax
-  int v30; // ebx
-  __int64 v31; // rax
-  __int64 v32; // rdx
-  __int64 v33; // rcx
-  __int64 v34; // r8
-  __int64 v35; // rax
+  __int64 v28; // rax
+  __int64 v29; // rdx
+  __int64 v30; // rcx
+  __int64 v31; // rcx
+  __int64 v32; // rcx
+  __int64 v33; // rax
+  __int16 v34; // ax
+  bool v35; // bl
   __int64 v36; // rdx
   __int64 v37; // rcx
-  __int64 v38; // r8
-  __int64 v39; // rcx
+  __int64 UserSessionState; // rax
+  __int64 v39; // rdx
   __int64 v40; // rcx
   __int64 v41; // rax
-  __int16 v42; // ax
-  bool v43; // bl
-  __int64 v44; // rdx
+  __int64 v42; // rdx
+  __int64 v43; // rcx
+  __int64 v44; // rcx
   __int64 v45; // rcx
-  __int64 v46; // r8
-  __int64 UserSessionState; // rax
-  __int64 v48; // rdx
-  __int64 v49; // rcx
-  __int64 v50; // r8
-  __int64 v51; // rax
-  __int64 v52; // rdx
+  __int64 v46; // rax
+  __int64 v47; // rdx
+  __int64 v48; // rcx
+  __int64 v49; // rax
+  __int64 v50; // rdx
+  __int64 v51; // rcx
+  __int64 v52; // rcx
   __int64 v53; // rcx
-  __int64 v54; // r8
-  __int64 v55; // rcx
-  __int64 v56; // rcx
-  __int64 v57; // rax
-  __int64 v58; // rdx
-  __int64 v59; // rcx
-  __int64 v60; // r8
-  __int64 v61; // rax
-  __int64 v62; // rdx
-  __int64 v63; // rcx
-  __int64 v64; // r8
-  __int64 v65; // rcx
-  __int64 v66; // rcx
-  __int64 v67; // rax
-  _QWORD v68[3]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v54; // rax
+  _QWORD v55[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  result = W32GetUserSessionState(a1, a2, a3);
+  result = W32GetUserSessionState(a1, a2);
   if ( a2 == *(struct tagKL **)(result + 15240) )
   {
     return result;
   }
-  v68[1] = a2;
-  v68[0] = W32GetUserSessionState(v7, v6, v8) + 15248;
-  HMAssignmentLock((__int64)v68, 0LL, v9);
+  v55[1] = a2;
+  v55[0] = W32GetUserSessionState(v7, v6) + 15248;
+  HMAssignmentLock((__int64)v55, 0LL, v8);
   InputTraceLogging::Keyboard::ActivateKeyboardLayout((__int64)a1, (__int64)a2);
   ApiSetEditionResetIMEConversionStatus((__int64)a1, (__int64)a2);
-  if ( !*(_QWORD *)(W32GetUserSessionState(v11, v10, v12) + 15240) )
+  if ( !*(_QWORD *)(W32GetUserSessionState(v10, v9) + 15240) )
   {
-    *(_QWORD *)(W32GetUserSessionState(v14, v13, v15) + 15240) = a2;
-    return SetGlobalKeyboardTableInfo((__int64)a2, v16, v17);
+    *(_QWORD *)(W32GetUserSessionState(v12, v11) + 15240) = a2;
+    return SetGlobalKeyboardTableInfo((__int64)a2, v13, v14);
   }
-  *(_QWORD *)(W32GetUserSessionState(v14, v13, v15) + 15240) = a2;
+  *(_QWORD *)(W32GetUserSessionState(v12, v11) + 15240) = a2;
   if ( a1 != a2 && (!a1 || *((_QWORD *)a1 + 6) != *((_QWORD *)a2 + 6))
-    || (result = W32GetUserSessionState(v19, v18, v20), !*(_QWORD *)(result + 15232)) )
+    || (result = W32GetUserSessionState(v16, v15), !*(_QWORD *)(result + 15232)) )
   {
     xxxManageKeyboardModifiers(a1, a2);
-    v21 = 1023LL;
-    LOWORD(v21) = *((_WORD *)a2 + 20) & 0x3FF;
-    if ( (_WORD)v21 != 17 )
+    v17 = 1023LL;
+    LOWORD(v17) = *((_WORD *)a2 + 20) & 0x3FF;
+    if ( (_WORD)v17 != 17 )
     {
       if ( !a1 )
       {
-        return SetGlobalKeyboardTableInfo((__int64)a2, v16, v17);
+        return SetGlobalKeyboardTableInfo((__int64)a2, v13, v14);
       }
-      v42 = *((_WORD *)a1 + 20) & 0x3FF;
-      if ( v42 == 17 )
+      v34 = *((_WORD *)a1 + 20) & 0x3FF;
+      if ( v34 == 17 )
       {
-        v43 = (*(_BYTE *)(W32GetUserSessionState(v21, v16, v17) + 15349) & 8) != 0;
-        *(_BYTE *)(W32GetUserSessionState(v45, v44, v46) + 15340) = v43;
+        v35 = (*(_BYTE *)(W32GetUserSessionState(v17, v13) + 15349) & 8) != 0;
+        *(_BYTE *)(W32GetUserSessionState(v37, v36) + 15340) = v35;
       }
-      else if ( v42 != 18 || (_WORD)v21 == 18 )
+      else if ( v34 != 18 || (_WORD)v17 == 18 )
       {
         goto LABEL_34;
       }
-      v30 = 2;
+      v24 = 2;
 LABEL_28:
-      UserSessionState = W32GetUserSessionState(v21, v16, v17);
+      UserSessionState = W32GetUserSessionState(v17, v13);
       *(_BYTE *)(UserSessionState + 15349) &= ~8u;
-      v51 = W32GetUserSessionState(v49, v48, v50);
-      *(_BYTE *)(v51 + 15413) &= ~8u;
-      if ( *(_QWORD *)(W32GetUserSessionState(v53, v52, v54) + 20072) )
+      v41 = W32GetUserSessionState(v40, v39);
+      *(_BYTE *)(v41 + 15413) &= ~8u;
+      if ( *(_QWORD *)(W32GetUserSessionState(v43, v42) + 20072) )
       {
-        v56 = *(_QWORD *)(W32GetUserSessionState(v55, v16, v17) + 20072);
-        if ( *(_QWORD *)(v56 + 464) )
+        v45 = *(_QWORD *)(W32GetUserSessionState(v44, v13) + 20072);
+        if ( *(_QWORD *)(v45 + 464) )
         {
-          v16 = *(_QWORD *)(W32GetUserSessionState(v56, v16, v17) + 20072);
-          *(_BYTE *)(*(_QWORD *)(v16 + 464) + 405LL) &= ~8u;
+          v13 = *(_QWORD *)(W32GetUserSessionState(v45, v13) + 20072);
+          *(_BYTE *)(*(_QWORD *)(v13 + 464) + 405LL) &= ~8u;
           goto LABEL_31;
         }
       }
 LABEL_32:
-      UpdateKeyLights(1, v16, v17);
+      UpdateKeyLights(1, v13, v14);
 LABEL_33:
       if ( !a1 )
       {
-        return SetGlobalKeyboardTableInfo((__int64)a2, v16, v17);
+        return SetGlobalKeyboardTableInfo((__int64)a2, v13, v14);
       }
 LABEL_34:
       if ( (*((_WORD *)a1 + 20) & 0x3FF) == 0x12 && (*((_WORD *)a2 + 20) & 0x3FF) != 0x12 )
       {
-        v57 = W32GetUserSessionState(v21, v16, v17);
-        *(_BYTE *)(v57 + 15413) &= ~4u;
-        v61 = W32GetUserSessionState(v59, v58, v60);
-        *(_BYTE *)(v61 + 15349) &= ~4u;
-        if ( *(_QWORD *)(W32GetUserSessionState(v63, v62, v64) + 20072) )
+        v46 = W32GetUserSessionState(v17, v13);
+        *(_BYTE *)(v46 + 15413) &= ~4u;
+        v49 = W32GetUserSessionState(v48, v47);
+        *(_BYTE *)(v49 + 15349) &= ~4u;
+        if ( *(_QWORD *)(W32GetUserSessionState(v51, v50) + 20072) )
         {
-          v66 = *(_QWORD *)(W32GetUserSessionState(v65, v16, v17) + 20072);
-          if ( *(_QWORD *)(v66 + 464) )
+          v53 = *(_QWORD *)(W32GetUserSessionState(v52, v13) + 20072);
+          if ( *(_QWORD *)(v53 + 464) )
           {
-            v67 = W32GetUserSessionState(v66, v16, v17);
-            *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v67 + 20072) + 464LL) + 405LL) &= ~4u;
+            v54 = W32GetUserSessionState(v53, v13);
+            *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v54 + 20072) + 464LL) + 405LL) &= ~4u;
           }
         }
       }
-      return SetGlobalKeyboardTableInfo((__int64)a2, v16, v17);
+      return SetGlobalKeyboardTableInfo((__int64)a2, v13, v14);
     }
     if ( a1 )
     {
@@ -165,26 +152,26 @@ LABEL_34:
       {
         goto LABEL_34;
       }
-      if ( *(_BYTE *)(W32GetUserSessionState(v21, v16, v17) + 15340) )
+      if ( *(_BYTE *)(W32GetUserSessionState(v17, v13) + 15340) )
       {
         goto LABEL_19;
       }
-      v30 = 2;
+      v24 = 2;
     }
     else
     {
-      v22 = (*(_BYTE *)(W32GetUserSessionState(v21, v16, v17) + 15349) & 8) != 0;
-      *(_BYTE *)(W32GetUserSessionState(v24, v23, v25) + 15340) = v22;
-      v29 = W32GetUserSessionState(v27, v26, v28);
-      LOBYTE(v21) = -*(_BYTE *)(v29 + 15340);
-      v30 = 2 - (*(_BYTE *)(v29 + 15340) != 0);
+      v18 = (*(_BYTE *)(W32GetUserSessionState(v17, v13) + 15349) & 8) != 0;
+      *(_BYTE *)(W32GetUserSessionState(v20, v19) + 15340) = v18;
+      v23 = W32GetUserSessionState(v22, v21);
+      LOBYTE(v17) = -*(_BYTE *)(v23 + 15340);
+      v24 = 2 - (*(_BYTE *)(v23 + 15340) != 0);
     }
-    if ( v30 != 1 )
+    if ( v24 != 1 )
     {
-      if ( v30 != 2 )
+      if ( v24 != 2 )
       {
 LABEL_31:
-        if ( !v30 )
+        if ( !v24 )
         {
           goto LABEL_33;
         }
@@ -193,17 +180,17 @@ LABEL_31:
       goto LABEL_28;
     }
 LABEL_19:
-    v31 = W32GetUserSessionState(v21, v16, v17);
-    *(_BYTE *)(v31 + 15349) |= 8u;
-    v35 = W32GetUserSessionState(v33, v32, v34);
-    *(_BYTE *)(v35 + 15413) |= 8u;
-    if ( *(_QWORD *)(W32GetUserSessionState(v37, v36, v38) + 20072) )
+    v25 = W32GetUserSessionState(v17, v13);
+    *(_BYTE *)(v25 + 15349) |= 8u;
+    v28 = W32GetUserSessionState(v27, v26);
+    *(_BYTE *)(v28 + 15413) |= 8u;
+    if ( *(_QWORD *)(W32GetUserSessionState(v30, v29) + 20072) )
     {
-      v40 = *(_QWORD *)(W32GetUserSessionState(v39, v16, v17) + 20072);
-      if ( *(_QWORD *)(v40 + 464) )
+      v32 = *(_QWORD *)(W32GetUserSessionState(v31, v13) + 20072);
+      if ( *(_QWORD *)(v32 + 464) )
       {
-        v41 = W32GetUserSessionState(v40, v16, v17);
-        *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v41 + 20072) + 464LL) + 405LL) |= 8u;
+        v33 = W32GetUserSessionState(v32, v13);
+        *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v33 + 20072) + 464LL) + 405LL) |= 8u;
       }
     }
     goto LABEL_32;

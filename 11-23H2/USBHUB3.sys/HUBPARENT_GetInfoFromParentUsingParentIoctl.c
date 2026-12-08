@@ -17,7 +17,7 @@ NTSTATUS __fastcall HUBPARENT_GetInfoFromParentUsingParentIoctl(__int64 a1)
   __int64 v4; // rdi
   int v5; // eax
   NTSTATUS result; // eax
-  int v7; // edi
+  NTSTATUS v7; // edi
   char v8[4]; // [rsp+28h] [rbp-41h]
   char v9[4]; // [rsp+28h] [rbp-41h]
   __int64 v10; // [rsp+30h] [rbp-39h] BYREF

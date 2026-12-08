@@ -39,7 +39,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   __int64 v16; // r8
   __int64 v17; // r9
   int v18; // eax
-  __int64 *v19; // rax
+  struct IUnknown *v19; // rax
   _DWORD *v20; // rax
   HRESULT (__cdecl *v21)(IServiceProvider *, const GUID *const, const IID *const, void **); // r15
   __int64 *v22; // rbx
@@ -47,7 +47,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   int v24; // eax
   HRESULT (__cdecl *v25)(IServiceProvider *, const GUID *const, const IID *const, void **); // r15
   __int64 v26; // rcx
-  __int64 *v27; // rax
+  winrt::impl::implements_delegate_base **v27; // rax
   const char *v28; // r9
   _BYTE *v29; // rax
   int v30; // [rsp+20h] [rbp-68h]
@@ -159,10 +159,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     if ( !*((_QWORD *)v4 + 49) )
     {
       v41 = 0LL;
-      v19 = (__int64 *)winrt::Windows::Internal::Tiles::TileStore::TileStore(
-                         (winrt::Windows::Internal::Tiles::TileStore *)&v42,
-                         (const struct winrt::Windows::System::User *)&v41);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v4 + 48, v19);
+      v19 = (struct IUnknown *)winrt::Windows::Internal::Tiles::TileStore::TileStore(
+                                 (winrt::Windows::Internal::Tiles::TileStore *)&v42,
+                                 (const struct winrt::Windows::System::User *)&v41);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v4 + 48, v19);
       if ( v42 )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v42);
@@ -234,11 +234,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
           (char *)v4 + 408);
       }
     }
-    v27 = (__int64 *)winrt::get_activation_factory<winrt::Windows::Internal::UI::Shell::WindowTabBroker,winrt::Windows::Internal::UI::Shell::IWindowTabBrokerStatics>(
-                       &v42,
-                       (__int64)a2,
-                       a3);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v4 + 12, v27);
+    v27 = winrt::get_activation_factory<winrt::Windows::Internal::UI::Shell::WindowTabBroker,winrt::Windows::Internal::UI::Shell::IWindowTabBrokerStatics>(
+            &v42,
+            (__int64)a2,
+            a3);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v4 + 12, (struct IUnknown *)v27);
     if ( v42 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v42);
@@ -251,7 +251,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x4F,
-      (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
+      (__int64)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
       v28);
     v29 = (char *)this + 825;
     v4 = this;

@@ -355,7 +355,7 @@ CarAcquireCacheAwareReference	0x4D4E0	.text	CarAcquireCacheAwareReference.c	5677
 IppDereferenceLocalMulticastAddress	0x4D524	.text	IppDereferenceLocalMulticastAddress.c	20af601427b08753
 IppDereferenceInterface	0x4D644	.text	IppDereferenceInterface.c	8fc7c02d7fc1beff
 RtlAcquireWriteLock	0x4D680	.text	RtlAcquireWriteLock.c	24ee1a9f5143834f
-IppEnumerateInterfaceAddresses	0x4D6B0	.text	IppEnumerateInterfaceAddresses.c	52f41fe11ca9b470
+IppEnumerateInterfaceAddresses	0x4D6B0	.text	IppEnumerateInterfaceAddresses.c	f7cb21a68d662d73
 IppGetThreadCompartmentInfo	0x4DDE0	.text	IppGetThreadCompartmentInfo.c	b9f5ae46222f93dc
 QimInspectCleanupEndpoint	0x4DEF8	.text	QimInspectCleanupEndpoint.c	e56d91f537549aa4
 WfpAlepEndpointCleanupWorkQueueRoutine	0x4DF90	.text	WfpAlepEndpointCleanupWorkQueueRoutine.c	c9050006be470827
@@ -459,7 +459,7 @@ Ipv4AddressScope	0x5A7F0	.text	Ipv4AddressScope.c	2846c82bdef3d82c
 IN6_UNCANONICALIZE_SCOPE_ID	0x5A850	.text	IN6_UNCANONICALIZE_SCOPE_ID.c	c4eababaaf7caabb
 FlReceiveNetBufferListChainCalloutRoutine	0x5A950	.text	FlReceiveNetBufferListChainCalloutRoutine.c	ea674c0045a70cd6
 FlpValidateNetBufferListChain	0x5AAF0	.text	FlpValidateNetBufferListChain.c	df56ba21daddadc9
-FlpReceiveNonPreValidatedNetBufferListChain	0x5B330	.text	FlpReceiveNonPreValidatedNetBufferListChain.c	4611b733e027a173
+FlpReceiveNonPreValidatedNetBufferListChain	0x5B330	.text	FlpReceiveNonPreValidatedNetBufferListChain.c	c3e66a2e0ab852a3
 FlpParsePacket	0x5B710	.text	FlpParsePacket.c	d22fe310e81406d6
 INETADDR_ISV4MAPPED	0x5B880	.text	INETADDR_ISV4MAPPED.c	5d31e3c56ceddee8
 WfpReportSysErrorAsNtStatus	0x5B8A4	.text	WfpReportSysErrorAsNtStatus.c	811d0744b6d1d0b0
@@ -579,7 +579,7 @@ IppFindOrCreatePath	0x732D0	.text	IppFindOrCreatePath.c	96ac0570cc3cb512
 IppFindPathUnderLock	0x74144	.text	IppFindPathUnderLock.c	6e3051cfe31c8dce
 Ipv6GetAllBestRouteParameters	0x74490	.text	Ipv6GetAllBestRouteParameters.c	476d59bff7c96b3e
 IppGetAllBestRouteParameters	0x7450C	.text	IppGetAllBestRouteParameters.c	8cf7101304f0e176
-IppUpdateBestSourceAddress	0x75530	.text	IppUpdateBestSourceAddress.c	6b161e0ffbde3bc9
+IppUpdateBestSourceAddress	0x75530	.text	IppUpdateBestSourceAddress.c	5d177ea267e8d8e1
 IpGetAllRouteParameters	0x75980	.text	IpGetAllRouteParameters.c	1660bd1c7f9a5cea
 IppFillUnicastRouteData	0x764BC	.text	IppFillUnicastRouteData.c	5e98b4826572869c
 IppFindNextHopAtDpcHelper	0x76A68	.text	IppFindNextHopAtDpcHelper.c	f219f0fe0846c691
@@ -600,7 +600,7 @@ TcpTcbSendDatagramsComplete	0x7A380	.text	TcpTcbSendDatagramsComplete.c	a7b3f95c
 FlpReturnNetBufferListChain	0x7A7C0	.text	FlpReturnNetBufferListChain.c	75b73449f3af4616
 TcpTlConnectionSend	0x7A8D0	.text	TcpTlConnectionSend.c	99bb319570499bb5
 Ipv4AddressType	0x7A9B0	.text	Ipv4AddressType.c	062f48ab00c547d1
-Ipv4pValidateNetBuffer	0x7AA10	.text	Ipv4pValidateNetBuffer.c	07f329f99de0d2e2
+Ipv4pValidateNetBuffer	0x7AA10	.text	Ipv4pValidateNetBuffer.c	3268f9031a6f43f0
 UdpSendMessagesDatagramsComplete	0x7ABB0	.text	UdpSendMessagesDatagramsComplete.c	b5fa0d77c9b64d45
 NetioRestoreNetBuffer	0x7ADC0	.text	NetioRestoreNetBuffer.c	7f79092519d305dc
 FlSendNetBufferListChainComplete	0x7AE50	.text	FlSendNetBufferListChainComplete.c	76f1e3d45889abb4
@@ -637,7 +637,7 @@ TcpTlConnectionReceive	0x7D1E0	.text	TcpTlConnectionReceive.c	1200429794950b9a
 Ipv4pMakeRouteKey	0x7D320	.text	Ipv4pMakeRouteKey.c	49718cf5f6a0b57b
 Ipv4pFillProtocolHeader	0x7D460	.text	Ipv4pFillProtocolHeader.c	23f9e853f162847c
 WfpAlepEndpointCleanup	0x7D750	.text	WfpAlepEndpointCleanup.c	697e40c0a3372127
-Ipv6pValidateNetBuffer	0x7DD30	.text	Ipv6pValidateNetBuffer.c	9ff4f4daadc08c15
+Ipv6pValidateNetBuffer	0x7DD30	.text	Ipv6pValidateNetBuffer.c	89faed0b1bd1fc85
 Ipv6pProcessOptions	0x7DF74	.text	Ipv6pProcessOptions.c	0e287acf5675526b
 Ipv6AddressType	0x7E140	.text	Ipv6AddressType.c	a4e519f22a5a2a20
 TcpTlConnectionIoControlEndpoint	0x7E240	.text	TcpTlConnectionIoControlEndpoint.c	94d3afc7848d4b82
@@ -1018,7 +1018,7 @@ McTemplateK0ppqqqqq_EtwWriteTransfer	0x94934	.text	McTemplateK0ppqqqqq_EtwWriteT
 IppFindOrCreateLocalUnspecifiedAddress	0x949EC	.text	IppFindOrCreateLocalUnspecifiedAddress.c	f6292edd098eafa2
 IppResetAutoConfiguredSettings	0x94AAC	.text	IppResetAutoConfiguredSettings.c	ee3017fd83c52164
 Ipv6pResetAutoConfiguredSettings	0x94AD8	.text	Ipv6pResetAutoConfiguredSettings.c	e7228535ac4e08e6
-Ipv6pResetAutoConfiguredAddresses	0x94B30	.text	Ipv6pResetAutoConfiguredAddresses.c	1ede61cbc781c22a
+Ipv6pResetAutoConfiguredAddresses	0x94B30	.text	Ipv6pResetAutoConfiguredAddresses.c	e1ebea975b234c99
 IppDeferNetworkStateUpdateProcessing	0x94C08	.text	IppDeferNetworkStateUpdateProcessing.c	85f400eff93fd52e
 Ipv6pResetAutoConfiguredRoutes	0x94D14	.text	Ipv6pResetAutoConfiguredRoutes.c	ebe6e617fc7c29e5
 Ipv6pResetAutoConfiguredDnsSettings	0x94EF0	.text	Ipv6pResetAutoConfiguredDnsSettings.c	4f90a1cc7e0d52b3
@@ -1304,7 +1304,7 @@ TcpInspectListenerRedirect	0xA57B0	.text	TcpInspectListenerRedirect.c	e33dbcf5ca
 AleInspectAcceptRequest	0xA59C8	.text	AleInspectAcceptRequest.c	93a150f1966014b4
 WfpAleAuthorizeAcceptComplete	0xA5AC8	.text	WfpAleAuthorizeAcceptComplete.c	4482d08284b51518
 TcpCreateAndAcceptTcbComplete	0xA5DF0	.text	TcpCreateAndAcceptTcbComplete.c	1b41026cb2fbefdc
-TcpCreateAndAcceptTcb	0xA6660	.text	TcpCreateAndAcceptTcb.c	42a8019e057489d0
+TcpCreateAndAcceptTcb	0xA6660	.text	TcpCreateAndAcceptTcb.c	805a4a9cc52b459c
 WfpAlepAuthorizeAccept	0xA84E0	.text	WfpAlepAuthorizeAccept.c	2229cdea8cd4bab3
 RoDereferenceEx	0xA9530	.text	RoDereferenceEx.c	d38e143430ea499a
 TcpPortPoolReferenceFunction	0xA9550	.text	TcpPortPoolReferenceFunction.c	9b857399d7f1c758
@@ -1587,7 +1587,7 @@ NdkpiClosePd	0xBFA30	.text	NdkpiClosePd.c	b58148dd128fecd7
 NdkpiCloseConnector	0xBFAB0	.text	NdkpiCloseConnector.c	1490dafd84526a5e
 TcpTcbReassemblyAllocateHeaderData	0xBFB30	.text	TcpTcbReassemblyAllocateHeaderData.c	dcf695d6c6b603b6
 NetioHistogramUpload	0xBFC10	.text	NetioHistogramUpload.c	14d1d82b8173e7d9
-_tlgCreate1Sz_char	0xBFD20	.text	_tlgCreate1Sz_char.c	eb497afdf3668964
+_tlgCreate1Sz_char	0xBFD20	.text	_tlgCreate1Sz_char.c	4dd1a00453cda2d1
 TcpTcbReassemblyCheckQuota	0xBFD4C	.text	TcpTcbReassemblyCheckQuota.c	abd78400216685f4
 NdkpiGetPeerAddress	0xBFDF0	.text	NdkpiGetPeerAddress.c	44bee1a4d76d6949
 NdkpiGetConnectionData	0xBFE70	.text	NdkpiGetConnectionData.c	bde62987b0cffc0f
@@ -2076,7 +2076,7 @@ InetInspectInjectSend	0xDC790	.text	InetInspectInjectSend.c	cdbcacd901cb0226
 InetInspectReceiveComplete	0xDC7C0	.text	InetInspectReceiveComplete.c	6b78c0551095d080
 InetInspectReferenceEndpoint	0xDC7E0	.text	InetInspectReferenceEndpoint.c	a2860cba9a2fca92
 InetInspectSendComplete	0xDC810	.text	InetInspectSendComplete.c	8b7a2c50f983c38a
-InetLogPacketDrop	0xDC832	.text	InetLogPacketDrop.c	dcbb90e52433de88
+InetLogPacketDrop	0xDC832	.text	InetLogPacketDrop.c	2c2dfdb95700031b
 McTemplateK0ppqqq_EtwWriteTransfer	0xDC968	.text	McTemplateK0ppqqq_EtwWriteTransfer.c	63de89b95e344858
 WfpTestNblflag	0xDCA08	.text	WfpTestNblflag.c	436fc086110134cd
 InetFreePortTrackerPortWorkItem	0xDCA30	.text	InetFreePortTrackerPortWorkItem.c	cb9f82ae66ae5e13
@@ -2516,7 +2516,7 @@ TcpTcbSelectRcvWndScaleFactor	0x14BC98	.text	TcpTcbSelectRcvWndScaleFactor.c	2c4
 TcpUninitializeFastopenKeyGeneration	0x14BCC8	.text	TcpUninitializeFastopenKeyGeneration.c	6b1d6a391aa247ba
 TcpValidateSetSilentModeRequest	0x14BD3C	.text	TcpValidateSetSilentModeRequest.c	1def82d8518337a9
 TcpAllocateUrgentTcbDelivery	0x14BDB0	.text	TcpAllocateUrgentTcbDelivery.c	211b71f5ad64fd6b
-TcpDestroyMdlChain	0x14BE00	.text	TcpDestroyMdlChain.c	472a0cb525106d77
+TcpDestroyMdlChain	0x14BE00	.text	TcpDestroyMdlChain.c	3735d0a1a42fa38d
 TcpInjectFin	0x14BE80	.text	TcpInjectFin.c	5e7e0a6951156f0e
 TcpPushRequestReceive	0x14C148	.text	TcpPushRequestReceive.c	53efa9202e93d777
 TcpRtbNotifyInputReleased	0x14C2CC	.text	TcpRtbNotifyInputReleased.c	294ab1e3a9408188
@@ -3550,12 +3550,12 @@ IppGetRouteFromPath	0x184F28	.text	IppGetRouteFromPath.c	68a4f3feed203e0f
 IppInspectDereferenceInterface	0x184F9C	.text	IppInspectDereferenceInterface.c	3c1eba0b77875df1
 IppIsNextHopNeighbor	0x184FB4	.text	IppIsNextHopNeighbor.c	8e98d6c55619dd2d
 IppIsRouteAllowedPerConstraints	0x184FC8	.text	IppIsRouteAllowedPerConstraints.c	dc677fdb526f27ad
-IppLogRouteBlockedEvent	0x18510C	.text	IppLogRouteBlockedEvent.c	dae8274ecce24b9d
+IppLogRouteBlockedEvent	0x18510C	.text	IppLogRouteBlockedEvent.c	c072c57a6e712e95
 IppLogRouteChangeEvents	0x18529C	.text	IppLogRouteChangeEvents.c	24ae0e28af45191e
-IppLogRouteLookupEvent	0x185650	.text	IppLogRouteLookupEvent.c	0ecef9dfd1128bb2
-IppLogRouteSelectionEvent	0x185834	.text	IppLogRouteSelectionEvent.c	a98b8a779d8568c8
-IppLogSourceConstraint	0x185B14	.text	IppLogSourceConstraint.c	92886c9a5244876e
-IppLogSrcAddrLookupEvent	0x185C64	.text	IppLogSrcAddrLookupEvent.c	9e8e84f9cfb93b1e
+IppLogRouteLookupEvent	0x185650	.text	IppLogRouteLookupEvent.c	09c2b5960862bbc5
+IppLogRouteSelectionEvent	0x185834	.text	IppLogRouteSelectionEvent.c	742399a695149097
+IppLogSourceConstraint	0x185B14	.text	IppLogSourceConstraint.c	ce9afce0a84be86d
+IppLogSrcAddrLookupEvent	0x185C64	.text	IppLogSrcAddrLookupEvent.c	b1ac2583be9ac4b9
 IppNotifySitePrefixChangeAtPassive	0x185E10	.text	IppNotifySitePrefixChangeAtPassive.c	8fcdc6db1cfb7da8
 IppPathSetStartOrContinueTimer	0x185F38	.text	IppPathSetStartOrContinueTimer.c	0eb20413c4f7f057
 IppProtocolFlushPaths	0x185FC4	.text	IppProtocolFlushPaths.c	c871c661bd31ec55
@@ -4470,7 +4470,7 @@ FlDeregisterTeredoPortChangeNotification	0x1C12F0	.text	FlDeregisterTeredoPortCh
 FlDeregisterTunnelChangeNotification	0x1C1310	.text	FlDeregisterTunnelChangeNotification.c	7b94ad6245984891
 FlGetAllInterfaceParameters	0x1C1330	.text	FlGetAllInterfaceParameters.c	1265518faabf8b3c
 FlGetAllInterfaceRemoteAddressParameters	0x1C1410	.text	FlGetAllInterfaceRemoteAddressParameters.c	b783f46c71a57446
-FlGetAllTeredoParameters	0x1C14F0	.text	FlGetAllTeredoParameters.c	0df78f04267af7a7
+FlGetAllTeredoParameters	0x1C14F0	.text	FlGetAllTeredoParameters.c	4ccd07b830b331d9
 FlGetAllTeredoPortParameters	0x1C1550	.text	FlGetAllTeredoPortParameters.c	8ff5ceb3dfb1a763
 FlGetAllTeredoShuntParameters	0x1C15A0	.text	FlGetAllTeredoShuntParameters.c	fced9ce71eedf386
 FlGetAllTunnelParameters	0x1C1600	.text	FlGetAllTunnelParameters.c	7add484634f1bda4
@@ -5174,7 +5174,7 @@ IpSecGetSendUdpEspEncapsulationPorts	0x25BAA0	PAGEIPSE	IpSecGetSendUdpEspEncapsu
 IpSecGetSessionInformation	0x25BAE8	PAGEIPSE	IpSecGetSessionInformation.c	9467dde136fb6562
 IpSecOutboundPktTunnelProcessingCommon	0x25BE30	PAGEIPSE	IpSecOutboundPktTunnelProcessingCommon.c	282316d2df4a76d2
 IsFlowHandleEntryPresent	0x25BFC0	PAGEIPSE	IsFlowHandleEntryPresent.c	aa89f6a908ee86a6
-IPSecUnInitAllModules	0x25C040	PAGEIPSE	IPSecUnInitAllModules.c	20a3b771c42008c7
+IPSecUnInitAllModules	0x25C040	PAGEIPSE	IPSecUnInitAllModules.c	bebcc6434d12b89a
 IPSecDetermineSecureFilterMatch	0x25C334	PAGEIPSE	IPSecDetermineSecureFilterMatch.c	b443c8a2b3304490
 IPSecAcquireLockSa	0x25C58C	PAGEIPSE	IPSecAcquireLockSa.c	34e1fb316104e4ac
 IPSecAddOutboundSa	0x25C5B0	PAGEIPSE	IPSecAddOutboundSa.c	d942a5b398921531

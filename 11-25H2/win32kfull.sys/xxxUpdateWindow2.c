@@ -19,7 +19,7 @@
 void __fastcall xxxUpdateWindow2(struct tagTHREADINFO **a1, __int64 a2)
 {
   int v2; // esi
-  struct tagWND *v4; // rdi
+  struct tagTHREADINFO **i; // rdi
   __int64 *CurrentThreadWin32Thread; // rax
   __int64 v6; // rcx
   __int64 v7; // rdx
@@ -30,7 +30,7 @@ void __fastcall xxxUpdateWindow2(struct tagTHREADINFO **a1, __int64 a2)
   __int64 v12; // rcx
   struct tagTHREADINFO *v13; // rax
   struct tagTHREADINFO *v14; // rcx
-  struct tagWND *v15; // rax
+  struct tagTHREADINFO **v15; // rax
   struct tagTHREADINFO **v16; // rax
   __int64 v17; // rdx
   struct tagTHREADINFO *v18; // rcx
@@ -47,24 +47,18 @@ void __fastcall xxxUpdateWindow2(struct tagTHREADINFO **a1, __int64 a2)
   __int64 v29; // rcx
   __int64 v30; // rax
   ULONG_PTR v31; // [rsp+50h] [rbp-20h] BYREF
-  struct tagTHREADINFO *i; // [rsp+58h] [rbp-18h]
+  struct tagTHREADINFO *j; // [rsp+58h] [rbp-18h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+60h] [rbp-10h] BYREF
 
   v2 = a2;
-  v4 = (struct tagWND *)a1;
-  if ( a1 )
+  for ( i = a1; i; i = (struct tagTHREADINFO **)i[13] )
   {
-    do
+    if ( (*((_BYTE *)i[5] + 27) & 2) != 0 )
     {
-      if ( (*(_BYTE *)(*((_QWORD *)v4 + 5) + 27LL) & 2) != 0 )
-      {
-        break;
-      }
-      v4 = (struct tagWND *)*((_QWORD *)v4 + 13);
+      break;
     }
-    while ( v4 );
   }
-  if ( v4 )
+  if ( i )
   {
     CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(a1, a2);
     if ( CurrentThreadWin32Thread )
@@ -77,9 +71,9 @@ void __fastcall xxxUpdateWindow2(struct tagTHREADINFO **a1, __int64 a2)
     }
     BugCheckParameter3[0] = *(_QWORD *)(v6 + 456);
     *(_QWORD *)(v6 + 456) = BugCheckParameter3;
-    BugCheckParameter3[1] = (ULONG_PTR)v4;
-    HMLockObject((__int64)v4);
-    xxxCompositedPaint(v4);
+    BugCheckParameter3[1] = (ULONG_PTR)i;
+    HMLockObject((__int64)i);
+    xxxCompositedPaint((struct tagWND *)i);
     v9 = (ULONG_PTR *)PsGetCurrentThreadWin32Thread(v8, v7);
     if ( v9 )
     {
@@ -124,7 +118,7 @@ LABEL_34:
     SetOrClrWF(0, (struct tagWND *)a1, 0x120u, 1);
     if ( (*((_DWORD *)PtiCurrent() + 344) & 0x40000) == 0 || (v26 = PtiCurrent(), v27 = a1[2], v26 == v27) )
     {
-      xxxSendTransformableMessageTimeout((struct tagWND *)a1, 0xFu, 0, 0, 0LL, 1, 1);
+      xxxSendTransformableMessageTimeout(a1, 15LL, 0LL, 0LL, 0, 0, 0LL, 1, 1);
     }
     else
     {
@@ -136,7 +130,7 @@ LABEL_34:
         || *(_QWORD *)((v29 & -(__int64)(v30 != 0)) + 0x10)
         || *(_QWORD *)((v29 & -(__int64)(v30 != 0)) + 0x18) )
       {
-        PostMessage(a1, 15LL, 0LL, 0LL);
+        PostMessage((struct tagWND *)a1, 0xFu, 0LL, 0LL);
       }
     }
     if ( (*((_BYTE *)a1[5] + 18) & 0x40) != 0 )
@@ -153,10 +147,10 @@ LABEL_34:
       a2 = *((_QWORD *)v14 + 1);
       if ( a2 )
       {
-        v15 = *(struct tagWND **)(a2 + 24);
+        v15 = *(struct tagTHREADINFO ***)(a2 + 24);
       }
     }
-    if ( a1 != (struct tagTHREADINFO **)v15 )
+    if ( a1 != v15 )
     {
       v16 = (struct tagTHREADINFO **)PsGetCurrentThreadWin32Thread(v14, a2);
       if ( v16 )
@@ -171,7 +165,7 @@ LABEL_34:
       v31 = *((_QWORD *)v18 + 57);
       *((_QWORD *)v18 + 57) = &v31;
       v20 = a1[14];
-      for ( i = 0LL; v20; v20 = (struct tagTHREADINFO *)*((_QWORD *)v20 + 11) )
+      for ( j = 0LL; v20; v20 = (struct tagTHREADINFO *)*((_QWORD *)v20 + 11) )
       {
         v21 = *((_QWORD *)v20 + 5);
         if ( (*(_BYTE *)(v21 + 24) & 0x20) != 0 && (*(_QWORD *)(v21 + 136) || (*(_BYTE *)(v21 + 17) & 0x10) != 0) )
@@ -191,14 +185,14 @@ LABEL_34:
             }
           }
         }
-        i = v20;
+        j = v20;
         HMLockObject((__int64)v20);
         if ( v19 )
         {
           HMUnlockObject(v19);
         }
-        xxxUpdateWindow2(v20, v2 | 4);
-        v19 = (__int64)i;
+        xxxUpdateWindow2((struct tagTHREADINFO **)v20, v2 | 4u);
+        v19 = (__int64)j;
 LABEL_27:
         ;
       }

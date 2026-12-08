@@ -166,7 +166,7 @@ LABEL_15:
     v31 = RIMIDE_CreateGenericHidDevice((__int64)v39, &v43);
     if ( v31 >= 0 )
     {
-      RtlWriteULong64ToUser(a2, v43);
+      RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a2, v43);
       goto LABEL_32;
     }
     if ( v31 != -2147483631 )

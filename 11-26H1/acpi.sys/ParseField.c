@@ -25,18 +25,18 @@ __int64 __fastcall ParseField(
         unsigned __int8 *a5,
         unsigned int **a6)
 {
-  unsigned __int8 *v9; // rdx
-  unsigned __int8 v10; // r8
+  char *v9; // rdx
+  char v10; // r8
   __int64 v11; // r9
   int v12; // ecx
   __int64 v13; // rax
-  unsigned __int8 *v14; // rcx
-  unsigned __int8 *v15; // r9
+  char *v14; // rcx
+  char *v15; // r9
   __int64 v16; // r8
-  unsigned __int8 *v17; // rax
+  char *v17; // rax
   __int64 v18; // rax
-  unsigned __int8 *v19; // rax
-  unsigned __int8 *v20; // r9
+  char *v19; // rax
+  char *v20; // r9
   unsigned int v21; // esi
   unsigned int v22; // edx
   unsigned int v23; // ebp
@@ -45,8 +45,8 @@ __int64 __fastcall ParseField(
   void *v26; // rax
   __int64 v27; // r9
   __int64 v28; // rbx
-  int v29; // eax
-  int v30; // ecx
+  unsigned int v29; // eax
+  unsigned int v30; // ecx
   unsigned __int8 *v31; // rax
   int v33; // eax
   char v34; // cl
@@ -70,7 +70,7 @@ __int64 __fastcall ParseField(
   {
     _InterlockedAdd((volatile signed __int32 *)(a2 + 112), 1u);
   }
-  v9 = *(unsigned __int8 **)(a1 + 120);
+  v9 = *(char **)(a1 + 120);
   v10 = *v9;
   if ( ((*v9 - 1) & 0xFD) == 0 )
   {
@@ -186,7 +186,7 @@ LABEL_55:
   if ( v10 )
   {
     v13 = 4LL;
-    v14 = (unsigned __int8 *)v49;
+    v14 = v49;
     v15 = v9;
     v16 = 5LL;
     do
@@ -221,7 +221,7 @@ LABEL_55:
   v19 = &v9[v18];
   v20 = &v9[v11];
   *(_QWORD *)(a1 + 120) = v19;
-  v21 = *v19;
+  v21 = (unsigned __int8)*v19;
   *(_QWORD *)(a1 + 120) = v20;
   v22 = v21 >> 6;
   if ( (unsigned __int8)(v21 >> 6) )
@@ -231,7 +231,7 @@ LABEL_55:
     do
     {
       v36 = v35++;
-      v21 |= *v20++ << ((8 * v36) | 4);
+      v21 |= (unsigned __int8)*v20++ << ((8 * v36) | 4);
       *(_QWORD *)(a1 + 120) = v20;
     }
     while ( v35 < (unsigned __int8)v22 );

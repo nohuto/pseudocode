@@ -98,7 +98,7 @@ void __fastcall CDragVisualAcc::InitPlaceMode(
     v39 = 0LL;
     v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
             (__int64)&v37,
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             2101LL,
             v40);
     if ( v10 >= 0 )
@@ -200,7 +200,7 @@ void __fastcall CDragVisualAcc::InitPlaceMode(
             memset(v43, 0, sizeof(v43));
             ViewTitle = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                           (__int64)v43,
-                          &_ImageBase,
+                          (HINSTANCE)&_ImageBase,
                           2102LL,
                           v37,
                           v9);

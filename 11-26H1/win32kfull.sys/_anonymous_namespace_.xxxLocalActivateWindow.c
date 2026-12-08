@@ -44,7 +44,7 @@
 bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, int a2, __int16 a3)
 {
   struct tagTHREADINFO *v5; // rax
-  __int64 v6; // r13
+  void **v6; // r13
   __int64 v7; // r14
   char v8; // r15
   char v9; // r8
@@ -75,7 +75,7 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
   __int64 v35; // rcx
   __int64 v36; // rax
   __int64 v37; // rcx
-  __int64 *v38; // r12
+  __int64 v38; // r12
   __int64 v39; // rdx
   __int64 v40; // rcx
   __int64 v41; // rdx
@@ -90,10 +90,10 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
   __int64 v50; // rdx
   char v51; // r13
   struct tagWND *j; // rdx
-  __int64 v53; // rbx
+  void **v53; // rbx
   unsigned __int64 v54; // rdx
   __int64 v55; // rax
-  __int64 v56; // r8
+  unsigned __int64 v56; // r8
   __int64 v57; // rax
   __int64 v58; // rdx
   __int64 v59; // rdx
@@ -130,7 +130,7 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
   struct tagWND *v90; // r12
   WPP_TRACE_CONTROL_BLOCK *v91; // rcx
   char v92; // r13
-  __int64 v93; // rbx
+  void **v93; // rbx
   void *v94; // r9
   const char *v95; // rax
   __int64 v96; // rdx
@@ -155,7 +155,7 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
   v110[2] = 0LL;
   *(_OWORD *)BugCheckParameter2 = 0LL;
   v5 = PtiCurrent();
-  v6 = *(_QWORD *)a1;
+  v6 = *(void ***)a1;
   v7 = (__int64)v5;
   v8 = 1;
   v105 = a3 & 0x80;
@@ -218,9 +218,9 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
     {
       v18 = *(_QWORD *)(v7 + 496);
       v108[0] = v10;
-      v108[1] = v6;
+      v108[1] = (__int64)v6;
       if ( ((*(_BYTE *)(v7 + 712) | *(_BYTE *)(*(_QWORD *)v18 + 16LL)) & 0x40) != 0
-        && (unsigned int)xxxCallHook(5LL, v6, (__int64)v108, 5) )
+        && (unsigned int)xxxCallHook(5LL, (__int64)v6, (__int64)v108, 5) )
       {
         goto LABEL_124;
       }
@@ -248,7 +248,7 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
         }
         Win32HM_LockIntoThread<0>(v7, (__int64)v23, v111);
         v28 = (unsigned __int64)(*(_BYTE *)(*((_QWORD *)v23 + 5) + 31LL) & 0x20) << 16;
-        if ( !anonymous_namespace_::xxxSendNCActivateMessage(v23, v28, v6) )
+        if ( !anonymous_namespace_::xxxSendNCActivateMessage(v23, v28, (__int64)v6) )
         {
           Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v111, v29);
           goto LABEL_124;
@@ -256,9 +256,9 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
         SetOrClrWF(1, a1, 0x210u, 1);
         Win32RawLockedItemBase<unsigned short,&void Win32FreePool(void *),1,1,1>::ManualLock<void>(
           BugCheckParameter2,
-          v6,
+          (ULONG_PTR)v6,
           (__int64)lambda_74fc1e22101fb496760f58e758191252_::_lambda_invoker_cdecl_);
-        xxxSendMessage(v23, 6LL, v28, v6);
+        xxxSendMessage((_SLIST_HEADER **)v23, 6LL, v28, v6);
         v30 = 1;
         SetOrClrWF(0, a1, 0x210u, 1);
         Win32RawLockedItemBase<void,0,0,1,1>::UnlockWorker(BugCheckParameter2, 0);
@@ -291,16 +291,16 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
       SetOrClrWF(1, a1, 0x210u, 1);
       Win32RawLockedItemBase<unsigned short,&void Win32FreePool(void *),1,1,1>::ManualLock<void>(
         BugCheckParameter2,
-        v6,
+        (ULONG_PTR)v6,
         (__int64)lambda_74fc1e22101fb496760f58e758191252_::_lambda_invoker_cdecl_);
       xxxWindowEvent(3u, (__int64 *)a1, 0, 0, 1);
       anonymous_namespace_::RemoveEventMessage(*(_QWORD *)(v7 + 464), 6, 5);
-      v38 = *(__int64 **)(*(_QWORD *)(v7 + 464) + 152LL);
-      Win32HM_LockIntoThread<1>(v7, (__int64)v38, (__int64 *)BugCheckParameter3);
+      v38 = *(_QWORD *)(*(_QWORD *)(v7 + 464) + 152LL);
+      Win32HM_LockIntoThread<1>(v7, v38, (__int64 *)BugCheckParameter3);
       v42 = *(_QWORD *)(W32GetUserSessionState(v40, v39) + 21040);
-      if ( (*(_DWORD *)(v42 + 7004) & 1) != 0 && xxxSendMessage(a1, 783LL, 0LL, 0LL) )
+      if ( (*(_DWORD *)(v42 + 7004) & 1) != 0 && xxxSendMessage((_SLIST_HEADER **)a1, 783LL, 0LL, 0LL) )
       {
-        xxxSendNotifyMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, 0x310u, v6, 0LL, 1);
+        xxxSendNotifyMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, 0x310u, (unsigned __int64)v6, 0LL, 1);
       }
       if ( !v114 && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x40) == 0 )
       {
@@ -310,7 +310,7 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
         {
           ;
         }
-        if ( a1 != i || v38 && !(unsigned int)IsVisible((__int64)v38) )
+        if ( a1 != i || v38 && !(unsigned int)IsVisible(v38) )
         {
           if ( !v103 || (v42 = *(_QWORD *)(W32GetUserSessionState(v42, v41) + 20056), v42 == *(_QWORD *)(v7 + 464)) )
           {
@@ -333,7 +333,7 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
         }
       }
       if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v7 + 520), 0, 0) & 0x200) != 0
-        || v38 && v38[2] == *((_QWORD *)a1 + 2) )
+        || v38 && *(_QWORD *)(v38 + 16) == *((_QWORD *)a1 + 2) )
       {
         v51 = 0;
       }
@@ -342,7 +342,7 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
         v46 = 0;
         if ( v38 )
         {
-          v47 = v38[2];
+          v47 = *(_QWORD *)(v38 + 16);
           _InterlockedOr((volatile signed __int32 *)(v47 + 520), 0x200u);
           v48 = *(_KTHREAD **)v7;
           *(_QWORD *)&v102 = v47;
@@ -378,7 +378,7 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
       v53 = 0LL;
       if ( v38 )
       {
-        v53 = *v38;
+        v53 = *(void ***)v38;
       }
       v54 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL) == *(_QWORD *)(W32GetUserSessionState(v42, v41) + 20056);
       v55 = *(_QWORD *)(*(_QWORD *)(v7 + 464) + 144LL);
@@ -386,14 +386,14 @@ bool __fastcall anonymous_namespace_::xxxLocalActivateWindow(struct tagWND *a1, 
       {
         v54 |= (unsigned __int64)(*(_BYTE *)(*(_QWORD *)(v55 + 40) + 31LL) & 0x20) << 16;
       }
-      anonymous_namespace_::xxxSendNCActivateMessage(a1, v54, v53);
+      anonymous_namespace_::xxxSendNCActivateMessage(a1, v54, (__int64)v53);
       v56 = v104 + 1LL;
       v57 = *(_QWORD *)(*(_QWORD *)(v7 + 464) + 144LL);
       if ( v57 )
       {
         v56 |= (unsigned __int64)(*(_BYTE *)(*(_QWORD *)(v57 + 40) + 31LL) & 0x20) << 16;
       }
-      xxxSendMessage(a1, 6LL, v56, v53);
+      xxxSendMessage((_SLIST_HEADER **)a1, 6LL, v56, v53);
       anonymous_namespace_::xxxUpdateTray(a1);
       Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v58);
       SetOrClrWF(0, a1, 0x101u, 1);
@@ -471,7 +471,7 @@ LABEL_109:
       v92 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v30 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v93 = *(_QWORD *)a1;
+        v93 = *(void ***)a1;
         v94 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v84) + 70528);
         v95 = "Activated";
         if ( v90 != a1 )
@@ -487,7 +487,7 @@ LABEL_109:
           2u,
           0xFu,
           (GUID *)&WPP_d8625f3bab3d36a311fb779e726203cc_Traceguids,
-          v93,
+          (char)v93,
           v95);
       }
       if ( v90 == a1 && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 18LL) & 0x10) == 0 )
@@ -533,13 +533,13 @@ LABEL_104:
     *(_DWORD *)(*(_QWORD *)(v7 + 464) + 556LL) &= ~0x8000u;
     v30 = 1;
     if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v85, v17) + 21040) + 7004LL) & 1) != 0
-      && xxxSendMessage(a1, 783LL, 0LL, 0LL) )
+      && xxxSendMessage((_SLIST_HEADER **)a1, 783LL, 0LL, 0LL) )
     {
       if ( !v6 )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 914);
       }
-      xxxSendNotifyMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, 0x310u, v6, 0LL, 1);
+      xxxSendNotifyMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, 0x310u, (unsigned __int64)v6, 0LL, 1);
     }
     goto LABEL_109;
   }

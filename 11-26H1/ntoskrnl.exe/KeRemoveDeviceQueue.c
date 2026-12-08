@@ -16,7 +16,7 @@
 PKDEVICE_QUEUE_ENTRY __stdcall KeRemoveDeviceQueue(PKDEVICE_QUEUE DeviceQueue)
 {
   KSPIN_LOCK *p_Lock; // rcx
-  _QWORD *v3; // rdx
+  struct _KLOCK_ENTRY *v3; // rdx
   LIST_ENTRY *p_DeviceListHead; // rax
   _KDEVICE_QUEUE_ENTRY *Flink; // rbx
   struct _LIST_ENTRY *v7; // rcx
@@ -35,7 +35,7 @@ PKDEVICE_QUEUE_ENTRY __stdcall KeRemoveDeviceQueue(PKDEVICE_QUEUE DeviceQueue)
     LockHandle.LockQueue.Next = 0LL;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v3 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)p_Lock, (__int64)&LockHandle);
+      v3 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)p_Lock, (__int64)&LockHandle);
       if ( v3 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v3);

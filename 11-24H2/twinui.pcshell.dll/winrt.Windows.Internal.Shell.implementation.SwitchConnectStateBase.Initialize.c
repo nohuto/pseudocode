@@ -25,5 +25,5 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnec
     *a1 = v3;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(a1);
   }
-  return winrt::com_ptr<IUnknown>::copy_ref(a1 + 3, *a3);
+  return winrt::com_ptr<IUnknown>::copy_ref(a1 + 3, (struct IUnknown *)*a3);
 }

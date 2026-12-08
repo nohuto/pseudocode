@@ -12,7 +12,7 @@
 __int64 __fastcall NtfsPagingFileCompletionRoutine(__int64 a1, _IRP *a2, char a3)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rdi
-  NTSTATUS Status; // ecx
+  int Status; // ecx
   unsigned int OriginatingProcessId; // eax
   __int64 v10; // r14
   _WORD *VcbFromDeviceObject; // rax
@@ -27,15 +27,15 @@ __int64 __fastcall NtfsPagingFileCompletionRoutine(__int64 a1, _IRP *a2, char a3
   if ( Status < 0 )
   {
 LABEL_5:
-    if ( Status == STATUS_INSUFFICIENT_RESOURCES )
+    if ( Status == -1073741670 )
     {
       ++NtfsFailedHandedOffPagingFileOps;
     }
     goto LABEL_7;
   }
-  if ( Status != STATUS_FT_READ_RECOVERY_FROM_BACKUP )
+  if ( Status != 1073741834 )
   {
-    if ( Status != STATUS_FT_WRITE_RECOVERY )
+    if ( Status != 1073741835 )
     {
       return 0LL;
     }

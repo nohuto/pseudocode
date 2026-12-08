@@ -41,7 +41,7 @@ __int64 __fastcall NtfsWaitForRepair(_LIST_ENTRY *a1, _IRP *a2)
       Type = MasterIrp->Type;
       if ( (unsigned int)NtfsDecodeFileObject(
                            (__int64)a1,
-                           (__int64)CurrentStackLocation->FileObject,
+                           CurrentStackLocation->FileObject,
                            (__int64)&v20,
                            v17,
                            (__int64)&v16,

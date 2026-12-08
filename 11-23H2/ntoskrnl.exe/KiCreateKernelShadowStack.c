@@ -15,5 +15,5 @@ __int64 __fastcall KiCreateKernelShadowStack(
         _QWORD *a5,
         _QWORD *a6)
 {
-  return MmCreateKernelShadowStack(a1, a2, a3, a4, a5, a6);
+  return MmCreateKernelShadowStack((struct _KTHREAD *)a1, a2, a3, a4, a5, a6);
 }

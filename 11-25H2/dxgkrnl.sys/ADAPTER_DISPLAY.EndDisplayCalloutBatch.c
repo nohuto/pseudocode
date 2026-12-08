@@ -16,7 +16,7 @@
 __int64 __fastcall ADAPTER_DISPLAY::EndDisplayCalloutBatch(struct _LIST_ENTRY *this)
 {
   unsigned int v2; // ebx
-  DXGADAPTER *Flink; // rcx
+  _LIST_ENTRY *Flink; // rcx
   struct _LUID *v4; // rdx
   __int64 v5; // r11
   _BYTE v7[16]; // [rsp+50h] [rbp-18h] BYREF
@@ -41,9 +41,9 @@ __int64 __fastcall ADAPTER_DISPLAY::EndDisplayCalloutBatch(struct _LIST_ENTRY *t
   if ( this[38].Flink != &this[38] )
   {
     DXGGLOBAL::GetGlobal();
-    Flink = (DXGADAPTER *)this[1].Flink;
+    Flink = this[1].Flink;
     v8 = 0LL;
-    DXGADAPTER::IsAdapterSessionized(Flink, v4, 0LL, &v8);
+    DXGADAPTER::IsAdapterSessionized((DXGADAPTER *)Flink, v4, 0LL, &v8);
     v2 = DXGDISPLAYCALLOUTQUEUE::SubmitBatch((_LIST_ENTRY **)(v5 + 1808), this + 38, v8);
   }
   DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v7);

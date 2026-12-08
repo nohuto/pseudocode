@@ -92,10 +92,7 @@ LABEL_3:
                 && (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)v27[0] + 16LL) + 40LL) + 288LL) & 0xF) != 2
                 && *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v27[0] + 16LL) + 216LL) )
               {
-                PhysicalToLogicalInPlacePointWithParent(
-                  *(const struct tagWND **)(*(_QWORD *)v27[0] + 16LL),
-                  (int *)&v33,
-                  0LL);
+                PhysicalToLogicalInPlacePointWithParent(*(const struct tagWND **)(*(_QWORD *)v27[0] + 16LL), &v33, 0LL);
               }
             }
             else

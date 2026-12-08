@@ -8,13 +8,13 @@
  *     PspHardDereferenceSiloWorker
  */
 
-__int64 *__fastcall IopCloseFileObjectExtension(__int64 a1)
+__int64 *__fastcall IopCloseFileObjectExtension(PFILE_OBJECT a1)
 {
   __int64 *result; // rax
   __int64 v2; // rcx
   void *v3; // rbx
 
-  result = *(__int64 **)(a1 + 208);
+  result = (__int64 *)a1->FileObjectExtension;
   if ( result )
   {
     if ( result != qword_140014C50 )
@@ -26,7 +26,7 @@ __int64 *__fastcall IopCloseFileObjectExtension(__int64 a1)
         v3 = *(void **)(v2 + 8);
         if ( v3 )
         {
-          PspHardDereferenceSiloWorker(*(_QWORD *)(v2 + 8));
+          PspHardDereferenceSiloWorker(*(PESILO *)(v2 + 8));
           return (__int64 *)ObfDereferenceObjectWithTag(v3, 'HliS');
         }
       }

@@ -8,5 +8,5 @@
 
 __int16 __fastcall IppInspectFillIpv4PacketChecksum(__int64 a1)
 {
-  return Ipv4pFillPacketChecksum(a1);
+  return Ipv4pFillPacketChecksum((_NET_BUFFER *)a1);
 }

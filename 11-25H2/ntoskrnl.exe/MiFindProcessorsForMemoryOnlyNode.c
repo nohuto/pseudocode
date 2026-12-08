@@ -86,7 +86,7 @@ LABEL_28:
     {
       do
       {
-        FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((__int64)v32);
+        FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((_GROUP_AFFINITY *)v32);
         v6 = v34;
         v13 = FirstSetRightGroupAffinity;
         v14 = *((_QWORD *)&KiProcessorBlock + FirstSetRightGroupAffinity);

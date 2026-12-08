@@ -12,7 +12,7 @@
 
 __int64 __fastcall PerfInfoLogSysCallEntry(__int64 a1)
 {
-  PESILO CurrentServerSilo; // rdi
+  _EJOB *CurrentServerSilo; // rdi
   unsigned int v3; // ebx
   bool v4; // zf
   __int64 v5; // rcx
@@ -57,7 +57,7 @@ __int64 __fastcall PerfInfoLogSysCallEntry(__int64 a1)
   }
   if ( CurrentServerSilo )
   {
-    v8 = *((_QWORD *)PsGetServerSiloGlobals((__int64)CurrentServerSilo) + 104);
+    v8 = *((_QWORD *)PsGetServerSiloGlobals(CurrentServerSilo) + 104);
     if ( v8 )
     {
       v9 = *(_DWORD *)(v8 + 4520);

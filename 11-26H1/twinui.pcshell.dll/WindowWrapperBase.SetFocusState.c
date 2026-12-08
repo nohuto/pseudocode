@@ -24,7 +24,7 @@ void __fastcall WindowWrapperBase::SetFocusState(__int64 a1, int a2)
   v2 = a1 - 16;
   (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 - 16 + 280) + 216LL))(*(_QWORD *)(a1 - 16 + 280));
   v3 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v7,
+                     (struct tagRECT *)v7,
                      (__int64)&v9,
                      v2);
   CurrentThreadId = GetCurrentThreadId();

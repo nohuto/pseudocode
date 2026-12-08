@@ -22,12 +22,12 @@ NTSTATUS __fastcall DpiFdoHandleSystemPower(PDEVICE_OBJECT DeviceObject, _IRP *C
   _IO_STACK_LOCATION *CurrentStackLocation; // r12
   bool v4; // al
   int v7; // ebx
-  int v9; // ebx
+  NTSTATUS v9; // ebx
   _IO_STACK_LOCATION *v10; // rax
   _IO_STACK_LOCATION *v11; // rax
   NTSTATUS v12; // eax
   int Status; // r15d
-  int *v14; // rbx
+  IO_STATUS_BLOCK *p_IoStatus; // rbx
   NTSTATUS v15; // eax
   __int64 v16; // rdx
   unsigned int LowPart; // eax
@@ -59,7 +59,7 @@ NTSTATUS __fastcall DpiFdoHandleSystemPower(PDEVICE_OBJECT DeviceObject, _IRP *C
       if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart != 1 )
       {
         Timeout.QuadPart = -300000000LL;
-        DpiFdoStopMiracastSession((__int64)DeviceObject, 1, &Timeout, 0x83u);
+        DpiFdoStopMiracastSession(DeviceObject, 1, &Timeout, 0x83u);
       }
     }
     else
@@ -102,7 +102,7 @@ LABEL_4:
       WdLogSingleEntry1(2LL, v12);
       goto LABEL_71;
     }
-    v14 = (int *)&Context->IoStatus.0;
+    p_IoStatus = &Context->IoStatus;
     Status = Context->IoStatus.Status;
     if ( Status < 0 )
     {
@@ -227,7 +227,7 @@ LABEL_33:
             v32[8] = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
             LODWORD(v32[3]) = 11;
             LOBYTE(v32[6]) = -1;
-            DpiFdoInvalidateChildRelations((__int64)DeviceObject, 6u, (__int64)v32);
+            DpiFdoInvalidateChildRelations(DeviceObject, 6u, (__int64)v32);
           }
         }
         *((_DWORD *)DeviceExtension + 70) = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
@@ -257,14 +257,14 @@ LABEL_33:
     ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
     KeLeaveCriticalRegion();
 LABEL_71:
-    v14 = (int *)&Context->IoStatus.0;
+    p_IoStatus = &Context->IoStatus;
     if ( Status == 259 )
     {
       return Status;
     }
 LABEL_72:
     PoStartNextPowerIrp(Context);
-    *v14 = Status;
+    p_IoStatus->Status = Status;
     IofCompleteRequest(Context, 0);
     IoReleaseRemoveLockEx(RemoveLock, Context, 0x20u);
     if ( v27 )
@@ -275,7 +275,7 @@ LABEL_72:
   }
   Feature_KsrDisplay__private_ReportDeviceUsage();
   v9 = DpiKsrStopAdapter(DeviceObject, Context);
-  if ( v9 == -1073741637 )
+  if ( v9 == STATUS_NOT_SUPPORTED )
   {
     v7 = 0;
     goto LABEL_4;

@@ -101,7 +101,7 @@ LABEL_3:
   *((_QWORD *)a1 + 52) = DxgkSetAllocationPriority;
   *((_QWORD *)a1 + 53) = DxgkSetContextInProcessSchedulingPriority;
   *((_QWORD *)a1 + 54) = DxgkSetContextSchedulingPriority;
-  *((_QWORD *)a1 + 55) = &DxgkSetProcessSchedulingPriorityClass;
+  *((_QWORD *)a1 + 55) = DxgkSetProcessSchedulingPriorityClass;
   *((_QWORD *)a1 + 56) = W32kStub_GreSfmOpenTokenEvent;
   *((_QWORD *)a1 + 57) = W32kStub_GreSfmOpenTokenEvent;
   *((_QWORD *)a1 + 58) = DxgkSignalSynchronizationObjectFromCpu;
@@ -121,7 +121,7 @@ LABEL_3:
   *((_QWORD *)a1 + 72) = DxgkQueryClockCalibration;
   *((_QWORD *)a1 + 73) = DxgkEnumAdapters3Impl;
   *((_QWORD *)a1 + 74) = DxgkWslProcessCleanup;
-  *((_QWORD *)a1 + 75) = &DxgkOpenResourceFromNtHandleInternal;
+  *((_QWORD *)a1 + 75) = DxgkOpenResourceFromNtHandleInternal;
   *((_QWORD *)a1 + 76) = W32kStub_GreSfmOpenTokenEvent;
   if ( (_WORD)v4 == 3 )
   {

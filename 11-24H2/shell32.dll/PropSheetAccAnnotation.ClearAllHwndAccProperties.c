@@ -72,6 +72,6 @@ void __fastcall PropSheetAccAnnotation::ClearAllHwndAccProperties(PropSheetAccAn
       }
       v2 = v8;
     }
-    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this);
+    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this);
   }
 }

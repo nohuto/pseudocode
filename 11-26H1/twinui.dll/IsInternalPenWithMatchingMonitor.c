@@ -10,7 +10,7 @@
 
 bool __fastcall IsInternalPenWithMatchingMonitor(HANDLE device)
 {
-  char v2; // bl
+  bool v2; // bl
   POINTER_DEVICE_INFO pointerDevice; // [rsp+28h] [rbp-E0h] BYREF
   RECT pointerDeviceRect; // [rsp+468h] [rbp+360h] BYREF
   tagMONITORINFO mi; // [rsp+478h] [rbp+370h] BYREF

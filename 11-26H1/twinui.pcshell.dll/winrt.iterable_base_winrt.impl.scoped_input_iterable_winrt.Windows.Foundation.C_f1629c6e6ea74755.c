@@ -20,7 +20,7 @@ __int64 __fastcall winrt::iterable_base<winrt::impl::scoped_input_iterable<winrt
   unsigned int v7; // r8d
   __int64 v8; // r14
   __int64 v9; // r15
-  __int64 v11; // [rsp+50h] [rbp+8h] BYREF
+  struct IUnknown v11; // [rsp+50h] [rbp+8h] BYREF
   __int64 v12; // [rsp+58h] [rbp+10h] BYREF
 
   v2 = *(_DWORD *)(a2 + 8);

@@ -18,7 +18,13 @@
  *     MiUnlockWorkingSetShared
  */
 
-__int64 __fastcall MiCheckCommitReleaseFromVad(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5, _QWORD *a6)
+__int64 __fastcall MiCheckCommitReleaseFromVad(
+        __int64 a1,
+        struct _EPROCESS *a2,
+        __int64 a3,
+        __int64 a4,
+        int a5,
+        _QWORD *a6)
 {
   unsigned __int64 v6; // r10
   __int64 v7; // rsi
@@ -36,7 +42,7 @@ __int64 __fastcall MiCheckCommitReleaseFromVad(__int64 a1, __int64 a2, __int64 a
   __int64 v21; // rax
   __int64 v22; // rdx
   __int64 v23; // rax
-  __int64 v24; // r9
+  _RTL_BALANCED_NODE *v24; // r9
   __int64 v25; // rax
   bool v26; // zf
   unsigned __int64 v27; // rdx
@@ -54,7 +60,7 @@ __int64 __fastcall MiCheckCommitReleaseFromVad(__int64 a1, __int64 a2, __int64 a
   v12 = 8 * ((*(unsigned int *)(a4 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a4 + 33) << 32)) & 0xFFFFFFFFFLL)
       - 0x98000000000LL;
   v32 = v12;
-  v13 = MiLockWorkingSetShared(a3);
+  v13 = MiLockWorkingSetShared((_KPROCESS *)a3);
   for ( i = v13; v11 <= v12; v13 = i )
   {
     NextPageTable = MiGetNextPageTable(v11, v12, v13, 0, &v29);
@@ -97,7 +103,7 @@ __int64 __fastcall MiCheckCommitReleaseFromVad(__int64 a1, __int64 a2, __int64 a
           {
             goto LABEL_49;
           }
-          if ( *(_QWORD *)(a2 + 640) && MiLocateCloneAddress(a2, *(_QWORD *)(v22 + 8) | 0x8000000000000000uLL) )
+          if ( a2->CloneRoot.Root && MiLocateCloneAddress((__int64)a2, *(_QWORD *)(v22 + 8) | 0x8000000000000000uLL) )
           {
             goto LABEL_49;
           }
@@ -121,7 +127,7 @@ LABEL_48:
           {
             goto LABEL_49;
           }
-          if ( *(_QWORD *)(a2 + 640) != v24 )
+          if ( a2->CloneRoot.Root != v24 )
           {
             if ( qword_140E2DE00 )
             {
@@ -134,7 +140,7 @@ LABEL_48:
                 v20 &= ~qword_140E2DE00;
               }
             }
-            if ( MiLocateCloneAddress(a2, (__int64)v20 >> 16) )
+            if ( MiLocateCloneAddress((__int64)a2, (__int64)v20 >> 16) )
             {
               goto LABEL_49;
             }

@@ -121,7 +121,7 @@ __int64 __fastcall lambda_57ccf274084369bdcaf7e64bf986fb01_::operator()(__int64 
     v19 = 0LL;
     v10 = *(_QWORD *)(a1 + 72);
     v11 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, unsigned __int64, GUID *, struct IDCompThumbnail **))(*(_QWORD *)v10 + 128LL);
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v19);
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)&v19);
     v20 = __PAIR64__(*(_DWORD *)(a1 + 44) - *(_DWORD *)(a1 + 36), *(_DWORD *)(a1 + 40) - *(_DWORD *)(a1 + 32));
     v12 = v11(v10, *(_QWORD *)(a1 + 64), *(_QWORD *)(a1 + 48), v20, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &v19);
     v8 = v12;

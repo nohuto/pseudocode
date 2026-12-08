@@ -132,7 +132,7 @@ __int64 __fastcall GamingPosturePositioner::OnShowWindowPolicy(
       std::string::_Tidy_deallocate((__int64)&v34);
       return 0LL;
     }
-    GamingPosturePositioner::GetRootSwitchableView(v19, (__int64 *)&v29, (__int64)v27);
+    GamingPosturePositioner::GetRootSwitchableView(v19, (__int64 *)&v29, v27);
     v21 = (struct IUnknown *)*((_QWORD *)this + 26);
     if ( v21 && (unsigned int)SHIsSameObject(v29, v21) )
     {

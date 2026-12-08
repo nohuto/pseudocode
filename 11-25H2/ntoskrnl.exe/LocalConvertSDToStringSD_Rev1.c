@@ -25,7 +25,7 @@ ULONG __fastcall LocalConvertSDToStringSD_Rev1(
         wchar_t **a6,
         unsigned int *a7)
 {
-  int StringForSid; // r13d
+  ULONG StringForSid; // r13d
   unsigned int v9; // edi
   void *v10; // rsi
   void *v11; // r15
@@ -243,16 +243,7 @@ LABEL_83:
       v40 = v59;
       if ( (_BYTE)v59 )
       {
-        StringForSid = LocalConvertAclToString(
-                         (__int64)v12,
-                         v59,
-                         0,
-                         (void **)&v55,
-                         (unsigned int *)&Size,
-                         0LL,
-                         0LL,
-                         0,
-                         1);
+        StringForSid = LocalConvertAclToString((PACL)v12, v59, 0, (void **)&v55, (unsigned int *)&Size, 0LL, 0LL, 0, 1);
         if ( StringForSid )
         {
           goto LABEL_29;
@@ -263,7 +254,7 @@ LABEL_83:
       if ( DaclPresent )
       {
         StringForSid = LocalConvertAclToString(
-                         (__int64)Dacl,
+                         Dacl,
                          DaclPresent,
                          1,
                          (void **)&Src,

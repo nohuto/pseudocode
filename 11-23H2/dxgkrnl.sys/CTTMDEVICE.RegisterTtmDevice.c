@@ -54,7 +54,7 @@ __int64 __fastcall CTTMDEVICE::RegisterTtmDevice(CTTMDEVICE *this, struct DXGSES
     v12[0] = CTTMDEVICE::CloseCallback;
     *((_DWORD *)this + 2 * (unsigned int)v6 + 158) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL;
     v7 = *((unsigned int *)this + 21);
-    v12[2] = &CTTMDEVICE::SetDisplayStateCallback;
+    v12[2] = CTTMDEVICE::SetDisplayStateCallback;
     v8 = TtmNotifyDeviceArrival(1LL, (__int64)this, (__int64)v12, v7, (__int64)this + 608);
     v9 = v8;
     if ( v8 >= 0 )

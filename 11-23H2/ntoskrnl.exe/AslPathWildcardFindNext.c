@@ -31,7 +31,7 @@ __int64 __fastcall AslPathWildcardFindNext(wchar_t *a1, __int64 a2, unsigned __i
   unsigned __int64 v13; // rcx
   int v14; // ebx
   unsigned __int64 v15; // r8
-  __int64 v16; // rax
+  unsigned __int64 v16; // rax
   unsigned __int64 v17; // rcx
   _QWORD *v18; // rdx
   NTSTATUS v19; // eax
@@ -57,7 +57,7 @@ __int64 __fastcall AslPathWildcardFindNext(wchar_t *a1, __int64 a2, unsigned __i
   unsigned __int64 v39; // r13
   unsigned __int64 v40; // rdx
   unsigned __int64 v41; // rcx
-  __int64 v42; // rsi
+  unsigned __int64 v42; // rsi
   unsigned __int64 v43; // rax
   unsigned __int64 v44; // rcx
   unsigned __int64 v45; // rsi
@@ -80,7 +80,7 @@ __int64 __fastcall AslPathWildcardFindNext(wchar_t *a1, __int64 a2, unsigned __i
   __int64 v62; // rax
   char *v63; // r8
   wchar_t v64; // r9
-  char *v65; // rax
+  wchar_t *v65; // rax
   PIO_STATUS_BLOCK IoStatusBlock; // [rsp+28h] [rbp-59h]
   UNICODE_STRING DestinationString; // [rsp+68h] [rbp-19h] BYREF
   struct _IO_STATUS_BLOCK v68; // [rsp+78h] [rbp-9h] BYREF
@@ -365,14 +365,14 @@ LABEL_53:
               }
               while ( v61 );
             }
-            v65 = (char *)(v60 - 1);
+            v65 = v60 - 1;
             if ( v61 )
             {
-              v65 = (char *)v60;
+              v65 = v60;
             }
             v56 = -v61;
             v6 = v56 == 0 ? 0x80000005 : 0;
-            *(_WORD *)v65 = 0;
+            *v65 = 0;
           }
           if ( v6 < 0 )
           {

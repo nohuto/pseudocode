@@ -34,7 +34,7 @@ __int64 __fastcall GetLockoutUserInfoFromAuthInfoActual(
   unsigned __int16 **v18; // rsi
   unsigned __int16 *v19; // r14
   __int64 v20; // r9
-  CMachine *v21; // rax
+  WPP_TRACE_CONTROL_BLOCK *v21; // rax
   unsigned __int16 v22; // dx
   int v24; // [rsp+20h] [rbp-10h]
 
@@ -54,15 +54,11 @@ __int64 __fastcall GetLockoutUserInfoFromAuthInfoActual(
   v16 = ParseUserInfo(a4, cbAuthBuffer, &a8, &a11, (unsigned __int16 **)&lpAccountName);
   if ( v16 )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x24u,
-        (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
-        v16);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x24u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v16);
     }
     goto LABEL_7;
   }
@@ -78,9 +74,9 @@ __int64 __fastcall GetLockoutUserInfoFromAuthInfoActual(
       if ( ConnectedAccountUserInfo )
       {
         v21 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_15;
         }
@@ -94,19 +90,15 @@ __int64 __fastcall GetLockoutUserInfoFromAuthInfoActual(
       if ( ConnectedAccountUserInfo )
       {
         v21 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_15;
         }
         v22 = 37;
 LABEL_14:
-        WPP_SF_d(
-          *((_QWORD *)v21 + 2),
-          v22,
-          (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
-          ConnectedAccountUserInfo);
+        WPP_SF_d(v21->Logger, v22, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, ConnectedAccountUserInfo);
 LABEL_15:
         CAutoPtr<void *,&void HandleClose(void *)>::Free(&hExistingToken);
         goto LABEL_18;

@@ -267,7 +267,7 @@ LABEL_31:
               wil::details::in1diag3::Log_CaughtException(
                 retaddr,
                 (void *)0x84,
-                (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\powerreference.cpp",
+                (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\powerreference.cpp",
                 v50);
               v47 = v62;
               v52 = (std::_Ref_count_base *)*((_QWORD *)&v59 + 1);
@@ -441,7 +441,7 @@ LABEL_30:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x96,
-      (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\powerreference.cpp",
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\powerreference.cpp",
       v27);
     return v61;
   }

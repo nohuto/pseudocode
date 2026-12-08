@@ -440,16 +440,16 @@ LABEL_34:
           }
           CDefView::_DestroyView(this, 0);
           IUnknown_SetSite(*((IUnknown **)this + 82), 0LL);
-          SafeRelease<IViewSettings>((__int64 *)this + 82);
+          SafeRelease<IViewSettings>((IUnknown *)this + 82);
           IUnknown_SetSite(*((IUnknown **)this + 183), 0LL);
-          SafeRelease<IViewSettings>((__int64 *)this + 183);
+          SafeRelease<IViewSettings>((IUnknown *)this + 183);
           if ( (*((_BYTE *)this + 888) & 8) != 0 )
           {
             ChangeClipboardChain(hWndRemove, *((HWND *)this + 115));
             *((_DWORD *)this + 222) &= ~8u;
             *((_QWORD *)this + 115) = 0LL;
           }
-          SafeRelease<IViewSettings>((__int64 *)this + 100);
+          SafeRelease<IViewSettings>((IUnknown *)this + 100);
           CDefView::SetAutomationObject((CDefView *)((char *)this + 24), 0LL);
           goto LABEL_28;
         }

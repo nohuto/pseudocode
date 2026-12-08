@@ -34,7 +34,7 @@ NDIS_STATUS __fastcall IppInsertExtensionHeaders(
   *a10 = 294;
   if ( a3 && *(_DWORD *)(a4 + 16) )
   {
-    IppTruncateTrailer(*(_QWORD *)(a5 + 8), (__int64)NetBuffer, a4);
+    IppTruncateTrailer(*(_QWORD *)(a5 + 8), NetBuffer, a4);
   }
   v13 = 0LL;
   while ( 1 )

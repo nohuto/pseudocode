@@ -30,7 +30,7 @@ __int64 __fastcall RIMAddNonPnpDeviceOfType(char *a1, unsigned int *a2, unsigned
   struct RawInputManagerObject *v12; // r14
   __int64 v13; // rdx
   __int64 v14; // rdx
-  UNICODE_STRING *p_DestinationString; // r15
+  const UNICODE_STRING *p_DestinationString; // r15
   unsigned __int64 ULong64FromUser; // rax
   ULONG64 v17; // rdx
   char v18; // r15
@@ -150,7 +150,7 @@ __int64 __fastcall RIMAddNonPnpDeviceOfType(char *a1, unsigned int *a2, unsigned
       }
       else
       {
-        p_DestinationString = (UNICODE_STRING *)a2;
+        p_DestinationString = (const UNICODE_STRING *)a2;
       }
       if ( v11 >= 0 )
       {
@@ -164,7 +164,7 @@ __int64 __fastcall RIMAddNonPnpDeviceOfType(char *a1, unsigned int *a2, unsigned
           {
             if ( a4 )
             {
-              RtlWriteULong64ToUser(a5, *((_QWORD *)v28 + 2));
+              RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a5, *((_QWORD *)v28 + 2));
             }
             else
             {

@@ -18,7 +18,7 @@ wint_t __cdecl fputwc_nolock(wchar_t Ch, FILE *File)
     File->_cnt -= 2;
     if ( v3 )
     {
-      return flswbuf(Ch, (__int64)File);
+      return flswbuf(Ch, File);
     }
     else
     {

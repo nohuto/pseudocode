@@ -22,7 +22,7 @@
 
 __int64 __fastcall IopAllocateAndPopulateWriteIrp(__int64 a1, IRP **a2)
 {
-  __int64 v3; // rcx
+  struct _FILE_OBJECT *v3; // rcx
   _SLIST_ENTRY *Irp; // rax
   __int64 v5; // rdx
   __int64 v6; // r8
@@ -51,8 +51,8 @@ __int64 __fastcall IopAllocateAndPopulateWriteIrp(__int64 a1, IRP **a2)
 
   if ( !*(_QWORD *)(a1 + 96) )
   {
-    v3 = *(_QWORD *)(a1 + 16);
-    if ( (*(_DWORD *)(v3 + 80) & 2) == 0 || *(int *)(a1 + 112) >= 0 )
+    v3 = *(struct _FILE_OBJECT **)(a1 + 16);
+    if ( (v3->Flags & 2) == 0 || *(int *)(a1 + 112) >= 0 )
     {
       IopResetEvent(v3);
     }
@@ -148,7 +148,7 @@ LABEL_6:
     {
       goto LABEL_35;
     }
-    Mdl = (struct _MDL *)IopAllocateMdl(*(_QWORD *)(a1 + 64), v20, 0, v7, (__int64)v8, 0);
+    Mdl = (struct _MDL *)IopAllocateMdl(*(_QWORD *)(a1 + 64), v20, 0, v7, v8, 0);
     if ( Mdl )
     {
       if ( *(_QWORD *)(a1 + 128) )

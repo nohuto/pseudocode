@@ -12,15 +12,15 @@
 
 void __fastcall CSceneComponent::AddDirtySceneObject(CSceneComponent *this, struct CSceneObject *a2)
 {
-  __int64 v3; // rax
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  ULONGLONG Ptr; // rax
+  _EVENT_DATA_DESCRIPTOR v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = **((_QWORD **)this + 9);
-  v4 = v3;
-  while ( !*(_BYTE *)(v3 + 25) )
+  Ptr = **((_QWORD **)this + 9);
+  v4.Ptr = Ptr;
+  while ( !*(_BYTE *)(Ptr + 25) )
   {
-    CSceneWorld::AddDirtySceneObject(*(CSceneWorld **)(*(_QWORD *)(v3 + 32) + 128LL), a2);
+    CSceneWorld::AddDirtySceneObject(*(CSceneWorld **)(*(_QWORD *)(Ptr + 32) + 128LL), a2);
     std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v4);
-    v3 = v4;
+    Ptr = v4.Ptr;
   }
 }

@@ -71,7 +71,7 @@ __int64 __fastcall CRenderingTechnique::ExecuteBlur(
   char *v47; // [rsp+78h] [rbp-90h] BYREF
   int v48; // [rsp+80h] [rbp-88h] BYREF
   CDrawListBitmap *v49; // [rsp+88h] [rbp-80h] BYREF
-  char *v50; // [rsp+90h] [rbp-78h] BYREF
+  CRenderingTechnique *v50; // [rsp+90h] [rbp-78h] BYREF
   struct D2D_RECT_F v51; // [rsp+98h] [rbp-70h] BYREF
   float v52[9]; // [rsp+B0h] [rbp-58h] BYREF
   float v53[9]; // [rsp+D4h] [rbp-34h] BYREF
@@ -80,7 +80,7 @@ __int64 __fastcall CRenderingTechnique::ExecuteBlur(
 
   v6 = 0;
   v49 = a3;
-  v50 = (char *)this;
+  v50 = this;
   BackdropVisualImage = 0LL;
   if ( *((_BYTE *)a3 + 105) && !*((_BYTE *)a3 + 107) )
   {
@@ -129,7 +129,7 @@ __int64 __fastcall CRenderingTechnique::ExecuteBlur(
           && (CDrawListBitmap::GetSize(a6, &v47), a5->height == (float)SHIDWORD(v47)) )
         {
           v23 = (void **)DwmDbg::DbgString::DbgString((char **)v44.m[1], word_1802F709A);
-          v24 = (void **)DwmDbg::DbgString::DbgString(&v50, "BVI-UsingCachedBlur");
+          v24 = (void **)DwmDbg::DbgString::DbgString((char **)&v50, "BVI-UsingCachedBlur");
           CBackdropVisualImage::LogEtwEvent((__int64)BackdropVisualImage, v24, v23);
           goto LABEL_31;
         }

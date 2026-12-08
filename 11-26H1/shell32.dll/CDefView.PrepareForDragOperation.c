@@ -32,7 +32,7 @@ __int64 __fastcall CDefView::PrepareForDragOperation(CDefView *this, unsigned in
   char v8; // si
   int Items; // eax
   unsigned int v10; // ebx
-  int v11; // esi
+  unsigned int v11; // esi
   struct IDataObject *v12; // rcx
   __int64 v13; // rdx
   __int64 v14; // rcx
@@ -67,7 +67,7 @@ __int64 __fastcall CDefView::PrepareForDragOperation(CDefView *this, unsigned in
   }
   *((_DWORD *)this + 106) |= 1u;
   v24 = 0LL;
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)&v24);
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)&v24);
   Items = CDefView::_GetItems((CDefView *)v6, 1, 1, &GUID_0000010e_0000_0000_c000_000000000046, (void **)&v24);
   v10 = Items;
   if ( Items >= 0 )

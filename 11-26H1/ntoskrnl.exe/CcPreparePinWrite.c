@@ -42,7 +42,7 @@ BOOLEAN __stdcall CcPreparePinWrite(
   p_BcbVoid = &BcbVoid;
   if ( (Flags & 0x20) != 0 )
   {
-    CcMapDataForOverwrite((__int64)FileObject, (__int64 *)FileOffset, Length, Bcb, (__int64 *)Buffer);
+    CcMapDataForOverwrite(FileObject, (__int64 *)FileOffset, Length, Bcb, (__int64 *)Buffer);
     return 1;
   }
   else
@@ -66,7 +66,7 @@ BOOLEAN __stdcall CcPreparePinWrite(
         v21 = ++p_BcbVoid;
       }
       if ( !(unsigned __int8)CcPinFileData(
-                               (__int64)FileObject,
+                               FileObject,
                                &v18,
                                v8,
                                0LL,

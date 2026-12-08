@@ -212,7 +212,7 @@ LABEL_39:
             CcPrepareMdlWrite(FileObject, &FileOffseta, v6, v47, v40);
             v33 = 1;
             IoSetTopLevelIrp(0LL);
-            NtfsUpdateFileTimestampsForModification((__int64)FileObject, FsContext[23].QuadPart, (__int64)FsContext2);
+            NtfsUpdateFileTimestampsForModification(FileObject, FsContext[23].QuadPart, (__int64)FsContext2);
             v40->Information = (unsigned int)v6;
             if ( v34 )
             {

@@ -13,5 +13,5 @@ void __fastcall CDragDropHelper::~CDragDropHelper(CDragDropHelper *this)
   *((_QWORD *)this + 1) = &CDragDropHelper::`vftable'{for `IDropTargetHelper2'};
   *((_QWORD *)this + 2) = &CDragDropHelper::`vftable'{for `IInitializeWithWindow'};
   CDragDropHelper::_FreeDragData(this);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
 }

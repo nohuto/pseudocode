@@ -137,10 +137,10 @@ LABEL_35:
            &v30) >= 0 )
     {
       CAppViewManager::_s_QueueCallback(v30, (struct CMarshaledInterface *)(v12 + 24), v13);
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x1Fu,
           &WPP_29b7c553b8593986cdf6175cf369b117_Traceguids,
           *(_DWORD *)(v12 + 40));

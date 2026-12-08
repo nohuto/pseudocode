@@ -18,7 +18,7 @@ void __fastcall VfFilterAttach(PDEVICE_OBJECT TargetDevice, int a2)
 {
   int v4; // ebx
   int v5; // ebx
-  PDEVICE_OBJECT AttachedDevice; // rax
+  struct _DEVICE_OBJECT *AttachedDevice; // rax
   PDEVICE_OBJECT v7; // rbx
   _IO_REMOVE_LOCK *DeviceExtension; // rdi
   PDEVICE_OBJECT v9; // rax
@@ -39,7 +39,7 @@ void __fastcall VfFilterAttach(PDEVICE_OBJECT TargetDevice, int a2)
     if ( !v4 || (v5 = v4 - 1) == 0 || (unsigned int)(v5 - 2) <= 1 )
     {
       AttachedDevice = IoGetAttachedDevice(TargetDevice);
-      if ( !ViFilterIsDeviceExcluded((__int64)AttachedDevice)
+      if ( !ViFilterIsDeviceExcluded(AttachedDevice)
         && IoCreateDevice(
              VfFilterDriverObject,
              0x68u,

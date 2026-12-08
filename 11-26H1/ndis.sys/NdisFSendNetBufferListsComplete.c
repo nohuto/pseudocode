@@ -538,7 +538,7 @@ LABEL_37:
       v54 = Size;
     }
     if ( KeExpandKernelStackAndCalloutEx(
-           ndisDataPathExpandStackCallback<1,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
+           (PEXPAND_STACK_CALLOUT)ndisDataPathExpandStackCallback<1,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
            &LowLimit,
            v54,
            0,

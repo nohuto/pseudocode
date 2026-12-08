@@ -19,19 +19,19 @@ __int64 __fastcall ContentManagement::ContentManagementService::SetWasAppUnpinne
   int LocalTilePropertiesForApp; // ebx
   int v8; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  struct WindowsInternal::Shell::CDSProperties::ICDSLocalTileProperties *v11; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER v11; // [rsp+30h] [rbp+8h] BYREF
 
-  v11 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v11);
+  v11.Reserved.Reserved1 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
   LocalTilePropertiesForApp = ContentManagement::ContentManagementService::GetLocalTilePropertiesForApp(
                                 (ContentManagement::ContentManagementService *)((char *)this - 96),
                                 a2,
-                                &v11);
+                                (struct WindowsInternal::Shell::CDSProperties::ICDSLocalTileProperties **)&v11);
   if ( LocalTilePropertiesForApp >= 0 )
   {
     LOBYTE(v6) = a3;
-    v8 = (*(__int64 (__fastcall **)(struct WindowsInternal::Shell::CDSProperties::ICDSLocalTileProperties *, __int64))(*(_QWORD *)v11 + 88LL))(
-           v11,
+    v8 = (*(__int64 (__fastcall **)(PVOID, __int64))(*(_QWORD *)v11.Reserved.Reserved1 + 88LL))(
+           v11.Reserved.Reserved1,
            v6);
     LocalTilePropertiesForApp = v8;
     if ( v8 >= 0 )
@@ -47,6 +47,6 @@ __int64 __fastcall ContentManagement::ContentManagementService::SetWasAppUnpinne
         (const char *)(unsigned int)v8);
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v11);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
   return (unsigned int)LocalTilePropertiesForApp;
 }

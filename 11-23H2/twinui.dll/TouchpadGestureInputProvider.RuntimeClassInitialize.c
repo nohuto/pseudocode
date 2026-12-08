@@ -40,7 +40,7 @@ __int64 __fastcall TouchpadGestureInputProvider::RuntimeClassInitialize(
   v11.cbSize = 80;
   memset_0(&v11.style, 0, 0x4CuLL);
   v11.lpfnWndProc = (WNDPROC)CWRLImpWndProc<TouchpadGestureInputProvider>::s_WndProcBase;
-  v11.hInstance = &_ImageBase;
+  v11.hInstance = (HINSTANCE)&_ImageBase;
   v11.lpszClassName = L"ShellTouchpadGestureProviderWindow";
   v11.cbWndExtra = 8;
   RegisterClassExW(&v11);
@@ -55,7 +55,7 @@ __int64 __fastcall TouchpadGestureInputProvider::RuntimeClassInitialize(
           0,
           HWND_MESSAGE,
           0LL,
-          &_ImageBase,
+          (HINSTANCE)&_ImageBase,
           this) )
   {
     return wil::details::in1diag3::Return_GetLastError(

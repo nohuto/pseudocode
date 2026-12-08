@@ -28,30 +28,27 @@ __int64 __fastcall CDecodeBitmap::CopyRegion(
   __int64 (__fastcall ***v12)(_QWORD, GUID *, __int64 *); // rbx
   int v13; // eax
   __int64 v14; // rbx
-  int v15; // r8d
+  ULONG v15; // r8d
   __int64 v16; // rcx
   unsigned int v17; // edx
   FastRegion::Internal::CRgnData *v18; // rcx
   __int64 v20; // [rsp+58h] [rbp-9h] BYREF
   void *v21; // [rsp+60h] [rbp-1h] BYREF
-  unsigned int v22; // [rsp+68h] [rbp+7h] BYREF
-  int v23; // [rsp+6Ch] [rbp+Bh]
-  int v24; // [rsp+70h] [rbp+Fh]
-  int v25; // [rsp+74h] [rbp+13h]
-  char v26[8]; // [rsp+78h] [rbp+17h] BYREF
-  unsigned __int64 v27; // [rsp+80h] [rbp+1Fh]
-  int *v28; // [rsp+88h] [rbp+27h]
-  __int64 v29; // [rsp+90h] [rbp+2Fh]
-  int v30; // [rsp+98h] [rbp+37h]
+  _EVENT_DATA_DESCRIPTOR v22; // [rsp+68h] [rbp+7h] BYREF
+  char v23[8]; // [rsp+78h] [rbp+17h] BYREF
+  unsigned __int64 v24; // [rsp+80h] [rbp+1Fh]
+  _DWORD *v25; // [rsp+88h] [rbp+27h]
+  __int64 v26; // [rsp+90h] [rbp+2Fh]
+  int v27; // [rsp+98h] [rbp+37h]
   wil::details::in1diag3 *retaddr; // [rsp+C0h] [rbp+5Fh]
-  __int64 v32; // [rsp+D8h] [rbp+77h] BYREF
+  __int64 v29; // [rsp+D8h] [rbp+77h] BYREF
 
   lpVtbl = a3->lpVtbl;
-  v32 = 0LL;
+  v29 = 0LL;
   v8 = ((__int64 (__fastcall *)(struct ID3D11Texture2D *, GUID *, __int64 *))lpVtbl->QueryInterface)(
          a3,
          &GUID_dc8e63f3_d12b_4952_b47b_5e45026a862d,
-         &v32);
+         &v29);
   v9 = v8;
   if ( v8 < 0 )
   {
@@ -60,11 +57,11 @@ __int64 __fastcall CDecodeBitmap::CopyRegion(
       123LL,
       (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\bitmaps\\decodebitmap.cpp",
       (const char *)(unsigned int)v8);
-    if ( !v32 )
+    if ( !v29 )
     {
       return v9;
     }
-    v10 = *(void (**)(void))(*(_QWORD *)v32 + 16LL);
+    v10 = *(void (**)(void))(*(_QWORD *)v29 + 16LL);
 LABEL_4:
     v10();
     return v9;
@@ -81,7 +78,7 @@ LABEL_4:
       (const char *)(unsigned int)v11);
 LABEL_20:
     wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v21);
-    wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v32);
+    wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v29);
     return v9;
   }
   v20 = 0LL;
@@ -103,11 +100,11 @@ LABEL_20:
     {
       (*(void (__fastcall **)(void *))(*(_QWORD *)v21 + 16LL))(v21);
     }
-    if ( !v32 )
+    if ( !v29 )
     {
       return v9;
     }
-    v10 = *(void (**)(void))(*(_QWORD *)v32 + 16LL);
+    v10 = *(void (**)(void))(*(_QWORD *)v29 + 16LL);
     goto LABEL_4;
   }
   v14 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(__int64, const struct _GUID *, void **)))(*this[15])[5])(this[15]);
@@ -122,22 +119,22 @@ LABEL_20:
     wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v20);
     goto LABEL_20;
   }
-  FastRegion::CRegion::BeginIterator(a2, (__int64)v26);
-  while ( (unsigned __int64)v28 < v27 )
+  FastRegion::CRegion::BeginIterator(a2, (__int64)v23);
+  while ( (unsigned __int64)v25 < v24 )
   {
-    v15 = v28[2];
-    v16 = 2 * v30;
-    v23 = *v28;
-    v25 = v15;
-    v17 = *(_DWORD *)(v29 + 4 * v16);
-    v24 = *(_DWORD *)(v29 + 4 * v16 + 4);
-    v22 = v17;
-    CD3DDevice::CopySubresourceRegion(v14, v32, a4, (int *)&v22, v20, 0, v17, v23, 0);
-    FastRegion::Internal::CRgnData::StepIterator(v18, (struct FastRegion::CRegion::Iterator *)v26);
+    v15 = v25[2];
+    v16 = 2 * v27;
+    HIDWORD(v22.Ptr) = *v25;
+    v22.Reserved = v15;
+    v17 = *(_DWORD *)(v26 + 4 * v16);
+    v22.Size = *(_DWORD *)(v26 + 4 * v16 + 4);
+    LODWORD(v22.Ptr) = v17;
+    CD3DDevice::CopySubresourceRegion(v14, v29, a4, &v22, v20, 0, v17, SHIDWORD(v22.Ptr), 0);
+    FastRegion::Internal::CRgnData::StepIterator(v18, (struct FastRegion::CRegion::Iterator *)v23);
   }
   CD2DBitmapCache::AddInvalidRegion((CD2DBitmapCache *)this, (const struct FastRegion::Internal::CRgnData **)a2);
   wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v20);
   wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v21);
-  wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v32);
+  wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v29);
   return 0LL;
 }

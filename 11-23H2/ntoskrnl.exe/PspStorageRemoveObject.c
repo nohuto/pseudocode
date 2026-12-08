@@ -54,7 +54,7 @@ __int64 __fastcall PspStorageRemoveObject(__int64 a1, unsigned int a2, char a3, 
     v13 = (volatile signed __int64 *)(v12 + 16 * v11);
     if ( (_InterlockedExchangeAdd64(v13, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v12 + 16 * v11));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v12 + 16 * v11));
     }
     KeAbPostRelease((ULONG_PTR)v13);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

@@ -60,8 +60,8 @@ __int64 NtfsTryOpenFcb(__int64 a1, __int64 a2, char a3, __int64 *a4, ...)
   int v37; // [rsp+84h] [rbp-44h]
   __int64 v38; // [rsp+88h] [rbp-40h]
   __int64 v40; // [rsp+F0h] [rbp+28h] BYREF
-  va_list va; // [rsp+F0h] [rbp+28h]
   va_list va1; // [rsp+F8h] [rbp+30h] BYREF
+  va_list va; // [rsp+F0h] [rbp+28h]
 
   va_start(va1, a4);
   va_start(va, a4);

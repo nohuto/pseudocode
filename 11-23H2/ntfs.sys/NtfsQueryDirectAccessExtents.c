@@ -52,15 +52,8 @@ __int64 __fastcall NtfsQueryDirectAccessExtents(__int64 a1, _IRP *a2)
   *(_DWORD *)(a1 + 12) |= 1u;
   *(_DWORD *)(a1 + 16) |= 0x20000000u;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  v6 = NtfsDecodeFileObject(
-         a1,
-         (__int64)CurrentStackLocation->FileObject,
-         (__int64)&v23,
-         v26,
-         (__int64)&v24,
-         (__int64)v25,
-         0);
-  v7 = NtfsEffectiveMode((__int64)a2);
+  v6 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)&v23, v26, (__int64)&v24, (__int64)v25, 0);
+  v7 = NtfsEffectiveMode(a2);
   if ( v7 )
   {
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
@@ -179,7 +172,7 @@ LABEL_59:
     Length = CurrentStackLocation->Parameters.Read.Length;
     if ( CurrentStackLocation->Parameters.Create.Options >= 0x18 && Length >= 8 )
     {
-      v19 = NtfsMapUserBuffer((__int64)a2, 16);
+      v19 = NtfsMapUserBuffer(a2, 16);
       v21 = 1;
       Parameters = CurrentStackLocation->Parameters.CreatePipe.Parameters;
       v27 = *(_OWORD *)&Parameters->NamedPipeType;

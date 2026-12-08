@@ -46,7 +46,7 @@
 
 __int64 __fastcall MiRemoveLockedPageChargeAndDecRef(__int64 a1)
 {
-  ULONG_PTR v1; // rbx
+  __int64 v1; // rbx
   __int16 v2; // di
   int v3; // edx
   int v4; // ecx
@@ -313,7 +313,7 @@ LABEL_34:
     KeBugCheckEx(
       0x4Eu,
       7uLL,
-      0xAAAAAAAAAAAAAAABuLL * ((__int64)(v1 + 0x220000000000LL) >> 4),
+      0xAAAAAAAAAAAAAAABuLL * ((v1 + 0x220000000000LL) >> 4),
       *(_QWORD *)(v1 + 24) & 0x3FFFFFFFFFFFFFFFLL,
       0LL);
   }
@@ -331,12 +331,12 @@ LABEL_34:
     {
       MiReleasePageFileInfo(v29, v41, 1);
     }
-    MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(v1 + 0x220000000000LL) >> 4));
+    MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((v1 + 0x220000000000LL) >> 4), 2);
     return 1LL;
   }
   v14 = *(_QWORD *)(v1 + 16);
   v15 = v1 + 16;
-  if ( v1 + 16 >= 0xFFFFF6FB7DBED000uLL
+  if ( (unsigned __int64)(v1 + 16) >= 0xFFFFF6FB7DBED000uLL
     && v15 <= 0xFFFFF6FB7DBED7F8uLL
     && (v14 & 1) != 0
     && ((v14 & 0x42) == 0 || (v14 & 0x20) == 0) )

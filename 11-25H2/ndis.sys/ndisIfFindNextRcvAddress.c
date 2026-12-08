@@ -7,23 +7,23 @@
  *     memcmp
  */
 
-__int64 __fastcall ndisIfFindNextRcvAddress(__int64 a1, const void *a2)
+__int64 __fastcall ndisIfFindNextRcvAddress(struct _NDIS_IF_BLOCK *a1, const void *a2)
 {
-  unsigned int v2; // esi
+  unsigned int ifRcvAddressCount; // esi
   __int64 v3; // rdi
   unsigned int i; // ebx
-  __int64 v7; // r14
+  struct _NDIS_IF_RCV_ADDRESS *ifRcvAddressTable; // r14
 
-  v2 = *(_DWORD *)(a1 + 1288);
+  ifRcvAddressCount = a1->ifRcvAddressCount;
   v3 = 0LL;
-  for ( i = 0; i < v2; ++i )
+  for ( i = 0; i < ifRcvAddressCount; ++i )
   {
-    v7 = *(_QWORD *)(a1 + 1280);
-    if ( !memcmp(a2, (const void *)(v7 + 8 * (5LL * i + 1)), *(unsigned __int16 *)(v7 + 40LL * i + 4)) )
+    ifRcvAddressTable = a1->ifRcvAddressTable;
+    if ( !memcmp(a2, (char *)ifRcvAddressTable + 40 * i + 8, *((unsigned __int16 *)ifRcvAddressTable + 20 * i + 2)) )
     {
-      if ( i < v2 - 1 )
+      if ( i < ifRcvAddressCount - 1 )
       {
-        return v7 + 40LL * (i + 1);
+        return (__int64)ifRcvAddressTable + 40 * i + 40;
       }
       return v3;
     }

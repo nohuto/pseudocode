@@ -58,7 +58,7 @@ __int64 __fastcall CLauncherAndDefaultSwitchTransitionTarget::PrepareTaggingInfo
   *(_OWORD *)((char *)this + 104) = 0LL;
   *(_OWORD *)((char *)this + 120) = 0LL;
   v7 = *(__int64 (__fastcall **)(struct IAppLayoutOperationItem *, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
-  v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v31);
+  v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v31);
   v9 = v7(a2, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v8);
   v11 = v9;
   if ( v9 >= 0 )

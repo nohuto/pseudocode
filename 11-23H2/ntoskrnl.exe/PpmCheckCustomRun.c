@@ -59,7 +59,7 @@ void __fastcall PpmCheckCustomRun(int a1)
   CurrentPrcb = KeGetCurrentPrcb();
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
   _disable();
-  KiEndThreadCycleAccumulation((__int64)CurrentPrcb, CurrentThread, 0LL);
+  KiEndThreadCycleAccumulation(CurrentPrcb, CurrentThread, 0LL);
   v5 = KeGetCurrentPrcb();
   v6 = (signed __int32 *)v5->SchedulerAssist;
   if ( v6 )
@@ -74,7 +74,7 @@ void __fastcall PpmCheckCustomRun(int a1)
     while ( v12 != v11 );
     if ( (v11 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(v5);
+      KiRemoveSystemWorkPriorityKick((__int64)v5);
     }
   }
   _enable();
@@ -82,7 +82,7 @@ void __fastcall PpmCheckCustomRun(int a1)
   v7 = KeGetCurrentPrcb();
   v8 = (__int64)v7->CurrentThread;
   _disable();
-  KiStartThreadCycleAccumulation((__int64)v7, v8, 0);
+  KiStartThreadCycleAccumulation(v7, v8, 0);
   v9 = KeGetCurrentPrcb();
   v10 = (signed __int32 *)v9->SchedulerAssist;
   if ( v10 )
@@ -97,7 +97,7 @@ void __fastcall PpmCheckCustomRun(int a1)
     while ( v14 != v13 );
     if ( (v13 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(v9);
+      KiRemoveSystemWorkPriorityKick((__int64)v9);
     }
   }
   _enable();
@@ -113,7 +113,7 @@ void __fastcall PpmCheckCustomRun(int a1)
       v10[5] &= v19;
       if ( v20 )
       {
-        KiRemoveSystemWorkPriorityKick(v18);
+        KiRemoveSystemWorkPriorityKick((__int64)v18);
       }
     }
   }

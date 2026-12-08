@@ -6,20 +6,20 @@
  *     <none>
  */
 
-char __fastcall HalpCmcIsDpcTimeRunningLow(int *a1)
+char __fastcall HalpCmcIsDpcTimeRunningLow(_KDPC_WATCHDOG_INFORMATION *a1)
 {
-  int v1; // eax
-  bool v2; // r8
-  int v4; // ecx
+  ULONG DpcWatchdogLimit; // eax
+  char v2; // r8
+  ULONG DpcTimeLimit; // ecx
 
-  v1 = a1[2];
+  DpcWatchdogLimit = a1->DpcWatchdogLimit;
   v2 = 0;
-  if ( v1 )
+  if ( DpcWatchdogLimit )
   {
-    v2 = a1[3] < 50 * v1 / 0x64u;
+    v2 = a1->DpcWatchdogCount < 50 * DpcWatchdogLimit / 0x64;
   }
-  v4 = *a1;
-  if ( v4 && a1[1] < 50 * v4 / 0x64u )
+  DpcTimeLimit = a1->DpcTimeLimit;
+  if ( DpcTimeLimit && a1->DpcTimeCount < 50 * DpcTimeLimit / 0x64 )
   {
     return 1;
   }

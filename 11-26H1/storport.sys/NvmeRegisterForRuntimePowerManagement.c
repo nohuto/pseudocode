@@ -240,10 +240,10 @@ LABEL_9:
   {
     if ( !v8 )
     {
-      *((_QWORD *)v28 + 4) = &NvmeNamespaceIdleState;
+      *((_QWORD *)v28 + 4) = NvmeNamespaceIdleState;
     }
     *((_QWORD *)v28 + 2) = NvmeNamespaceActiveConditionStep1;
-    *((_QWORD *)v28 + 3) = &NvmeNamespaceIdleCondition;
+    *((_QWORD *)v28 + 3) = NvmeNamespaceIdleCondition;
     *((_QWORD *)v28 + 6) = NvmeNamespacePowerNotRequiredStep1;
     *((_QWORD *)v28 + 5) = NvmeNamespacePowerRequiredStep1;
     *((_QWORD *)v28 + 7) = NvmeAdapterPowerControl;
@@ -262,10 +262,10 @@ LABEL_9:
   {
     if ( !v8 )
     {
-      *((_QWORD *)v28 + 4) = &NvmeAdapterIdleState;
+      *((_QWORD *)v28 + 4) = NvmeAdapterIdleState;
     }
     *((_QWORD *)v28 + 2) = NvmeAdapterActiveCondition;
-    *((_QWORD *)v28 + 3) = &NvmeAdapterIdleCondition;
+    *((_QWORD *)v28 + 3) = NvmeAdapterIdleCondition;
     *((_QWORD *)v28 + 6) = NvmeAdapterPowerNotRequiredStep1;
     *((_QWORD *)v28 + 5) = NvmeAdapterPowerRequiredStep1;
     *((_QWORD *)v28 + 7) = NvmeAdapterPowerControl;

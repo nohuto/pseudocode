@@ -18,7 +18,7 @@ __int64 __fastcall ADAPTER_DISPLAY::PurgeCopyProtectionOnVidPnSource(DXGADAPTER 
   __int64 v4; // rdx
   __int64 v5; // rcx
   struct DXGPROCESS *Current; // rdi
-  DXGADAPTER **i; // rax
+  DXGADAPTER *i; // rax
   unsigned int v8; // ebx
   _BYTE v10[16]; // [rsp+50h] [rbp-18h] BYREF
 
@@ -49,7 +49,7 @@ __int64 __fastcall ADAPTER_DISPLAY::PurgeCopyProtectionOnVidPnSource(DXGADAPTER 
   }
   DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v10, (struct DXGFASTMUTEX *const)(this + 4), 0);
   DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v10);
-  for ( i = (DXGADAPTER **)this[10]; i != this + 10 && i; i = (DXGADAPTER **)*i )
+  for ( i = this[10]; i != (DXGADAPTER *)(this + 10) && i; i = *(DXGADAPTER **)i )
   {
     if ( *((_DWORD *)i + 13) == a2 )
     {

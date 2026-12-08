@@ -92,7 +92,7 @@ char __fastcall CcGetDirtyPagesHelper(__int64 a1, __int64 a2, __int64 *a3)
       ++*(_DWORD *)(v6 + 544);
       v39 = (_DWORD *)(v6 + 112);
       ++*(_DWORD *)(v6 + 112);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -173,7 +173,7 @@ char __fastcall CcGetDirtyPagesHelper(__int64 a1, __int64 a2, __int64 *a3)
     v28 = v6;
     v5 = v41;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v16 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

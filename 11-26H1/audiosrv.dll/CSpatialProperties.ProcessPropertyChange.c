@@ -112,7 +112,7 @@ void __fastcall CSpatialProperties::ProcessPropertyChange(
   __int64 v82; // [rsp+A8h] [rbp-68h] BYREF
   int v83; // [rsp+B0h] [rbp-60h] BYREF
   LPVOID pv; // [rsp+B8h] [rbp-58h] BYREF
-  _RTL_CRITICAL_SECTION *v85; // [rsp+C0h] [rbp-50h] BYREF
+  LPCRITICAL_SECTION v85; // [rsp+C0h] [rbp-50h] BYREF
   struct tWAVEFORMATEX *v86; // [rsp+C8h] [rbp-48h] BYREF
   __int128 Buf2; // [rsp+D0h] [rbp-40h] BYREF
   PROPVARIANT pvar; // [rsp+E0h] [rbp-30h] BYREF

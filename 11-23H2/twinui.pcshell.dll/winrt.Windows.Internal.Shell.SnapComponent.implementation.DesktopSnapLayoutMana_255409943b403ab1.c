@@ -20,7 +20,7 @@ winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayou
   __int64 *v3; // rdi
   __int64 *v4; // rax
   winrt::Windows::Foundation::IUnknown *v5; // rax
-  __int64 v7; // [rsp+20h] [rbp-30h] BYREF
+  RTL_SRWLOCK v7; // [rsp+20h] [rbp-30h] BYREF
   _QWORD v8[2]; // [rsp+28h] [rbp-28h] BYREF
   IID v9; // [rsp+38h] [rbp-18h] BYREF
 
@@ -43,13 +43,13 @@ winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayou
   *((_QWORD *)this + 14) = 0LL;
   *((_DWORD *)this + 30) = 1;
   v9 = CLSID_ImmersiveShell;
-  v4 = (__int64 *)winrt::create_instance<IServiceProvider>((LPVOID *)&v7, &v9);
+  v4 = (__int64 *)winrt::create_instance<IServiceProvider>(&v7.Ptr, &v9);
   winrt::com_ptr<ITouchSwipe>::operator=(v3, v4);
-  if ( v7 )
+  if ( v7.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v7);
   }
-  v7 = *v3;
+  v7.Ptr = (PVOID)*v3;
   v5 = (winrt::Windows::Foundation::IUnknown *)winrt::capture<winrt::Windows::Internal::Shell::SnapComponent::ImmersiveShellThreadDispatcher,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,winrt::guid const &>(
                                                  v8,
                                                  (__int64 (__fastcall *)(_QWORD, __int64, __int128 *, __int64 *))IUnknown_QueryService,

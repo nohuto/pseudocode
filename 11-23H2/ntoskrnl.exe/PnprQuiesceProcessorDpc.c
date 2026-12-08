@@ -46,22 +46,20 @@ void __fastcall PnprQuiesceProcessorDpc(
   signed __int32 v22; // eax
   signed __int32 v23; // ett
   __int64 v24; // [rsp+20h] [rbp-68h] BYREF
-  _OWORD v25[3]; // [rsp+28h] [rbp-60h] BYREF
-  __int64 v26; // [rsp+58h] [rbp-30h]
-  int v27; // [rsp+80h] [rbp-8h]
+  _XSTATE_SAVE v25; // [rsp+28h] [rbp-60h] BYREF
+  int v26; // [rsp+80h] [rbp-8h]
   _PROCESSOR_NUMBER ProcNumber; // [rsp+98h] [rbp+10h] BYREF
-  unsigned int v29; // [rsp+A0h] [rbp+18h]
-  unsigned __int64 v30; // [rsp+A8h] [rbp+20h] BYREF
+  unsigned int v28; // [rsp+A0h] [rbp+18h]
+  unsigned __int64 v29; // [rsp+A8h] [rbp+20h] BYREF
 
   ProcNumber = 0;
   v4 = (unsigned int)SystemArgument2;
-  v29 = 0;
+  v28 = 0;
   v5 = (int)SystemArgument1;
   v24 = 0LL;
-  v30 = 0LL;
-  memset(v25, 0, sizeof(v25));
+  v29 = 0LL;
+  memset(&v25, 0, sizeof(v25));
   v6 = 1;
-  v26 = 0LL;
   v7 = PnprContext;
   *DeferredContext = 1;
   _InterlockedAdd((volatile signed __int32 *)(v7 + 184), 1u);
@@ -77,7 +75,7 @@ void __fastcall PnprQuiesceProcessorDpc(
     {
       _InterlockedOr(SchedulerAssist, 0x200000u);
     }
-    v6 = (v27 & 0x200) != 0;
+    v6 = (v26 & 0x200) != 0;
     _InterlockedAdd((volatile signed __int32 *)(PnprContext + 192), 1u);
     while ( *(_DWORD *)(PnprContext + 192) < (int)SystemArgument1 )
     {
@@ -104,9 +102,9 @@ void __fastcall PnprQuiesceProcessorDpc(
   {
     v10 = (int)KeSaveExtendedAndSupervisorState(
                  (SharedUserData.XState.EnabledFeatures | SharedUserData.XState.EnabledSupervisorFeatures) & 0xFFFFFFFFFFFFFFFCuLL,
-                 (__int64)v25) >= 0;
+                 (__int64)&v25) >= 0;
   }
-  KeSaveProcessorSpecificFeatures(&v30);
+  KeSaveProcessorSpecificFeatures(&v29);
   if ( (int)HalGetProcessorIdByNtNumber(v4) < 0 )
   {
 LABEL_65:
@@ -115,7 +113,7 @@ LABEL_65:
   if ( (*(_DWORD *)(PnprContext + 33184) & 2) != 0 )
   {
     LOBYTE(v11) = 1;
-    (*(void (__fastcall **)(_QWORD, _QWORD, __int64))(PnprContext + 33224))(*(_QWORD *)(PnprContext + 33168), v29, v11);
+    (*(void (__fastcall **)(_QWORD, _QWORD, __int64))(PnprContext + 33224))(*(_QWORD *)(PnprContext + 33168), v28, v11);
   }
   if ( (*(_DWORD *)(PnprContext + 64) & 0x20) != 0 )
   {
@@ -124,7 +122,7 @@ LABEL_65:
   ((void (__fastcall *)(_QWORD))off_140C01A90[0])(*(_QWORD *)(PnprContext + 33160));
   if ( (*(_DWORD *)(PnprContext + 33184) & 2) != 0 )
   {
-    (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))(PnprContext + 33224))(*(_QWORD *)(PnprContext + 33168), v29, 0LL);
+    (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))(PnprContext + 33224))(*(_QWORD *)(PnprContext + 33168), v28, 0LL);
   }
   KeResumeClockTimerSafe();
   if ( (*(_DWORD *)(PnprContext + 64) & 0x20) != 0 && v6 )
@@ -148,10 +146,10 @@ LABEL_65:
     }
     _enable();
   }
-  KeRestoreProcessorSpecificFeatures(&v30);
+  KeRestoreProcessorSpecificFeatures(&v29);
   if ( v10 )
   {
-    KeRestoreExtendedAndSupervisorState((__int64)v25);
+    KeRestoreExtendedAndSupervisorState(&v25);
   }
   KeRestoreIptStateAfterProcessorComesOnline();
   _InterlockedAdd((volatile signed __int32 *)(PnprContext + 204), 1u);

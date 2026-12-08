@@ -13,7 +13,7 @@
 
 void __fastcall EtwpCCSwapFlush(_DWORD *a1, int a2)
 {
-  int v3; // eax
+  ULONG v3; // eax
   unsigned int v4; // ebp
   int v5; // eax
   __int64 v7; // rcx
@@ -25,14 +25,12 @@ void __fastcall EtwpCCSwapFlush(_DWORD *a1, int a2)
   struct _KTHREAD *CurrentThread; // rax
   __int64 v14; // rcx
   __int64 v15; // rdx
-  _DWORD *v16; // [rsp+38h] [rbp-50h] BYREF
-  int v17; // [rsp+40h] [rbp-48h]
-  int v18; // [rsp+44h] [rbp-44h]
+  struct _EVENT_DATA_DESCRIPTOR v16; // [rsp+38h] [rbp-50h] BYREF
 
-  v16 = a1 + 4;
+  v16.Ptr = (ULONGLONG)(a1 + 4);
   v3 = *a1 - 16;
-  v18 = 0;
-  v17 = v3;
+  v16.Reserved = 0;
+  v16.Size = v3;
   v4 = *(_DWORD *)(EtwpHostSiloState + 4520);
   while ( _BitScanForward((unsigned int *)&v7, v4) )
   {
@@ -69,7 +67,7 @@ LABEL_11:
           {
             if ( *(_DWORD *)(v14 + 200) == a2 )
             {
-              EtwpLogKernelEvent((unsigned int)&v16, EtwpHostSiloState, v11, 1, 1317, 514);
+              EtwpLogKernelEvent(&v16, (_SLIST_ENTRY *)EtwpHostSiloState, v11, 1u, 1317, 0x202u);
             }
             v15 = EtwpHostSiloState;
 LABEL_16:

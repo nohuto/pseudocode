@@ -47,8 +47,7 @@ char __fastcall NtfsPinMftRecord(_LIST_ENTRY *a1, __int64 a2, int *a3, char a4, 
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x170376u);
     }
-    NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, (_DWORD)a3, 0, 1508214LL);
-    JUMPOUT(0x14020A225LL);
+    NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)a3, 0LL, 1508214LL);
   }
   IsEnabledDeviceUsageNoInline = Feature_2894485816__private_IsEnabledDeviceUsageNoInline();
   if ( !IsEnabledDeviceUsageNoInline )

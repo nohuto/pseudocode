@@ -30,28 +30,27 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectin
 {
   HMONITOR v7; // rbx
   __int64 *v8; // rdi
-  __int64 *v9; // rax
+  winrt::impl::implements_delegate_base **v9; // rax
   unsigned int v10; // [rsp+58h] [rbp-39h] BYREF
   int v11; // [rsp+5Ch] [rbp-35h] BYREF
-  volatile signed __int32 *v12; // [rsp+60h] [rbp-31h] BYREF
-  winrt::impl::implements_delegate_base *v13; // [rsp+68h] [rbp-29h] BYREF
-  winrt::impl::implements_delegate_base *v14; // [rsp+70h] [rbp-21h] BYREF
-  _BYTE v15[56]; // [rsp+78h] [rbp-19h] BYREF
-  __int64 v16; // [rsp+B0h] [rbp+1Fh] BYREF
-  _QWORD v17[4]; // [rsp+B8h] [rbp+27h] BYREF
+  RECT v12; // [rsp+60h] [rbp-31h] BYREF
+  winrt::impl::implements_delegate_base *v13; // [rsp+70h] [rbp-21h] BYREF
+  _BYTE v14[56]; // [rsp+78h] [rbp-19h] BYREF
+  __int64 v15; // [rsp+B0h] [rbp+1Fh] BYREF
+  _QWORD v16[4]; // [rsp+B8h] [rbp+27h] BYREF
   POINT pt; // [rsp+100h] [rbp+6Fh] BYREF
 
-  tip2::open_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>>((__int64)v15);
+  tip2::open_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>>((__int64)v14);
   if ( winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::IsTransitionScreenShown((RTL_SRWLOCK *)*a2) )
   {
-    if ( tip2::details::shared_data<1,0,0>::is_running(v16 + 8) )
+    if ( tip2::details::shared_data<1,0,0>::is_running(v15 + 8) )
     {
       tip2::test_data_control<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>::test_data_control<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>(
         (__int64 *)&pt,
-        &v16);
+        &v15);
       *(_BYTE *)(*(_QWORD *)&pt + 347LL) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>((volatile signed __int32 **)&pt);
-      tip2::details::shared_data<1,0,0>::complete_without_lock(v16 + 8);
+      tip2::details::shared_data<1,0,0>::complete_without_lock(v15 + 8);
     }
   }
   else
@@ -60,15 +59,15 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectin
     v7 = MonitorFromPoint(0LL, 1u);
     v8 = (__int64 *)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen(
                       *a2,
-                      &v14);
-    pt.x = 2;
-    v17[0] = *a3;
-    v10 = 0;
-    v9 = (__int64 *)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-                      (winrt::impl::implements_delegate_base **)*a2,
                       &v13);
+    pt.x = 2;
+    v16[0] = *a3;
+    v10 = 0;
+    v9 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
+           (winrt::impl::implements_delegate_base **)*a2,
+           (winrt::impl::implements_delegate_base **)&v12.right);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-      v9,
+      (RTL_SRWLOCK *)v9,
       &v12);
     winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Show(
       v8,
@@ -76,13 +75,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectin
       &v12,
       &v10,
       a4,
-      v17,
+      v16,
       (__int64)v7,
       0,
       &pt);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v12);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v12);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12.right);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
     winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenId(
       (RTL_SRWLOCK *)*a2,
       (const struct winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::TransitionScreenId *)&v11);
@@ -91,5 +90,5 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectin
       (RTL_SRWLOCK *)*a2,
       1);
   }
-  tip2::test_watcher<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>::~test_watcher<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>((__int64)v15);
+  tip2::test_watcher<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>::~test_watcher<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>((__int64)v14);
 }

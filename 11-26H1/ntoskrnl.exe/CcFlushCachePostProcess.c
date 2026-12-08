@@ -36,7 +36,7 @@ __int64 __fastcall CcFlushCachePostProcess(__int64 a1)
   __int64 v16; // rdx
   unsigned __int64 *v17; // rbp
   unsigned __int8 CurrentIrql; // bl
-  _QWORD *v19; // rdx
+  struct _KLOCK_ENTRY *v19; // rdx
   _BYTE *v20; // rbp
   __int64 result; // rax
   _BYTE *v22; // r14
@@ -121,7 +121,7 @@ __int64 __fastcall CcFlushCachePostProcess(__int64 a1)
     LockHandle.OldIrql = CurrentIrql;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v19 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v17, (__int64)&LockHandle);
+      v19 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)v17, (__int64)&LockHandle);
       if ( v19 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v19);

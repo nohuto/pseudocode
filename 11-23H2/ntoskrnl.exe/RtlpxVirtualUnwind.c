@@ -16,19 +16,20 @@
  *     RtlRaiseStatus
  */
 
-__int64 __fastcall RtlpxVirtualUnwind(
+__int64 RtlpxVirtualUnwind(
         int a1,
         __int64 a2,
         unsigned __int64 a3,
-        unsigned int *a4,
-        __int64 a5,
+        _CONTEXT_EX *a4,
+        PCONTEXT a5,
         char *a6,
         _QWORD *a7,
         __int64 *a8,
         __int64 *a9,
-        __int64 a10)
+        __int64 a10,
+        ...)
 {
-  __int64 v13; // r11
+  PCONTEXT v13; // r11
   unsigned int v14; // edi
   int v15; // edx
   __int64 v16; // rbx
@@ -38,24 +39,24 @@ __int64 __fastcall RtlpxVirtualUnwind(
   int v20; // r14d
   __int64 v21; // rcx
   __int64 result; // rax
-  char *v23; // rcx
+  __int64 v23; // rcx
   int v24; // r10d
   __int16 v25; // r8
   int v26; // r10d
-  int v27; // edi
+  ULONG v27; // edi
   unsigned int j; // r8d
   unsigned __int16 v29; // dx
   int v30; // ecx
-  _BYTE *v31; // r9
+  __int64 v31; // r9
   int v32; // ecx
-  int v33; // eax
+  unsigned int v33; // eax
   char *v34; // rdx
   char v35; // cl
   char v36; // cl
   char *v37; // r10
   _BYTE *v38; // r10
-  _QWORD *v39; // rdx
-  unsigned __int64 v40; // rbx
+  unsigned __int64 *p_Rsp; // rdx
+  unsigned __int64 Rsp; // rbx
   __int64 v41; // rax
   unsigned int i; // ecx
   __int64 v43; // rdx
@@ -67,13 +68,13 @@ __int64 __fastcall RtlpxVirtualUnwind(
   char *v49; // rdx
   int v50; // eax
   unsigned __int64 v51; // r12
-  unsigned __int64 v52; // rcx
+  unsigned __int64 Offset; // rcx
   _BYTE *v53; // rax
-  __int64 v54; // r15
+  unsigned __int64 *p_Rax; // r15
   char *v55; // r9
   char v56; // al
   char v57; // al
-  __int64 v58; // rcx
+  unsigned __int64 v58; // rcx
   __int64 v59; // rbx
   char v60; // di
   unsigned __int64 v61; // r10
@@ -93,28 +94,28 @@ __int64 __fastcall RtlpxVirtualUnwind(
   unsigned int v75; // [rsp+68h] [rbp-50h]
   __int64 v76; // [rsp+70h] [rbp-48h]
   unsigned __int64 *v77; // [rsp+80h] [rbp-38h]
-  unsigned int *v78; // [rsp+D8h] [rbp+20h] BYREF
+  _CONTEXT_EX *v78; // [rsp+D8h] [rbp+20h] BYREF
 
   v78 = a4;
   v13 = a5;
   if ( !a4 )
   {
-    v39 = (_QWORD *)(a5 + 152);
-    v40 = *(_QWORD *)(a5 + 152);
-    if ( a3 <= 0x7FFFFFFEFFFFLL && (v40 & 3) != 0 )
+    p_Rsp = &a5->Rsp;
+    Rsp = a5->Rsp;
+    if ( a3 <= 0x7FFFFFFEFFFFLL && (Rsp & 3) != 0 )
     {
       ExRaiseDatatypeMisalignment();
     }
-    if ( !*(_QWORD *)a10 || v40 >= **(_QWORD **)a10 && v40 <= **(_QWORD **)(a10 + 8) - 8LL )
+    if ( !*(_QWORD *)a10 || Rsp >= **(_QWORD **)a10 && Rsp <= **(_QWORD **)(a10 + 8) - 8LL )
     {
-      if ( a3 == *(_QWORD *)v40 )
+      if ( a3 == *(_QWORD *)Rsp )
       {
         return 3221225727LL;
       }
-      *(_QWORD *)(a5 + 248) = *(_QWORD *)v40;
-      *v39 += 8LL;
-      RtlpVirtualPopShadowStack(v13, 1, 1);
-      *a8 = v40;
+      a5->Rip = *(_QWORD *)Rsp;
+      *p_Rsp += 8LL;
+      RtlpVirtualPopShadowStack((__int64)v13, 1, 1);
+      *a8 = Rsp;
       if ( a6 )
       {
         *a6 = 0;
@@ -133,7 +134,7 @@ __int64 __fastcall RtlpxVirtualUnwind(
   v70 = 0;
   v15 = 0;
   v74 = 0;
-  v16 = a2 + a4[2];
+  v16 = a2 + (unsigned int)a4->Legacy.Offset;
   if ( a3 <= 0x7FFFFFFEFFFFLL )
   {
     if ( (v16 & 3) != 0 )
@@ -149,7 +150,7 @@ __int64 __fastcall RtlpxVirtualUnwind(
   {
     if ( v18 < 2 )
     {
-      v23 = (char *)v16;
+      v23 = v16;
       v24 = 0;
       if ( *(_BYTE *)(v16 + 2) )
       {
@@ -164,7 +165,7 @@ __int64 __fastcall RtlpxVirtualUnwind(
           a4 = v78;
           goto LABEL_6;
         }
-        v41 = (unsigned __int8)v23[2];
+        v41 = *(unsigned __int8 *)(v23 + 2);
         if ( (v41 & 1) != 0 )
         {
           v41 = (unsigned int)(v41 + 1);
@@ -173,16 +174,16 @@ __int64 __fastcall RtlpxVirtualUnwind(
         {
           RtlRaiseStatus(STATUS_BAD_FUNCTION_TABLE);
         }
-        v23 = (char *)(a2 + *(unsigned int *)&v23[2 * v41 + 12]);
-        if ( a3 <= 0x7FFFFFFEFFFFLL && ((unsigned __int8)v23 & 3) != 0 )
+        v23 = a2 + *(unsigned int *)(v23 + 2 * v41 + 12);
+        if ( a3 <= 0x7FFFFFFEFFFFLL && (v23 & 3) != 0 )
         {
           goto LABEL_69;
         }
-        if ( v23[2] )
+        if ( *(_BYTE *)(v23 + 2) )
         {
           break;
         }
-        v17 = *v23;
+        v17 = *(_BYTE *)v23;
       }
       a4 = v78;
 LABEL_19:
@@ -202,7 +203,7 @@ LABEL_6:
   v73 = 0;
   if ( (*(_BYTE *)(v16 + 3) & 0xF) != 0 )
   {
-    v72 = a3 - a2 - *a4;
+    v72 = a3 - a2 - a4->All.Offset;
     if ( v72 >= *(unsigned __int8 *)(v16 + 1) || (*(_BYTE *)v16 & 0x20) != 0 )
     {
       v73 = 1;
@@ -234,16 +235,16 @@ LABEL_6:
   if ( v73 )
   {
 LABEL_40:
-    v21 = *(_QWORD *)(v13 + 8LL * (*(_BYTE *)(v16 + 3) & 0xF) + 120) - (*(_BYTE *)(v16 + 3) & 0xF0);
+    v21 = *(&v13->Rax + (*(_BYTE *)(v16 + 3) & 0xF)) - (*(_BYTE *)(v16 + 3) & 0xF0);
     goto LABEL_9;
   }
-  v21 = *(_QWORD *)(v13 + 152);
+  v21 = v13->Rsp;
 LABEL_9:
   *a8 = v21;
   if ( v15 )
   {
 LABEL_10:
-    result = RtlpUnwindPrologue(a2, a3, *a8, a4, v13, v19, &v78, a10);
+    result = RtlpUnwindPrologue(a2, a3, *a8, a4, (__int64)v13, v19, &v78, a10);
     if ( (int)result < 0 )
     {
       return result;
@@ -252,19 +253,20 @@ LABEL_10:
     {
       goto LABEL_12;
     }
-    v31 = (_BYTE *)(a2 + v78[2]);
-    if ( a3 > 0x7FFFFFFEFFFFLL || ((unsigned __int8)v31 & 3) == 0 )
+    v31 = a2 + (unsigned int)v78->Legacy.Offset;
+    if ( a3 > 0x7FFFFFFEFFFFLL || (v31 & 3) == 0 )
     {
-      if ( (_DWORD)a3 - (_DWORD)a2 - *v78 >= (unsigned __int8)v31[1] && ((*v31 >> 3) & (unsigned __int8)v20) != 0 )
+      if ( (int)a3 - (int)a2 - v78->All.Offset >= (unsigned int)*(unsigned __int8 *)(v31 + 1)
+        && ((*(_BYTE *)v31 >> 3) & (unsigned __int8)v20) != 0 )
       {
-        v32 = (unsigned __int8)v31[2];
+        v32 = *(unsigned __int8 *)(v31 + 2);
         v33 = v32 + 1;
         if ( (v32 & 1) == 0 )
         {
-          v33 = (unsigned __int8)v31[2];
+          v33 = *(unsigned __int8 *)(v31 + 2);
         }
-        *a7 = &v31[2 * (v33 + 2) + 4];
-        v76 = a2 + *(unsigned int *)&v31[2 * v33 + 4];
+        *a7 = v31 + 2 * (v33 + 2 + 2LL);
+        v76 = a2 + *(unsigned int *)(v31 + 2LL * v33 + 4);
       }
       goto LABEL_12;
     }
@@ -282,12 +284,12 @@ LABEL_69:
         v26 = a3 - a2;
         if ( (v25 & 0x1000) != 0 )
         {
-          v27 = a4[1] - (unsigned __int8)v25;
-          if ( v26 - v27 < (unsigned int)(unsigned __int8)v25 )
+          v27 = a4->All.Length - (unsigned __int8)v25;
+          if ( v26 - v27 < (unsigned __int8)v25 )
           {
 LABEL_171:
             v70 = 1;
-            RtlpUnwindEpilogue(a2, a3, v26 - v27, a4, v13, a10);
+            RtlpUnwindEpilogue(a2, a3, v26 - v27, a4, (__int64)v13, a10);
             if ( v19 )
             {
               *v19 = 0;
@@ -307,7 +309,7 @@ LABEL_171:
           {
             break;
           }
-          v27 = a4[1] - v30;
+          v27 = a4->All.Length - v30;
           if ( v26 - v27 < v71 )
           {
             goto LABEL_171;
@@ -409,8 +411,8 @@ LABEL_125:
     v50 = *(_DWORD *)v38 + 5;
   }
   v51 = (unsigned __int64)&v49[v50];
-  v52 = *a4;
-  if ( v51 < v52 || v51 >= a4[1] )
+  Offset = (unsigned int)a4->All.Offset;
+  if ( v51 < Offset || v51 >= a4->All.Length )
   {
     if ( a3 <= 0x7FFFFFFEFFFFLL )
     {
@@ -426,7 +428,7 @@ LABEL_125:
     v13 = a5;
     goto LABEL_125;
   }
-  if ( v51 == v52 && (*(_BYTE *)v16 & 0x20) == 0 )
+  if ( v51 == Offset && (*(_BYTE *)v16 & 0x20) == 0 )
   {
     v70 = 1;
   }
@@ -436,7 +438,7 @@ LABEL_52:
     goto LABEL_10;
   }
 LABEL_126:
-  v54 = v13 + 120;
+  p_Rax = &v13->Rax;
   v55 = (char *)a3;
   if ( (*(_BYTE *)a3 & 0xF8) != 0x48 )
   {
@@ -446,32 +448,32 @@ LABEL_126:
   switch ( v56 )
   {
     case -125:
-      *(_QWORD *)(v13 + 152) += *(char *)(a3 + 3);
+      v13->Rsp += *(char *)(a3 + 3);
       v55 = (char *)(a3 + 4);
       break;
     case -127:
-      *(_QWORD *)(v13 + 152) += ((*(unsigned __int8 *)(a3 + 4) | (*(unsigned __int16 *)(a3 + 5) << 8)) << 8) | *(unsigned __int8 *)(a3 + 3);
+      v13->Rsp += ((*(unsigned __int8 *)(a3 + 4) | (*(unsigned __int16 *)(a3 + 5) << 8)) << 8) | *(unsigned __int8 *)(a3 + 3);
       goto LABEL_136;
     case -115:
       v57 = *(_BYTE *)(a3 + 2) & 0xF8;
       if ( v57 == 96 )
       {
-        v58 = *(_QWORD *)(v54 + 8LL * v14);
-        *(_QWORD *)(v13 + 152) = v58;
-        *(_QWORD *)(v13 + 152) = v58 + *(char *)(a3 + 3);
+        v58 = p_Rax[v14];
+        v13->Rsp = v58;
+        v13->Rsp = v58 + *(char *)(a3 + 3);
         v55 = (char *)(a3 + 4);
       }
       else if ( v57 == -96 )
       {
-        *(_QWORD *)(v13 + 152) = *(_QWORD *)(v54 + 8LL * v14)
-                               + (*(unsigned __int8 *)(a3 + 3) | ((*(unsigned __int8 *)(a3 + 4) | (*(unsigned __int16 *)(a3 + 5) << 8)) << 8));
+        v13->Rsp = p_Rax[v14]
+                 + (*(unsigned __int8 *)(a3 + 3) | ((*(unsigned __int8 *)(a3 + 4) | (*(unsigned __int16 *)(a3 + 5) << 8)) << 8));
 LABEL_136:
         v55 = (char *)(a3 + 7);
       }
       break;
   }
 LABEL_137:
-  v77 = (unsigned __int64 *)(v13 + 152);
+  v77 = &v13->Rsp;
   v59 = a10;
   while ( 2 )
   {
@@ -495,7 +497,7 @@ LABEL_137:
         }
       }
       v62 = v60 & 7;
-      *(_QWORD *)(v54 + 8 * v62) = *(_QWORD *)v61;
+      p_Rax[v62] = *(_QWORD *)v61;
       v63 = *(_QWORD *)(v59 + 16);
       if ( v63 )
       {
@@ -531,7 +533,7 @@ LABEL_161:
         }
       }
       v67 = v65 & 7 | (8LL * (v60 & 1));
-      *(_QWORD *)(v54 + 8 * v67) = *(_QWORD *)v66;
+      p_Rax[v67] = *(_QWORD *)v66;
       v68 = *(_QWORD *)(v59 + 16);
       if ( v68 )
       {
@@ -559,9 +561,9 @@ LABEL_161:
   }
 LABEL_169:
   v69 = *v77;
-  *(_QWORD *)(v13 + 248) = *(_QWORD *)*v77;
+  v13->Rip = *(_QWORD *)*v77;
   *v77 = v69 + 8;
-  RtlpVirtualPopShadowStack(v13, 1, 1);
+  RtlpVirtualPopShadowStack((__int64)v13, 1, 1);
   if ( v19 )
   {
     *v19 = 0;
@@ -575,7 +577,7 @@ LABEL_12:
   {
     if ( v73 )
     {
-      *a8 = *(_QWORD *)(a5 + 152) - 8LL;
+      *a8 = a5->Rsp - 8;
     }
   }
   return 0LL;

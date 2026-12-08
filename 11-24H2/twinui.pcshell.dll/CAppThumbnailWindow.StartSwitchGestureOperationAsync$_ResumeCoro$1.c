@@ -50,7 +50,7 @@ void __fastcall CAppThumbnailWindow::StartSwitchGestureOperationAsync__ResumeCor
   __int64 v11; // rbx
   __int64 v12; // r12
   _QWORD *v13; // rax
-  __int64 *InputAnimationObject; // rax
+  struct IUnknown *InputAnimationObject; // rax
   __int64 v15; // r8
   __int64 v16; // r9
   __int64 v17; // rdx
@@ -147,11 +147,13 @@ LABEL_15:
             v13 = winrt::impl::consume_Windows_UI_Internal_Input_IInputGestureOperation<winrt::Windows::UI::Internal::Input::IInputGestureOperation>::AnimationData(
                     (__int64 *)(v12 + 448),
                     (_QWORD *)a1 + 11);
-            InputAnimationObject = (__int64 *)winrt::Windows::UI::Internal::Input::InputAnimationTarget::GetInputAnimationObject(
-                                                (const struct winrt::Windows::UI::Composition::Compositor *)(a1 + 104),
-                                                (const struct winrt::Windows::UI::Internal::Input::GestureAnimationData *)(v11 + 384),
-                                                (__int64)v13);
-            winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v11 + 464), InputAnimationObject);
+            InputAnimationObject = (struct IUnknown *)winrt::Windows::UI::Internal::Input::InputAnimationTarget::GetInputAnimationObject(
+                                                        (const struct winrt::Windows::UI::Composition::Compositor *)(a1 + 104),
+                                                        (const struct winrt::Windows::UI::Internal::Input::GestureAnimationData *)(v11 + 384),
+                                                        (__int64)v13);
+            winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+              (RTL_SRWLOCK *)(v11 + 464),
+              InputAnimationObject);
             winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 104));
             *(_BYTE *)(v11 + 171) = *(_DWORD *)(a1 + 473) == 4;
             CAppThumbnailWindow::InitializeCustomPropertiesForSwitch(

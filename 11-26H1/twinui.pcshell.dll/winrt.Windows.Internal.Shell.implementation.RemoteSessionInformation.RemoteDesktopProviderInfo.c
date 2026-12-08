@@ -21,10 +21,10 @@
  */
 
 __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         __int64 *a2)
 {
-  *a2 = *a1;
+  *a2 = (__int64)a1->Ptr;
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2);
   return a2;
 }

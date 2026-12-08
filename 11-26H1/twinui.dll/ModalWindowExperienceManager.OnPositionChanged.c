@@ -30,18 +30,18 @@ __int64 __fastcall ModalWindowExperienceManager::OnPositionChanged(
   _RTL_CRITICAL_SECTION *v7; // rsi
   _QWORD **v8; // rax
   _QWORD *v9; // rax
-  __int64 v10; // r15
+  _QWORD *Reserved1; // r15
   __int64 v11; // r14
   __int64 v12; // r8
   __int64 v14; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v15[4]; // [rsp+28h] [rbp-20h] BYREF
+  HSTRING_HEADER v15; // [rsp+28h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+40h]
   __int64 v17; // [rsp+90h] [rbp+48h] BYREF
   __int64 v18; // [rsp+98h] [rbp+50h] BYREF
   __int64 v19; // [rsp+A0h] [rbp+58h] BYREF
   _RTL_CRITICAL_SECTION *v20; // [rsp+A8h] [rbp+60h] BYREF
 
-  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v15);
+  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v15);
   v4 = 0;
   v5 = 0LL;
   v18 = 0LL;
@@ -81,18 +81,18 @@ __int64 __fastcall ModalWindowExperienceManager::OnPositionChanged(
   else
   {
     std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v17);
-    std::shared_ptr<ViewInfoAuto>::operator=(v15);
-    v10 = v15[0];
-    v11 = *(_QWORD *)(v15[0] + 8);
+    std::shared_ptr<ViewInfoAuto>::operator=((__int64 *)&v15);
+    Reserved1 = v15.Reserved.Reserved1;
+    v11 = *((_QWORD *)v15.Reserved.Reserved1 + 1);
     if ( v11 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v11 + 8LL))(*(_QWORD *)(v15[0] + 8));
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v11 + 8LL))(*((_QWORD *)v15.Reserved.Reserved1 + 1));
       v5 = v11;
       v18 = v11;
     }
-    if ( *(_QWORD *)(v10 + 56) )
+    if ( Reserved1[7] )
     {
-      v17 = *(_QWORD *)(v10 + 56);
+      v17 = Reserved1[7];
       Microsoft::WRL::ComPtr<CActionExecutionBroker>::InternalAddRef(&v17);
       v17 = 0LL;
       v6 = (ModalExperienceDialog *)v12;
@@ -120,6 +120,6 @@ __int64 __fastcall ModalWindowExperienceManager::OnPositionChanged(
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
     }
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v15);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v15);
   return v4;
 }

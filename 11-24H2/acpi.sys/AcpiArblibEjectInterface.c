@@ -8,12 +8,12 @@
  *     ACPIInternalGetDeviceExtension
  */
 
-__int64 __fastcall AcpiArblibEjectInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall AcpiArblibEjectInterface(ULONG_PTR a1, PIRP a2)
 {
   _QWORD *DeviceExtension; // rax
-  __int64 v4; // rcx
-  int v5; // edx
-  __int64 v6; // r8
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
+  unsigned int EaLength; // edx
+  _LARGE_INTEGER ByteOffset; // r8
   __int64 v8; // rax
   __int64 v9; // r8
   __int64 v10; // r8
@@ -23,26 +23,26 @@ __int64 __fastcall AcpiArblibEjectInterface(ULONG_PTR a1, __int64 a2)
   int v14; // r10d
 
   DeviceExtension = (_QWORD *)ACPIInternalGetDeviceExtension(a1);
-  v4 = *(_QWORD *)(a2 + 184);
-  v5 = *(_DWORD *)(v4 + 32);
-  v6 = *(_QWORD *)(v4 + 24);
-  if ( *(_WORD *)(v4 + 18) )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  EaLength = CurrentStackLocation->Parameters.Create.EaLength;
+  ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
+  if ( CurrentStackLocation->Parameters.QueryInterface.Version )
   {
     return 3221225659LL;
   }
-  if ( *(_WORD *)(v4 + 16) < 0x30u )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size < 0x30u )
   {
     return 3221225485LL;
   }
-  switch ( v5 )
+  switch ( EaLength )
   {
-    case 1:
+    case 1u:
       v8 = DeviceExtension[25];
       break;
-    case 3:
+    case 3u:
       v8 = DeviceExtension[24];
       break;
-    case 6:
+    case 6u:
       v8 = DeviceExtension[26];
       break;
     default:
@@ -50,9 +50,9 @@ __int64 __fastcall AcpiArblibEjectInterface(ULONG_PTR a1, __int64 a2)
   }
   if ( *(_BYTE *)(v8 + 130) == 1 )
   {
-    *(_DWORD *)v6 = 48;
-    *(_QWORD *)(v6 + 8) = v8 + 136;
-    AcpiGetDriverProxyEndpoint((_QWORD *)(v6 + 16), (__int64)AcpiArblibReferenceArbiter);
+    *(_DWORD *)ByteOffset.QuadPart = 48;
+    *(_QWORD *)(ByteOffset.QuadPart + 8) = v8 + 136;
+    AcpiGetDriverProxyEndpoint((_QWORD *)(ByteOffset.QuadPart + 16), (__int64)AcpiArblibReferenceArbiter);
     AcpiGetDriverProxyEndpoint((_QWORD *)(v9 + 24), (__int64)AcpiArblibDereferenceArbiter);
     AcpiGetDriverProxyEndpoint((_QWORD *)(v10 + 32), (__int64)ArbArbiterHandler);
     v12 = *(void (__fastcall **)(__int64))(v11 + 16);

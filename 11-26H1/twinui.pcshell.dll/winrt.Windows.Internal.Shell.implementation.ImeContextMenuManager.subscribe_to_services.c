@@ -30,7 +30,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ImeContextMenuM
   unsigned int *v9[2]; // [rsp+20h] [rbp-20h] BYREF
   __int64 v10[2]; // [rsp+30h] [rbp-10h] BYREF
   __int64 v11; // [rsp+70h] [rbp+30h] BYREF
-  __int64 v12; // [rsp+80h] [rbp+40h] BYREF
+  struct IUnknown v12; // [rsp+80h] [rbp+40h] BYREF
   __int64 v13; // [rsp+88h] [rbp+48h] BYREF
 
   v3 = (char *)this - 8;
@@ -63,9 +63,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ImeContextMenuM
       v9);
   }
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 12, &v12);
-  if ( v12 )
+  if ( v12.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v12);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v12);
   }
   v5 = _lambda_9d145c474c1ca3988ea2d0119a9f5c39_::_lambda_9d145c474c1ca3988ea2d0119a9f5c39_(v9, (__int64)v3, &v13);
   winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::ShellViewCoordinator,winrt::Windows::Foundation::IInspectable>::TypedEventHandler<winrt::WindowsUdk::UI::Shell::ShellViewCoordinator,winrt::Windows::Foundation::IInspectable>(
@@ -81,7 +81,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ImeContextMenuM
     v7);
   if ( v10[0] )
   {
-    v8 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v10, &v12);
+    v8 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v10, (HSTRING_HEADER *)&v12);
     _revoke_impl___event_revoker_UIConversation_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIConversation_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BHA_AA_impl_winrt__AEAAXUIConversation_Shell_UI_WindowsUdk_3__Z(
       (__int64)v10,
       v8);

@@ -8,37 +8,37 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener,Microsoft::WRL::FtmBase>>(
         __int64 a1,
-        int *a2,
+        GUID *a2,
         _QWORD *a3)
 {
   unsigned int v3; // ebx
-  int v4; // r9d
+  unsigned int Data1; // r9d
   int v5; // eax
 
   v3 = 0;
   *a3 = 0LL;
-  v4 = *a2;
-  if ( *a2 )
+  Data1 = a2->Data1;
+  if ( a2->Data1 )
   {
-    if ( v4 == 1920966295
-      && a2[1] == *(_DWORD *)&GUID_727f9e97_76ee_497b_a942_b6371328485c.Data2
-      && a2[2] == *(_DWORD *)GUID_727f9e97_76ee_497b_a942_b6371328485c.Data4
-      && a2[3] == *(_DWORD *)&GUID_727f9e97_76ee_497b_a942_b6371328485c.Data4[4] )
+    if ( Data1 == 1920966295
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_727f9e97_76ee_497b_a942_b6371328485c.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_727f9e97_76ee_497b_a942_b6371328485c.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_727f9e97_76ee_497b_a942_b6371328485c.Data4[4] )
     {
       goto LABEL_15;
     }
     goto LABEL_5;
   }
-  if ( a2[1] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    || a2[2] != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    || a2[3] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
 LABEL_5:
     a1 += 8LL;
-    if ( v4 == -1796592748 )
+    if ( Data1 == -1796592748 )
     {
-      if ( a2[1] != *(_DWORD *)&GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data2
-        || a2[2] != *(_DWORD *)GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data4 )
+      if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data2
+        || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data4 )
       {
         return (unsigned int)-2147467262;
       }
@@ -46,15 +46,15 @@ LABEL_5:
     }
     else
     {
-      if ( v4 != 3
-        || a2[1] != *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
-        || a2[2] != *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4 )
+      if ( Data1 != 3
+        || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
+        || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4 )
       {
         return (unsigned int)-2147467262;
       }
       v5 = *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4];
     }
-    if ( a2[3] != v5 )
+    if ( *(_DWORD *)&a2->Data4[4] != v5 )
     {
       return (unsigned int)-2147467262;
     }

@@ -8,7 +8,7 @@
  *     WalkConnectionsToTerminal
  */
 
-__int64 __fastcall WalkConnectionsToTerminal(_IRP *a1, __int64 a2, unsigned int *a3)
+__int64 __fastcall WalkConnectionsToTerminal(_IRP *a1, const KSTOPOLOGY_CONNECTION *a2, unsigned int *a3)
 {
   PKSFILTER FilterFromIrp; // rax
   int v7; // ecx
@@ -19,9 +19,9 @@ __int64 __fastcall WalkConnectionsToTerminal(_IRP *a1, __int64 a2, unsigned int 
   const KSTOPOLOGY_CONNECTION *v12; // rdx
 
   FilterFromIrp = KsGetFilterFromIrp(a1);
-  if ( *(_DWORD *)(a2 + 8) == -1 )
+  if ( a2->ToNode == -1 )
   {
-    return (unsigned int)SetCopyProtectionOnTerminal(a1, *(_DWORD *)(a2 + 12), a3);
+    return (unsigned int)SetCopyProtectionOnTerminal(a1, a2->ToNodePin, a3);
   }
   else
   {
@@ -37,7 +37,7 @@ __int64 __fastcall WalkConnectionsToTerminal(_IRP *a1, __int64 a2, unsigned int 
         do
         {
           v12 = &Connections[v9];
-          if ( v12->FromNode == *(_DWORD *)(a2 + 8) )
+          if ( v12->FromNode == a2->ToNode )
           {
             v7 = WalkConnectionsToTerminal(a1, v12, a3);
             if ( v7 < 0 )

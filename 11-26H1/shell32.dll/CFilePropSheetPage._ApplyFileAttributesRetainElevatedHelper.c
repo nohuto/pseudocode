@@ -321,7 +321,7 @@ LABEL_69:
         goto LABEL_83;
       }
       Error = 0;
-      SafeRelease<IUpdatableItemSet>((__int64 *)&ppv);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&ppv);
       if ( !*((_QWORD *)this + 178) )
       {
         Error = CFilePropSheetPage::_ShowElevationDialog(v33, v6);

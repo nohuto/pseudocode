@@ -22,7 +22,7 @@ __int64 __fastcall SizeConversionViewInfo::RuntimeClassInitialize(
   __int64 v12; // [rsp+40h] [rbp+8h] BYREF
   int v13; // [rsp+50h] [rbp+18h] BYREF
 
-  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 2, (__int64)a2);
+  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((RTL_SRWLOCK *)this + 2, (__int64)a2);
   Microsoft::WRL::ComPtr<IApplicationViewTitlebarConfiguration>::operator=((__int64 *)this + 4, (__int64)a5);
   if ( a4 )
   {

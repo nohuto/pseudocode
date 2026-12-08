@@ -23,16 +23,16 @@
 
 __int64 __fastcall DxgkCreatePagingQueueInternal(struct _D3DKMT_CREATEPAGINGQUEUE *a1, int a2, __int64 a3)
 {
-  struct _D3DKMT_CREATEPAGINGQUEUE *v4; // r15
+  __int128 *v4; // r15
   __int64 v5; // rdx
   ULONG64 v6; // rcx
   __int128 *v7; // rax
-  struct _D3DKMT_CREATEPAGINGQUEUE *v8; // rsi
+  unsigned int *v8; // rsi
   struct _KTHREAD **Current; // rax
   struct DXGDEVICE *v10; // r14
   __int64 v11; // r9
   int v12; // r12d
-  __int64 PhysicalAdapterIndex; // rdx
+  __int64 v13; // rdx
   int v14; // r14d
   struct DXGPAGINGQUEUE *v15; // rdx
   __int64 v16; // rcx
@@ -47,14 +47,14 @@ __int64 __fastcall DxgkCreatePagingQueueInternal(struct _D3DKMT_CREATEPAGINGQUEU
   char v26; // [rsp+68h] [rbp-130h]
   struct _D3DKMT_CREATEPAGINGQUEUE *v27; // [rsp+70h] [rbp-128h]
   _QWORD v28[2]; // [rsp+78h] [rbp-120h] BYREF
-  struct _D3DKMT_CREATEPAGINGQUEUE *v29; // [rsp+88h] [rbp-110h]
+  __int128 *v29; // [rsp+88h] [rbp-110h]
   struct DXGDEVICE *v30; // [rsp+90h] [rbp-108h] BYREF
   struct DXGPAGINGQUEUE *v31; // [rsp+98h] [rbp-100h] BYREF
   __int128 v32; // [rsp+A0h] [rbp-F8h] BYREF
   __int128 v33; // [rsp+B0h] [rbp-E8h]
   _BYTE v34[160]; // [rsp+C0h] [rbp-D8h] BYREF
 
-  v4 = a1;
+  v4 = (__int128 *)a1;
   v27 = a1;
   v24 = -1;
   v25 = 0LL;
@@ -78,34 +78,34 @@ __int64 __fastcall DxgkCreatePagingQueueInternal(struct _D3DKMT_CREATEPAGINGQUEU
   if ( a2 )
   {
     v6 = MmUserProbeAddress;
-    v7 = (__int128 *)v4;
+    v7 = v4;
     if ( (unsigned __int64)v4 >= MmUserProbeAddress )
     {
       v7 = (__int128 *)MmUserProbeAddress;
     }
     v32 = *v7;
     v33 = v7[1];
-    v8 = (struct _D3DKMT_CREATEPAGINGQUEUE *)&v32;
-    v29 = (struct _D3DKMT_CREATEPAGINGQUEUE *)&v32;
+    v8 = (unsigned int *)&v32;
+    v29 = &v32;
   }
   else
   {
-    v8 = v4;
+    v8 = (unsigned int *)v4;
     v29 = v4;
   }
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent(v6, v5);
   v30 = 0LL;
-  DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v23, v8->hDevice, Current, &v30);
+  DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v23, *v8, Current, &v30);
   v10 = v30;
   if ( !v30 )
   {
-    WdLogSingleEntry2(2LL, v8->hDevice, -1073741811LL);
+    WdLogSingleEntry2(2LL, *v8, -1073741811LL);
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Invalid hDevice (0x%I64x) specified, returning 0x%I64x",
-      v8->hDevice,
+      *v8,
       -1073741811LL,
       0LL,
       0LL,
@@ -127,11 +127,11 @@ LABEL_37:
   v12 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v34, 0LL);
   if ( v12 >= 0 )
   {
-    PhysicalAdapterIndex = v8->PhysicalAdapterIndex;
-    if ( (unsigned int)PhysicalAdapterIndex < *(_DWORD *)(*(_QWORD *)(*((_QWORD *)v10 + 2) + 16LL) + 288LL) )
+    v13 = v8[6];
+    if ( (unsigned int)v13 < *(_DWORD *)(*(_QWORD *)(*((_QWORD *)v10 + 2) + 16LL) + 288LL) )
     {
       v31 = 0LL;
-      v14 = DXGDEVICE::CreatePagingQueue(v10, PhysicalAdapterIndex, v8->Priority, &v31);
+      v14 = DXGDEVICE::CreatePagingQueue(v10, v13, (enum D3DDDI_PAGINGQUEUE_PRIORITY)v8[1], &v31);
       if ( v14 < 0 )
       {
         COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v34);
@@ -147,17 +147,17 @@ LABEL_37:
       else
       {
         v15 = v31;
-        v8->hSyncObject = *(_DWORD *)(*((_QWORD *)v31 + 5) + 40LL);
-        v8->FenceValueCPUVirtualAddress = *(void **)(*((_QWORD *)v15 + 5) + 56LL);
-        v8->hPagingQueue = *((_DWORD *)v15 + 6);
+        v8[3] = *(_DWORD *)(*((_QWORD *)v31 + 5) + 40LL);
+        *((_QWORD *)v8 + 2) = *(_QWORD *)(*((_QWORD *)v15 + 5) + 56LL);
+        v8[2] = *((_DWORD *)v15 + 6);
         if ( a2 )
         {
           if ( (unsigned __int64)v4 >= MmUserProbeAddress )
           {
-            v4 = (struct _D3DKMT_CREATEPAGINGQUEUE *)MmUserProbeAddress;
+            v4 = (__int128 *)MmUserProbeAddress;
           }
-          *(_OWORD *)&v4->hDevice = *(_OWORD *)&v8->hDevice;
-          *(_OWORD *)&v4->FenceValueCPUVirtualAddress = *(_OWORD *)&v8->FenceValueCPUVirtualAddress;
+          *v4 = *(_OWORD *)v8;
+          v4[1] = *((_OWORD *)v8 + 1);
         }
         COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v34);
         if ( v28[0] )
@@ -184,7 +184,7 @@ LABEL_20:
       }
       return (unsigned int)v14;
     }
-    WdLogSingleEntry1(3LL, PhysicalAdapterIndex);
+    WdLogSingleEntry1(3LL, v13);
     COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v34);
     if ( v28[0] )
     {

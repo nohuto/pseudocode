@@ -59,7 +59,7 @@ __int64 __fastcall CActionCenterExperienceManager::OnEventQueued(
   HSTRING_HEADER *v17; // rax
   __int64 v18; // r8
   char v19; // al
-  char v20; // al
+  __int64 v20; // rax
   int v21; // eax
   HSTRING_HEADER *v22; // rax
   __int64 v23; // r8
@@ -85,7 +85,7 @@ __int64 __fastcall CActionCenterExperienceManager::OnEventQueued(
   wil::details::in1diag3 *v43; // rcx
   __int64 v44; // rdx
   int v46[2]; // [rsp+28h] [rbp-E0h] BYREF
-  __int64 (__fastcall ***v47)(_QWORD, GUID *, __int64 *); // [rsp+30h] [rbp-D8h] BYREF
+  struct Windows::Foundation::Collections::IPropertySet *v47; // [rsp+30h] [rbp-D8h] BYREF
   UINT32 length[2]; // [rsp+38h] [rbp-D0h] BYREF
   __int64 v49; // [rsp+40h] [rbp-C8h] BYREF
   HSTRING string; // [rsp+48h] [rbp-C0h] BYREF
@@ -112,7 +112,7 @@ __int64 __fastcall CActionCenterExperienceManager::OnEventQueued(
   NotificationCenterUITelemetry::NotificationCenterTelemetry::EM_EventQueuedActivity::StartActivity(
     (NotificationCenterUITelemetry::NotificationCenterTelemetry::EM_EventQueuedActivity *)&v56,
     StringRawBuffer);
-  v47 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a4;
+  v47 = a4;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v47);
   v9 = 0;
   if ( v8 == 4 && !(unsigned int)std::_WChar_traits<unsigned short>::compare((__int64)StringRawBuffer, L"Size", 4LL) )
@@ -129,7 +129,7 @@ LABEL_4:
     BYTE1(v46[0]) = 0;
     v11 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v60, (const WCHAR **)&off_1807C5838);
     if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                &v47,
+                (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v47,
                 (__int64)v11[1].Reserved.Reserved1,
                 v12,
                 (_BYTE *)v46 + 1) >= 0
@@ -156,7 +156,7 @@ LABEL_4:
     BYTE2(v46[0]) = 0;
     v15 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v55, (const WCHAR **)&off_1807C5828);
     if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                &v47,
+                (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v47,
                 (__int64)v15[1].Reserved.Reserved1,
                 v16,
                 (_BYTE *)v46 + 2) >= 0 )
@@ -183,9 +183,9 @@ LABEL_4:
       {
         *(_QWORD *)((char *)this + 60) = v49;
       }
-      v20 = *((_BYTE *)this + 632);
+      v20 = *((unsigned __int8 *)this + 632);
       *((_BYTE *)this + 632) = 0;
-      if ( v20 )
+      if ( (_BYTE)v20 )
       {
         if ( *((__int64 (__fastcall *****)(__int64, int *, __int64))this + 78) == a2 )
         {
@@ -209,7 +209,7 @@ LABEL_4:
     HIBYTE(v46[0]) = 0;
     v22 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v53, (const WCHAR **)&off_1807C5830);
     if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                &v47,
+                (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v47,
                 (__int64)v22[1].Reserved.Reserved1,
                 v23,
                 (_BYTE *)v46 + 3) >= 0 )
@@ -246,21 +246,21 @@ LABEL_4:
     v28 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v53, (const WCHAR **)&off_1807C5868);
     length[0] = 2;
     if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                &v47,
+                (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v47,
                 (__int64)v28[1].Reserved.Reserved1,
                 v29,
                 v46) >= 0
       || (v30 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v55, (const WCHAR **)&off_1807C5840),
           length[0] = 6,
           (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                 &v47,
+                 (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v47,
                  (__int64)v30[1].Reserved.Reserved1,
                  v31,
                  v46) >= 0)
       || (v32 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v54, (const WCHAR **)&off_1807C5880),
           length[0] = 14,
           v34 = (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                       &v47,
+                       (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v47,
                        (__int64)v32[1].Reserved.Reserved1,
                        v33,
                        v46) < 0,

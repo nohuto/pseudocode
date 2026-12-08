@@ -30,20 +30,20 @@ __int64 __fastcall CDesktopBrowser::_OnDestroy(CDesktopBrowser *this)
   if ( v2 )
   {
     (*(void (__fastcall **)(__int64, void *, _QWORD, __int64))(*(_QWORD *)v2 + 32LL))(v2, &unk_18066B710, 0LL, 1LL);
-    SafeRelease<IViewSettings>((__int64 *)this + 55);
+    SafeRelease<IViewSettings>((IUnknown *)this + 55);
   }
   (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 21) + 24LL))(*((_QWORD *)this + 21), 0LL);
   if ( *((_DWORD *)this + 48) )
   {
     RevokeDragDrop(*((HWND *)this + 18));
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 23);
+  SafeRelease<IViewSettings>((IUnknown *)this + 23);
   v3 = *((_QWORD *)this + 20);
   if ( v3 )
   {
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v3 + 56LL))(v3, 0LL);
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 20) + 80LL))(*((_QWORD *)this + 20));
-    SafeRelease<IViewSettings>((__int64 *)this + 20);
+    SafeRelease<IViewSettings>((IUnknown *)this + 20);
   }
   v4 = (CDesktopWallpaper *)*((_QWORD *)this + 54);
   if ( v4 )

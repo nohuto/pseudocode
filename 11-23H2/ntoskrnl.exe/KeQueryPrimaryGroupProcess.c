@@ -9,7 +9,7 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall KeQueryPrimaryGroupProcess(__int64 a1, _WORD *a2)
+__int64 __fastcall KeQueryPrimaryGroupProcess(_KPROCESS *a1, _WORD *a2)
 {
   unsigned __int8 CurrentIrql; // di
   __int64 result; // rax
@@ -33,9 +33,9 @@ __int64 __fastcall KeQueryPrimaryGroupProcess(__int64 a1, _WORD *a2)
     }
     SchedulerAssist[5] |= v7;
   }
-  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
-  *a2 = *(_WORD *)(a1 + 1040);
-  ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
+  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)&a1->ProcessLock);
+  *a2 = a1->PrimaryGroup;
+  ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)&a1->ProcessLock);
   if ( (_DWORD)KiIrqlFlags )
   {
     v8 = KeGetCurrentIrql();

@@ -14,7 +14,7 @@ BOOLEAN RtlInitStrongEnumerationHashTable(
   __int128 v5; // [rsp+20h] [rbp-28h] BYREF
 
   v5 = 0LL;
-  RtlpPopulateContext((__int64)HashTable, (unsigned __int64 **)&v5, 0LL);
+  RtlpPopulateContext(HashTable, (unsigned __int64 **)&v5, 0LL);
   Enumerator->HashEntry.Linkage.Blink = 0LL;
   Enumerator->HashEntry.Signature = 0LL;
   *(_QWORD *)&Enumerator->BucketIndex = 0LL;

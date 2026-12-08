@@ -103,10 +103,10 @@ void __fastcall AutoBoost::KiAbpDeferredProcessingWorker(
       }
       if ( (v11 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((char *)&a3->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&a3->DeferredDispatchInterrupts);
       }
     }
     while ( v10 );
   }
-  KiFlushSoftwareInterruptBatch((char *)&a3->DeferredDispatchInterrupts);
+  KiFlushSoftwareInterruptBatch(&a3->DeferredDispatchInterrupts);
 }

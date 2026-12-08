@@ -18,7 +18,7 @@ LOGICAL NtUserUpdateClientRect(HWND hwnd)
   __int64 v9; // rdx
   __int64 v10; // rcx
   __int64 v11; // r8
-  __int128 v13; // [rsp+20h] [rbp-38h] BYREF
+  RECT v13; // [rsp+20h] [rbp-38h] BYREF
   __int128 v14; // [rsp+30h] [rbp-28h] BYREF
   __int64 v15; // [rsp+40h] [rbp-18h]
 
@@ -34,9 +34,9 @@ LOGICAL NtUserUpdateClientRect(HWND hwnd)
     *(_QWORD *)(gptiCurrent + 424LL) = &v14;
     *((_QWORD *)&v14 + 1) = v2;
     HMLockObject(v2);
-    v13 = *(_OWORD *)(v8[5] + 88);
+    v13 = *(RECT *)(v8[5] + 88);
     xxxCalcClientRect(v8, &v13, 0);
-    *(_OWORD *)(v8[5] + 104) = v13;
+    *(RECT *)(v8[5] + 104) = v13;
     ThreadUnlock1(v10, v9, v11);
     v7 = 1;
   }

@@ -63,7 +63,7 @@ void __fastcall ndisQueuedCheckForHang(struct _NDIS_MINIPORT_BLOCK *a1)
     }
     v8 = 1;
   }
-  ndisMResetMiniportInternal((__int64)a1, v8);
+  ndisMResetMiniportInternal(a1, v8);
 LABEL_14:
   if ( (unsigned int)Feature_CFHCancelTimerFix__private_IsEnabledDeviceUsageNoInline() )
   {

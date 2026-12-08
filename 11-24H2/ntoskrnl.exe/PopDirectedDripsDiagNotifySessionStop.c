@@ -124,7 +124,13 @@ __int64 __fastcall PopDirectedDripsDiagNotifySessionStop(__int64 a1, int a2, int
         v36 = 112;
         v39 = 224;
         v18 = 0x1000000LL;
-        tlgWriteTransfer_EtwWriteTransfer(&dword_140FD9900, byte_14005020B, 0LL, 0LL, 10, v19);
+        tlgWriteTransfer_EtwWriteTransfer(
+          (__int64)&dword_140FD9900,
+          (unsigned __int8 *)byte_14005020B,
+          0LL,
+          0LL,
+          0xAu,
+          (PEVENT_DATA_DESCRIPTOR)v19);
       }
     }
     PopDirectedDripsDiagRundownBroadcastTrees();

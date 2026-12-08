@@ -61,7 +61,9 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::MapActionContr
                 a7);
         if ( v13 >= 0 )
         {
-          Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 21, (__int64)a5);
+          Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=(
+            (RTL_SRWLOCK *)this + 21,
+            (struct INamedPropertyStore *)a5);
         }
       }
       WindowsDeleteString(v16);

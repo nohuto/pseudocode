@@ -20,8 +20,8 @@ void __fastcall ndisGenericWaitWakeCallback(
         PIO_STATUS_BLOCK IoStatus)
 {
   int Status; // esi
-  __int64 *p_NetLuid; // r14
-  const GUID *p_InterfaceGuid; // rsi
+  _NET_LUID_LH *p_NetLuid; // r14
+  _GUID *p_InterfaceGuid; // rsi
   _NET_LUID_LH *v9; // rbp
   LPGUID MessageGuid; // [rsp+20h] [rbp-48h]
   __int64 v11; // [rsp+30h] [rbp-38h]
@@ -81,7 +81,7 @@ void __fastcall ndisGenericWaitWakeCallback(
         (LPGUID)&WPP_a70882ce730732b45bbe07a76aab510a_Traceguids,
         Context);
     }
-    p_NetLuid = (__int64 *)&Context->NetLuid;
+    p_NetLuid = &Context->NetLuid;
     p_InterfaceGuid = &Context->InterfaceGuid;
     if ( (byte_140120101 & 8) != 0 )
     {
@@ -93,7 +93,7 @@ void __fastcall ndisGenericWaitWakeCallback(
         &Context->InterfaceGuid,
         (__int64)&Context->InterfaceGuid,
         (__int64)MessageGuid,
-        *p_NetLuid,
+        p_NetLuid->Value,
         v11);
     }
     v9 = &Context->NetLuid;
@@ -139,7 +139,7 @@ void __fastcall ndisGenericWaitWakeCallback(
         0x1Du,
         (LPGUID)&WPP_a70882ce730732b45bbe07a76aab510a_Traceguids,
         Context);
-      p_NetLuid = (__int64 *)v9;
+      p_NetLuid = v9;
     }
     if ( byte_140120103 < 0 )
     {
@@ -151,7 +151,7 @@ void __fastcall ndisGenericWaitWakeCallback(
         p_InterfaceGuid,
         (__int64)p_InterfaceGuid,
         (__int64)MessageGuid,
-        *p_NetLuid,
+        p_NetLuid->Value,
         v11);
     }
   }

@@ -34,7 +34,7 @@ __int64 __fastcall IppFindOrCreateLocalEphemeralAddressUnderLock(IN_ADDR *a1, vo
   v9 = *(unsigned __int16 *)(*(_QWORD *)(v7 + 16) + 6LL);
   v17 = 0LL;
   v16 = 0;
-  if ( !IppIsEphemeralAddressCandidate((int *)v7, (int *)a1) )
+  if ( !IppIsEphemeralAddressCandidate((int *)v7, a1) )
   {
     return 3221225659LL;
   }

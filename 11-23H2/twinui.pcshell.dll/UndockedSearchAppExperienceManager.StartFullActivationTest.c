@@ -78,7 +78,7 @@ void __fastcall UndockedSearchAppExperienceManager::StartFullActivationTest(__in
     {
       tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>::Release((volatile signed __int32 *)pv);
     }
-    tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)v3);
+    tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((IUnknown *)v3);
   }
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 832));
   wil::com_ptr_t<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>,wil::err_returncode_policy>::reset(v3);
@@ -168,7 +168,7 @@ void __fastcall UndockedSearchAppExperienceManager::StartFullActivationTest(__in
   }
   pftDueTime = (_FILETIME)-50000000LL;
   ThreadpoolTimer = CreateThreadpoolTimer(
-                      lambda_64ee20f144aecbc26ab1ec4daa8fb081_::_lambda_invoker_cdecl_,
+                      (PTP_TIMER_CALLBACK)lambda_64ee20f144aecbc26ab1ec4daa8fb081_::_lambda_invoker_cdecl_,
                       (PVOID)a1,
                       0LL);
   wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(

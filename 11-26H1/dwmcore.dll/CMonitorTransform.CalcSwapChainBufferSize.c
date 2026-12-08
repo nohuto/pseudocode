@@ -25,7 +25,7 @@ struct D2D_SIZE_U __fastcall CMonitorTransform::CalcSwapChainBufferSize(
   const struct OverlayCaps *v7; // r10
   struct D2D_SIZE_U v8; // rax
   UINT32 width; // ecx
-  unsigned int v13; // edx
+  UINT32 v13; // edx
   unsigned int v14; // ecx
   int v15; // eax
   int v16; // r8d

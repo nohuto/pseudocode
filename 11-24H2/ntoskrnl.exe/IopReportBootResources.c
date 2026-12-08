@@ -21,7 +21,7 @@ __int64 __fastcall IopReportBootResources(int a1, __int64 a2, _DWORD *a3)
   void *v12; // rcx
 
   v4 = a3;
-  v6 = PnpDetermineResourceListSize(a3);
+  v6 = PnpDetermineResourceListSize((PCM_RESOURCE_LIST)a3);
   if ( v6 )
   {
     if ( a2 )

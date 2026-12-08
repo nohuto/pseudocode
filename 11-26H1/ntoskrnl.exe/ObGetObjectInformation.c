@@ -25,7 +25,7 @@ __int64 __fastcall ObGetObjectInformation(int a1, __int64 a2, __int64 a3, unsign
   unsigned int v11; // r14d
   _QWORD *TypeArray; // rbx
   unsigned int i; // ecx
-  _DWORD *v14; // rax
+  __int64 v14; // rax
   _QWORD *v15; // r13
   unsigned __int64 v16; // r11
   char v17; // dl
@@ -94,7 +94,7 @@ __int64 __fastcall ObGetObjectInformation(int a1, __int64 a2, __int64 a3, unsign
   v10 = 0;
   v11 = 0;
   v56 = 0LL;
-  TypeArray = ObpCreateTypeArray(ObpTypeObjectType);
+  TypeArray = ObpCreateTypeArray((POBJECT_TYPE)ObpTypeObjectType);
   v59 = TypeArray;
   if ( !TypeArray )
   {
@@ -108,11 +108,11 @@ __int64 __fastcall ObGetObjectInformation(int a1, __int64 a2, __int64 a3, unsign
     {
       goto LABEL_83;
     }
-    v14 = (_DWORD *)TypeArray[i + 1];
-    v57 = v14;
+    v14 = TypeArray[i + 1];
+    v57 = (_DWORD *)v14;
     if ( v14 )
     {
-      if ( v14 + 20 != ObpTypeObjectType )
+      if ( (PVOID)(v14 + 80) != ObpTypeObjectType )
       {
         break;
       }
@@ -120,7 +120,7 @@ __int64 __fastcall ObGetObjectInformation(int a1, __int64 a2, __int64 a3, unsign
 LABEL_22:
     ;
   }
-  v15 = ObpCreateTypeArray((_QWORD *)v14 + 10);
+  v15 = ObpCreateTypeArray((POBJECT_TYPE)(v14 + 80));
   v58 = v15;
   v16 = 0LL;
   if ( !v15 )
@@ -178,7 +178,7 @@ LABEL_82:
     *(_DWORD *)(v22 + 40) = v23[45];
     *(_BYTE *)(v22 + 44) = (*((_BYTE *)v23 + 146) & 8) != 0;
     NumberOfBytes = v16;
-    v24 = ObQueryTypeName(v19 + 80, v22 + 48, v5 - v11, &NumberOfBytes);
+    v24 = ObQueryTypeName(v19 + 80, (UNICODE_STRING *)(v22 + 48), v5 - v11, &NumberOfBytes);
     v53 = v24;
     v25 = (NumberOfBytes + 7) & 0xFFFFFFF8;
     NumberOfBytes = v25;

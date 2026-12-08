@@ -33,19 +33,18 @@ __int64 __fastcall WindowEventDispatcher::OnShellHookMessage(
   RTL_SRWLOCK *v14; // rbx
   bool v15; // di
   int v16; // edi
-  __int64 *v17; // rax
-  std::_Ref_count_base *v18; // rbx
-  __int64 v19; // rcx
+  HSTRING_HEADER *v17; // rax
+  PVOID Reserved1; // rbx
+  RTL_SRWLOCK *v19; // rcx
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v20; // rdi
   __int64 *v21; // rax
   __int64 v22; // rdx
-  std::_Ref_count_base *v23[2]; // [rsp+20h] [rbp-48h] BYREF
-  char v24[8]; // [rsp+30h] [rbp-38h] BYREF
-  std::_Ref_count_base *v25; // [rsp+38h] [rbp-30h]
+  HSTRING_HEADER v23; // [rsp+20h] [rbp-48h] BYREF
+  std::_Ref_count_base *v24; // [rsp+38h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  RTL_SRWLOCK *v27; // [rsp+78h] [rbp+10h] BYREF
-  RTL_SRWLOCK *v28; // [rsp+80h] [rbp+18h] BYREF
-  struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v29; // [rsp+88h] [rbp+20h] BYREF
+  RTL_SRWLOCK *v26; // [rsp+78h] [rbp+10h] BYREF
+  RTL_SRWLOCK *v27; // [rsp+80h] [rbp+18h] BYREF
+  struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v28; // [rsp+88h] [rbp+20h] BYREF
 
   try
   {
@@ -63,11 +62,11 @@ __int64 __fastcall WindowEventDispatcher::OnShellHookMessage(
           {
             v7 = this + 49;
             AcquireSRWLockExclusive(this + 49);
-            v28 = v7;
-            WindowEventDispatcher::WindowWrapperFromWindow((__int64)&this[-10], (__int64 *)&v27, (__int64)a3);
-            if ( v27 )
+            v27 = v7;
+            WindowEventDispatcher::WindowWrapperFromWindow((__int64)&this[-10], (__int64 *)&v26, (__int64)a3);
+            if ( v26 )
             {
-              (*((void (**)(void))v27->Ptr + 42))();
+              (*((void (**)(void))v26->Ptr + 42))();
             }
             goto LABEL_17;
           }
@@ -76,24 +75,24 @@ __int64 __fastcall WindowEventDispatcher::OnShellHookMessage(
             return 0LL;
           }
         }
-        v27 = 0LL;
+        v26 = 0LL;
         v20 = (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)&this[49];
         AcquireSRWLockShared(this + 49);
-        v29 = v20;
-        v21 = WindowEventDispatcher::WindowWrapperFromWindow((__int64)&this[-10], (__int64 *)&v28, (__int64)a3);
+        v28 = v20;
+        v21 = WindowEventDispatcher::WindowWrapperFromWindow((__int64)&this[-10], (__int64 *)&v27, (__int64)a3);
         v22 = *v21;
         *v21 = 0LL;
-        wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy>::attach((__int64 *)&v27, v22);
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v28);
+        wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy>::attach((__int64 *)&v26, v22);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v27);
         if ( v20 )
         {
           ReleaseSRWLockShared((PSRWLOCK)v20);
         }
-        if ( v27 )
+        if ( v26 )
         {
-          (*((void (__fastcall **)(RTL_SRWLOCK *, HWND))v27->Ptr + 41))(v27, a2);
+          (*((void (__fastcall **)(RTL_SRWLOCK *, HWND))v26->Ptr + 41))(v26, a2);
         }
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v27);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v26);
         return 0LL;
       }
     }
@@ -104,30 +103,32 @@ __int64 __fastcall WindowEventDispatcher::OnShellHookMessage(
         PropW = (unsigned int)GetPropW((HWND)a3, L"Microsoft.Windows.WindowFactory.ViewId");
         if ( PropW )
         {
-          *(_OWORD *)v23 = 0LL;
-          v27 = 0LL;
+          *(_OWORD *)&v23.Reserved.Reserved1 = 0LL;
+          v26 = 0LL;
           v10 = this + 49;
           AcquireSRWLockExclusive(this + 49);
-          v29 = (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)&this[49];
+          v28 = (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)&this[49];
           v11 = this - 10;
-          CachedView = WindowEventDispatcher::GetCachedView((__int64)&this[-10], (__int64 *)&v28, PropW);
+          CachedView = WindowEventDispatcher::GetCachedView((__int64)&this[-10], (__int64 *)&v27, PropW);
           v13 = *CachedView;
           *CachedView = 0LL;
-          wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy>::attach((__int64 *)&v27, v13);
-          v14 = v27;
-          v15 = v27 != 0LL;
-          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v28);
+          wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy>::attach((__int64 *)&v26, v13);
+          v14 = v26;
+          v15 = v26 != 0LL;
+          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v27);
           if ( v15 )
           {
             v16 = (*((__int64 (__fastcall **)(RTL_SRWLOCK *))v14->Ptr + 32))(v14);
             (*((void (__fastcall **)(RTL_SRWLOCK *, CApplicationManagerUtility *))v14->Ptr + 26))(v14, a3);
             if ( (*((unsigned int (__fastcall **)(RTL_SRWLOCK *))v14->Ptr + 32))(v14) != v16 )
             {
-              v17 = (__int64 *)(*((__int64 (__fastcall **)(RTL_SRWLOCK *, char *))v14->Ptr + 33))(v14, v24);
-              std::shared_ptr<ViewEventRegistration>::operator=(v23, v17);
-              if ( v25 )
+              v17 = (HSTRING_HEADER *)(*((__int64 (__fastcall **)(RTL_SRWLOCK *, char *))v14->Ptr + 33))(
+                                        v14,
+                                        &v23.Reserved.Reserved2[16]);
+              std::shared_ptr<ViewEventRegistration>::operator=(&v23, v17);
+              if ( v24 )
               {
-                std::_Ref_count_base::_Decref(v25);
+                std::_Ref_count_base::_Decref(v24);
               }
             }
           }
@@ -135,25 +136,25 @@ __int64 __fastcall WindowEventDispatcher::OnShellHookMessage(
           {
             ReleaseSRWLockExclusive(v10);
           }
-          v18 = v23[0];
-          if ( v23[0] )
+          Reserved1 = v23.Reserved.Reserved1;
+          if ( v23.Reserved.Reserved1 )
           {
             wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy>::query<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>(
-              (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v27,
-              &v29);
-            v19 = *((_QWORD *)v18 + 3);
-            v28 = (RTL_SRWLOCK *)v19;
+              (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v26,
+              &v28);
+            v19 = (RTL_SRWLOCK *)*((_QWORD *)Reserved1 + 3);
+            v27 = v19;
             if ( v19 )
             {
-              (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 8LL))(v19);
+              (*((void (__fastcall **)(RTL_SRWLOCK *))v19->Ptr + 1))(v19);
             }
-            WindowEventDispatcher::RaiseViewEvent((__int64)v11, v29, 6, (__int64 *)&v28);
-            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v29);
+            WindowEventDispatcher::RaiseViewEvent((__int64)v11, v28, 6, (__int64 *)&v27);
+            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v28);
           }
-          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v27);
-          if ( v23[1] )
+          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v26);
+          if ( *(_QWORD *)&v23.Reserved.Reserved2[8] )
           {
-            std::_Ref_count_base::_Decref(v23[1]);
+            std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)&v23.Reserved.Reserved2[8]);
           }
         }
         return 0LL;
@@ -172,14 +173,14 @@ __int64 __fastcall WindowEventDispatcher::OnShellHookMessage(
       }
       v7 = this + 49;
       AcquireSRWLockExclusive(this + 49);
-      v28 = this + 49;
-      WindowEventDispatcher::WindowWrapperFromWindow((__int64)&this[-10], (__int64 *)&v27, (__int64)a3);
-      if ( v27 )
+      v27 = this + 49;
+      WindowEventDispatcher::WindowWrapperFromWindow((__int64)&this[-10], (__int64 *)&v26, (__int64)a3);
+      if ( v26 )
       {
-        (*((void (__fastcall **)(RTL_SRWLOCK *, _QWORD))v27->Ptr + 26))(v27, 0LL);
+        (*((void (__fastcall **)(RTL_SRWLOCK *, _QWORD))v26->Ptr + 26))(v26, 0LL);
       }
 LABEL_17:
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v27);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v26);
 LABEL_11:
       if ( v7 )
       {
@@ -190,18 +191,18 @@ LABEL_11:
 LABEL_10:
     v7 = this + 49;
     AcquireSRWLockExclusive(this + 49);
-    v27 = v7;
+    v26 = v7;
     WindowEventDispatcher::HandleForegroundWindow((WindowEventDispatcher *)&this[-10], (__int64)a3);
     goto LABEL_11;
   }
   catch ( ... )
   {
-    LODWORD(v27) = wil::details::in1diag3::Return_CaughtException(
+    LODWORD(v26) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x192,
                      (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
                      a4);
-    return (unsigned int)v27;
+    return (unsigned int)v26;
   }
   return result;
 }

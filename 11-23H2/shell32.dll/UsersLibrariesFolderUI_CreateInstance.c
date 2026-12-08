@@ -22,7 +22,7 @@ __int64 __fastcall UsersLibrariesFolderUI_CreateInstance(
   int v7; // ebx
   unsigned __int64 v8; // r9
   __int64 v9; // rdx
-  _DWORD *v10; // rcx
+  GUID *v10; // rcx
   volatile int *v11; // rcx
   volatile int *v12; // rcx
   const struct _ITEMIDLIST_ABSOLUTE *v14; // [rsp+20h] [rbp-38h] BYREF
@@ -43,7 +43,7 @@ __int64 __fastcall UsersLibrariesFolderUI_CreateInstance(
   if ( v6 >= 0 )
   {
     *a4 = 0LL;
-    if ( InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046) )
+    if ( InlineIsEqualGUID((GUID *)a3, &GUID_00000000_0000_0000_c000_000000000046) )
     {
       v12 = v16;
       *a4 = v16;

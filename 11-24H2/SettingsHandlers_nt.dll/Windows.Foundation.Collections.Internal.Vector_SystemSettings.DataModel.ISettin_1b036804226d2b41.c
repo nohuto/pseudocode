@@ -93,7 +93,7 @@ LABEL_46:
     v14 = Microsoft::WRL::Details::EventTargetArray::RuntimeClassInitialize(v33, v11);
     if ( v14 >= 0 )
     {
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((__int64 *)&v33, v16);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((RTL_SRWLOCK *)&v33, v16);
       v8 = v15;
       if ( v15 )
       {

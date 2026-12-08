@@ -19,17 +19,12 @@ __int64 __fastcall CAudioSessionManager::AddAudioSessionClientNotification(
   int v7; // [rsp+20h] [rbp-18h]
   struct IAudioProcess *v8; // [rsp+40h] [rbp+8h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v7 = (*(__int64 (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)a2 + 40LL))(a2);
-    WPP_SF_qD(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x11u,
-      (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids,
-      this,
-      v7);
+    WPP_SF_qD(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, this, v7);
   }
   v8 = a2;
   if ( a2 )

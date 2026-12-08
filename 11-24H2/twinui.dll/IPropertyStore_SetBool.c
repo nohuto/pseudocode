@@ -8,7 +8,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall IPropertyStore_SetBool(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall IPropertyStore_SetBool(struct IPropertyStore *a1, __int64 a2, int a3)
 {
   __int16 v3; // ax
   __int128 v5; // [rsp+20h] [rbp-28h] BYREF
@@ -23,5 +23,5 @@ __int64 __fastcall IPropertyStore_SetBool(__int64 a1, __int64 a2, int a3)
     v3 = -1;
   }
   WORD4(v5) = v3;
-  return (*(__int64 (__fastcall **)(__int64, __int64, __int128 *))(*(_QWORD *)a1 + 48LL))(a1, a2, &v5);
+  return ((__int64 (__fastcall *)(struct IPropertyStore *, __int64, __int128 *))a1->lpVtbl->SetValue)(a1, a2, &v5);
 }

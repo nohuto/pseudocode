@@ -115,9 +115,9 @@ LABEL_30:
     *((_QWORD *)DeviceExtension + 5) = *(_QWORD *)(v3 + 40);
     *((_QWORD *)DeviceExtension + 6) = *(_QWORD *)(v3 + 48);
     IoInitializeRemoveLockEx((PIO_REMOVE_LOCK)DeviceExtension + 2, 0x74727044u, 1u, 0, 0x20u);
-    *((_QWORD *)DeviceExtension + 13) = &DpiGdoDispatchCreate;
+    *((_QWORD *)DeviceExtension + 13) = DpiGdoDispatchCreate;
     *((_QWORD *)DeviceExtension + 14) = DpiGdoDispatchInternalIoctl;
-    *((_QWORD *)DeviceExtension + 15) = &DpiGdoDispatchIoctl;
+    *((_QWORD *)DeviceExtension + 15) = DpiGdoDispatchIoctl;
     *((_DWORD *)DeviceExtension + 38) = *(_DWORD *)(a3 + 4 * v7);
     *((_DWORD *)DeviceExtension + 39) = v7;
     if ( (unsigned int)v7 >= 0x10 )
@@ -155,7 +155,7 @@ LABEL_34:
       }
       goto LABEL_30;
     }
-    appended = DpiGdoSetupGdiParameters((__int64)DeviceObject, (__int64)&DeviceName, v7);
+    appended = DpiGdoSetupGdiParameters(DeviceObject, &DeviceName, v7);
     if ( appended < 0 )
     {
       goto LABEL_23;

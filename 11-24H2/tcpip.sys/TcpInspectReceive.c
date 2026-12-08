@@ -49,7 +49,7 @@ void __fastcall TcpInspectReceive(
   __int16 v22; // ax
   ULONG v23; // r8d
   LONG HighPart; // ecx
-  PKSPIN_LOCK p_QuadPart; // rax
+  LARGE_INTEGER *v25; // rax
   _QWORD *v26; // rcx
   __int64 v27; // rdx
   int v28; // esi
@@ -58,16 +58,16 @@ void __fastcall TcpInspectReceive(
   int LowPart_low; // ebx
   KSPIN_LOCK *v32; // rdx
   ULONG v33; // eax
-  int v34; // eax
+  LONG v34; // eax
   ULONG v35; // ecx
   __int64 v36; // rbx
   char *v37; // rdx
   char *v38; // rdi
   unsigned __int64 v39; // rcx
   int v40; // ecx
-  int v41; // eax
+  ULONG v41; // eax
   _QWORD *v42; // rax
-  PKSPIN_LOCK v43; // rdx
+  LARGE_INTEGER *v43; // rdx
   char *v44; // r8
   int v45; // ecx
   __int64 v46; // r9
@@ -349,13 +349,13 @@ void __fastcall TcpInspectReceive(
     {
       if ( (SpinLock[99].u.LowPart & 0x80000) != 0 )
       {
-        p_QuadPart = (PKSPIN_LOCK)&SpinLock[69].QuadPart;
+        v25 = SpinLock + 69;
       }
       else
       {
-        p_QuadPart = (PKSPIN_LOCK)SpinLock[82].QuadPart;
+        v25 = (LARGE_INTEGER *)SpinLock[82].QuadPart;
       }
-      if ( p_QuadPart && p_QuadPart[3] )
+      if ( v25 && v25[3].QuadPart )
       {
         goto LABEL_42;
       }
@@ -438,7 +438,7 @@ LABEL_42:
               __fastfail(0xEu);
             }
             v42 = qword_14022D718;
-            v43 = (PKSPIN_LOCK)&SpinLock[88].QuadPart;
+            v43 = SpinLock + 88;
             SpinLock[15].LowPart |= 0x400000u;
             SpinLock[88].QuadPart = 0LL;
             v44 = (char *)&v42[8 * (unsigned __int64)a6];

@@ -15,7 +15,7 @@ __int64 __fastcall PciGetResourcesForVfs(__int64 a1, __int64 a2)
   int v5; // edx
   __int64 result; // rax
   unsigned int i; // ebx
-  __int64 v8; // r8
+  _IO_RESOURCE_DESCRIPTOR *v8; // r8
   int v9; // edx
   _DWORD v10[16]; // [rsp+20h] [rbp-68h] BYREF
 
@@ -38,11 +38,11 @@ __int64 __fastcall PciGetResourcesForVfs(__int64 a1, __int64 a2)
             0x18u);
           for ( i = 0; i < 6; ++i )
           {
-            v8 = a1 + 32LL * i + 984;
-            if ( *(_BYTE *)(v8 + 1) )
+            v8 = (_IO_RESOURCE_DESCRIPTOR *)(a1 + 32LL * i + 984);
+            if ( v8->Type )
             {
               v9 = i >= 5 ? 0 : v10[i + 10];
-              result = PciResourceFromBar(v10[i + 9], v9, v8, a2 + 20 * (i + 7LL));
+              result = PciResourceFromBar(v10[i + 9], v9, v8, (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(a2 + 20 * (i + 7LL)));
               if ( (int)result < 0 )
               {
                 return result;

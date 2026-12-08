@@ -75,7 +75,7 @@ __int64 __fastcall StorpInitializeTimer(__int64 a1, int ***a2)
   if ( Pool )
   {
     KeInitializeTimer((PKTIMER)(Pool + 8));
-    KeInitializeDpc((PRKDPC)(v10 + 9), StorportTimerDpc, v10);
+    KeInitializeDpc((PRKDPC)(v10 + 9), (PKDEFERRED_ROUTINE)StorportTimerDpc, v10);
     if ( v6 )
     {
       *v10 = v6;

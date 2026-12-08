@@ -37,7 +37,7 @@ void __fastcall KeSetSchedulingGroupCpuRates(__int64 a1, unsigned __int16 **a2, 
   {
     KiAssignSchedulingGroupWeights(1, 0, *((_QWORD *)*a2 + 12));
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

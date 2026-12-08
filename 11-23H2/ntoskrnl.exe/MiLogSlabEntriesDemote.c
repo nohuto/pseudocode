@@ -27,7 +27,7 @@ unsigned __int64 __fastcall MiLogSlabEntriesDemote(unsigned __int16 **a1)
   __int64 CurrentIrql; // rdi
   _DWORD *SchedulerAssist; // r9
   __int64 v14; // rdx
-  _QWORD *v15; // r12
+  unsigned __int16 **v15; // r12
   __int64 v16; // rbx
   __int64 v17; // r10
   unsigned __int16 *v18; // rax
@@ -156,7 +156,7 @@ unsigned __int64 __fastcall MiLogSlabEntriesDemote(unsigned __int16 **a1)
             UserData.Reserved = 2;
             v77 = 119;
             v78 = 1;
-            if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(v5 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+            if ( *(void (__fastcall **)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(v5 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
             {
               AggregateFieldTypes = ExtractAggregateFieldTypes((__int64)&TraceLoggingMetadata, (__int64)&UserData);
               if ( AggregateFieldTypes )
@@ -211,7 +211,7 @@ unsigned __int64 __fastcall MiLogSlabEntriesDemote(unsigned __int16 **a1)
               v59.Reserved = 2;
               v61 = 102;
               v62 = 1;
-              if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(v16 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+              if ( *(void (__fastcall **)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(v16 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
               {
                 v20 = ExtractAggregateFieldTypes(v19, (__int64)&v59);
                 if ( v20 )
@@ -255,7 +255,7 @@ unsigned __int64 __fastcall MiLogSlabEntriesDemote(unsigned __int16 **a1)
           v53.Reserved = 2;
           v55 = 91;
           v56 = 1;
-          if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(v21 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+          if ( *(void (__fastcall **)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(v21 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
           {
             v24 = 0;
             v25 = &byte_140039A2F;
@@ -330,7 +330,7 @@ LABEL_49:
         v35[5] &= v36;
         if ( v37 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

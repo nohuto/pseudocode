@@ -47,7 +47,7 @@ __int64 __fastcall MiFreeUnusedPfnPagesDpc(__int64 a1, __int64 a2, volatile sign
   {
     *(_DWORD *)a4 = *(_DWORD *)(a4 + 4) | v8;
     AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-    SharedVm = (LONG *)MiGetSharedVm((__int64)AnyMultiplexedVm);
+    SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)AnyMultiplexedVm);
     v11 = ExAcquireSpinLockExclusive(SharedVm);
     SharedVm[1] = 0;
     v12 = v11;
@@ -98,7 +98,7 @@ __int64 __fastcall MiFreeUnusedPfnPagesDpc(__int64 a1, __int64 a2, volatile sign
       }
     }
     __writecr8(2uLL);
-    MiUnlockWorkingSetExclusive((__int64)AnyMultiplexedVm, v12);
+    MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)AnyMultiplexedVm, v12);
   }
   result = (unsigned int)_InterlockedDecrement((volatile signed __int32 *)a4);
   v15 = ~(_DWORD)result & 0x80000000;

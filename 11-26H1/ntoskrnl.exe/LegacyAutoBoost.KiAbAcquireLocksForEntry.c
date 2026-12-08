@@ -23,13 +23,13 @@ _RTL_BALANCED_NODE *__fastcall LegacyAutoBoost::KiAbAcquireLocksForEntry(
   unsigned __int64 v6; // rax
   unsigned __int64 ParentValue; // r8
   __int64 v9; // rdx
-  char *v10; // rax
+  _QWORD *v10; // rax
   $7D93978C745EB1C2D28075BAF55422B4 v11; // dl
   LONG *v12; // rcx
   _RTL_BALANCED_NODE *v13; // rdi
   _RTL_BALANCED_NODE *p_TreeNode; // rcx
   volatile __int64 *v15; // rdx
-  _QWORD *v16; // rax
+  struct _KLOCK_ENTRY *v16; // rax
   $7D93978C745EB1C2D28075BAF55422B4 v17; // dl
   LONG *v18; // rcx
   _KLOCK_ENTRY_LOCK_STATE v20; // rcx
@@ -48,7 +48,7 @@ _RTL_BALANCED_NODE *__fastcall LegacyAutoBoost::KiAbAcquireLocksForEntry(
   v6 = v3 >> 4;
   if ( Right < 0x80u )
   {
-    v10 = (char *)&unk_140E165C0 + 64 * ((v3 >> 4) & 0x3FF);
+    v10 = &qword_140E165C0[8 * ((v3 >> 4) & 0x3FF)];
     a2->LockState.0 = ($A1A49EE4C6E599293708B9EDC35F5B5E)v10;
   }
   else
@@ -57,9 +57,9 @@ _RTL_BALANCED_NODE *__fastcall LegacyAutoBoost::KiAbAcquireLocksForEntry(
     v9 = 3LL * ((unsigned int)v6 % *(_DWORD *)(ParentValue + 96));
     a2->LockState.0 = ($A1A49EE4C6E599293708B9EDC35F5B5E)(*(_QWORD *)(ParentValue + 88)
                                                         + 24LL * ((unsigned int)v6 % *(_DWORD *)(ParentValue + 96)));
-    v10 = (char *)(*(_QWORD *)(ParentValue + 88) + 8 * v9);
+    v10 = (_QWORD *)(*(_QWORD *)(ParentValue + 88) + 8 * v9);
   }
-  *(_QWORD *)&a2->EntryFlags = v10 + 16;
+  *(_QWORD *)&a2->EntryFlags = v10 + 2;
   v11 = ($7D93978C745EB1C2D28075BAF55422B4)(*(&a2->CpuPriorityKey + 8) ^ ((2 * BYTE3(this->Right)) ^ *(&a2->CpuPriorityKey + 8)) & 2);
   for ( a2->OwnerTree.0 = v11; ; v11 = a2->OwnerTree.0 )
   {
@@ -183,9 +183,9 @@ LABEL_46:
   v15 = (volatile __int64 *)&v13[3];
   a2->TreeNode.Children[0] = 0LL;
   a2->TreeNode.Children[1] = v13 + 3;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v16 = (_QWORD *)_InterlockedExchange64(v15, (__int64)p_TreeNode);
+    v16 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v15, (__int64)p_TreeNode);
     if ( v16 )
     {
       KxWaitForLockOwnerShip((__int64)p_TreeNode, v16);

@@ -28,8 +28,8 @@ __int64 PopRundownPowerLimitRequests()
           PopDiagTracePowerLimitRequest(j, (const EVENT_DESCRIPTOR *)POP_ETW_EVENT_POWER_LIMIT_REQUEST_RUNDOWN);
         }
       }
-      PopReleaseRwLock((signed __int64 *)(i + 32));
+      PopReleaseRwLock((UNICODE_STRING *)(i + 32));
     }
   }
-  return PopReleaseRwLock(&PopPowerLimitExtensionLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerLimitExtensionLock);
 }

@@ -85,7 +85,7 @@ LABEL_31:
     }
     goto LABEL_37;
   }
-  PspLockRootJobExclusive((__int64)Object, (__int64)CurrentThread, &v25);
+  PspLockRootJobExclusive((__int64)Object, CurrentThread, &v25);
   for ( i = 0; ; i = 1 )
   {
     if ( i )
@@ -118,7 +118,7 @@ LABEL_11:
   }
   ExReleaseResourceLite(v12);
 LABEL_21:
-  PspUnlockJob((__int64)v25, (__int64)v20);
+  PspUnlockJob((__int64)v25, v20);
   v15 = v23;
   if ( v23[3] )
   {
@@ -168,7 +168,7 @@ LABEL_25:
   }
   CurrentThread = v20;
 LABEL_37:
-  PspLockRootJobExclusive((__int64)Object, (__int64)CurrentThread, &v25);
+  PspLockRootJobExclusive((__int64)Object, CurrentThread, &v25);
   PspLockJobConditionally((__int64)Object, (__int64)&v25);
   PspSetJobIoAttribution(Object, 0LL, 0, v9);
 LABEL_13:
@@ -182,7 +182,7 @@ LABEL_13:
   }
   ExReleaseResourceLite(Resource);
 LABEL_39:
-  PspUnlockJob((__int64)v25, (__int64)CurrentThread);
+  PspUnlockJob((__int64)v25, CurrentThread);
 LABEL_32:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {

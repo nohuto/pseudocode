@@ -78,7 +78,7 @@ void __fastcall Interrupter_DeferredWorkProcessor(__int64 a1, __int64 a2, char a
   __int64 v42; // rcx
   __int64 v43; // rcx
   __int64 v44; // rax
-  unsigned int v45; // r8d
+  unsigned __int8 v45; // r8d^3
   _QWORD *v46; // rcx
   char v47; // al
   char v48; // si
@@ -319,7 +319,7 @@ LABEL_54:
           || (*(_QWORD *)(*(_QWORD *)(v7 + 8) + 736LL) & 0x2000000000LL) != 0 )
         {
           UsbDeviceHandleArray = XilDeviceSlot_GetUsbDeviceHandleArray(v56);
-          v26 = *(_QWORD *)(UsbDeviceHandleArray + 8 * ((unsigned __int64)(unsigned int)v23 >> 24));
+          v26 = *(_QWORD *)(UsbDeviceHandleArray + 8LL * BYTE3(v23));
           if ( v26 )
           {
             UsbDevice_TransferEventHandler(v26, (__int64)v55, v23, v24);
@@ -417,7 +417,7 @@ LABEL_119:
             break;
           case '&':
             v44 = XilDeviceSlot_GetUsbDeviceHandleArray(v56);
-            v46 = *(_QWORD **)(v44 + 8 * ((unsigned __int64)v45 >> 24));
+            v46 = *(_QWORD **)(v44 + 8LL * v45);
             if ( v46 )
             {
               UsbDevice_DeviceNotificationEventHandler(v46, (__int64)v55);
@@ -513,7 +513,7 @@ LABEL_33:
       }
       else
       {
-        IoQueueWorkItemEx(v49, Interrupter_IoWorkItemRequeueDpc, CriticalWorkQueue, (PVOID)v7);
+        IoQueueWorkItemEx(v49, (PIO_WORKITEM_ROUTINE_EX)Interrupter_IoWorkItemRequeueDpc, CriticalWorkQueue, (PVOID)v7);
       }
       ++*(_DWORD *)(v7 + 60);
     }

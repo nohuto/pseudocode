@@ -56,7 +56,7 @@ __int64 __fastcall IShellItem_GetFilePlaceholderStatus(struct IShellItem *a1, un
     v12 = PKEY_FilePlaceholderStatus;
     AsUInt32With = wil::PropertyStoreHelperBase<IPropertyStore>::GetAsUInt32WithDefault<_tagpropertykey>(
                      &v14,
-                     (__int128 *)&v12,
+                     &v12,
                      v8,
                      a2);
     v9 = AsUInt32With;

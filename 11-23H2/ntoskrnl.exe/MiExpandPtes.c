@@ -113,7 +113,7 @@ __int64 __fastcall MiExpandPtes(__int64 *a1, unsigned __int64 a2)
       *((_DWORD *)a1 + 6) = v21 | 2;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   v43 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
@@ -131,7 +131,7 @@ __int64 __fastcall MiExpandPtes(__int64 *a1, unsigned __int64 a2)
       SchedulerAssist[5] &= v27;
       if ( v28 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         OldIrql = v43;
       }
     }
@@ -159,7 +159,7 @@ LABEL_8:
       {
         dword_140D1D1CC &= ~2u;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v31 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -173,7 +173,7 @@ LABEL_8:
           v34[5] &= v35;
           if ( v28 )
           {
-            KiRemoveSystemWorkPriorityKick(v33);
+            KiRemoveSystemWorkPriorityKick((__int64)v33);
           }
         }
       }

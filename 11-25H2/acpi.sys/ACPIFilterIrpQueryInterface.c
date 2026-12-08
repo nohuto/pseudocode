@@ -154,7 +154,7 @@ LABEL_34:
     }
     return ACPIDispatchForwardIrp((ULONG_PTR)BugCheckParameter3, Irp);
   }
-  v12 = AcpiSdevIdentifierInterface((ULONG_PTR)BugCheckParameter3, (__int64)CurrentStackLocation);
+  v12 = AcpiSdevIdentifierInterface((ULONG_PTR)BugCheckParameter3, CurrentStackLocation);
   if ( v12 == -1073741637 )
   {
     return ACPIDispatchForwardIrp((ULONG_PTR)BugCheckParameter3, Irp);

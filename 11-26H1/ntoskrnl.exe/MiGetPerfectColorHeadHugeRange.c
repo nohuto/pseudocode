@@ -18,19 +18,18 @@ _QWORD *__fastcall MiGetPerfectColorHeadHugeRange(__int64 a1)
   int v3; // r12d
   __int64 v4; // rbp
   __int64 v5; // r11
-  __int64 v6; // rdx
+  int v6; // edx
   __int64 ColorHeadHugeRangeBase; // r14
   int v8; // r13d
   __int64 v9; // rbx
   _QWORD *v10; // rsi
   unsigned __int8 CurrentIrql; // di
   __int64 v12; // rsi
-  __int64 v13; // rdx
-  __int16 v16; // [rsp+68h] [rbp+10h]
-  unsigned int v17; // [rsp+70h] [rbp+18h] BYREF
+  __int16 v15; // [rsp+68h] [rbp+10h]
+  _KSCHEDULING_GROUP_POLICY v16; // [rsp+70h] [rbp+18h] BYREF
 
   v2 = *(_QWORD *)a1;
-  v16 = **(_WORD **)(v2 + 13896);
+  v15 = **(_WORD **)(v2 + 13896);
   v3 = (**(_DWORD **)(a1 + 16) != 0) + 1;
   v4 = (unsigned __int8)*(_DWORD *)(a1 + 28)
      % (unsigned int)dword_140E2DB40[((unsigned __int64)*(unsigned int *)(a1 + 28) >> 16) & 3];
@@ -66,30 +65,29 @@ _QWORD *__fastcall MiGetPerfectColorHeadHugeRange(__int64 a1)
       }
     }
     MiLockHugePfnInternal((__int64)v10, 0);
-    if ( ((*v10 >> 4) & 0x7FFLL) == v16 && (*v10 & 7) == v3 )
+    if ( ((*v10 >> 4) & 0x7FFLL) == v15 && (*v10 & 7) == v3 )
     {
       break;
     }
 LABEL_17:
     v12 = ((__int64)v10 - qword_140E2EFC0) >> 3;
-    v6 = (unsigned int)~(1 << v12);
+    v6 = ~(1 << v12);
     _InterlockedAnd((volatile signed __int32 *)(qword_140E2EFC8 + 4LL * (((unsigned int)v12 >> 5) & 0x1FFFF)), v6);
     if ( CurrentIrql != 17 )
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v6) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
     }
   }
-  v17 = 0;
+  v16.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(ColorHeadHugeRangeBase + 8 * v4), 3uLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v17);
+      KeYieldProcessorEx(&v16);
     }
     while ( (*(_QWORD *)(ColorHeadHugeRangeBase + 8 * v4) & 8) != 0 );
   }
@@ -100,16 +98,15 @@ LABEL_17:
   }
   MiUnlinkHugeRangeEx(*(_QWORD *)(*(_QWORD *)a1 + 13896LL), v9, 0);
   _InterlockedAnd64((volatile signed __int64 *)(ColorHeadHugeRangeBase + 8 * v4), 0xFFFFFFFFFFFFFFF7uLL);
-  v13 = ((unsigned int)(((__int64)v10 - qword_140E2EFC0) >> 3) >> 5) & 0x1FFFF;
   _InterlockedAnd(
-    (volatile signed __int32 *)(qword_140E2EFC8 + 4 * v13),
+    (volatile signed __int32 *)(qword_140E2EFC8
+                              + 4LL * (((unsigned int)(((__int64)v10 - qword_140E2EFC0) >> 3) >> 5) & 0x1FFFF)),
     ~(1 << (((__int64)v10 - qword_140E2EFC0) >> 3)));
   if ( CurrentIrql != 17 )
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v13) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }

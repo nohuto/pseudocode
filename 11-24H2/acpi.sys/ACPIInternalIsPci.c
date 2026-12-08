@@ -34,7 +34,7 @@ __int64 __fastcall ACPIInternalIsPci(ULONG_PTR a1)
   }
   DWORD2(Event_16) = -1073741275;
   KeInitializeEvent((PRKEVENT)&Event, SynchronizationEvent, 0);
-  v5 = IsPciDevice(*(_QWORD *)(DeviceExtension + 760), (__int64)&AmlisuppCompletePassive, (__int64)&Event, &v8);
+  v5 = IsPciDevice(*(_QWORD *)(DeviceExtension + 760), (__int64)AmlisuppCompletePassive, (__int64)&Event, &v8);
   if ( v5 == 259 )
   {
     KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);

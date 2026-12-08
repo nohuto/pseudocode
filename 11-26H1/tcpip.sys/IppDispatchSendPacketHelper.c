@@ -30,7 +30,7 @@
 void __fastcall IppDispatchSendPacketHelper(__int64 a1, __int64 *a2)
 {
   __int64 v2; // rax
-  __int64 p_Blink; // r12
+  _QWORD **p_Blink; // r12
   __int64 v4; // r14
   __int64 *v5; // rbx
   __int64 v6; // r15
@@ -59,7 +59,7 @@ void __fastcall IppDispatchSendPacketHelper(__int64 a1, __int64 *a2)
   _QWORD *StrongClonePacket; // rax
   PRTL_DYNAMIC_HASH_TABLE v30; // rcx
   _QWORD *v31; // rdx
-  __int64 *v32; // rax
+  __int64 **v32; // rax
   void *v33; // r8
   int v34; // eax
   unsigned __int64 v35; // r8
@@ -111,7 +111,7 @@ void __fastcall IppDispatchSendPacketHelper(__int64 a1, __int64 *a2)
   v8 = 1;
   if ( *(_DWORD *)v4 == 1701736521 )
   {
-    p_Blink = v4;
+    p_Blink = (_QWORD **)v4;
     if ( *(_DWORD *)(v4 + 24) == 3 && *(int *)(a1 + 19696) < 1 )
     {
       PacketCount = IppGetPacketCount(a2[1]);
@@ -180,9 +180,9 @@ void __fastcall IppDispatchSendPacketHelper(__int64 a1, __int64 *a2)
     {
       if ( NextEntryHashTable[-2].Signature == v6
         && !memcmp(&NextEntryHashTable[5].Linkage.Blink, Buf2, (unsigned __int16)v60)
-        && (!p_Blink || SHIDWORD(NextEntryHashTable[-1].Linkage.Blink) > *(_DWORD *)(p_Blink + 28)) )
+        && (!p_Blink || SHIDWORD(NextEntryHashTable[-1].Linkage.Blink) > *((_DWORD *)p_Blink + 7)) )
       {
-        p_Blink = (__int64)&NextEntryHashTable[-2].Linkage.Blink;
+        p_Blink = (_QWORD **)&NextEntryHashTable[-2].Linkage.Blink;
       }
       NextEntryHashTable = RtlGetNextEntryHashTable(HashTable[0], &Context);
     }
@@ -192,15 +192,15 @@ void __fastcall IppDispatchSendPacketHelper(__int64 a1, __int64 *a2)
     v7 = a1;
     if ( p_Blink )
     {
-      v24 = _InterlockedExchangeAdd64((volatile signed __int64 *)(p_Blink + 96), 2uLL) + 2;
+      v24 = _InterlockedExchangeAdd64((volatile signed __int64 *)p_Blink + 12, 2uLL) + 2;
       if ( v24 - 2 < 1 )
       {
         __fastfail(0xEu);
       }
       if ( v24 >> 1 == 1 && (v24 & 1) != 0 )
       {
-        _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(p_Blink + 8) + 316LL));
-        _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(*(_QWORD *)(p_Blink + 8) + 344LL) + 88LL));
+        _InterlockedDecrement((volatile signed __int32 *)p_Blink[1] + 79);
+        _InterlockedDecrement((volatile signed __int32 *)(p_Blink[1][43] + 88LL));
         _InterlockedDecrement((volatile signed __int32 *)SpinLock + 2);
         goto LABEL_95;
       }
@@ -237,7 +237,7 @@ LABEL_50:
         StrongClonePacket = IppCreateStrongClonePacket((__int64)v5);
         v30 = HashTable[0];
         v31 = StrongClonePacket;
-        v32 = v67;
+        v32 = (__int64 **)v67;
         v33 = Buf2;
         *v67 = v28;
         *(_QWORD *)&v30->TableSize = v33;
@@ -255,7 +255,7 @@ LABEL_50:
         **((_QWORD **)&v57 + 1) = v31;
         v26 = HashTable[0];
         *((_QWORD *)&v57 + 1) = v31;
-        v27 = (__int64 *)*v32;
+        v27 = *v32;
       }
       if ( (_QWORD)v57 )
       {
@@ -283,14 +283,14 @@ LABEL_85:
       {
         IppDereferenceNeighbor(v47);
         *((_BYTE *)v5 + 184) |= 0x80u;
-        v5[27] = p_Blink;
+        v5[27] = (__int64)p_Blink;
         goto LABEL_7;
       }
     }
     *((_BYTE *)v5 + 184) |= 0x80u;
-    v5[27] = p_Blink;
+    v5[27] = (__int64)p_Blink;
 LABEL_7:
-    v10 = *(_QWORD *)(p_Blink + 8);
+    v10 = (__int64)p_Blink[1];
     if ( v10 != v6 )
     {
       if ( !IppForwardPackets(v7, v6, v10, (__int64)v5, v4, 0, 0, (int *)&v68, &v69) )
@@ -368,10 +368,10 @@ LABEL_82:
   else
   {
     Neighbor = IppCreateNeighbor(v6);
-    p_Blink = (__int64)Neighbor;
+    p_Blink = (_QWORD **)Neighbor;
     if ( Neighbor )
     {
-      p_Blink = IppInitializeNeighbor(Neighbor);
+      p_Blink = IppInitializeNeighbor((_QWORD **)Neighbor, 0LL, Buf2, v61);
     }
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);

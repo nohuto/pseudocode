@@ -55,7 +55,7 @@ void __fastcall CAppListTileElement::OnPropertyChanged(
       v18 = 0LL;
       v17 = 0;
       if ( Windows::Internal::ResourceString::FindAndSize(
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              0x11FAu,
              v14,
              (const unsigned __int16 **)&v18,

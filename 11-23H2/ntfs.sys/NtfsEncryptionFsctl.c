@@ -76,15 +76,7 @@ __int64 __fastcall NtfsEncryptionFsctl(__int64 a1, _IRP *a2)
   v29 = 0;
   v47 = 0;
   *(_DWORD *)(a1 + 12) |= 1u;
-  if ( (unsigned int)NtfsDecodeFileObject(
-                       a1,
-                       (__int64)v4->FileObject,
-                       (__int64)&v35,
-                       &v37,
-                       (__int64)&v34,
-                       (__int64)&v36,
-                       0)
-     - 2 > 1
+  if ( (unsigned int)NtfsDecodeFileObject(a1, v4->FileObject, (__int64)&v35, &v37, (__int64)&v34, (__int64)&v36, 0) - 2 > 1
     || (v6 = v34, (*(_DWORD *)(v34 + 192) & 0x80000) != 0) )
   {
     v7 = -1073741811;
@@ -159,7 +151,7 @@ LABEL_96:
   }
   ExReleaseResourceLite(*(PERESOURCE *)(v12 + 136));
 LABEL_22:
-  v13 = NtfsMapUserBuffer((__int64)a2, 16);
+  v13 = NtfsMapUserBuffer(a2, 16);
   v41 = v13;
   Length = v4->Parameters.Read.Length;
   Parameters = v4->Parameters.CreatePipe.Parameters;

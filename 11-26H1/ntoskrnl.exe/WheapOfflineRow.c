@@ -136,7 +136,7 @@ LABEL_24:
     v12 = v14 >> 12;
     do
     {
-      WheapAttemptPhysicalPageOffline((LARGE_INTEGER)(v12 << 12), v12, (__int128 *)&MemDefect, 1, 0, 0, 0, (__int64)a2);
+      WheapAttemptPhysicalPageOffline((LARGE_INTEGER)(v12 << 12), v12, (__int128 *)&MemDefect, 1, 0, 0, 0, a2);
       ++v12;
     }
     while ( v12 <= v4 );

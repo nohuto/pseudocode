@@ -36,7 +36,7 @@ __int64 __fastcall PopSystemIrpCompletion(__int64 a1, IRP *a2, __int64 a3)
   struct _KPRCB *v17; // r10
   _DWORD *v18; // r8
   int v19; // eax
-  int v20; // r14d
+  NTSTATUS v20; // r14d
   NTSTATUS v21; // eax
   PRKSEMAPHORE *v22; // rbx
   IRP *v24; // [rsp+30h] [rbp-58h] BYREF
@@ -127,9 +127,9 @@ __int64 __fastcall PopSystemIrpCompletion(__int64 a1, IRP *a2, __int64 a3)
   }
   else
   {
-    DeviceThatFailedIrp = IoFindDeviceThatFailedIrp((__int64)a2);
+    DeviceThatFailedIrp = IoFindDeviceThatFailedIrp(a2);
   }
-  PopDequeueQuerySetIrp((__int64)a2);
+  PopDequeueQuerySetIrp(a2);
   PopFreeIrp(a2);
   v22 = (PRKSEMAPHORE *)qword_140C3CDB0;
   if ( (*(_BYTE *)qword_140C3CDB0 == 2 || *(_BYTE *)qword_140C3CDB0 == 3) && *((int *)qword_140C3CDB0 + 1) > 1 )

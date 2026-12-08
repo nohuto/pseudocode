@@ -42,7 +42,7 @@ void __fastcall CDxHandleBitmapRealization::UpdateAttributes(
   void (__fastcall *v28)(__int64, _QWORD); // rbx
   char *v29; // rcx
   unsigned int *v30; // rax
-  __int128 v31; // [rsp+20h] [rbp-48h] BYREF
+  struct tagRECT v31; // [rsp+20h] [rbp-48h] BYREF
   int v32; // [rsp+70h] [rbp+8h] BYREF
   int v33; // [rsp+78h] [rbp+10h] BYREF
 
@@ -58,7 +58,7 @@ void __fastcall CDxHandleBitmapRealization::UpdateAttributes(
   v9 = (char *)this + *(int *)(*((_QWORD *)this - 43) + 16LL) - 344;
   (*(void (__fastcall **)(char *, int *))(*(_QWORD *)v9 + 16LL))(v9, &v32);
   v12 = *((_DWORD *)this - 20);
-  v31 = *(_OWORD *)((char *)this - 212);
+  v31 = *(struct tagRECT *)((char *)this - 212);
   LOBYTE(v11) = v12 != DisplayId::None && v12 != DisplayId::All;
   v13 = *((_DWORD *)a2 + 34) & 1;
   if ( v13 != (*((_DWORD *)this - 32) & 1) || *((_QWORD *)a2 + 1) != *((_QWORD *)this - 32) )
@@ -109,8 +109,8 @@ void __fastcall CDxHandleBitmapRealization::UpdateAttributes(
         v6,
         v10,
         v11,
-        v31,
-        *((_QWORD *)&v31 + 1));
+        *(_QWORD *)&v31.left,
+        *(_QWORD *)&v31.right);
       v15 = 1;
     }
     v17 = *((unsigned int *)this - 54);
@@ -150,7 +150,9 @@ void __fastcall CDxHandleBitmapRealization::UpdateAttributes(
     CBitmapRealization::InvalidateDecodeBitmap(v4, 0);
   }
 LABEL_15:
-  if ( !TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IsEquivalentTo(&v31, (_DWORD *)this - 53) )
+  if ( !TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IsEquivalentTo(
+          &v31,
+          (struct tagRECT *)((char *)this - 212)) )
   {
     *((_BYTE *)this - 48) = 0;
   }

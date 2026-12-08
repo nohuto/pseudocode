@@ -32,7 +32,7 @@ void MmRemoveExecuteGrants()
   v2[3] = 0LL;
   LODWORD(v2[0]) = 1;
   LODWORD(v2[1]) = 20;
-  HIBYTE(v1[0]) = MiLockWorkingSetShared((__int64)Process);
+  HIBYTE(v1[0]) = MiLockWorkingSetShared(Process);
   MiWalkPageTables((__int64)v1);
   MiUnlockWorkingSetShared((__int64)Process, HIBYTE(v1[0]));
   MiFlushTbList((__int64)v2);

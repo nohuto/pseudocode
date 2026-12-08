@@ -31,7 +31,7 @@ __int64 __fastcall CDrivesDropTarget::Drop(
       ppStm = 0LL;
       if ( !CoMarshalInterThreadInterfaceInStream(&IID_IDataObject, (LPUNKNOWN)a2, &ppStm) )
       {
-        if ( SHCreateThread(MakeConnectionThreadProc, ppStm, 8u, 0LL) )
+        if ( SHCreateThread((LPTHREAD_START_ROUTINE)MakeConnectionThreadProc, ppStm, 8u, 0LL) )
         {
           v9 = 0;
         }
@@ -47,6 +47,6 @@ __int64 __fastcall CDrivesDropTarget::Drop(
   {
     v9 = -2147467259;
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
   return v9;
 }

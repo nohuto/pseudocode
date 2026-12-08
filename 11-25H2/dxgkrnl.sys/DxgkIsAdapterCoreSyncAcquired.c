@@ -18,7 +18,7 @@ BOOLEAN __fastcall DxgkIsAdapterCoreSyncAcquired(DXGADAPTER *a1, int a2)
   {
     return DXGADAPTER::IsCoreSyncAcquired(a1, a2);
   }
-  WdLogSingleEntry0(2LL);
+  WdLogSingleEntry0(2LL, a2);
   WdLogGlobalForLineNumber = 393;
   DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"No pAdapter specified", 393LL, 0LL, 0LL, 0LL, 0LL);
   return 0;

@@ -27,7 +27,7 @@ __int64 __fastcall CBridgeStreamInstanceProxy::DisconnectFromRightSubmix(unsigne
   __int64 v13; // [rsp+70h] [rbp+8h] BYREF
   __int64 v14; // [rsp+78h] [rbp+10h] BYREF
   __int64 v15; // [rsp+80h] [rbp+18h] BYREF
-  char *v16; // [rsp+88h] [rbp+20h] BYREF
+  unsigned __int64 v16; // [rsp+88h] [rbp+20h] BYREF
 
   v13 = 0LL;
   v1 = (__int64 *)(this - 16);
@@ -46,7 +46,7 @@ __int64 __fastcall CBridgeStreamInstanceProxy::DisconnectFromRightSubmix(unsigne
     {
       v14 = *(_QWORD *)(this - 8);
       v15 = *v1;
-      v16 = (char *)(this - 40);
+      v16 = this - 40;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>>(
         v8,
         byte_1801A545F,

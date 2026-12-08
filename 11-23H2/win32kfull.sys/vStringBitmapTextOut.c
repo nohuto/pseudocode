@@ -10,7 +10,7 @@
 char __fastcall vStringBitmapTextOut(STROBJ *a1, unsigned int *a2, unsigned int a3)
 {
   LONG left; // ebx
-  PGLYPHPOS pgp; // r8
+  GLYPHPOS *pgp; // r8
   LONG top; // ebp
   char result; // al
   GLYPHBITS *pgb; // rcx
@@ -32,7 +32,7 @@ char __fastcall vStringBitmapTextOut(STROBJ *a1, unsigned int *a2, unsigned int 
     pgb = pgp->pgdf->pgb;
     pgp->ptl.x += pgb->ptlOrigin.x - left;
     pgp->ptl.y += pgb->ptlOrigin.y - top;
-    return vDrawGlyph(a2, a3, (__int64)pgp);
+    return vDrawGlyph(a2, a3, pgp);
   }
   return result;
 }

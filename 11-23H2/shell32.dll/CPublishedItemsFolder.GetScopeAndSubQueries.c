@@ -143,7 +143,7 @@ LABEL_19:
             {
               if ( !(unsigned int)ShouldShowItemBasedOnCapabilities(v20, v14) )
               {
-                GetDefaultItemScopes((__int64)ppv, v8, a3, (__int64)v14, v16, &v13);
+                GetDefaultItemScopes((__int64)ppv, v8, a3, v14, v16, &v13);
               }
               ((void (__fastcall *)(struct IShellItem *))v14->lpVtbl->Release)(v14);
             }

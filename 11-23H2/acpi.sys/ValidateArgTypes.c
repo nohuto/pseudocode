@@ -49,7 +49,7 @@
  *     PrintDebugMessage
  */
 
-__int64 __fastcall ValidateArgTypes(__int64 a1, __int64 a2, char a3, char *a4)
+__int64 ValidateArgTypes(__int64 a1, __int64 a2, char a3, char *a4, ...)
 {
   unsigned int v4; // r10d
   int v5; // esi
@@ -80,7 +80,7 @@ __int64 __fastcall ValidateArgTypes(__int64 a1, __int64 a2, char a3, char *a4)
   int v35; // ecx
   int v36; // ecx
   int v37; // ecx
-  __int64 v38; // [rsp+30h] [rbp-38h]
+  signed __int64 v38; // [rsp+30h] [rbp-38h]
 
   v4 = 0;
   v5 = 0;

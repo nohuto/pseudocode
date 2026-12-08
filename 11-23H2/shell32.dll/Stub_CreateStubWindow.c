@@ -29,7 +29,7 @@ HWND __fastcall Stub_CreateStubWindow(struct tagPOINT a1, HWND a2)
   WndClass.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   WndClass.hbrBackground = (HBRUSH)GetStockObject(0);
   WndClass.lpszClassName = L"StubWindow32";
-  WndClass.hInstance = &_ImageBase;
+  WndClass.hInstance = (HINSTANCE)&_ImageBase;
   RegisterClassW(&WndClass);
   v3 = 0x40000;
   if ( (unsigned int)IsBiDiLocalizedSystemEx(v4) )

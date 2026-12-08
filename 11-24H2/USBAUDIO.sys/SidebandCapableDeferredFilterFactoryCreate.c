@@ -53,7 +53,7 @@ void __fastcall SidebandCapableDeferredFilterFactoryCreate(
     goto LABEL_19;
   }
   v10 = (GUID *)*((_QWORD *)v3 + 23);
-  v6 = IsDeviceInSidebandMode((__int64)Context, &v14);
+  v6 = IsDeviceInSidebandMode(Context, &v14);
   if ( v6 < 0 )
   {
     goto LABEL_19;

@@ -47,7 +47,7 @@ BOOLEAN __stdcall PsDisableImpersonation(PETHREAD Thread, PSE_IMPERSONATION_STAT
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&Thread[1].WaitBlockList, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&Thread[1].WaitBlockList);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&Thread[1].WaitBlockList);
     }
     KeAbPostRelease((ULONG_PTR)&Thread[1].WaitBlockList);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);

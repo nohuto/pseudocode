@@ -39,7 +39,7 @@ __int64 __fastcall ADAPTER_RENDER::InitializePowerManagement(ADAPTER_RENDER *thi
   v23 = 0;
   v21 = *(_QWORD *)(v1 + 216);
   v18[1] = DxgSetPowerComponentActiveNoWaitCB;
-  v18[0] = &DxgSetPowerComponentActiveCBInternal;
+  v18[0] = DxgSetPowerComponentActiveCBInternal;
   v18[2] = DxgSetPowerComponentIdleCBInternal;
   v18[3] = DxgSetPowerComponentActiveNoWaitForceAsyncCB;
   v18[4] = DxgSetPowerComponentIdleForceAsyncCBInternal;

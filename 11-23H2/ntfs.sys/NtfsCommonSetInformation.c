@@ -401,7 +401,7 @@ LABEL_96:
         }
         if ( FsContext2 && *(_QWORD *)(FsContext2 + 80) )
         {
-          Statusa = TxfSetupTransactionContextFromCcb(a1, (__int64)v55, 1, 0, 0LL);
+          Statusa = TxfSetupTransactionContextFromCcb(a1, v55, 1, 0, 0LL);
           if ( Statusa )
           {
             if ( NtfsStatusDebugFlags
@@ -638,7 +638,7 @@ LABEL_250:
                           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, Status, 0xF0C5Du);
                         }
                         NtfsExtendedCompleteRequestInternal(a1, 0LL, Status, 0, 1);
-                        NtfsWalkDownTreeOnDisk(a1, v55, (__int64)Irp, 20LL, (__int64)NtfsInheritStorageReserveId, &v60);
+                        NtfsWalkDownTreeOnDisk(a1, v55, Irp, 20LL, (__int64)NtfsInheritStorageReserveId, &v60);
                       }
                       if ( NtfsStatusDebugFlags )
                       {
@@ -682,10 +682,10 @@ LABEL_290:
                       goto LABEL_274;
                     case 0x40u:
 LABEL_210:
-                      valid = NtfsSetDispositionInfo(a1, v55, (__int64)Irp, FsContext, FsContext2);
+                      valid = NtfsSetDispositionInfo(a1, v55, Irp, FsContext, FsContext2);
                       break;
                     case 4u:
-                      valid = NtfsSetBasicInfo(a1, (__int64)v55, (__int64)Irp, FsContext, FsContext2);
+                      valid = NtfsSetBasicInfo(a1, (__int64)v55, Irp, FsContext, FsContext2);
                       break;
                     default:
                       switch ( Options )
@@ -713,7 +713,7 @@ LABEL_210:
                           v41 = v54;
                           goto LABEL_216;
                         case 0x27u:
-                          valid = NtfsSetValidDataLengthInfo(a1, (__int64)Irp, FsContext, FsContext2);
+                          valid = NtfsSetValidDataLengthInfo(a1, Irp, FsContext, FsContext2);
                           goto LABEL_213;
                         case 0x28u:
                           valid = NtfsSetShortNameInfo(a1, (__int64)v55, Irp, v56, FsContext, FsContext2);
@@ -723,22 +723,17 @@ LABEL_210:
                           goto LABEL_213;
                         case 0x43u:
                           v41 = v54;
-                          valid = NtfsSetDesiredStorageClassInfo(a1, (__int64)Irp, v54);
+                          valid = NtfsSetDesiredStorageClassInfo(a1, Irp, v54);
                           goto LABEL_214;
                         case 0x47u:
                           valid = NtfsSetCaseSensitiveInfo(a1, 0x1C0000000LL, (__int64)Irp, FsContext, FsContext2);
                           goto LABEL_213;
                         case 0x4Au:
                           v41 = v54;
-                          valid = NtfsSetStorageReserveIdInfo(a1, (__int64)Irp, v54, FsContext2);
+                          valid = NtfsSetStorageReserveIdInfo(a1, Irp, v54, FsContext2);
                           goto LABEL_214;
                         case 0x4Cu:
-                          valid = NtfsSetKnownFolderInfo(
-                                    (_LIST_ENTRY *)a1,
-                                    0x1C0000000LL,
-                                    (__int64)Irp,
-                                    FsContext,
-                                    FsContext2);
+                          valid = NtfsSetKnownFolderInfo((_LIST_ENTRY *)a1, 0x1C0000000LL, Irp, FsContext, FsContext2);
                           goto LABEL_213;
                         default:
                           v24 = -1073741811;

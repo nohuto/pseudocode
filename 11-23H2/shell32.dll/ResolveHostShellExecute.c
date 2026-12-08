@@ -24,7 +24,7 @@
  */
 
 // Hidden C++ exception states: #wind=7 #try_helpers=1
-__int64 __fastcall ResolveHostShellExecute(__int64 a1, _BYTE *a2, HSTRING *a3)
+__int64 __fastcall ResolveHostShellExecute(struct _SHELLEXECUTEINFOW *a1, _BYTE *a2, HSTRING *a3)
 {
   __int64 v6; // rcx
   unsigned int v7; // eax
@@ -42,7 +42,7 @@ __int64 __fastcall ResolveHostShellExecute(__int64 a1, _BYTE *a2, HSTRING *a3)
   __int64 v20; // [rsp+50h] [rbp-38h] BYREF
   __int64 v21; // [rsp+58h] [rbp-30h] BYREF
 
-  PopulateHostShellExecuteRequest((void (__fastcall *)(__int64, __int64 *))&v21, a1);
+  PopulateHostShellExecuteRequest((void (__fastcall *)(__int64, __int64 *))&v21, (__int64)a1);
   v17 = &v21;
   v18[1] = (volatile signed __int32 *)&qword_18082A678;
   _InterlockedIncrement64(&qword_18082A678);
@@ -115,7 +115,7 @@ __int64 __fastcall ResolveHostShellExecute(__int64 a1, _BYTE *a2, HSTRING *a3)
   }
   else
   {
-    *(_QWORD *)(a1 + 56) = (int)winrt::impl::consume_Windows_Internal_System_IHostShellExecuteResult<winrt::Windows::Internal::System::IHostShellExecuteResult>::Result(&v20);
+    a1->hInstApp = (HINSTANCE)(int)winrt::impl::consume_Windows_Internal_System_IHostShellExecuteResult<winrt::Windows::Internal::System::IHostShellExecuteResult>::Result(&v20);
     if ( v20 )
     {
       winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&v20);

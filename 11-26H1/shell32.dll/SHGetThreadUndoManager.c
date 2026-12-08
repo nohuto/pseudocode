@@ -25,8 +25,8 @@ __int64 __fastcall SHGetThreadUndoManager(void **ppv, int a2)
   DWORD v4; // ecx
   void *Value; // rax
   int v6; // ebx
-  struct IThreadUndoManager *v8; // rdx
-  struct IThreadUndoManager *v9; // [rsp+20h] [rbp-18h] BYREF
+  struct IThreadUndoManager *Ptr; // rdx
+  _EVENT_DATA_DESCRIPTOR v9; // [rsp+20h] [rbp-18h] BYREF
 
   *ppv = 0LL;
   v4 = g_tlsUndoManager;
@@ -53,13 +53,13 @@ __int64 __fastcall SHGetThreadUndoManager(void **ppv, int a2)
   {
     if ( a2 )
     {
-      v9 = 0LL;
+      v9.Ptr = 0LL;
       v6 = SHCreateLocalServer(&CLSID_DesktopUndoManager, 0, &GUID_9c4960d4_7626_4e13_beec_1adad82ff5a0, (LPVOID *)&v9);
       if ( v6 < 0 )
       {
         goto LABEL_18;
       }
-      v8 = v9;
+      Ptr = (struct IThreadUndoManager *)v9.Ptr;
     }
     else
     {
@@ -67,24 +67,24 @@ __int64 __fastcall SHGetThreadUndoManager(void **ppv, int a2)
       {
         return (unsigned int)-2147024891;
       }
-      v9 = 0LL;
+      v9.Ptr = 0LL;
       v6 = TryAcquireDesktopUndoManagerFromROT(&v9);
-      if ( v6 < 0 || (v8 = v9) == 0LL )
+      if ( v6 < 0 || (Ptr = (struct IThreadUndoManager *)v9.Ptr) == 0LL )
       {
 LABEL_18:
-        wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&v9);
+        wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&v9);
         return (unsigned int)v6;
       }
     }
-    v6 = SHCreateThreadUndoManager(ppv, v8);
+    v6 = SHCreateThreadUndoManager(ppv, Ptr);
     goto LABEL_18;
   }
-  v9 = 0LL;
+  v9.Ptr = 0LL;
   v6 = SHCreateLocalServer(&CLSID_DesktopUndoManager, 0, &GUID_9c4960d4_7626_4e13_beec_1adad82ff5a0, (LPVOID *)&v9);
   if ( v6 >= 0 )
   {
-    v6 = SHCreateThreadUndoManager(ppv, v9);
-    (*(void (__fastcall **)(struct IThreadUndoManager *))(*(_QWORD *)v9 + 16LL))(v9);
+    v6 = SHCreateThreadUndoManager(ppv, (struct IThreadUndoManager *)v9.Ptr);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v9.Ptr + 16LL))(v9.Ptr);
   }
   return (unsigned int)v6;
 }

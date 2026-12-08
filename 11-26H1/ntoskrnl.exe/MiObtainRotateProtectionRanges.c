@@ -14,7 +14,7 @@ __int64 __fastcall MiObtainRotateProtectionRanges(ULONG_PTR a1, unsigned __int64
 {
   int v5; // edi
   _KPROCESS *Process; // r12
-  __int64 v10; // rdx
+  unsigned __int64 v10; // rdx
   unsigned __int8 v11; // r15
   int v12; // ebp
   int v13; // eax
@@ -23,13 +23,13 @@ __int64 __fastcall MiObtainRotateProtectionRanges(ULONG_PTR a1, unsigned __int64
   _QWORD *v17; // rcx
   __int64 v18; // rax
   __int128 v19; // [rsp+30h] [rbp-68h] BYREF
-  __int64 v20; // [rsp+40h] [rbp-58h]
+  unsigned __int64 v20; // [rsp+40h] [rbp-58h]
 
   v20 = 0LL;
   v5 = 0;
   v19 = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
-  v11 = MiLockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink);
+  v11 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1024));
   while ( a2 <= a3 )
   {
     MiQueryAddressState(a2, a3, v11, a1, 0LL, (__int64)&v19);

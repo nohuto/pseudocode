@@ -23,7 +23,7 @@ __int64 __fastcall RaidAdapterSetSystemPowerCompletion(__int64 a1, __int64 a2)
   PIRP *Irp; // [rsp+28h] [rbp-30h]
 
   v3 = 1;
-  RaidAdapter = GetRaidAdapter(a1);
+  RaidAdapter = GetRaidAdapter((_DEVICE_OBJECT *)a1);
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
     && WPP_GLOBAL_Control->Level >= 4u )
@@ -42,7 +42,7 @@ __int64 __fastcall RaidAdapterSetSystemPowerCompletion(__int64 a1, __int64 a2)
   {
     v3 = 0;
 LABEL_7:
-    v8 = RaidAdapterSetDevicePowerCompletionRoutine;
+    v8 = (REQUEST_POWER_COMPLETE *)RaidAdapterSetDevicePowerCompletionRoutine;
     Context = (void *)a2;
     goto LABEL_8;
   }
@@ -50,7 +50,7 @@ LABEL_7:
   {
     goto LABEL_7;
   }
-  v8 = StorPortAdapterPoFxD0Completion;
+  v8 = (REQUEST_POWER_COMPLETE *)StorPortAdapterPoFxD0Completion;
   Context = RaidAdapter;
 LABEL_8:
   if ( *(_BYTE *)(a2 + 65) )

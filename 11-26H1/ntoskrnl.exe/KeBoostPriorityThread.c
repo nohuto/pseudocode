@@ -35,7 +35,7 @@ void __fastcall KeBoostPriorityThread(struct _KTHREAD *a1, int a2)
   signed __int32 v18; // eax
   signed __int32 v19; // ett
   unsigned __int64 v20; // rcx
-  unsigned int v21; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v21; // [rsp+70h] [rbp+8h] BYREF
   struct _SINGLE_LIST_ENTRY v22; // [rsp+80h] [rbp+18h] BYREF
 
   if ( a1->Process != (_KPROCESS *)&unk_140FCAF40 )
@@ -52,7 +52,7 @@ void __fastcall KeBoostPriorityThread(struct _KTHREAD *a1, int a2)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    v21 = 0;
+    v21.Value = 0;
     CurrentThread = CurrentPrcb->CurrentThread;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
     {
@@ -93,7 +93,7 @@ void __fastcall KeBoostPriorityThread(struct _KTHREAD *a1, int a2)
         else
         {
           _disable();
-          updated = KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, (__int64)a1, 0LL);
+          updated = KiUpdateTotalCyclesCurrentThread(CurrentPrcb, (__int64)a1, 0LL);
           v15 = KeGetCurrentPrcb();
           CycleTime = updated;
           SchedulerAssist = (signed __int32 *)v15->SchedulerAssist;
@@ -120,7 +120,7 @@ void __fastcall KeBoostPriorityThread(struct _KTHREAD *a1, int a2)
           _interlockedbittestandreset((volatile signed __int32 *)&a1->116 + 1, 5u);
         }
         a1->QuantumTarget = v20;
-        KiSetPriorityThread((unsigned __int64)a1, &v22, v13);
+        KiSetPriorityThread(a1, &v22, v13);
         v4 = v13;
       }
     }

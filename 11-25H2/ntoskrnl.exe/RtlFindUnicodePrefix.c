@@ -200,7 +200,7 @@ LABEL_19:
   if ( CaseInsensitiveIndex )
   {
     v24 = v7;
-    while ( (unsigned int)CompareUnicodeStrings((__int64)v24->Prefix, (__int64)FullName) - 1 > 1 )
+    while ( (unsigned int)CompareUnicodeStrings((__int64)v24->Prefix, FullName) - 1 > 1 )
     {
       v24 = v24->CaseMatch;
       if ( v24 == v7 )

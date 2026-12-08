@@ -160,7 +160,7 @@ char __fastcall MiInitializePfn(__int64 a1, unsigned __int64 a2, unsigned int a3
           SchedulerAssist[5] &= v25;
           if ( v26 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

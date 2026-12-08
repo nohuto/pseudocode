@@ -24,9 +24,9 @@
 
 void __fastcall FsRtlPrivateCheckWaitingLocks(_QWORD *a1, KSPIN_LOCK *a2, KIRQL a3)
 {
-  _QWORD **v3; // rsi
-  _QWORD *i; // rdi
-  __int64 v7; // r15
+  KSPIN_LOCK *v3; // rsi
+  KSPIN_LOCK *i; // rdi
+  KSPIN_LOCK v7; // r15
   __int64 v8; // rbx
   char v9; // al
   char v10; // r12
@@ -36,21 +36,20 @@ void __fastcall FsRtlPrivateCheckWaitingLocks(_QWORD *a1, KSPIN_LOCK *a2, KIRQL 
   __int128 v14; // [rsp+30h] [rbp-30h] BYREF
   PVOID Object[2]; // [rsp+40h] [rbp-20h]
   __int128 v16; // [rsp+50h] [rbp-10h]
-  int v17; // [rsp+A8h] [rbp+48h] BYREF
-  KIRQL NewIrql; // [rsp+B0h] [rbp+50h]
-  __int64 v19; // [rsp+B8h] [rbp+58h]
+  struct _IO_STATUS_BLOCK v17; // [rsp+A8h] [rbp+48h] BYREF
+  __int64 v18; // [rsp+B8h] [rbp+58h]
 
-  NewIrql = a3;
-  v17 = 0;
-  v3 = (_QWORD **)(a2 + 3);
-  for ( i = (_QWORD *)a2[3]; i; i = *v3 )
+  LOBYTE(v17.Information) = a3;
+  v17.Status = 0;
+  v3 = a2 + 3;
+  for ( i = (KSPIN_LOCK *)a2[3]; i; i = (KSPIN_LOCK *)*v3 )
   {
     v7 = i[3];
     v14 = 0LL;
     *(_OWORD *)Object = 0LL;
     v16 = 0LL;
     v8 = *(_QWORD *)(v7 + 184);
-    v19 = v8;
+    v18 = v8;
     *(_QWORD *)&v14 = *(_QWORD *)(v8 + 24);
     *((_QWORD *)&v14 + 1) = **(_QWORD **)(v8 + 8);
     *((_QWORD *)&v16 + 1) = *((_QWORD *)&v14 + 1) + v14 - 1;
@@ -83,9 +82,9 @@ void __fastcall FsRtlPrivateCheckWaitingLocks(_QWORD *a1, KSPIN_LOCK *a2, KIRQL 
     }
     if ( v12 )
     {
-      inserted = FsRtlPrivateInsertLock(a1, *(_QWORD *)(v19 + 48), &v14);
-      *v3 = (_QWORD *)*i;
-      if ( i == (_QWORD *)a2[4] )
+      inserted = FsRtlPrivateInsertLock(a1, *(_QWORD *)(v18 + 48), &v14);
+      *v3 = *i;
+      if ( i == (KSPIN_LOCK *)a2[4] )
       {
         a2[4] = (KSPIN_LOCK)v3;
       }
@@ -93,25 +92,25 @@ void __fastcall FsRtlPrivateCheckWaitingLocks(_QWORD *a1, KSPIN_LOCK *a2, KIRQL 
       {
         *(_QWORD *)(v7 + 56) = 0LL;
       }
-      KeReleaseSpinLock(a2, NewIrql);
+      KeReleaseSpinLock(a2, v17.Information);
       ObfReferenceObjectWithTag(Object[1], 'tlfD');
       FsRtlCompleteLockIrpReal(a1[1], i[2], (IRP *)v7, inserted == 0 ? 0xC000009A : 0, &v17, (__int64)Object[1]);
       if ( inserted )
       {
-        if ( v17 < 0 )
+        if ( v17.Status < 0 )
         {
           FsRtlPrivateRemoveLock(a1, (__int64)&v14, 0);
         }
       }
       ObfDereferenceObjectWithTag(Object[1], 'tlfD');
-      NewIrql = KeAcquireSpinLockRaiseToDpc(a2);
-      v3 = (_QWORD **)(a2 + 3);
+      LOBYTE(v17.Information) = KeAcquireSpinLockRaiseToDpc(a2);
+      v3 = a2 + 3;
       ExFreeToNPagedLookasideList(&FsRtlWaitingLockLookasideList, i);
     }
     else
     {
 LABEL_17:
-      v3 = (_QWORD **)i;
+      v3 = i;
     }
   }
 }

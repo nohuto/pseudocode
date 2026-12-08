@@ -28,7 +28,7 @@ void __fastcall MiPageBootRegistry(__int64 a1, __int64 a2)
   signed __int64 v5; // r15
   __int64 v6; // rbx
   __int64 *ProcessorFlushList; // rsi
-  char *AnyMultiplexedVm; // r13
+  _KPROCESS *AnyMultiplexedVm; // r13
   unsigned __int8 v9; // al
   __int64 v10; // rdi
   __int64 v11; // rcx
@@ -66,8 +66,8 @@ void __fastcall MiPageBootRegistry(__int64 a1, __int64 a2)
     v32 = 0LL;
     v27 = Pool + 1;
     ProcessorFlushList = 0LL;
-    AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-    v9 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+    AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
+    v9 = MiLockWorkingSetShared(AnyMultiplexedVm);
     v10 = a1 + 352;
     v31 = v9;
     v11 = *(_QWORD *)(v10 + 8);

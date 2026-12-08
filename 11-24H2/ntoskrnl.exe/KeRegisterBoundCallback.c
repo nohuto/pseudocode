@@ -22,7 +22,7 @@ PVOID KeRegisterBoundCallback(PBOUND_CALLBACK CallbackRoutine)
     v4 = v3;
     if ( v3 )
     {
-      if ( ExCompareExchangeCallBack(&KiBoundsCallback, v3, 0LL) )
+      if ( ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&KiBoundsCallback, v3, 0LL) )
       {
         return CallbackRoutine;
       }

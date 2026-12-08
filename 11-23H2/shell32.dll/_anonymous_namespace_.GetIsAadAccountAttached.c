@@ -33,7 +33,7 @@ char anonymous_namespace_::GetIsAadAccountAttached()
   winrt *v2; // rax
   volatile __int64 *v3; // rbx
   volatile __int64 **v4; // rax
-  _QWORD *v5; // rax
+  struct IInspectableVtbl *v5; // rax
   __int64 v6; // rdx
   __int64 v7; // r8
   char IsAadAccountAttached; // bl
@@ -87,9 +87,9 @@ char anonymous_namespace_::GetIsAadAccountAttached()
       {
         winrt::com_ptr__anonymous_namespace_::AccountStatusMonitor_::unconditional_release_ref(&v12);
       }
-      v5 = winrt::com_ptr__anonymous_namespace_::AccountStatusMonitor_::as_winrt::Windows::Foundation::IInspectable_(
-             &v13,
-             &v12);
+      v5 = (struct IInspectableVtbl *)winrt::com_ptr__anonymous_namespace_::AccountStatusMonitor_::as_winrt::Windows::Foundation::IInspectable_(
+                                        &v13,
+                                        &v12);
       v17[0] = v1;
       winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
         (__int64 *)&v14,

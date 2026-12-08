@@ -105,7 +105,7 @@ LABEL_3:
             }
             else
             {
-              NtfsPostSpecial((__int64)a1, a3, NtfsRepairObjectId, 0LL, 14);
+              NtfsPostSpecial((__int64)a1, a3, (__int64 (__fastcall *)(int))NtfsRepairObjectId, 0LL, 14);
             }
             NtfsCleanupTransaction((__int64)a1, 0, 0);
           }

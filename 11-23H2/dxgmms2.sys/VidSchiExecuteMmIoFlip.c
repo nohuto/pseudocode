@@ -106,7 +106,7 @@ __int64 __fastcall VidSchiExecuteMmIoFlip(
   __int64 v68; // r9
   __int64 v69; // rdx
   int v70; // eax
-  unsigned __int8 (__fastcall *v71)(void *); // rdx
+  unsigned __int8 (__fastcall *v71)(char *); // rdx
   __int64 v72; // rax
   unsigned int v73; // edx
   struct VIDSCH_FLIP_MULTIPLANE_OVERLAY2 *v74; // rcx

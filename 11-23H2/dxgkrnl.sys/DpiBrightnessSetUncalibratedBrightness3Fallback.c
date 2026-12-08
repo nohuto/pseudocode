@@ -38,7 +38,7 @@ __int64 __fastcall DpiBrightnessSetUncalibratedBrightness3Fallback(struct _DEVIC
     if ( (v13 & 4) == 0 )
     {
       KeWaitForSingleObject(DeviceExtension + 4408, Executive, 0, 0, 0LL);
-      v7 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 1);
+      v7 = DpiAcquireCoreSyncAccessSafe(a1, 1);
       MiniportInterface = v7;
       if ( v7 < 0 )
       {
@@ -67,7 +67,7 @@ LABEL_20:
           if ( MiniportInterface < 0 )
           {
             MiniportInterface = DpiQueryMiniportInterface(
-                                  (__int64)a1,
+                                  a1,
                                   (__int128 *)&GUID_DEVINTERFACE_BRIGHTNESS,
                                   56,
                                   1,
@@ -91,7 +91,7 @@ LABEL_20:
       }
       WdLogSingleEntry1(3LL, v8);
 LABEL_19:
-      DpiReleaseCoreSyncAccessSafe((__int64)a1, 1, v9);
+      DpiReleaseCoreSyncAccessSafe(a1, 1, v9);
       goto LABEL_20;
     }
   }

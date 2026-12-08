@@ -99,7 +99,7 @@ __int64 __fastcall NvmeGetNamespaceDescriptorListIdentify(__int64 a1)
       while ( v8 );
     }
   }
-  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, ExtendedCommand);
   NvmeFreeDmaBuffer(a1, 0x1000u, v14, v16, *((__int64 *)&v16 + 1));
   return (unsigned int)DmaBuffer;
 }

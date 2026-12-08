@@ -18,7 +18,7 @@
 __int64 __fastcall CShapePtr::GetTightBounds(CPolygonShape **a1, __int64 a2, CMILMatrix *a3)
 {
   CPolygonShape *v3; // rbx
-  __int64 (__fastcall *v6)(__int64, __int64, __int64); // rax
+  __int64 (__fastcall *v6)(__int64, struct D2D_RECT_F *, __int64); // rax
   _OWORD *v7; // rcx
   unsigned __int64 v8; // rbp
   __int64 v9; // rcx
@@ -35,8 +35,8 @@ __int64 __fastcall CShapePtr::GetTightBounds(CPolygonShape **a1, __int64 a2, CMI
   {
     return 2291662987LL;
   }
-  v6 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v3 + 48LL);
-  if ( (char *)v6 == (char *)CRectanglesShape::GetTightBounds )
+  v6 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(*(_QWORD *)v3 + 48LL);
+  if ( v6 == CRectanglesShape::GetTightBounds )
   {
     v7 = (_OWORD *)*((_QWORD *)v3 + 2);
     if ( *((_OWORD **)v3 + 3) == v7 )

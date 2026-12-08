@@ -36,58 +36,58 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::DashboardMa
   __int64 *v5; // rax
   __int64 *v6; // rax
   bool IsDashboardExtensionPresent; // di
-  volatile signed __int32 *v8; // rbx
+  __int64 v8; // rbx
   __int64 *v9; // rax
   char v10; // di
-  volatile signed __int32 *v11; // rbx
-  volatile signed __int32 *v12; // rbx
+  IUnknownVtbl *v11; // rbx
+  __int64 v12; // rbx
   bool v13; // zf
   char v14; // bl
   int v15; // eax
   signed int v16; // eax
   __int64 *v17; // rdi
   char v18; // si
-  volatile signed __int32 *v19; // rbx
+  __int64 v19; // rbx
   int v21; // [rsp+20h] [rbp-69h]
   LPVOID v22; // [rsp+30h] [rbp-59h] BYREF
   int v23; // [rsp+38h] [rbp-51h]
-  volatile signed __int32 *v24; // [rsp+40h] [rbp-49h] BYREF
+  IUnknownVtbl *v24; // [rsp+40h] [rbp-49h] BYREF
   __int128 v25; // [rsp+50h] [rbp-39h] BYREF
   unsigned int v26; // [rsp+60h] [rbp-29h] BYREF
   __int128 v27; // [rsp+68h] [rbp-21h]
   _BYTE v28[56]; // [rsp+80h] [rbp-9h] BYREF
-  volatile signed __int32 *v29; // [rsp+B8h] [rbp+2Fh]
+  __int64 v29; // [rsp+B8h] [rbp+2Fh]
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
-  volatile signed __int32 *v31; // [rsp+F0h] [rbp+67h] BYREF
+  struct IUnknown v31; // [rsp+F0h] [rbp+67h] BYREF
   __int128 *v32; // [rsp+100h] [rbp+77h] BYREF
-  volatile signed __int32 *v33; // [rsp+108h] [rbp+7Fh] BYREF
+  IUnknownVtbl *v33; // [rsp+108h] [rbp+7Fh] BYREF
 
   v23 = 0;
-  v31 = 0LL;
+  v31.lpVtbl = 0LL;
   v25 = *a3;
   v32 = &v25;
   v5 = tip2::details::tip_make_shared_nothrow<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>,_GUID * &>(
          (__int64 *)&v33,
          (__int64 *)&v32);
   wil::com_ptr_t<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>,wil::err_returncode_policy>::operator=(
-    &v31,
+    (volatile signed __int32 **)&v31,
     (volatile signed __int32 **)v5);
-  wil::com_ptr_t<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>,wil::err_returncode_policy>(&v33);
-  v6 = (__int64 *)tip2::tip_test<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::ensure_data(&v31);
+  wil::com_ptr_t<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>,wil::err_returncode_policy>((volatile signed __int32 **)&v33);
+  v6 = (__int64 *)tip2::tip_test<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::ensure_data((volatile signed __int32 **)&v31);
   tip2::test_watcher<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::test_watcher<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(
     (struct wil::details::IFailureCallback *)v28,
     v6);
-  wil::com_ptr_t<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>,wil::err_returncode_policy>(&v31);
+  wil::com_ptr_t<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>,wil::err_returncode_policy>((volatile signed __int32 **)&v31);
   IsDashboardExtensionPresent = winrt::Windows::Internal::Shell::implementation::DashboardManager::IsDashboardExtensionPresent();
   v8 = v29;
-  v31 = v29;
+  v31.lpVtbl = (IUnknownVtbl *)v29;
   if ( v29 )
   {
-    _InterlockedIncrement(v29 + 94);
+    _InterlockedIncrement((volatile signed __int32 *)(v29 + 376));
   }
-  tip2::details::shared_data<1,0,0>::begin_update((__int64)(v8 + 2));
-  *((_BYTE *)v8 + 273) = IsDashboardExtensionPresent;
-  tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>(&v31);
+  tip2::details::shared_data<1,0,0>::begin_update(v8 + 8);
+  *(_BYTE *)(v8 + 273) = IsDashboardExtensionPresent;
+  tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>((volatile signed __int32 **)&v31);
   wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v25, (RTL_SRWLOCK *)(a1 + 128));
   if ( *(_BYTE *)(a1 + 312) )
   {
@@ -97,8 +97,8 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::DashboardMa
   }
   else
   {
-    v11 = *(volatile signed __int32 **)(a1 + 136);
-    v31 = v11;
+    v11 = *(IUnknownVtbl **)(a1 + 136);
+    v31.lpVtbl = v11;
     Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v31);
     v9 = (__int64 *)&v31;
     v10 = 2;
@@ -120,14 +120,14 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::DashboardMa
     goto LABEL_14;
   }
   v12 = v29;
-  v31 = v29;
+  v31.lpVtbl = (IUnknownVtbl *)v29;
   if ( v29 )
   {
-    _InterlockedIncrement(v29 + 94);
+    _InterlockedIncrement((volatile signed __int32 *)(v29 + 376));
   }
-  tip2::details::shared_data<1,0,0>::begin_update((__int64)(v12 + 2));
+  tip2::details::shared_data<1,0,0>::begin_update(v12 + 8);
   v10 |= 4u;
-  v13 = *((_BYTE *)v12 + 273) == 0;
+  v13 = *(_BYTE *)(v12 + 273) == 0;
   v14 = 1;
   if ( v13 )
   {
@@ -136,7 +136,7 @@ LABEL_14:
   }
   if ( (v10 & 4) != 0 )
   {
-    tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>(&v31);
+    tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>((volatile signed __int32 **)&v31);
   }
   if ( v14 )
   {
@@ -161,19 +161,19 @@ LABEL_14:
       v33 = 0LL;
       v26 = 0;
       v27 = 0LL;
-      v16 = (**(__int64 (__fastcall ***)(__int128 *, void *, volatile signed __int32 **))v32)(
+      v16 = (**(__int64 (__fastcall ***)(__int128 *, void *, IUnknownVtbl **))v32)(
               v32,
               &winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::Dashboard::IDashboardExtension>,
               &v33);
       winrt::check_hresult((signed int *)&v31, v16, &v26);
-      v31 = v33;
+      v31.lpVtbl = v33;
     }
     else
     {
-      v31 = 0LL;
+      v31.lpVtbl = 0LL;
     }
     v17 = (__int64 *)(a1 + 136);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 136), (__int64 *)&v31);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 136), &v31);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
     *(_BYTE *)(a1 + 312) = 0;
     if ( v32 )
@@ -186,17 +186,17 @@ LABEL_14:
   {
     v17 = (__int64 *)(a1 + 136);
   }
-  v31 = 0LL;
+  v31.lpVtbl = 0LL;
   v18 = winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v17, &v31);
   v19 = v29;
-  v31 = v29;
+  v31.lpVtbl = (IUnknownVtbl *)v29;
   if ( v29 )
   {
-    _InterlockedIncrement(v29 + 94);
+    _InterlockedIncrement((volatile signed __int32 *)(v29 + 376));
   }
-  tip2::details::shared_data<1,0,0>::begin_update((__int64)(v19 + 2));
-  *((_BYTE *)v19 + 272) = v18;
-  tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>(&v31);
+  tip2::details::shared_data<1,0,0>::begin_update(v19 + 8);
+  *(_BYTE *)(v19 + 272) = v18;
+  tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>((volatile signed __int32 **)&v31);
   *a2 = *v17;
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);

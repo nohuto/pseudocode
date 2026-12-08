@@ -35,7 +35,7 @@ __int64 __fastcall DevicesUI::_CreateSecondScreenTile(DevicesUI *this, struct Di
   memset(v15, 0, sizeof(v15));
   v7 = -2147467259;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          0x256Cu,
          a3,
          (const unsigned __int16 **)&v19,
@@ -54,7 +54,7 @@ __int64 __fastcall DevicesUI::_CreateSecondScreenTile(DevicesUI *this, struct Di
   }
   v7 = -2147467259;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          0x256Du,
          v8,
          (const unsigned __int16 **)&v19,

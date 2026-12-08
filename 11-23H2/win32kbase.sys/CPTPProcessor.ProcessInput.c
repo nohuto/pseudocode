@@ -39,7 +39,7 @@ void __fastcall CPTPProcessor::ProcessInput(
   int v19; // r15d
   __int64 v20; // rsi
   char v21; // bl
-  int v22; // ecx
+  _BOOL8 v22; // rcx
   int v23; // eax
   char *v24; // rbx
   LARGE_INTEGER v25; // rax

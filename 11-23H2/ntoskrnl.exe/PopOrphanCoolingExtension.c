@@ -45,7 +45,7 @@ void __fastcall PopOrphanCoolingExtension(unsigned __int64 *a1)
         PopDiagTraceThermalRequest(i, (const EVENT_DESCRIPTOR *)POP_ETW_EVENT_THERMAL_REQUEST_REMOVE);
       }
     }
-    *(_QWORD *)(PopGetDope(a1[6]) + 64) = 0LL;
+    *(_QWORD *)(PopGetDope((PDEVICE_OBJECT)a1[6]) + 64) = 0LL;
     v4 = *a1;
     if ( *(unsigned __int64 **)(*a1 + 8) != a1 || (v5 = (unsigned __int64 **)a1[1], *v5 != a1) )
     {

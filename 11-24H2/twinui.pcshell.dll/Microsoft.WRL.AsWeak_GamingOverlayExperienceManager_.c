@@ -20,7 +20,7 @@
 __int64 __fastcall Microsoft::WRL::AsWeak<GamingOverlayExperienceManager>(volatile signed __int64 *a1, __int64 *a2)
 {
   const struct _GUID *v4; // rcx
-  _DWORD *v5; // r10
+  struct _GUID *v5; // r10
   const struct _GUID *v6; // rdx
   unsigned int CanCastTo; // edi
   const struct _GUID *v8; // r10

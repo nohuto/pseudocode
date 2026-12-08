@@ -84,9 +84,9 @@ NTSTATUS RtlDosSearchPath_Ustr(
   wchar_t *v65; // r9
   unsigned __int64 j; // rdx
   PVOID v67; // rdi
-  PVOID v68; // rax
+  HANDLE ContainingDirectory; // rax
   NTSTATUS v69; // eax
-  HANDLE *v70; // rbx
+  PRTLP_CURDIR_REF CurDirRef; // rbx
   int v71; // esi
   NTSTATUS FullPathName_Ustr; // eax
   __int64 v73; // r8
@@ -107,24 +107,23 @@ NTSTATUS RtlDosSearchPath_Ustr(
   PUNICODE_STRING v88; // [rsp+78h] [rbp-88h]
   PVOID BaseAddress[2]; // [rsp+80h] [rbp-80h] BYREF
   PCUNICODE_STRING v90; // [rsp+90h] [rbp-70h]
-  __int128 v91; // [rsp+98h] [rbp-68h] BYREF
-  PVOID v92[2]; // [rsp+A8h] [rbp-58h]
-  SIZE_T *v93; // [rsp+B8h] [rbp-48h]
+  _RTL_RELATIVE_NAME_U v91; // [rsp+98h] [rbp-68h] BYREF
+  SIZE_T *v92; // [rsp+B8h] [rbp-48h]
   PUNICODE_STRING *StringUsed; // [rsp+C0h] [rbp-40h]
-  PUNICODE_STRING v95; // [rsp+C8h] [rbp-38h]
+  PUNICODE_STRING v94; // [rsp+C8h] [rbp-38h]
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+D0h] [rbp-30h] BYREF
   _FILE_BASIC_INFORMATION FileInformation; // [rsp+100h] [rbp+0h] BYREF
-  _BYTE v98[528]; // [rsp+130h] [rbp+30h] BYREF
+  _BYTE v97[528]; // [rsp+130h] [rbp+30h] BYREF
 
   v90 = DefaultExtension;
   v12 = Flags;
   v88 = StaticString;
   v86 = BytesRequired;
-  v95 = DynamicString;
+  v94 = DynamicString;
   StringUsed = (PUNICODE_STRING *)FullFileNameOut;
-  v93 = FilePartPrefixCch;
+  v92 = FilePartPrefixCch;
   *(_QWORD *)&FileNamea.Length = 34078720LL;
-  FileNamea.Buffer = (wchar_t *)v98;
+  FileNamea.Buffer = (wchar_t *)v97;
   if ( FullFileNameOut )
   {
     *FullFileNameOut = 0LL;
@@ -315,7 +314,7 @@ NTSTATUS RtlDosSearchPath_Ustr(
       v44 = v43 + v35 + FileName->Length;
       if ( FileNamea.MaximumLength < v44 + 2 )
       {
-        if ( (_BYTE *)FileNamea.Buffer != v98 || v44 > 0xFFFC )
+        if ( (_BYTE *)FileNamea.Buffer != v97 || v44 > 0xFFFC )
         {
           goto LABEL_107;
         }
@@ -417,8 +416,7 @@ LABEL_107:
       *(_OWORD *)&ObjectAttributes.Length = 0LL;
       *(_OWORD *)(&ObjectAttributes.Attributes + 1) = 0LL;
       *(_OWORD *)BaseAddress = 0LL;
-      v91 = 0LL;
-      *(_OWORD *)v92 = 0LL;
+      memset(&v91, 0, sizeof(v91));
       memset(&FileInformation, 0, sizeof(FileInformation));
       if ( (int)RtlpDosPathNameToRelativeNtPathName(
                   2,
@@ -427,35 +425,38 @@ LABEL_107:
                   (unsigned __int16 *)BaseAddress,
                   0LL,
                   0LL,
-                  (__int64)&v91) >= 0 )
+                  &v91) >= 0 )
       {
         v67 = BaseAddress[1];
-        if ( (_WORD)v91 )
+        if ( v91.RelativeName.Length )
         {
-          *(_OWORD *)BaseAddress = v91;
-          v68 = v92[0];
+          LOWORD(BaseAddress[0]) = v91.RelativeName.Length;
+          *(_DWORD *)((char *)BaseAddress + 2) = *(_DWORD *)&v91.RelativeName.MaximumLength;
+          HIWORD(BaseAddress[0]) = *(&v91.RelativeName.MaximumLength + 2);
+          BaseAddress[1] = v91.RelativeName.Buffer;
+          ContainingDirectory = v91.ContainingDirectory;
         }
         else
         {
-          v68 = 0LL;
+          ContainingDirectory = 0LL;
         }
-        ObjectAttributes.RootDirectory = v68;
+        ObjectAttributes.RootDirectory = ContainingDirectory;
         ObjectAttributes.Length = 48;
         ObjectAttributes.ObjectName = (PCUNICODE_STRING)BaseAddress;
         ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE;
         *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
         v69 = ZwQueryAttributesFile(&ObjectAttributes, &FileInformation);
-        v70 = (HANDLE *)v92[1];
+        CurDirRef = v91.CurDirRef;
         v71 = v69;
-        if ( v92[1] && _InterlockedExchangeAdd((volatile signed __int32 *)v92[1], 0xFFFFFFFF) == 1 )
+        if ( v91.CurDirRef && _InterlockedExchangeAdd(&v91.CurDirRef->ReferenceCount, 0xFFFFFFFF) == 1 )
         {
-          NtClose(v70[1]);
-          RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v70);
+          NtClose(CurDirRef->DirectoryHandle);
+          RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, CurDirRef);
         }
         RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v67);
         if ( v71 >= 0 )
         {
-          FullPathName_Ustr = RtlGetFullPathName_UstrEx(&FileNamea, v88, v95, StringUsed, v93, 0LL, &InputPathType, v86);
+          FullPathName_Ustr = RtlGetFullPathName_UstrEx(&FileNamea, v88, v94, StringUsed, v92, 0LL, &InputPathType, v86);
           goto LABEL_91;
         }
       }
@@ -564,7 +565,7 @@ LABEL_23:
 LABEL_24:
   if ( FileNamea.Buffer )
   {
-    if ( (_BYTE *)FileNamea.Buffer != v98 )
+    if ( (_BYTE *)FileNamea.Buffer != v97 )
     {
       RtlpSysVolFree(FileNamea.Buffer);
     }

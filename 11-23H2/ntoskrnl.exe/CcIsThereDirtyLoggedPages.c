@@ -52,10 +52,10 @@ char __fastcall CcIsThereDirtyLoggedPages(__int64 a1, _DWORD *a2)
         }
         v4 = 1;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v14);
+  KxReleaseQueuedSpinLock(&v14);
   OldIrql = v14.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

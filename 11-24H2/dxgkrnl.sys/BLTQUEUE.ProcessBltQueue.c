@@ -38,7 +38,7 @@ __int64 __fastcall BLTQUEUE::ProcessBltQueue(__int64 a1, int a2, struct BLTQUEUE
   int v18; // eax
   __int64 v19; // rax
   char v20; // cl
-  char v21; // al
+  int v21; // eax
   __int64 v22; // rbx
   __int64 v23; // rax
   __int64 v24; // rbx
@@ -224,10 +224,10 @@ LABEL_43:
     goto LABEL_62;
   }
   v20 = *(_BYTE *)(a1 + 660);
-  v21 = *(_BYTE *)(a1 + 661);
+  v21 = *(unsigned __int8 *)(a1 + 661);
   if ( v20 )
   {
-    if ( v21 )
+    if ( (_BYTE)v21 )
     {
 LABEL_54:
       *(_DWORD *)(a1 + 1064) = v10 | *(_DWORD *)(a1 + 1064) & 0xFFFFFFFD;
@@ -246,7 +246,7 @@ LABEL_53:
     v10 = 0;
     goto LABEL_54;
   }
-  if ( v21 )
+  if ( (_BYTE)v21 )
   {
     goto LABEL_53;
   }

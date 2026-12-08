@@ -25,7 +25,7 @@ __int64 __fastcall ModalWindowExperienceManager::ChangeModalExperienceProperties
   unsigned int v8; // ebx
   int ViewInfoByToken; // eax
   int v10; // eax
-  struct ViewInfo *v12[5]; // [rsp+20h] [rbp-28h] BYREF
+  HSTRING_HEADER v12; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   _RTL_CRITICAL_SECTION *v14; // [rsp+50h] [rbp+8h] BYREF
   __int64 value; // [rsp+58h] [rbp+10h] BYREF
@@ -52,19 +52,19 @@ __int64 __fastcall ModalWindowExperienceManager::ChangeModalExperienceProperties
   }
   else
   {
-    std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v12);
+    std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v12);
     wil::EnterCriticalSection(&v14, (_RTL_CRITICAL_SECTION *)((char *)this + 216));
     ViewInfoByToken = ModalWindowExperienceManager::_FindViewInfoByToken(
                         (__int64)v6,
                         (const unsigned __int8 *)&value,
-                        (__int64 *)v12);
+                        (__int64 *)&v12);
     v8 = ViewInfoByToken;
     if ( ViewInfoByToken >= 0 )
     {
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v14);
       v10 = ModalWindowExperienceManager::_ChangeExperiencePropertiesForView(
               v6,
-              (struct IApplicationFrameWrapper **)v12[0],
+              (struct IApplicationFrameWrapper **)v12.Reserved.Reserved1,
               a3,
               0);
       v8 = v10;
@@ -86,7 +86,7 @@ __int64 __fastcall ModalWindowExperienceManager::ChangeModalExperienceProperties
         (const char *)(unsigned int)ViewInfoByToken);
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v14);
     }
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v12);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v12);
   }
   return v8;
 }

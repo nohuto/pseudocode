@@ -16,7 +16,7 @@ void __fastcall LZNT1DecompressChunkWorkItem(char *P)
 {
   int v2; // eax
   int v3; // edx
-  unsigned __int64 v4; // rcx
+  char *v4; // rcx
   size_t v5; // r8
   __int64 v6; // rcx
 
@@ -55,14 +55,14 @@ void __fastcall LZNT1DecompressChunkWorkItem(char *P)
   {
     if ( (void (__stdcall *)(PPRIVILEGE_SET))RtlLznt1DecompressChunkLookaside.L.FreeEx == CmSiFreeMemory )
     {
-      v4 = (unsigned __int64)(P + 8);
+      v4 = P + 8;
       if ( byte_140FCFC68 )
       {
-        if ( v4 < 0xFFFF800000000000uLL )
+        if ( (unsigned __int64)v4 < 0xFFFF800000000000uLL )
         {
           KeBugCheckEx(0x1F1u, 2uLL, 1uLL, (ULONG_PTR)(P + 8), 0LL);
         }
-        if ( (v4 & 7) != 0 )
+        if ( ((unsigned __int8)v4 & 7) != 0 )
         {
           KeBugCheckEx(0x1F1u, 2uLL, 2uLL, (ULONG_PTR)(P + 8), 8uLL);
         }

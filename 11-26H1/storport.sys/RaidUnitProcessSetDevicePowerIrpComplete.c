@@ -30,7 +30,7 @@ __int64 __fastcall RaidUnitProcessSetDevicePowerIrpComplete(PVOID Context, PIRP 
   int v6; // r15d
   POWER_STATE v7; // ebx
   _DEVICE_OBJECT *v8; // rcx
-  PIO_WORKITEM WorkItem; // rax
+  _IRP *WorkItem; // rax
   _IO_WORKITEM *v10; // rbx
   __int64 v11; // rdx
   __int64 v12; // rcx
@@ -104,12 +104,16 @@ __int64 __fastcall RaidUnitProcessSetDevicePowerIrpComplete(PVOID Context, PIRP 
         ++*((_DWORD *)Context + 838);
         if ( !_interlockedbittestandset((volatile signed __int32 *)Context + 128, 1u) )
         {
-          WorkItem = IoAllocateWorkItem(*((PDEVICE_OBJECT *)Context + 1));
-          v10 = WorkItem;
+          WorkItem = (_IRP *)IoAllocateWorkItem(*((PDEVICE_OBJECT *)Context + 1));
+          v10 = (_IO_WORKITEM *)WorkItem;
           if ( WorkItem )
           {
-            RaUnitAcquireRemoveLock((__int64)Context, (__int64)WorkItem, 0);
-            IoQueueWorkItemEx(v10, RaidUnitSavePowerCycleCountWorker, DelayedWorkQueue, Context);
+            RaUnitAcquireRemoveLock((__int64)Context, WorkItem, 0);
+            IoQueueWorkItemEx(
+              v10,
+              (PIO_WORKITEM_ROUTINE_EX)RaidUnitSavePowerCycleCountWorker,
+              DelayedWorkQueue,
+              Context);
           }
         }
         *(_DWORD *)(*((_QWORD *)Context + 234) + 32LL) &= ~0x200u;

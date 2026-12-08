@@ -38,9 +38,9 @@ NTSTATUS __stdcall NtWriteFile(
   __int64 *v14; // rdi
   __int64 v15; // rsi
   signed __int64 v16; // r14
-  unsigned __int64 v17; // rax
-  __int128 v18; // rt0
-  unsigned __int8 v19; // tt
+  unsigned __int128 v17; // rt0
+  unsigned __int8 v18; // tt
+  unsigned __int64 v19; // rax
   unsigned __int64 HandlePointer; // rbx
   __int64 v21; // rax
   NTSTATUS v22; // ebx
@@ -89,7 +89,7 @@ LABEL_18:
     {
       ExHandleLogBadReference(KernelTime, v9, KeGetCurrentThread()->PreviousMode);
     }
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     return STATUS_INVALID_HANDLE;
   }
   _m_prefetchw(v13);
@@ -144,18 +144,18 @@ LABEL_10:
       v16 = v14[1];
       goto LABEL_10;
     }
-    *(_QWORD *)&v18 = v15;
-    *((_QWORD *)&v18 + 1) = v16;
-    v19 = _InterlockedCompareExchange128(v14, v16, v15 - 2, (signed __int64 *)&v18);
-    v17 = v18;
-    v15 = v18;
-    *(_OWORD *)v37 = v18;
-    v16 = *((_QWORD *)&v18 + 1);
+    *(_QWORD *)&v17 = v15;
+    *((_QWORD *)&v17 + 1) = v16;
+    v18 = _InterlockedCompareExchange128(v14, v16, v15 - 2, (signed __int64 *)&v17);
+    v16 = v17 >> 64;
+    v19 = v17;
+    v15 = v17;
+    *(_OWORD *)v37 = v17;
   }
-  while ( !v19 );
-  if ( (unsigned __int16)(v17 >> 1) == 16 )
+  while ( !v18 );
+  if ( (unsigned __int16)(v19 >> 1) == 16 )
   {
-    v37[0] = v15 & 0xFFFFFFFFFFFE0001uLL | (2LL * (unsigned __int16)((v17 >> 1) - 1));
+    v37[0] = v15 & 0xFFFFFFFFFFFE0001uLL | (2LL * (unsigned __int16)((v19 >> 1) - 1));
     HandlePointer = ExGetHandlePointer((__int64 *)v37);
     v21 = _InterlockedExchangeAdd64((volatile signed __int64 *)HandlePointer, 0x7FF0uLL);
     if ( v21 <= 0 )
@@ -174,7 +174,7 @@ LABEL_31:
   }
   HandlePointer = ExGetHandlePointer((__int64 *)v37);
 LABEL_32:
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   if ( ObpTraceFlags )
   {
     ObpPushStackInfo(HandlePointer, 1, 0x746C6644u);

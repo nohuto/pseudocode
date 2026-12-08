@@ -70,7 +70,7 @@ void __fastcall MiLockPageAndSetDirty(__int64 a1, int a2)
         SchedulerAssist[5] &= v9;
         if ( v10 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

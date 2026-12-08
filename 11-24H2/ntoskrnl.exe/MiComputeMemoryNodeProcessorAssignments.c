@@ -116,7 +116,7 @@ __int64 MiComputeMemoryNodeProcessorAssignments()
       {
         do
         {
-          FirstSetRightGroupAffinity = (unsigned int)KeFindFirstSetRightGroupAffinity((__int64)&v31);
+          FirstSetRightGroupAffinity = (unsigned int)KeFindFirstSetRightGroupAffinity(&v31);
           v13 = 20LL;
           v14 = KiProcessorBlock[FirstSetRightGroupAffinity];
           v15 = 1LL;

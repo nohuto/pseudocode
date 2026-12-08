@@ -24,7 +24,7 @@ void __fastcall CDefFolderMenu::_AddHandlersToDCA(__int64 a1, HDSA *a2, int a3)
   unsigned int v9; // r8d
   int v10; // r9d
   int *v11; // r10
-  char v12; // dl
+  __int64 v12; // rdx
   int v13; // esi
   char v14; // cl
   int v15; // ebx
@@ -190,7 +190,7 @@ LABEL_9:
         v13 = *v11;
         if ( (v10 & 0x800) != 0 )
         {
-          v12 = ((*(_DWORD *)(a1 + 1356) & 0x40) != 0) + 4;
+          LOBYTE(v12) = ((*(_DWORD *)(a1 + 1356) & 0x40) != 0) + 4;
         }
         v14 = v12 | 8;
         if ( (v10 & 0x1000) == 0 )

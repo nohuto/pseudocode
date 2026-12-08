@@ -39,7 +39,7 @@ __int64 __fastcall SubmitWaitForSyncObjectsFromGpu(
         bool a7)
 {
   __int64 v7; // r15
-  unsigned __int64 *v8; // rbx
+  char *v8; // rbx
   unsigned __int64 v9; // rsi
   __int64 v10; // r9
   struct DXGHWQUEUE *v11; // r14
@@ -137,7 +137,7 @@ __int64 __fastcall SubmitWaitForSyncObjectsFromGpu(
   char v104; // [rsp+1F0h] [rbp-58h]
 
   v7 = a4;
-  v8 = a3;
+  v8 = (char *)a3;
   v74 = a2;
   v9 = a1;
   Src = a3;
@@ -230,7 +230,7 @@ LABEL_90:
       goto LABEL_89;
     }
     v11 = v72;
-    v8 = (unsigned __int64 *)Src;
+    v8 = (char *)Src;
   }
   P = 0LL;
   v14 = 0;
@@ -267,15 +267,15 @@ LABEL_34:
     DXGHWQUEUEBYHANDLE::~DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v80);
     return 3221225495LL;
   }
-  v15 = v14;
-  v86 = v15 * 8;
+  v15 = 8LL * v14;
+  v86 = v15;
   v16 = P;
   v87 = P;
   if ( &v8[v15] < v8 || (unsigned __int64)&v8[v15] > MmUserProbeAddress )
   {
     *(_BYTE *)MmUserProbeAddress = 0;
   }
-  memmove(v16, v8, v15 * 8);
+  memmove(v16, v8, v15);
   Src = P;
 LABEL_25:
   Pool2 = 0LL;

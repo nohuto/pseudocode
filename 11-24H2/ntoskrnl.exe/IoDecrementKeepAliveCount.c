@@ -85,7 +85,7 @@ LABEL_7:
     }
     else if ( qword_140F8DAC0 )
     {
-      KeAlertThread(qword_140F8DAC0, 0);
+      KeAlertThread((struct _KTHREAD *)qword_140F8DAC0, 0);
     }
     KeReleaseSpinLock(&qword_140F8DA90, v11);
   }

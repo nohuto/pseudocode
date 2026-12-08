@@ -49,7 +49,7 @@ __int64 __fastcall CSuperWetInkScribbleBase::DrawFallback(__int64 *a1, CDrawingC
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x80000) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_COMPUTESCRIBBLE_DRAWASWETINK_Start,
       (__int64)a3,
       1u,
@@ -136,14 +136,14 @@ LABEL_16:
     }
     v20 = 0LL;
     v29 = v27;
-    CDrawingContext::CalcLocalSpaceClippedBounds((__int64)a2, &v29, (__int64)&v20);
+    CDrawingContext::CalcLocalSpaceClippedBounds((__int64)a2, &v29, &v20);
     v18 = (const struct tagRECT *)PixelAlign((int *)&v29, (unsigned int *)&v20, v3);
     FastRegion::CRegion::CRegion((FastRegion::CRegion *)v28, v18);
     CDrawingContext::AddTransientInkDirtyRegion((FastRegion::CRegion **)a2, v28);
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x80000) != 0 )
     {
       McTemplateU0ffff_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_COMPUTESCRIBBLE_DRAWASWETINK_Stop,
         v19,
         *((float *)&v20.Ptr + 1),

@@ -54,76 +54,69 @@ __int64 __fastcall AllocateAndPopulateHDRMetadataFromDisplay(
   __int64 v25; // rcx
   __int64 v26; // r13
   __int64 v27; // rax
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // rdi
-  struct HDXGMONITOR__ *v31; // rsi
+  __int64 v28; // rdi
+  struct HDXGMONITOR__ *v29; // rsi
   __int64 i; // rax
-  __int64 v33; // rbx
-  __int64 v34; // rdx
-  __int64 v35; // rcx
-  __int64 v36; // rax
-  int v37; // ebx
-  __int64 v38; // rdx
-  __int64 v39; // rcx
-  struct HDXGMONITOR__ *v40; // rbx
-  _ERESOURCE *v41; // rcx
-  char v42; // bl
-  __int64 v43; // rdx
+  __int64 v31; // rbx
+  __int64 v32; // rdx
+  __int64 v33; // rcx
+  __int64 v34; // rax
+  int v35; // ebx
+  struct HDXGMONITOR__ *v36; // rbx
+  _ERESOURCE *v37; // rcx
+  char v38; // bl
+  __int64 v39; // rdx
+  unsigned __int64 *v40; // rcx
+  unsigned int v42; // ebx
+  __int64 v43; // rax
   unsigned __int64 *v44; // rcx
-  unsigned int v46; // ebx
-  __int64 v47; // rax
-  unsigned __int64 *v48; // rcx
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rbx
   KSPIN_LOCK *Global; // rax
-  struct _D3DDDI_HDR_METADATA_HDR10 *v52; // rax
-  __int64 v53; // rdx
-  __int64 v54; // rcx
-  unsigned __int8 *v55; // rbx
+  struct _D3DDDI_HDR_METADATA_HDR10 *v48; // rax
+  unsigned __int8 *v49; // rbx
   int AdvancedColorMetadataOverride; // eax
-  __int64 v57; // rcx
-  __int64 v58; // rdi
-  __int64 v59; // rax
-  __int64 v60; // rdx
-  __int64 v61; // rax
-  __int64 v62; // rdx
-  __int64 v63; // rax
-  void *v64; // [rsp+58h] [rbp-B0h] BYREF
-  __int64 v65; // [rsp+60h] [rbp-A8h]
-  struct HDXGMONITOR__ *v66; // [rsp+68h] [rbp-A0h] BYREF
-  __int64 (__fastcall *v67)(const struct _D3DKMT_PRESENT_MULTIPLANE_OVERLAY3 *, unsigned __int8 **, enum _D3DDDI_HDR_METADATA_TYPE *, unsigned int *); // [rsp+70h] [rbp-98h] BYREF
-  __int64 v68; // [rsp+78h] [rbp-90h]
-  void *v69; // [rsp+80h] [rbp-88h] BYREF
-  struct HDXGMONITOR__ *v70; // [rsp+88h] [rbp-80h]
-  __int64 v71; // [rsp+90h] [rbp-78h] BYREF
-  char v72; // [rsp+98h] [rbp-70h]
-  struct _D3DDDI_HDR_METADATA_HDR10 *v73; // [rsp+A0h] [rbp-68h] BYREF
-  __int64 v74; // [rsp+A8h] [rbp-60h] BYREF
-  DXGADAPTER *v75; // [rsp+B0h] [rbp-58h]
-  char v76; // [rsp+B8h] [rbp-50h]
-  struct HDXGMONITOR__ *v77; // [rsp+C0h] [rbp-48h]
-  _QWORD v78[2]; // [rsp+C8h] [rbp-40h] BYREF
-  _BYTE v79[8]; // [rsp+D8h] [rbp-30h] BYREF
-  __int64 *v80[2]; // [rsp+E0h] [rbp-28h] BYREF
-  char v81; // [rsp+F0h] [rbp-18h]
-  __int128 v82; // [rsp+F8h] [rbp-10h] BYREF
+  __int64 v51; // rdi
+  __int64 v52; // rax
+  __int64 v53; // rdx
+  __int64 v54; // rax
+  __int64 v55; // rdx
+  __int64 v56; // rax
+  void *v57; // [rsp+58h] [rbp-B0h] BYREF
+  __int64 v58; // [rsp+60h] [rbp-A8h]
+  struct HDXGMONITOR__ *v59; // [rsp+68h] [rbp-A0h] BYREF
+  __int64 (__fastcall *v60)(const struct _D3DKMT_PRESENT_MULTIPLANE_OVERLAY3 *, unsigned __int8 **, enum _D3DDDI_HDR_METADATA_TYPE *, unsigned int *); // [rsp+70h] [rbp-98h] BYREF
+  __int64 v61; // [rsp+78h] [rbp-90h]
+  void *v62; // [rsp+80h] [rbp-88h] BYREF
+  struct HDXGMONITOR__ *v63; // [rsp+88h] [rbp-80h]
+  __int64 v64; // [rsp+90h] [rbp-78h] BYREF
+  char v65; // [rsp+98h] [rbp-70h]
+  struct _D3DDDI_HDR_METADATA_HDR10 *v66; // [rsp+A0h] [rbp-68h] BYREF
+  __int64 v67; // [rsp+A8h] [rbp-60h] BYREF
+  DXGADAPTER *v68; // [rsp+B0h] [rbp-58h]
+  char v69; // [rsp+B8h] [rbp-50h]
+  struct HDXGMONITOR__ *v70; // [rsp+C0h] [rbp-48h]
+  _QWORD v71[2]; // [rsp+C8h] [rbp-40h] BYREF
+  _BYTE v72[8]; // [rsp+D8h] [rbp-30h] BYREF
+  __int64 *v73[2]; // [rsp+E0h] [rbp-28h] BYREF
+  char v74; // [rsp+F0h] [rbp-18h]
+  __int128 v75; // [rsp+F8h] [rbp-10h] BYREF
   void *retaddr; // [rsp+150h] [rbp+48h]
-  __int64 v84; // [rsp+158h] [rbp+50h] BYREF
-  unsigned __int8 **v85; // [rsp+160h] [rbp+58h]
-  enum _D3DDDI_HDR_METADATA_TYPE *v86; // [rsp+168h] [rbp+60h]
-  unsigned int *v87; // [rsp+170h] [rbp+68h]
+  __int64 v77; // [rsp+158h] [rbp+50h] BYREF
+  unsigned __int8 **v78; // [rsp+160h] [rbp+58h]
+  enum _D3DDDI_HDR_METADATA_TYPE *v79; // [rsp+168h] [rbp+60h]
+  unsigned int *v80; // [rsp+170h] [rbp+68h]
 
-  v87 = a4;
-  v86 = a3;
-  v85 = a2;
+  v80 = a4;
+  v79 = a3;
+  v78 = a2;
   if ( !a1 || !a2 || !a3 || !a4 )
   {
     return -1073741811LL;
   }
-  v73 = 0LL;
-  v84 = 0LL;
-  CurrentProcess = PsGetCurrentProcess(a1, a2);
+  v66 = 0LL;
+  v77 = 0LL;
+  CurrentProcess = PsGetCurrentProcess();
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
   v7 = 2LL;
   v8 = (struct DXGPROCESS *)ProcessDxgProcess;
@@ -200,8 +193,8 @@ LABEL_8:
   }
   v16 = 0LL;
 LABEL_19:
-  v71 = v16;
-  v72 = 0;
+  v64 = v16;
+  v65 = 0;
   if ( v16 )
   {
     _m_prefetchw((const void *)(v16 + 32));
@@ -212,23 +205,23 @@ LABEL_19:
       v17 = _InterlockedCompareExchange64((volatile signed __int64 *)(v16 + 32), v17 + 1, v17);
       if ( v18 == v17 )
       {
-        v84 = v71;
+        v77 = v64;
         goto LABEL_26;
       }
     }
     v16 = 0LL;
-    v71 = 0LL;
+    v64 = 0LL;
   }
-  v84 = v16;
+  v77 = v16;
 LABEL_26:
   _InterlockedDecrement((volatile signed __int32 *)v9 + 66);
   ExReleasePushLockSharedEx((PULONG_PTR)v9 + 31, 0);
   KeLeaveCriticalRegion();
-  if ( !v84 )
+  if ( !v77 )
   {
     goto LABEL_59;
   }
-  v19 = *(_QWORD *)(v84 + 16);
+  v19 = *(_QWORD *)(v77 + 16);
   if ( !v19 )
   {
     goto LABEL_59;
@@ -245,15 +238,15 @@ LABEL_26:
   {
     goto LABEL_59;
   }
-  v75 = *(DXGADAPTER **)(*(_QWORD *)(*(_QWORD *)(v84 + 16) + 16LL) + 16LL);
-  _InterlockedIncrement64((volatile signed __int64 *)v75 + 3);
-  v74 = -1LL;
+  v68 = *(DXGADAPTER **)(*(_QWORD *)(*(_QWORD *)(v77 + 16) + 16LL) + 16LL);
+  _InterlockedIncrement64((volatile signed __int64 *)v68 + 3);
+  v67 = -1LL;
   KeEnterCriticalRegion();
-  ExAcquirePushLockSharedEx((PULONG_PTR)v75 + 17, 0);
-  _InterlockedIncrement((volatile signed __int32 *)v75 + 38);
-  v76 = 1;
+  ExAcquirePushLockSharedEx((PULONG_PTR)v68 + 17, 0);
+  _InterlockedIncrement((volatile signed __int32 *)v68 + 38);
+  v69 = 1;
   v23 = 4024LL * a1->VidPnSourceId;
-  v24 = *(_QWORD *)(*(_QWORD *)(v84 + 16) + 1896LL);
+  v24 = *(_QWORD *)(*(_QWORD *)(v77 + 16) + 1896LL);
   v25 = *(_QWORD *)(*(_QWORD *)(v24 + 3168) + 128LL);
   v26 = *(unsigned int *)(v23 + v25 + 1072);
   v27 = WdLogNewEntry5_WdTrace(v25, v23);
@@ -264,203 +257,203 @@ LABEL_26:
   {
     goto LABEL_74;
   }
-  v66 = 0LL;
+  v59 = 0LL;
   if ( !*(_QWORD *)(v24 + 3168) )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 2483;
   }
-  v30 = *(_QWORD *)(*(_QWORD *)(v24 + 3168) + 112LL);
-  if ( !v30 )
+  v28 = *(_QWORD *)(*(_QWORD *)(v24 + 3168) + 112LL);
+  if ( !v28 )
   {
     WdLogSingleEntry1(2LL, v24);
     WdLogGlobalForLineNumber = 2493;
 LABEL_74:
-    v46 = -1073741811;
+    v42 = -1073741811;
     goto LABEL_66;
   }
-  v68 = 0LL;
-  v67 = AllocateAndPopulateHDRMetadataFromDisplay;
-  v31 = 0LL;
-  MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v67);
-  v64 = retaddr;
-  v65 = 0LL;
-  MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v64);
-  MUTEX_MEMBER_LOCK<MONITOR_MGR,168>::MUTEX_MEMBER_LOCK<MONITOR_MGR,168>((MUTEX_LOCK *)v79, v30);
-  for ( i = *(_QWORD *)(v30 + 40); ; i = *(_QWORD *)(v33 + 152) )
+  v61 = 0LL;
+  v60 = AllocateAndPopulateHDRMetadataFromDisplay;
+  v29 = 0LL;
+  MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v60);
+  v57 = retaddr;
+  v58 = 0LL;
+  MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v57);
+  MUTEX_MEMBER_LOCK<MONITOR_MGR,168>::MUTEX_MEMBER_LOCK<MONITOR_MGR,168>((MUTEX_LOCK *)v72, v28);
+  for ( i = *(_QWORD *)(v28 + 40); ; i = *(_QWORD *)(v31 + 152) )
   {
-    if ( i == v30 + 40 )
+    if ( i == v28 + 40 )
     {
-      v33 = 0LL;
+      v31 = 0LL;
     }
     else
     {
-      v33 = i - 152;
+      v31 = i - 152;
       if ( !i )
       {
-        v33 = 0LL;
+        v31 = 0LL;
       }
     }
-    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v64);
-    v65 = v33;
-    MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v64);
-    v35 = 0LL;
-    if ( !v33 )
+    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v57);
+    v58 = v31;
+    MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v57);
+    v33 = 0LL;
+    if ( !v31 )
     {
       goto LABEL_44;
     }
-    if ( *(_DWORD *)(v33 + 180) == (_DWORD)v26 )
+    if ( *(_DWORD *)(v31 + 180) == (_DWORD)v26 )
     {
       break;
     }
   }
-  if ( *(_DWORD *)(v33 + 280) != 1 )
+  if ( *(_DWORD *)(v31 + 280) != 1 )
   {
-    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v64);
-    v33 = *(_QWORD *)(v33 + 296);
-    v64 = retaddr;
-    v65 = v33;
-    MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v64);
+    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v57);
+    v31 = *(_QWORD *)(v31 + 296);
+    v57 = retaddr;
+    v58 = v31;
+    MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v57);
   }
-  if ( !v33 )
+  if ( !v31 )
   {
 LABEL_44:
-    v36 = WdLogNewEntry5_WdTrace(v35, v34);
-    v37 = -1073741275;
-    *(_QWORD *)(v36 + 24) = v26;
-    *(_QWORD *)(v36 + 32) = v30;
+    v34 = WdLogNewEntry5_WdTrace(v33, v32);
+    v35 = -1073741275;
+    *(_QWORD *)(v34 + 24) = v26;
+    *(_QWORD *)(v34 + 32) = v28;
     WdLogGlobalForLineNumber = 3140;
     goto LABEL_45;
   }
-  MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v67);
-  v68 = v33;
-  v31 = (struct HDXGMONITOR__ *)v33;
-  MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v67);
-  v37 = 0;
+  MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v60);
+  v61 = v31;
+  v29 = (struct HDXGMONITOR__ *)v31;
+  MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v60);
+  v35 = 0;
 LABEL_45:
-  MUTEX_MEMBER_LOCK<MONITOR_MGR,168>::~MUTEX_MEMBER_LOCK<MONITOR_MGR,168>((MUTEX_LOCK *)v79);
-  MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v64);
-  if ( v37 == -1073741275 )
+  MUTEX_MEMBER_LOCK<MONITOR_MGR,168>::~MUTEX_MEMBER_LOCK<MONITOR_MGR,168>((MUTEX_LOCK *)v72);
+  MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v57);
+  if ( v35 == -1073741275 )
   {
-    WdLogSingleEntry2(7LL, v26, v30);
+    WdLogSingleEntry2(7LL, v26, v28);
     WdLogGlobalForLineNumber = 2508;
-    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v67);
-    v46 = -1073741275;
+    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v60);
+    v42 = -1073741275;
 LABEL_66:
-    v47 = PsGetCurrentProcess(v29, v28);
-    WdLogSingleEntry2(3LL, (int)v46, v47);
-    v48 = (unsigned __int64 *)((char *)v75 + 136);
+    v43 = PsGetCurrentProcess();
+    WdLogSingleEntry2(3LL, (int)v42, v43);
+    v44 = (unsigned __int64 *)((char *)v68 + 136);
     WdLogGlobalForLineNumber = 2407;
-    _InterlockedDecrement((volatile signed __int32 *)v75 + 38);
-    ExReleasePushLockSharedEx(v48, 0);
+    _InterlockedDecrement((volatile signed __int32 *)v68 + 38);
+    ExReleasePushLockSharedEx(v44, 0);
     KeLeaveCriticalRegion();
-    DXGADAPTER::ReleaseReference(v75);
+    DXGADAPTER::ReleaseReference(v68);
     goto LABEL_67;
   }
-  if ( !v31 )
+  if ( !v29 )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 2520;
   }
-  v68 = 0LL;
-  if ( !v31 )
+  v61 = 0LL;
+  if ( !v29 )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 733;
   }
-  v66 = v31;
-  MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v67);
-  *(_QWORD *)&v82 = &v84;
-  *((_QWORD *)&v82 + 1) = &v66;
-  DXGKCALLONEXIT__lambda_897d21a97c0cf1b919de605caa0104f9_((__int64)v80, &v82);
-  v40 = v66;
-  if ( v66 )
+  v59 = v29;
+  MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v60);
+  *(_QWORD *)&v75 = &v77;
+  *((_QWORD *)&v75 + 1) = &v59;
+  DXGKCALLONEXIT__lambda_897d21a97c0cf1b919de605caa0104f9_((__int64)v73, &v75);
+  v36 = v59;
+  if ( v59 )
   {
-    v69 = retaddr;
-    v70 = 0LL;
-    MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v69);
-    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v69);
-    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v69);
-    v70 = v40;
-    MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v69);
-    v77 = v40;
-    MonitorLockableComponentBase<25>::_AcquireLockShare((_ERESOURCE *)((char *)v40 + 40));
-    v78[0] = retaddr;
+    v62 = retaddr;
+    v63 = 0LL;
+    MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v62);
+    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v62);
+    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v62);
+    v63 = v36;
+    MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v62);
+    v70 = v36;
+    MonitorLockableComponentBase<25>::_AcquireLockShare((_ERESOURCE *)((char *)v36 + 40));
+    v71[0] = retaddr;
     do
     {
-      v78[1] = v40;
+      v71[1] = v36;
       --v7;
     }
     while ( v7 );
-    MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)v78);
-    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v69);
-    v41 = (_ERESOURCE *)((char *)v40 + 40);
-    v42 = *(_BYTE *)(*((_QWORD *)v40 + 28) + 528LL);
-    MonitorLockableComponentBase<25>::_ReleaseLock(v41);
-    v77 = 0LL;
-    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)v78);
-    if ( v77 )
+    MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)v71);
+    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)&v62);
+    v37 = (_ERESOURCE *)((char *)v36 + 40);
+    v38 = *(_BYTE *)(*((_QWORD *)v36 + 28) + 528LL);
+    MonitorLockableComponentBase<25>::_ReleaseLock(v37);
+    v70 = 0LL;
+    MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)v71);
+    if ( v70 )
     {
-      MonitorLockableComponentBase<25>::_ReleaseLock((_ERESOURCE *)((char *)v77 + 40));
+      MonitorLockableComponentBase<25>::_ReleaseLock((_ERESOURCE *)((char *)v70 + 40));
     }
-    if ( !v42 )
+    if ( !v38 )
     {
       goto LABEL_56;
     }
-    v52 = (struct _D3DDDI_HDR_METADATA_HDR10 *)operator new[](0x1CuLL, 0x4B677844u, POOL_FLAG_PAGED);
-    v73 = v52;
-    v55 = (unsigned __int8 *)v52;
-    if ( v52 )
+    v48 = (struct _D3DDDI_HDR_METADATA_HDR10 *)operator new[](0x1CuLL, 0x4B677844u, POOL_FLAG_PAGED);
+    v66 = v48;
+    v49 = (unsigned __int8 *)v48;
+    if ( v48 )
     {
-      AdvancedColorMetadataOverride = MonitorGetAdvancedColorMetadataOverride(v66, v52);
-      v58 = AdvancedColorMetadataOverride;
+      AdvancedColorMetadataOverride = MonitorGetAdvancedColorMetadataOverride(v59, v48);
+      v51 = AdvancedColorMetadataOverride;
       if ( AdvancedColorMetadataOverride >= 0 )
       {
-        *v86 = D3DDDI_HDR_METADATA_TYPE_HDR10;
-        *v87 = 28;
-        *v85 = v55;
+        *v79 = D3DDDI_HDR_METADATA_TYPE_HDR10;
+        *v80 = 28;
+        *v78 = v49;
 LABEL_56:
-        if ( v81 )
+        if ( v74 )
         {
-          lambda_21eb3c429198df5c8698fb68fbe0024f_::operator()(v80, v43);
+          lambda_21eb3c429198df5c8698fb68fbe0024f_::operator()(v73, v39);
         }
-        v44 = (unsigned __int64 *)((char *)v75 + 136);
-        _InterlockedDecrement((volatile signed __int32 *)v75 + 38);
-        ExReleasePushLockSharedEx(v44, 0);
+        v40 = (unsigned __int64 *)((char *)v68 + 136);
+        _InterlockedDecrement((volatile signed __int32 *)v68 + 38);
+        ExReleasePushLockSharedEx(v40, 0);
         KeLeaveCriticalRegion();
-        DXGADAPTER::ReleaseReference(v75);
+        DXGADAPTER::ReleaseReference(v68);
 LABEL_59:
-        DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)&v71);
+        DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)&v64);
         return 0LL;
       }
-      v63 = PsGetCurrentProcess(v57, v43);
-      WdLogSingleEntry2(3LL, v58, v63);
+      v56 = PsGetCurrentProcess();
+      WdLogSingleEntry2(3LL, v51, v56);
       WdLogGlobalForLineNumber = 2454;
-      v46 = v58;
+      v42 = v51;
     }
     else
     {
-      v61 = PsGetCurrentProcess(v54, v53);
-      v46 = -1073741801;
-      WdLogSingleEntry2(3LL, -1073741801LL, v61);
+      v54 = PsGetCurrentProcess();
+      v42 = -1073741801;
+      WdLogSingleEntry2(3LL, -1073741801LL, v54);
       WdLogGlobalForLineNumber = 2442;
     }
-    DXGKCALLONEXIT__lambda_21eb3c429198df5c8698fb68fbe0024f____::_2_::DXGKCALLONEXIT::_DXGKCALLONEXIT((__int64)v80, v62);
-    DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)&v74);
-    DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)&v71);
-    wistd::unique_ptr<unsigned char [0],wistd::default_delete<unsigned char [0]>>::reset((void **)&v73);
-    return v46;
+    DXGKCALLONEXIT__lambda_21eb3c429198df5c8698fb68fbe0024f____::_2_::DXGKCALLONEXIT::_DXGKCALLONEXIT((__int64)v73, v55);
+    DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)&v67);
+    DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)&v64);
+    wistd::unique_ptr<unsigned char [0],wistd::default_delete<unsigned char [0]>>::reset((void **)&v66);
+    return v42;
   }
-  v59 = PsGetCurrentProcess(v39, v38);
-  v46 = -1073741811;
-  WdLogSingleEntry2(3LL, -1073741811LL, v59);
+  v52 = PsGetCurrentProcess();
+  v42 = -1073741811;
+  WdLogSingleEntry2(3LL, -1073741811LL, v52);
   WdLogGlobalForLineNumber = 2429;
-  if ( v81 )
+  if ( v74 )
   {
-    lambda_21eb3c429198df5c8698fb68fbe0024f_::operator()(v80, v60);
+    lambda_21eb3c429198df5c8698fb68fbe0024f_::operator()(v73, v53);
   }
-  DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)&v74);
+  DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)&v67);
 LABEL_67:
-  DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)&v71);
-  return v46;
+  DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)&v64);
+  return v42;
 }

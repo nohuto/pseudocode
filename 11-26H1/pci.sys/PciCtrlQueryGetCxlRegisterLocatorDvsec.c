@@ -7,36 +7,36 @@
  *     PciCxlGetRegisterLocatorDvsec
  */
 
-__int64 __fastcall PciCtrlQueryGetCxlRegisterLocatorDvsec(__int64 a1)
+__int64 __fastcall PciCtrlQueryGetCxlRegisterLocatorDvsec(_IRP *a1)
 {
-  __int64 v1; // rdx
-  _DWORD *v3; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  _IRP *MasterIrp; // rcx
   bool v4; // cf
   unsigned int RegisterLocatorDvsec; // ebx
   __int64 DeviceByDeviceIdentifier; // rax
-  unsigned int v8; // [rsp+30h] [rbp+8h] BYREF
+  unsigned int Length; // [rsp+30h] [rbp+8h] BYREF
   PIO_REMOVE_LOCK RemoveLock; // [rsp+38h] [rbp+10h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 184);
-  v3 = *(_DWORD **)(a1 + 24);
+  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
+  MasterIrp = a1->AssociatedIrp.MasterIrp;
   RemoveLock = 0LL;
-  v4 = *(_DWORD *)(v1 + 16) < 0x204u;
-  v8 = *(_DWORD *)(v1 + 8);
+  v4 = CurrentStackLocation->Parameters.Create.Options < 0x204;
+  Length = CurrentStackLocation->Parameters.Read.Length;
   if ( v4 )
   {
     return (unsigned int)-1073741808;
   }
   else
   {
-    DeviceByDeviceIdentifier = PciCtrlFindDeviceByDeviceIdentifier(v3, &RemoveLock);
+    DeviceByDeviceIdentifier = PciCtrlFindDeviceByDeviceIdentifier(MasterIrp, &RemoveLock);
     if ( DeviceByDeviceIdentifier )
     {
       RegisterLocatorDvsec = PciCxlGetRegisterLocatorDvsec(
                                DeviceByDeviceIdentifier,
-                               *(unsigned __int8 **)(a1 + 24),
-                               &v8);
-      *(_QWORD *)(a1 + 56) = v8;
-      *(_DWORD *)(a1 + 48) = RegisterLocatorDvsec;
+                               (unsigned __int8 *)a1->AssociatedIrp.MasterIrp,
+                               &Length);
+      a1->IoStatus.Information = Length;
+      a1->IoStatus.Status = RegisterLocatorDvsec;
     }
     else
     {

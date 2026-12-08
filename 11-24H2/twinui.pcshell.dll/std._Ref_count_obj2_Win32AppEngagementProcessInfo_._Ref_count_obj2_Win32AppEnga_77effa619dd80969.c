@@ -32,7 +32,7 @@ __int64 __fastcall std::_Ref_count_obj2<Win32AppEngagementProcessInfo>::_Ref_cou
   *((_WORD *)v7 + 12) = 257;
   *(_QWORD *)v5 = v7;
   *(_DWORD *)(v5 + 16) = v6;
-  std::wstring::wstring(v5 + 24, a3);
+  std::wstring::wstring(v5 + 24, (_RTL_CRITICAL_SECTION *)a3);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_61731871>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61731871>::GetImpl'::`2'::impl);
   return a1;
 }

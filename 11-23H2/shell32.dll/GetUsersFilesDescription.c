@@ -31,10 +31,11 @@ __int64 __fastcall GetUsersFilesDescription(
            &GUID_1e31cf5b_edc7_4a9a_8500_8ca0446b52e9,
            &v10) < 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
       {
         WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
+          WPP_GLOBAL_Control[2].Logger,
           0x4Fu,
           (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids,
           -2147467259);
@@ -50,10 +51,11 @@ __int64 __fastcall GetUsersFilesDescription(
              0LL,
              &lpString1) < 0 )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
         {
           WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 12),
+            WPP_GLOBAL_Control[2].Logger,
             0x4Eu,
             (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids,
             -2147467259);

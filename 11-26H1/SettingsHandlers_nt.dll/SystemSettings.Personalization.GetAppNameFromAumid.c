@@ -44,15 +44,15 @@ _QWORD *__fastcall SystemSettings::Personalization::GetAppNameFromAumid(_QWORD *
   __int64 **v13; // rax
   const WCHAR *v14; // rax
   __int64 v16; // [rsp+20h] [rbp-39h] BYREF
-  __int64 v17; // [rsp+28h] [rbp-31h] BYREF
-  volatile signed __int32 *v18; // [rsp+30h] [rbp-29h] BYREF
+  struct IUnknown v17; // [rsp+28h] [rbp-31h] BYREF
+  struct IUnknown v18; // [rsp+30h] [rbp-29h] BYREF
   struct IUnknown v19; // [rsp+38h] [rbp-21h] BYREF
-  volatile signed __int32 *v20[2]; // [rsp+40h] [rbp-19h] BYREF
+  struct IUnknown v20[2]; // [rsp+40h] [rbp-19h] BYREF
   __int64 *v21; // [rsp+50h] [rbp-9h] BYREF
   int v22; // [rsp+58h] [rbp-1h]
   __int64 v23; // [rsp+70h] [rbp+17h] BYREF
   __int128 v24; // [rsp+78h] [rbp+1Fh]
-  HSTRING v25; // [rsp+C8h] [rbp+6Fh] BYREF
+  RTL_SRWLOCK v25; // [rsp+C8h] [rbp+6Fh] BYREF
   __int64 *v26; // [rsp+D0h] [rbp+77h] BYREF
   unsigned __int16 *v27; // [rsp+D8h] [rbp+7Fh] BYREF
 
@@ -84,7 +84,7 @@ LABEL_13:
     if ( _lambda_4e5520e07e2a58037a4a6cdfef71092b_::_lambda_invoker_cdecl_((const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7 *)&v17) )
     {
       v6 = winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::Current(
-             &v17,
+             (__int64 *)&v17,
              (winrt *)&v18);
       winrt::impl::consume_Windows_ApplicationModel_IPackage8<winrt::Windows::ApplicationModel::Package>::GetAppListEntries(
         (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))v6,
@@ -93,12 +93,12 @@ LABEL_13:
       v21 = &v16;
       v7 = 0;
       v22 = 0;
-      LODWORD(v25) = 0;
+      LODWORD(v25.Ptr) = 0;
       LODWORD(v23) = 0;
       v24 = 0LL;
-      v8 = (*(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v16 + 56LL))(v16, &v25);
+      v8 = (*(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v16 + 56LL))(v16, &v25);
       winrt::check_hresult((signed int *)&v26, v8, (unsigned int *)&v23);
-      while ( v7 != (_DWORD)v25 )
+      while ( v7 != LODWORD(v25.Ptr) )
       {
         winrt::impl::fast_iterator<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::ApplicationModel::Core::AppListEntry>>::operator*(
           (__int64)&v21,
@@ -113,7 +113,7 @@ LABEL_13:
                 _mm_srli_si128(v10, 8).m128i_u64[0],
                 v11,
                 *(_QWORD *)(a2 + 16));
-        winrt::handle_type<winrt::impl::hstring_traits>::close(v20);
+        winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v20);
         if ( v12 )
         {
           v13 = (__int64 **)winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
@@ -125,12 +125,12 @@ LABEL_13:
           _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v20);
           v14 = winrt::hstring::c_str((winrt::hstring *)&v18);
           wil::make_unique_string<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>>(
-            &v25,
+            (HSTRING *)&v25,
             v14);
-          *a1 = v25;
-          v25 = 0LL;
-          Windows::Internal::String::~String(&v25);
-          winrt::handle_type<winrt::impl::hstring_traits>::close(&v18);
+          *a1 = v25.Ptr;
+          v25.Ptr = 0LL;
+          Windows::Internal::String::~String((HSTRING *)&v25);
+          winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v18);
           _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v26);
           _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v16);
           _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v17);

@@ -113,7 +113,7 @@ LABEL_14:
                   576LL,
                   0LL,
                   0,
-                  (__int64)IoDriverObjectType,
+                  IoDriverObjectType,
                   0,
                   0LL,
                   (PADAPTER_OBJECT *)&Object) >= 0 )

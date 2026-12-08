@@ -40,7 +40,7 @@
 void __fastcall LockScreenWidgetPackageHelperBase::GetVolumeToInstallPackageAsync__ResumeCoro_1(__int64 a1)
 {
   __int16 *v2; // r12
-  WCHAR *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
   winrt::Windows::Foundation::IUnknown *v4; // rax
   __int64 v5; // rbx
   __int16 v6; // ax

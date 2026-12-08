@@ -64,7 +64,7 @@ __int64 __fastcall MountDiscImage(struct IShellItem *a1, int a2, unsigned int *a
     if ( TypeFromItem >= 0 )
     {
       memset(&VirtualStorageType, 0, sizeof(VirtualStorageType));
-      TypeFromItem = _GetStorageTypeForOpenVirtualDisk(DiskPathSizeInBytes, (__int64)&VirtualStorageType);
+      TypeFromItem = _GetStorageTypeForOpenVirtualDisk(DiskPathSizeInBytes, &VirtualStorageType);
       if ( TypeFromItem >= 0 )
       {
         lpFileName = 0LL;

@@ -9,9 +9,9 @@
 
 void __fastcall DXGPROCESS::FlushAllDevice(struct _KTHREAD **this, const struct DXGADAPTER *a2)
 {
-  _QWORD **v4; // rdi
-  _QWORD *i; // rbx
-  _QWORD *v6; // rcx
+  struct _KTHREAD **v4; // rdi
+  struct _KTHREAD **i; // rbx
+  struct _KTHREAD **v6; // rcx
 
   if ( KeGetCurrentIrql() )
   {
@@ -49,19 +49,19 @@ void __fastcall DXGPROCESS::FlushAllDevice(struct _KTHREAD **this, const struct 
       0LL,
       0LL);
   }
-  v4 = (_QWORD **)(this + 40);
-  for ( i = *v4; i != v4; i = (_QWORD *)*i )
+  v4 = this + 40;
+  for ( i = (struct _KTHREAD **)*v4; i != v4; i = (struct _KTHREAD **)*i )
   {
     if ( !i )
     {
       break;
     }
     v6 = i - 3;
-    if ( i == (_QWORD *)24 )
+    if ( i == (struct _KTHREAD **)24 )
     {
       break;
     }
-    if ( *(const struct DXGADAPTER **)(v6[2] + 16LL) == a2 )
+    if ( *((const struct DXGADAPTER **)v6[2] + 2) == a2 )
     {
       DXGDEVICE::FlushScheduler(v6, 5, 0xFFFFFFFD, 0);
     }

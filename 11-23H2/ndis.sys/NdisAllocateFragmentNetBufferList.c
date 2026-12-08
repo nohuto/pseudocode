@@ -56,7 +56,7 @@ PNET_BUFFER_LIST __stdcall NdisAllocateFragmentNetBufferList(
   PNET_BUFFER v39; // rax
   PNET_BUFFER v40; // rax
   NDIS_STATUS v41; // eax
-  unsigned __int64 v42; // r15
+  _NET_BUFFER_LIST *v42; // r15
   const struct _EVENT_DESCRIPTOR *v43; // rdx
   __int64 v44; // rax
   unsigned __int8 FreeMdlHandler; // [rsp+20h] [rbp-60h]
@@ -283,17 +283,17 @@ LABEL_59:
         {
           goto LABEL_17;
         }
-        v42 = *(_QWORD *)(((unsigned __int64)&v47 & 0xFFFFFFFFFFFFFFC0uLL) + 0x80);
-        NetioCopyOpaqueNetBufferListInformation((__int64)NetBufferAndNetBufferList, v42);
+        v42 = *(_NET_BUFFER_LIST **)(((unsigned __int64)&v47 & 0xFFFFFFFFFFFFFFC0uLL) + 0x80);
+        NetioCopyOpaqueNetBufferListInformation(NetBufferAndNetBufferList, v42);
         if ( byte_1C00F5390 )
         {
-          NetBufferAndNetBufferList->NetBufferListInfo[13] = *(void **)(v42 + 248);
+          NetBufferAndNetBufferList->NetBufferListInfo[13] = v42->NetBufferListInfo[13];
         }
         else if ( Microsoft_Windows_Networking_CorrelationEnabled )
         {
           *(_QWORD *)(((unsigned __int64)&v47 & 0xFFFFFFFFFFFFFFC0uLL) + 0x88) = 0LL;
           *(_QWORD *)(((unsigned __int64)&v47 & 0xFFFFFFFFFFFFFFC0uLL) + 0x48) = 0LL;
-          *(_QWORD *)(((unsigned __int64)&v47 & 0xFFFFFFFFFFFFFFC0uLL) + 0x80) = *(_QWORD *)(v42 + 248) & 0x7FFFFFFFFFFFFFFFLL;
+          *(_QWORD *)(((unsigned __int64)&v47 & 0xFFFFFFFFFFFFFFC0uLL) + 0x80) = (__int64)v42->NetBufferListInfo[13] & 0x7FFFFFFFFFFFFFFFLL;
           v44 = (__int64)NetBufferAndNetBufferList->NetBufferListInfo[13] & 0x7FFFFFFFFFFFFFFFLL;
           *(_OWORD *)(((unsigned __int64)&v47 & 0xFFFFFFFFFFFFFFC0uLL) + 0x90) = *(_OWORD *)(((unsigned __int64)&v47 & 0xFFFFFFFFFFFFFFC0uLL)
                                                                                            + 0x80);
@@ -308,7 +308,7 @@ LABEL_59:
         }
         if ( *(int *)ndisNblTrackerMode >= 3 )
         {
-          ndisNblTrackerRecordEventInternal(NetBufferAndNetBufferList, 0LL, 7u, v42, 0);
+          ndisNblTrackerRecordEventInternal(NetBufferAndNetBufferList, 0LL, 7u, (unsigned __int64)v42, 0);
         }
         return NetBufferAndNetBufferList;
       }

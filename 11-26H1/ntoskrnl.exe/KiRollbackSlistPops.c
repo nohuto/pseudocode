@@ -12,7 +12,7 @@ void KiRollbackSlistPops()
 {
   struct _KPRCB *CurrentPrcb; // rbx
   __int64 IpiFrame; // rcx
-  __int64 CurrentThread; // rcx
+  struct _KTHREAD *CurrentThread; // rcx
   __int64 BaseTrapFrame; // rax
   unsigned __int64 v4; // rcx
 
@@ -24,8 +24,8 @@ void KiRollbackSlistPops()
   }
   else
   {
-    CurrentThread = (__int64)CurrentPrcb->CurrentThread;
-    if ( (*(_DWORD *)(CurrentThread + 116) & 0x400) == 0 )
+    CurrentThread = CurrentPrcb->CurrentThread;
+    if ( (CurrentThread->MiscFlags & 0x400) == 0 )
     {
       BaseTrapFrame = PspGetBaseTrapFrame(CurrentThread, 0LL);
       if ( *(_WORD *)(BaseTrapFrame + 368) == 51 )

@@ -43,7 +43,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
   __int64 v2; // r14
   int v4; // edi
   _ERESOURCE **v5; // rbx
-  HDEV v6; // r12
+  char *v6; // r12
   __int64 v7; // r12
   Gre::Base *v8; // rcx
   __int64 v9; // r8
@@ -62,7 +62,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
   __int64 v22; // rdx
   __int64 v23; // rcx
   __int64 v24; // rsi
-  BOOL (__stdcall *v25)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // rbx
+  void *v25; // rbx
   __int64 v26; // rbx
   __int64 v27; // rdi
   __int64 v28; // rcx
@@ -156,10 +156,10 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
   v91 = *((_QWORD *)a1 + 6);
   GreAcquireSemaphoreInternal(v91);
   GrepAcquireLockValidate<8>();
-  v6 = (HDEV)((char *)a1 + 80);
+  v6 = (char *)a1 + 80;
   if ( *((_DWORD *)a1 + 35) )
   {
-    v6 = (HDEV)(**((_QWORD **)a1 + 18) + 80LL);
+    v6 = (char *)(**((_QWORD **)a1 + 18) + 80LL);
   }
   v7 = *((_QWORD *)v6 + 1);
   v75 = 0;
@@ -230,7 +230,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
           }
           else
           {
-            SpCreateSurface((__int64)v92, (__int64)a1, (unsigned int *)(*(_QWORD *)(v7 + 128) + 32LL));
+            SpCreateSurface((__int64)v92, (__int64)a1, (struct tagSIZE *)(*(_QWORD *)(v7 + 128) + 32LL));
             if ( v93 )
             {
               SFMLOGICALSURFACE::SetShape((SFMLOGICALSURFACE *)v14, a1, (struct _SURFOBJ *)(v93 + 24));
@@ -247,7 +247,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
                 v77 = 0LL;
                 if ( (*(_DWORD *)(v24 + 88) & 0x400) != 0 )
                 {
-                  v25 = (BOOL (__stdcall *)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *))*((_QWORD *)a1 + 354);
+                  v25 = (void *)*((_QWORD *)a1 + 354);
                 }
                 else
                 {

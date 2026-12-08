@@ -18,7 +18,7 @@ void __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
   v4 = 0LL;
   wil::AcquireSRWLockExclusive(&v4, this + 22);
   winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::GamingOverlay::GameBarWindowControl,enum winrt::Windows::Internal::GamingOverlay::GameBarWindowState>>::remove(
-    (__int64)&this[10],
+    this + 10,
     *a2);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v4);
 }

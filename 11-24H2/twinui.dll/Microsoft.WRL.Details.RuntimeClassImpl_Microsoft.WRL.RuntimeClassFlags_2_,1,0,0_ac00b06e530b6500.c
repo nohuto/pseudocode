@@ -18,10 +18,10 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   _QWORD *v4; // r8
   __int64 v5; // r9
   const struct _GUID *v6; // rcx
-  _QWORD *v7; // r8
-  __int64 v8; // r9
+  RTL_SRWLOCK *v7; // r8
+  void *v8; // r9
   int CanCastTo; // ebx
-  _DWORD *v10; // r10
+  GUID *v10; // r10
 
   *a3 = 0LL;
   if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
@@ -33,14 +33,14 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   if ( InlineIsEqualGUID(v3, &GUID_d4a2dedc_093c_4f38_8499_10818ff121e2)
     || InlineIsEqualGUID(v6, &GUID_582cf6d4_faf0_48a9_9bce_56211d58880a) )
   {
-    *v7 = v8;
+    v7->Ptr = v8;
     CanCastTo = 0;
 LABEL_6:
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v7 + 8LL))(*v7);
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)v7->Ptr + 8LL))(v7->Ptr);
     return (unsigned int)CanCastTo;
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectArray>::CanCastTo(
-                v8 + 8,
+                (__int64)v8 + 8,
                 v10,
                 v7);
   if ( CanCastTo >= 0 )

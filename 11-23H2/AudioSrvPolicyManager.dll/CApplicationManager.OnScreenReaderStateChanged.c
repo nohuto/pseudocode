@@ -36,9 +36,9 @@ __int64 __fastcall CApplicationManager::OnScreenReaderStateChanged(
   v8 = (_RTL_CRITICAL_SECTION *)((char *)g_ApplicationManager + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
   v17 = v8;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v9 = L"Enabled";
     if ( !a3 )
@@ -46,7 +46,7 @@ __int64 __fastcall CApplicationManager::OnScreenReaderStateChanged(
       v9 = L"Disabled";
     }
     WPP_SF_Sddd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       (__int64)WPP_GLOBAL_Control,
       (__int64)L"Disabled",
       v9,

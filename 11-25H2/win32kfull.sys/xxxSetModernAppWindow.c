@@ -122,15 +122,15 @@ LABEL_26:
             if ( *(struct tagWND **)(*(_QWORD *)(v2 + 472) + 144LL) == a1 )
             {
               xxxSendNotifyMessage(
-                v7,
-                841LL,
-                (unsigned __int64)(*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x20) << 16,
+                (struct tagTHREADINFO **)v7,
+                0x349uLL,
+                (HDC)((unsigned __int64)(*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x20) << 16),
                 0LL,
                 0);
             }
             if ( *(_QWORD *)(*(_QWORD *)(v2 + 472) + 136LL) == v7 )
             {
-              xxxSendNotifyMessage(v7, 8LL, 0LL, 0LL, 0);
+              xxxSendNotifyMessage((struct tagTHREADINFO **)v7, 8uLL, 0LL, 0LL, 0);
               tagQ::UnlockFocusWnd(*(_QWORD *)(*((_QWORD *)a1 + 2) + 472LL));
             }
           }
@@ -139,16 +139,16 @@ LABEL_26:
             if ( *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v6 + 16) + 472LL) + 144LL) == v6 )
             {
               xxxSendNotifyMessage(
-                v6,
-                841LL,
-                (unsigned __int64)(*(_BYTE *)(*(_QWORD *)(v6 + 40) + 31LL) & 0x20) << 16,
+                (struct tagTHREADINFO **)v6,
+                0x349uLL,
+                (HDC)((unsigned __int64)(*(_BYTE *)(*(_QWORD *)(v6 + 40) + 31LL) & 0x20) << 16),
                 0LL,
                 0);
               tagQ::SetActiveWindow(*(_QWORD *)(*(_QWORD *)(v6 + 16) + 472LL), 0LL);
             }
             if ( *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v6 + 16) + 472LL) + 136LL) == v6 )
             {
-              xxxSendNotifyMessage(v6, 8LL, 0LL, 0LL, 0);
+              xxxSendNotifyMessage((struct tagTHREADINFO **)v6, 8uLL, 0LL, 0LL, 0);
               tagQ::UnlockFocusWnd(*(_QWORD *)(*(_QWORD *)(v6 + 16) + 472LL));
             }
           }
@@ -170,7 +170,7 @@ LABEL_58:
             }
             if ( *(_QWORD *)(v2 + 1688) == v6 && *(struct tagWND **)(v20 + 144) == a1 )
             {
-              xxxSendNotifyMessage(v6, 841LL, 1LL, 0LL, 0);
+              xxxSendNotifyMessage((struct tagTHREADINFO **)v6, 0x349uLL, (HDC)1, 0LL, 0);
               xxxDeliverRestoreFocusMessage((struct tagWND *)v6, v21);
             }
           }
@@ -219,7 +219,7 @@ LABEL_58:
                 {
                   if ( (unsigned int)CoreWindowProp::CompositeAppHasForeground(a1, (__int64)v19) )
                   {
-                    xxxSetForegroundWindow2(a1, 0LL, 2LL);
+                    xxxSetForegroundWindow2((__int64)a1, 0LL, 2u);
                   }
                 }
               }

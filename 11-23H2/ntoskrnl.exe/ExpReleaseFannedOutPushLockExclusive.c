@@ -13,10 +13,10 @@ void __fastcall ExpReleaseFannedOutPushLockExclusive(unsigned __int64 a1)
   ULONG MaximumProcessorCount; // eax
   __int64 v3; // rbp
   unsigned int v4; // edi
-  __int64 v5; // rbx
+  unsigned __int64 v5; // rbx
   __int64 v6; // rsi
   unsigned int v7; // ecx
-  volatile signed __int64 *v8; // rcx
+  _EX_RUNDOWN_REF *v8; // rcx
   char v9; // al
 
   MaximumProcessorCount = KeQueryMaximumProcessorCountEx(0xFFFFu);
@@ -29,11 +29,11 @@ void __fastcall ExpReleaseFannedOutPushLockExclusive(unsigned __int64 a1)
     do
     {
       _BitScanReverse(&v7, v4);
-      v8 = (volatile signed __int64 *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v6 + ExSaPageArrays) + 8LL * (v7 - 2))
-                                                 + 8 * (v4 ^ (unsigned __int64)(unsigned int)(1 << v7))
-                                                 + 8)
-                                     + 8 * v5);
-      v9 = _InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL);
+      v8 = (_EX_RUNDOWN_REF *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v6 + ExSaPageArrays) + 8LL * (v7 - 2))
+                                         + 8 * (v4 ^ (unsigned __int64)(unsigned int)(1 << v7))
+                                         + 8)
+                             + 8 * v5);
+      v9 = _InterlockedExchangeAdd64((volatile signed __int64 *)v8, 0xFFFFFFFFFFFFFFFFuLL);
       if ( (v9 & 2) != 0 && (v9 & 4) == 0 )
       {
         ExfTryToWakePushLock(v8);

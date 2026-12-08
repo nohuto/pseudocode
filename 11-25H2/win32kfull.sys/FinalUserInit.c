@@ -91,9 +91,8 @@ __int64 __fastcall FinalUserInit(__int64 a1, __int64 a2)
   __int64 v75; // rax
   __int64 v76; // rdx
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v78; // rcx
   struct _CALLPROCDATA ***i; // rbx
-  unsigned __int64 v80; // rax
+  __int64 v79; // rax
 
   v2 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 21056);
   UserSessionState = W32GetUserSessionState(v4, v3);
@@ -164,20 +163,19 @@ __int64 __fastcall FinalUserInit(__int64 a1, __int64 a2)
     v75 = W32GetUserSessionState(v74, v73);
     MNSetupAnimationDC(v75 + 53400, v76);
   }
-  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v74);
+  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
   if ( CurrentProcessWin32Process )
   {
-    v78 = -*(_QWORD *)CurrentProcessWin32Process;
     CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
   }
   for ( i = (struct _CALLPROCDATA ***)(CurrentProcessWin32Process + 368);
         *i && (*((_DWORD *)(*i)[1] + 2) & 0x4000) == 0;
-        DestroyClass((struct tagPROCESSINFO *)v80, i) )
+        DestroyClass((struct tagPROCESSINFO *)v79, i) )
   {
-    v80 = PsGetCurrentProcessWin32Process(v78);
-    if ( v80 )
+    v79 = PsGetCurrentProcessWin32Process();
+    if ( v79 )
     {
-      v80 &= -(__int64)(*(_QWORD *)v80 != 0LL);
+      v79 &= -(__int64)(*(_QWORD *)v79 != 0LL);
     }
   }
   return 1LL;

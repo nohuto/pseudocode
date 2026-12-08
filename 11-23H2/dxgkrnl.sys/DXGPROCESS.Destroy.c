@@ -149,7 +149,7 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
   char v87; // [rsp+54h] [rbp-ACh] BYREF
   char v88; // [rsp+55h] [rbp-ABh]
   LARGE_INTEGER Interval; // [rsp+58h] [rbp-A8h] BYREF
-  _BYTE v90[16]; // [rsp+60h] [rbp-A0h] BYREF
+  char v90[16]; // [rsp+60h] [rbp-A0h] BYREF
   char v91[8]; // [rsp+70h] [rbp-90h] BYREF
   __int64 v92; // [rsp+78h] [rbp-88h]
   char v93; // [rsp+80h] [rbp-80h]

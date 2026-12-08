@@ -47,7 +47,7 @@ __int64 __fastcall CSearchSuggestionsProvider::s_GetCallingAppIdAndPackageFamily
       if ( GetModuleFileNameW(0LL, Filename, 0x104u) - 1 <= 0x103 )
       {
         FileNameW = PathFindFileNameW(Filename);
-        PackageFamilyNameFromAppId = _AllocString<CTCoAllocPolicy>(v11, v10, FileNameW, a1);
+        PackageFamilyNameFromAppId = _AllocString<CTCoAllocPolicy>(v11, v10, FileNameW, (HSTRING_HEADER *)a1);
       }
       else
       {

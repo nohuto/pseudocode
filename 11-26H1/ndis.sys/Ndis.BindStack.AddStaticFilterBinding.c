@@ -14,12 +14,12 @@
 
 __int64 __fastcall Ndis::BindStack::AddStaticFilterBinding(Ndis::BindStack *this, struct _GUID *a2, int a3)
 {
-  __int64 *v4; // rbx
+  KRef<NDIS_BIND_FILTER_DRIVER> *v4; // rbx
   NDIS_BIND_LINK_BASE *v5; // rbx
   PVOID P; // [rsp+48h] [rbp+20h] BYREF
 
   Ndis::BindStack::BuildFilterLink(this, &P, a2, a3);
-  v4 = (__int64 *)P;
+  v4 = (KRef<NDIS_BIND_FILTER_DRIVER> *)P;
   if ( !P )
   {
     return 3221225626LL;
@@ -36,7 +36,7 @@ __int64 __fastcall Ndis::BindStack::AddStaticFilterBinding(Ndis::BindStack *this
     v5 = (NDIS_BIND_LINK_BASE *)P;
     if ( P )
     {
-      KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)P + 10);
+      KRef<NDIS_BIND_FILTER_DRIVER>::unref((KRef<NDIS_BIND_FILTER_DRIVER> *)P + 10);
       NDIS_BIND_LINK_BASE::~NDIS_BIND_LINK_BASE(v5);
       ExFreePoolWithTag(v5, 'LlFB');
     }

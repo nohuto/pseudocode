@@ -24,9 +24,9 @@ void __stdcall KeReleaseInStackQueuedSpinLockFromDpcLevel(PKLOCK_QUEUE_HANDLE Lo
   signed __int32 v4[10]; // [rsp+0h] [rbp-28h] BYREF
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
-    KiReleaseQueuedSpinLockInstrumented((__int64 *)LockHandle, retaddr);
+    KiReleaseQueuedSpinLockInstrumented(LockHandle, retaddr);
     return;
   }
   _m_prefetchw(LockHandle);
@@ -40,7 +40,7 @@ void __stdcall KeReleaseInStackQueuedSpinLockFromDpcLevel(PKLOCK_QUEUE_HANDLE Lo
     {
       return;
     }
-    Next = KxWaitForLockChainValid((__int64 *)LockHandle);
+    Next = KxWaitForLockChainValid(LockHandle);
   }
   LockHandle->LockQueue.Next = 0LL;
   Lock = LockHandle->LockQueue.Lock;

@@ -28,7 +28,7 @@
 int __fastcall NtfsUnloadNtfsMcbRange(_QWORD *a1, __int64 a2, __int64 a3, unsigned __int8 a4, char a5)
 {
   _UNKNOWN **v5; // rax
-  __int64 v8; // rsi
+  LONGLONG v8; // rsi
   __int64 v10; // rdi
   unsigned int v11; // r14d
   __int64 v12; // r15

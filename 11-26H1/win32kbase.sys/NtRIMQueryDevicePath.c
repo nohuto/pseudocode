@@ -112,7 +112,7 @@ __int64 __fastcall NtRIMQueryDevicePath(unsigned int *a1, _QWORD *a2)
       W32ReleasePushLockShared((struct W32_PUSH_LOCK *)(v16 + 48));
       if ( v4 >= 0 )
       {
-        RtlWriteULong64ToUser(a2, (__int64)Handle);
+        RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a2, (__int64)Handle);
       }
     }
   }

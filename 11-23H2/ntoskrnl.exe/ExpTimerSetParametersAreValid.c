@@ -6,7 +6,7 @@
  *     <none>
  */
 
-bool __fastcall ExpTimerSetParametersAreValid(__int64 a1)
+bool __fastcall ExpTimerSetParametersAreValid(PEXT_SET_PARAMETERS a1)
 {
-  return !*(_DWORD *)a1 && *(_QWORD *)(a1 + 8) >= -1LL;
+  return !a1->Version && a1->NoWakeTolerance >= -1;
 }

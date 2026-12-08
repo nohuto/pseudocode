@@ -8,9 +8,9 @@
  *     DpiGetDevicePropertyString
  */
 
-__int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
+__int64 __fastcall DpiFdoInitializeAdapterUniqueString(struct _DEVICE_OBJECT *a1)
 {
-  __int64 v1; // rsi
+  char *DeviceExtension; // rsi
   WCHAR *Pool2; // r12
   WCHAR *v3; // r13
   NTSTATUS v4; // eax
@@ -43,12 +43,12 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
   __int64 v32; // [rsp+120h] [rbp+77h] BYREF
   HANDLE KeyHandle; // [rsp+128h] [rbp+7Fh] BYREF
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (char *)a1->DeviceExtension;
   *(_QWORD *)&ObjectAttributes.Length = 48LL;
   *(_QWORD *)&ObjectAttributes.Attributes = 576LL;
   KeyHandle = 0LL;
   v30 = 0;
-  ObjectAttributes.ObjectName = (PUNICODE_STRING)(v1 + 512);
+  ObjectAttributes.ObjectName = (PUNICODE_STRING)(DeviceExtension + 512);
   DestinationString = 0LL;
   Pool2 = 0LL;
   v31 = 0;
@@ -80,14 +80,14 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
         WdLogGlobalForLineNumber = 10748;
         goto LABEL_44;
       }
-      if ( !RtlCreateUnicodeString((PUNICODE_STRING)(v1 + 4904), Pool2 + 6) )
+      if ( !RtlCreateUnicodeString((PUNICODE_STRING)(DeviceExtension + 4904), Pool2 + 6) )
       {
         LODWORD(v5) = -1073741801;
         WdLogSingleEntry1(6LL, -1073741801LL);
         WdLogGlobalForLineNumber = 10760;
         goto LABEL_44;
       }
-      v7 = RtlGUIDFromString((PCUNICODE_STRING)(v1 + 4904), (GUID *)(v1 + 4936));
+      v7 = RtlGUIDFromString((PCUNICODE_STRING)(DeviceExtension + 4904), (GUID *)(DeviceExtension + 4936));
       LODWORD(v5) = v7;
       if ( v7 < 0 )
       {
@@ -100,7 +100,7 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
     {
       WdLogSingleEntry1(4LL, 0LL);
       WdLogGlobalForLineNumber = 10779;
-      v8 = ExUuidCreate((UUID *)(v1 + 4936));
+      v8 = ExUuidCreate((UUID *)(DeviceExtension + 4936));
       LODWORD(v5) = v8;
       if ( v8 < 0 )
       {
@@ -108,7 +108,7 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
         WdLogGlobalForLineNumber = 10793;
         goto LABEL_44;
       }
-      v9 = RtlStringFromGUID((const GUID *const)(v1 + 4936), (PUNICODE_STRING)(v1 + 4904));
+      v9 = RtlStringFromGUID((const GUID *const)(DeviceExtension + 4936), (PUNICODE_STRING)(DeviceExtension + 4904));
       LODWORD(v5) = v9;
       if ( v9 < 0 )
       {
@@ -116,8 +116,14 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
         WdLogGlobalForLineNumber = 10808;
         goto LABEL_44;
       }
-      RtlUpcaseUnicodeString((PUNICODE_STRING)(v1 + 4904), (PCUNICODE_STRING)(v1 + 4904), 0);
-      v10 = ZwSetValueKey(KeyHandle, &DestinationString, 0, 1u, *(PVOID *)(v1 + 4912), *(unsigned __int16 *)(v1 + 4906));
+      RtlUpcaseUnicodeString((PUNICODE_STRING)(DeviceExtension + 4904), (PCUNICODE_STRING)(DeviceExtension + 4904), 0);
+      v10 = ZwSetValueKey(
+              KeyHandle,
+              &DestinationString,
+              0,
+              1u,
+              *((PVOID *)DeviceExtension + 614),
+              *((unsigned __int16 *)DeviceExtension + 2453));
       LODWORD(v5) = v10;
       if ( v10 < 0 )
       {
@@ -156,7 +162,7 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
         WdLogGlobalForLineNumber = 10908;
         goto LABEL_44;
       }
-      v5 = RtlGUIDFromString(&GuidString, (GUID *)(v1 + 4952));
+      v5 = RtlGUIDFromString(&GuidString, (GUID *)(DeviceExtension + 4952));
       RtlFreeUnicodeString(&GuidString);
       if ( (v5 & 0x80000000) != 0LL )
       {
@@ -169,7 +175,7 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
     {
       WdLogSingleEntry1(4LL, 0LL);
       WdLogGlobalForLineNumber = 10930;
-      v12 = ExUuidCreate((UUID *)(v1 + 4952));
+      v12 = ExUuidCreate((UUID *)(DeviceExtension + 4952));
       LODWORD(v5) = v12;
       if ( v12 < 0 )
       {
@@ -178,7 +184,7 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
         goto LABEL_44;
       }
       SourceString = 0LL;
-      v13 = RtlStringFromGUID((const GUID *const)(v1 + 4952), &SourceString);
+      v13 = RtlStringFromGUID((const GUID *const)(DeviceExtension + 4952), &SourceString);
       LODWORD(v5) = v13;
       if ( v13 < 0 )
       {
@@ -196,9 +202,9 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
         goto LABEL_44;
       }
     }
-    if ( *(_BYTE *)(v1 + 1159) )
+    if ( DeviceExtension[1159] )
     {
-      v14 = *(_DEVICE_OBJECT **)(v1 + 152);
+      v14 = (_DEVICE_OBJECT *)*((_QWORD *)DeviceExtension + 19);
       P = 0LL;
       LODWORD(v32) = 0;
       DevicePropertyString = DpiGetDevicePropertyString(v14, DevicePropertyHardwareID, POOL_FLAG_PAGED, &P, &v32);
@@ -225,13 +231,13 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
         WdLogGlobalForLineNumber = 11039;
         goto LABEL_44;
       }
-      LODWORD(ResultLength) = *(_DWORD *)(v1 + 1144);
-      Lengtha[0] = *(_DWORD *)(v1 + 1128);
+      LODWORD(ResultLength) = *((_DWORD *)DeviceExtension + 286);
+      Lengtha[0] = *((_DWORD *)DeviceExtension + 282);
       LODWORD(v5) = RtlStringCbPrintfW(
                       v18,
                       v5,
                       (size_t *)L"%04X_%04X_%08X_%ls",
-                      *(unsigned int *)(v1 + 1124),
+                      *((unsigned int *)DeviceExtension + 281),
                       *(_QWORD *)Lengtha,
                       ResultLength,
                       v16);
@@ -251,19 +257,19 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
         WdLogGlobalForLineNumber = 11072;
         goto LABEL_44;
       }
-      LODWORD(ResultLength) = *(_DWORD *)(v1 + 1144);
-      Length[0] = *(_DWORD *)(v1 + 1128);
+      LODWORD(ResultLength) = *((_DWORD *)DeviceExtension + 286);
+      Length[0] = *((_DWORD *)DeviceExtension + 282);
       LODWORD(v5) = RtlStringCbPrintfW(
                       v20,
                       0x4AuLL,
                       (size_t *)L"%04X_%04X_%08X_%08X",
-                      *(unsigned int *)(v1 + 1124),
+                      *((unsigned int *)DeviceExtension + 281),
                       *(_QWORD *)Length,
                       ResultLength,
-                      *(_DWORD *)(v1 + 1148));
+                      *((_DWORD *)DeviceExtension + 287));
     }
-    RtlInitUnicodeString((PUNICODE_STRING)(v1 + 4920), v18);
-    MonitorUnifyCCDMonitorString((struct _UNICODE_STRING *)(v1 + 4920));
+    RtlInitUnicodeString((PUNICODE_STRING)(DeviceExtension + 4920), v18);
+    MonitorUnifyCCDMonitorString((struct _UNICODE_STRING *)(DeviceExtension + 4920));
     if ( (v5 & 0x80000000) == 0LL )
     {
       goto LABEL_48;
@@ -273,15 +279,15 @@ __int64 __fastcall DpiFdoInitializeAdapterUniqueString(__int64 a1)
   WdLogSingleEntry1(2LL, v4);
   WdLogGlobalForLineNumber = 10691;
 LABEL_44:
-  if ( *(_QWORD *)(v1 + 4928) )
+  if ( *((_QWORD *)DeviceExtension + 616) )
   {
-    RtlFreeUnicodeString((PUNICODE_STRING)(v1 + 4920));
-    *(_QWORD *)(v1 + 4928) = 0LL;
+    RtlFreeUnicodeString((PUNICODE_STRING)(DeviceExtension + 4920));
+    *((_QWORD *)DeviceExtension + 616) = 0LL;
   }
-  if ( *(_QWORD *)(v1 + 4912) )
+  if ( *((_QWORD *)DeviceExtension + 614) )
   {
-    RtlFreeUnicodeString((PUNICODE_STRING)(v1 + 4904));
-    *(_QWORD *)(v1 + 4912) = 0LL;
+    RtlFreeUnicodeString((PUNICODE_STRING)(DeviceExtension + 4904));
+    *((_QWORD *)DeviceExtension + 614) = 0LL;
   }
 LABEL_48:
   if ( Pool2 )

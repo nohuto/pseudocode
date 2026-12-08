@@ -19,14 +19,16 @@ __int64 __fastcall CPinnedList::_GetPinnableInfoImpl(
         LPVOID *a7,
         BOOL *a8)
 {
+  const ITEMIDLIST *v9; // rbp
   int DestinationItem; // ebx
   IUnknown *v12; // rcx
-  __int64 v14; // r8
+  LPVOID v14; // r8
   BOOL v15; // eax
   __int64 v16; // [rsp+28h] [rbp-90h]
   LPITEMIDLIST pidl; // [rsp+50h] [rbp-68h] BYREF
   LPVOID pv; // [rsp+58h] [rbp-60h]
 
+  v9 = a2;
   if ( ppv )
   {
     *ppv = 0LL;
@@ -42,7 +44,7 @@ __int64 __fastcall CPinnedList::_GetPinnableInfoImpl(
   pv = 0LL;
   DestinationItem = 1;
   HIDWORD(v16) = HIDWORD(a7);
-  if ( (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)a1 + 104LL))(a1) )
+  if ( (*(unsigned int (__fastcall **)(__int64, const ITEMIDLIST *, __int64))(*(_QWORD *)a1 + 104LL))(a1, a2, a3) )
   {
     DestinationItem = 0;
     if ( !ppv )
@@ -60,9 +62,9 @@ LABEL_13:
       {
         goto LABEL_11;
       }
-      a2 = pidl;
+      v9 = pidl;
     }
-    if ( a2 )
+    if ( v9 )
     {
       if ( (a4 & 4) != 0 && *a6 )
       {
@@ -70,20 +72,20 @@ LABEL_13:
         {
           if ( a7 )
           {
-            v14 = (__int64)*a7;
+            v14 = *a7;
           }
           else
           {
             v14 = 0LL;
           }
           LODWORD(v16) = 1;
-          DestinationItem = STORAGE_MakeDestinationItem(*a6, 0LL, v14, 0LL, (__int64)pv, v16, 0LL);
+          DestinationItem = STORAGE_MakeDestinationItem(*a6, 0LL, (__int64)v14, 0LL, (__int64)pv, v16, 0LL);
         }
       }
       else
       {
-        SafeRelease<IUpdatableItemSet>(ppv);
-        DestinationItem = SHCreateItemFromIDList(a2, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)ppv);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)ppv);
+        DestinationItem = SHCreateItemFromIDList(v9, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)ppv);
       }
       goto LABEL_12;
     }
@@ -98,10 +100,10 @@ LABEL_12:
         CoTaskMemFree(*a7);
         *a7 = 0LL;
       }
-      SafeRelease<IUpdatableItemSet>(ppv);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)ppv);
       if ( a6 )
       {
-        SafeRelease<IUpdatableItemSet>(a6);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)a6);
       }
     }
     goto LABEL_13;

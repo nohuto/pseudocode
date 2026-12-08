@@ -31,7 +31,7 @@ __int64 __fastcall GridWorkspaceWorker::Serialize(
   GridWorkspaceWorker::ToString((__int64)this, (wil *)v15, (__int64)a3, a4);
   if ( *(_QWORD *)v15 )
   {
-    v8 = StreamHelper_Write<tagPOINT>(*((_QWORD *)this + 1), a3, (__int64)a2, v7, *(__int64 *)v15);
+    v8 = StreamHelper_Write<tagPOINT>(*((_QWORD *)this + 1), a3, a2, v7, *(__int64 *)v15);
     v9 = v8;
     if ( v8 < 0 )
     {

@@ -29,7 +29,7 @@ __int64 __fastcall WlAccessibilitypStartProcessInAtJob(struct _WLSM_GLOBAL_CONTE
 {
   HANDLE AccessibilityJobObject; // rsi
   unsigned int v8; // edi
-  CMachine *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   int LastError; // eax
   unsigned __int16 v11; // dx
   DWORD v12; // eax
@@ -55,9 +55,9 @@ __int64 __fastcall WlAccessibilitypStartProcessInAtJob(struct _WLSM_GLOBAL_CONTE
       LastError = GetLastError();
       v8 = LastError;
       v9 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x40000) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_42;
       }
@@ -86,9 +86,9 @@ __int64 __fastcall WlAccessibilitypStartProcessInAtJob(struct _WLSM_GLOBAL_CONTE
         LastError = GetLastError();
         v8 = LastError;
         v9 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x40000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_42;
         }
@@ -111,9 +111,9 @@ __int64 __fastcall WlAccessibilitypStartProcessInAtJob(struct _WLSM_GLOBAL_CONTE
       if ( LastError )
       {
         v9 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x40000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_42;
         }
@@ -125,15 +125,11 @@ __int64 __fastcall WlAccessibilitypStartProcessInAtJob(struct _WLSM_GLOBAL_CONTE
     {
       v12 = GetLastError();
       v8 = v12;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x27u,
-          (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids,
-          v12);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x27u, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids, v12);
       }
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_WinlogonCorrectnessFixes>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_WinlogonCorrectnessFixes>::GetImpl'::`2'::impl) )
       {
@@ -143,16 +139,16 @@ __int64 __fastcall WlAccessibilitypStartProcessInAtJob(struct _WLSM_GLOBAL_CONTE
     if ( ResumeThread(ProcessInformation.hThread) != -1 )
     {
       v9 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         v15 = "System";
         if ( !a4 )
         {
           v15 = "User  ";
         }
-        WPP_SF_sS(*((_QWORD *)WPP_GLOBAL_Control + 2), v13, v14, v15, a2);
+        WPP_SF_sS(WPP_GLOBAL_Control->Logger, v13, v14, v15, a2);
         v9 = WPP_GLOBAL_Control;
       }
       v8 = 0;
@@ -161,24 +157,24 @@ __int64 __fastcall WlAccessibilitypStartProcessInAtJob(struct _WLSM_GLOBAL_CONTE
     LastError = GetLastError();
     v8 = LastError;
     v9 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x40000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_42;
     }
     v11 = 40;
 LABEL_12:
-    WPP_SF_d(*((_QWORD *)v9 + 2), v11, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids, LastError);
+    WPP_SF_d(v9->Logger, v11, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids, LastError);
     goto LABEL_6;
   }
   v8 = 87;
   v9 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x23u, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x23u, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids);
 LABEL_6:
     v9 = WPP_GLOBAL_Control;
   }
@@ -198,9 +194,9 @@ LABEL_42:
     CloseHandle(AccessibilityJobObject);
     v9 = WPP_GLOBAL_Control;
   }
-  if ( v9 != (CMachine *)&WPP_GLOBAL_Control && (*((_DWORD *)v9 + 7) & 0x40000) != 0 && *((_BYTE *)v9 + 25) >= 4u )
+  if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9->Flags[0] & 0x40000) != 0 && v9->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)v9 + 2), 0x2Au, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids, v8);
+    WPP_SF_d(v9->Logger, 0x2Au, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids, v8);
   }
   return v8;
 }

@@ -8,63 +8,63 @@
  *     KeIsForceParkingEnabled
  */
 
-char __fastcall KiAdjustReadyQueueScanOwnerOnParkingChange(__int64 a1, __int64 a2, _BYTE *a3)
+char __fastcall KiAdjustReadyQueueScanOwnerOnParkingChange(struct _KPRCB *a1, __int64 a2, _BYTE *a3)
 {
-  unsigned __int64 v3; // rax
+  __int64 SharedReadyQueueMask; // rax
   char v4; // r11
-  __int64 v5; // r9
+  struct _KPRCB *v5; // r9
   __int64 v6; // r10
-  __int64 v7; // rcx
-  __int64 v8; // rbx
+  unsigned __int64 GroupSetMember; // rcx
+  _KSHARED_READY_QUEUE *SharedReadyQueue; // rbx
   __int64 v9; // rdx
   __int64 v10; // rcx
   unsigned __int64 v11; // rcx
 
-  v3 = *(_QWORD *)(a1 + 36608);
+  SharedReadyQueueMask = a1->SharedReadyQueueMask;
   v4 = 0;
   v5 = a1;
-  if ( v3 )
+  if ( SharedReadyQueueMask )
   {
     v6 = *(_QWORD *)(a2 + 80);
-    v7 = *(_QWORD *)(a1 + 200);
-    v8 = *(_QWORD *)(v5 + 36616);
-    v3 &= v6;
-    if ( v3 )
+    GroupSetMember = a1->GroupSetMember;
+    SharedReadyQueue = v5->SharedReadyQueue;
+    SharedReadyQueueMask &= v6;
+    if ( SharedReadyQueueMask )
     {
-      if ( v3 == v7 )
+      if ( SharedReadyQueueMask == GroupSetMember )
       {
         *(_DWORD *)(KiProcessorBlock[*((unsigned int *)qword_140F27D28
-                                     + 64 * (unsigned __int64)*(unsigned __int8 *)(v5 + 208)
-                                     + *(unsigned __int8 *)(v8 + 709))]
+                                     + 64 * (unsigned __int64)v5->Group
+                                     + SharedReadyQueue->ScanOwner)]
                   + 36624) = 0;
-        LOBYTE(v3) = *(_BYTE *)(v5 + 209);
-        *(_DWORD *)(v5 + 36624) = 1;
+        LOBYTE(SharedReadyQueueMask) = v5->GroupIndex;
+        v5->SharedQueueScanOwner = 1;
         goto LABEL_15;
       }
-      if ( *(_DWORD *)(v5 + 36624) && (v6 & v7) == 0 )
+      if ( v5->SharedQueueScanOwner && (v6 & GroupSetMember) == 0 )
       {
 LABEL_14:
-        _BitScanReverse64(&v11, v3);
-        *(_DWORD *)(v5 + 36624) = 0;
-        v3 = KiProcessorBlock[*((unsigned int *)qword_140F27D28 + 64 * *(unsigned __int8 *)(v5 + 208) + (int)v11)];
-        *(_DWORD *)(v3 + 36624) = 1;
-        LOBYTE(v3) = *(_BYTE *)(v3 + 209);
+        _BitScanReverse64(&v11, SharedReadyQueueMask);
+        v5->SharedQueueScanOwner = 0;
+        SharedReadyQueueMask = KiProcessorBlock[*((unsigned int *)qword_140F27D28 + 64 * v5->Group + (int)v11)];
+        *(_DWORD *)(SharedReadyQueueMask + 36624) = 1;
+        LOBYTE(SharedReadyQueueMask) = *(_BYTE *)(SharedReadyQueueMask + 209);
 LABEL_15:
-        *(_BYTE *)(v8 + 709) = v3;
+        SharedReadyQueue->ScanOwner = SharedReadyQueueMask;
       }
     }
     else
     {
-      LOBYTE(v3) = KeIsForceParkingEnabled();
-      if ( (_BYTE)v3 )
+      LOBYTE(SharedReadyQueueMask) = KeIsForceParkingEnabled();
+      if ( (_BYTE)SharedReadyQueueMask )
       {
-        v3 = *(_QWORD *)(v9 + 104);
-        if ( (v3 & v10) != 0 )
+        SharedReadyQueueMask = *(_QWORD *)(v9 + 104);
+        if ( (SharedReadyQueueMask & v10) != 0 )
         {
-          if ( *(_DWORD *)(v5 + 36624) )
+          if ( v5->SharedQueueScanOwner )
           {
-            v3 = *(_QWORD *)(v5 + 36608) & ~v3;
-            if ( v3 )
+            SharedReadyQueueMask = v5->SharedReadyQueueMask & ~SharedReadyQueueMask;
+            if ( SharedReadyQueueMask )
             {
               goto LABEL_14;
             }
@@ -77,5 +77,5 @@ LABEL_15:
   {
     *a3 = v4;
   }
-  return v3;
+  return SharedReadyQueueMask;
 }

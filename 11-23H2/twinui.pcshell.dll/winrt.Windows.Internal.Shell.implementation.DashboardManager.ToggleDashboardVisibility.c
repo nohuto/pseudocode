@@ -79,7 +79,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x6ED,
-      (unsigned int)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
+      (__int64)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
       v6);
     v4 = v22;
     v3 = (__int128 *)v21[0];
@@ -141,7 +141,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
     (__int64 *)&v23,
     v19,
     v21);
-  winrt::guid::convert<1,_GUID>((__int64)v27, (int *)&v30);
+  winrt::guid::convert<1,_GUID>((__int64)v27, &v30);
   v23 = *v3;
   winrt::Windows::Internal::Shell::implementation::DashboardManager::ToggleDashboardVisibilityAsync(
     (__int64)v4,

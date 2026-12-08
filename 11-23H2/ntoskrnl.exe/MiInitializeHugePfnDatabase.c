@@ -20,7 +20,7 @@ __int64 MiInitializeHugePfnDatabase()
   _DWORD *SchedulerAssist; // r9
   int v4; // edx
   bool v5; // zf
-  struct _KPRCB *v6; // rcx
+  __int64 v6; // rcx
   unsigned __int64 *Pool; // rax
   unsigned __int64 *v8; // rbx
   unsigned __int8 v9; // al
@@ -45,7 +45,7 @@ __int64 MiInitializeHugePfnDatabase()
   KeAcquireInStackQueuedSpinLock(&qword_140C67EC0, &LockHandle);
   if ( qword_140C67EB0 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
@@ -77,7 +77,7 @@ __int64 MiInitializeHugePfnDatabase()
     {
       goto LABEL_35;
     }
-    v6 = CurrentPrcb;
+    v6 = (__int64)CurrentPrcb;
 LABEL_34:
     KiRemoveSystemWorkPriorityKick(v6);
 LABEL_35:
@@ -90,7 +90,7 @@ LABEL_36:
   v8 = Pool;
   if ( !Pool )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -104,7 +104,7 @@ LABEL_36:
         v11[5] &= v12;
         if ( v5 )
         {
-          KiRemoveSystemWorkPriorityKick(v10);
+          KiRemoveSystemWorkPriorityKick((__int64)v10);
         }
       }
     }
@@ -119,7 +119,7 @@ LABEL_36:
     stru_140C67EA0.SizeOfBitMap = 0x400000LL;
     stru_140C67EA0.Buffer = v14;
     qword_140C67EB0 = (__int64)v15;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
@@ -151,10 +151,10 @@ LABEL_36:
     {
       goto LABEL_35;
     }
-    v6 = v22;
+    v6 = (__int64)v22;
     goto LABEL_34;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v16 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -168,7 +168,7 @@ LABEL_36:
       v19[5] &= v20;
       if ( v5 )
       {
-        KiRemoveSystemWorkPriorityKick(v18);
+        KiRemoveSystemWorkPriorityKick((__int64)v18);
       }
     }
   }

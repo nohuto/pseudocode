@@ -18,8 +18,8 @@ __int64 __fastcall PciType1_GetResources(__int64 a1, _CM_PARTIAL_RESOURCE_DESCRI
   __int64 result; // rax
   char v6; // si
   unsigned int i; // r14d
-  __int64 v8; // r8
-  char v9; // cl
+  _IO_RESOURCE_DESCRIPTOR *v8; // r8
+  unsigned __int8 Type; // cl
   _CM_PARTIAL_RESOURCE_DESCRIPTOR *v10; // r9
   int v11; // edx
   unsigned int v12; // eax
@@ -61,10 +61,10 @@ __int64 __fastcall PciType1_GetResources(__int64 a1, _CM_PARTIAL_RESOURCE_DESCRI
   v6 = v23[1];
   for ( i = 0; i < 2; ++i )
   {
-    v8 = a1 + 32LL * i + 760;
-    v9 = *(_BYTE *)(v8 + 1);
+    v8 = (_IO_RESOURCE_DESCRIPTOR *)(a1 + 32LL * i + 760);
+    Type = v8->Type;
     v10 = &a2[i];
-    if ( v9 && (((v9 - 3) & 0xFB) != 0 || (v6 & 2) != 0) && (v9 != 1 || (v6 & 1) != 0) )
+    if ( Type && (((Type - 3) & 0xFB) != 0 || (v6 & 2) != 0) && (Type != 1 || (v6 & 1) != 0) )
     {
       if ( i )
       {
@@ -74,7 +74,7 @@ __int64 __fastcall PciType1_GetResources(__int64 a1, _CM_PARTIAL_RESOURCE_DESCRI
       {
         v11 = v23[5];
       }
-      result = PciResourceFromBar(v23[i + 4], v11, v8, (__int64)v10);
+      result = PciResourceFromBar(v23[i + 4], v11, v8, v10);
       v4 = result;
       if ( (int)result < 0 )
       {
@@ -159,7 +159,7 @@ LABEL_45:
   }
   if ( (v6 & 2) != 0 && (v23[14] & 1) != 0 )
   {
-    return (unsigned int)PciResourceFromRomBar(v23[14], a1 + 952, (__int64)&a2[6]);
+    return (unsigned int)PciResourceFromRomBar(v23[14], a1 + 952, a2 + 6);
   }
   return v4;
 }

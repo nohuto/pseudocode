@@ -45,7 +45,7 @@ __int64 __fastcall DxgkDisplayConfigDeviceInfo(char a1, struct _LUID *a2)
   __int64 v12; // rsi
   bool v13; // di
   __int64 v14; // rcx
-  int v15; // eax
+  ULONG v15; // eax
   bool v16; // zf
   unsigned int v17; // ebx
   __int64 v18; // rcx
@@ -121,7 +121,7 @@ __int64 __fastcall DxgkDisplayConfigDeviceInfo(char a1, struct _LUID *a2)
   {
     v67 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&ActivityId, 2184);
+  DXGETWPROFILER_BASE_PushProfilerEntry(&ActivityId, 2184);
   if ( !a2 )
   {
     WdLogSingleEntry0(1LL);

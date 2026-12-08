@@ -79,7 +79,7 @@ __int64 __fastcall SystemSettings::DataModel::CPITRSnapshotRetention::GetPossibl
   {
     v9 = 0;
     v10 = 0;
-    v11 = (unsigned int *)&unk_18030AEA0;
+    v11 = dword_18030AEA0;
     do
     {
       WindowsDeleteString(0LL);

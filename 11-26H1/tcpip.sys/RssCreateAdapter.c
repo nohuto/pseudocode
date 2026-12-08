@@ -211,7 +211,7 @@ LABEL_50:
     PortRssInfo = -1073741801;
     goto LABEL_51;
   }
-  PortRssInfo = RssAllocateBitMap(v9 + 40, v26, 0x41737352u);
+  PortRssInfo = RssAllocateBitMap((RTL_BITMAP *)(v9 + 40), v26, 0x41737352u);
   if ( PortRssInfo >= 0 )
   {
     v29 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 4LL * *(unsigned __int16 *)(v9 + 72), 'AssR');

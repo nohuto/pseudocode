@@ -56,7 +56,7 @@ __int64 __fastcall MmStoreProbeAndLockPages(ULONG_PTR BugCheckParameter4, int a2
   *((_DWORD *)&CurrentThread[1].SwapListEntry + 3) = v7;
   MiProbeAndLockPrepare(
     (__int64)v14,
-    BugCheckParameter4,
+    (PMDL)BugCheckParameter4,
     *(_QWORD *)(BugCheckParameter4 + 32) + *(unsigned int *)(BugCheckParameter4 + 44),
     *(unsigned int *)(BugCheckParameter4 + 40),
     1,
@@ -158,7 +158,7 @@ LABEL_9:
   v5 = BugCheckParameter3;
 LABEL_34:
   MiUnlockProbePacketWorkingSet((__int64)v14);
-  MiUnlockStoreLockedPages(BugCheckParameter4);
+  MiUnlockStoreLockedPages((PMDL)BugCheckParameter4);
 LABEL_16:
   if ( v5 )
   {

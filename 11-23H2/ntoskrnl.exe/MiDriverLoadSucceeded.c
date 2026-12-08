@@ -23,14 +23,20 @@
  *     VfDriverLoadSucceeded
  */
 
-void __fastcall MiDriverLoadSucceeded(__int64 a1, __int64 a2, unsigned __int16 *a3, __int64 a4, __int64 a5, char a6)
+void __fastcall MiDriverLoadSucceeded(
+        __int64 a1,
+        __int64 a2,
+        unsigned __int16 *a3,
+        UNICODE_STRING *a4,
+        __int64 a5,
+        char a6)
 {
   __int64 *v9; // rdi
   __int64 v10; // rcx
   char v11; // dl
   unsigned __int64 v12; // rbx
   wchar_t *Pool; // rbx
-  __m128i v14; // xmm0
+  UNICODE_STRING v14; // xmm0
   PWSTR NtSystemRoot; // rax
   NTSTATUS v16; // eax
   UNICODE_STRING DestinationString; // [rsp+30h] [rbp-50h] BYREF
@@ -65,15 +71,15 @@ void __fastcall MiDriverLoadSucceeded(__int64 a1, __int64 a2, unsigned __int16 *
       Pool = (wchar_t *)MiAllocatePool(256LL, 0x100uLL, 0x6E4C6D4Du);
       if ( Pool )
       {
-        if ( *(_WORD *)a4 <= 0x16u || wcsnicmp(*(const wchar_t **)(a4 + 8), L"\\SystemRoot", 0xBuLL) )
+        if ( a4->Length <= 0x16u || wcsnicmp(a4->Buffer, L"\\SystemRoot", 0xBuLL) )
         {
           v16 = RtlStringCbPrintfW(Pool, 0x100uLL, L"%wZ", a5);
         }
         else
         {
-          v14 = *(__m128i *)a4;
-          *(_QWORD *)&DestinationString.Length = *(_QWORD *)a4;
-          DestinationString.Buffer = (wchar_t *)(_mm_srli_si128(v14, 8).m128i_u64[0] + 22);
+          v14 = *a4;
+          *(_QWORD *)&DestinationString.Length = *(_QWORD *)&a4->Length;
+          DestinationString.Buffer = (wchar_t *)(_mm_srli_si128((__m128i)v14, 8).m128i_u64[0] + 22);
           DestinationString.Length -= 22;
           NtSystemRoot = RtlGetNtSystemRoot();
           v16 = RtlStringCbPrintfW(Pool, 0x100uLL, L"%ws%wZ", NtSystemRoot + 2, &DestinationString);

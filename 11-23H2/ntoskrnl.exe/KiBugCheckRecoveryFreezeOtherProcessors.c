@@ -40,10 +40,10 @@ __int64 __fastcall KiBugCheckRecoveryFreezeOtherProcessors(unsigned int a1)
   if ( (_DWORD)KeNumberProcessors_0 != 1 && !KiHypervisorInitiatedCrashDump )
   {
     CurrentPrcb = KeGetCurrentPrcb();
-    KiSetDebuggerOwner((__int64)CurrentPrcb);
+    KiSetDebuggerOwner(CurrentPrcb);
     LODWORD(v14[0]) = 2097153;
     memset((char *)v14 + 4, 0, 0x104uLL);
-    KiCopyAffinityEx((__int64)v14, 0x20u, (unsigned __int16 *)KeActiveProcessors);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v14, 0x20u, (unsigned __int16 *)KeActiveProcessors);
     KeRemoveProcessorAffinityEx((unsigned __int16 *)v14, CurrentPrcb->Number);
     KiFreezeInDpc = 1;
     KiFreezeInDpcCount = 0;

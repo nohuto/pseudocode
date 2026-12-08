@@ -183,7 +183,7 @@ LABEL_32:
             v13 = a1;
             goto LABEL_13;
           }
-          DatabaseNode = DrvDbLoadDatabaseNode(a1, v17);
+          DatabaseNode = DrvDbLoadDatabaseNode((__int64)a1, v17);
           if ( DatabaseNode >= 0 )
           {
             if ( a3 )
@@ -230,7 +230,7 @@ LABEL_13:
         }
         else
         {
-          DatabaseNode = DrvDbLoadDatabaseNode(v13, v17);
+          DatabaseNode = DrvDbLoadDatabaseNode((__int64)v13, v17);
           if ( DatabaseNode >= 0 )
           {
             if ( !a3 )
@@ -338,7 +338,7 @@ LABEL_26:
           }
           v16 = (const UNICODE_STRING *)v13[5];
           v46 = v16;
-          v29 = DrvDbAcquireDatabaseNodeBaseKey(v13, v16, a3, &Handle);
+          v29 = DrvDbAcquireDatabaseNodeBaseKey(v13, (__int64)v16, a3, &Handle);
           DatabaseNode = v29;
           if ( v29 < 0 )
           {
@@ -363,7 +363,7 @@ LABEL_33:
       }
     }
   }
-  v39 = DrvDbAcquireDatabaseNodeBaseKey(v13, v16, a3, &Handle);
+  v39 = DrvDbAcquireDatabaseNodeBaseKey(v13, (__int64)v16, a3, &Handle);
   DatabaseNode = v39;
   if ( v39 < 0 )
   {

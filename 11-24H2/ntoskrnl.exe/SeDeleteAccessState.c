@@ -45,7 +45,7 @@ LONG_PTR __fastcall SeDeleteAccessState(__int64 a1)
   __int64 v7; // rax
   __int64 v8; // rax
 
-  SepDeleteAccessState(a1);
+  SepDeleteAccessState((struct _ACCESS_STATE *)a1);
   if ( SeTokenLeakTracking )
   {
     v7 = *(_QWORD *)(a1 + 48);
@@ -84,7 +84,7 @@ LONG_PTR __fastcall SeDeleteAccessState(__int64 a1)
   while ( v5 != result );
   if ( ObpTraceFlags )
   {
-    result = ObpPushStackInfo((int)v2 - 48);
+    ObpPushStackInfo((LIST_ENTRY *)(v2 - 48), 0, 1u, 0x75536553u);
   }
 LABEL_7:
   v6 = *(void **)(a1 + 32);

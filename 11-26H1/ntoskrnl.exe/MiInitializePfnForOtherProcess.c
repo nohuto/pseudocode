@@ -33,7 +33,7 @@ signed __int64 __fastcall MiInitializePfnForOtherProcess(__int64 a1, unsigned __
   __int64 v15; // rbx
   __int64 v16; // rax
   _DWORD *SubsectionFromPte; // rax
-  unsigned int v18; // [rsp+78h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v18; // [rsp+78h] [rbp+20h] BYREF
 
   v5 = 48 * a1;
   v6 = a4;
@@ -54,7 +54,7 @@ signed __int64 __fastcall MiInitializePfnForOtherProcess(__int64 a1, unsigned __
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
   }
-  v18 = 0;
+  v18.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
   {
     do
@@ -120,7 +120,7 @@ signed __int64 __fastcall MiInitializePfnForOtherProcess(__int64 a1, unsigned __
   if ( (v6 & 0x800) == 0 )
   {
     v15 = 48 * a3 - 0x220000000000LL;
-    v18 = 0;
+    v18.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v15 + 24), 0x3FuLL) )
     {
       do

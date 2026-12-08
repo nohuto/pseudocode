@@ -24,15 +24,15 @@ void __fastcall ClearAutoListInit(struct AUTOLISTINIT *a1)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
   }
-  SafeRelease<IViewSettings>((__int64 *)a1 + 16);
-  SafeRelease<IViewSettings>((__int64 *)a1 + 17);
-  SafeRelease<IViewSettings>((__int64 *)a1 + 18);
+  SafeRelease<IViewSettings>((IUnknown *)a1 + 16);
+  SafeRelease<IViewSettings>((IUnknown *)a1 + 17);
+  SafeRelease<IViewSettings>((IUnknown *)a1 + 18);
   v4 = *((_QWORD *)a1 + 14);
   *((_QWORD *)a1 + 14) = 0LL;
   if ( v4 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
   }
-  SafeRelease<IViewSettings>((__int64 *)a1 + 19);
-  SafeRelease<IViewSettings>((__int64 *)a1 + 21);
+  SafeRelease<IViewSettings>((IUnknown *)a1 + 19);
+  SafeRelease<IViewSettings>((IUnknown *)a1 + 21);
 }

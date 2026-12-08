@@ -180,10 +180,10 @@ LABEL_34:
     }
     v28[9] |= 1u;
   }
-  MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+  MiLockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
   if ( (unsigned int)MiMemoryRangeAlreadyExists(BugCheckParameter2, v25) )
   {
-    MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
 LABEL_7:
     v15 = -1073741800;
 LABEL_8:
@@ -191,7 +191,7 @@ LABEL_8:
     goto LABEL_47;
   }
   LOBYTE(stru_140E2D510.ThreadLock) = 1;
-  MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
   v22[0] = MiMapNewPfns((__int64)v23);
   v15 = v22[0];
   if ( v22[0] >= 0 )

@@ -29,7 +29,11 @@ __int64 __fastcall VRegSetup(PDRIVER_OBJECT DriverObject)
   DestinationString = 0LL;
   SourceString = 0LL;
   TraceLoggingRegisterEx_EtwRegister_EtwSetInformation((char *)&dword_140C04420, 0LL, 0LL);
-  RtlpQueryRegistryValues(-2147483646, L"Session Manager\\Configuration Manager", VrpRegistryValuesTable, 0LL);
+  RtlpQueryRegistryValues(
+    -2147483646,
+    L"Session Manager\\Configuration Manager",
+    (PRTL_QUERY_REGISTRY_TABLE)VrpRegistryValuesTable,
+    0LL);
   RtlInitUnicodeString(&DestinationString, L"\\Device\\VRegDriver");
   v2 = IoCreateDevice(
          DriverObject,

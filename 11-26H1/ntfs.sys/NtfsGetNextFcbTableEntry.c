@@ -9,17 +9,17 @@
  *     <none>
  */
 
-unsigned __int64 __fastcall NtfsGetNextFcbTableEntry(__int64 a1, unsigned __int64 *a2)
+unsigned __int64 __fastcall NtfsGetNextFcbTableEntry(__int64 a1, _IO_STATUS_BLOCK *a2)
 {
-  unsigned __int64 v2; // r8
+  unsigned __int64 Pointer; // r8
   unsigned __int64 result; // rax
   _QWORD *v5; // rdx
   _QWORD *v6; // rdx
 
-  v2 = *a2;
-  if ( *a2 )
+  Pointer = (unsigned __int64)a2->Pointer;
+  if ( a2->Pointer )
   {
-    result = *(_QWORD *)(v2 + 8);
+    result = *(_QWORD *)(Pointer + 8);
     if ( result )
     {
       v5 = *(_QWORD **)result;
@@ -35,15 +35,15 @@ unsigned __int64 __fastcall NtfsGetNextFcbTableEntry(__int64 a1, unsigned __int6
     }
     else
     {
-      for ( result = *(_QWORD *)(v2 + 16) & 0xFFFFFFFFFFFFFFFCuLL;
+      for ( result = *(_QWORD *)(Pointer + 16) & 0xFFFFFFFFFFFFFFFCuLL;
             result;
             result = *(_QWORD *)(result + 16) & 0xFFFFFFFFFFFFFFFCuLL )
       {
-        if ( *(_QWORD *)result == v2 )
+        if ( *(_QWORD *)result == Pointer )
         {
           break;
         }
-        v2 = result;
+        Pointer = result;
       }
     }
   }
@@ -57,7 +57,7 @@ unsigned __int64 __fastcall NtfsGetNextFcbTableEntry(__int64 a1, unsigned __int6
   }
   if ( result )
   {
-    *a2 = result;
+    a2->Pointer = (PVOID)result;
     return *(_QWORD *)(result - 8);
   }
   return result;

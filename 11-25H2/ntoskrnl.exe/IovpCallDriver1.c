@@ -106,7 +106,7 @@ __int16 __fastcall IovpCallDriver1(__int64 a1)
     }
     else
     {
-      v6 = VfPacketCreateAndLock(v1);
+      v6 = VfPacketCreateAndLock((IRP *)v1);
       v4 = v6;
       v7 = *(_DWORD *)(v1 + 16);
       if ( !v6 )

@@ -8,7 +8,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall BindCtx_AddObjectParam_11(__int64 a1, __int64 a2, CDummyUnknown *a3)
+__int64 __fastcall BindCtx_AddObjectParam_11(LPBC a1, __int64 a2, CDummyUnknown *a3)
 {
   char *v4; // rax
   unsigned int v5; // ebx
@@ -27,7 +27,7 @@ __int64 __fastcall BindCtx_AddObjectParam_11(__int64 a1, __int64 a2, CDummyUnkno
     *((_DWORD *)v4 + 14) = 0;
     v7 = (CDummyUnknown *)v4;
     *(GUID *)(v4 + 40) = GUID_NULL;
-    v5 = (*(__int64 (__fastcall **)(__int64, const unsigned __int16 *))(*(_QWORD *)a1 + 72LL))(
+    v5 = ((__int64 (__fastcall *)(LPBC, const unsigned __int16 *))a1->lpVtbl->RegisterObjectParam)(
            a1,
            L"Internal Navigation");
     SafeRelease<CDummyUnknown>(&v7);

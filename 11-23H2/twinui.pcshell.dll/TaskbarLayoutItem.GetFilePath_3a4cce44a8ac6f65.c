@@ -21,7 +21,7 @@ __int64 __fastcall TaskbarLayoutItem::GetFilePath(TaskbarLayoutItem *this, HSTRI
   {
     return 2147647529LL;
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount((_QWORD *)this + 6);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount((PROPVARIANT *)this + 2);
   v5 = &Buffer;
   if ( *(_QWORD *)v3 )
   {

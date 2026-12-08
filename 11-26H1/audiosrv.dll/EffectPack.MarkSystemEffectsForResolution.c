@@ -11,9 +11,9 @@
 _BYTE *__fastcall EffectPack::MarkSystemEffectsForResolution(unsigned __int64 *a1, int a2)
 {
   int *v3; // rdi
-  unsigned __int64 *v4; // rbp
-  unsigned __int64 *v5; // r14
-  unsigned __int64 *v6; // r15
+  _RTL_CRITICAL_SECTION *v4; // rbp
+  _RTL_CRITICAL_SECTION *v5; // r14
+  _RTL_CRITICAL_SECTION *v6; // r15
   unsigned __int64 v7; // rbx
   __int64 v8; // rax
   __int64 v9; // rax
@@ -25,9 +25,9 @@ _BYTE *__fastcall EffectPack::MarkSystemEffectsForResolution(unsigned __int64 *a
   v12[0] = 0;
   v12[1] = 1;
   v3 = v12;
-  v4 = a1 + 180;
-  v5 = a1 + 182;
-  v6 = a1 + 184;
+  v4 = (_RTL_CRITICAL_SECTION *)(a1 + 180);
+  v5 = (_RTL_CRITICAL_SECTION *)(a1 + 182);
+  v6 = (_RTL_CRITICAL_SECTION *)(a1 + 184);
   do
   {
     v7 = *v3;

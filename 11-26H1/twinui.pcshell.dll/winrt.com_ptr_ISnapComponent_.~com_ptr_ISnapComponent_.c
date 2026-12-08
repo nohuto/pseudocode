@@ -110,13 +110,13 @@
  *     ?unconditional_release_ref@?$com_ptr@UISnapComponent@@@winrt@@AEAAXXZ
  */
 
-__int64 __fastcall winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(__int64 *a1)
+__int64 __fastcall winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(RTL_SRWLOCK *a1)
 {
   __int64 result; // rax
 
-  if ( *a1 )
+  if ( a1->Ptr )
   {
-    return winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+    return winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)a1);
   }
   return result;
 }

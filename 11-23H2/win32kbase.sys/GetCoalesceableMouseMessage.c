@@ -26,7 +26,9 @@ __int64 __fastcall GetCoalesceableMouseMessage(int a1, unsigned __int64 *a2, __i
       return 0LL;
     }
   }
-  if ( (*(_DWORD *)(v5 + 100) & 2) != 0 || *(_DWORD *)(v5 + 24) != a1 || !IsEqualInputSource((_DWORD *)(v5 + 120), a4) )
+  if ( (*(_DWORD *)(v5 + 100) & 2) != 0
+    || *(_DWORD *)(v5 + 24) != a1
+    || !IsEqualInputSource((_DWORD *)(v5 + 120), (struct tagPOINT *)a4) )
   {
     return 0LL;
   }

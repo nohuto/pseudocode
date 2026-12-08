@@ -14,13 +14,13 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
         struct _GUID *a2,
         _QWORD *a3)
 {
-  _DWORD *v5; // rcx
-  _QWORD *v6; // r8
-  _DWORD *v7; // rcx
+  GUID *v5; // rcx
+  __int64 *v6; // r8
+  GUID *v7; // rcx
   void **v8; // r8
   int CanCastTo; // ebx
-  _DWORD *v10; // rcx
-  void *v11; // rsi
+  GUID *v10; // rcx
+  __int64 v11; // rsi
 
   *a3 = 0LL;
   if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
@@ -40,16 +40,16 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
         {
           goto LABEL_8;
         }
-        v11 = (void *)(a1 + 8);
+        v11 = a1 + 8;
         if ( InlineIsEqualGUID(v10, &GUID_3e1fe603_f897_5263_b328_0806426b8a79) )
         {
-          *v8 = v11;
+          *v8 = (void *)v11;
           CanCastTo = 0;
         }
         else
         {
           CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Internal::IAsyncOperationLocal,Microsoft::WRL::CloakedIid<Windows::Internal::IAsyncDeferral>,Microsoft::WRL::CloakedIid<Windows::Internal::IComPoolTask>,Microsoft::WRL::CloakedIid<Windows::Internal::IAsyncFireCompletion>>::CanCastTo(
-                        (__int64)v11 + 8,
+                        v11 + 8,
                         a2);
         }
       }

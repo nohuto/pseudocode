@@ -42,7 +42,7 @@ void __fastcall KiUpdateCpuTargetByWeight(struct _KSCHEDULING_GROUP *a1, unsigne
   v17[0] = 0LL;
   if ( a1->Parent )
   {
-    KiAcquirePrcbLocksForIsolationUnit(*(__int64 *)&KiProcessorBlock, 0, (unsigned __int64 *)v17);
+    KiAcquirePrcbLocksForIsolationUnit(*(struct _KPRCB **)&KiProcessorBlock, 0, (unsigned __int64 *)v17);
     Parent = a1->PerProcessor[0].Parent;
     v7 = Parent->MinQuotaCycleTarget * a1->Policy.Weight / a1->Parent->ChildTotalWeight;
     if ( (_WORD)Weight == MaxRate )
@@ -87,7 +87,7 @@ void __fastcall KiUpdateCpuTargetByWeight(struct _KSCHEDULING_GROUP *a1, unsigne
       v11 = &a1->PerProcessor[v8];
       if ( v10 )
       {
-        KiAcquirePrcbLocksForIsolationUnit((__int64)v10, 0, (unsigned __int64 *)v17);
+        KiAcquirePrcbLocksForIsolationUnit(v10, 0, (unsigned __int64 *)v17);
         if ( !v18 )
         {
           if ( v10->ClockOwner )

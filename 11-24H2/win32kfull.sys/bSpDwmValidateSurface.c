@@ -51,7 +51,7 @@ __int64 __fastcall bSpDwmValidateSurface(struct XDCOBJ *a1, int a2, int a3, int 
   LONG *v16; // rax
   LONG v17; // ecx
   LONG v18; // eax
-  __int64 v19; // r14
+  DC *v19; // r14
   __int64 v20; // rax
   LONG v21; // ecx
   __int64 v22; // rcx
@@ -66,7 +66,7 @@ __int64 __fastcall bSpDwmValidateSurface(struct XDCOBJ *a1, int a2, int a3, int 
   LONG x; // ecx
   LONG y; // edx
   LONG v33; // eax
-  __int64 v34; // r14
+  DC *v34; // r14
   struct _POINTL *v35; // rdx
   __int64 v36; // rdx
   int v37; // r8d
@@ -191,7 +191,7 @@ LABEL_60:
   v49.x = v10;
   v49.y = v9;
   EXFORMOBJ::bXform((EXFORMOBJ *)&v61, &v49, 1LL);
-  v19 = *(_QWORD *)a1;
+  v19 = *(DC **)a1;
   v20 = *(_DWORD *)(*(_QWORD *)a1 + 40LL) & 1LL;
   v21 = *(_DWORD *)(*(_QWORD *)a1 + 8 * v20 + 1020) + v49.y;
   v67.left = *(_DWORD *)(*(_QWORD *)a1 + 8 * v20 + 1016) + v49.x;
@@ -200,7 +200,7 @@ LABEL_60:
   v67.bottom = v21 + a5;
   v68 = v67;
   ERECTL::vOrder((ERECTL *)&v68);
-  v22 = *(_QWORD *)(v19 + 496);
+  v22 = *((_QWORD *)v19 + 62);
   v67.left = 0;
   v67.top = 0;
   v67.right = *(_DWORD *)(v22 + 56);
@@ -210,11 +210,11 @@ LABEL_60:
   {
     goto LABEL_59;
   }
-  if ( !*(_DWORD *)(v19 + 492) )
+  if ( !*((_DWORD *)v19 + 123) )
   {
-    if ( (*(_DWORD *)(v19 + 36) & 0x4000) != 0 )
+    if ( (*((_DWORD *)v19 + 9) & 0x4000) != 0 )
     {
-      SURFACE::bUnMap(*(_QWORD *)(v19 + 496));
+      SURFACE::bUnMap(*((_QWORD *)v19 + 62));
     }
     v23 = 0;
     SEMOBJ<7>::SEMOBJ<7>(&v54, *((_QWORD **)a1 + 2));
@@ -342,7 +342,7 @@ LABEL_47:
     goto LABEL_48;
   }
 LABEL_54:
-  v34 = *(_QWORD *)a1;
+  v34 = *(DC **)a1;
   v35 = (struct _POINTL *)(v15 + 2576);
   if ( !*(_DWORD *)(*(_QWORD *)a1 + 492LL) )
   {
@@ -364,12 +364,12 @@ LABEL_54:
   left = v68.left;
   top = v68.top;
   v42 = (struct _POINTL *)(v15 + 2576);
-  if ( !*(_DWORD *)(v34 + 492) )
+  if ( !*((_DWORD *)v34 + 123) )
   {
     v42 = &v58;
   }
   ERECTL::bOffsetSubtract((ERECTL *)&v68, v42, 0);
-  v43 = *(HSURF *)(*(_QWORD *)(v34 + 496) + 32LL);
+  v43 = *(HSURF *)(*((_QWORD *)v34 + 62) + 32LL);
   DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v66, v44);
   v45 = *((_QWORD *)a1 + 2);
   v46 = v59;

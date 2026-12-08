@@ -16,7 +16,7 @@ __int64 __fastcall CAutoPlayHandlerChooser::AddRecommendedHandler(
   int v4; // ebx
   LPVOID pv; // [rsp+50h] [rbp+18h] BYREF
 
-  v4 = SHFormatResMessageArgAlloc(&_ImageBase, 0x26B9u, (WCHAR *)&pv);
+  v4 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26B9u, (WCHAR *)&pv);
   if ( v4 >= 0 )
   {
     v4 = (*(__int64 (__fastcall **)(CAutoPlayHandlerChooser *, struct IAutoplayHandler *, LPVOID, _QWORD))(*(_QWORD *)this + 136LL))(

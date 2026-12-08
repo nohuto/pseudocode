@@ -10,14 +10,14 @@
  *     PsGetCurrentServerSiloGlobals
  */
 
-__int64 __fastcall EtwQueryTraceHandleByLoggerName(__int64 a1, _QWORD *a2)
+__int64 __fastcall EtwQueryTraceHandleByLoggerName(UNICODE_STRING *a1, _QWORD *a2)
 {
   _QWORD *CurrentServerSiloGlobals; // rax
   const UNICODE_STRING *v4; // rdx
   unsigned int *v5; // rax
   __int16 v6; // cx
 
-  if ( !a1 || !*(_QWORD *)(a1 + 8) || !*(_WORD *)a1 || !a2 )
+  if ( !a1 || !a1->Buffer || !a1->Length || !a2 )
   {
     return 3221225485LL;
   }

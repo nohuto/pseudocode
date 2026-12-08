@@ -15,7 +15,7 @@
 __int64 __fastcall CFilterControl::OnItemChanged(__int64 a1, int a2, __int64 a3, int a4)
 {
   int v6; // ecx
-  BOOL v7; // ebp
+  _BOOL8 v7; // rbp
   __int64 v8; // rcx
   struct IFilterCondition *v9; // rdx
   struct IFilterCondition *v11; // [rsp+30h] [rbp-28h] BYREF
@@ -57,7 +57,7 @@ __int64 __fastcall CFilterControl::OnItemChanged(__int64 a1, int a2, __int64 a3,
         v9 = v11;
       }
       CFilterControl::OnPropCtrlInvoke((CFilterControl *)a1, v9);
-      SafeRelease<IUpdatableItemSet>((__int64 *)&v11);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&v11);
     }
   }
   return 0LL;

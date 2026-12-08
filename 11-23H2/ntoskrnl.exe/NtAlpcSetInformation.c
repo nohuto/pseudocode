@@ -43,15 +43,15 @@ NTSTATUS NtAlpcSetInformation(
   int v20; // esi
   int v21; // esi
   _QWORD *v22; // rdi
-  volatile signed __int64 *v23; // rsi
+  _EX_RUNDOWN_REF *v23; // rsi
   ULONG_PTR v24; // rcx
   _DWORD *v25; // rdi
-  volatile signed __int64 *v26; // rsi
+  _EX_RUNDOWN_REF *v26; // rsi
   ULONG_PTR v27; // rcx
   _QWORD *v28; // rdi
   signed __int64 *v29; // rbx
   _QWORD *v30; // rsi
-  volatile signed __int64 *v31; // rdi
+  _EX_RUNDOWN_REF *v31; // rdi
   __int64 v32; // rdx
   __m128i v33; // xmm0
   KPROCESSOR_MODE v34; // [rsp+30h] [rbp-C8h]
@@ -153,11 +153,11 @@ LABEL_66:
             {
               ObfReferenceObject(*(PVOID *)v10);
               v22 = Object;
-              v23 = (volatile signed __int64 *)((char *)Object + 352);
+              v23 = (_EX_RUNDOWN_REF *)((char *)Object + 352);
               ExAcquirePushLockExclusiveEx((PULONG_PTR)Object + 44, 0);
               v22[46] = *(_QWORD *)v10;
               v22[47] = *(_QWORD *)(v10 + 8);
-              if ( (_InterlockedExchangeAdd64(v23, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+              if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v23, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
               {
                 ExfTryToWakePushLock(v23);
               }
@@ -174,7 +174,7 @@ LABEL_26:
             goto LABEL_59;
           }
           v25 = Object;
-          v26 = (volatile signed __int64 *)((char *)Object + 352);
+          v26 = (_EX_RUNDOWN_REF *)((char *)Object + 352);
           ExAcquirePushLockExclusiveEx((PULONG_PTR)Object + 44, 0);
           if ( *((_QWORD *)v25 + 45) )
           {
@@ -185,7 +185,7 @@ LABEL_26:
           {
             v12 = -1073741811;
           }
-          if ( (_InterlockedExchangeAdd64(v26, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v26, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
             ExfTryToWakePushLock(v26);
           }
@@ -221,13 +221,13 @@ LABEL_26:
       if ( !(_DWORD)v4 )
       {
         v30 = Object;
-        v31 = (volatile signed __int64 *)((char *)Object + 352);
+        v31 = (_EX_RUNDOWN_REF *)((char *)Object + 352);
         ExAcquirePushLockExclusiveEx((PULONG_PTR)Object + 44, 0);
         if ( v30[45] )
         {
           AlpcpFreeCompletionList((__int64)v30);
         }
-        if ( (_InterlockedExchangeAdd64(v31, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+        if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v31, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
           ExfTryToWakePushLock(v31);
         }

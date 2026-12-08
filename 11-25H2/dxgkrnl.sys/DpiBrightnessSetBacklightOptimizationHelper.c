@@ -26,7 +26,7 @@ __int64 __fastcall DpiBrightnessSetBacklightOptimizationHelper(struct _DEVICE_OB
   {
     return 0LL;
   }
-  result = DpiCallDrvSetBacklightOptimizationLevel((__int64)a1, v4, a2);
+  result = DpiCallDrvSetBacklightOptimizationLevel(a1, v4, a2);
   if ( (int)result >= 0 )
   {
     *((_DWORD *)DeviceExtension + 1133) = a2;

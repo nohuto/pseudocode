@@ -43,11 +43,11 @@ __int64 __fastcall TaskFlowImmersiveShellBroker::ReinitializeObjects(LARGE_INTEG
   int started; // eax
   __int64 v7; // r8
   const char *v8; // r9
-  int *v9; // rdi
+  LARGE_INTEGER *v9; // rdi
   int v10; // ebx
   __int64 v11; // r8
   const char *v12; // r9
-  char v13; // al
+  char LowPart; // al
   int v14; // eax
   wil::details::in1diag3 *v15; // rcx
   __int64 v16; // r8
@@ -62,7 +62,7 @@ __int64 __fastcall TaskFlowImmersiveShellBroker::ReinitializeObjects(LARGE_INTEG
   __int64 v25; // r8
   int *v26; // r9
   __int64 v27; // rcx
-  __int64 v28; // rbx
+  LARGE_INTEGER v28; // rbx
   unsigned int v29; // ebx
   __int64 v31; // rdx
   __int64 v32; // r8
@@ -119,7 +119,7 @@ __int64 __fastcall TaskFlowImmersiveShellBroker::ReinitializeObjects(LARGE_INTEG
   int v83; // [rsp+60h] [rbp-A8h] BYREF
   int v84; // [rsp+64h] [rbp-A4h] BYREF
   int *v85[5]; // [rsp+68h] [rbp-A0h] BYREF
-  __int64 v86; // [rsp+90h] [rbp-78h] BYREF
+  LARGE_INTEGER v86; // [rsp+90h] [rbp-78h] BYREF
   char v87; // [rsp+98h] [rbp-70h]
   _OWORD v88[3]; // [rsp+A0h] [rbp-68h] BYREF
   char v89; // [rsp+D0h] [rbp-38h]
@@ -172,7 +172,7 @@ __int64 __fastcall TaskFlowImmersiveShellBroker::ReinitializeObjects(LARGE_INTEG
     }
     lambda_09002843fc292861b66de9ebeae70798_::operator()(v85, 0, v7, v8);
   }
-  v9 = (int *)&this[37];
+  v9 = this + 37;
   if ( !LOBYTE(this[37].LowPart) )
   {
     v10 = CDPInitialize();
@@ -181,19 +181,19 @@ __int64 __fastcall TaskFlowImmersiveShellBroker::ReinitializeObjects(LARGE_INTEG
     TaskFlowDataEngineTelemetry::TaskflowDataEngine_CDPInitializeResult<long &>(&v79);
     if ( v10 >= 0 )
     {
-      if ( v9 == &v79 )
+      if ( v9 == (LARGE_INTEGER *)&v79 )
       {
         CDPShutdown();
       }
       else
       {
-        v13 = *(_BYTE *)v9;
-        *(_BYTE *)v9 = 0;
-        if ( v13 )
+        LowPart = v9->LowPart;
+        LOBYTE(v9->LowPart) = 0;
+        if ( LowPart )
         {
           CDPShutdown();
         }
-        *(_BYTE *)v9 = 1;
+        LOBYTE(v9->LowPart) = 1;
       }
       if ( !this[38].QuadPart && this[25].LowPart != 2 )
       {
@@ -306,7 +306,7 @@ LABEL_23:
                     (void (__cdecl *)())_lambda_fac79a549a8b210f59d21e9b666a8346_::_lambda_invoker_cdecl_)[1];
   if ( *v24 > 5u && tlgKeywordOn((__int64)v24, 0x400000000000LL) )
   {
-    v86 = 0x2000000LL;
+    v86.QuadPart = 0x2000000LL;
     v79 = v22;
     PerformanceCount.LowPart = v34;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
@@ -320,7 +320,7 @@ LABEL_23:
   }
   if ( v34 && !this[26].QuadPart && this[25].LowPart != 2 )
   {
-    v86 = (__int64)v85;
+    v86.QuadPart = (LONGLONG)v85;
     v87 = 1;
     PerformanceCount.QuadPart = 0LL;
     *((_QWORD *)&v91 + 1) = 0LL;
@@ -369,13 +369,13 @@ LABEL_67:
   }
   if ( this[25].LowPart != 2 )
   {
-    v28 = this[26].QuadPart;
+    v28 = this[26];
     v86 = v28;
-    if ( v28 )
+    if ( v28.QuadPart )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 8LL))(v28);
+      (*(void (__fastcall **)(LARGE_INTEGER))(*(_QWORD *)v28.QuadPart + 8LL))(v28);
       LOBYTE(v50) = v34;
-      v51 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v28 + 80LL))(v28, v50);
+      v51 = (*(__int64 (__fastcall **)(LARGE_INTEGER, __int64))(*(_QWORD *)v28.QuadPart + 80LL))(v28, v50);
       if ( v51 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
@@ -386,13 +386,13 @@ LABEL_67:
       }
       lambda_09002843fc292861b66de9ebeae70798_::operator()(v85, 6u, v52, v53);
     }
-    Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease(&v86);
+    Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease((__int64 *)&v86);
   }
   if ( v34 )
   {
     if ( !this[27].QuadPart && this[25].LowPart != 2 )
     {
-      v86 = (__int64)v85;
+      v86.QuadPart = (LONGLONG)v85;
       v87 = 1;
       v54 = TaskFlowImmersiveShellBroker::StartAppViewListener((TaskFlowImmersiveShellBroker *)this, v23, v25, v26);
       v29 = v54;

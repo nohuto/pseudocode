@@ -17,13 +17,13 @@ __int64 __fastcall NtfsQueryLxMetadataEa(__int64 a1, __int64 a2, __int64 a3, int
   __int64 v10; // rbx
   unsigned int v11; // ebx
   __int64 v12; // rcx
-  __int64 v13; // rdx
+  _DWORD *v13; // rdx
   __int64 v14; // rcx
-  __int64 v15; // rdx
+  _DWORD *v15; // rdx
   __int64 v16; // rcx
-  __int64 v17; // rdx
+  _DWORD *v17; // rdx
   __int64 v18; // r8
-  __int64 v19; // rdx
+  _DWORD *v19; // rdx
   int Ea; // eax
   unsigned int v22; // r8d
   PVOID v23; // [rsp+38h] [rbp-90h] BYREF
@@ -65,9 +65,9 @@ LABEL_38:
         v14 = v10 + v28;
         if ( *(_WORD *)(v14 + 6) == 4 )
         {
-          v15 = (__int64)a5;
+          v15 = a5;
           a5[19] = *(_DWORD *)(*(unsigned __int8 *)(v14 + 5) + v14 + 9);
-          *(_DWORD *)(v15 + 72) |= 1u;
+          v15[18] |= 1u;
         }
       }
       RtlInitString(&DestinationString, "$LXGID");
@@ -76,9 +76,9 @@ LABEL_38:
         v12 = v10 + v28;
         if ( *(_WORD *)(v12 + 6) == 4 )
         {
-          v13 = (__int64)a5;
+          v13 = a5;
           a5[20] = *(_DWORD *)(*(unsigned __int8 *)(v12 + 5) + v12 + 9);
-          *(_DWORD *)(v13 + 72) |= 2u;
+          v13[18] |= 2u;
         }
       }
       RtlInitString(&DestinationString, "$LXMOD");
@@ -87,9 +87,9 @@ LABEL_38:
         v16 = v10 + v28;
         if ( *(_WORD *)(v16 + 6) == 4 )
         {
-          v17 = (__int64)a5;
+          v17 = a5;
           a5[21] = *(_DWORD *)(*(unsigned __int8 *)(v16 + 5) + v16 + 9);
-          *(_DWORD *)(v17 + 72) |= 4u;
+          v17[18] |= 4u;
         }
       }
       RtlInitString(&DestinationString, "$LXDEV");
@@ -98,10 +98,10 @@ LABEL_38:
         v18 = v10 + v28;
         if ( *(_WORD *)(v18 + 6) == 8 )
         {
-          v19 = (__int64)a5;
+          v19 = a5;
           a5[22] = *(_DWORD *)(*(unsigned __int8 *)(v18 + 5) + v18 + 9);
-          *(_DWORD *)(v19 + 92) = *(_DWORD *)(*(unsigned __int8 *)(v18 + 5) + v18 + 13);
-          *(_DWORD *)(v19 + 72) |= 8u;
+          v19[23] = *(_DWORD *)(*(unsigned __int8 *)(v18 + 5) + v18 + 13);
+          v19[18] |= 8u;
         }
       }
       v11 = 0;

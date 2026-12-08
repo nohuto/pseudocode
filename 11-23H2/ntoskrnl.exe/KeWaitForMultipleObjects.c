@@ -85,7 +85,7 @@ NTSTATUS __stdcall KeWaitForMultipleObjects(
   unsigned __int8 *p_WaitIrql; // r8
   unsigned __int8 v12; // si
   unsigned __int8 *i; // r13
-  PKWAIT_BLOCK v14; // r14
+  struct _KWAIT_BLOCK *v14; // r14
   NTSTATUS v15; // ebx
   unsigned __int8 v16; // r13
   volatile UCHAR *p_BlockState; // rsi
@@ -96,7 +96,7 @@ NTSTATUS __stdcall KeWaitForMultipleObjects(
   PVOID *__attribute__((__org_arrdim(0,0))) v22; // r11
   __int64 v23; // rbx
   _QWORD *v24; // rdx
-  int v25; // r10d
+  __int64 v25; // r10
   int v26; // ecx
   unsigned __int64 v27; // rax
   unsigned int v28; // r12d
@@ -106,11 +106,11 @@ NTSTATUS __stdcall KeWaitForMultipleObjects(
   PVOID *__attribute__((__org_arrdim(0,0))) v32; // r11
   struct _KPRCB *v34; // r13
   volatile __int64 WaitStatus; // r12
-  void *volatile AbWaitObject; // rcx
+  __int64 AbWaitObject; // rcx
   struct _KWAIT_BLOCK *v37; // rsi
   volatile signed __int32 *v38; // rbx
-  __int64 Flink; // rax
-  __int64 *Blink; // rcx
+  struct _LIST_ENTRY *Flink; // rax
+  struct _LIST_ENTRY *Blink; // rcx
   unsigned __int64 v41; // rbx
   _KWAIT_STATUS_REGISTER v42; // al
   _DWORD *SchedulerAssist; // r10
@@ -294,12 +294,12 @@ LABEL_12:
         v56[5] &= 0xFFFF0003;
         if ( v50 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
     __writecr8(1uLL);
-    KiDeliverApc(0LL, 0LL, 0LL);
+    KiDeliverApc(0, 0LL, 0LL);
     v51 = KeGetCurrentIrql();
     __writecr8(2uLL);
     if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v51 <= 0xFu )
@@ -406,7 +406,7 @@ LABEL_26:
               }
               while ( CurrentThread->ThreadLock );
             }
-            KiSatisfyThreadWait(v89, (__int64)CurrentThread, v85, (__int64 *)v14, v19);
+            KiSatisfyThreadWait(v89, CurrentThread, v85, v14, v19);
             RtlRaiseStatus(STATUS_MUTANT_LIMIT_EXCEEDED);
           }
           v90 = Executive;
@@ -426,7 +426,7 @@ LABEL_26:
             v50 = (*(_DWORD *)(v23 + 4))-- == 1;
             if ( v50 )
             {
-              KiWaitSatisfyMutant(v23, (__int64)CurrentThread, (__int64)v34);
+              KiWaitSatisfyMutant(v23, CurrentThread, v34);
             }
           }
           goto LABEL_45;
@@ -463,11 +463,11 @@ LABEL_46:
         CurrentThread->WaitBlockFill6[68] = 2;
         CurrentThread->ThreadLock = 0LL;
         WaitStatus = CurrentThread->WaitStatus;
-        AbWaitObject = CurrentThread->AbWaitObject;
+        AbWaitObject = (__int64)CurrentThread->AbWaitObject;
         if ( AbWaitObject )
         {
           CurrentThread->AbWaitObject = 0LL;
-          v68 = KeAbPreAcquire(AbWaitObject, 0LL, 1LL);
+          v68 = KeAbPreAcquire(AbWaitObject, 0LL);
           if ( v68 )
           {
             *(_BYTE *)(v68 + 18) = 1;
@@ -484,14 +484,15 @@ LABEL_46:
               KiAcquireKobjectLockSafe(v38);
               if ( v14->BlockState == 4 )
               {
-                Flink = (__int64)v14->WaitListEntry.Flink;
-                Blink = (__int64 *)v14->WaitListEntry.Blink;
-                if ( (PKWAIT_BLOCK)v14->WaitListEntry.Flink->Blink != v14 || (PKWAIT_BLOCK)*Blink != v14 )
+                Flink = v14->WaitListEntry.Flink;
+                Blink = v14->WaitListEntry.Blink;
+                if ( (struct _KWAIT_BLOCK *)v14->WaitListEntry.Flink->Blink != v14
+                  || (struct _KWAIT_BLOCK *)Blink->Flink != v14 )
                 {
                   goto LABEL_52;
                 }
-                *Blink = Flink;
-                *(_QWORD *)(Flink + 8) = Blink;
+                Blink->Flink = Flink;
+                Flink->Blink = Blink;
               }
               _InterlockedAnd(v38, 0xFFFFFF7F);
             }
@@ -547,14 +548,14 @@ LABEL_46:
             if ( v69 )
             {
               KiCompleteRescheduleContext(v101, (__int64)v34);
-              KiFlushSoftwareInterruptBatch((__int64)&v34->DeferredDispatchInterrupts);
+              KiFlushSoftwareInterruptBatch(&v34->DeferredDispatchInterrupts);
             }
-            KiProcessDeferredReadyList(v34, &v99, (unsigned __int8)v41);
+            KiProcessDeferredReadyList((__int64)v34, &v99, v41);
           }
           else
           {
-            KiCheckForThreadDispatch((__int64)v34, 1u);
-            KiDeliverApc(0LL, 0LL, 0LL);
+            KiCheckForThreadDispatch(v34, 1u);
+            KiDeliverApc(0, 0LL, 0LL);
             if ( (_DWORD)KiIrqlFlags )
             {
               v78 = KeGetCurrentIrql();
@@ -566,7 +567,7 @@ LABEL_46:
                 v80[5] &= 0xFFFF0001;
                 if ( v50 )
                 {
-                  KiRemoveSystemWorkPriorityKick(v79);
+                  KiRemoveSystemWorkPriorityKick((__int64)v79);
                 }
               }
             }
@@ -575,7 +576,7 @@ LABEL_46:
         }
         else if ( v85 )
         {
-          KiCheckForThreadDispatch((__int64)v34, v41);
+          KiCheckForThreadDispatch(v34, v41);
         }
         else
         {
@@ -591,7 +592,7 @@ LABEL_46:
               v83[5] &= v84;
               if ( v50 )
               {
-                KiRemoveSystemWorkPriorityKick(v82);
+                KiRemoveSystemWorkPriorityKick((__int64)v82);
               }
             }
           }
@@ -681,7 +682,7 @@ LABEL_34:
             _bittestandreset64((__int64 *)&v18, (unsigned int)v57);
             v95[1] = v57;
             v92 = v18;
-            v59 = (__int64 *)KeAbPreAcquire(v22[v57], 0LL, 0LL);
+            v59 = (__int64 *)KeAbPreAcquire((__int64)v22[v57], 0LL);
             v60 = v59;
             if ( !v59 )
             {
@@ -695,12 +696,12 @@ LABEL_34:
             *((_BYTE *)&v101[84] + v61) = (2 * *((_BYTE *)v60 + 16)) | 1;
           }
           while ( v18 );
-          LODWORD(v14) = (_DWORD)v97;
+          v14 = v97;
           v28 = 0;
           v25 = QuadPart;
           v26 = v87;
         }
-        v31 = KiCommitThreadWait((_DWORD)CurrentThread, (_DWORD)v14, v26, v25, (__int64)v100);
+        v31 = (unsigned int)KiCommitThreadWait(CurrentThread, v14, v26, v25, v100);
         v32 = v88;
         if ( v100[0] )
         {
@@ -724,7 +725,7 @@ LABEL_34:
             }
             v30 &= ~(1LL << v63);
             v64 = (char *)KeGetCurrentThread() + 96 * (*((_BYTE *)&v101[84] + v28) >> 1);
-            KeAbPreAcquire(v88[v63], v64 + 1696, 0LL);
+            KeAbPreAcquire((__int64)v88[v63], (__int64)(v64 + 1696));
             v64[1714] = 1;
             if ( v28 >= 6 )
             {
@@ -748,7 +749,7 @@ LABEL_155:
             ++v28;
           }
           v67 = (char *)KeGetCurrentThread() + 96 * (*((_BYTE *)&v101[84] + v28) >> 1);
-          KeAbPreAcquire(v32[(unsigned int)v65], v67 + 1696, 0LL);
+          KeAbPreAcquire((__int64)v32[(unsigned int)v65], (__int64)(v67 + 1696));
           KeAbPostReleaseEx((ULONG_PTR)v88[v66], (ULONG_PTR)(v67 + 1696));
           v32 = v88;
         }
@@ -785,6 +786,6 @@ LABEL_155:
   v15 = STATUS_USER_APC;
 LABEL_132:
   CurrentThread->ThreadLock = 0LL;
-  KiCheckForThreadDispatch((__int64)KeGetCurrentPrcb(), v12);
+  KiCheckForThreadDispatch(KeGetCurrentPrcb(), v12);
   return v15;
 }

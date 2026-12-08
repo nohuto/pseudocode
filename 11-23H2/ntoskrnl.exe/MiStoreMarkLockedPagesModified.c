@@ -12,7 +12,7 @@
 void __fastcall MiStoreMarkLockedPagesModified(_DWORD *a1)
 {
   _QWORD *v1; // rdi
-  unsigned __int64 v2; // r14
+  _DWORD *v2; // r14
   __int64 v3; // rsi
   unsigned __int64 v4; // rbp
   __int64 v5; // rax
@@ -26,9 +26,8 @@ void __fastcall MiStoreMarkLockedPagesModified(_DWORD *a1)
   bool v13; // zf
 
   v1 = a1 + 12;
-  v2 = (unsigned __int64)&a1[2 * (((unsigned int)a1[10] + 4095LL + (unsigned __int64)((a1[8] + a1[11]) & 0xFFF)) >> 12)
-                           + 12];
-  while ( (unsigned __int64)v1 < v2 )
+  v2 = &a1[2 * (((unsigned int)a1[10] + 4095LL + (unsigned __int64)((a1[8] + a1[11]) & 0xFFF)) >> 12) + 12];
+  while ( v1 < (_QWORD *)v2 )
   {
     v3 = 48LL * *v1 - 0x220000000000LL;
     v4 = (unsigned __int8)MiLockPageInline(v3);

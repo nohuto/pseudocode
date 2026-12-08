@@ -37,7 +37,7 @@
 void __fastcall IppFragmentPackets(__int64 a1, _QWORD *a2)
 {
   __int64 v2; // rax
-  __int64 v3; // rbx
+  _QWORD *v3; // rbx
   __int64 v5; // rdi
   __int64 v6; // r12
   _QWORD *v7; // r14
@@ -94,7 +94,7 @@ void __fastcall IppFragmentPackets(__int64 a1, _QWORD *a2)
 
   v56 = a2;
   v2 = *(_QWORD *)(a1 + 16);
-  v3 = (__int64)a2;
+  v3 = a2;
   v5 = 0LL;
   v54 = 0LL;
   LOWORD(v6) = *(_WORD *)(v2 + 6);
@@ -113,18 +113,18 @@ void __fastcall IppFragmentPackets(__int64 a1, _QWORD *a2)
   do
   {
     v8 = (_QWORD *)*v56;
-    v9 = *(_QWORD *)(v3 + 192);
-    *(_QWORD *)v3 = 0LL;
+    v9 = v3[24];
+    *v3 = 0LL;
     v56 = v8;
     if ( (*(_BYTE *)(v9 + 64) & 0x10) == 0
-      || (*(_BYTE *)(v3 + 176) & 0x10) != 0
-      || (*(_BYTE *)(v3 + 177) & 0x20) != 0
+      || (v3[22] & 0x10) != 0
+      || (*((_BYTE *)v3 + 177) & 0x20) != 0
       || !IppGroupFragments(a1, (__int128 **)v3, (__int64 *)&v56) )
     {
-      v10 = *(_QWORD *)(*(_QWORD *)(v3 + 208) + 16LL);
-      if ( (*(_BYTE *)(v3 + 176) & 0x10) != 0 )
+      v10 = *(_QWORD *)(v3[26] + 16LL);
+      if ( (v3[22] & 0x10) != 0 )
       {
-        v11 = *(_QWORD *)(v3 + 8);
+        v11 = v3[1];
         if ( (*(_DWORD *)(v11 + 136) & 0x400000) != 0 )
         {
           SecurityContext = (_DWORD *)IpSecGetSecurityContext(v11);
@@ -139,7 +139,7 @@ void __fastcall IppFragmentPackets(__int64 a1, _QWORD *a2)
           }
         }
       }
-      v12 = *(_DWORD **)(v3 + 208);
+      v12 = (_DWORD *)v3[26];
       v13 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4;
       if ( v12[16] == 5 )
       {
@@ -154,31 +154,31 @@ LABEL_8:
         v12[7] = v13;
 LABEL_9:
         v6 = (unsigned __int16)v6;
-        *(_QWORD *)(v3 + 16) = (unsigned __int16)v6 + *(_QWORD *)(v3 + 208) + 136LL;
+        v3[2] = (unsigned __int16)v6 + v3[26] + 136LL;
         v14 = 0;
 LABEL_10:
-        (*(void (__fastcall **)(__int64, __int64))(a1 + 208))(v3, v10);
-        v15 = *(_QWORD *)(v3 + 8);
+        (*(void (__fastcall **)(_QWORD *, __int64))(a1 + 208))(v3, v10);
+        v15 = v3[1];
         if ( !v15 || *(int *)(v15 + 140) < 0 )
         {
           *v53 = v3;
-          v53 = (_QWORD *)v3;
+          v53 = v3;
           goto LABEL_27;
         }
         if ( !v14 )
         {
 LABEL_13:
-          v16 = *(unsigned int **)(*(_QWORD *)(v3 + 208) + 8LL);
-          if ( v16[108] && (*(_BYTE *)(v3 + 176) & 0x10) != 0 )
+          v16 = *(unsigned int **)(v3[26] + 8LL);
+          if ( v16[108] && (v3[22] & 0x10) != 0 )
           {
-            v41 = *(_DWORD *)(v3 + 248);
+            v41 = *((_DWORD *)v3 + 62);
             if ( (unsigned int)(v41 - 1) > 3 )
             {
               v41 = 1;
             }
             LocalAddress = IppCreateLocalAddress(
                              a1,
-                             *(const void **)(v3 + 240),
+                             (const void *)v3[30],
                              v41,
                              v16,
                              17,
@@ -190,25 +190,25 @@ LABEL_13:
                              0);
             if ( LocalAddress )
             {
-              v43 = *(_BYTE *)(v3 + 176);
-              v57 = *(_QWORD *)(v3 + 208);
-              *(_BYTE *)(v3 + 176) = v43 | 0x84;
-              *(_QWORD *)(v3 + 208) = LocalAddress;
-              IppCreateLoopbackSplitList(v3, 1, (int *)a1, (__int64)&v54);
+              v43 = *((_BYTE *)v3 + 176);
+              v57 = v3[26];
+              *((_BYTE *)v3 + 176) = v43 | 0x84;
+              v3[26] = LocalAddress;
+              IppCreateLoopbackSplitList((__int64)v3, 1, (int *)a1, (__int64)&v54);
               if ( (_QWORD)v54 )
               {
                 *v51 = v54;
                 v51 = (__int64 *)*((_QWORD *)&v54 + 1);
               }
-              *(_QWORD *)(v3 + 208) = v57;
-              *(_BYTE *)(v3 + 176) = *(_BYTE *)(v3 + 176) & 0x7B | v43 & 0x80;
+              v3[26] = v57;
+              *((_BYTE *)v3 + 176) = v3[22] & 0x7B | v43 & 0x80;
               IppDereferenceLocalAddress((__int64)LocalAddress);
             }
           }
-          v17 = *(_QWORD **)(v3 + 8);
+          v17 = (_QWORD *)v3[1];
           if ( !*((_DWORD *)v17 + 52) )
           {
-            v36 = *(_QWORD *)(v3 + 200);
+            v36 = v3[25];
             if ( v36 )
             {
               v17[26] = *(unsigned int *)(v36 + 12);
@@ -288,16 +288,16 @@ LABEL_22:
               v25 = (_QWORD *)(*(_QWORD *)(a1 + 20232) + 192LL * LockArray_high);
               v25[6] += SegmentationOffloadPacketCount;
               v25[7] += v19;
-              if ( *(_DWORD *)(v3 + 248) == 3 )
+              if ( *((_DWORD *)v3 + 62) == 3 )
               {
                 v25[10] += SegmentationOffloadPacketCount;
                 v25[11] += v19;
               }
-              else if ( *(_DWORD *)(v3 + 248) == 4 )
+              else if ( *((_DWORD *)v3 + 62) == 4 )
               {
                 v25[13] += SegmentationOffloadPacketCount;
               }
-              *p_Entry = (PVOID)v3;
+              *p_Entry = v3;
               p_Entry = (PVOID *)v3;
 LABEL_27:
               LOWORD(v6) = v55;
@@ -309,21 +309,21 @@ LABEL_27:
           v19 = v38 + SegmentationOffloadPacketCount * (*(_DWORD *)(v37 + 24) - v38);
           goto LABEL_22;
         }
-        if ( !IppDoesNeighborNeedResolution(*(_DWORD **)(v3 + 208), *(_QWORD *)(v10 + 8))
-          || (unsigned __int8)IppResolveNeighbor(*(_QWORD *)(v3 + 208), v3, 0LL, 0LL) )
+        if ( !IppDoesNeighborNeedResolution((_DWORD *)v3[26], *(_QWORD *)(v10 + 8))
+          || IppResolveNeighbor(v3[26], (char *)v3, 0, 0) )
         {
-          *(_QWORD *)(v3 + 16) = *(_QWORD *)(v3 + 208) + v6 + 136;
+          v3[2] = v3[26] + v6 + 136;
           goto LABEL_13;
         }
         goto LABEL_27;
       }
-      if ( (unsigned __int8)IppResolveNeighbor(*(_QWORD *)(v3 + 208), v3, 0LL, 0LL) )
+      if ( IppResolveNeighbor(v3[26], (char *)v3, 0, 0) )
       {
         goto LABEL_9;
       }
     }
 LABEL_28:
-    v3 = (__int64)v56;
+    v3 = v56;
     v7 = v56;
   }
   while ( v56 );
@@ -369,7 +369,7 @@ LABEL_37:
       do
       {
         v35 = (_QWORD *)*v26;
-        IppFreePacket(v26);
+        IppFreePacket((__int64)v26);
         v26 = v35;
       }
       while ( v35 );

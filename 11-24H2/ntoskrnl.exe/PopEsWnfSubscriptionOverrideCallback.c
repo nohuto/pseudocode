@@ -44,7 +44,7 @@ __int64 __fastcall PopEsWnfSubscriptionOverrideCallback(__int64 a1)
       {
         PopAcquireRwLockExclusive((unsigned __int64 *)&PopEsLock);
         PopEsMode = v6;
-        PopReleaseRwLock(&PopEsLock);
+        PopReleaseRwLock((UNICODE_STRING *)&PopEsLock);
         PopEsWorkItemSchedule(2);
       }
     }

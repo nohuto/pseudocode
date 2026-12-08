@@ -14,7 +14,7 @@ __int64 __fastcall CProfferService::ProfferService(
         struct IServiceProvider *a3,
         unsigned int *a4)
 {
-  __int128 v4; // xmm0
+  struct _GUID v4; // xmm0
   int v5; // edi
   __int64 v7; // rdx
   unsigned int v8; // r14d
@@ -23,12 +23,12 @@ __int64 __fastcall CProfferService::ProfferService(
   ULONG (__cdecl *AddRef)(IServiceProvider *); // rax
   __m256i v15; // [rsp+20h] [rbp-38h]
 
-  v4 = (__int128)*a2;
+  v4 = *a2;
   v5 = 0;
   v7 = *((_QWORD *)this + 2);
   v8 = *((_DWORD *)this + 10) + 1;
   v15.m256i_i64[0] = (__int64)a3;
-  *(_OWORD *)&v15.m256i_u64[1] = v4;
+  *(struct _GUID *)&v15.m256i_u64[1] = v4;
   v15.m256i_i64[3] = v8;
   if ( v7 == *((_QWORD *)this + 4) )
   {

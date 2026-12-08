@@ -113,7 +113,7 @@ LABEL_7:
   v13 = _InterlockedExchangeAdd64(a1 + 5878, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v13 & 2) != 0 && (v13 & 4) == 0 )
   {
-    ExfTryToWakePushLock(a1 + 5878);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a1 + 5878);
   }
   KeAbPostRelease((ULONG_PTR)(a1 + 5878));
   v14 = v16;

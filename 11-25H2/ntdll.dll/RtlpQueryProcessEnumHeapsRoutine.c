@@ -21,7 +21,7 @@ __int64 __fastcall RtlpQueryProcessEnumHeapsRoutine(__int64 a1, _QWORD *a2)
   __int64 v10; // rcx
 
   v2 = (_DWORD *)a2[14];
-  DebugInfo = RtlpCommitQueryDebugInfo(a2, 0x60u);
+  DebugInfo = RtlpCommitQueryDebugInfo((PRTL_DEBUG_INFORMATION)a2, 0x60u);
   v5 = (__int64)DebugInfo;
   if ( !DebugInfo )
   {

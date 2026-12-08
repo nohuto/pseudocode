@@ -13,7 +13,7 @@
  */
 
 __int64 __fastcall EtwpCovSampProcessMapAddresses(
-        __int64 a1,
+        _KAFFINITY_EX *a1,
         __int64 a2,
         __int64 a3,
         struct _KLOCK_ENTRIES *a4,
@@ -25,7 +25,7 @@ __int64 __fastcall EtwpCovSampProcessMapAddresses(
   unsigned int v8; // r13d
   __int64 v9; // rbp
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int64 *v12; // rdi
+  $B38C3B1372D6E954799962D5DD404846 *v12; // rdi
   AutoBoost *v13; // rax
   void *v14; // rdx
   AutoBoost *v15; // rbx
@@ -51,12 +51,12 @@ __int64 __fastcall EtwpCovSampProcessMapAddresses(
   CurrentThread = KeGetCurrentThread();
   *a7 = 0;
   --CurrentThread->KernelApcDisable;
-  v12 = (unsigned __int64 *)(a1 + 8);
-  v13 = (AutoBoost *)KeAbPreAcquire(a1 + 8, 0LL, 0LL, a4);
+  v12 = &a1->8;
+  v13 = (AutoBoost *)KeAbPreAcquire((__int64)&a1->8, 0LL, 0LL, a4);
   v15 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v12, v13, (struct _KTHREAD *)v12);
+    ExfAcquirePushLockExclusiveEx(v12->Bitmap, v13, (struct _KTHREAD *)v12);
   }
   if ( v15 )
   {
@@ -69,8 +69,8 @@ __int64 __fastcall EtwpCovSampProcessMapAddresses(
       *((_BYTE *)v15 + 10) = 1;
     }
   }
-  *(_QWORD *)(a1 + 16) = KeGetCurrentThread();
-  if ( v9 != *(_QWORD *)a1 )
+  a1->StaticBitmap[1] = (unsigned __int64)KeGetCurrentThread();
+  if ( v9 != *(_QWORD *)&a1->Count )
   {
     goto LABEL_20;
   }
@@ -105,7 +105,7 @@ __int64 __fastcall EtwpCovSampProcessMapAddresses(
         }
       }
     }
-    v22 = *(_DWORD *)(a1 + 32);
+    v22 = a1->StaticBitmap[3];
     v23 = v22;
     if ( v22 )
     {
@@ -113,7 +113,7 @@ __int64 __fastcall EtwpCovSampProcessMapAddresses(
       do
       {
         v25 = (int)(v23 - v24) / 2 + v24;
-        if ( v21 >= *(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL * v25) )
+        if ( v21 >= *(_QWORD *)(a1->StaticBitmap[2] + 16LL * v25) )
         {
           v24 += (int)(v23 - v24) / 2;
           v25 = v23;
@@ -126,14 +126,14 @@ __int64 __fastcall EtwpCovSampProcessMapAddresses(
     {
       goto LABEL_17;
     }
-    v29 = (_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL * v23);
+    v29 = (_QWORD *)(a1->StaticBitmap[2] + 16LL * v23);
     v30 = v29[1];
     v20 = *v29 - *(_QWORD *)(v30 + 40);
     if ( v21 < v20 )
     {
       goto LABEL_17;
     }
-    v19 = (unsigned __int64 *)(*(_QWORD *)(a1 + 24) + 16LL * v23);
+    v19 = (unsigned __int64 *)(a1->StaticBitmap[2] + 16LL * v23);
     v16 = a6;
 LABEL_31:
     *(_DWORD *)(v30 + 136) = SharedUserData.TickCount.LowPart;
@@ -154,14 +154,14 @@ LABEL_17:
   }
   while ( (unsigned int)v18 < v8 );
   v7 = a7;
-  v12 = (unsigned __int64 *)(a1 + 8);
+  v12 = &a1->8;
 LABEL_19:
   *v7 = v17;
   v9 = a2;
 LABEL_20:
-  if ( *(struct _KTHREAD **)(a1 + 16) == KeGetCurrentThread() )
+  if ( (struct _KTHREAD *)a1->StaticBitmap[1] == KeGetCurrentThread() )
   {
-    *(_QWORD *)(a1 + 16) = 0LL;
+    a1->StaticBitmap[1] = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock((volatile signed __int64 *)v12);
@@ -170,12 +170,12 @@ LABEL_20:
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
   }
   v26 = 1140LL;
-  if ( a1 != v9 + 1248 )
+  if ( a1 != (_KAFFINITY_EX *)(v9 + 1248) )
   {
     v26 = 1132LL;
   }
   v27 = 1136LL;
-  if ( a1 != v9 + 1248 )
+  if ( a1 != (_KAFFINITY_EX *)(v9 + 1248) )
   {
     v27 = 1128LL;
   }

@@ -32,8 +32,8 @@ __int64 *__fastcall Windows::Services::TargetedContent::Internal::GetTriggerSett
   int v6; // eax
   WCHAR *StringRawBuffer; // rax
   void **v8; // rax
-  __int64 (__fastcall ***v9)(_QWORD, _QWORD, _QWORD, _QWORD); // rdi
-  __int64 (__fastcall *v10)(_QWORD, HSTRING *, PVOID, __int64); // rbx
+  __int64 v9; // rdi
+  __int64 (__fastcall *v10)(__int64, HSTRING *, PVOID, __int64); // rbx
   const void **v11; // rdx
   HSTRING_HEADER *v12; // rax
   __int64 v13; // r9
@@ -113,8 +113,8 @@ __int64 *__fastcall Windows::Services::TargetedContent::Internal::GetTriggerSett
     v8 = Windows::Services::TargetedContent::Internal::NormalizedString(v50, StringRawBuffer);
     std::wstring::operator=(v47, (const void **)v8);
     std::wstring::_Tidy((const void **)v50, 1, 0LL);
-    v9 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD, _QWORD))*a1;
-    v10 = **(__int64 (__fastcall ***)(_QWORD, HSTRING *, PVOID, __int64))*a1;
+    v9 = *a1;
+    v10 = **(__int64 (__fastcall ***)(__int64, HSTRING *, PVOID, __int64))*a1;
     v11 = v47;
     if ( v48 >= 8 )
     {

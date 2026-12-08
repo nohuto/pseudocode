@@ -32,7 +32,7 @@ __int64 __fastcall SpBitBlt(
   unsigned int v12; // r15d
   unsigned int v13; // r12d
   HDEV v14; // rax
-  int v15; // edi
+  LONG x; // edi
   struct _SURFOBJ *v17; // r13
   PVOID *p_pvScan0; // r14
   int hsurf; // eax
@@ -44,7 +44,7 @@ __int64 __fastcall SpBitBlt(
   BOOL (__stdcall *v25)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // rax
   struct _POINTL v26; // rbx
   LONG v27; // r12d
-  LONG x; // r13d
+  LONG v28; // r13d
   int v29; // r12d
   int v30; // ebx
   CLIPOBJ *v31; // r15
@@ -62,7 +62,7 @@ __int64 __fastcall SpBitBlt(
   int v43; // r13d
   __int64 (__fastcall *v44)(struct _SURFOBJ *, struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, struct _RECTL *, struct _POINTL *, struct _POINTL *, struct _BRUSHOBJ *, struct _POINTL *, unsigned int); // r10
   CLIPOBJ *v45; // rbx
-  __int64 *v46; // r15
+  struct _POINTL *v46; // r15
   int v47; // edx
   int v48; // r8d
   __int64 *v49; // rdi
@@ -77,7 +77,7 @@ __int64 __fastcall SpBitBlt(
   struct _SURFOBJ *v58; // [rsp+88h] [rbp-78h]
   CLIPOBJ *ppco; // [rsp+90h] [rbp-70h] BYREF
   struct _POINTL v60; // [rsp+98h] [rbp-68h] BYREF
-  __int64 v61; // [rsp+A0h] [rbp-60h] BYREF
+  struct _POINTL v61; // [rsp+A0h] [rbp-60h] BYREF
   struct _POINTL *v62; // [rsp+A8h] [rbp-58h]
   __int64 v63; // [rsp+B0h] [rbp-50h] BYREF
   __int64 v64; // [rsp+B8h] [rbp-48h] BYREF
@@ -121,7 +121,7 @@ __int64 __fastcall SpBitBlt(
   {
     v76 = *a6;
     ENUMUNDERLAYS::ENUMUNDERLAYS((ENUMUNDERLAYS *)v80, a1, a4, a6);
-    v15 = 0;
+    x = 0;
     v61 = 0LL;
     while ( 1 )
     {
@@ -230,8 +230,8 @@ LABEL_75:
         if ( v34 )
         {
           v36 = (struct _POINTL *)&v63;
-          LODWORD(v63) = v15 + v34->x;
-          HIDWORD(v63) = HIDWORD(v61) + v34->y;
+          LODWORD(v63) = x + v34->x;
+          HIDWORD(v63) = v61.y + v34->y;
         }
         v64 = 0LL;
         if ( v35 )
@@ -283,7 +283,7 @@ LABEL_82:
         v48 = v77.top - v76.top;
         if ( v62 )
         {
-          v46 = &v65;
+          v46 = (struct _POINTL *)&v65;
           LODWORD(v65) = v47 + v62->x;
           HIDWORD(v65) = v48 + v62->y;
         }
@@ -333,7 +333,7 @@ LABEL_89:
         v11 = v58;
         v52 = OffBitBlt(
                 (__int64 (__fastcall *)(__int64, __int64, __int64, __int64, __int64, _DWORD *, __int64 *, __int64, __int64, __int64 *, int))v51,
-                (int *)&v60,
+                &v60,
                 (__int64)v17,
                 &v61,
                 (__int64)v58,
@@ -346,7 +346,7 @@ LABEL_89:
                 (__int64)v72,
                 v67,
                 a11);
-        v15 = v61;
+        x = v61.x;
         v12 = v52 & v56;
         v56 &= v52;
         if ( (v13 & 2) == 0 )
@@ -417,21 +417,21 @@ LABEL_23:
           v78[2] = v26.x + v76.right;
           v78[1] = v27 + v76.top;
           v78[3] = v27 + v76.bottom;
-          v70[0] = v15 + v62->x;
-          v70[1] = v62->y + HIDWORD(v61);
+          v70[0] = x + v62->x;
+          v70[1] = v62->y + v61.y;
           if ( v54 )
           {
-            x = ((__int64 (__fastcall *)(struct _SURFOBJ *, struct _SURFOBJ *, CLIPOBJ *, struct _XLATEOBJ *, _DWORD *, _DWORD *))v54)(
-                  v17,
-                  v58,
-                  v22,
-                  v68,
-                  v78,
-                  v70);
+            v28 = ((__int64 (__fastcall *)(struct _SURFOBJ *, struct _SURFOBJ *, CLIPOBJ *, struct _XLATEOBJ *, _DWORD *, _DWORD *))v54)(
+                    v17,
+                    v58,
+                    v22,
+                    v68,
+                    v78,
+                    v70);
           }
           else
           {
-            x = v57.x;
+            v28 = v57.x;
           }
           if ( v22 )
           {
@@ -462,8 +462,8 @@ LABEL_23:
             v13 &= ~4u;
             v55 = v13;
           }
-          v12 = x & v56;
-          v56 &= x;
+          v12 = v28 & v56;
+          v56 &= v28;
           goto LABEL_36;
         }
 LABEL_72:
@@ -509,7 +509,7 @@ LABEL_65:
   v44 = bSpBltScreenToScreen;
   if ( a1 != a2 )
   {
-    v44 = (__int64 (__fastcall *)(struct _SURFOBJ *, struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, struct _RECTL *, struct _POINTL *, struct _POINTL *, struct _BRUSHOBJ *, struct _POINTL *, unsigned int))bSpBltFromScreen;
+    v44 = bSpBltFromScreen;
   }
   return (unsigned int)v44(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
 }

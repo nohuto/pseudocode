@@ -43,7 +43,7 @@ __int64 __fastcall NtfsGetRetrievalPointers(__int64 a1, _IRP *a2, char a3)
   __int64 v22; // rax
   unsigned int v23; // ebx
   __int64 v24; // rdx
-  __int64 v25; // rax
+  ULONG_PTR v25; // rax
   bool v26; // sf
   unsigned int v27; // [rsp+20h] [rbp-138h]
   char v28; // [rsp+51h] [rbp-107h]
@@ -91,7 +91,7 @@ __int64 __fastcall NtfsGetRetrievalPointers(__int64 a1, _IRP *a2, char a3)
   *(_QWORD *)&v36 = a2->Tail.Overlay.CurrentStackLocation;
   Length = *(_DWORD *)(v36 + 16);
   LODWORD(v51) = *(_DWORD *)(v36 + 8);
-  v7 = NtfsMapUserBuffer((__int64)a2, 16);
+  v7 = NtfsMapUserBuffer(a2, 16);
   v8 = *(_QWORD *)(v36 + 48);
   v9 = *(_QWORD *)(v8 + 24);
   v33 = v9;

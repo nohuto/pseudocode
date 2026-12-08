@@ -34,15 +34,15 @@ __int64 __fastcall MiHotAddPartitionMemory(__int64 a1, __int64 *a2, int *a3)
   int v19; // ecx
   int v20; // ecx
   int v21; // r15d
-  _QWORD *v22; // rbx
-  _QWORD *v23; // rax
+  struct _LIST_ENTRY *v22; // rbx
+  struct _LIST_ENTRY *Flink; // rax
   int v24; // r13d
   __int16 v25; // di
-  _QWORD *v26; // rax
-  _QWORD *v27; // r14
-  _QWORD *v28; // rax
+  struct _LIST_ENTRY *Blink; // rax
+  struct _LIST_ENTRY *v27; // r14
+  struct _LIST_ENTRY *v28; // rax
   int v29; // eax
-  _QWORD *v30[3]; // [rsp+28h] [rbp-69h] BYREF
+  struct _LIST_ENTRY v30; // [rsp+28h] [rbp-69h] BYREF
   int v31; // [rsp+40h] [rbp-51h]
   __int128 v32; // [rsp+48h] [rbp-49h] BYREF
   __int128 v33; // [rsp+58h] [rbp-39h]
@@ -60,7 +60,7 @@ __int64 __fastcall MiHotAddPartitionMemory(__int64 a1, __int64 *a2, int *a3)
   v33 = 0LL;
   memset_0(v34, 0, 0x48uLL);
   v6 = *v4;
-  v30[0] = 0LL;
+  v30.Flink = 0LL;
   if ( (v6 & 0x20) != 0 )
   {
     v7 = 512LL;
@@ -99,7 +99,7 @@ __int64 __fastcall MiHotAddPartitionMemory(__int64 a1, __int64 *a2, int *a3)
   while ( v14 < v12 )
   {
     v15 = a2[1];
-    if ( !MiAddRangeToPartitionTree((__int64 *)v30, *a2, v15, 0) )
+    if ( !MiAddRangeToPartitionTree((__int64 *)&v30, *a2, v15, 0) )
     {
       v5 = (ULONG_PTR *)a1;
       updated = -1073741670;
@@ -119,7 +119,7 @@ __int64 __fastcall MiHotAddPartitionMemory(__int64 a1, __int64 *a2, int *a3)
   }
   else
   {
-    updated = MiUpdatePartitionLargePfnBitMap(a1, v30);
+    updated = MiUpdatePartitionLargePfnBitMap(a1, &v30);
     if ( updated < 0 )
     {
       goto LABEL_11;
@@ -140,12 +140,12 @@ __int64 __fastcall MiHotAddPartitionMemory(__int64 a1, __int64 *a2, int *a3)
     v18 = v17 | 0x80;
     v31 = v18;
     v22 = 0LL;
-    v23 = v30[0];
+    Flink = v30.Flink;
     DWORD2(v33) = v18;
-    while ( v23 )
+    while ( Flink )
     {
-      v22 = v23;
-      v23 = (_QWORD *)*v23;
+      v22 = Flink;
+      Flink = Flink->Flink;
     }
     if ( v22 )
     {
@@ -153,18 +153,18 @@ __int64 __fastcall MiHotAddPartitionMemory(__int64 a1, __int64 *a2, int *a3)
       v25 = v20;
       do
       {
-        v26 = (_QWORD *)v22[1];
+        Blink = v22->Blink;
         v27 = v22;
-        if ( v26 )
+        if ( Blink )
         {
-          v22 = (_QWORD *)v22[1];
-          if ( *v26 )
+          v22 = v22->Blink;
+          if ( Blink->Flink )
           {
             do
             {
-              v22 = (_QWORD *)*v22;
+              v22 = v22->Flink;
             }
-            while ( *v22 );
+            while ( v22->Flink );
           }
         }
         else
@@ -172,9 +172,9 @@ __int64 __fastcall MiHotAddPartitionMemory(__int64 a1, __int64 *a2, int *a3)
           do
           {
             v28 = v22;
-            v22 = (_QWORD *)(v22[2] & 0xFFFFFFFFFFFFFFFCuLL);
+            v22 = (struct _LIST_ENTRY *)((unsigned __int64)v22[1].Flink & 0xFFFFFFFFFFFFFFFCuLL);
           }
-          while ( v22 && (_QWORD *)*v22 != v28 );
+          while ( v22 && v22->Flink != v28 );
         }
         if ( !v24 )
         {
@@ -182,7 +182,7 @@ __int64 __fastcall MiHotAddPartitionMemory(__int64 a1, __int64 *a2, int *a3)
           if ( v37 < 0 )
           {
             updated = v37;
-            if ( v21 && RtlAreBitsClearEx(v27 + 4, 0LL, v27[4]) )
+            if ( v21 && RtlAreBitsClearEx((unsigned __int64 *)&v27[2], 0LL, (unsigned __int64)v27[2].Flink) )
             {
               v22 = v27;
             }
@@ -193,8 +193,8 @@ __int64 __fastcall MiHotAddPartitionMemory(__int64 a1, __int64 *a2, int *a3)
             continue;
           }
         }
-        RtlAvlRemoveNode((__int64 *)v30, (__int64)v27);
-        MiDeletePartitionPageNode((PVOID *)v27);
+        RtlAvlRemoveNode(&v30, (__int64)v27);
+        MiDeletePartitionPageNode((PVOID *)&v27->Flink);
       }
       while ( v22 );
       v18 = v31;
@@ -209,7 +209,7 @@ __int64 __fastcall MiHotAddPartitionMemory(__int64 a1, __int64 *a2, int *a3)
       goto LABEL_49;
     }
 LABEL_11:
-    MiFreePartitionTree((__int64)v5, (__int64 *)v30, 0, 0);
+    MiFreePartitionTree((__int64)v5, (__int64 *)&v30, 0, 0);
     return (unsigned int)updated;
   }
   v18 = DWORD2(v33) | 2;
@@ -221,10 +221,10 @@ LABEL_49:
   {
     DWORD2(v33) = v18 | 1;
   }
-  *(_QWORD *)&v32 = v30;
+  *(_QWORD *)&v32 = &v30;
   if ( (v29 & 4) != 0 || v5 == &MiSystemPartition )
   {
-    MiFreePartitionTree((__int64)v5, (__int64 *)v30, 0, 0);
+    MiFreePartitionTree((__int64)v5, (__int64 *)&v30, 0, 0);
   }
   else if ( v19 != 12 )
   {

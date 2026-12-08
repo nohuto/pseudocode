@@ -259,7 +259,7 @@ LABEL_46:
   {
     if ( inserted != -1073741218 )
     {
-      PnpDriverLoadingFailed(0LL, *((_QWORD *)v12 + 6) + 24LL);
+      PnpDriverLoadingFailed(0LL, (UNICODE_STRING *)(*((_QWORD *)v12 + 6) + 24LL));
     }
     HeadlessKernelAddLogEntry(3u, 0LL);
     ObMakeTemporaryObject(v12);

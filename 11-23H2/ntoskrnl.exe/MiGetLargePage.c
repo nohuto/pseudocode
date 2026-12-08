@@ -33,7 +33,7 @@
 __int64 __fastcall MiGetLargePage(__int64 a1, unsigned __int64 a2, int a3, unsigned int a4, int a5, int a6, __int64 a7)
 {
   __int64 v10; // rdi
-  unsigned int v11; // r12d
+  int v11; // r12d
   __int64 v12; // rbp
   unsigned __int64 v13; // rax
   BOOL v14; // r15d
@@ -125,7 +125,7 @@ __int64 __fastcall MiGetLargePage(__int64 a1, unsigned __int64 a2, int a3, unsig
   {
     v16 = 25408 * v10 + *(_QWORD *)(a1 + 16);
     v17 = (volatile signed __int32 *)(v16 + 23104);
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
     {
       ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented((int *)(v16 + 23104), 0xFFu);
     }
@@ -154,7 +154,7 @@ __int64 __fastcall MiGetLargePage(__int64 a1, unsigned __int64 a2, int a3, unsig
     --*(_DWORD *)(v16 + 23004);
     v19 = *(_QWORD **)(v16 + 23008);
     *(_QWORD *)(v16 + 23008) = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
       ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented((_DWORD *)(v16 + 23104), retaddr);
     }
@@ -203,7 +203,7 @@ __int64 __fastcall MiGetLargePage(__int64 a1, unsigned __int64 a2, int a3, unsig
       SchedulerAssist[5] &= v27;
       if ( v28 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
@@ -215,7 +215,7 @@ __int64 __fastcall MiGetLargePage(__int64 a1, unsigned __int64 a2, int a3, unsig
       v18 = v21 + 16;
       if ( v14 )
       {
-        MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)v18);
+        MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)v18);
       }
       else
       {

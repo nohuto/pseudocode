@@ -14,16 +14,16 @@ void __fastcall CConditionEvaluator::~CConditionEvaluator(CConditionEvaluator *t
   __int64 v2; // rcx
 
   *(_QWORD *)this = &CConditionEvaluator::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
   v2 = *((_QWORD *)this + 4);
   *((_QWORD *)this + 4) = 0LL;
   if ( v2 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 5);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 5);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
   CDPA_Base<ICondition,CTContainer_PolicyRelease<ICondition>>::~CDPA_Base<ICondition,CTContainer_PolicyRelease<ICondition>>((HDPA *)this + 11);
   CDPA_Base<ICondition,CTContainer_PolicyRelease<ICondition>>::~CDPA_Base<ICondition,CTContainer_PolicyRelease<ICondition>>((HDPA *)this + 10);
 }

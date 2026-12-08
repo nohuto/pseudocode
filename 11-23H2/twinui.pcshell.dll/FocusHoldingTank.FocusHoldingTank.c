@@ -44,7 +44,7 @@ FocusHoldingTank *__fastcall FocusHoldingTank::FocusHoldingTank(
   *(_DWORD *)(dwNewLong + 8) = GetCurrentThreadId();
   memset_0(&WndClass, 0, sizeof(WndClass));
   WndClass.lpfnWndProc = (WNDPROC)FocusHoldingTank::s_WndProc;
-  WndClass.hInstance = &_ImageBase;
+  WndClass.hInstance = (HINSTANCE)&_ImageBase;
   WndClass.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   WndClass.lpszClassName = L"StartAndCortanaFocusHoldingTank";
   RegisterClassW(&WndClass);

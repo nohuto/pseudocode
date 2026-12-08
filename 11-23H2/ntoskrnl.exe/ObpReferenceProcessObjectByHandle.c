@@ -28,7 +28,7 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
   __int64 *v13; // rsi
   unsigned __int64 HandlePointer; // rax
   unsigned int v15; // r8d
-  volatile signed __int64 *v16; // r15
+  unsigned __int64 v16; // r15
   int v17; // r10d
   __int64 v18; // rcx
   __int64 v19; // rcx
@@ -52,7 +52,7 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
     *a8 = 0LL;
     if ( !v22 )
     {
-      ObpPushStackInfo((_DWORD)a2 - 48);
+      ObpPushStackInfo(&a2[-1].SystemAffinityTokenListHead, 1, 1, a5);
     }
     ObpIncrPointerCount((volatile signed __int64 *)&a2[-1].SystemAffinityTokenListHead);
     *a6 = a2;
@@ -66,7 +66,7 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
     *a8 = 0LL;
     if ( !v22 )
     {
-      ObpPushStackInfo((_DWORD)CurrentThread - 48);
+      ObpPushStackInfo(&CurrentThread[-1].SystemAffinityTokenListHead, 1, 1, a5);
     }
     ObpIncrPointerCount((volatile signed __int64 *)&CurrentThread[-1].SystemAffinityTokenListHead);
     *a6 = CurrentThread;
@@ -84,7 +84,7 @@ LABEL_2:
     {
       HandlePointer = ExGetHandlePointer(v12);
       v15 = *((_DWORD *)v13 + 2);
-      v16 = (volatile signed __int64 *)HandlePointer;
+      v16 = HandlePointer;
       v17 = v15 & 0x1FFFFFF;
       if ( *(_DWORD *)(a3 + 4)
         && (HandleExtraInfo = (__int64 *)ExpGetHandleExtraInfo((unsigned int *)a3, v11),
@@ -106,7 +106,7 @@ LABEL_2:
         v20 = v19;
       }
       *a7 = v20;
-      ObpIncrPointerCount(v16);
+      ObpIncrPointerCount((volatile signed __int64 *)v16);
       _InterlockedExchangeAdd64(v13, 1uLL);
       _InterlockedOr(v24, 0);
       if ( *(_QWORD *)(a3 + 48) )
@@ -116,9 +116,9 @@ LABEL_2:
       KeLeaveCriticalRegionThread((__int64)CurrentThread);
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo((_DWORD)v16);
+        ObpPushStackInfo((_SINGLE_LIST_ENTRY *)v16, 1, 1, a5);
       }
-      *a6 = (struct _KTHREAD *)(v16 + 6);
+      *a6 = (struct _KTHREAD *)(v16 + 48);
       return 0LL;
     }
     KeLeaveCriticalRegionThread((__int64)CurrentThread);

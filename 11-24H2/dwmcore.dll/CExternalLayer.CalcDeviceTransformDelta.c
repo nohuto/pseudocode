@@ -25,7 +25,7 @@ __int64 __fastcall CExternalLayer::CalcDeviceTransformDelta(
   __int128 v14; // [rsp+38h] [rbp-39h] BYREF
   __int128 v15; // [rsp+48h] [rbp-29h] BYREF
   __int128 v16; // [rsp+58h] [rbp-19h] BYREF
-  __int128 v17; // [rsp+68h] [rbp-9h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+68h] [rbp-9h] BYREF
   _OWORD v18[4]; // [rsp+78h] [rbp+7h] BYREF
   int v19; // [rsp+B8h] [rbp+47h]
 
@@ -34,7 +34,7 @@ __int64 __fastcall CExternalLayer::CalcDeviceTransformDelta(
   v16 = 0LL;
   v15 = 0LL;
   v17 = 0LL;
-  CDrawingContext::GetClipBoundsWorld((__int64)a2, (float *)&v17);
+  CDrawingContext::GetClipBoundsWorld((__int64)a2, &v17);
   v5 = AlignRectFToPointAndSizeL((__int64)&v17, &v14);
   v6 = v5;
   if ( v5 < 0 )

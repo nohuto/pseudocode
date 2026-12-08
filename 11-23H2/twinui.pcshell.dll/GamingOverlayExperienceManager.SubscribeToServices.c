@@ -69,7 +69,7 @@ __int64 __fastcall GamingOverlayExperienceManager::SubscribeToServices(
 
   wil::EnterCriticalSection(&lpCriticalSection, (_RTL_CRITICAL_SECTION *)this + 10);
   v4 = (char *)this + 320;
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 40, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 40, (__int64)a2);
   QueryService = a2->lpVtbl->QueryService;
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)this + 38);
   v6 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, char *))QueryService)(

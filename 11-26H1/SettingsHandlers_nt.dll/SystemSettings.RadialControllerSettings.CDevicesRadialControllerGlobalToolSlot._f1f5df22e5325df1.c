@@ -36,8 +36,8 @@ void __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialControll
   __int64 v14; // r8
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+28h]
   int v16; // [rsp+58h] [rbp+38h] BYREF
-  __int64 v17; // [rsp+60h] [rbp+40h] BYREF
-  __int64 v18; // [rsp+68h] [rbp+48h] BYREF
+  void *v17; // [rsp+60h] [rbp+40h] BYREF
+  RTL_SRWLOCK v18; // [rsp+68h] [rbp+48h] BYREF
 
   InputDial::InputDialTraceProvider::Info(
     (const wchar_t *)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontroller.cpp",
@@ -65,19 +65,19 @@ void __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialControll
   {
     v17 = 0LL;
     v6 = *((_QWORD *)this + 9);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
     ToolIdFromSettingItem = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::GetAt(
                               v6,
                               v16 - 1,
-                              &v17);
+                              (__int64 *)&v17);
     v8 = retaddr;
     if ( ToolIdFromSettingItem >= 0 )
     {
       v16 = 0;
-      v18 = v17;
+      v18.Ptr = v17;
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v18);
       ToolIdFromSettingItem = SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::GetToolIdFromSettingItem(
-                                &v18,
+                                (__int64 *)&v18,
                                 &v16);
       v8 = retaddr;
       if ( ToolIdFromSettingItem >= 0 )
@@ -114,7 +114,7 @@ void __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialControll
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontroller.cpp",
       (const char *)(unsigned int)ToolIdFromSettingItem);
 LABEL_16:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
     goto LABEL_17;
   }
   wil::details::in1diag3::_Log_Hr(

@@ -19,7 +19,7 @@ unsigned __int64 *__fastcall std::_Hash_vec<std::allocator<std::_List_unchecked_
   unsigned __int64 v3; // rdi
   __int64 v6; // rcx
   __int64 v7; // rbp
-  __int64 v8; // r14
+  unsigned __int64 v8; // r14
   unsigned __int64 *v9; // rdi
   unsigned __int64 *result; // rax
   unsigned __int64 v11; // rcx

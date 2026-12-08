@@ -17,15 +17,11 @@ __int64 __fastcall PopBlackBoxDirectAccess(__int64 a1, _QWORD *a2)
   struct _KTHREAD *CurrentThread; // rax
   __int64 v6; // rcx
   __int64 v7; // rsi
-  __int64 *Pool2; // rax
+  PVOID Pool2; // rax
   __int64 v9; // rax
 
   v2 = 0;
-  if ( *(_QWORD *)a1
-    || *(_QWORD *)(a1 + 8)
-    || *(_QWORD *)(a1 + 16)
-    || *(_DWORD *)(a1 + 24) > 0x15u
-    || *(_DWORD *)(a1 + 28) )
+  if ( *(_OWORD *)a1 != 0LL || *(_QWORD *)(a1 + 16) || *(_DWORD *)(a1 + 24) > 0x15u || *(_DWORD *)(a1 + 28) )
   {
     return (unsigned int)-1073741811;
   }
@@ -35,18 +31,18 @@ __int64 __fastcall PopBlackBoxDirectAccess(__int64 a1, _QWORD *a2)
     --CurrentThread->KernelApcDisable;
     ExAcquirePushLockExclusiveEx(&PopBlackBoxLock, 0);
     v7 = 104LL * *(int *)(a1 + 24);
-    if ( *(__int64 (**)[2])((char *)&PopBlackBoxEntries + v7 + 80)
-      || (Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x1000uLL, ' meM'),
-          (*(__int64 (**)[2])((char *)&PopBlackBoxEntries + v7 + 80) = (__int64 (*)[2])Pool2) != 0LL) )
+    if ( *(_QWORD *)((char *)&PopBlackBoxEntries + v7 + 80)
+      || (Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x1000uLL, ' meM'),
+          (*(_QWORD *)((char *)&PopBlackBoxEntries + v7 + 80) = Pool2) != 0LL) )
     {
       *(_DWORD *)((char *)&PopBlackBoxEntries + v7 + 16) |= 2u;
       LOBYTE(v6) = 1;
-      *(__int64 (**)[2])((char *)&PopBlackBoxEntries + v7 + 72) = (__int64 (*)[2])KiQueryUnbiasedInterruptTime(v6);
-      v9 = *(__int64 *)((char *)&PopBlackBoxEntries + v7 + 80);
-      *(__int64 (**)[2])((char *)&PopBlackBoxEntries + v7 + 88) = (__int64 (*)[2])4096;
-      *(__int64 (**)[2])((char *)&PopBlackBoxEntries + v7 + 96) = (__int64 (*)[2])4096;
+      *(_QWORD *)((char *)&PopBlackBoxEntries + v7 + 72) = KiQueryUnbiasedInterruptTime(v6);
+      v9 = *(_QWORD *)((char *)&PopBlackBoxEntries + v7 + 80);
+      *(_QWORD *)((char *)&PopBlackBoxEntries + v7 + 88) = 4096LL;
+      *(_QWORD *)((char *)&PopBlackBoxEntries + v7 + 96) = 4096LL;
       *a2 = v9;
-      a2[1] = *(__int64 (**)[2])((char *)&PopBlackBoxEntries + v7 + 88);
+      a2[1] = *(_QWORD *)((char *)&PopBlackBoxEntries + v7 + 88);
     }
     else
     {
@@ -54,7 +50,7 @@ __int64 __fastcall PopBlackBoxDirectAccess(__int64 a1, _QWORD *a2)
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PopBlackBoxLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&PopBlackBoxLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopBlackBoxLock);
     }
     KeAbPostRelease((ULONG_PTR)&PopBlackBoxLock);
     KeLeaveCriticalRegion();

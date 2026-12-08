@@ -8,10 +8,10 @@
  *     KiAvailableCpusSubscriptionQueueWorkItem
  */
 
-void __fastcall KiNotifyAvailableCpusChangeCpuPartition(__int64 a1)
+void __fastcall KiNotifyAvailableCpusChangeCpuPartition(_KCPU_PARTITION *volatile a1)
 {
   if ( (__int64 *)KiAvailableCpusSubscriptionList != &KiAvailableCpusSubscriptionList )
   {
-    KiAvailableCpusSubscriptionQueueWorkItem((PWORK_QUEUE_ITEM)(a1 + 40));
+    KiAvailableCpusSubscriptionQueueWorkItem(&a1->AvailableCpusNotificationWorkItem.ExWorkItem);
   }
 }

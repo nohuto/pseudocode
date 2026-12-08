@@ -12,19 +12,19 @@ __int64 __fastcall DCompThumbnailHelpers::DCompThumbnail_SetOpacityWithCallback_
         __int64 a1,
         __int64 a2,
         __int64 a3,
-        __int64 *a4)
+        _EVENT_DATA_DESCRIPTOR *a4)
 {
   __int64 v6; // rdx
   __int64 v7; // r8
   __int64 v8; // r9
   unsigned int v9; // eax
-  __int64 v10; // rcx
+  ULONGLONG Ptr; // rcx
   unsigned int v11; // ebx
   __int64 v13[2]; // [rsp+40h] [rbp-28h] BYREF
 
-  v13[0] = *a4;
+  v13[0] = a4->Ptr;
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(v13);
-  v13[1] = a4[1];
+  v13[1] = *(_QWORD *)&a4->Size;
   v9 = DCompThumbnailHelpers::DCompThumbnail_SetValueWithPreAndPostCallbacks_double__lambda_e855345159ffcf8e8cf911d9c3e7f6ed___lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e___(
          a1,
          v6,
@@ -32,12 +32,12 @@ __int64 __fastcall DCompThumbnailHelpers::DCompThumbnail_SetOpacityWithCallback_
          v8,
          0,
          v13);
-  v10 = *a4;
+  Ptr = a4->Ptr;
   v11 = v9;
-  if ( *a4 )
+  if ( a4->Ptr )
   {
-    *a4 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+    a4->Ptr = 0LL;
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)Ptr + 16LL))(Ptr);
   }
   return v11;
 }

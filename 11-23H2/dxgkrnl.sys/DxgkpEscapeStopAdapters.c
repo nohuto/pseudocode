@@ -36,7 +36,7 @@ __int64 __fastcall DxgkpEscapeStopAdapters(PVOID *this, _BYTE *a2)
         && ((_DWORD)this[349] & 8) == 0 )
       {
         a2[1] = 1;
-        DxgkInvalidateDeviceState((__int64)this[27]);
+        DxgkInvalidateDeviceState((PDEVICE_OBJECT)this[27]);
       }
       ObfDereferenceObject(v8);
     }

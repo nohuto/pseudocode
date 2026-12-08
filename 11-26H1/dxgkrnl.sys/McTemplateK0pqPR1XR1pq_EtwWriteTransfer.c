@@ -25,14 +25,14 @@ NTSTATUS McTemplateK0pqPR1XR1pq_EtwWriteTransfer(__int64 a1, __int64 a2, __int64
   va_list v17; // [rsp+90h] [rbp+Fh]
   __int64 v18; // [rsp+98h] [rbp+17h]
   __int64 v19; // [rsp+D8h] [rbp+57h] BYREF
-  va_list va; // [rsp+D8h] [rbp+57h]
-  __int64 v21; // [rsp+E0h] [rbp+5Fh] BYREF
-  va_list va1; // [rsp+E0h] [rbp+5Fh]
-  __int64 v23; // [rsp+E8h] [rbp+67h]
-  __int64 v24; // [rsp+F0h] [rbp+6Fh]
-  __int64 v25; // [rsp+F8h] [rbp+77h] BYREF
-  va_list va2; // [rsp+F8h] [rbp+77h]
+  __int64 v20; // [rsp+E0h] [rbp+5Fh] BYREF
+  __int64 v21; // [rsp+E8h] [rbp+67h]
+  __int64 v22; // [rsp+F0h] [rbp+6Fh]
+  __int64 v23; // [rsp+F8h] [rbp+77h] BYREF
   va_list va3; // [rsp+100h] [rbp+7Fh] BYREF
+  va_list va; // [rsp+D8h] [rbp+57h]
+  va_list va1; // [rsp+E0h] [rbp+5Fh]
+  va_list va2; // [rsp+F8h] [rbp+77h]
 
   va_start(va3, a3);
   va_start(va2, a3);
@@ -40,25 +40,25 @@ NTSTATUS McTemplateK0pqPR1XR1pq_EtwWriteTransfer(__int64 a1, __int64 a2, __int64
   va_start(va, a3);
   v19 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
+  v20 = va_arg(va2, _QWORD);
   v21 = va_arg(va2, _QWORD);
-  v23 = va_arg(va2, _QWORD);
-  v24 = va_arg(va2, _QWORD);
+  v22 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v25 = va_arg(va3, _QWORD);
+  v23 = va_arg(va3, _QWORD);
   v6 = 8LL;
   v11 = 0;
   va_copy(v5, va);
   v14 = 0;
   va_copy(v7, va1);
-  v9 = v23;
+  v9 = v21;
   v8 = 4LL;
   v16 = 8LL;
   v18 = 4LL;
-  v12 = v24;
+  v12 = v22;
   va_copy(v15, va2);
   va_copy(v17, va3);
-  v10 = 8 * v21;
-  v13 = 8 * v21;
+  v10 = 8 * v20;
+  v13 = 8 * v20;
   return McGenEventWrite_EtwWriteTransfer(
            (REGHANDLE *)&DxgkControlGuid_Context,
            &EventWaitForSynchronizationObjectFromCpu,

@@ -15,7 +15,7 @@
 
 __int64 __fastcall WheaPageOfflineAndPersist(__int64 a1)
 {
-  unsigned __int8 v2; // al
+  __int64 v2; // rax
   unsigned int v3; // edi
   _WHEA_RECOVERY_CONTEXT *Pool2; // rbp
   char v6; // al
@@ -31,7 +31,7 @@ __int64 __fastcall WheaPageOfflineAndPersist(__int64 a1)
   int v16; // [rsp+60h] [rbp-48h]
 
   v16 = 0;
-  v2 = *(_BYTE *)(a1 + 56);
+  v2 = *(unsigned __int8 *)(a1 + 56);
   v14 = 0LL;
   v15 = 0LL;
   if ( (v2 & 1) != 0 )
@@ -41,7 +41,7 @@ __int64 __fastcall WheaPageOfflineAndPersist(__int64 a1)
       return (unsigned int)-1073741811;
     }
 LABEL_6:
-    if ( v2 >= 8u )
+    if ( (unsigned __int8)v2 >= 8u )
     {
       return (unsigned int)-1073741811;
     }
@@ -104,15 +104,7 @@ LABEL_29:
       v11 = *(_DWORD *)(a1 + 16);
       if ( v11 == 1 )
       {
-        WheapAttemptPhysicalPageOffline(
-          *(LARGE_INTEGER *)(a1 + 8),
-          *(__int64 *)(a1 + 8) >> 12,
-          0LL,
-          1,
-          0,
-          0,
-          0,
-          (__int64)Pool2);
+        WheapAttemptPhysicalPageOffline(*(LARGE_INTEGER *)(a1 + 8), *(__int64 *)(a1 + 8) >> 12, 0LL, 1, 0, 0, 0, Pool2);
       }
       else if ( WheaGetNotifyAllOfflinesPolicy() && *(_BYTE *)off_140E096F8 )
       {
@@ -126,7 +118,7 @@ LABEL_29:
         {
           do
           {
-            WheapAttemptPhysicalPageOffline((LARGE_INTEGER)(v13 << 12), v13, 0LL, 1, 0, 0, 0, (__int64)Pool2);
+            WheapAttemptPhysicalPageOffline((LARGE_INTEGER)(v13 << 12), v13, 0LL, 1, 0, 0, 0, Pool2);
             ++v13;
             ++v12;
           }

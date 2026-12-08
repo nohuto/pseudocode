@@ -49,9 +49,9 @@ __int64 __fastcall CImmersiveApp::SetViewPosition(
 {
   unsigned int v13; // esi
   __int64 *v14; // rax
-  __int64 v15; // r15
+  struct IApplicationViewTitlebarConfiguration *v15; // r15
   struct IApplicationPresentationLayer *v16; // rdx
-  int v17; // r15d
+  unsigned int v17; // r15d
   struct IApplicationPresentationLayer *v18; // rdx
   char v19; // r15
   __int16 v20; // ax
@@ -85,7 +85,7 @@ __int64 __fastcall CImmersiveApp::SetViewPosition(
   __int64 v49; // [rsp+38h] [rbp-C8h] BYREF
   struct APPLICATION_VIEW_DATA_UPDATE *v50; // [rsp+40h] [rbp-C0h]
   struct IImmersiveMonitor *v51; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v52; // [rsp+50h] [rbp-B0h] BYREF
+  struct IApplicationViewTitlebarConfiguration *v52; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v53; // [rsp+58h] [rbp-A8h] BYREF
   volatile int *v54; // [rsp+60h] [rbp-A0h] BYREF
   struct APPLICATION_FRAME_CHROME_CHANGE_DATA *v55; // [rsp+68h] [rbp-98h]
@@ -147,15 +147,15 @@ __int64 __fastcall CImmersiveApp::SetViewPosition(
   {
     v44 = 0;
   }
-  v52 = (__int64)a4;
-  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v52);
+  v52 = a4;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v52);
   if ( !a4 && (a5 & 0x780) != 0 )
   {
     v14 = Microsoft::WRL::Details::Make<ApplicationViewTitlebarConfiguration,>((__int64 *)&v54);
-    v15 = *v14;
+    v15 = (struct IApplicationViewTitlebarConfiguration *)*v14;
     *v14 = 0LL;
     v53 = 0LL;
-    a4 = (struct IApplicationViewTitlebarConfiguration *)v15;
+    a4 = v15;
     v52 = v15;
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v53);
     Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease(&v54);
@@ -163,11 +163,16 @@ __int64 __fastcall CImmersiveApp::SetViewPosition(
     {
       if ( (a5 & 0x180) != 0 )
       {
-        (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v15 + 24LL))(v15, (a5 >> 7) & 1);
+        (*(void (__fastcall **)(struct IApplicationViewTitlebarConfiguration *, _QWORD))(*(_QWORD *)v15 + 24LL))(
+          v15,
+          (a5 >> 7) & 1);
       }
       if ( (_DWORD)v51 )
       {
-        (*(void (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v15 + 40LL))(v15, 1LL, (a5 >> 9) & 1);
+        (*(void (__fastcall **)(struct IApplicationViewTitlebarConfiguration *, __int64, _QWORD))(*(_QWORD *)v15 + 40LL))(
+          v15,
+          1LL,
+          (a5 >> 9) & 1);
       }
     }
   }
@@ -389,7 +394,7 @@ LABEL_58:
   }
   v13 = -2147019873;
 LABEL_105:
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v52);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v52);
 LABEL_107:
   wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v61, v13);
   CImmersiveAppTelemetry::SetViewPosition::~SetViewPosition(v61);

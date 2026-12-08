@@ -21,7 +21,7 @@ __int64 __fastcall CDelegateDropTarget::SetDropSourceEnterpriseId(
   unsigned int v7; // ebx
   int v9; // eax
   __int64 v10; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v11[4]; // [rsp+28h] [rbp-20h] BYREF
+  struct _GUID v11[2]; // [rsp+28h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   v10 = 0LL;

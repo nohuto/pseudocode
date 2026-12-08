@@ -7,7 +7,7 @@
  *     memset
  */
 
-NTSTATUS __fastcall NtfsIoPerfWriteVcbSummaryToEventLog(__int64 a1, __int64 a2, const wchar_t *a3)
+NTSTATUS __fastcall NtfsIoPerfWriteVcbSummaryToEventLog(__int64 a1, UNICODE_STRING *a2, const wchar_t *a3)
 {
   __int64 v3; // r12
   unsigned __int64 v6; // rcx
@@ -42,12 +42,12 @@ NTSTATUS __fastcall NtfsIoPerfWriteVcbSummaryToEventLog(__int64 a1, __int64 a2, 
       }
       LOWORD(v9) = (unsigned __int16)v9 >> 1;
       return McTemplateK0jhzr1tjhzr5hzr7hzr9hzr11qthzr15xzqxxxxxx_EtwWriteTransfer(
-               *(_WORD *)a2 >> 1,
+               a2->Length >> 1,
                v9,
                (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 248) + 16LL) + 48LL) >> 8) & 1,
                a1 + 7824,
-               *(_WORD *)a2 >> 1,
-               *(_QWORD *)(a2 + 8),
+               a2->Length >> 1,
+               (__int64)a2->Buffer,
                BYTE1(*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 248) + 16LL) + 48LL)) & 1,
                a1 + 7808,
                *(_WORD *)(a1 + 6664) >> 1,

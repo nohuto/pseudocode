@@ -84,7 +84,7 @@ __int64 __fastcall RaidRegisterForRuntimePowerManagement(PDEVICE_OBJECT Pdo, int
   __int64 v72; // [rsp+98h] [rbp-68h]
   int *v73; // [rsp+A0h] [rbp-60h]
   __int64 v74; // [rsp+A8h] [rbp-58h]
-  char *v75; // [rsp+B0h] [rbp-50h]
+  int *v75; // [rsp+B0h] [rbp-50h]
   __int64 v76; // [rsp+B8h] [rbp-48h]
   int *v77; // [rsp+C0h] [rbp-40h]
   __int64 v78; // [rsp+C8h] [rbp-38h]
@@ -206,11 +206,11 @@ LABEL_22:
     v40 = v39[4];
     if ( !i )
     {
-      *((_QWORD *)v22 + 4) = &StorPortAdapterIdleState;
+      *((_QWORD *)v22 + 4) = StorPortAdapterIdleState;
     }
     v41 = DFxEnabled == 0;
     *((_QWORD *)v22 + 2) = StorPortAdapterActiveCondition;
-    *((_QWORD *)v22 + 3) = &StorPortAdapterIdleCondition;
+    *((_QWORD *)v22 + 3) = StorPortAdapterIdleCondition;
     *((_QWORD *)v22 + 6) = StorPortAdapterPowerNotRequiredStep1;
     *((_QWORD *)v22 + 5) = StorPortAdapterPowerRequiredStep1;
     *((_QWORD *)v22 + 7) = StorPortAdapterPowerControl;
@@ -283,7 +283,7 @@ LABEL_37:
           v66 = *(_DWORD *)(v53 + 56);
           v73 = &v66;
           v58 = *(_BYTE *)(v50 + 104);
-          v75 = &v58;
+          v75 = (int *)&v58;
           v60 = *(_BYTE *)(v50 + 105);
           v77 = (int *)&v60;
           v59 = *(_BYTE *)(v50 + 106);
@@ -324,7 +324,7 @@ LABEL_37:
       v71 = &Handle;
       v64 = a2[2];
       v73 = &v64;
-      v75 = (char *)&v63;
+      v75 = &v63;
       v62 = a2[3];
       v77 = &v62;
       v79 = &v61;

@@ -9,10 +9,10 @@
 
 volatile signed __int64 *__fastcall PsUpdateComponentPower(struct _KPROCESS *a1, int a2, unsigned __int64 a3)
 {
-  PEPROCESS v3; // r9
+  struct _KPROCESS *v3; // r9
   volatile signed __int64 *result; // rax
   __int64 v5; // rcx
-  volatile signed __int64 *v6; // r9
+  volatile signed __int64 **v6; // r9
   unsigned int v7; // r10d
   bool v8; // cc
   volatile signed __int64 *v9; // rtt
@@ -74,10 +74,10 @@ volatile signed __int64 *__fastcall PsUpdateComponentPower(struct _KPROCESS *a1,
           __fastfail(0x25u);
       }
     }
-    v6 = &result[v5];
+    v6 = (volatile signed __int64 **)&result[v5];
     if ( &result[v5] )
     {
-      result = (volatile signed __int64 *)*v6;
+      result = *v6;
       v7 = KiTimelineBitmapTime;
       v8 = KiTimelineBitmapTime <= (unsigned int)*v6;
       if ( KiTimelineBitmapTime != (unsigned int)*v6 )
@@ -116,7 +116,10 @@ LABEL_19:
             LODWORD(v10) = v7;
           }
           v9 = result;
-          result = (volatile signed __int64 *)_InterlockedCompareExchange64(v6, v10, (signed __int64)result);
+          result = (volatile signed __int64 *)_InterlockedCompareExchange64(
+                                                (volatile signed __int64 *)v6,
+                                                v10,
+                                                (signed __int64)result);
         }
         while ( v9 != result );
       }

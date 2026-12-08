@@ -14,7 +14,7 @@ __int64 __fastcall CFilePickerController::GetCallingProcessPackageFamilyName(con
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   *a2 = 0LL;
-  v2 = _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, this[25], a2);
+  v2 = _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, this[25], (HSTRING_HEADER *)a2);
   v3 = v2;
   if ( v2 >= 0 )
   {

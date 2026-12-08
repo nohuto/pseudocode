@@ -14,9 +14,9 @@
  *     RtlAcquireReadLock
  */
 
-__int64 __fastcall IpNlpInheritSessionInfo(__int64 *a1)
+__int64 __fastcall IpNlpInheritSessionInfo(_SECURITY_SUBJECT_CONTEXT *a1)
 {
-  __int64 v1; // rax
+  _QWORD *ClientToken; // rax
   __int64 v3; // rdi
   __int64 result; // rax
   char *Pool2; // rsi
@@ -38,24 +38,24 @@ __int64 __fastcall IpNlpInheritSessionInfo(__int64 *a1)
   void *v21; // rcx
   KIRQL v22; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *a1;
-  *((_BYTE *)a1 + 24) = 0;
+  ClientToken = a1->ClientToken;
+  LOBYTE(a1->ProcessAuditId) = 0;
   v22 = 0;
-  if ( (*(_BYTE *)(*(_QWORD *)(v1 + 40) + 14LL) & 1) == 0 )
+  if ( (*(_BYTE *)(ClientToken[5] + 14LL) & 1) == 0 )
   {
     return 3221225485LL;
   }
-  v3 = a1[1];
+  v3 = *(_QWORD *)&a1->ImpersonationLevel;
   if ( !v3 )
   {
-    a1[2] = 0LL;
+    a1->PrimaryToken = 0LL;
     return 0LL;
   }
   Pool2 = (char *)ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, 0x80uLL, 'ssPI');
   if ( Pool2 )
   {
     RtlAcquireReadLock((volatile signed __int32 *)(v3 + 112), &v22);
-    v7 = (_OWORD *)a1[1];
+    v7 = *(_OWORD **)&a1->ImpersonationLevel;
     *(_OWORD *)Pool2 = *v7;
     *((_OWORD *)Pool2 + 1) = v7[1];
     *((_OWORD *)Pool2 + 2) = v7[2];
@@ -114,7 +114,7 @@ LABEL_21:
         return 3221225626LL;
       }
       memmove(v17, *(const void **)(v3 + 56), *((unsigned __int16 *)Pool2 + 26));
-      *((_BYTE *)a1 + 24) = 1;
+      LOBYTE(a1->ProcessAuditId) = 1;
     }
     if ( !*((_QWORD *)Pool2 + 9) )
     {
@@ -125,7 +125,7 @@ LABEL_21:
     if ( v19 )
     {
       memmove(v19, *(const void **)(v3 + 72), *((unsigned __int16 *)Pool2 + 33));
-      *((_BYTE *)a1 + 24) = 1;
+      LOBYTE(a1->ProcessAuditId) = 1;
 LABEL_9:
       v8 = *((_QWORD *)Pool2 + 1);
       if ( v8 && _InterlockedIncrement64((volatile signed __int64 *)(v8 + 152)) <= 1 )
@@ -159,7 +159,7 @@ LABEL_9:
       _InterlockedDecrement((volatile signed __int32 *)(v3 + 120));
       KeLowerIrql(v12);
       result = 0LL;
-      a1[2] = (__int64)Pool2;
+      a1->PrimaryToken = Pool2;
       return result;
     }
     if ( unk_140236823 < 0 )

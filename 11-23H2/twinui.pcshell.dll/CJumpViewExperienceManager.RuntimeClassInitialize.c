@@ -248,7 +248,7 @@ LABEL_35:
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v33);
     return (unsigned int)v6;
   }
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 46, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 46, (__int64)a2);
   v34 = 0LL;
   winrt::impl::resume_apartment_context::resume_apartment_context((winrt::impl::resume_apartment_context *)&v34);
   v18 = (_QWORD *)((char *)this + 896);

@@ -27,7 +27,7 @@ __int64 __fastcall NtUserFunctionalizeDisplayConfig(
   __int64 *v9; // rdi
   __int64 v10; // rcx
   __int64 v11; // rdx
-  __int64 v12; // rcx
+  unsigned int *v12; // rcx
   __int64 v13; // r8
   int v14; // ebx
   _DWORD *v15; // rdx
@@ -50,11 +50,11 @@ __int64 __fastcall NtUserFunctionalizeDisplayConfig(
   unsigned int v33; // [rsp+34h] [rbp-B4h]
   __int64 *v34; // [rsp+38h] [rbp-B0h]
   _DWORD v35[2]; // [rsp+40h] [rbp-A8h] BYREF
-  __int64 *v36; // [rsp+48h] [rbp-A0h]
+  volatile void *v36; // [rsp+48h] [rbp-A0h]
   int v37; // [rsp+50h] [rbp-98h]
   int v38; // [rsp+54h] [rbp-94h]
   __int64 *v39; // [rsp+68h] [rbp-80h]
-  __int128 v40; // [rsp+70h] [rbp-78h] BYREF
+  struct _GUID v40; // [rsp+70h] [rbp-78h] BYREF
   __int64 v41; // [rsp+80h] [rbp-68h]
   int v42; // [rsp+88h] [rbp-60h]
   __int64 v43[10]; // [rsp+98h] [rbp-50h] BYREF
@@ -126,7 +126,7 @@ LABEL_46:
     ExRaiseStatus(STATUS_INVALID_PARAMETER);
   }
   v21 = (__int64 *)a3;
-  v36 = (__int64 *)a3;
+  v36 = a3;
   v22 = v9;
   v39 = v9;
   v23 = 0;
@@ -179,7 +179,7 @@ LABEL_46:
     {
       v9 = v34;
     }
-    v40 = *(_OWORD *)a4;
+    v40 = *(struct _GUID *)a4;
     v41 = *(_QWORD *)(a4 + 16);
     v42 = *(_DWORD *)(a4 + 24);
   }
@@ -201,7 +201,7 @@ LABEL_46:
     v14 = -1073741789;
   }
   RtlCopyVolatileMemory(a3, v9, 216LL * v32);
-  v12 = (__int64)a2;
+  v12 = a2;
   *a2 = v32;
   *Address = v35[0];
   if ( v14 < 0 )
@@ -214,6 +214,6 @@ LABEL_50:
     GreDeleteFastMutex((char *)v9);
     v34 = 0LL;
   }
-  UserSessionSwitchLeaveCritWithNonPaged(v12, v11, v13);
+  UserSessionSwitchLeaveCritWithNonPaged((__int64)v12, v11, v13);
   return (unsigned int)v14;
 }

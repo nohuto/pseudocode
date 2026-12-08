@@ -23,9 +23,9 @@
 __int64 __fastcall ReleaseCacheDC(__int64 a1, int a2)
 {
   __int64 *v4; // rbx
-  _ERESOURCE *v5; // rdi
+  __int64 v5; // rcx
   _ERESOURCE *v6; // rdi
-  __int64 v7; // rcx
+  _ERESOURCE *v7; // rdi
   char *v8; // r14
   __int64 *v9; // rbx
   __int64 v10; // rdx
@@ -41,27 +41,31 @@ __int64 __fastcall ReleaseCacheDC(__int64 a1, int a2)
   int v20; // eax
   __int64 *v21; // rbx
   _ERESOURCE *v22; // rcx
-  _ERESOURCE *v23; // rcx
+  __int64 v23; // rcx
   _ERESOURCE *v24; // rcx
+  __int64 v25; // rcx
+  _ERESOURCE *v26; // rcx
+  __int64 v27; // rcx
 
-  v4 = *(__int64 **)(SGDGetSessionState(a1) + 24);
-  if ( v4[10] )
-  {
-    ExEnterPriorityRegionAndAcquireResourceShared();
-  }
-  EtwTraceGreLockAcquireSemaphoreShared((__int64)L"GreBaseGlobals.hsemDynamicModeChange", v4[10]);
-  v5 = (_ERESOURCE *)v4[15];
+  v4 = *(__int64 **)(SGDGetSessionState() + 24);
+  v5 = v4[10];
   if ( v5 )
   {
-    PsEnterPriorityRegion();
-    ExEnterCriticalRegionAndAcquireResourceExclusive(v5);
+    ExEnterPriorityRegionAndAcquireResourceShared(v5);
   }
-  EtwTraceGreLockAcquireSemaphoreExclusive((__int64)L"GreBaseGlobals.hsemGreLock", v4[15], 2);
-  v6 = (_ERESOURCE *)v4[11];
+  EtwTraceGreLockAcquireSemaphoreShared((__int64)L"GreBaseGlobals.hsemDynamicModeChange", v4[10]);
+  v6 = (_ERESOURCE *)v4[15];
   if ( v6 )
   {
     PsEnterPriorityRegion();
     ExEnterCriticalRegionAndAcquireResourceExclusive(v6);
+  }
+  EtwTraceGreLockAcquireSemaphoreExclusive((__int64)L"GreBaseGlobals.hsemGreLock", v4[15], 2);
+  v7 = (_ERESOURCE *)v4[11];
+  if ( v7 )
+  {
+    PsEnterPriorityRegion();
+    ExEnterCriticalRegionAndAcquireResourceExclusive(v7);
   }
   EtwTraceGreLockAcquireSemaphoreExclusive((__int64)L"GreBaseGlobals.hsemDCVisRgn", v4[11], 3);
   v8 = (char *)gpDispInfo + 24;
@@ -104,13 +108,12 @@ LABEL_67:
     GreUnlockVisRgn();
     return 2LL;
   }
-  if ( (v11 & 0x4000) != 0 )
+  if ( (v11 & 0x4000) != 0
+    && (*(_BYTE *)(*(_QWORD *)(v9[4] + 40) + 27LL) & 2) != 0
+    && (int)IsFlushWEFCOMPOSITEDDCEBoundsSupported() >= 0
+    && qword_1C028DAE0 )
   {
-    v7 = *(_QWORD *)(v9[4] + 40);
-    if ( (*(_BYTE *)(v7 + 27) & 2) != 0 && (int)IsFlushWEFCOMPOSITEDDCEBoundsSupported() >= 0 && qword_1C028DAE0 )
-    {
-      qword_1C028DAE0(v9);
-    }
+    qword_1C028DAE0(v9);
   }
   if ( (v9[8] & 2) != 0 )
   {
@@ -191,27 +194,27 @@ LABEL_36:
   {
     qword_1C028DAD0(v9);
   }
-  v21 = *(__int64 **)(SGDGetSessionState(v7) + 24);
+  v21 = *(__int64 **)(SGDGetSessionState() + 24);
   EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemDCVisRgn", v21[11]);
   v22 = (_ERESOURCE *)v21[11];
   if ( v22 )
   {
     ExReleaseResourceAndLeaveCriticalRegion(v22);
-    PsLeavePriorityRegion();
+    PsLeavePriorityRegion(v23);
   }
   EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemGreLock", v21[15]);
-  v23 = (_ERESOURCE *)v21[15];
-  if ( v23 )
-  {
-    ExReleaseResourceAndLeaveCriticalRegion(v23);
-    PsLeavePriorityRegion();
-  }
-  EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemDynamicModeChange", v21[10]);
-  v24 = (_ERESOURCE *)v21[10];
+  v24 = (_ERESOURCE *)v21[15];
   if ( v24 )
   {
     ExReleaseResourceAndLeaveCriticalRegion(v24);
-    PsLeavePriorityRegion();
+    PsLeavePriorityRegion(v25);
+  }
+  EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemDynamicModeChange", v21[10]);
+  v26 = (_ERESOURCE *)v21[10];
+  if ( v26 )
+  {
+    ExReleaseResourceAndLeaveCriticalRegion(v26);
+    PsLeavePriorityRegion(v27);
   }
   return 0LL;
 }

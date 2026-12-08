@@ -80,7 +80,7 @@ LABEL_6:
       return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                              retaddr,
                              (void *)0xB3,
-                             (unsigned int)"avcore\\audiocore\\server\\audiodg\\exe\\rtthreadmanager.cpp",
+                             (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\rtthreadmanager.cpp",
                              v8);
     }
   }

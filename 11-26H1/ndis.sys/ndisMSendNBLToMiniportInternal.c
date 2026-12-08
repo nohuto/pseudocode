@@ -79,7 +79,7 @@ void __fastcall ndisMSendNBLToMiniportInternal(
       }
       while ( Alignment );
     }
-    if ( ndisSetBusyAsync((__int64)a1, v19, 0x34u, (__int64)v9, v8) )
+    if ( ndisSetBusyAsync(a1, v19, 0x34u, (__int64)v9, v8) )
     {
 LABEL_6:
       if ( *(_DWORD *)ndisNblTrackerMode )
@@ -93,7 +93,7 @@ LABEL_6:
         {
           if ( (*((_DWORD *)CompContext + 14) & 1) != 0 )
           {
-            PktMonClientNblLogNdis((__int64)&a1->PktMonEdge, (__int64)v9, a3, 2);
+            PktMonClientNblLogNdis((__int64)&a1->PktMonEdge, v9, a3, 2);
           }
         }
       }

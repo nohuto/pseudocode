@@ -34,68 +34,66 @@ __int64 __fastcall hbmCreateClone(struct SURFACE *a1, int a2, int a3)
   __int64 v20; // r15
   __int64 v21; // rdx
   __int64 v22; // rcx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  unsigned int (__fastcall *v25)(unsigned __int64, unsigned __int64, _QWORD, __int64, __int64 *, __int64 *); // r10
-  int v27; // eax
+  unsigned int (__fastcall *v23)(unsigned __int64, unsigned __int64, _QWORD, __int64, __int64 *, __int64 *); // r10
+  int v25; // eax
+  __int64 v26; // rdx
+  __int64 v27; // r8
   __int64 v28; // rdx
   __int64 v29; // r8
-  __int64 v30; // rdx
-  __int64 v31; // r8
-  struct _BASEOBJECT *v32; // [rsp+60h] [rbp-39h] BYREF
-  char v33; // [rsp+68h] [rbp-31h]
-  int v34; // [rsp+6Ch] [rbp-2Dh]
-  _ERESOURCE *v35; // [rsp+70h] [rbp-29h] BYREF
-  int v36; // [rsp+78h] [rbp-21h] BYREF
-  int v37; // [rsp+7Ch] [rbp-1Dh]
-  int v38; // [rsp+80h] [rbp-19h]
-  int v39; // [rsp+84h] [rbp-15h]
-  __int64 v40; // [rsp+88h] [rbp-11h]
-  int v41; // [rsp+90h] [rbp-9h]
-  int v42; // [rsp+94h] [rbp-5h]
-  __int64 v43; // [rsp+98h] [rbp-1h] BYREF
-  __int64 v44; // [rsp+A0h] [rbp+7h] BYREF
-  __int64 v45; // [rsp+A8h] [rbp+Fh] BYREF
-  int v46; // [rsp+B0h] [rbp+17h]
-  int v47; // [rsp+B4h] [rbp+1Bh]
+  struct _BASEOBJECT *v30; // [rsp+60h] [rbp-39h] BYREF
+  char v31; // [rsp+68h] [rbp-31h]
+  int v32; // [rsp+6Ch] [rbp-2Dh]
+  _ERESOURCE *v33; // [rsp+70h] [rbp-29h] BYREF
+  int v34; // [rsp+78h] [rbp-21h] BYREF
+  int v35; // [rsp+7Ch] [rbp-1Dh]
+  int v36; // [rsp+80h] [rbp-19h]
+  int v37; // [rsp+84h] [rbp-15h]
+  __int64 v38; // [rsp+88h] [rbp-11h]
+  int v39; // [rsp+90h] [rbp-9h]
+  int v40; // [rsp+94h] [rbp-5h]
+  __int64 v41; // [rsp+98h] [rbp-1h] BYREF
+  __int64 v42; // [rsp+A0h] [rbp+7h] BYREF
+  __int64 v43; // [rsp+A8h] [rbp+Fh] BYREF
+  int v44; // [rsp+B0h] [rbp+17h]
+  int v45; // [rsp+B4h] [rbp+1Bh]
 
   v3 = *((_DWORD *)a1 + 24);
-  v39 = 0;
-  v42 = 0;
-  v36 = v3;
+  v37 = 0;
+  v40 = 0;
+  v34 = v3;
   if ( a2 && a3 )
   {
     if ( *((_DWORD *)a1 + 14) < a2 )
     {
       a2 = *((_DWORD *)a1 + 14);
     }
-    v27 = *((_DWORD *)a1 + 15);
-    v37 = a2;
-    if ( v27 < a3 )
+    v25 = *((_DWORD *)a1 + 15);
+    v35 = a2;
+    if ( v25 < a3 )
     {
-      a3 = v27;
+      a3 = v25;
     }
-    v38 = a3;
+    v36 = a3;
   }
   else
   {
-    v37 = *((_DWORD *)a1 + 14);
-    v38 = *((_DWORD *)a1 + 15);
+    v35 = *((_DWORD *)a1 + 14);
+    v36 = *((_DWORD *)a1 + 15);
   }
   v5 = (__int64 *)*((_QWORD *)a1 + 16);
-  v40 = 0LL;
+  v38 = 0LL;
   if ( v5 )
   {
-    v40 = *v5;
+    v38 = *v5;
   }
   v6 = 0LL;
-  v41 = 1;
-  v32 = 0LL;
-  v33 = 0;
-  v34 = 0;
+  v39 = 1;
+  v30 = 0LL;
+  v31 = 0;
+  v32 = 0;
   if ( (unsigned int)SURFMEM::bCreateDIB(
-                       (SURFMEM *)&v32,
-                       (struct _DEVBITMAPINFO *)&v36,
+                       (SURFMEM *)&v30,
+                       (struct _DEVBITMAPINFO *)&v34,
                        0LL,
                        0LL,
                        0,
@@ -108,35 +106,35 @@ __int64 __fastcall hbmCreateClone(struct SURFACE *a1, int a2, int a3)
   {
     v11 = (*((_DWORD *)a1 + 28) & 0x4000) == 0;
     v12 = 0LL;
-    v46 = v37;
-    v47 = v38;
+    v44 = v35;
+    v45 = v36;
+    v41 = 0LL;
     v43 = 0LL;
-    v45 = 0LL;
-    v35 = 0LL;
+    v33 = 0LL;
     if ( !v11 )
     {
-      v44 = *((_QWORD *)a1 + 6);
-      v12 = v44;
-      NEEDGRELOCK::vLock((NEEDGRELOCK *)&v35, (struct PDEVOBJ *)&v44, v9, v10);
-      GreAcquireSemaphore<8,PDEVOBJ>(v12, v28, v29);
+      v42 = *((_QWORD *)a1 + 6);
+      v12 = v42;
+      NEEDGRELOCK::vLock((NEEDGRELOCK *)&v33, (struct PDEVOBJ *)&v42, v9, v10);
+      GreAcquireSemaphore<8,PDEVOBJ>(v12, v26, v27);
     }
-    v13 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v8, v7, v9, v10) + 24) + 624LL);
+    v13 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v8, v7) + 24) + 624LL);
     if ( !v13
       || v13() < 0
       || (SessionState = W32GetSessionState(v16, v14, v15, v17),
-          v19 = v32,
+          v19 = v30,
           v20 = *(_QWORD *)(SessionState + 88),
-          (v25 = *(unsigned int (__fastcall **)(unsigned __int64, unsigned __int64, _QWORD, __int64, __int64 *, __int64 *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v22, v21, v23, v24) + 24) + 632LL)) != 0LL)
-      && v25(
+          (v23 = *(unsigned int (__fastcall **)(unsigned __int64, unsigned __int64, _QWORD, __int64, __int64 *, __int64 *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v22, v21) + 24) + 632LL)) != 0LL)
+      && v23(
            ((unsigned __int64)v19 + 24) & -(__int64)(v19 != 0LL),
            ((unsigned __int64)a1 + 24) & -(__int64)(a1 != 0LL),
            0LL,
            v20 + 4552,
-           &v45,
-           &v43) )
+           &v43,
+           &v41) )
     {
-      v33 |= 1u;
-      v6 = *((_QWORD *)v32 + 4);
+      v31 |= 1u;
+      v6 = *((_QWORD *)v30 + 4);
     }
     if ( v12 )
     {
@@ -144,10 +142,10 @@ __int64 __fastcall hbmCreateClone(struct SURFACE *a1, int a2, int a3)
         (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
         *(_QWORD *)(v12 + 48),
         v15);
-      NEEDGRELOCK::vUnlock(&v35, v30, v31);
+      NEEDGRELOCK::vUnlock(&v33, v28, v29);
     }
-    NEEDGRELOCK::vUnlock(&v35, v14, v15);
+    NEEDGRELOCK::vUnlock(&v33, v14, v15);
   }
-  SURFMEM::~SURFMEM(&v32, v7, v9, v10);
+  SURFMEM::~SURFMEM(&v30, v7, v9, v10);
   return v6;
 }

@@ -21,20 +21,20 @@ __int64 Windows::Foundation::Collections::Internal::SimpleVectorIterator<Windows
   _QWORD v9[6]; // [rsp+40h] [rbp-30h] BYREF
   unsigned int v10; // [rsp+88h] [rbp+18h] BYREF
   __int64 v11; // [rsp+90h] [rbp+20h] BYREF
-  va_list va; // [rsp+90h] [rbp+20h]
-  _DWORD *v13; // [rsp+98h] [rbp+28h] BYREF
-  va_list va1; // [rsp+98h] [rbp+28h]
+  _DWORD *v12; // [rsp+98h] [rbp+28h] BYREF
   va_list va2; // [rsp+A0h] [rbp+30h] BYREF
+  va_list va; // [rsp+90h] [rbp+20h]
+  va_list va1; // [rsp+98h] [rbp+28h]
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
   v11 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v13 = va_arg(va2, _DWORD *);
+  v12 = va_arg(va2, _DWORD *);
   v10 = a2;
   v2 = 0;
-  for ( *v13 = 0; v2 < v10; *(_QWORD *)(v4 + 48) = 0LL )
+  for ( *v12 = 0; v2 < v10; *(_QWORD *)(v4 + 48) = 0LL )
   {
     v3 = 56LL * v2++;
     v4 = v11 + v3;

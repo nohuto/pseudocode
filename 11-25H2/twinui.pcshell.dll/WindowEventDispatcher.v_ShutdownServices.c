@@ -23,10 +23,9 @@ __int64 __fastcall WindowEventDispatcher::v_ShutdownServices(WindowEventDispatch
   const char *v6; // r9
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
-  RTL_SRWLOCK *v10; // [rsp+40h] [rbp+18h] BYREF
+  HSTRING_HEADER v9; // [rsp+30h] [rbp+8h] BYREF
 
-  wil::AcquireSRWLockExclusive(&v10, (RTL_SRWLOCK *)this + 43);
+  wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v9.Reserved.Reserved2[16], (RTL_SRWLOCK *)this + 43);
   std::vector<wil::com_ptr_t<IDCompThumbnail,wil::err_returncode_policy>>::clear((__int64 **)this + 30);
   v4 = (__int64 **)*((_QWORD *)this + 47);
   try
@@ -45,8 +44,8 @@ __int64 __fastcall WindowEventDispatcher::v_ShutdownServices(WindowEventDispatch
       std::list<wil::com_ptr_t<CRefCountedObject<WindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>>::_Emplace<wil::com_ptr_t<CRefCountedObject<WindowEventDispatcher::PendingActivationData>,wil::err_exception_policy> const &>(
         (__int64)this + 392,
         *((_QWORD *)this + 49),
-        &v9);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v9);
+        (__int64 *)&v9);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v9);
     }
     std::_List_node<wil::com_ptr_t<CRefCountedObject<WindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>::_Free_non_head<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<WindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>(
       v3,
@@ -54,7 +53,7 @@ __int64 __fastcall WindowEventDispatcher::v_ShutdownServices(WindowEventDispatch
     **((_QWORD **)this + 47) = *((_QWORD *)this + 47);
     *(_QWORD *)(*((_QWORD *)this + 47) + 8LL) = *((_QWORD *)this + 47);
     *((_QWORD *)this + 48) = 0LL;
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v10);
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)&v9.Reserved.Reserved2[16]);
     WindowEventDispatcher::FlushRemovedPendingActivations((RTL_SRWLOCK *)this - 16);
     wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 25);
     result = 0LL;

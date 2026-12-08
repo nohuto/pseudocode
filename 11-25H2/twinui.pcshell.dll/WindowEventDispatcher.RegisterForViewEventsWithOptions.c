@@ -46,22 +46,22 @@ __int64 WindowEventDispatcher::RegisterForViewEventsWithOptions(__int64 a1, IUnk
   std::_Ref_count_base *v27; // [rsp+50h] [rbp-38h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
   HSTRING string; // [rsp+A0h] [rbp+18h] BYREF
-  va_list stringa; // [rsp+A0h] [rbp+18h]
-  HSTRING v31; // [rsp+A8h] [rbp+20h] BYREF
-  va_list va1; // [rsp+A8h] [rbp+20h]
-  __int64 v33; // [rsp+B0h] [rbp+28h]
-  _QWORD *v34; // [rsp+B8h] [rbp+30h]
+  HSTRING v30; // [rsp+A8h] [rbp+20h] BYREF
+  __int64 v31; // [rsp+B0h] [rbp+28h]
+  _QWORD *v32; // [rsp+B8h] [rbp+30h]
   va_list va2; // [rsp+C0h] [rbp+38h] BYREF
+  va_list stringa; // [rsp+A0h] [rbp+18h]
+  va_list va1; // [rsp+A8h] [rbp+20h]
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(stringa, a2);
   string = va_arg(va1, HSTRING);
   va_copy(va2, va1);
-  v31 = va_arg(va2, HSTRING);
-  v33 = va_arg(va2, _QWORD);
-  v34 = va_arg(va2, _QWORD *);
-  v2 = v31;
+  v30 = va_arg(va2, HSTRING);
+  v31 = va_arg(va2, _QWORD);
+  v32 = va_arg(va2, _QWORD *);
+  v2 = v30;
   try
   {
     std::make_shared<ViewEventRegistration,>(&v26);
@@ -93,7 +93,7 @@ __int64 WindowEventDispatcher::RegisterForViewEventsWithOptions(__int64 a1, IUnk
         (const char *)(unsigned int)v7,
         bIgnoreCase);
     }
-    *((_DWORD *)v26 + 4) = v33;
+    *((_DWORD *)v26 + 4) = v31;
     v8 = v26;
     v9 = 0LL;
     ppAgileReference = 0LL;
@@ -163,7 +163,7 @@ __int64 WindowEventDispatcher::RegisterForViewEventsWithOptions(__int64 a1, IUnk
       std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>(v18, &v26);
       *(_QWORD *)(a1 + 408) += 16LL;
     }
-    *v34 = *((_QWORD *)v26 + 4);
+    *v32 = *((_QWORD *)v26 + 4);
     v24 = WindowsGetStringRawBuffer(v2, 0LL);
     ppAgileReference = (IAgileReference *)WindowsGetStringRawBuffer(string, 0LL);
     ViewManagerInteropTraceLogging::WindowEventDispatcher_RegisterForViewEventsWithOptions<unsigned short const *,unsigned short const *>(

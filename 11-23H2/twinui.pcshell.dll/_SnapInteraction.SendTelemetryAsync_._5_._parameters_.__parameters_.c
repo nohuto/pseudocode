@@ -13,7 +13,7 @@ __int64 __fastcall SnapInteraction::SendTelemetryAsync_::_5_::_parameters_::__pa
 
   if ( *a1 )
   {
-    return winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+    return winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
   }
   return result;
 }

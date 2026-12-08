@@ -18,9 +18,13 @@
  *     PspTerminateThreadByPointer
  */
 
-__int64 __fastcall PspTerminateAllThreads(ULONG_PTR BugCheckParameter1, ULONG_PTR a2, NTSTATUS a3, unsigned int a4)
+__int64 __fastcall PspTerminateAllThreads(
+        ULONG_PTR BugCheckParameter1,
+        struct _KTHREAD *a2,
+        NTSTATUS a3,
+        unsigned int a4)
 {
-  __int64 v8; // r13
+  _KPROCESS *Process; // r13
   ULONG_PTR PreviousProcessThread; // rbp
   unsigned int v10; // ebx
   unsigned int v11; // esi
@@ -37,12 +41,12 @@ __int64 __fastcall PspTerminateAllThreads(ULONG_PTR BugCheckParameter1, ULONG_PT
     ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo(BugCheckParameter1);
     PspCatchCriticalBreak(
       (__int64)"Terminating critical process 0x%p (%s)\n",
-      BugCheckParameter1,
+      (struct _KTHREAD *)BugCheckParameter1,
       BugCheckParameter1 + 1448,
       ProcessServerSilo,
       a3);
   }
-  v8 = *(_QWORD *)(a2 + 184);
+  Process = a2->ApcState.Process;
   PreviousProcessThread = PspGetPreviousProcessThread(BugCheckParameter1, 0LL);
   v10 = a4 & 4 | (2 * (a4 & 1)) | (a4 >> 1) & 1;
   v11 = 290;
@@ -62,7 +66,7 @@ __int64 __fastcall PspTerminateAllThreads(ULONG_PTR BugCheckParameter1, ULONG_PT
       v12 = 0;
       do
       {
-        if ( PreviousProcessThread != a2 )
+        if ( (struct _KTHREAD *)PreviousProcessThread != a2 )
         {
           if ( (v10 & 4) != 0 )
           {
@@ -88,7 +92,7 @@ __int64 __fastcall PspTerminateAllThreads(ULONG_PTR BugCheckParameter1, ULONG_PT
         PreviousProcessThread = PspGetPreviousProcessThread(BugCheckParameter1, (_QWORD *)PreviousProcessThread);
       }
       while ( PreviousProcessThread );
-      if ( v12 && BugCheckParameter1 == v8 )
+      if ( v12 && (_KPROCESS *)BugCheckParameter1 == Process )
       {
         KeFlushProcessWriteBuffers(0);
       }
@@ -111,16 +115,16 @@ __int64 __fastcall PspTerminateAllThreads(ULONG_PTR BugCheckParameter1, ULONG_PT
       v16 = 1700033360;
     }
     ObfDereferenceObjectWithTag(v15, v16);
-    if ( (v10 & 2) != 0 && *(_QWORD *)(a2 + 544) == BugCheckParameter1 )
+    if ( (v10 & 2) != 0 && a2->Process == (_KPROCESS *)BugCheckParameter1 )
     {
-      PspTerminateThreadByPointer(a2, a3, 0);
+      PspTerminateThreadByPointer((ULONG_PTR)a2, a3, 0);
     }
   }
-  if ( BugCheckParameter1 != v8 && a3 == 1073807364 )
+  if ( (_KPROCESS *)BugCheckParameter1 != Process && a3 == 1073807364 )
   {
     DbgkClearProcessDebugObject(BugCheckParameter1, 0LL);
   }
-  if ( (v11 == 290 || *(_QWORD *)(BugCheckParameter1 + 1400) && BugCheckParameter1 != v8)
+  if ( (v11 == 290 || *(_QWORD *)(BugCheckParameter1 + 1400) && (_KPROCESS *)BugCheckParameter1 != Process)
     && !PspRundownSingleProcess(BugCheckParameter1, 0)
     && v11 == 290 )
   {

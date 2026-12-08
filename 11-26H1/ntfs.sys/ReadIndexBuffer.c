@@ -97,7 +97,7 @@ char __fastcall ReadIndexBuffer(__int64 a1, __int64 a2, __int64 a3, __int64 a4, 
     {
       v47 = &unk_1400641C0;
     }
-    NtfsCreateInternalAttributeStream(a1, (__int64)v47, 0LL);
+    NtfsCreateInternalAttributeStream(a1, (_CC_FILE_SIZES *)a2, 1, 0, (__int64)v47, 0LL);
     v10 = a1;
   }
   if ( (v8 & 1) != 0 )

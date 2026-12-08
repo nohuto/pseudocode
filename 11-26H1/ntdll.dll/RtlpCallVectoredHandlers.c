@@ -14,7 +14,7 @@
  *     RtlReleaseSRWLockExclusive
  */
 
-__int64 __fastcall RtlpCallVectoredHandlers(__int64 a1, __int128 *a2, unsigned int a3)
+__int64 __fastcall RtlpCallVectoredHandlers(PEXCEPTION_RECORD a1, __int128 *a2, unsigned int a3)
 {
   unsigned int v3; // ebp
   struct _PEB *v4; // rdi
@@ -128,16 +128,16 @@ __int64 __fastcall RtlpCallVectoredHandlers(__int64 a1, __int128 *a2, unsigned i
           *(_DWORD *)(v15 + 1396) = -1;
           v23 = a2;
           v24 = 9LL;
-          *(_OWORD *)v15 = *(_OWORD *)a1;
-          *(_OWORD *)(v15 + 16) = *(_OWORD *)(a1 + 16);
-          *(_OWORD *)(v15 + 32) = *(_OWORD *)(a1 + 32);
-          *(_OWORD *)(v15 + 48) = *(_OWORD *)(a1 + 48);
-          *(_OWORD *)(v15 + 64) = *(_OWORD *)(a1 + 64);
-          *(_OWORD *)(v15 + 80) = *(_OWORD *)(a1 + 80);
-          *(_OWORD *)(v15 + 96) = *(_OWORD *)(a1 + 96);
-          *(_OWORD *)(v15 + 112) = *(_OWORD *)(a1 + 112);
-          *(_OWORD *)(v15 + 128) = *(_OWORD *)(a1 + 128);
-          *(_QWORD *)(v15 + 144) = *(_QWORD *)(a1 + 144);
+          *(_OWORD *)v15 = *(_OWORD *)&a1->ExceptionCode;
+          *(_OWORD *)(v15 + 16) = *(_OWORD *)&a1->ExceptionAddress;
+          *(_OWORD *)(v15 + 32) = *(_OWORD *)a1->ExceptionInformation;
+          *(_OWORD *)(v15 + 48) = *(_OWORD *)&a1->ExceptionInformation[2];
+          *(_OWORD *)(v15 + 64) = *(_OWORD *)&a1->ExceptionInformation[4];
+          *(_OWORD *)(v15 + 80) = *(_OWORD *)&a1->ExceptionInformation[6];
+          *(_OWORD *)(v15 + 96) = *(_OWORD *)&a1->ExceptionInformation[8];
+          *(_OWORD *)(v15 + 112) = *(_OWORD *)&a1->ExceptionInformation[10];
+          *(_OWORD *)(v15 + 128) = *(_OWORD *)&a1->ExceptionInformation[12];
+          *(_QWORD *)(v15 + 144) = a1->ExceptionInformation[14];
           do
           {
             v22 += 8;

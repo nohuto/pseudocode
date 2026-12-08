@@ -62,7 +62,7 @@ __int64 __fastcall CActionCenterExperienceManager::OnViewCreated(
       v9 = (__int64 *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
                         (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v14,
                         &v15);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 84, v9);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 84, v9);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
       v14 = *((_DWORD *)this + 167);
       *(_QWORD *)v12 = &v14;

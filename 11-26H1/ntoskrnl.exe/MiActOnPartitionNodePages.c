@@ -279,7 +279,7 @@ LABEL_51:
                 return result;
               }
             }
-            RtlClearBitsEx((__int64)(a1 + 4), v11, (unsigned __int64)v10);
+            RtlClearBitsEx((_RTL_BITMAP_EX *)a1 + 2, v11, (unsigned __int64)v10);
             a1[3] &= ~0x8000000000000000uLL;
           }
           goto LABEL_76;

@@ -17,31 +17,30 @@
 
 __int64 __fastcall PciEarlyRestoreBus(__int64 a1, unsigned int a2, char a3)
 {
-  __int64 v6; // r8
-  __int64 v7; // rdi
-  char v8; // si
-  _QWORD *v9; // rdi
+  __int64 v6; // rdi
+  char v7; // si
+  _QWORD *v8; // rdi
   __int64 result; // rax
-  unsigned int v11; // r8d
+  unsigned int v10; // r8d
   __int64 i; // rbx
-  unsigned __int8 v13[8]; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v14; // [rsp+28h] [rbp-D8h] BYREF
-  _CM_PARTIAL_RESOURCE_DESCRIPTOR v15[13]; // [rsp+30h] [rbp-D0h] BYREF
+  unsigned __int8 v12[8]; // [rsp+20h] [rbp-E0h] BYREF
+  __int64 v13; // [rsp+28h] [rbp-D8h] BYREF
+  _CM_PARTIAL_RESOURCE_DESCRIPTOR v14[13]; // [rsp+30h] [rbp-D0h] BYREF
 
-  *(_WORD *)v13 = 0;
-  v14 = 0LL;
-  memset(v15, 0, sizeof(v15));
-  v7 = *(_QWORD *)(a1 + 144);
-  v8 = 0;
-  if ( v7 )
+  *(_WORD *)v12 = 0;
+  v13 = 0LL;
+  memset(v14, 0, sizeof(v14));
+  v6 = *(_QWORD *)(a1 + 144);
+  v7 = 0;
+  if ( v6 )
   {
-    v9 = *(_QWORD **)(v7 + 152);
-    if ( v9 )
+    v8 = *(_QWORD **)(v6 + 152);
+    if ( v8 )
     {
-      while ( v9[39] != *(_QWORD *)(a1 + 128) )
+      while ( v8[39] != *(_QWORD *)(a1 + 128) )
       {
-        v9 = (_QWORD *)v9[18];
-        if ( !v9 )
+        v8 = (_QWORD *)v8[18];
+        if ( !v8 )
         {
           return 3221225473LL;
         }
@@ -50,41 +49,40 @@ __int64 __fastcall PciEarlyRestoreBus(__int64 a1, unsigned int a2, char a3)
         || (a2 & 2) != 0 && *(_DWORD *)(a1 + 16)
         || (a2 & 4) != 0 && *(_DWORD *)(a1 + 20) )
       {
-        v8 = 1;
+        v7 = 1;
       }
       else if ( !a3 && (a2 & 4) != 0 )
       {
         return 0LL;
       }
       if ( *(_BYTE *)(a1 + 55)
-        && (PciReadDeviceConfig(a1, (unsigned __int8 *)&v14, *(unsigned __int8 *)(a1 + 55), 8u),
-            (v14 & 0x300000000LL) != 0) )
+        && (PciReadDeviceConfig(a1, (unsigned __int8 *)&v13, *(unsigned __int8 *)(a1 + 55), 8u),
+            (v13 & 0x300000000LL) != 0) )
       {
-        if ( v8 )
+        if ( v7 )
         {
-          v11 = *(unsigned __int8 *)(a1 + 55) + 4;
-          WORD2(v14) &= 0xFFFCu;
-          PciWriteDeviceConfig(a1, (unsigned __int8 *)&v14 + 4, v11, 2u);
+          v10 = *(unsigned __int8 *)(a1 + 55) + 4;
+          WORD2(v13) &= 0xFFFCu;
+          PciWriteDeviceConfig(a1, (unsigned __int8 *)&v13 + 4, v10, 2u);
           KeStallExecutionProcessor(0x2710u);
           goto LABEL_26;
         }
       }
-      else if ( v8 || (PciReadDeviceConfig(a1, v13, 4u, 2u), (v13[0] & 3) != 0) )
+      else if ( v7 || (PciReadDeviceConfig(a1, v12, 4u, 2u), (v12[0] & 3) != 0) )
       {
         if ( !a3
-          && (!v8
+          && (!v7
            || (*(int (__fastcall **)(__int64, _CM_PARTIAL_RESOURCE_DESCRIPTOR *))(*(_QWORD *)(a1 + 1752) + 8LL))(
                 a1,
-                v15) < 0
-           || PciIsSameResource(*(_BYTE *)(a1 + 52), v15, (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(a1 + 240))) )
+                v14) < 0
+           || PciIsSameResource(*(_BYTE *)(a1 + 52), v14, (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(a1 + 240))) )
         {
 LABEL_27:
-          for ( i = v9[23]; i; i = *(_QWORD *)(i + 152) )
+          for ( i = v8[23]; i; i = *(_QWORD *)(i + 152) )
           {
-            LOBYTE(v6) = a3;
             if ( *(_BYTE *)(i + 52) )
             {
-              result = PciEarlyRestoreBus(i, a2, v6);
+              result = PciEarlyRestoreBus(i, a2, a3);
             }
             else
             {

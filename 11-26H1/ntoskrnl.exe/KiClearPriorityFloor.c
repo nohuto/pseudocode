@@ -145,7 +145,7 @@ LABEL_27:
       v10 = *(char *)(BugCheckParameter1 + 195);
       if ( v13 < v10 )
       {
-        LOBYTE(v10) = KiSetPriorityThread(BugCheckParameter1, a2, v13);
+        LOBYTE(v10) = KiSetPriorityThread((struct _KTHREAD *)BugCheckParameter1, a2, v13);
       }
     }
   }

@@ -23,7 +23,7 @@ __int64 __fastcall AsyncLogoff(PVOID Context)
 {
   unsigned int v1; // edi
   DWORD LastError; // ebx
-  CUser *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   unsigned __int16 v4; // dx
   int v5; // r9d
   int v6; // eax
@@ -45,9 +45,9 @@ __int64 __fastcall AsyncLogoff(PVOID Context)
       }
       LastError = GetLastError();
       v3 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x2000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x2000) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         return LastError;
       }
@@ -64,23 +64,23 @@ __int64 __fastcall AsyncLogoff(PVOID Context)
       }
       LastError = RtlNtStatusToDosError(v6);
       v3 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x2000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x2000) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         return LastError;
       }
       v4 = 43;
       v5 = v7;
     }
-    WPP_SF_D(*((_QWORD *)v3 + 2), v4, (__int64)&WPP_429d14cb38573ff12c038b94f4af851a_Traceguids, v5);
+    WPP_SF_D(v3->Logger, v4, (__int64)&WPP_429d14cb38573ff12c038b94f4af851a_Traceguids, v5);
     return LastError;
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x2000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x2000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Au, (__int64)&WPP_429d14cb38573ff12c038b94f4af851a_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Au, (__int64)&WPP_429d14cb38573ff12c038b94f4af851a_Traceguids);
   }
   return 1271;
 }

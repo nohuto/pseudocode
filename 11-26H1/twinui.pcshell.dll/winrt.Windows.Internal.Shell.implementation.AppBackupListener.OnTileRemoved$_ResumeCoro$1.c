@@ -57,10 +57,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       case 4:
         winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
           (__int64 **)a1 + 17,
-          (_QWORD *)a1 + 5);
+          (struct IUnknown *)a1 + 5);
         InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                           (__int64 **)a1 + 5,
-                          (_QWORD *)a1 + 6);
+                          (struct IUnknown *)a1 + 6);
         v7 = (winrt::hstring *)winrt::impl::consume_Windows_Foundation_IStringable<winrt::WindowsUdk::UI::StartScreen::TileId>::ToString(
                                  (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))InstanceAsync,
                                  (_QWORD *)a1 + 7);
@@ -81,7 +81,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         v11 = winrt::hstring::hstring((winrt::hstring *)(a1 + 72), L"Remove");
         v12 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                 (__int64 **)a1 + 5,
-                (_QWORD *)a1 + 11);
+                (struct IUnknown *)a1 + 11);
         winrt::Windows::Internal::Shell::implementation::AppBackupListener::BackupAppLevelTileAsync(
           *((_QWORD *)v2 + 14),
           v12,

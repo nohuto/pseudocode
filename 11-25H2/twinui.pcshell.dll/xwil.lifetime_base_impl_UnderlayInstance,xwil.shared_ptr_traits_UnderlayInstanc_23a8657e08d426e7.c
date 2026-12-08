@@ -29,7 +29,7 @@ __int64 __fastcall xwil::lifetime_base_impl<UnderlayInstance,xwil::shared_ptr_tr
         }
       }
     }
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)a1, (__int64 *)a2);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)a1, (HSTRING_HEADER *)a2);
     *(_QWORD *)(a1 + 16) = *(_QWORD *)(a2 + 16);
     *(_BYTE *)(a1 + 24) = *(_BYTE *)(a2 + 24);
     *(_QWORD *)(a2 + 16) = 0LL;

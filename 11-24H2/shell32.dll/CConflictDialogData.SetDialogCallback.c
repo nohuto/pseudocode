@@ -11,29 +11,25 @@
 
 __int64 __fastcall CConflictDialogData::SetDialogCallback(CConflictDialogData *this, struct IUnknown *a2)
 {
-  _UNKNOWN **v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   unsigned int v5; // ebx
   __int64 *v6; // rcx
   __int64 v7; // rax
   int v8; // eax
 
-  v4 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v4 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x60u,
-      (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
-      (__int64)a2);
-    v4 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x60u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, (__int64)a2);
+    v4 = WPP_GLOBAL_Control;
   }
   if ( !*((_BYTE *)this + 44) )
   {
     v5 = -2147483634;
 LABEL_11:
-    if ( v4 != &WPP_GLOBAL_Control && (*((_BYTE *)v4 + 28) & 2) != 0 )
+    if ( v4 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v4->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d((__int64)v4[2], 0x61u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v5);
+      WPP_SF_d(v4->Logger, 0x61u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v5);
     }
     return v5;
   }
@@ -53,7 +49,7 @@ LABEL_11:
   v5 = v8;
   if ( v8 < 0 )
   {
-    v4 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v4 = WPP_GLOBAL_Control;
     goto LABEL_11;
   }
   return v5;

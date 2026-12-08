@@ -15,9 +15,15 @@
  *     TppRaiseInvalidParameter
  */
 
-__int64 __fastcall TppAllocAlpcCompletion(_QWORD *a1, void *a2, __int64 a3, __int64 a4, __int64 a5, char a6)
+__int64 __fastcall TppAllocAlpcCompletion(
+        _QWORD *a1,
+        void *a2,
+        __int64 a3,
+        __int64 a4,
+        PTP_CALLBACK_ENVIRON a5,
+        char a6)
 {
-  int v9; // ebx
+  unsigned int Flags; // ebx
   char *Heap_0; // rax
   char *v11; // rdi
   int v12; // ebx
@@ -30,13 +36,13 @@ __int64 __fastcall TppAllocAlpcCompletion(_QWORD *a1, void *a2, __int64 a3, __in
 
   if ( a5 )
   {
-    v9 = *(_DWORD *)(a5 + 56);
+    Flags = a5->u.Flags;
   }
   else
   {
-    v9 = 0;
+    Flags = 0;
   }
-  if ( a1 && a3 && a2 && (v9 & 0xFFFFFFFC) == 0 && !NtCurrentPeb()->Ldr->ShutdownInProgress )
+  if ( a1 && a3 && a2 && (Flags & 0xFFFFFFFC) == 0 && !NtCurrentPeb()->Ldr->ShutdownInProgress )
   {
     *a1 = 0LL;
     Heap_0 = (char *)RtlAllocateHeap_0(NtCurrentPeb()->ProcessHeap, (TppHeapTag + 0x80000) | 8, 0x128uLL);
@@ -45,10 +51,10 @@ __int64 __fastcall TppAllocAlpcCompletion(_QWORD *a1, void *a2, __int64 a3, __in
     {
       *((_QWORD *)Heap_0 + 31) = retaddr;
       v12 = TppCleanupGroupMemberInitialize(
-              (__int64)(Heap_0 + 72),
+              (_TP_IO *)(Heap_0 + 72),
               a4,
               a5,
-              v9,
+              Flags,
               (__int64)TppAlpcpCleanupGroupMemberVFuncs);
       if ( v12 >= 0 )
       {
@@ -98,7 +104,7 @@ __int64 __fastcall TppAllocAlpcCompletion(_QWORD *a1, void *a2, __int64 a3, __in
           v12 = 0;
           if ( a5 )
           {
-            *((_QWORD *)v11 + 13) = *(_QWORD *)(a5 + 48);
+            *((_QWORD *)v11 + 13) = a5->FinalizationCallback;
           }
           if ( *((_QWORD *)v11 + 11) )
           {
@@ -107,7 +113,7 @@ __int64 __fastcall TppAllocAlpcCompletion(_QWORD *a1, void *a2, __int64 a3, __in
         }
         if ( v12 < 0 )
         {
-          TppCleanupGroupMemberDestroy((_QWORD *)v11 + 9);
+          TppCleanupGroupMemberDestroy((_TP_IO *)(v11 + 72));
         }
       }
     }

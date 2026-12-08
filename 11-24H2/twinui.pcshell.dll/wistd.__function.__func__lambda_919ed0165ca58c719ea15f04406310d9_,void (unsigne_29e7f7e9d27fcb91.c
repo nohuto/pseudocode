@@ -28,7 +28,7 @@ unsigned __int8 __fastcall wistd::__function::__func<_lambda_919ed0165ca58c719ea
   {
     winrt::impl::as<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,0>(
       (__int64 *)&v7,
-      (volatile signed __int64 *)v6.lpVtbl);
+      v6.lpVtbl);
     v4 = SystemSettings::Keyboard::ConvertToSettingValue(*a2);
     v5 = v7;
     result = SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting::UpdateUserSetting(v7, v4);

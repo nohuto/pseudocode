@@ -13,7 +13,7 @@
  *     TouchTargetingSnapToSegment
  */
 
-__int64 __fastcall TouchTargetingRankForRectDeep(tagRECT *a1, __int64 a2, const RECT *a3, _DWORD *a4, int a5)
+__int64 __fastcall TouchTargetingRankForRectDeep(tagRECT *a1, __int64 a2, const RECT *a3, struct tagRECT *a4, int a5)
 {
   tagRECT v5; // xmm0
   tagRECT *v8; // rdi
@@ -27,7 +27,7 @@ __int64 __fastcall TouchTargetingRankForRectDeep(tagRECT *a1, __int64 a2, const 
   __int64 v16; // r8
   __int64 v17; // rcx
   __int16 v18; // ax
-  int v19; // ebx
+  LONG v19; // ebx
   POINT pt; // [rsp+30h] [rbp-40h] BYREF
   struct tagPOINT v22; // [rsp+38h] [rbp-38h] BYREF
   struct tagPOINT v23; // [rsp+40h] [rbp-30h] BYREF
@@ -47,8 +47,8 @@ __int64 __fastcall TouchTargetingRankForRectDeep(tagRECT *a1, __int64 a2, const 
     && rcDst.top != rcDst.bottom )
   {
     v10 = *(struct tagPOINT *)(a2 + 32);
-    pt.x = *(_DWORD *)(a2 + 32) + *a4;
-    pt.y = a4[1] + *(_DWORD *)(a2 + 36);
+    pt.x = *(_DWORD *)(a2 + 32) + a4->left;
+    pt.y = a4->top + *(_DWORD *)(a2 + 36);
     if ( (unsigned int)_TTIntersectLine(v10, pt, (const struct tagTOUCHTARGETINGCONTACT *)a2, &v23, &v22) )
     {
       pt = 0LL;
@@ -75,8 +75,8 @@ __int64 __fastcall TouchTargetingRankForRectDeep(tagRECT *a1, __int64 a2, const 
         v18 = TouchTargetingRank(v17, v15, &rcDst, v16);
         v19 = v15 - *(_DWORD *)(a2 + 32);
         v9 = v18;
-        a4[1] = pt.y - *(_DWORD *)(a2 + 36);
-        *a4 = v19;
+        a4->top = pt.y - *(_DWORD *)(a2 + 36);
+        a4->left = v19;
       }
     }
   }

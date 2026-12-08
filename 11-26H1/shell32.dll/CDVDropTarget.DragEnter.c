@@ -27,7 +27,7 @@ __int64 __fastcall CDVDropTarget::DragEnter(
   const char *v9; // r9
   __int64 result; // rax
   __int64 v11[4]; // [rsp+40h] [rbp-98h] BYREF
-  __int64 *v12; // [rsp+60h] [rbp-78h] BYREF
+  IUnknown v12; // [rsp+60h] [rbp-78h] BYREF
   void *v13; // [rsp+68h] [rbp-70h] BYREF
   __int64 (__fastcall ***v14)(_QWORD, void *, _QWORD **); // [rsp+70h] [rbp-68h] BYREF
   int v15; // [rsp+78h] [rbp-60h] BYREF
@@ -50,7 +50,7 @@ __int64 __fastcall CDVDropTarget::DragEnter(
         v14);
       winrt::param::hstring::hstring((winrt::param::hstring *)v11, L"FETabItem");
       if ( winrt::impl::consume_Windows_ApplicationModel_DataTransfer_IDataPackageView<winrt::Windows::ApplicationModel::DataTransfer::IDataPackageView>::Contains(
-             &v12,
+             (__int64 **)&v12,
              v11) )
       {
         *a5 = 0;
@@ -79,7 +79,7 @@ __int64 __fastcall CDVDropTarget::DragEnter(
       *((_DWORD *)this + 15) = a3;
       CDVDropTarget::ReleaseCurrentDropTarget(this);
       *((_DWORD *)this + 6) = 0;
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
       *((_DWORD *)this + 4) = -1;
       v13 = 0LL;
       if ( *((_QWORD *)this + 94)
@@ -90,27 +90,27 @@ __int64 __fastcall CDVDropTarget::DragEnter(
              &v13) >= 0 )
       {
         v17 = a4;
-        v12 = 0LL;
-        (*(void (__fastcall **)(_QWORD, GUID *, __int64 **))(**((_QWORD **)this + 94) + 392LL))(
+        v12.lpVtbl = 0LL;
+        (*(void (__fastcall **)(_QWORD, GUID *, IUnknown *))(**((_QWORD **)this + 94) + 392LL))(
           *((_QWORD *)this + 94),
           &GUID_bad720c2_1cfb_4c93_a340_4146d2ccc234,
           &v12);
-        (*(void (__fastcall **)(void *, _QWORD, __int64 *, IUnknown *, struct _POINTL *, _DWORD))(*(_QWORD *)v13 + 64LL))(
+        (*(void (__fastcall **)(void *, _QWORD, struct IUnknownVtbl *, IUnknown *, struct _POINTL *, _DWORD))(*(_QWORD *)v13 + 64LL))(
           v13,
           *((_QWORD *)this + 23),
-          v12,
+          v12.lpVtbl,
           punk,
           &v17,
           0);
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v12);
+        SafeRelease<IUpdatableItemSet>(&v12);
         (*(void (__fastcall **)(void *))(*(_QWORD *)v13 + 16LL))(v13);
       }
-      LODWORD(v12) = 0;
+      LODWORD(v12.lpVtbl) = 0;
       DefViewTelemetry::DVDropTargetDragEnter<unsigned long &,int,unsigned long &,long &,long &,IItem * &>(
         (int *)a5,
         (int *)&v12,
         &v15,
-        (int *)&v16,
+        &v16,
         (unsigned int *)&v16.y,
         (__int64 *)this + 1);
       if ( v14 )

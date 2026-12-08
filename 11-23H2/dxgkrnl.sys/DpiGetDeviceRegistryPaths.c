@@ -7,20 +7,20 @@
  *     DpiGetRegistryPathFromPDO
  */
 
-__int64 __fastcall DpiGetDeviceRegistryPaths(__int64 a1, _DEVICE_OBJECT *a2, __int64 a3)
+__int64 __fastcall DpiGetDeviceRegistryPaths(PDEVICE_OBJECT a1, _DEVICE_OBJECT *a2, __int64 a3)
 {
-  __int64 v3; // rdi
+  PVOID DeviceExtension; // rdi
   int v5; // ebx
   int v7; // eax
   unsigned int v8; // esi
   UNICODE_STRING UnicodeString; // [rsp+20h] [rbp-28h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   UnicodeString = 0LL;
   v5 = 0;
   while ( 1 )
   {
-    v7 = v5 == 1 && *(_BYTE *)(v3 + 480)
+    v7 = v5 == 1 && *((_BYTE *)DeviceExtension + 480)
        ? DpiCopyUnicodeString(&UnicodeString, (PCUNICODE_STRING)(a3 + 40))
        : DpiGetRegistryPathFromPDO(a2, v5 == 0, &UnicodeString.Length);
     v8 = v7;
@@ -28,12 +28,12 @@ __int64 __fastcall DpiGetDeviceRegistryPaths(__int64 a1, _DEVICE_OBJECT *a2, __i
     {
       if ( v5 )
       {
-        *(UNICODE_STRING *)(v3 + 528) = UnicodeString;
+        *((UNICODE_STRING *)DeviceExtension + 33) = UnicodeString;
         v5 = 2;
       }
       else
       {
-        *(UNICODE_STRING *)(v3 + 512) = UnicodeString;
+        *((UNICODE_STRING *)DeviceExtension + 32) = UnicodeString;
         v5 = 1;
       }
     }
@@ -49,7 +49,7 @@ __int64 __fastcall DpiGetDeviceRegistryPaths(__int64 a1, _DEVICE_OBJECT *a2, __i
     }
   }
   RtlFreeUnicodeString(&UnicodeString);
-  RtlFreeUnicodeString((PUNICODE_STRING)(v3 + 512));
-  RtlFreeUnicodeString((PUNICODE_STRING)(v3 + 528));
+  RtlFreeUnicodeString((PUNICODE_STRING)DeviceExtension + 32);
+  RtlFreeUnicodeString((PUNICODE_STRING)DeviceExtension + 33);
   return v8;
 }

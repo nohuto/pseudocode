@@ -6,9 +6,9 @@
  *     <none>
  */
 
-bool __fastcall KdIsThisAKdTrap(__int64 a1)
+bool __fastcall KdIsThisAKdTrap(PEXCEPTION_RECORD a1)
 {
-  return (*(_DWORD *)a1 == -2147483645 || *(_DWORD *)a1 == 1073741855)
-      && *(_DWORD *)(a1 + 24)
-      && *(_QWORD *)(a1 + 32) != 0LL;
+  return (a1->ExceptionCode == -2147483645 || a1->ExceptionCode == 1073741855)
+      && a1->NumberParameters
+      && a1->ExceptionInformation[0] != 0;
 }

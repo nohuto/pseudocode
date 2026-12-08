@@ -27,13 +27,13 @@ __int64 __fastcall PortPassThroughExValidate(
   v10 = PortPassThroughExNormalize(a6, a2);
   if ( v10 >= 0 )
   {
-    v10 = PortPassThroughExValidateNormalizedRequest((__int64)a6, (__int64)a2, a3);
+    v10 = PortPassThroughExValidateNormalizedRequest((__int64)a6, a2, a3);
     if ( v10 >= 0 )
     {
       v15 = 0LL;
       v16[0] = 0LL;
-      PortpPassThroughZeroUnusedBuffers((__int64)a2);
-      PortPassThroughExGetDataBuffers((__int64)a6, (__int64)a2, a3, &v15, v16);
+      PortpPassThroughZeroUnusedBuffers(a2);
+      PortPassThroughExGetDataBuffers((__int64)a6, a2, a3, &v15, v16);
       v11 = *(unsigned int *)(a1 + 152);
       if ( (v11 & v15) != 0
         || (v12 = a6[8], (_DWORD)v12)

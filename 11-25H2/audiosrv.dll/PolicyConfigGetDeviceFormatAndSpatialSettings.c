@@ -56,13 +56,13 @@ __int64 PolicyConfigGetDeviceFormatAndSpatialSettings(__int64 a1, __int64 a2, un
   char v39; // [rsp+D0h] [rbp+17h]
   wil::details::in1diag3 *retaddr; // [rsp+100h] [rbp+47h]
   _QWORD *v41; // [rsp+120h] [rbp+67h] BYREF
-  va_list va; // [rsp+120h] [rbp+67h]
-  _QWORD *v43; // [rsp+128h] [rbp+6Fh] BYREF
-  va_list va1; // [rsp+128h] [rbp+6Fh]
-  unsigned int *v45; // [rsp+130h] [rbp+77h]
-  _QWORD *v46; // [rsp+138h] [rbp+7Fh] BYREF
-  va_list va2; // [rsp+138h] [rbp+7Fh]
+  _QWORD *v42; // [rsp+128h] [rbp+6Fh] BYREF
+  unsigned int *v43; // [rsp+130h] [rbp+77h]
+  _QWORD *v44; // [rsp+138h] [rbp+7Fh] BYREF
   va_list va3; // [rsp+140h] [rbp+87h] BYREF
+  va_list va; // [rsp+120h] [rbp+67h]
+  va_list va1; // [rsp+128h] [rbp+6Fh]
+  va_list va2; // [rsp+138h] [rbp+7Fh]
 
   va_start(va3, a3);
   va_start(va2, a3);
@@ -70,10 +70,10 @@ __int64 PolicyConfigGetDeviceFormatAndSpatialSettings(__int64 a1, __int64 a2, un
   va_start(va, a3);
   v41 = va_arg(va1, _QWORD *);
   va_copy(va2, va1);
-  v43 = va_arg(va2, _QWORD *);
-  v45 = va_arg(va2, unsigned int *);
+  v42 = va_arg(va2, _QWORD *);
+  v43 = va_arg(va2, unsigned int *);
   va_copy(va3, va2);
-  v46 = va_arg(va3, _QWORD *);
+  v44 = va_arg(va3, _QWORD *);
   v28 = 0LL;
   v5 = (_TP_TIMER **)operator new(0x38uLL, (const struct std::nothrow_t *)&std::nothrow);
   if ( v5 )
@@ -96,17 +96,17 @@ __int64 PolicyConfigGetDeviceFormatAndSpatialSettings(__int64 a1, __int64 a2, un
   if ( v41 )
   {
     *v41 = 0LL;
-    if ( !v43 )
+    if ( !v42 )
     {
       v10 = 2914LL;
       goto LABEL_8;
     }
-    *v43 = 0LL;
-    v12 = v46;
-    if ( v46 )
+    *v42 = 0LL;
+    v12 = v44;
+    if ( v44 )
     {
-      *v46 = 0LL;
-      v12 = v46;
+      *v44 = 0LL;
+      v12 = v44;
     }
     Src = 0LL;
     va_copy((va_list)v35, va);
@@ -158,11 +158,11 @@ __int64 PolicyConfigGetDeviceFormatAndSpatialSettings(__int64 a1, __int64 a2, un
     {
       memcpy_0(v17, Src, *((unsigned __int16 *)Src + 8) + 18LL);
       v18 = MIDL_user_allocate(0x48uLL);
-      *v43 = v18;
+      *v42 = v18;
       if ( v18 )
       {
         v19 = v26;
-        v20 = v45;
+        v20 = v43;
         *v18 = *v26;
         v18[1] = v19[1];
         v18[2] = v19[2];
@@ -173,10 +173,10 @@ __int64 PolicyConfigGetDeviceFormatAndSpatialSettings(__int64 a1, __int64 a2, un
         {
           *v20 = v25;
         }
-        if ( v46 )
+        if ( v44 )
         {
           v22 = MIDL_user_allocate(834 * v21);
-          *v46 = v22;
+          *v44 = v22;
           if ( !v22 )
           {
             v11 = -2147024882;

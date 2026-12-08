@@ -17,7 +17,7 @@ __int64 __fastcall MiCreateUserPhysicalViewCharges(__int64 a1)
   _KPROCESS *Process; // rsi
   unsigned __int64 LockedVadEvent; // rbx
   unsigned __int64 AweViewPageSize; // rax
-  __int64 v4; // r8
+  _KPROCESS *v4; // r8
   int v5; // eax
   __int64 v6; // r9
   unsigned __int64 v7; // rdi

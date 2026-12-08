@@ -89,7 +89,7 @@ __int64 __fastcall KiSetTimerEx(__int64 a1, __int64 a2, int a3, unsigned __int8 
   _KPROCESS *Process; // rcx
   __int16 v27; // dx
   unsigned int v28; // r9d
-  __int64 v29; // r14
+  PKDPC v29; // r14
   volatile signed __int32 *v31; // r14
   unsigned int v32; // r12d
   __int64 v33; // rcx
@@ -103,12 +103,12 @@ __int64 __fastcall KiSetTimerEx(__int64 a1, __int64 a2, int a3, unsigned __int8 
   int v42; // [rsp+4Ch] [rbp-7Ch]
   __int64 v43; // [rsp+50h] [rbp-78h]
   __int64 v44; // [rsp+58h] [rbp-70h] BYREF
-  __int64 v45; // [rsp+68h] [rbp-60h]
+  PKDPC v45; // [rsp+68h] [rbp-60h]
   _QWORD v46[2]; // [rsp+70h] [rbp-58h] BYREF
 
   v42 = a3;
   v7 = KiWaitNever ^ __ROR8__(a1 ^ _byteswap_uint64(KiWaitAlways ^ a5), KiWaitNever);
-  v45 = a5;
+  v45 = (PKDPC)a5;
   v38 = 0;
   CurrentIrql = KeGetCurrentIrql();
   v46[0] = CurrentIrql;
@@ -312,7 +312,7 @@ LABEL_17:
   _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFFu);
   v11 = 1;
 LABEL_18:
-  if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 && v11 )
+  if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 && v11 )
   {
     v44 = a1;
     v46[0] = &v44;
@@ -333,11 +333,11 @@ LABEL_18:
   *(_DWORD *)(a1 + 60) = v42;
   *(_QWORD *)(a1 + 48) = v7;
   if ( (unsigned int)KiComputeDueTime((int *)a1, a2, a4, &v38)
-    && (v28 = v38, *(_DWORD *)(a1 + 4) = 0, v29 = v45, KiInsertTimerTable((__int64)CurrentPrcb, a1, v45, v28, 0LL)) )
+    && (v28 = v38, *(_DWORD *)(a1 + 4) = 0, v29 = v45, KiInsertTimerTable(CurrentPrcb, (PKTIMER)a1, v45, v28, 0LL)) )
   {
-    if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+    if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
     {
-      KiTraceSetTimer(a1, v29, 0);
+      KiTraceSetTimer((PKTIMER)a1, (__int64)v29, 0);
     }
     else
     {
@@ -346,8 +346,8 @@ LABEL_18:
   }
   else
   {
-    KiTimerWaitTest((__int64)CurrentPrcb, a1, 0LL);
+    KiTimerWaitTest(CurrentPrcb, (PKTIMER)a1, 0LL);
   }
-  KiExitDispatcher(CurrentPrcb, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 0, CurrentIrql);
   return v11;
 }

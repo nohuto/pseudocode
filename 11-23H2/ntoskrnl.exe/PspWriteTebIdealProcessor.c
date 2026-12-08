@@ -12,7 +12,7 @@
  *     KiUnstackDetachProcess
  */
 
-void __fastcall PspWriteTebIdealProcessor(__int64 a1, __int64 a2)
+void __fastcall PspWriteTebIdealProcessor(struct _KTHREAD *a1, __int64 a2)
 {
   _PROCESSOR_NUMBER *v4; // r13
   _PROCESSOR_NUMBER *v5; // r15
@@ -66,7 +66,7 @@ void __fastcall PspWriteTebIdealProcessor(__int64 a1, __int64 a2)
   }
   v8 = 0;
   v15 = 0;
-  if ( a2 != a1 )
+  if ( (struct _KTHREAD *)a2 != a1 )
   {
     if ( !ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)(a2 + 1352)) )
     {
@@ -77,7 +77,7 @@ void __fastcall PspWriteTebIdealProcessor(__int64 a1, __int64 a2)
   }
   v9 = 0;
   v14 = 0;
-  if ( v7 != *(_QWORD *)(a1 + 184) )
+  if ( (_KPROCESS *)v7 != a1->ApcState.Process )
   {
     KiStackAttachProcess((_KPROCESS *)v7, 0, (__int64)v25);
     v9 = 1;

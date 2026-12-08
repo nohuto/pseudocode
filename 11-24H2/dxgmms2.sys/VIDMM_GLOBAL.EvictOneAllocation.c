@@ -20,7 +20,7 @@ void __fastcall VIDMM_GLOBAL::EvictOneAllocation(VIDMM_GLOBAL *this, __int64 **a
   __int64 v6; // rdi
   struct VIDMM_PHYSICAL_ALLOC *v7; // r14
   int v8; // eax
-  _QWORD *v9; // rax
+  __int64 **v9; // rax
   __int64 *v10; // rdx
 
   v3 = a3;
@@ -41,7 +41,7 @@ void __fastcall VIDMM_GLOBAL::EvictOneAllocation(VIDMM_GLOBAL *this, __int64 **a
   {
     v9 = a2 + 7;
     v10 = a2[7];
-    if ( (__int64 **)v10[1] != a2 + 7 || (this = (VIDMM_GLOBAL *)a2[8], *(_QWORD **)this != v9) )
+    if ( (__int64 **)v10[1] != a2 + 7 || (this = (VIDMM_GLOBAL *)a2[8], *(__int64 ***)this != v9) )
     {
       __fastfail(3u);
     }

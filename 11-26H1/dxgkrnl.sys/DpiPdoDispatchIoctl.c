@@ -18,14 +18,14 @@
 
 __int64 __fastcall DpiPdoDispatchIoctl(__int64 a1, _IRP *a2)
 {
-  unsigned int *p_MajorFunction; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   __int64 v5; // r14
   float *p_Type; // r12
-  unsigned int v7; // edi
+  unsigned int LowPart; // edi
   struct _DEVICE_OBJECT *v8; // rcx
   _QWORD *DeviceExtension; // rsi
   bool v10; // zf
-  int MonitorInstance; // ebx
+  NTSTATUS MonitorInstance; // ebx
   __int64 v12; // r8
   __int64 v13; // rbx
   __int64 v14; // r14
@@ -35,24 +35,24 @@ __int64 __fastcall DpiPdoDispatchIoctl(__int64 a1, _IRP *a2)
   char v19[8]; // [rsp+48h] [rbp-30h] BYREF
   DXGMONITOR *v20; // [rsp+50h] [rbp-28h]
   DXGMONITOR *v21[4]; // [rsp+58h] [rbp-20h] BYREF
-  unsigned int v23; // [rsp+C8h] [rbp+50h]
-  unsigned int v24; // [rsp+D0h] [rbp+58h]
+  unsigned int Length; // [rsp+C8h] [rbp+50h]
+  unsigned int Options; // [rsp+D0h] [rbp+58h]
   ULONG pSessionId; // [rsp+D8h] [rbp+60h] BYREF
 
   v18 = 0LL;
   pSessionId = 0;
   IoGetRequestorSessionId(a2, &pSessionId);
-  p_MajorFunction = (unsigned int *)&a2->Tail.Overlay.CurrentStackLocation->MajorFunction;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v5 = *(_QWORD *)(a1 + 64);
   p_Type = (float *)&a2->AssociatedIrp.MasterIrp->Type;
-  v7 = p_MajorFunction[6];
+  LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
   v8 = *(struct _DEVICE_OBJECT **)(v5 + 32);
-  v23 = p_MajorFunction[2];
-  v24 = p_MajorFunction[4];
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  Options = CurrentStackLocation->Parameters.Create.Options;
   DeviceExtension = v8->DeviceExtension;
-  if ( v7 > 0x231004 )
+  if ( LowPart > 0x231004 )
   {
-    switch ( v7 )
+    switch ( LowPart )
     {
       case 0x231008u:
         goto LABEL_37;
@@ -62,7 +62,7 @@ __int64 __fastcall DpiPdoDispatchIoctl(__int64 a1, _IRP *a2)
         {
           goto LABEL_20;
         }
-        MonitorInstance = DpiAcquireCoreSyncAccessSafe(a1, 0);
+        MonitorInstance = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
         if ( MonitorInstance < 0 )
         {
           goto LABEL_33;
@@ -98,7 +98,7 @@ __int64 __fastcall DpiPdoDispatchIoctl(__int64 a1, _IRP *a2)
       case 0x231404u:
       case 0x231408u:
 LABEL_37:
-        MonitorInstance = DpiAcquireCoreSyncAccessSafe(a1, 0);
+        MonitorInstance = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
         if ( MonitorInstance < 0 )
         {
           goto LABEL_33;
@@ -131,9 +131,9 @@ LABEL_30:
           WdLogSingleEntry1(2LL, v13);
           WdLogGlobalForLineNumber = 3082;
 LABEL_31:
-          MonitorInstance = -1073741811;
+          MonitorInstance = STATUS_INVALID_PARAMETER;
 LABEL_32:
-          DpiReleaseCoreSyncAccessSafe(a1, 0, v12);
+          DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v12);
           goto LABEL_33;
         }
 LABEL_34:
@@ -144,7 +144,7 @@ LABEL_34:
           WdLogSingleEntry2(7LL, v14, (__int64)v16);
           WdLogGlobalForLineNumber = 3100;
         }
-        else if ( v7 == 2310164 )
+        else if ( LowPart == 2310164 )
         {
           MONITOR_REF_LOCK_ACCESSOR::MONITOR_REF_LOCK_ACCESSOR(
             (MONITOR_REF_LOCK_ACCESSOR *)v21,
@@ -152,9 +152,9 @@ LABEL_34:
           MonitorInstance = DXGMONITOR::_DispatchIoctrls(
                               (DxgMonitor::MonitorGammaState **)v21[0],
                               2310164LL,
-                              v24,
+                              Options,
                               p_Type,
-                              v23,
+                              Length,
                               (unsigned int *)p_Type,
                               &v18,
                               v15);
@@ -164,10 +164,10 @@ LABEL_34:
         {
           MonitorInstance = DXGMONITOR::_DispatchIoctrls(
                               (DxgMonitor::MonitorGammaState **)v20,
-                              v7,
-                              v24,
+                              LowPart,
+                              Options,
                               p_Type,
-                              v23,
+                              Length,
                               (unsigned int *)p_Type,
                               &v18,
                               v15);
@@ -175,38 +175,38 @@ LABEL_34:
         MONITOR_REF_ACCESSOR::Release((MONITOR_REF_ACCESSOR *)v19);
         goto LABEL_32;
     }
-    v10 = v7 == 2310164;
+    v10 = LowPart == 2310164;
 LABEL_19:
     if ( !v10 )
     {
 LABEL_20:
-      MonitorInstance = -1073741637;
+      MonitorInstance = STATUS_NOT_SUPPORTED;
       goto LABEL_33;
     }
     goto LABEL_37;
   }
-  if ( v7 == 2297860 )
+  if ( LowPart == 2297860 )
   {
     goto LABEL_37;
   }
-  if ( v7 != 2296832
-    && v7 != 2296836
-    && v7 != 2296840
-    && v7 != 2296844
-    && v7 != 2296848
-    && v7 != 2296852
-    && v7 != 2296856 )
+  if ( LowPart != 2296832
+    && LowPart != 2296836
+    && LowPart != 2296840
+    && LowPart != 2296844
+    && LowPart != 2296848
+    && LowPart != 2296852
+    && LowPart != 2296856 )
   {
-    v10 = v7 == 2297856;
+    v10 = LowPart == 2297856;
     goto LABEL_19;
   }
   MonitorInstance = DpiBrightnessHandleIoctls(
                       v8,
                       *(unsigned int *)(v5 + 504),
-                      v7,
-                      p_MajorFunction[4],
+                      LowPart,
+                      CurrentStackLocation->Parameters.Create.Options,
                       (unsigned __int8 *)p_Type,
-                      p_MajorFunction[2],
+                      CurrentStackLocation->Parameters.Read.Length,
                       (char *)p_Type,
                       &v18);
 LABEL_33:

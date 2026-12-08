@@ -156,7 +156,7 @@ __int64 __fastcall InternalInvalidate2(struct tagWND *a1, HRGN a2, HRGN a3, stru
     v83 = *a4;
     if ( *((_QWORD *)v10 + 13) )
     {
-      PhysicalToLogicalInPlaceRect((__int64)v10, (unsigned int *)&v83);
+      PhysicalToLogicalInPlaceRect((__int64)v10, &v83);
     }
     left = v82.left;
     right = (unsigned int)v82.right;
@@ -385,7 +385,7 @@ LABEL_26:
             }
             v78 = v77;
             v74 = v6;
-            v75 = PhysicalToLogicalInPlaceRect((__int64)v15, (unsigned int *)&v83);
+            v75 = PhysicalToLogicalInPlaceRect((__int64)v15, &v83);
             v51 = PhysicalToLogicalInPlaceRgn(v15, (__int64 *)&v74);
             v76 = PhysicalToLogicalInPlaceRgn(v15, (__int64 *)&v78);
             v81 = v78;

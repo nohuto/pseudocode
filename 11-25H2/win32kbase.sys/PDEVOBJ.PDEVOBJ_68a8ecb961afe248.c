@@ -32,26 +32,26 @@ PDEVOBJ *__fastcall PDEVOBJ::PDEVOBJ(PDEVOBJ *this, char *a2, __int64 a3, __int6
   __int64 v16; // r9
   __int64 v17; // rdx
   __int64 v18; // r8
-  HDEV v19; // rax
+  char *v19; // rax
   _OWORD *v20; // rcx
   __int128 v21; // xmm1
-  HDEV v22; // rcx
+  char *v22; // rcx
   _OWORD *v23; // rax
   __int128 v24; // xmm1
   __int64 v25; // rax
   __int64 v26; // rax
   unsigned int v27; // esi
-  __int64 v28; // rdx
+  PDEV *v28; // rdx
   __int64 v29; // r8
   __int64 v30; // r9
   void *v31; // rcx
   __int64 v32; // rdx
   __int64 v33; // rdx
-  HDEV v34; // rcx
+  char *v34; // rcx
   _OWORD *v35; // rax
   __int128 v36; // xmm1
   char *SemaphoreInternal; // rax
-  __int64 v38; // rdx
+  PDEV *v38; // rdx
   signed __int32 v39; // ett
   signed __int32 v40; // ett
   _QWORD *v41; // rax
@@ -93,7 +93,7 @@ LABEL_29:
     *(_QWORD *)(*(_QWORD *)this + 1784LL) = *((_QWORD *)a2 + 223);
     *(_QWORD *)(*(_QWORD *)this + 1792LL) = *((_QWORD *)a2 + 224);
     *(_QWORD *)(*(_QWORD *)this + 1800LL) = *((_QWORD *)a2 + 225);
-    v19 = (HDEV)(a2 + 1808);
+    v19 = a2 + 1808;
     v20 = (_OWORD *)(*(_QWORD *)this + 1808LL);
     do
     {
@@ -106,7 +106,7 @@ LABEL_29:
       v20[6] = *((_OWORD *)v19 + 6);
       v20 += 8;
       v21 = *((_OWORD *)v19 + 7);
-      v19 += 32;
+      v19 += 128;
       *(v20 - 1) = v21;
       --v18;
     }
@@ -115,7 +115,7 @@ LABEL_29:
     v20[1] = *((_OWORD *)v19 + 1);
     v20[2] = *((_OWORD *)v19 + 2);
     *((_QWORD *)v20 + 6) = *((_QWORD *)v19 + 6);
-    v22 = (HDEV)(a2 + 2120);
+    v22 = a2 + 2120;
     v23 = (_OWORD *)(*(_QWORD *)this + 2120LL);
     do
     {
@@ -128,7 +128,7 @@ LABEL_29:
       v23[6] = *((_OWORD *)v22 + 6);
       v23 += 8;
       v24 = *((_OWORD *)v22 + 7);
-      v22 += 32;
+      v22 += 128;
       *(v23 - 1) = v24;
       --v17;
     }
@@ -185,7 +185,7 @@ LABEL_29:
     *(_QWORD *)(*(_QWORD *)this + 2592LL) = *((_QWORD *)a2 + 324);
     *(_DWORD *)(*(_QWORD *)this + 2600LL) = *((_DWORD *)a2 + 650);
     *(_DWORD *)(*(_QWORD *)this + 2604LL) = *((_DWORD *)a2 + 651);
-    v34 = (HDEV)(a2 + 2680);
+    v34 = a2 + 2680;
     v35 = (_OWORD *)(*(_QWORD *)this + 2680LL);
     do
     {
@@ -198,7 +198,7 @@ LABEL_29:
       v35[6] = *((_OWORD *)v34 + 6);
       v35 += 8;
       v36 = *((_OWORD *)v34 + 7);
-      v34 += 32;
+      v34 += 128;
       *(v35 - 1) = v36;
       --v33;
     }
@@ -231,24 +231,24 @@ LABEL_29:
     *(_QWORD *)(*(_QWORD *)this + 48LL) = SemaphoreInternal;
     if ( SemaphoreInternal )
     {
-      v38 = *(_QWORD *)this;
+      v38 = *(PDEV **)this;
       _m_prefetchw((const void *)(*(_QWORD *)this + 40LL));
       do
       {
-        v39 = *(_DWORD *)(v38 + 40);
+        v39 = *((_DWORD *)v38 + 10);
       }
-      while ( v39 != _InterlockedCompareExchange((volatile signed __int32 *)(v38 + 40), v39 & 0xFFFFFFBF, v39) );
+      while ( v39 != _InterlockedCompareExchange((volatile signed __int32 *)v38 + 10, v39 & 0xFFFFFFBF, v39) );
       *(_DWORD *)(*(_QWORD *)this + 3548LL) = 0;
       *(_QWORD *)(*(_QWORD *)this + 56LL) = GreCreateSemaphoreInternal(0);
-      v28 = *(_QWORD *)this;
+      v28 = *(PDEV **)this;
       if ( *(_QWORD *)(*(_QWORD *)this + 56LL) )
       {
-        _m_prefetchw((const void *)(v28 + 40));
+        _m_prefetchw((char *)v28 + 40);
         do
         {
-          v40 = *(_DWORD *)(v28 + 40);
+          v40 = *((_DWORD *)v28 + 10);
         }
-        while ( v40 != _InterlockedCompareExchange((volatile signed __int32 *)(v28 + 40), v40 | 0x80000, v40) );
+        while ( v40 != _InterlockedCompareExchange((volatile signed __int32 *)v28 + 10, v40 | 0x80000, v40) );
         v41 = (_QWORD *)(*(_QWORD *)this + 2616LL);
         v41[1] = v41;
         *v41 = v41;
@@ -266,7 +266,7 @@ LABEL_24:
     v45 = *(_ERESOURCE **)(*(_QWORD *)this + 48LL);
     if ( v45 )
     {
-      GreDeleteSemaphore(v45, v28, v29, v30);
+      GreDeleteSemaphore(v45, (__int64)v28, v29, v30);
     }
     v46 = *(char **)(*(_QWORD *)this + 2584LL);
     if ( v46 )

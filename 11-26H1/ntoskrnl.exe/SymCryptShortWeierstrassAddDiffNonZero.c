@@ -13,7 +13,7 @@
 __int64 __fastcall SymCryptShortWeierstrassAddDiffNonZero(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
 {
   __int64 v5; // r10
-  _DWORD *v6; // rsi
+  _KTIMER *v6; // rsi
   __int64 v9; // rcx
   __int64 v10; // r14
   __int64 v11; // rbx
@@ -22,7 +22,7 @@ __int64 __fastcall SymCryptShortWeierstrassAddDiffNonZero(__int64 a1, __int64 a2
   __int64 v14; // r14
   __int64 v15; // rsi
   __int64 v16; // rbx
-  _DWORD *v18; // [rsp+30h] [rbp-89h]
+  _KTIMER *v18; // [rsp+30h] [rbp-89h]
   __int64 v19; // [rsp+38h] [rbp-81h]
   __int64 v20; // [rsp+48h] [rbp-71h]
   __int64 v21; // [rsp+50h] [rbp-69h]
@@ -35,7 +35,7 @@ __int64 __fastcall SymCryptShortWeierstrassAddDiffNonZero(__int64 a1, __int64 a2
   __int64 v28; // [rsp+B0h] [rbp-9h]
 
   v5 = *(unsigned int *)(a1 + 36);
-  v6 = *(_DWORD **)(a1 + 616);
+  v6 = *(_KTIMER **)(a1 + 616);
   v20 = a2 + 32;
   v9 = (unsigned int)(2 * v5);
   v18 = v6;

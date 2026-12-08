@@ -42,7 +42,7 @@ __int64 __fastcall MiTradeActivePage(const __m128i *a1, unsigned __int64 a2, uns
   int v22; // eax
   int v23; // eax
   unsigned __int64 v24; // [rsp+30h] [rbp-58h] BYREF
-  __int64 v25; // [rsp+38h] [rbp-50h]
+  ULONG_PTR v25; // [rsp+38h] [rbp-50h]
   char v26; // [rsp+B0h] [rbp+28h]
 
   if ( !MiActivePageTradeable((ULONG_PTR)a1, a3, a4, a5) )
@@ -92,7 +92,7 @@ LABEL_8:
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v24);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v24);
     }
     while ( a1[1].m128i_i64[1] < 0 );
   }
@@ -101,7 +101,7 @@ LABEL_8:
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v24);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v24);
     }
     while ( *(__int64 *)(a2 + 24) < 0 );
   }
@@ -111,7 +111,7 @@ LABEL_8:
   }
   MiSetPfnTbFlushStamp(a2, 0LL, 1);
   MiCopyPfnEntryEx(a2, a1, 2 * v26);
-  MiCopyPage((__int64)(a2 + 0x220000000000LL) / 48, v25, 6LL);
+  MiCopyPage((__int64)(a2 + 0x220000000000LL) / 48, v25, 6);
   _InterlockedAnd64((volatile signed __int64 *)(a2 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   a1[2].m128i_i8[3] &= ~8u;
   a1[2].m128i_i32[0] = a1[2].m128i_i32[0] & 0xFFF8FFFF | 0x50000;
@@ -125,7 +125,12 @@ LABEL_8:
   }
   if ( a4 == 2 )
   {
-    MiTransformValidPteInPlace(((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, 0);
+    MiTransformValidPteInPlace(
+      (volatile __int64 *)(((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL),
+      ((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL,
+      v19,
+      64,
+      0);
   }
   else
   {

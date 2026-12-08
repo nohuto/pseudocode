@@ -61,12 +61,12 @@ __int64 __fastcall WindowEventDispatcher::RecoverViews(
   __int64 v37; // [rsp+A8h] [rbp-50h] BYREF
   _QWORD v38[9]; // [rsp+B0h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+0h]
-  PCWSTR v40; // [rsp+100h] [rbp+8h] BYREF
-  _QWORD *v41; // [rsp+110h] [rbp+18h]
+  RTL_SRWLOCK *v40; // [rsp+100h] [rbp+8h] BYREF
+  struct IObjectArray **v41; // [rsp+110h] [rbp+18h]
   int v42; // [rsp+118h] [rbp+20h] BYREF
 
   v41 = a3;
-  v40 = (PCWSTR)this;
+  v40 = this;
   v4 = this;
   v32 = this;
   *a3 = 0LL;
@@ -195,7 +195,7 @@ LABEL_12:
             (void *)0x7E1,
             (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
             v18);
-          v4 = (RTL_SRWLOCK *)v40;
+          v4 = v40;
           v5 = v33;
           v7 = (HSTRING *)v27[0];
           j = v29;
@@ -216,7 +216,7 @@ LABEL_12:
         (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
         (const char *)(unsigned int)v19);
     }
-    v40 = WindowsGetStringRawBuffer(v7[1], 0LL);
+    v40 = (RTL_SRWLOCK *)WindowsGetStringRawBuffer(v7[1], 0LL);
     v26 = WindowsGetStringRawBuffer(*v7, 0LL);
     ViewManagerInteropTraceLogging::WindowEventDispatcher_RecoveringViews<unsigned int &,unsigned short const *,unsigned short const *>(
       &v42,

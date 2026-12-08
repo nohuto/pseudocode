@@ -56,7 +56,7 @@ void WdipSemInitialize()
     || (v7 = WdipSemPushLock,
         v7 != _InterlockedCompareExchange64((volatile signed __int64 *)&WdipSemPushLock, v6, WdipSemPushLock)) )
   {
-    ExfReleasePushLock(&WdipSemPushLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&WdipSemPushLock);
   }
   KeAbPostRelease((ULONG_PTR)&WdipSemPushLock);
   KeLeaveCriticalRegion();

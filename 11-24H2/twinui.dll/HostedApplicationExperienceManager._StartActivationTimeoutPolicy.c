@@ -23,7 +23,7 @@ __int64 __fastcall HostedApplicationExperienceManager::_StartActivationTimeoutPo
         unsigned int a2,
         struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *a3)
 {
-  unsigned __int64 v4; // rdi
+  void *v4; // rdi
   __int64 v6; // rbx
   unsigned int LastError; // ebx
   _TP_TIMER *ThreadpoolTimer; // rax
@@ -36,17 +36,17 @@ __int64 __fastcall HostedApplicationExperienceManager::_StartActivationTimeoutPo
   std::_Ref_count_base *v16; // [rsp+30h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
   __int64 v18; // [rsp+60h] [rbp+20h] BYREF
-  __int64 (__fastcall ***v19)(_QWORD, GUID *, __int64 *); // [rsp+78h] [rbp+38h] BYREF
+  struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v19; // [rsp+78h] [rbp+38h] BYREF
 
-  v4 = a2;
+  v4 = (void *)a2;
   wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v19, this + 26);
-  HostedApplicationExperienceManager::GetContextForId((__int64)this, &v15, v4);
+  HostedApplicationExperienceManager::GetContextForId((__int64)this, &v15, (int)v4);
   v6 = v15;
   if ( v15 )
   {
     ThreadpoolTimer = CreateThreadpoolTimer(
                         (PTP_TIMER_CALLBACK)lambda_efba4ed1920bf466d8884b2adbb95df1_::_lambda_invoker_cdecl_,
-                        (PVOID)v4,
+                        v4,
                         0LL);
     wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(
       (_TP_TIMER **)(v6 + 72),
@@ -67,11 +67,11 @@ __int64 __fastcall HostedApplicationExperienceManager::_StartActivationTimeoutPo
       std::_Ref_count_base::_Decref(v16);
     }
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)&v19);
-    v19 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a3;
+    v19 = a3;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v19);
     v18 = 0LL;
     v11 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>::As<Windows::Internal::Shell::ViewManagerInterop::IViewResourcePolicies>(
-            &v19,
+            (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v19,
             &v18);
     v12 = retaddr;
     if ( v11 >= 0 )

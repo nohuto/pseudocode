@@ -33,11 +33,11 @@ void __fastcall CMonitorManager::DoHandleDefaultDeviceChanged(
         const unsigned __int16 *a3)
 {
   enum __MIDL___MIDL_itf_mmdeviceapi_0000_0000_0001 v3; // r13d
-  CMonitorManager::CaptureMonitor *v4; // r14
+  CMonitorManager *v4; // r14
   __int64 v5; // rcx
   unsigned __int16 *v6; // rax
-  __int64 *Next; // rax
-  _UNKNOWN **v8; // rcx
+  struct IAudioEndpointVolumeCallback **Next; // rax
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   __int64 v9; // rbx
   const wchar_t *v10; // r9
   unsigned __int64 v11; // rbx
@@ -96,12 +96,14 @@ void __fastcall CMonitorManager::DoHandleDefaultDeviceChanged(
   v26 = v6;
   while ( v6 )
   {
-    Next = ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(v5, (_QWORD **)&v26);
+    Next = (struct IAudioEndpointVolumeCallback **)ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(
+                                                     v5,
+                                                     (_QWORD **)&v26);
     ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v22, *Next);
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    v8 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x800000) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       v9 = (__int64)v22;
     }
@@ -114,18 +116,18 @@ void __fastcall CMonitorManager::DoHandleDefaultDeviceChanged(
         v10 = *(const wchar_t **)v10;
       }
       WPP_SF_SS(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x1Eu,
         (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
         v10,
         *(const wchar_t **)(*((_QWORD *)v22 + 26) + 96LL));
-      v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+      v8 = WPP_GLOBAL_Control;
     }
     if ( v3 == eRender && !*(_QWORD *)(v9 + 104) || v3 == eCapture && !*(_QWORD *)(v9 + 72) )
     {
-      if ( v8 != &WPP_GLOBAL_Control && (*((_DWORD *)v8 + 7) & 0x800000) != 0 && *((_BYTE *)v8 + 25) >= 4u )
+      if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x800000) != 0 && v8->Level >= 4u )
       {
-        WPP_SF_((__int64)v8[2], 0x1Fu, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids);
+        WPP_SF_(v8->Logger, 0x1Fu, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids);
       }
       try
       {
@@ -156,12 +158,12 @@ void __fastcall CMonitorManager::DoHandleDefaultDeviceChanged(
     {
       ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
         &v37,
-        *(_QWORD *)(v30 + 8 * v11));
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        *(struct IAudioEndpointVolumeCallback **)(v30 + 8 * v11));
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x20u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x20u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids);
       }
       if ( *((_BYTE *)v37 + 49) )
       {
@@ -190,15 +192,11 @@ void __fastcall CMonitorManager::DoHandleDefaultDeviceChanged(
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v25);
     ATL::CCritSecLock::~CCritSecLock(&lpCriticalSection);
 LABEL_79:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x23u,
-        (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
-        v12);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x23u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v12);
     }
     goto LABEL_83;
   }
@@ -238,15 +236,11 @@ LABEL_48:
       v15 = CMonitorManager::EnableAudioMirroringOnEndpointIfAppropriate(v4, v23, *((unsigned __int16 **)v4 + 42));
       if ( v15 < 0 )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x21u,
-            (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
-            v15);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x21u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v15);
         }
         CoTaskMemFree(0LL);
         if ( v22 )
@@ -264,12 +258,12 @@ LABEL_48:
 LABEL_58:
         MonitorForCaptureDeviceIfAppropriate = CMonitorManager::CreateMonitorForCaptureDeviceIfAppropriate(v4, v23);
         if ( MonitorForCaptureDeviceIfAppropriate < 0
-          && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x22u,
             (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
             MonitorForCaptureDeviceIfAppropriate);

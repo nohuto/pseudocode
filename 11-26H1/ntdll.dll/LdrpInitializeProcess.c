@@ -361,7 +361,7 @@ int __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
     {
       LdrpSuppressedExportOverrideListPtr = (__int64)&LdrpSuppressedExportOverrideList;
     }
-    v15 = ((unsigned __int8)qword_1801E04F8 >> 4) & 3;
+    v15 = (LOBYTE(LdrSystemDllInitBlock.MitigationOptionsMap.Map[1]) >> 4) & 3;
     LdrpEnforceIntegrityContinuity = v15 == 1;
     LdrpAuditIntegrityContinuity = ((v15 - 1) & 0xFD) == 0;
     v16 = LdrpInitializeExecutionOptions(&SubKey.Length, ProcessEnvironmentBlock, (__int64)a2, &Handle, &v104, &v101);
@@ -551,7 +551,7 @@ int __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
     {
       return result;
     }
-    if ( (((unsigned __int64)qword_1801E04F0 >> 12) & 3) == 1 )
+    if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[0] >> 12) & 3) == 1 )
     {
       RtlSetHeapInformation(0LL, HeapEnableTerminationOnCorruption, 0LL, 0LL);
     }

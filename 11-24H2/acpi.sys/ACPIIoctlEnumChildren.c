@@ -12,11 +12,11 @@
  *     memmove
  */
 
-__int64 __fastcall ACPIIoctlEnumChildren(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlEnumChildren(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
   bool v4; // cf
   int v5; // ebx
-  unsigned int v6; // r13d
+  unsigned int Length; // r13d
   _IRP *MasterIrp; // r15
   int v8; // ebx
   int MdlAddress; // ecx
@@ -33,15 +33,15 @@ __int64 __fastcall ACPIIoctlEnumChildren(ULONG_PTR a1, _IRP *a2, __int64 a3)
   __int64 *v21; // [rsp+70h] [rbp+18h]
 
   a2->IoStatus.Information = 0LL;
-  v4 = *(_DWORD *)(a3 + 16) < 0x10u;
+  v4 = a3->Parameters.Create.Options < 0x10;
   v20 = 0;
   if ( v4 )
   {
     v5 = -1073741820;
     goto LABEL_32;
   }
-  v6 = *(_DWORD *)(a3 + 8);
-  if ( v6 < 0x14 )
+  Length = a3->Parameters.Read.Length;
+  if ( Length < 0x14 )
   {
     v5 = -1073741789;
     goto LABEL_32;
@@ -101,7 +101,7 @@ LABEL_15:
       v5 = AMLIFindNameSpaceObject(v21, (__int64)v15, v10, v13);
       if ( v5 >= 0 )
       {
-        v5 = ACPIIoctlEnumChildrenPopulateOutputBuffer(MasterIrp, v6, (int *)&v20, (__int64)v15);
+        v5 = ACPIIoctlEnumChildrenPopulateOutputBuffer(MasterIrp, Length, (int *)&v20, (__int64)v15);
         a2->IoStatus.Information = v20;
       }
     }
@@ -124,13 +124,13 @@ LABEL_15:
     if ( v18 )
     {
       dword_140089668 = 0;
-      pszDest = 0;
+      pszDest[0] = 0;
       FreeDataBuffs(v18, 1LL, v16);
       ExFreePoolWithTag(v15[1], 'RpcA');
       v15[1] = 0LL;
     }
     dword_140089668 = 0;
-    pszDest = 0;
+    pszDest[0] = 0;
     FreeDataBuffs((__int64)v15, 1LL, v16);
     ExFreePoolWithTag(v15, 'RpcA');
   }

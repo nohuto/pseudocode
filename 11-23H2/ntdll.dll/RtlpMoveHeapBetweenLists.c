@@ -87,7 +87,7 @@ void __fastcall RtlpMoveHeapBetweenLists(__int64 a1, int a2, int a3, int a4)
       }
       if ( (LockCount & 2) != 0 )
       {
-        RtlpUnWaitCriticalSectionEx((__int64)&RtlpProcessHeapsListLock, LockSemaphore);
+        RtlpUnWaitCriticalSectionEx(&RtlpProcessHeapsListLock, LockSemaphore);
       }
     }
   }

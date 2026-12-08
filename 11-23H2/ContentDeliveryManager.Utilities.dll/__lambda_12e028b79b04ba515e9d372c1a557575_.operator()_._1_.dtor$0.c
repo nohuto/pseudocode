@@ -8,5 +8,5 @@
 
 __int64 __fastcall _lambda_12e028b79b04ba515e9d372c1a557575_::operator()_::_1_::dtor_0(__int64 a1, __int64 a2)
 {
-  return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)(a2 + 40));
+  return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)(a2 + 40));
 }

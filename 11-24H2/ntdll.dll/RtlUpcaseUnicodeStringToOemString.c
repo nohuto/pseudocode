@@ -53,7 +53,7 @@ NTSTATUS RtlUpcaseUnicodeStringToOemString(
       v11 = BytesInOemString;
       DestinationString->Length = BytesInOemString;
       (*p_Buffer)[v11] = 0;
-      if ( !RtlpDidUnicodeToOemWork((__int64)DestinationString, (__int64)SourceString) )
+      if ( !RtlpDidUnicodeToOemWork(DestinationString, (__int64)SourceString) )
       {
         v10 = -1073741470;
       }

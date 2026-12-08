@@ -111,13 +111,13 @@ LABEL_9:
           {
             RtlFreeAnsiString(&UnicodeString);
           }
-          if ( !PnpDuplicateUnicodeString((__int64)&UnicodeString, v13 + a2 + 40) )
+          if ( !PnpDuplicateUnicodeString(&UnicodeString, (UNICODE_STRING *)(v13 + a2 + 40)) )
           {
             Buffer = UnicodeString.Buffer;
             CachedContextBaseKey = -1073741670;
             goto LABEL_40;
           }
-          v14 = IopReplaceSeperatorWithPound((__int64)&UnicodeString, (__int16 *)&UnicodeString);
+          v14 = IopReplaceSeperatorWithPound(&UnicodeString, &UnicodeString);
           Buffer = UnicodeString.Buffer;
           if ( v14 >= 0 )
           {

@@ -9,7 +9,7 @@
 __int64 VfObjectContextInit()
 {
   ExInitializeNPagedLookasideListInternal(
-    (__int64)&ViObjectContextTableLookaside,
+    &ViObjectContextTableLookaside,
     0LL,
     (void (__stdcall *)(PVOID))VfUtilFreePoolCheckIRQL,
     512,

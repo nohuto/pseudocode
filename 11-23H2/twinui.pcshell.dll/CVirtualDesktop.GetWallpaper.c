@@ -65,7 +65,7 @@ __int64 __fastcall CVirtualDesktop::GetWallpaper(CVirtualDesktop *this, HSTRING 
       try
       {
         winrt::WindowsUdk::System::UserProfile::UserProfilePersonalizationSettings::UserProfilePersonalizationSettings(&v18);
-        v13 = winrt::impl::consume_WindowsUdk_System_UserProfile_IUserProfilePersonalizationSettings<winrt::WindowsUdk::System::UserProfile::IUserProfilePersonalizationSettings>::DesktopSpotlightStatus((__int64 *)&v18);
+        v13 = winrt::impl::consume_WindowsUdk_System_UserProfile_IUserProfilePersonalizationSettings<winrt::WindowsUdk::System::UserProfile::IUserProfilePersonalizationSettings>::DesktopSpotlightStatus(&v18);
       }
       catch ( ... )
       {

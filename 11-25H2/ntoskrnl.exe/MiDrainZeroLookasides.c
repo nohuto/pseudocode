@@ -39,51 +39,50 @@ unsigned __int64 __fastcall MiDrainZeroLookasides(__int64 a1, unsigned __int64 a
   __int64 v24; // rax
   __int64 v25; // rcx
   unsigned int v26; // r14d
-  __int64 v27; // rdx
-  unsigned __int64 v28; // [rsp+20h] [rbp-78h]
-  __int64 v29; // [rsp+28h] [rbp-70h]
-  __int64 v30; // [rsp+30h] [rbp-68h]
+  unsigned __int64 v27; // [rsp+20h] [rbp-78h]
+  __int64 v28; // [rsp+28h] [rbp-70h]
+  __int64 v29; // [rsp+30h] [rbp-68h]
   unsigned __int64 i; // [rsp+38h] [rbp-60h]
-  __int64 v32; // [rsp+40h] [rbp-58h]
-  unsigned __int64 v33; // [rsp+48h] [rbp-50h]
-  int v34; // [rsp+A0h] [rbp+8h]
-  unsigned __int8 v35; // [rsp+A8h] [rbp+10h]
-  __int64 v36; // [rsp+B0h] [rbp+18h]
-  unsigned __int64 v37; // [rsp+B0h] [rbp+18h]
-  char v38; // [rsp+B8h] [rbp+20h]
+  __int64 v31; // [rsp+40h] [rbp-58h]
+  unsigned __int64 v32; // [rsp+48h] [rbp-50h]
+  int v33; // [rsp+A0h] [rbp+8h]
+  unsigned __int8 v34; // [rsp+A8h] [rbp+10h]
+  __int64 v35; // [rsp+B0h] [rbp+18h]
+  unsigned __int64 v36; // [rsp+B0h] [rbp+18h]
+  char v37; // [rsp+B8h] [rbp+20h]
 
-  v38 = a4;
-  v36 = a3;
+  v37 = a4;
+  v35 = a3;
   v4 = *(_QWORD *)(a1 + 16);
   LOBYTE(v5) = a4;
-  v28 = v4;
+  v27 = v4;
   v6 = a3;
   if ( a2 )
   {
     v8 = 1;
-    v34 = 1;
+    v33 = 1;
     v9 = 57216LL * (unsigned int)MI_NODE_FROM_PFN(a2);
     v10 = 1LL;
     v4 += v9;
-    v28 = v4;
+    v27 = v4;
   }
   else
   {
     v8 = dword_140E2DE4C;
     LOBYTE(v5) = 0;
     v10 = (unsigned __int16)KeNumberNodes;
-    v38 = 0;
-    v34 = dword_140E2DE4C;
+    v37 = 0;
+    v33 = dword_140E2DE4C;
   }
   v11 = 512;
   v12 = v4 + 57216 * v10 - 57216;
   result = a2 + 48 * v6;
-  v33 = v12;
-  for ( i = result; v4 <= v33; v28 = v4 )
+  v32 = v12;
+  for ( i = result; v4 <= v32; v27 = v4 )
   {
     for ( j = 0LL; ; ++j )
     {
-      v30 = j;
+      v29 = j;
       if ( j > 1 )
       {
         break;
@@ -98,12 +97,12 @@ unsigned __int64 __fastcall MiDrainZeroLookasides(__int64 a1, unsigned __int64 a
       }
       v15 = *(_QWORD *)(v4 + 8 * j + 14944);
       result = (unsigned __int8)v5;
-      v32 = v15;
+      v31 = v15;
       if ( v8 )
       {
         v5 = (unsigned __int8)v5;
-        v16 = v36;
-        v29 = v8;
+        v16 = v35;
+        v28 = v8;
         do
         {
           if ( v8 != 1 )
@@ -119,7 +118,7 @@ unsigned __int64 __fastcall MiDrainZeroLookasides(__int64 a1, unsigned __int64 a
             if ( result )
             {
               CurrentIrql = KeGetCurrentIrql();
-              v35 = CurrentIrql;
+              v34 = CurrentIrql;
               __writecr8(2uLL);
               if ( KiIrqlFlags )
               {
@@ -128,7 +127,7 @@ unsigned __int64 __fastcall MiDrainZeroLookasides(__int64 a1, unsigned __int64 a
               }
               do
               {
-                v37 = *(_QWORD *)v19;
+                v36 = *(_QWORD *)v19;
                 if ( a2 )
                 {
                   if ( v19 < a2 || v19 >= i )
@@ -202,31 +201,30 @@ unsigned __int64 __fastcall MiDrainZeroLookasides(__int64 a1, unsigned __int64 a
                   }
                   while ( *(__int64 *)(v19 + 24) < 0 );
                 }
-                MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(v19 + 0x220000000000LL) >> 4));
+                MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(v19 + 0x220000000000LL) >> 4), v11);
                 _InterlockedAnd64((volatile signed __int64 *)(v19 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-                v19 = v37;
+                v19 = v36;
               }
-              while ( v37 );
-              v36 = v16;
+              while ( v36 );
+              v35 = v16;
               if ( KiIrqlFlags )
               {
-                LOBYTE(v27) = v35;
-                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v27);
+                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v34);
               }
-              result = v35;
-              __writecr8(v35);
+              result = v34;
+              __writecr8(v34);
             }
-            v8 = v34;
+            v8 = v33;
           }
-          v15 = v32;
+          v15 = v31;
           ++v5;
-          --v29;
+          --v28;
         }
-        while ( v29 );
-        LOBYTE(v5) = v38;
-        v4 = v28;
-        j = v30;
-        v6 = v36;
+        while ( v28 );
+        LOBYTE(v5) = v37;
+        v4 = v27;
+        j = v29;
+        v6 = v35;
       }
       if ( a2 && !v6 )
       {

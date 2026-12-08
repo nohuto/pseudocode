@@ -11,14 +11,14 @@ char __fastcall SnapInteraction::InteractionRecord::SendTotalInteraction(__int64
 {
   __int64 v2; // rdi
   char result; // al
-  __int64 v5; // [rsp+38h] [rbp+10h] BYREF
+  RTL_SRWLOCK v5; // [rsp+38h] [rbp+10h] BYREF
 
-  v5 = a2;
+  v5.Ptr = (PVOID)a2;
   v2 = a1[4];
   if ( v2 > 1000000000 )
   {
-    v5 = *a1;
-    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v5);
+    v5.Ptr = (PVOID)*a1;
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v5);
     result = SnapInteraction::SendTelemetryAsync(&v5, v2);
   }
   a1[4] = 0LL;

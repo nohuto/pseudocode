@@ -36,7 +36,7 @@ __int64 __fastcall CEndpointStoreCache::ForEachEndpoint(__int64 a1, __int64 a2)
   int v8; // eax
   volatile signed __int32 *v9; // r8
   signed __int32 v10; // edx
-  volatile signed __int32 *v12; // r10
+  _RTL_CRITICAL_SECTION *v12; // r10
   void **v13; // rbx
   void **v14; // [rsp+20h] [rbp-20h] BYREF
   void **v15; // [rsp+28h] [rbp-18h]
@@ -69,7 +69,7 @@ __int64 __fastcall CEndpointStoreCache::ForEachEndpoint(__int64 a1, __int64 a2)
       std::_Flist_insert_after_op2<std::allocator<std::_Flist_node<wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>,void *>>>::~_Flist_insert_after_op2<std::allocator<std::_Flist_node<wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>,void *>>>((__int64)&v14);
       goto LABEL_7;
     }
-    v12 = (volatile signed __int32 *)v5[1];
+    v12 = (_RTL_CRITICAL_SECTION *)v5[1];
     a1 = i[1];
     v5[1] = (void *)a1;
     if ( a1 )

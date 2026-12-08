@@ -18,7 +18,7 @@ __int64 __fastcall NtOfsPostNewLength(__int64 a1, __int64 a2)
 {
   __int64 v4; // r15
   __int64 v5; // r12
-  _KEVENT *v6; // rax
+  __int64 v6; // rax
   _KEVENT *v7; // rbx
   _KEVENT *v8; // rsi
   bool v9; // zf
@@ -34,9 +34,9 @@ __int64 __fastcall NtOfsPostNewLength(__int64 a1, __int64 a2)
   v16 = a2 + 112;
   v5 = a2 + 112;
   FsRtlAcquireHeaderMutex(a2 + 112, a2 + 152);
-  v6 = (_KEVENT *)(a2 + 576);
+  v6 = a2 + 576;
   v7 = *(_KEVENT **)(a2 + 576);
-  while ( v7 != v6 )
+  while ( v7 != (_KEVENT *)v6 )
   {
     if ( *(_QWORD *)(a2 + 32) <= (__int64)v7->Header.WaitListHead.Blink )
     {
@@ -46,7 +46,7 @@ __int64 __fastcall NtOfsPostNewLength(__int64 a1, __int64 a2)
     v8 = v7;
     v7 = *(_KEVENT **)&v7->Header.Lock;
     v9 = NtfsClearCancelRoutine(*(_QWORD *)&v8[2].Header.Lock) == 0;
-    v6 = (_KEVENT *)(a2 + 576);
+    v6 = a2 + 576;
     if ( !v9 )
     {
       if ( (HIDWORD(v8[2].Header.WaitListHead.Blink) & 1) != 0 )
@@ -80,7 +80,7 @@ __int64 __fastcall NtOfsPostNewLength(__int64 a1, __int64 a2)
                 v14);
             }
           }
-          NtfsReadUsnJournal(a1, *(_QWORD *)&v8[2].Header.Lock, 0, (HIDWORD(v8[2].Header.WaitListHead.Blink) & 2) != 0);
+          NtfsReadUsnJournal(a1, *(_IRP **)&v8[2].Header.Lock, 0, (HIDWORD(v8[2].Header.WaitListHead.Blink) & 2) != 0);
         }
         else
         {
@@ -105,7 +105,7 @@ __int64 __fastcall NtOfsPostNewLength(__int64 a1, __int64 a2)
         KeSetEvent(v8 + 1, 0, 0);
       }
 LABEL_12:
-      v6 = (_KEVENT *)(a2 + 576);
+      v6 = a2 + 576;
     }
   }
   return FsRtlReleaseHeaderMutex(v5, v4);

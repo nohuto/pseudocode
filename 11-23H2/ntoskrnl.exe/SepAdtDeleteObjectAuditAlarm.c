@@ -18,7 +18,7 @@
 void __fastcall SepAdtDeleteObjectAuditAlarm(
         const UNICODE_STRING *a1,
         __int64 a2,
-        __int64 *a3,
+        struct _SECURITY_SUBJECT_CONTEXT *a3,
         __int64 a4,
         __int128 *a5,
         char a6)
@@ -26,13 +26,13 @@ void __fastcall SepAdtDeleteObjectAuditAlarm(
   _KPROCESS *CurrentThreadProcess; // rax
   signed int AllocatedFullProcessImageName; // eax
   __int128 *v11; // r14
-  const int *v12; // r8
-  __int64 v13; // rdx
-  __int64 v14; // rax
-  __int64 v15; // rax
+  const UNICODE_STRING *v12; // r8
+  _QWORD **ClientToken; // rdx
+  _QWORD **PrimaryToken; // rax
+  _QWORD *v15; // rax
   _QWORD *v16; // rax
   int v17; // ecx
-  __int64 v18; // rax
+  _QWORD *v18; // rax
   bool IsKernelHandle; // al
   __int64 v20; // rcx
   unsigned __int64 v21; // rcx
@@ -62,40 +62,40 @@ void __fastcall SepAdtDeleteObjectAuditAlarm(
         v11 = a5;
       }
       memset(Src, 0, 0x418uLL);
-      v12 = &SeSubsystemName;
-      v13 = *a3;
+      v12 = (const UNICODE_STRING *)&SeSubsystemName;
+      ClientToken = (_QWORD **)a3->ClientToken;
       LOWORD(Src[2]) = v24;
       LODWORD(Src[0]) = 3;
-      v14 = v13;
+      PrimaryToken = ClientToken;
       if ( a1 )
       {
-        v12 = (const int *)a1;
+        v12 = a1;
       }
       HIDWORD(Src[0]) = 4660;
       WORD1(Src[2]) = 8;
       LODWORD(Src[3]) = 4;
-      if ( !v13 )
+      if ( !ClientToken )
       {
-        v14 = a3[2];
+        PrimaryToken = (_QWORD **)a3->PrimaryToken;
       }
-      HIDWORD(Src[3]) = 4 * *(unsigned __int8 *)(**(_QWORD **)(v14 + 152) + 1LL) + 8;
-      v15 = v13;
-      if ( !v13 )
+      HIDWORD(Src[3]) = 4 * *(unsigned __int8 *)(*PrimaryToken[19] + 1LL) + 8;
+      v15 = ClientToken;
+      if ( !ClientToken )
       {
-        v15 = a3[2];
+        v15 = a3->PrimaryToken;
       }
-      v16 = *(_QWORD **)(v15 + 152);
+      v16 = (_QWORD *)v15[19];
       LODWORD(Src[7]) = 1;
       Src[10] = v12;
       Src[11] = 0x800000005LL;
       Src[6] = *v16;
-      v17 = *(unsigned __int16 *)v12 + 16;
+      v17 = v12->Length + 16;
       HIDWORD(Src[7]) = v17;
-      if ( !v13 )
+      if ( !ClientToken )
       {
-        v13 = a3[2];
+        ClientToken = (_QWORD **)a3->PrimaryToken;
       }
-      v18 = *(_QWORD *)(v13 + 24);
+      v18 = ClientToken[3];
       Src[18] = v12;
       HIDWORD(Src[15]) = v17;
       Src[19] = 0x80000000BLL;

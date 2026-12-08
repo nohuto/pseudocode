@@ -111,7 +111,7 @@ void __fastcall lambda_1cf95a55fff0866401cd411783285d2a_::operator()(
           winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
             &v25,
             v11,
-            (unsigned int *)&v24,
+            (POINT *)&v24,
             &v15);
           tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(
             (__int64 *)&v24,

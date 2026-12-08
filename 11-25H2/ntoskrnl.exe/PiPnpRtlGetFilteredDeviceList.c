@@ -23,7 +23,7 @@ __int64 __fastcall PiPnpRtlGetFilteredDeviceList(__int64 a1)
   signed int inited; // ebx
   _WORD *v11; // r9
   char v12; // al
-  _DWORD *v13; // rax
+  GUID *v13; // rax
   const wchar_t *v14; // rax
   int v15; // ebx
   wchar_t *v16; // rax
@@ -48,10 +48,10 @@ __int64 __fastcall PiPnpRtlGetFilteredDeviceList(__int64 a1)
   signed int ObjectList; // eax
   unsigned int pcchRemaining; // [rsp+20h] [rbp-79h]
   unsigned int dwFlags; // [rsp+28h] [rbp-71h]
-  _DWORD *dwFlagsa; // [rsp+28h] [rbp-71h]
-  _DWORD *dwFlagsb; // [rsp+28h] [rbp-71h]
+  GUID *dwFlagsa; // [rsp+28h] [rbp-71h]
+  GUID *dwFlagsb; // [rsp+28h] [rbp-71h]
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-59h] BYREF
-  __int64 (__fastcall *v41)(); // [rsp+50h] [rbp-49h] BYREF
+  void *v41; // [rsp+50h] [rbp-49h] BYREF
   UNICODE_STRING **p_p_DestinationString; // [rsp+58h] [rbp-41h]
   __int64 v43; // [rsp+60h] [rbp-39h]
   __int128 v44; // [rsp+68h] [rbp-31h] BYREF
@@ -166,10 +166,10 @@ __int64 __fastcall PiPnpRtlGetFilteredDeviceList(__int64 a1)
           v27 = *(_WORD **)(a1 + 48);
           *(_QWORD *)&v44 = &DestinationString;
           v28 = BYTE1(*(_DWORD *)(a1 + 24)) & 1;
-          v41 = (__int64 (__fastcall *)())PiPnpRtlEnumeratorFilterCallback;
+          v41 = PiPnpRtlEnumeratorFilterCallback;
           BYTE8(v44) = v28;
           v45 = *(_OWORD *)(a1 + 32);
-          dwFlagsa = *(_DWORD **)(a1 + 64);
+          dwFlagsa = *(GUID **)(a1 + 64);
           *(_DWORD *)((char *)&v44 + 9) = 0;
           *(_WORD *)((char *)&v44 + 13) = 0;
           HIBYTE(v44) = 0;
@@ -204,12 +204,12 @@ LABEL_36:
       *(_DWORD *)((char *)&v44 + 9) = 0;
       BYTE8(v44) = v12;
       v45 = *(_OWORD *)(a1 + 32);
-      v13 = *(_DWORD **)(a1 + 64);
+      v13 = *(GUID **)(a1 + 64);
       pcchRemaining = *(_DWORD *)(a1 + 56);
       *(_WORD *)((char *)&v44 + 13) = 0;
       HIBYTE(v44) = 0;
       v43 = 1LL;
-      v41 = (__int64 (__fastcall *)())PiPnpRtlEnumeratorFilterCallback;
+      v41 = PiPnpRtlEnumeratorFilterCallback;
       return (unsigned int)PiDmGetObjectList(1, PiDmCmObjectMatchCallback, (__int64)&v41, v11, pcchRemaining, v13);
     }
     v3 = *(unsigned __int16 **)(a1 + 16);
@@ -231,7 +231,7 @@ LABEL_36:
       *(_WORD *)((char *)&v44 + 13) = 0;
       HIBYTE(v44) = 0;
       v43 = 1LL;
-      v41 = (__int64 (__fastcall *)())PiPnpRtlEnumeratorFilterCallback;
+      v41 = PiPnpRtlEnumeratorFilterCallback;
       return (unsigned int)PiDmGetObjectConstraintList(4, v3, (__int64)v4, (__int64)&v41, v4, dwFlags, v7);
     }
     return (unsigned int)-1073741811;
@@ -252,7 +252,7 @@ LABEL_36:
     v47 = v34;
     v53 = *(_QWORD *)(a1 + 32);
     v54 = *(_QWORD *)(a1 + 40);
-    dwFlagsb = *(_DWORD **)(a1 + 64);
+    dwFlagsb = *(GUID **)(a1 + 64);
     p_p_DestinationString = &p_DestinationString;
     v48 = 0;
     v49 = 0;

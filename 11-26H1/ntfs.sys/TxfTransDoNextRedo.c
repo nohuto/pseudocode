@@ -79,19 +79,19 @@ __int64 TxfTransDoNextRedo(__int64 a1, __int64 a2, ULONGLONG a3, ...)
   __int64 v39; // [rsp+A8h] [rbp+10h] BYREF
   CLFS_LSN plsn1; // [rsp+B0h] [rbp+18h] BYREF
   CLFS_LSN plsn2; // [rsp+B8h] [rbp+20h] BYREF
-  va_list plsn2a; // [rsp+B8h] [rbp+20h]
-  _BYTE *v43; // [rsp+C0h] [rbp+28h]
+  _BYTE *v42; // [rsp+C0h] [rbp+28h]
   va_list va1; // [rsp+C8h] [rbp+30h] BYREF
+  va_list plsn2a; // [rsp+B8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(plsn2a, a3);
   plsn2.Internal = va_arg(va1, _QWORD);
-  v43 = va_arg(va1, _BYTE *);
+  v42 = va_arg(va1, _BYTE *);
   plsn1.Internal = a3;
   v39 = a2;
   v3 = a2;
-  v5 = (__int64)v43;
-  v6 = v43;
+  v5 = (__int64)v42;
+  v6 = v42;
   LODWORD(Handle) = 0;
   v7 = *(_QWORD *)(a2 + 208);
   if ( (*(_DWORD *)(v7 + 136) & 0x8000) == 0 )
@@ -282,8 +282,8 @@ LABEL_114:
               ExFreeToLookasideListEx(&TxfDeletedLinkLookasideList, v31);
             }
           }
-          v5 = (__int64)v43;
-          v6 = v43;
+          v5 = (__int64)v42;
+          v6 = v42;
         }
         v3 = v39;
 LABEL_16:

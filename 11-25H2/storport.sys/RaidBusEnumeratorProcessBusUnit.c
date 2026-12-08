@@ -34,7 +34,7 @@ _OWORD *__fastcall RaidBusEnumeratorProcessBusUnit(_QWORD *a1, __int64 a2)
   __int64 v24; // rcx
   char v25; // al
   _OWORD *result; // rax
-  _QWORD *v27; // r8
+  _QWORD **v27; // r8
 
   v3 = *(_QWORD *)(a2 + 8);
   v5 = *(_BYTE *)(a2 + 93);
@@ -131,8 +131,8 @@ LABEL_15:
       a1[7] = 0LL;
     }
     ++result;
-    v27 = (_QWORD *)a1[16];
-    if ( (_QWORD *)*v27 != a1 + 15 )
+    v27 = (_QWORD **)a1[16];
+    if ( *v27 != a1 + 15 )
     {
       __fastfail(3u);
     }

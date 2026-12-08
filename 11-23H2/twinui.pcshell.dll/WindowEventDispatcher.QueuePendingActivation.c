@@ -61,7 +61,7 @@ void __fastcall WindowEventDispatcher::QueuePendingActivation(
   __int64 v35; // [rsp+50h] [rbp-19h] BYREF
   struct Windows::Foundation::Collections::IPropertySet *v36; // [rsp+58h] [rbp-11h] BYREF
   WindowEventDispatcher *v37; // [rsp+60h] [rbp-9h] BYREF
-  __int64 v38[2]; // [rsp+68h] [rbp-1h] BYREF
+  GUID v38; // [rsp+68h] [rbp-1h] BYREF
   GUID v39; // [rsp+78h] [rbp+Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
@@ -179,12 +179,12 @@ void __fastcall WindowEventDispatcher::QueuePendingActivation(
         v21 = *(_QWORD *)(v10 + 8);
         wil::com_ptr_t<IUnknown,wil::err_exception_policy>::com_ptr_t<IUnknown,wil::err_exception_policy>(
           &v39,
-          (__int64)this);
+          (IAgileReference *)this);
         v37 = this;
         wil::com_ptr_t<IUnknown,wil::err_exception_policy>::com_ptr_t<IUnknown,wil::err_exception_policy>(
-          v38,
-          *(__int64 *)&v39.Data1);
-        v38[1] = v21;
+          &v38,
+          *(IAgileReference **)&v39.Data1);
+        *(_QWORD *)v38.Data4 = v21;
         Windows::Internal::ComTaskPool::QueueTaskWithDelay__lambda_dd5757d6d511917eda89b6b9685db73c___(
           v23,
           v22,
@@ -192,7 +192,7 @@ void __fastcall WindowEventDispatcher::QueuePendingActivation(
           v24,
           (volatile signed __int32 *)ppva,
           &v37);
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v38);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v38);
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v39);
       }
     }
@@ -217,7 +217,7 @@ void __fastcall WindowEventDispatcher::QueuePendingActivation(
   *(_QWORD *)v39.Data4 = 0LL;
   *(_QWORD *)(v25 + 8) = v27;
   *v26 = v27;
-  std::_List_node_emplace_op2<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<WindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<WindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>((__int64)&v39);
+  std::_List_node_emplace_op2<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<WindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<WindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>(&v39);
   v28 = v35;
   *(_QWORD *)&v39.Data1 = WindowsGetStringRawBuffer(*(HSTRING *)(v35 + 16), 0LL);
   ViewManagerInteropTraceLogging::PendingActivationAdd<unsigned __int64 &,unsigned short const *>(

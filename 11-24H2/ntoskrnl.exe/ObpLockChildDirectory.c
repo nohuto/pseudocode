@@ -48,7 +48,7 @@ LABEL_5:
   v8 = *a1;
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(*a1 + 296), 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v8 + 296);
+    ExfReleasePushLockShared((signed __int64 *)(v8 + 296));
   }
   KeAbPostRelease(v8 + 296);
   if ( *((_BYTE *)a1 + 22) )

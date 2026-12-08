@@ -90,7 +90,7 @@ __int64 __fastcall NtfsCommonFlushBuffers(__int64 a1, _IRP *a2)
   __int64 j; // rax
   _QWORD *v51; // rax
   __int64 v52; // rcx
-  char v53; // al
+  UCHAR v53; // al
   __int64 v54; // r14
   int v55; // r15d
   __int64 v56; // r12
@@ -110,7 +110,7 @@ __int64 __fastcall NtfsCommonFlushBuffers(__int64 a1, _IRP *a2)
   char v70; // [rsp+CBh] [rbp-B5h]
   char v71; // [rsp+CCh] [rbp-B4h]
   NTSTATUS v72; // [rsp+D4h] [rbp-ACh]
-  __int64 v73; // [rsp+D8h] [rbp-A8h]
+  _IO_STACK_LOCATION *v73; // [rsp+D8h] [rbp-A8h]
   __int64 v74; // [rsp+E0h] [rbp-A0h]
   __int16 *v75; // [rsp+E8h] [rbp-98h] BYREF
   _BYTE *v76; // [rsp+F0h] [rbp-90h]
@@ -136,7 +136,7 @@ __int64 __fastcall NtfsCommonFlushBuffers(__int64 a1, _IRP *a2)
   BugCheckParameter4 = 0LL;
   v71 = 0;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  v73 = (__int64)CurrentStackLocation;
+  v73 = CurrentStackLocation;
   v84 = CurrentStackLocation;
   v7 = CurrentStackLocation->FileObject;
   FileObject = v7;
@@ -260,10 +260,9 @@ LABEL_24:
     {
 LABEL_51:
       *(_DWORD *)(a1 + 504) = 22;
-      LOBYTE(FsContext2) = 1;
       v26 = v74;
-      NtfsFspCloseInternal(0, v74, (_DWORD)FsContext2, 0, 0);
-      NtfsAcquireExclusiveVcb(a1, v74, 1);
+      NtfsFspCloseInternal(0LL, v74, 1, 0, 0);
+      NtfsAcquireExclusiveVcb((GUID *)a1, v74, 1);
       v27 = 1LL;
       v70 = 1;
       if ( (*(_DWORD *)(v74 + 4) & 1) == 0 )
@@ -278,10 +277,10 @@ LABEL_58:
         }
         goto LABEL_169;
       }
-      NtfsFlushVolume(a1);
+      NtfsFlushVolume((unsigned int *)a1, v74, 5u);
 LABEL_167:
       NtfsCleanupTransaction(a1, v4, 0);
-      if ( *(_BYTE *)(v73 + 1) != 2 )
+      if ( v73->MinorFunction != 2 )
       {
         LfsFlushToLsnWithoutDiskCacheFlush(*(_QWORD *)(v26 + 232), NtfsLargeMax, 0, &BugCheckParameter4);
         v71 = 1;
@@ -322,8 +321,8 @@ LABEL_166:
       v68 = 1;
       goto LABEL_167;
     }
-    v27 = v73;
-    if ( *(_BYTE *)(v73 + 1) != 1 )
+    v27 = (__int64)v73;
+    if ( v73->MinorFunction != 1 )
     {
       v30 = *((_QWORD *)FsContext + 36);
       if ( !*(_QWORD *)(v30 + 16) && !*(_QWORD *)(v30 + 24) && (*(_DWORD *)(a1 + 436) & 0x80008) == 0 )
@@ -358,7 +357,7 @@ LABEL_166:
             }
           }
         }
-        v27 = v73;
+        v27 = (__int64)v73;
       }
     }
     if ( v69 )
@@ -402,7 +401,7 @@ LABEL_166:
       v28 = 1115213;
       goto LABEL_58;
     }
-    if ( *(_BYTE *)(v73 + 1) == 1 )
+    if ( v73->MinorFunction == 1 )
     {
       NtfsAcquireExclusiveScbEx((_QWORD *)a1, (__int64)FsContext, 0);
       v68 = 1;
@@ -440,7 +439,7 @@ LABEL_166:
       NtfsWriteFileSizes(a1, (__int64)FsContext, 0LL, 1, 1, 1);
     }
     NtfsUpdateScbFromFileObject((__int64)v40, (__int64)FsContext, 1);
-    if ( *(_BYTE *)(v73 + 1) == 4 )
+    if ( v73->MinorFunction == 4 )
     {
       v42 = (*(_DWORD *)(v11 + 184) & 0x5FFFFF8F) != 0 ? v86 : 0;
     }
@@ -598,7 +597,7 @@ LABEL_169:
   {
     NtfsReleaseFcbEx(a1, *((_QWORD *)FsContext + 23), 0);
   }
-  v53 = *(_BYTE *)(v73 + 1);
+  v53 = v73->MinorFunction;
   if ( v53 == 2 || v53 == 3 )
   {
     if ( *(_BYTE *)(v26 + 10496) )
@@ -627,11 +626,11 @@ LABEL_169:
     v56 = *(_QWORD *)(a1 + 496);
     NtfsExtendedCompleteRequestInternal(a1, 0LL, 0, 1, 1);
     v57 = a2->Tail.Overlay.CurrentStackLocation;
-    *(_OWORD *)&v57[-1].MajorFunction = *(_OWORD *)v73;
-    *(_OWORD *)&v57[-1].Parameters.NotifyDirectoryEx.CompletionFilter = *(_OWORD *)(v73 + 16);
-    *(_OWORD *)(&v57[-1].Parameters.SetQuota + 6) = *(_OWORD *)(v73 + 32);
-    *(_OWORD *)&v57[-1].FileObject = *(_OWORD *)(v73 + 48);
-    v57[-1].Context = *(PVOID *)(v73 + 64);
+    *(_OWORD *)&v57[-1].MajorFunction = *(_OWORD *)&v73->MajorFunction;
+    *(_OWORD *)&v57[-1].Parameters.NotifyDirectoryEx.CompletionFilter = *(_OWORD *)&v73->Parameters.NotifyDirectoryEx.CompletionFilter;
+    *(_OWORD *)(&v57[-1].Parameters.SetQuota + 6) = *(_OWORD *)(&v73->Parameters.SetQuota + 6);
+    *(_OWORD *)&v57[-1].FileObject = *(_OWORD *)&v73->FileObject;
+    v57[-1].Context = v73->Context;
     v58 = ExAllocateFromLookasideListEx(&NtfsDiskFlushContextLookasideList);
     v59 = v58;
     if ( v58 )
@@ -649,14 +648,14 @@ LABEL_169:
         *((_QWORD *)v59 + 3) = v5;
       }
       v61 = a2->Tail.Overlay.CurrentStackLocation;
-      v61[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsFlushCompletionRoutine;
+      v61[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsFlushCompletionRoutine;
       v61[-1].Context = v59;
       v61[-1].Control = -32;
     }
     else
     {
       v62 = a2->Tail.Overlay.CurrentStackLocation;
-      v62[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsFlushCompletionRoutine;
+      v62[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsFlushCompletionRoutine;
       v62[-1].Context = (PVOID)v72;
       v62[-1].Control = -32;
       v60 = v74;

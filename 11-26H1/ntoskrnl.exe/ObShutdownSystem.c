@@ -33,7 +33,7 @@ NTSTATUS __fastcall ObShutdownSystem(int a1)
   __int64 v5; // rcx
   __int64 v6; // r8
   __int64 v7; // r9
-  __int64 v8; // rax
+  _EJOB *v8; // rax
   volatile __int64 *ServerSiloGlobals; // rax
   char *v11; // rdi
   unsigned int v12; // r14d
@@ -131,7 +131,7 @@ NTSTATUS __fastcall ObShutdownSystem(int a1)
         ObMakeTemporaryObject(Object);
         ObfDereferenceObject(Object);
       }
-      v8 = HalSystemVectorDispatchEntry(v5, v4, v6, v7);
+      v8 = (_EJOB *)HalSystemVectorDispatchEntry(v5, v4, v6, v7);
       ServerSiloGlobals = (volatile __int64 *)PsGetServerSiloGlobals(v8);
       ObCleanupSiloState(ServerSiloGlobals);
       ObfDereferenceObject(ObpRootDirectoryObject);
@@ -249,7 +249,7 @@ LABEL_18:
             if ( (v27 & 2) != 0
               || (v29 = *(v19 - 4), v29 != _InterlockedCompareExchange64((volatile signed __int64 *)v19 - 4, v28, v27)) )
             {
-              ExfReleasePushLock(v19 - 4);
+              ExfReleasePushLock((struct _LIST_ENTRY *)v19 - 2);
             }
             KeAbPostRelease((ULONG_PTR)(v19 - 4));
             KeLeaveCriticalRegion();

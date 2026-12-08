@@ -21,16 +21,16 @@
  */
 
 __int64 __fastcall MmCreateKernelShadowStack(
-        unsigned __int64 a1,
+        struct _KTHREAD *a1,
         int a2,
         char a3,
         unsigned int a4,
         _QWORD *a5,
         _QWORD *a6)
 {
-  int v6; // ebx
+  unsigned int v6; // ebx
   ULONG_PTR v8; // r12
-  void *v9; // r8
+  unsigned __int16 *v9; // r8
   _SLIST_HEADER *v11; // rdi
   struct _KPRCB *v12; // rdx
   _QWORD *v13; // r14
@@ -55,19 +55,19 @@ __int64 __fastcall MmCreateKernelShadowStack(
   signed __int32 v32; // eax
   int BugCheckParameter4; // [rsp+20h] [rbp-58h]
   __int64 v35; // [rsp+80h] [rbp+8h] BYREF
-  int v36; // [rsp+98h] [rbp+20h]
+  unsigned int v36; // [rsp+98h] [rbp+20h]
 
   v36 = a4;
   v6 = a4;
   v8 = a2;
-  v9 = &MiSystemPartition;
+  v9 = MiSystemPartition;
   if ( a1 )
   {
-    v11 = *(_SLIST_HEADER **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(*(_QWORD *)(a1 + 544) + 1838LL));
+    v11 = *(_SLIST_HEADER **)(qword_140C67488 + 8LL * a1->Process[1].IdealProcessor[25]);
   }
   else
   {
-    v11 = (_SLIST_HEADER *)&MiSystemPartition;
+    v11 = (_SLIST_HEADER *)MiSystemPartition;
   }
   if ( a2 > 2 )
   {
@@ -114,13 +114,13 @@ LABEL_21:
       v18 = -1073741670;
       goto LABEL_51;
     }
-    if ( !(unsigned int)MiAllocateKernelStackPages((__int64)v11, v19 + 8, 1LL, a1, v6, a3, &v35) )
+    if ( !(unsigned int)MiAllocateKernelStackPages((__int64)v11, v19 + 8, 1LL, (unsigned __int64)a1, v6, a3, &v35) )
     {
       v18 = -1073741670;
-      MiReleasePtes(&unk_140C68520, v20, 3LL);
+      MiReleasePtes((__int64)&unk_140C68520, v20, 3u);
 LABEL_51:
       v29 = 1LL;
-      if ( v11 == (_SLIST_HEADER *)&MiSystemPartition )
+      if ( v11 == (_SLIST_HEADER *)MiSystemPartition )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         CachedResidentAvailable = (int)CurrentPrcb->CachedResidentAvailable;
@@ -189,7 +189,7 @@ LABEL_41:
       return v18;
     }
     v23 = v22;
-    if ( v11 == (_SLIST_HEADER *)&MiSystemPartition )
+    if ( v11 == (_SLIST_HEADER *)MiSystemPartition )
     {
       v24 = KeGetCurrentPrcb();
       v25 = (int)v24->CachedResidentAvailable;
@@ -228,7 +228,7 @@ LABEL_40:
     goto LABEL_41;
   }
   v13 = a6;
-  if ( v11 != (_SLIST_HEADER *)&MiSystemPartition )
+  if ( v11 != (_SLIST_HEADER *)MiSystemPartition )
   {
     goto LABEL_13;
   }
@@ -241,6 +241,10 @@ LABEL_40:
 LABEL_19:
   v17 = (*v13 & 0xFFFFFFFFFFFFF000uLL) + 0x2000;
   *a5 = v17;
-  MiUpdateKernelShadowStackOwnerData(((v17 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000018LL, (__int64)v12, (__int64)v9, a1);
+  MiUpdateKernelShadowStackOwnerData(
+    ((v17 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000018LL,
+    (__int64)v12,
+    (__int64)v9,
+    (unsigned __int64)a1);
   return 0;
 }

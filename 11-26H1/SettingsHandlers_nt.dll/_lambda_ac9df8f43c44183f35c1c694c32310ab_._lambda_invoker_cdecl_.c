@@ -12,6 +12,6 @@ const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfile
 {
   winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
     a2,
-    a1);
+    (struct IUnknown *)a1);
   return a1;
 }

@@ -28,9 +28,8 @@ __int64 __fastcall CScreenClippingExperienceManager::LaunchSnippingToolApp(__int
   __int64 v9; // rcx
   int v11; // [rsp+30h] [rbp-79h] BYREF
   DWORD pcchOut; // [rsp+34h] [rbp-75h] BYREF
-  void *Src[4]; // [rsp+38h] [rbp-71h] BYREF
-  void *v14[4]; // [rsp+58h] [rbp-51h] BYREF
-  void *v15[5]; // [rsp+78h] [rbp-31h] BYREF
+  _RTL_CRITICAL_SECTION Src; // [rsp+38h] [rbp-71h] BYREF
+  void *v14[5]; // [rsp+78h] [rbp-31h] BYREF
   WCHAR String1[40]; // [rsp+A0h] [rbp-9h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
 
@@ -45,8 +44,8 @@ __int64 __fastcall CScreenClippingExperienceManager::LaunchSnippingToolApp(__int
       v5,
       (__int64)&v11);
   }
-  CScreenClippingExperienceManager::ScreenClipInvocationTypeToString(v4, (char **)v15, a2);
-  std::operator+<unsigned short>((char *)Src, L"ms-screenclip://?source=", v15);
+  CScreenClippingExperienceManager::ScreenClipInvocationTypeToString(v4, (char **)v14, a2);
+  std::operator+<unsigned short>((char *)&Src, L"ms-screenclip://?source=", v14);
   if ( a2 == 7 )
   {
     v6 = 15LL;
@@ -61,7 +60,7 @@ __int64 __fastcall CScreenClippingExperienceManager::LaunchSnippingToolApp(__int
     v6 = 19LL;
     v7 = L"&type=textExtractor";
   }
-  std::wstring::append(Src, v7, v6);
+  std::wstring::append(&Src, v7, v6);
 LABEL_8:
   memset_0(String1, 0, 0x4CuLL);
   pcchOut = 38;
@@ -75,9 +74,11 @@ LABEL_8:
     }
     else
     {
-      std::wstring::wstring((__int64)v14, (__int64)Src);
-      v8 = Windows::Internal::ComTaskPool::QueueTask__lambda_33c5925984a827744ef3884f8e5e6b62___(v9, (__int64)v14);
-      std::wstring::_Tidy_deallocate(v14);
+      std::wstring::wstring((__int64)&Src.SpinCount, &Src);
+      v8 = Windows::Internal::ComTaskPool::QueueTask__lambda_33c5925984a827744ef3884f8e5e6b62___(
+             v9,
+             (__int64)&Src.SpinCount);
+      std::wstring::_Tidy_deallocate((void **)&Src.SpinCount);
       if ( v8 >= 0 )
       {
         v8 = 0;
@@ -92,7 +93,7 @@ LABEL_8:
       }
     }
   }
-  std::wstring::_Tidy_deallocate(Src);
-  std::wstring::_Tidy_deallocate(v15);
+  std::wstring::_Tidy_deallocate((void **)&Src.DebugInfo);
+  std::wstring::_Tidy_deallocate(v14);
   return (unsigned int)v8;
 }

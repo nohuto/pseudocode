@@ -34,7 +34,7 @@ __int64 __fastcall SymCryptRsaCoreEnc(
   _DWORD *v17; // rax
   __int64 v18; // rdi
   unsigned int v19; // eax
-  __int64 v21; // [rsp+40h] [rbp-108h]
+  char *v21; // [rsp+40h] [rbp-108h]
   char v22; // [rsp+6Fh] [rbp-D9h] BYREF
 
   Value = SymCryptRsaCoreVerifyInput(a1, a2, a3, a4, a7, a8);
@@ -43,7 +43,7 @@ __int64 __fastcall SymCryptRsaCoreEnc(
     v14 = (unsigned int)SymCryptSizeofModElementFromModulus(*(_QWORD *)(a1 + 120));
     v15 = (_DWORD *)SymCryptModElementCreate((__int64)a8, v14, *(_QWORD *)(a1 + 120));
     v16 = a9 - v14;
-    v21 = (__int64)a8 + v14;
+    v21 = (char *)a8 + v14;
     Value = SymCryptModElementSetValue(a2, a3, a4, *(_DWORD **)(a1 + 120), v15, (_DWORD *)((char *)a8 + v14), a9 - v14);
     if ( !Value )
     {
@@ -53,8 +53,8 @@ __int64 __fastcall SymCryptRsaCoreEnc(
       {
         SymCryptIntSetValueUint64(*(_QWORD *)(a1 + 56), (__int64)v17);
         v19 = SymCryptIntBitsizeOfValue(v18);
-        SymCryptModExp(*(_DWORD **)(a1 + 120), v15, v18, v19, 1, v15, v21, v16);
-        Value = SymCryptModElementGetValue(*(_QWORD *)(a1 + 120), (__int64)v15, a6, a7, a4, v21, v16);
+        SymCryptModExp(*(_DWORD **)(a1 + 120), v15, v18, v19, 1, v15, (__int64)v21, v16);
+        Value = SymCryptModElementGetValue(*(_QWORD *)(a1 + 120), (__int64)v15, a6, a7, a4, (__int64)v21, v16);
         SymCryptIntWipe(v18);
       }
       else

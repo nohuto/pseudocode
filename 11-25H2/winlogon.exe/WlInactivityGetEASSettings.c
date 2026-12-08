@@ -15,12 +15,12 @@ void __fastcall WlInactivityGetEASSettings(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
   unsigned int v2; // ebx
   unsigned int v4; // ebp
   int Policies; // eax
-  CUser *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   __int16 *v7; // rsi
   __int64 v8; // rdi
   __int16 *v9; // rax
   __int64 v10; // rdx
-  __int64 *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   unsigned __int16 v12; // dx
   int v13; // r9d
   unsigned int *v14; // r12
@@ -44,10 +44,10 @@ void __fastcall WlInactivityGetEASSettings(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
   {
     if ( Policies == -1073283051 )
     {
-      v11 = (__int64 *)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 3u )
+      v11 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
+        || WPP_GLOBAL_Control->Level < 3u )
       {
         goto LABEL_23;
       }
@@ -56,17 +56,17 @@ void __fastcall WlInactivityGetEASSettings(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
     }
     else
     {
-      v11 = (__int64 *)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 3u )
+      v11 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
+        || WPP_GLOBAL_Control->Level < 3u )
       {
         goto LABEL_23;
       }
       v12 = 15;
       v13 = Policies;
     }
-    WPP_SF_d(v11[2], v12, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v13);
+    WPP_SF_d(v11->Logger, v12, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v13);
 LABEL_23:
     CMachine::RegQueryDWORD(
       (CMachine *)v11,
@@ -94,9 +94,9 @@ LABEL_5:
       if ( *(v14 - 4) == 7 && *((_WORD *)v14 - 4) == 19 )
       {
         v4 = *v14;
-        if ( v6 != (CUser *)&WPP_GLOBAL_Control && (*((_DWORD *)v6 + 7) & 0x20000) != 0 && *((_BYTE *)v6 + 25) >= 4u )
+        if ( v6 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v6->Flags[0] & 0x20000) != 0 && v6->Level >= 4u )
         {
-          WPP_SF_d(*((_QWORD *)v6 + 2), 0x10u, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v4);
+          WPP_SF_d(v6->Logger, 0x10u, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v4);
           v6 = WPP_GLOBAL_Control;
         }
       }
@@ -129,7 +129,7 @@ LABEL_5:
     LocalFree(v7);
   }
   CMachine::RegQueryDWORD(
-    v6,
+    (CMachine *)v6,
     L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
     L"InactivityTimeoutSecs",
     0,

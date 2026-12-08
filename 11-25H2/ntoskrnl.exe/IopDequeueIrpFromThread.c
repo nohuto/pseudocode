@@ -17,18 +17,18 @@
  *     KxWaitForSpinLockAndAcquire
  */
 
-_QWORD *__fastcall IopDequeueIrpFromThread(_QWORD *a1)
+_QWORD *__fastcall IopDequeueIrpFromThread(IRP *a1)
 {
-  __int64 v1; // rbx
+  PETHREAD Thread; // rbx
   unsigned __int8 CurrentIrql; // di
-  __int64 v4; // rdx
+  struct _LIST_ENTRY *Flink; // rdx
   _QWORD *result; // rax
-  _QWORD *v6; // rcx
+  struct _LIST_ENTRY *Blink; // rcx
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
-  v1 = a1[19];
+  Thread = a1->Tail.Overlay.Thread;
   CurrentIrql = 0;
-  if ( v1 )
+  if ( Thread )
   {
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(2uLL);
@@ -36,37 +36,38 @@ _QWORD *__fastcall IopDequeueIrpFromThread(_QWORD *a1)
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      if ( _interlockedbittestandset64((volatile signed __int32 *)(v1 + 1560), 0LL) )
+      if ( _interlockedbittestandset64((volatile signed __int32 *)&Thread[1].WaitBlockFill11[24], 0LL) )
       {
-        KxWaitForSpinLockAndAcquire((volatile signed __int32 *)(v1 + 1560));
+        KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&Thread[1].WaitBlockFill11[24]);
       }
     }
     else
     {
-      KiAcquireSpinLockInstrumented((volatile signed __int32 *)(v1 + 1560));
+      KiAcquireSpinLockInstrumented((volatile signed __int32 *)&Thread[1].WaitBlockFill11[24]);
     }
   }
-  v4 = a1[4];
-  result = a1 + 4;
-  if ( *(_QWORD **)(v4 + 8) != a1 + 4 || (v6 = (_QWORD *)a1[5], (_QWORD *)*v6 != result) )
+  Flink = a1->ThreadListEntry.Flink;
+  result = &a1->ThreadListEntry.Flink;
+  if ( Flink->Blink != &a1->ThreadListEntry
+    || (Blink = a1->ThreadListEntry.Blink, Blink->Flink != (struct _LIST_ENTRY *)result) )
   {
     __fastfail(3u);
   }
-  *v6 = v4;
-  *(_QWORD *)(v4 + 8) = v6;
-  a1[5] = a1 + 4;
+  Blink->Flink = Flink;
+  Flink->Blink = Blink;
+  a1->ThreadListEntry.Blink = &a1->ThreadListEntry;
   *result = result;
-  if ( v1 )
+  if ( Thread )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
-      _InterlockedAnd64((volatile signed __int64 *)(v1 + 1560), 0LL);
+      _InterlockedAnd64((volatile signed __int64 *)&Thread[1].WaitBlock[0].Thread, 0LL);
     }
     else
     {
-      KiReleaseSpinLockInstrumented((volatile signed __int64 *)(v1 + 1560), retaddr);
+      KiReleaseSpinLockInstrumented((volatile signed __int64 *)&Thread[1].WaitBlock[0].Thread, retaddr);
     }
     if ( KiIrqlFlags )
     {

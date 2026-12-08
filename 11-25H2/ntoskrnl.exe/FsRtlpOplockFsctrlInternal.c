@@ -82,7 +82,7 @@ __int64 __fastcall FsRtlpOplockFsctrlInternal(PFAST_MUTEX **Oplock, PIRP Irp, in
       v8 = FsRtlpAttachOplockKey(Irp);
       if ( !v8 )
       {
-        return (unsigned int)FsRtlpRequestExclusiveOplock(Oplock, (__int64)CurrentStackLocation, 0LL, 1, 0, 0xC8u, a5);
+        return (unsigned int)FsRtlpRequestExclusiveOplock(Oplock, CurrentStackLocation, 0LL, 1, 0, 0xC8u, a5);
       }
     }
     else if ( (Options & 0x10000) != 0 )
@@ -137,37 +137,19 @@ __int64 __fastcall FsRtlpOplockFsctrlInternal(PFAST_MUTEX **Oplock, PIRP Irp, in
         {
           goto LABEL_42;
         }
-        return (unsigned int)FsRtlpRequestShareableOplock(
-                               Oplock,
-                               (__int64)CurrentStackLocation,
-                               (__int64)Irp,
-                               16,
-                               0LL,
-                               1,
-                               0,
-                               a5);
+        return (unsigned int)FsRtlpRequestShareableOplock(Oplock, (__int64)CurrentStackLocation, Irp, 16, 0LL, 1, 0, a5);
       case 0x90008u:
         goto LABEL_45;
       case 0x9000Cu:
         v31 = 1;
-        return (unsigned int)FsRtlpAcknowledgeOplockBreak(
-                               (__int64)*Oplock,
-                               (__int64)CurrentStackLocation,
-                               (__int64)Irp,
-                               v31,
-                               a5);
+        return (unsigned int)FsRtlpAcknowledgeOplockBreak((__int64)*Oplock, CurrentStackLocation, Irp, v31, a5);
       case 0x90010u:
-        return (unsigned int)FsRtlpOpBatchBreakClosePending((__int64)*Oplock, (__int64)CurrentStackLocation, Irp);
+        return (unsigned int)FsRtlpOpBatchBreakClosePending((__int64)*Oplock, CurrentStackLocation, Irp);
       case 0x90014u:
         return (unsigned int)FsRtlpOplockBreakNotify((__int64)*Oplock, 0x140000000LL, Irp);
       case 0x90050u:
         v31 = 0;
-        return (unsigned int)FsRtlpAcknowledgeOplockBreak(
-                               (__int64)*Oplock,
-                               (__int64)CurrentStackLocation,
-                               (__int64)Irp,
-                               v31,
-                               a5);
+        return (unsigned int)FsRtlpAcknowledgeOplockBreak((__int64)*Oplock, CurrentStackLocation, Irp, v31, a5);
       case 0x9005Cu:
         v11 = 4;
 LABEL_45:
@@ -181,7 +163,7 @@ LABEL_41:
         {
           goto LABEL_42;
         }
-        v8 = FsRtlpRequestExclusiveOplock(Oplock, (__int64)CurrentStackLocation, (__int64)Irp, 1, 0, v27, a5);
+        v8 = FsRtlpRequestExclusiveOplock(Oplock, CurrentStackLocation, Irp, 1, 0, v27, a5);
         break;
       default:
         goto LABEL_70;
@@ -225,7 +207,7 @@ LABEL_8:
         v8 = FsRtlpRequestShareableOplock(
                Oplock,
                (__int64)CurrentStackLocation,
-               (__int64)Irp,
+               Irp,
                ((v15 & 1) << 12) | ((unsigned __int8)(v15 & 6) << 12),
                (_QWORD **)v17,
                1,
@@ -280,8 +262,8 @@ LABEL_43:
       }
       return (unsigned int)FsRtlpRequestExclusiveOplock(
                              Oplock,
-                             (__int64)CurrentStackLocation,
-                             (__int64)Irp,
+                             CurrentStackLocation,
+                             Irp,
                              a3,
                              v40,
                              v37 | v36 | (unsigned int)v25,
@@ -363,7 +345,7 @@ LABEL_57:
   v8 = FsRtlpAcknowledgeOplockBreakByCacheFlags(
          (__int64 *)*Oplock,
          (__int64)CurrentStackLocation,
-         (__int64)Irp,
+         Irp,
          ((v28 & 1) << 12) | ((unsigned __int8)(v28 & 6) << 12),
          v30,
          a5);

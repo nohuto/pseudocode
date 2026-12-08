@@ -44,7 +44,7 @@ void __fastcall TxfCompleteRequest(__int64 *a1, char a2, char a3)
     }
     if ( a1[49] )
     {
-      TxfDereferenceTransaction(a1 + 49, 1);
+      TxfDereferenceTransaction((CLFS_WRITE_ENTRY *)(a1 + 49), 1);
     }
   }
 }

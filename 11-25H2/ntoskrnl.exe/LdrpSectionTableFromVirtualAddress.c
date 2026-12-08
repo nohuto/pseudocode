@@ -10,28 +10,31 @@
 __int64 __fastcall LdrpSectionTableFromVirtualAddress(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
+        PIMAGE_NT_HEADERS a3,
         __int64 a4,
         unsigned int a5,
         char a6)
 {
-  __int64 v7; // r10
+  char *v7; // r10
   int i; // r9d
   unsigned int v9; // ecx
 
   if ( a3 )
   {
-    v7 = a3 + *(unsigned __int16 *)(a3 + 20) + 24LL;
+    v7 = (char *)&a3->OptionalHeader + a3->FileHeader.SizeOfOptionalHeader;
     if ( v7 )
     {
-      for ( i = 0; i < *(unsigned __int16 *)(a3 + 6) && (!a6 || v7 + 40 <= a2 + (a1 & 0xFFFFFFFFFFFFFFFCuLL)); ++i )
+      for ( i = 0;
+            i < a3->FileHeader.NumberOfSections
+         && (!a6 || (unsigned __int64)(v7 + 40) <= a2 + (a1 & 0xFFFFFFFFFFFFFFFCuLL));
+            ++i )
       {
-        v9 = *(_DWORD *)(v7 + 12);
-        if ( a5 == v9 || a5 > v9 && a5 < *(_DWORD *)(v7 + 16) + v9 )
+        v9 = *((_DWORD *)v7 + 3);
+        if ( a5 == v9 || a5 > v9 && a5 < *((_DWORD *)v7 + 4) + v9 )
         {
-          return v7;
+          return (__int64)v7;
         }
-        v7 += 40LL;
+        v7 += 40;
       }
     }
   }

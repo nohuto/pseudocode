@@ -48,8 +48,8 @@ __int64 __fastcall TcpCovetNetBufferList(__int64 a1, __int64 *a2, __int64 *a3, _
   int v38; // eax
   __int64 v39; // rax
   __int64 v40; // r9
-  _QWORD *v41; // rax
-  _QWORD *v42; // r12
+  MDL *v41; // rax
+  MDL *v42; // r12
   int v43; // eax
   __int64 v44; // rax
   __int64 v45; // rax
@@ -67,9 +67,9 @@ __int64 __fastcall TcpCovetNetBufferList(__int64 a1, __int64 *a2, __int64 *a3, _
   _DWORD *v57; // [rsp+70h] [rbp-98h]
   _DWORD *v58; // [rsp+78h] [rbp-90h]
   _QWORD *v59; // [rsp+80h] [rbp-88h]
-  _QWORD *v60; // [rsp+88h] [rbp-80h] BYREF
+  MDL *v60; // [rsp+88h] [rbp-80h] BYREF
   __int64 v61; // [rsp+90h] [rbp-78h] BYREF
-  __int64 v62; // [rsp+98h] [rbp-70h]
+  _QWORD *v62; // [rsp+98h] [rbp-70h]
   __int64 *v63; // [rsp+A0h] [rbp-68h]
   _OWORD v64[2]; // [rsp+A8h] [rbp-60h] BYREF
   __int128 v65; // [rsp+C8h] [rbp-40h] BYREF
@@ -88,7 +88,7 @@ __int64 __fastcall TcpCovetNetBufferList(__int64 a1, __int64 *a2, __int64 *a3, _
   v12 = *a2;
   v13 = 0LL;
   v59 = a4;
-  v62 = (__int64)a6;
+  v62 = a6;
   v51 = LockArray_high;
   while ( (*(_DWORD *)(v12 + 136) & 0x10000000) != 0 )
   {
@@ -108,7 +108,7 @@ LABEL_18:
   }
   if ( !TcpAllocHooksDispatch )
   {
-    v14 = NetioAllocateAndReferenceCopyNetBufferListEx(*a2, NetioCompleteCopyNetBufferListChain, 0LL, 0LL);
+    v14 = NetioAllocateAndReferenceCopyNetBufferListEx(*a2, (__int64)NetioCompleteCopyNetBufferListChain, 0LL, 0LL);
     v13 = v14;
     if ( !v14 )
     {
@@ -120,7 +120,7 @@ LABEL_18:
   v39 = *a2;
   v40 = *(_QWORD *)(a1 + 848);
   v54 = 0LL;
-  v41 = TcpBuildMdlChain(*(_DWORD *)(*(_QWORD *)(v39 + 8) + 24LL), &v54, LockArray_high, v40);
+  v41 = (MDL *)TcpBuildMdlChain(*(_DWORD *)(*(_QWORD *)(v39 + 8) + 24LL), &v54, LockArray_high, v40);
   v42 = v41;
   if ( !v41 )
   {
@@ -252,7 +252,7 @@ LABEL_9:
         v32 = *(_DWORD *)(v13 + 136) & 0x7FFFFFFF;
       }
       *(_DWORD *)(v13 + 136) = v32;
-      v7 = (_QWORD *)v62;
+      v7 = v62;
       *(_QWORD *)v13 = *(_QWORD *)*a2;
       *v59 = *a2;
       v33 = *a2;

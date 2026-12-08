@@ -26,11 +26,10 @@ __int64 __fastcall CreativeFramework::Triggers::PropertySetHelperBase<&wchar_t c
   __int64 v13; // rdx
   int v14; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v16; // [rsp+38h] [rbp+10h] BYREF
-  bool v17; // [rsp+40h] [rbp+18h] BYREF
+  HSTRING_HEADER v16; // [rsp+38h] [rbp+10h] BYREF
 
-  v17 = a3;
-  v16 = a2;
+  v16.Reserved.Reserved2[8] = a3;
+  v16.Reserved.Reserved1 = (PVOID)a2;
   HasKey = *(_DWORD *)(a1 + 16);
   if ( HasKey < 0 )
   {
@@ -46,15 +45,15 @@ LABEL_3:
   HasKey = CreativeFramework::Triggers::PropertySetHelperBase<&wchar_t const near * const RuntimeClass_Windows_Foundation_Collections_PropertySet>::HasKey(
              (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))a1,
              L"scoreValue",
-             &v17);
+             (bool *)&v16.Reserved.Reserved2[8]);
   if ( HasKey < 0 )
   {
     v9 = 366LL;
     goto LABEL_3;
   }
-  if ( v17 )
+  if ( v16.Reserved.Reserved2[8] )
   {
-    v16 = 0LL;
+    v16.Reserved.Reserved1 = 0LL;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v16);
     v11 = CreativeFramework::Triggers::PropertySetHelperBase<&wchar_t const near * const RuntimeClass_Windows_Foundation_Collections_PropertySet>::Lookup(
             (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))a1,
@@ -74,7 +73,9 @@ LABEL_12:
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v16);
       return (unsigned int)HasKey;
     }
-    v14 = (*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v16 + 128LL))(v16, a4);
+    v14 = (*(__int64 (__fastcall **)(PVOID, _QWORD *))(*(_QWORD *)v16.Reserved.Reserved1 + 128LL))(
+            v16.Reserved.Reserved1,
+            a4);
     HasKey = v14;
     if ( v14 < 0 )
     {

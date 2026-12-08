@@ -16,7 +16,7 @@ __int64 __fastcall PhysicalToLogicalPointForWindow(__int64 a1, __int64 a2, int *
   *(_QWORD *)a3 = a1;
   if ( v3 )
   {
-    return TransformVector(v3, a3, a3 + 1, 0LL, 1);
+    return TransformVector(v3, (struct tagPOINT *)a3, a3 + 1, 0LL, 1);
   }
   return result;
 }

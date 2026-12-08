@@ -32,12 +32,12 @@ __int64 __fastcall CAppInstanceView::GetPackageFullNameAndAppUserModelId(
   {
     pv = 0LL;
     CoTaskMemFree(0LL);
-    FastPropertyStore = IPropertyStore_GetString((__int64)v11, (__int64)&PKEY_AppUserModel_ID, (PWSTR *)&pv);
+    FastPropertyStore = IPropertyStore_GetString(v11, (__int64)&PKEY_AppUserModel_ID, (PWSTR *)&pv);
     if ( FastPropertyStore >= 0 )
     {
       v12 = 0LL;
       CoTaskMemFree(0LL);
-      FastPropertyStore = IPropertyStore_GetString((__int64)v11, (__int64)&PKEY_AppUserModel_PackageFullName, &v12);
+      FastPropertyStore = IPropertyStore_GetString(v11, (__int64)&PKEY_AppUserModel_PackageFullName, &v12);
       if ( FastPropertyStore < 0 )
       {
         v6 = v12;

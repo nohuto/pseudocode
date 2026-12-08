@@ -16,7 +16,12 @@
  *     RtlpInterlockedPushEntrySList
  */
 
-char __fastcall EtwpQueueStackWalkApc(__int64 a1, unsigned __int8 a2, unsigned int *a3, char a4, _SLIST_ENTRY **a5)
+char __fastcall EtwpQueueStackWalkApc(
+        struct _KTHREAD *a1,
+        unsigned __int8 a2,
+        unsigned int *a3,
+        char a4,
+        _SLIST_ENTRY **a5)
 {
   char v5; // r13
   _SLIST_ENTRY *v6; // rbp
@@ -30,26 +35,26 @@ char __fastcall EtwpQueueStackWalkApc(__int64 a1, unsigned __int8 a2, unsigned i
   v5 = 0;
   v6 = 0LL;
   v7 = 0;
-  if ( (struct _KTHREAD *)a1 != KeGetCurrentThread()
-    || *(_DWORD *)(*(_QWORD *)(a1 + 544) + 888LL) + ((*(_DWORD *)(*(_QWORD *)(a1 + 544) + 632LL) >> 3) & 1)
-    || *(_BYTE *)(a1 + 644) )
+  if ( a1 != KeGetCurrentThread()
+    || a1->Process->FreezeCount + ((*(_DWORD *)&a1->Process->0 >> 3) & 1)
+    || a1->SuspendCount )
   {
     return 0;
   }
   if ( a4 )
   {
-    v12 = _bittest((const signed __int32 *)(a1 + 120), 0x17u);
+    v12 = _bittest((const signed __int32 *)&a1->116 + 1, 0x17u);
   }
   else
   {
     v7 = (*((_WORD *)a3 + 409) & 7) + 24;
-    v12 = _interlockedbittestandset((volatile signed __int32 *)(a1 + 120), v7);
+    v12 = _interlockedbittestandset((volatile signed __int32 *)&a1->116 + 1, v7);
   }
   if ( v12 )
   {
     return 0;
   }
-  if ( (*(_DWORD *)(a1 + 116) & 0x4000) == 0 )
+  if ( (a1->MiscFlags & 0x4000) == 0 )
   {
     goto LABEL_18;
   }
@@ -111,9 +116,9 @@ LABEL_22:
         }
         return 0;
       }
-      EtwpQueueStackWalkDpc(a1, (volatile signed __int32 *)a3, a5);
+      EtwpQueueStackWalkDpc((__int64)a1, (volatile signed __int32 *)a3, a5);
 LABEL_19:
-      _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), v7);
+      _interlockedbittestandreset((volatile signed __int32 *)&a1->116 + 1, v7);
 LABEL_20:
       if ( !v6 )
       {

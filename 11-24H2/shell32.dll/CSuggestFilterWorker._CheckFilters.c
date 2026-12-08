@@ -23,7 +23,7 @@ __int64 __fastcall CSuggestFilterWorker::_CheckFilters(CSuggestFilterWorker *thi
   int v9; // ebx
   PCWSTR psz2; // [rsp+20h] [rbp-30h] BYREF
   PCWSTR psz1; // [rsp+28h] [rbp-28h] BYREF
-  __int64 v13; // [rsp+30h] [rbp-20h] BYREF
+  IUnknown v13; // [rsp+30h] [rbp-20h] BYREF
   struct IFilterCondition *v14; // [rsp+38h] [rbp-18h] BYREF
 
   v14 = 0LL;
@@ -47,8 +47,8 @@ __int64 __fastcall CSuggestFilterWorker::_CheckFilters(CSuggestFilterWorker *thi
       while ( !v4 && v7 < v6 )
       {
         v8 = *(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 20) + 8LL) + 8 * v7);
-        v13 = 0LL;
-        v2 = (*(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v8 + 72LL))(
+        v13.lpVtbl = 0LL;
+        v2 = (*(__int64 (__fastcall **)(__int64, GUID *, IUnknown *))(*(_QWORD *)v8 + 72LL))(
                v8,
                &GUID_fca2857d_1760_4ad3_8c63_c9b602fcbaea,
                &v13);
@@ -62,7 +62,10 @@ __int64 __fastcall CSuggestFilterWorker::_CheckFilters(CSuggestFilterWorker *thi
           if ( v2 >= 0 )
           {
             psz2 = 0LL;
-            v2 = (*(__int64 (__fastcall **)(__int64, _QWORD, PCWSTR *))(*(_QWORD *)v13 + 64LL))(v13, 0LL, &psz2);
+            v2 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, _QWORD, PCWSTR *))v13.lpVtbl->QueryInterface + 8))(
+                   v13.lpVtbl,
+                   0LL,
+                   &psz2);
             if ( v2 >= 0 )
             {
               v9 = StrCmpIW(psz1, psz2);
@@ -77,7 +80,9 @@ __int64 __fastcall CSuggestFilterWorker::_CheckFilters(CSuggestFilterWorker *thi
               if ( v2 >= 0 )
               {
                 psz1 = 0LL;
-                v2 = (*(__int64 (__fastcall **)(__int64, PCWSTR *))(*(_QWORD *)v13 + 88LL))(v13, &psz1);
+                v2 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, PCWSTR *))v13.lpVtbl->QueryInterface + 11))(
+                       v13.lpVtbl,
+                       &psz1);
                 if ( v2 >= 0 )
                 {
                   v4 = IsEqualCondition((struct IUnknown *)psz2, (struct ICondition *)psz1, 0LL);

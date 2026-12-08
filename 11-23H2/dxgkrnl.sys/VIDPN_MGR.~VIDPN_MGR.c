@@ -200,11 +200,11 @@ LABEL_24:
     ExFreePoolWithTag(v24, 0);
   }
   Queue<VIDPN_MGR::DISPMODECHANGEREQUEST>::~Queue<VIDPN_MGR::DISPMODECHANGEREQUEST>((_QWORD *)this + 41);
-  auto_rc<DMMVIDPN>::reset((__int64 *)this + 40, 0LL);
+  auto_rc<DMMVIDPN>::reset((_LIST_ENTRY *)this + 20, 0LL);
   Queue<DMMVIDPN>::~Queue<DMMVIDPN>((_QWORD *)this + 32);
   Queue<VIDPN_MGR::DISPMODECHANGEREQUEST>::~Queue<VIDPN_MGR::DISPMODECHANGEREQUEST>((_QWORD *)this + 24);
   Queue<DMMVIDPN>::~Queue<DMMVIDPN>((_QWORD *)this + 17);
-  auto_rc<DMMVIDPN>::reset((__int64 *)this + 16, 0LL);
+  auto_rc<DMMVIDPN>::reset((_LIST_ENTRY *)this + 8, 0LL);
   auto_rc<DMMVIDEOPRESENTTARGETSET>::reset((__int64 *)this + 15, 0LL);
   auto_rc<DMMVIDEOPRESENTSOURCESET>::reset((__int64 *)this + 14, 0LL);
   Lockable::~Lockable((struct _KTHREAD **)this + 2);

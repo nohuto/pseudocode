@@ -25,7 +25,7 @@ __int64 __fastcall lambda_b12080af8133a25cd0cd7e0e61bad801_::operator()(_QWORD *
   __int128 v9; // [rsp+28h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
   signed int v11; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+68h] [rbp+10h] BYREF
+  struct IUnknown v12; // [rsp+68h] [rbp+10h] BYREF
   volatile signed __int32 *v13; // [rsp+70h] [rbp+18h] BYREF
   volatile signed __int32 *v14; // [rsp+78h] [rbp+20h] BYREF
 
@@ -45,8 +45,8 @@ __int64 __fastcall lambda_b12080af8133a25cd0cd7e0e61bad801_::operator()(_QWORD *
     tip2::details::shared_data<1,0,0>::begin_update(v4 + 8);
     *(_BYTE *)(v4 + 272) = 1;
     tip2::test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>::~test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>(&v13);
-    v12 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*a1 + 152LL), &v12);
+    v12.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(*a1 + 152LL), &v12);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
     v5 = *(_QWORD *)(a1[1] + 56LL);
     v14 = (volatile signed __int32 *)v5;

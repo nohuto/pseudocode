@@ -21,7 +21,7 @@ __int64 __fastcall MiWakeWaitersForAweCacheAttributeChange(__int64 a1, __int64 a
   _QWORD *v8; // rcx
   __int64 result; // rax
   _QWORD *v10; // rbx
-  unsigned int v11; // [rsp+60h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v11; // [rsp+60h] [rbp+8h] BYREF
 
   v2 = a2;
   v3 = (_QWORD **)(a1 + 80);
@@ -36,7 +36,7 @@ __int64 __fastcall MiWakeWaitersForAweCacheAttributeChange(__int64 a1, __int64 a
     LOBYTE(a2) = 2;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
   }
-  v11 = 0;
+  v11.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 24), 0x3FuLL) )
   {
     do
@@ -84,7 +84,7 @@ __int64 __fastcall MiWakeWaitersForAweCacheAttributeChange(__int64 a1, __int64 a
     do
     {
       v10 = (_QWORD *)*v5;
-      result = KeSignalGate((__int64)(v5 + 2), 1);
+      result = KeSignalGate((_KGATE *)(v5 + 2), 1);
       v5 = v10;
     }
     while ( v10 );

@@ -315,7 +315,7 @@ LABEL_19:
       v27 = (volatile signed __int32 *)(v6 + 188);
     }
     _InterlockedIncrement(v27);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -459,7 +459,7 @@ LABEL_104:
     *(_BYTE *)(v6 + 224) = 0;
     memset(*(void **)(v5 + 1136), 0, 8LL * (unsigned int)(*(_DWORD *)(v5 + 864) + 1));
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v40 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -486,7 +486,7 @@ LABEL_104:
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v5 + 768), &v73);
     CcNotifyWriteBehindVolume(v7, 32);
-    KxReleaseQueuedSpinLock((signed __int64)&v73);
+    KxReleaseQueuedSpinLock(&v73);
     v45 = v73.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

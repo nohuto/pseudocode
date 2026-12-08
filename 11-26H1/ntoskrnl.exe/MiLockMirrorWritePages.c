@@ -19,9 +19,9 @@ ULONG_PTR __fastcall MiLockMirrorWritePages(_QWORD *a1, ULONG_PTR a2, unsigned _
   ULONG_PTR v5; // r10
   volatile signed __int32 *v6; // r9
   ULONG_PTR result; // rax
-  unsigned __int64 v8; // rbx
-  __int64 v9; // rax
-  unsigned __int64 v10; // r15
+  ULONG_PTR v8; // rbx
+  unsigned __int64 v9; // rax
+  ULONG_PTR v10; // r15
   __int64 v11; // r12
   unsigned __int8 CurrentIrql; // bp
   char v13; // al
@@ -30,7 +30,7 @@ ULONG_PTR __fastcall MiLockMirrorWritePages(_QWORD *a1, ULONG_PTR a2, unsigned _
   __int64 v16; // r8
   unsigned __int64 v17; // r9
   unsigned __int8 v18; // cl
-  unsigned int v19; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v19; // [rsp+50h] [rbp+8h] BYREF
 
   v3 = a2;
   if ( *(_DWORD *)(*a1 + 24LL) )
@@ -90,7 +90,7 @@ ULONG_PTR __fastcall MiLockMirrorWritePages(_QWORD *a1, ULONG_PTR a2, unsigned _
   }
   while ( v8 < v10 )
   {
-    v19 = 0;
+    v19.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
     {
       do

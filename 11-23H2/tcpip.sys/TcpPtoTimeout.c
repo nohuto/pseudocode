@@ -67,7 +67,7 @@ char __fastcall TcpPtoTimeout(PKSPIN_LOCK SpinLock)
   int v41; // ecx
   __int64 v42; // rbx
   signed __int64 (__fastcall *v43)(unsigned int *); // rax
-  __int16 v44; // si
+  __int64 v44; // rsi
   KSPIN_LOCK v45; // r14
   _QWORD *v46; // rax
   __int64 *v47; // r8

@@ -7,9 +7,9 @@
  *     TxfGetCurrentFileInfo
  */
 
-bool __fastcall NtfsIsReparseRequired(__int64 a1, __int64 a2, __int64 a3)
+bool __fastcall NtfsIsReparseRequired(__int64 a1, __int64 a2, UNICODE_STRING *a3)
 {
-  char v5; // bl
+  bool v5; // bl
   int CurrentFileInfo; // eax
   BOOLEAN IsNonEmptyDirectoryReparsePointAllowed; // al
   char v9; // cl
@@ -30,7 +30,7 @@ bool __fastcall NtfsIsReparseRequired(__int64 a1, __int64 a2, __int64 a3)
     {
       v9 = 0;
     }
-    if ( !*(_WORD *)a3 || (v10 = 0, **(_WORD **)(a3 + 8) == 58) )
+    if ( !a3->Length || (v10 = 0, *a3->Buffer == 58) )
     {
       v10 = 1;
     }

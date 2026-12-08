@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CStorageLibraryUI,
     v5 = v4;
     v3 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Storage::IStorageLibrary,IInitializeWithItem,Windows::Internal::AddFolderSuggestion::IAddFolderSuggestionUI>>(
            (__int64)v4 + 16,
-           (__int64)&GUID_00000000_0000_0000_c000_000000000046,
+           &GUID_00000000_0000_0000_c000_000000000046,
            a1);
     if ( v5 )
     {

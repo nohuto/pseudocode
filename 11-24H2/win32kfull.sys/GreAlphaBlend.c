@@ -75,10 +75,10 @@ __int64 __fastcall GreAlphaBlend(
   __int64 v17; // r8
   float v18; // xmm4_4
   __int64 *v19; // rsi
-  int left; // edi
-  int top; // r9d
-  LONG bottom; // r8d
-  LONG right; // edx
+  LONG left; // edi
+  LONG top; // r9d
+  int bottom; // r8d
+  int right; // edx
   int v25; // eax
   BOOL v26; // edi
   LONG v27; // edx

@@ -13,7 +13,7 @@ char __fastcall sub_1405697A0(
         void (__fastcall *a4)(_QWORD, _QWORD, __int64),
         _BYTE *a5)
 {
-  unsigned __int8 *v5; // r15
+  _BYTE *v5; // r15
   __int64 v6; // r11
   __int64 v8; // rdx
   unsigned __int8 v9; // si
@@ -27,13 +27,13 @@ char __fastcall sub_1405697A0(
   _BYTE *v17; // r13
   _BYTE *v18; // r8
   unsigned int v19; // r9d
-  unsigned __int8 v20; // al
-  unsigned __int8 v21; // dl
+  char v20; // al
+  char v21; // dl
   unsigned __int64 v22; // rsi
   int v23; // r12d
   unsigned __int64 v24; // rax
   unsigned __int64 v25; // r8
-  unsigned __int8 *v26; // rcx
+  _QWORD *v26; // rcx
   int v27; // edx
   unsigned __int64 v28; // rax
   bool v29; // zf
@@ -114,9 +114,9 @@ char __fastcall sub_1405697A0(
   v27 = 64;
   do
   {
-    *(_QWORD *)v26 ^= v24;
+    *v26 ^= v24;
     v24 = __ROR8__(v25, 3);
-    v26 += 8;
+    ++v26;
     v25 = v24;
     --v27;
   }

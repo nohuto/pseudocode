@@ -42,19 +42,19 @@ __int64 __fastcall TokenManager<CAudioPumpDspResourceTracker>::AcquireToken<CAud
   __int64 *v18; // r14
   unsigned int v19; // ebx
   unsigned int v20; // ebx
-  _QWORD *v21; // rax
-  _BYTE *v22; // rbx
+  __int64 *v21; // rax
+  __int64 v22; // rbx
   __int64 v23; // rcx
   __int64 v24; // rcx
   int v25; // eax
   unsigned int v26; // esi
-  __int64 (__fastcall **v27)(_BYTE *, GUID *, int *); // rax
+  __int64 (__fastcall **v27)(__int64, GUID *, int *); // rax
   int v28; // esi
   int v29[2]; // [rsp+20h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
   void *v31; // [rsp+70h] [rbp+8h] BYREF
   const struct CAudioPumpDspResourceTracker::AudioPumpDspTokenAcquisitionContext *v32; // [rsp+78h] [rbp+10h]
-  RTL_SRWLOCK *v33; // [rsp+88h] [rbp+20h] BYREF
+  PSRWLOCK v33; // [rsp+88h] [rbp+20h] BYREF
 
   v32 = a2;
   *a4 = 0LL;
@@ -137,9 +137,9 @@ __int64 __fastcall TokenManager<CAudioPumpDspResourceTracker>::AcquireToken<CAud
       else if ( ((char *)SRWLock[2].Ptr - (char *)SRWLock[1].Ptr) >> 3 < (unsigned __int64)LODWORD(SRWLock[4].Ptr) )
       {
         v21 = Microsoft::WRL::Details::Make<TokenManager<CAudioPumpDspResourceTracker>::Token,>(v29);
-        v22 = (_BYTE *)*v21;
+        v22 = *v21;
         *v21 = 0LL;
-        a5 = v22;
+        a5 = (_BYTE *)v22;
         v23 = *(_QWORD *)v29;
         if ( *(_QWORD *)v29 )
         {
@@ -148,27 +148,27 @@ __int64 __fastcall TokenManager<CAudioPumpDspResourceTracker>::AcquireToken<CAud
         }
         if ( v22 )
         {
-          *((_QWORD *)v22 + 5) = GetTickCount64();
-          v24 = *((_QWORD *)v22 + 6);
-          *((_QWORD *)v22 + 6) = 0LL;
+          *(_QWORD *)(v22 + 40) = GetTickCount64();
+          v24 = *(_QWORD *)(v22 + 48);
+          *(_QWORD *)(v22 + 48) = 0LL;
           if ( v24 )
           {
             (*(void (__fastcall **)(__int64))(*(_QWORD *)v24 + 16LL))(v24);
           }
           v25 = Microsoft::WRL::Details::MakeAndInitialize<CAudioPumpDspResourceTracker::AudioPumpDspResourceTokenContext,CAudioPumpDspResourceTracker::AudioPumpDspResourceTokenContext,CAudioPumpDspResourceTracker::AudioPumpDspTokenAcquisitionContext const &,CAudioPumpDspResourceTracker * &>(
-                  (CAudioPumpDspResourceTracker::AudioPumpDspResourceTokenContext **)v22 + 6,
+                  (CAudioPumpDspResourceTracker::AudioPumpDspResourceTokenContext **)(v22 + 48),
                   v32,
                   (struct CAudioPumpDspResourceTracker **)&SRWLock[5]);
           v26 = v25;
           if ( v25 >= 0 )
           {
             v33 = 0LL;
-            v27 = *(__int64 (__fastcall ***)(_BYTE *, GUID *, int *))v22;
+            v27 = *(__int64 (__fastcall ***)(__int64, GUID *, int *))v22;
             *(_QWORD *)v29 = 0LL;
             v28 = (*v27)(v22, &GUID_00000038_0000_0000_c000_000000000046, v29);
             if ( v28 >= 0 )
             {
-              v28 = (*(__int64 (__fastcall **)(_QWORD, RTL_SRWLOCK **))(**(_QWORD **)v29 + 24LL))(*(_QWORD *)v29, &v33);
+              v28 = (*(__int64 (__fastcall **)(_QWORD, PSRWLOCK *))(**(_QWORD **)v29 + 24LL))(*(_QWORD *)v29, &v33);
             }
             wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)v29);
             if ( v28 >= 0 )
@@ -187,7 +187,7 @@ __int64 __fastcall TokenManager<CAudioPumpDspResourceTracker>::AcquireToken<CAud
                   (__int64 *)&v33);
                 v8[1].Ptr = (char *)v8[1].Ptr + 8;
               }
-              (**(void (__fastcall ***)(_BYTE *, GUID *, _QWORD *))v22)(
+              (**(void (__fastcall ***)(__int64, GUID *, _QWORD *))v22)(
                 v22,
                 &GUID_00000000_0000_0000_c000_000000000046,
                 a4);
@@ -250,7 +250,7 @@ __int64 __fastcall TokenManager<CAudioPumpDspResourceTracker>::AcquireToken<CAud
     LODWORD(a5) = wil::details::in1diag3::Return_CaughtException(
                     retaddr,
                     (void *)0x13A,
-                    (unsigned int)"avcore\\audiocore\\server\\inc\\ResourceTokenManager.h",
+                    (__int64)"avcore\\audiocore\\server\\inc\\ResourceTokenManager.h",
                     v13);
     return (unsigned int)a5;
   }

@@ -74,25 +74,25 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   signed __int64 v34; // rax
   signed __int64 v35; // rtt
   unsigned int v36; // r12d
-  signed __int64 *v37; // rsi
+  __int64 *v37; // rsi
   signed __int64 v38; // rax
   signed __int64 v39; // rdx
-  signed __int64 v40; // rtt
+  __int64 v40; // rtt
   volatile signed __int32 *v41; // r13
-  signed __int64 *v42; // rbx
+  __int64 *v42; // rbx
   signed __int64 v43; // rax
   signed __int64 v44; // rdx
-  signed __int64 v45; // rtt
+  __int64 v45; // rtt
   __int16 v46; // dx
   bool v47; // zf
   signed __int64 v48; // rax
   __int64 v49; // rcx
   char v50; // r14
   __int64 v51; // rdi
-  signed __int64 *v52; // rbx
+  __int64 *v52; // rbx
   signed __int64 v53; // rax
   signed __int64 v54; // rdx
-  signed __int64 v55; // rtt
+  __int64 v55; // rtt
   __int64 v56; // rbx
   unsigned __int64 v57; // rcx
   unsigned __int64 v58; // rdx
@@ -117,10 +117,10 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   unsigned __int8 v78; // bp
   _QWORD *v79; // rax
   int v80; // eax
-  signed __int64 *v81; // rdi
+  __int64 *v81; // rdi
   signed __int64 v82; // rax
   signed __int64 v83; // rdx
-  signed __int64 v84; // rtt
+  __int64 v84; // rtt
   WCHAR v85; // ax
   __int64 *v86; // rsi
   unsigned __int8 CurrentIrql; // bp
@@ -141,16 +141,16 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   __int16 v102; // r13
   __int64 v103; // rsi
   struct _KTHREAD *v104; // rax
-  __int64 v105; // rbx
+  _DWORD *v105; // rbx
   __m128i *ComponentNameAtIndex; // rax
   __int64 v107; // rdx
   __int64 v108; // r8
   int v109; // edx
   __int64 v110; // rdi
-  signed __int64 *v111; // rbx
+  __int64 *v111; // rbx
   signed __int64 v112; // rax
   signed __int64 v113; // rdx
-  signed __int64 v114; // rtt
+  __int64 v114; // rtt
   __int64 v115; // rbx
   unsigned __int64 v116; // rcx
   unsigned __int64 v117; // rdx
@@ -170,10 +170,10 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   signed __int64 v131; // rax
   bool v132; // dl
   int v133; // ecx
-  signed __int64 *v134; // rdi
+  __int64 *v134; // rdi
   signed __int64 v135; // rax
   signed __int64 v136; // rdx
-  signed __int64 v137; // rtt
+  __int64 v137; // rtt
   __int64 v138; // rcx
   __int64 *v139; // rax
   __int64 *v140; // r15
@@ -362,9 +362,9 @@ LABEL_31:
                 {
 LABEL_50:
                   v41 = (volatile signed __int32 *)P;
-                  v42 = (signed __int64 *)(*((_QWORD *)P + 206)
-                                         + 24
-                                         * ((unsigned int)(*((_DWORD *)P + 414) - 1) & ((101027 * (v13 ^ (v13 >> 9))) ^ ((unsigned __int64)(101027 * (v13 ^ (v13 >> 9))) >> 9))));
+                  v42 = (__int64 *)(*((_QWORD *)P + 206)
+                                  + 24
+                                  * ((unsigned int)(*((_DWORD *)P + 414) - 1) & ((101027 * (v13 ^ (v13 >> 9))) ^ ((unsigned __int64)(101027 * (v13 ^ (v13 >> 9))) >> 9))));
                   v42[1] = 0LL;
                   _m_prefetchw(v42);
                   v43 = *v42;
@@ -422,7 +422,7 @@ LABEL_145:
                   }
                   if ( !_interlockedbittestandreset((volatile signed __int32 *)&CmpDelayedCloseTableLock, 0) )
                   {
-                    ExpAcquireFastMutexContended((__int64)&CmpDelayedCloseTableLock, (__int64)v86);
+                    ExpAcquireFastMutexContended(&CmpDelayedCloseTableLock, (__int64)v86);
                   }
                   if ( v86 )
                   {
@@ -474,9 +474,9 @@ LABEL_36:
                 }
                 else
                 {
-                  v37 = (signed __int64 *)(*((_QWORD *)P + 206)
-                                         + 24
-                                         * ((unsigned int)(*((_DWORD *)P + 414) - 1) & ((101027 * (v13 ^ (v13 >> 9))) ^ ((unsigned __int64)(101027 * (v13 ^ (v13 >> 9))) >> 9))));
+                  v37 = (__int64 *)(*((_QWORD *)P + 206)
+                                  + 24
+                                  * ((unsigned int)(*((_DWORD *)P + 414) - 1) & ((101027 * (v13 ^ (v13 >> 9))) ^ ((unsigned __int64)(101027 * (v13 ^ (v13 >> 9))) >> 9))));
                   v37[1] = 0LL;
                   _m_prefetchw(v37);
                   v38 = *v37;
@@ -557,7 +557,7 @@ LABEL_4:
     if ( (*(_DWORD *)(v49 + 160) & 0x20) != 0 && *(struct _KTHREAD **)(v49 + 4168) != KeGetCurrentThread() )
     {
       v60 = -1073741772;
-      v105 = (__int64)a5;
+      v105 = a5;
       if ( CmpLoadingSystemHivesActive
         && (struct _KTHREAD *)CmpMountThread != KeGetCurrentThread()
         && a5
@@ -576,11 +576,11 @@ LABEL_4:
     }
     if ( (*(_DWORD *)(v9 + 8) & 0x40000) != 0 )
     {
-      v105 = (__int64)a5;
+      v105 = a5;
       v60 = -1073740763;
       v109 = 394496;
 LABEL_200:
-      CmpRecordParseFailure(v105, v109, v60);
+      CmpRecordParseFailure((__int64)v105, v109, v60);
       if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v9, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
       {
         goto LABEL_45;
@@ -594,9 +594,9 @@ LABEL_200:
                   * ((unsigned int)(*(_DWORD *)(v110 + 1656) - 1) & ((unsigned int)(101027
                                                                                   * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9)))
                   + 8) = 0LL;
-        v111 = (signed __int64 *)(*(_QWORD *)(*(_QWORD *)(BugCheckParameter4 + 32) + 1648LL)
-                                + 24
-                                * ((unsigned int)(*(_DWORD *)(*(_QWORD *)(BugCheckParameter4 + 32) + 1656LL) - 1) & ((unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9))));
+        v111 = (__int64 *)(*(_QWORD *)(*(_QWORD *)(BugCheckParameter4 + 32) + 1648LL)
+                         + 24
+                         * ((unsigned int)(*(_DWORD *)(*(_QWORD *)(BugCheckParameter4 + 32) + 1656LL) - 1) & ((unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9))));
         _m_prefetchw(v111);
         v112 = *v111;
         v113 = *v111 - 16;
@@ -785,9 +785,9 @@ LABEL_200:
       {
         CmpUnlockKcb(v128);
       }
-      v134 = (signed __int64 *)(*(_QWORD *)(v120 + 1648)
-                              + 24
-                              * ((unsigned int)(*(_DWORD *)(v120 + 1656) - 1) & ((101027 * (v119 ^ (v119 >> 9))) ^ ((unsigned __int64)(101027 * (v119 ^ (v119 >> 9))) >> 9))));
+      v134 = (__int64 *)(*(_QWORD *)(v120 + 1648)
+                       + 24
+                       * ((unsigned int)(*(_DWORD *)(v120 + 1656) - 1) & ((101027 * (v119 ^ (v119 >> 9))) ^ ((unsigned __int64)(101027 * (v119 ^ (v119 >> 9))) >> 9))));
       v134[1] = 0LL;
       _m_prefetchw(v134);
       v135 = *v134;
@@ -818,9 +818,9 @@ LABEL_200:
                 * ((unsigned int)(*(_DWORD *)(v51 + 1656) - 1) & ((unsigned int)(101027
                                                                                * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9)))
                 + 8) = 0LL;
-      v52 = (signed __int64 *)(*(_QWORD *)(*(_QWORD *)(BugCheckParameter4 + 32) + 1648LL)
-                             + 24
-                             * ((unsigned int)(*(_DWORD *)(*(_QWORD *)(BugCheckParameter4 + 32) + 1656LL) - 1) & ((unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9))));
+      v52 = (__int64 *)(*(_QWORD *)(*(_QWORD *)(BugCheckParameter4 + 32) + 1648LL)
+                      + 24
+                      * ((unsigned int)(*(_DWORD *)(*(_QWORD *)(BugCheckParameter4 + 32) + 1656LL) - 1) & ((unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9))));
       _m_prefetchw(v52);
       v53 = *v52;
       v54 = *v52 - 16;
@@ -1003,7 +1003,7 @@ LABEL_200:
           }
           if ( !_interlockedbittestandreset((volatile signed __int32 *)&CmpDelayedCloseTableLock, 0) )
           {
-            ExpAcquireFastMutexContended((__int64)&CmpDelayedCloseTableLock, (__int64)v77);
+            ExpAcquireFastMutexContended(&CmpDelayedCloseTableLock, (__int64)v77);
           }
           if ( v77 )
           {
@@ -1047,9 +1047,9 @@ LABEL_157:
     {
       CmpUnlockKcb(v71);
     }
-    v81 = (signed __int64 *)(*(_QWORD *)(v63 + 1648)
-                           + 24
-                           * ((unsigned int)(*(_DWORD *)(v63 + 1656) - 1) & ((101027 * (v62 ^ (v62 >> 9))) ^ ((unsigned __int64)(101027 * (v62 ^ (v62 >> 9))) >> 9))));
+    v81 = (__int64 *)(*(_QWORD *)(v63 + 1648)
+                    + 24
+                    * ((unsigned int)(*(_DWORD *)(v63 + 1656) - 1) & ((101027 * (v62 ^ (v62 >> 9))) ^ ((unsigned __int64)(101027 * (v62 ^ (v62 >> 9))) >> 9))));
     v81[1] = 0LL;
     _m_prefetchw(v81);
     v82 = *v81;

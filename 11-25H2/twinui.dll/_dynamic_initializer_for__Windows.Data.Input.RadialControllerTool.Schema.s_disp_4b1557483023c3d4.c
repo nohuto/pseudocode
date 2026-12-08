@@ -33,5 +33,5 @@ int dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema:
     (__int64)v3,
     *(_QWORD *)(v3[0] + 8));
   std::_Deallocate<16,0>((void *)v3[0], (struct std::nothrow_t *)0x60);
-  return atexit((void (__cdecl *)())dynamic_atexit_destructor_for__Windows::Data::Input::RadialControllerTool::Schema::s_displayName_metadata__);
+  return atexit(dynamic_atexit_destructor_for__Windows::Data::Input::RadialControllerTool::Schema::s_displayName_metadata__);
 }

@@ -10,9 +10,9 @@
  *     RtlStringCchCopyW
  */
 
-void __fastcall PopLogNotifyDevice(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall PopLogNotifyDevice(__int64 a1, __int64 a2, PIRP a3)
 {
-  __int64 v6; // rdx
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // rdx
   __int64 v7; // rax
   __int64 v8; // rcx
   __int64 v9; // rax
@@ -25,13 +25,13 @@ void __fastcall PopLogNotifyDevice(__int64 a1, __int64 a2, __int64 a3)
   memset(v11, 0, sizeof(v11));
   if ( (xmmword_140D1EAD0 & 0x8000) != 0 )
   {
-    v6 = *(_QWORD *)(a3 + 184);
+    CurrentStackLocation = a3->Tail.Overlay.CurrentStackLocation;
     v7 = *(_QWORD *)(a1 + 8);
     v11[0] = a3;
     v11[1] = *(_QWORD *)(v7 + 24);
-    *(_WORD *)((char *)&v11[2] + 1) = *(_WORD *)(v6 - 72);
-    HIDWORD(v11[2]) = *(_DWORD *)(v6 - 56);
-    LODWORD(v11[3]) = *(_DWORD *)(v6 - 48);
+    *(_WORD *)((char *)&v11[2] + 1) = *(_WORD *)&CurrentStackLocation[-1].MajorFunction;
+    HIDWORD(v11[2]) = CurrentStackLocation[-1].Parameters.Create.Options;
+    LODWORD(v11[3]) = CurrentStackLocation[-1].Parameters.Read.ByteOffset.LowPart;
     if ( a2 )
     {
       v8 = *(_QWORD *)(a2 + 72);

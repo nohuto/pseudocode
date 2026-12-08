@@ -19,8 +19,8 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IWinRTApplicationView,wil::err_ex
         __int64 *a3)
 {
   __int64 *v4; // rbx
-  __int64 v6; // rsi
-  __int64 v7; // rax
+  signed __int64 v6; // rsi
+  signed __int64 v7; // rax
   unsigned __int64 v8; // rdi
   unsigned __int64 v9; // rcx
   unsigned __int64 v10; // rdx
@@ -71,7 +71,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IWinRTApplicationView,wil::err_ex
   {
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       v14,
-      *a3);
+      (struct IInspectable *)*a3);
     v26 = v14;
     v16 = a1[1];
     v17 = *a1;

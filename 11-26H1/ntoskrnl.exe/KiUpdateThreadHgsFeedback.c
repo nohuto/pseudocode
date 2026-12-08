@@ -17,13 +17,13 @@
  *     HalpInterruptSendIpi
  */
 
-void __fastcall KiUpdateThreadHgsFeedback(_BYTE *a1, __int64 a2, __int64 a3, char a4)
+void __fastcall KiUpdateThreadHgsFeedback(struct _KPRCB *a1, __int64 a2, __int64 a3, char a4)
 {
   __int64 v7; // rdi
   unsigned __int64 v8; // r9
   unsigned __int64 v9; // r8
   unsigned __int64 v10; // rax
-  char v11; // al
+  unsigned __int8 CpuVendor; // al
   __int64 v12; // rdx
   __int64 v13; // rax
   unsigned __int8 v14; // r15
@@ -63,9 +63,9 @@ void __fastcall KiUpdateThreadHgsFeedback(_BYTE *a1, __int64 a2, __int64 a3, cha
   {
     return;
   }
-  v11 = a1[141];
+  CpuVendor = a1->CpuVendor;
   v12 = 0LL;
-  if ( v11 == 2 )
+  if ( CpuVendor == 2 )
   {
     v13 = __readmsr(0x17D2u);
     v14 = v13;
@@ -76,7 +76,7 @@ LABEL_9:
   }
   v14 = 0;
   LOBYTE(v15) = 0;
-  if ( v11 == 1 )
+  if ( CpuVendor == 1 )
   {
     v13 = __readmsr(0xC0000501);
     v14 = v13 & 7;
@@ -91,7 +91,7 @@ LABEL_10:
     v28[1] = 16LL;
     v29[1] = KeGetCurrentPrcb()->Number;
     v28[0] = v29;
-    EtwTraceKernelEvent((unsigned int)v28, 1, -1610612608, 3960, 514);
+    EtwTraceKernelEvent((__int64)v28, 1u, 0xA0000080, 3960, 0x202u);
   }
   if ( (_BYTE)v15 && v14 < (unsigned int)KiHgsPlusConfiguration )
   {
@@ -168,10 +168,10 @@ LABEL_10:
 LABEL_26:
   if ( !a4 )
   {
-    a1[14649] = 1;
-    if ( a1[32] )
+    a1->QuantumEnd = 1;
+    if ( a1->NestingLevel )
     {
-      a1[6] = 1;
+      a1->InterruptRequest = 1;
     }
     else
     {

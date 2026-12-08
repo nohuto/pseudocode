@@ -26,7 +26,7 @@ void __fastcall SynthesizeMouseInput(
         __int64 a9)
 {
   LARGE_INTEGER *MouseProcessor; // rbx
-  const struct tagUIPI_INFO_INT *v13; // r9
+  struct tagUIPI_INFO_INT *v13; // r9
   __int128 v14; // [rsp+48h] [rbp-C0h] BYREF
   __int64 v15; // [rsp+58h] [rbp-B0h]
   __int64 v16; // [rsp+60h] [rbp-A8h]

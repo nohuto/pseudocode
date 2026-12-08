@@ -7,20 +7,20 @@
  *     IoGetRequestorProcess
  */
 
-bool __fastcall IopDoesCompletionNeedsApc(__int64 a1)
+bool __fastcall IopDoesCompletionNeedsApc(PIRP a1)
 {
-  unsigned int v2; // eax
+  unsigned int Status; // eax
   struct _KPROCESS *Process; // rbx
 
-  if ( (*(_BYTE *)(a1 + 16) & 0x50) != 0x50 )
+  if ( (a1->Flags & 0x50) != 0x50 )
   {
     return 0;
   }
-  v2 = *(_DWORD *)(a1 + 48);
-  if ( v2 == -2147483626 || v2 >> 30 == 3 )
+  Status = a1->IoStatus.Status;
+  if ( Status == -2147483626 || Status >> 30 == 3 )
   {
     return 0;
   }
   Process = KeGetCurrentThread()->ApcState.Process;
-  return IoGetRequestorProcess((PIRP)a1) != Process;
+  return IoGetRequestorProcess(a1) != Process;
 }

@@ -6,7 +6,7 @@
  *     <none>
  */
 
-bool __fastcall PpvUtilIsHardwareBeingVerified(__int64 a1)
+bool __fastcall PpvUtilIsHardwareBeingVerified(struct _DRIVER_OBJECT *a1)
 {
   __int64 v1; // rcx
   int v2; // eax
@@ -15,7 +15,7 @@ bool __fastcall PpvUtilIsHardwareBeingVerified(__int64 a1)
   result = 0;
   if ( a1 )
   {
-    v1 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL);
+    v1 = *((_QWORD *)a1->MajorFunction[25] + 5);
     if ( v1 )
     {
       v2 = *(_DWORD *)(v1 + 396);

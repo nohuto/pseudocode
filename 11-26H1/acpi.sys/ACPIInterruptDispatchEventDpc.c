@@ -97,7 +97,7 @@ void __fastcall ACPIInterruptDispatchEventDpc(
   PVOID P; // [rsp+60h] [rbp-A0h]
   __int64 v66; // [rsp+68h] [rbp-98h] BYREF
   PVOID v67; // [rsp+70h] [rbp-90h] BYREF
-  __int64 (__fastcall *v68)(); // [rsp+78h] [rbp-88h]
+  void *v68; // [rsp+78h] [rbp-88h]
   __int64 v69; // [rsp+80h] [rbp-80h]
   __int128 v70; // [rsp+88h] [rbp-78h] BYREF
   __int128 v71; // [rsp+98h] [rbp-68h]
@@ -309,7 +309,7 @@ LABEL_77:
           v39 = ExAcquireSpinLockShared(&ACPINamespaceLock);
           v66 = 0LL;
           dword_14008BD48 = 0;
-          pszDest = 0;
+          pszDest[0] = 0;
           if ( (gDebugger & 0x1000) != 0 )
           {
             ConPrintf("\nProcess AML Debugger Request.\n");
@@ -352,7 +352,7 @@ LABEL_77:
           v69 = 0LL;
           Argument1 = 0LL;
           dword_14008BD48 = 0;
-          pszDest = 0;
+          pszDest[0] = 0;
           if ( (gDebugger & 0x1000) != 0 )
           {
             ConPrintf("\nProcess AML Debugger Request.\n");
@@ -400,7 +400,7 @@ LABEL_92:
                 goto LABEL_92;
               }
               v42 = Argument1;
-              v68 = (__int64 (__fastcall *)())&Simulator_AsyncEvalObjectCallBack;
+              v68 = Simulator_AsyncEvalObjectCallBack;
               P = Argument1;
               if ( *((_QWORD *)Argument1 + 8) == 1LL )
               {

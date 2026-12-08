@@ -89,7 +89,7 @@ LABEL_12:
   v23 = MiUpdateOldWorkingSetPagesTail;
   v21 = -1LL;
   v18 = v18 & 0xFFFF0FFF | 0x6000;
-  v19 = MiLockWorkingSetShared(BugCheckParameter1 + 1024);
+  v19 = MiLockWorkingSetShared((_KPROCESS *)(BugCheckParameter1 + 1024));
   if ( (*(_DWORD *)(BugCheckParameter1 + 500) & 0x20) != 0 )
   {
     v12 = -1073741558;

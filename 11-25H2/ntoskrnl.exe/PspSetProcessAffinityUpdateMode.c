@@ -13,7 +13,7 @@
  *     PspUpdateSingleProcessAffinity
  */
 
-__int64 __fastcall PspSetProcessAffinityUpdateMode(__int64 a1, int *a2)
+__int64 __fastcall PspSetProcessAffinityUpdateMode(struct _KTHREAD *a1, int *a2)
 {
   _KPROCESS *Process; // rsi
   int v4; // eax
@@ -58,7 +58,7 @@ __int64 __fastcall PspSetProcessAffinityUpdateMode(__int64 a1, int *a2)
   }
   else if ( (v6 & 0x80000) != 0 && KeDynamicPartitioningSupported )
   {
-    --*(_WORD *)(a1 + 484);
+    --a1->KernelApcDisable;
     v11 = KeAbPreAcquire((__int64)&PspAffinityUpdateLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PspAffinityUpdateLock, 17LL, 0LL) )
     {
@@ -70,14 +70,14 @@ __int64 __fastcall PspSetProcessAffinityUpdateMode(__int64 a1, int *a2)
     }
     if ( !(unsigned int)KeIsEmptyAffinityEx(PspLastUpdateAffinityMask) )
     {
-      PspUpdateSingleProcessAffinity(a1, (__int64)Process, (struct _KAFFINITY_EX *)PspLastUpdateAffinityMask);
+      PspUpdateSingleProcessAffinity((__int64)a1, (__int64)Process, (struct _KAFFINITY_EX *)PspLastUpdateAffinityMask);
     }
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PspAffinityUpdateLock, 0LL, 17LL) != 17 )
     {
       ExfReleasePushLockShared((signed __int64 *)&PspAffinityUpdateLock);
     }
     KeAbPostRelease((ULONG_PTR)&PspAffinityUpdateLock);
-    KiLeaveCriticalRegionUnsafe(a1);
+    KiLeaveCriticalRegionUnsafe((__int64)a1);
   }
   return 0LL;
 }

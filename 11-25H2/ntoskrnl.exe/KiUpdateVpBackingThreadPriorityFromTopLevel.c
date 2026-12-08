@@ -34,16 +34,16 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(ULONG_PTR BugCheckPa
   __int64 v19; // rdi
   unsigned __int64 v20; // rcx
   int v21; // edx
-  __int64 *v22; // r15
+  _KPRCB **v22; // r15
   __int64 v23; // r12
-  __int64 v24; // rcx
+  _KPRCB *v24; // rcx
   int v25; // edx
-  __int64 *v26; // r15
+  _KPRCB **v26; // r15
   __int64 v27; // r12
-  __int64 v28; // rcx
+  _KPRCB *v28; // rcx
   __int64 v29; // [rsp+30h] [rbp-50h] BYREF
-  __int64 *v30; // [rsp+38h] [rbp-48h] BYREF
-  __int64 *v31; // [rsp+40h] [rbp-40h] BYREF
+  _KPRCB **v30; // [rsp+38h] [rbp-48h] BYREF
+  _KPRCB **v31; // [rsp+40h] [rbp-40h] BYREF
   volatile __int64 *v32; // [rsp+48h] [rbp-38h] BYREF
   __int64 v33; // [rsp+50h] [rbp-30h] BYREF
   __int64 v34; // [rsp+58h] [rbp-28h] BYREF
@@ -95,11 +95,11 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(ULONG_PTR BugCheckPa
     *(_BYTE *)(BugCheckParameter1 + 870) = 0;
     *(_WORD *)(BugCheckParameter1 + 518) &= 0xF00Fu;
   }
-  v14 = KiComputeThreadPriority(BugCheckParameter1, 0, 0);
+  v14 = KiComputeThreadPriority((PKTHREAD)BugCheckParameter1, 0, 0);
   v15 = v14;
   if ( v14 != v13 )
   {
-    KiSetPriorityThread(BugCheckParameter1, a2, v14);
+    KiSetPriorityThread((PKTHREAD)BugCheckParameter1, a2, v14);
   }
   v16 = *(unsigned __int8 *)(BugCheckParameter1 + 1122);
   if ( *(_BYTE *)(BugCheckParameter1 + 1122) )
@@ -117,7 +117,12 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(ULONG_PTR BugCheckPa
   {
     v33 = 0LL;
     v37 = 0LL;
-    v18 = KiAcquireThreadStateLockForWrite(BugCheckParameter1, &v29, &v33, &v32, (volatile signed __int64 **)&v37);
+    v18 = KiAcquireThreadStateLockForWrite(
+            (struct _KTHREAD *)BugCheckParameter1,
+            &v29,
+            &v33,
+            &v32,
+            (volatile signed __int64 **)&v37);
     *(_BYTE *)(BugCheckParameter1 + 516) = v16;
     v19 = v29;
     v20 = (unsigned int)v18 - 2;
@@ -137,7 +142,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(ULONG_PTR BugCheckPa
           do
           {
             v28 = *v26;
-            *(_BYTE *)(*(_QWORD *)(*v26 + 56) + 64LL) ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v26 + 56) + 64LL)) & 7;
+            (*v26)->PriorityState[64].AllFields ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ (*v26)->PriorityState[64].AllFields) & 7;
             KiUpdateThreadQosGroupingSummaries(v28);
             ++v26;
             --v27;
@@ -160,7 +165,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(ULONG_PTR BugCheckPa
         do
         {
           v24 = *v22;
-          *(_BYTE *)(*(_QWORD *)(*v22 + 56) + 64LL) ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v22 + 56) + 64LL)) & 7;
+          (*v22)->PriorityState[64].AllFields ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ (*v22)->PriorityState[64].AllFields) & 7;
           KiUpdateThreadQosGroupingSummaries(v24);
           ++v22;
           --v23;

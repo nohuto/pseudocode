@@ -57,7 +57,7 @@ __int64 __fastcall IommupPasidDeviceCreate(__int64 a1, int a2, __int64 *a3)
     *(_QWORD *)(a1 + 368) = v9;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 376), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 376));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 376));
     }
     KeAbPostRelease(a1 + 376);
     v3 = v9;

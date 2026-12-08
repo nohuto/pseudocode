@@ -23,7 +23,7 @@ __int64 __fastcall TxfAdvanceBaseLsn(__int64 a1, __int64 a2)
 {
   __int64 v4; // r14
   PVOID *v6; // rcx
-  _DWORD *v7; // r15
+  __int64 v7; // r15
   _DWORD *v8; // rbx
   int LogFileInformation; // eax
   unsigned int v10; // r15d
@@ -63,7 +63,7 @@ __int64 __fastcall TxfAdvanceBaseLsn(__int64 a1, __int64 a2)
   ULONG pcbInfoBuffer; // [rsp+80h] [rbp-108h] BYREF
   NTSTATUS v45; // [rsp+84h] [rbp-104h]
   CLFS_LSN plsn2; // [rsp+88h] [rbp-100h] BYREF
-  PVOID *v47; // [rsp+90h] [rbp-F8h]
+  __int64 v47; // [rsp+90h] [rbp-F8h]
   _DWORD *v48; // [rsp+98h] [rbp-F0h]
   CLFS_LSN *v49; // [rsp+A0h] [rbp-E8h]
   LARGE_INTEGER Interval; // [rsp+A8h] [rbp-E0h] BYREF
@@ -102,7 +102,7 @@ __int64 __fastcall TxfAdvanceBaseLsn(__int64 a1, __int64 a2)
     McTemplateU0spj_EtwWriteTransfer(4LL, &txftrans_c16703, "TxfAdvanceBaseLsn", a2, a2 + 672);
   }
   v6 = (PVOID *)(a2 + 184);
-  v7 = (_DWORD *)(a1 + 16);
+  v7 = a1 + 16;
   v8 = (_DWORD *)(a1 + 16);
   while ( 1 )
   {
@@ -112,8 +112,8 @@ __int64 __fastcall TxfAdvanceBaseLsn(__int64 a1, __int64 a2)
     {
       KeWaitForSingleObject(*v6, Executive, 0, 0, 0LL);
       v35[0] = 1;
-      v8 = v7;
-      v48 = v7;
+      v8 = (_DWORD *)v7;
+      v48 = (_DWORD *)v7;
     }
     NtfsPurgeFileRecordCache(a1);
     *(_DWORD *)(a1 + 4) |= 0x200u;
@@ -354,7 +354,7 @@ LABEL_105:
       ++*(_DWORD *)(v16 + 4);
       ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(v16 + 24) + 80LL));
     }
-    v47 = (PVOID *)(a2 + 184);
+    v47 = a2 + 184;
     KeReleaseMutex(*(PRKMUTEX *)(a2 + 184), 0);
     v35[0] = 0;
     v10 = TxfTryAbortTransaction(a1, a2, v16, 0, 0);
@@ -439,8 +439,8 @@ LABEL_104:
     KeWaitForSingleObject(*(PVOID *)(a2 + 184), Executive, 0, 0, 0LL);
     v35[0] = 1;
 LABEL_46:
-    v6 = v47;
-    v7 = (_DWORD *)(a1 + 16);
+    v6 = (PVOID *)v47;
+    v7 = a1 + 16;
   }
   if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
     && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x8000000) != 0 )

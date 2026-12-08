@@ -19,11 +19,11 @@ char __fastcall HolographicPositioner::_IsViewContextHolographic(
         struct Windows::Foundation::Collections::IPropertySet *a3)
 {
   __int64 v6; // rax
-  int *p_ApplicationViewUniqueIdForTracing; // rdx
+  struct IUnknown *p_ApplicationViewUniqueIdForTracing; // rdx
   int *v8; // rcx
   int IsPropertySetContextHolographic; // eax
   int ApplicationViewUniqueIdForTracing; // [rsp+20h] [rbp-10h] BYREF
-  int v12[3]; // [rsp+24h] [rbp-Ch] BYREF
+  struct IUnknown v12; // [rsp+24h] [rbp-Ch] BYREF
   int v13; // [rsp+58h] [rbp+28h] BYREF
 
   if ( HolographicPositioner::_IsViewTypeHolographicCompatible(
@@ -36,9 +36,9 @@ char __fastcall HolographicPositioner::_IsViewContextHolographic(
       && (v13 == 1 || v13 == 2 || (unsigned int)(v13 - 3) <= 1) )
     {
       ApplicationViewUniqueIdForTracing = HolographicPositioner::_GetApplicationViewUniqueIdForTracing(a2);
-      p_ApplicationViewUniqueIdForTracing = &ApplicationViewUniqueIdForTracing;
-      v8 = v12;
-      v12[0] = 1;
+      p_ApplicationViewUniqueIdForTracing = (struct IUnknown *)&ApplicationViewUniqueIdForTracing;
+      v8 = (int *)&v12;
+      LODWORD(v12.lpVtbl) = 1;
 LABEL_7:
       HolographicPositionerTelemetry::LaunchInHolographic<enum HolographicLaunchReason,unsigned int>(
         v8,
@@ -50,11 +50,11 @@ LABEL_7:
                                         (__int64)a3);
     if ( IsPropertySetContextHolographic == 2 )
     {
-      v12[0] = HolographicPositioner::_GetApplicationViewUniqueIdForTracing(a2);
+      LODWORD(v12.lpVtbl) = HolographicPositioner::_GetApplicationViewUniqueIdForTracing(a2);
       ApplicationViewUniqueIdForTracing = 0;
       HolographicPositionerTelemetry::LaunchInHolographic<enum HolographicLaunchReason,unsigned int>(
         &ApplicationViewUniqueIdForTracing,
-        v12);
+        &v12);
       if ( HolographicPositioner::_IsViewWin32Slate((void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a2, v13) )
       {
         *((_BYTE *)this + 312) = 1;
@@ -64,8 +64,8 @@ LABEL_7:
     if ( IsPropertySetContextHolographic != 1
       && HolographicPositioner::_IsViewPropertySetHeuristicHolographic(this, a2, a3) )
     {
-      v12[0] = HolographicPositioner::_GetApplicationViewUniqueIdForTracing(a2);
-      p_ApplicationViewUniqueIdForTracing = v12;
+      LODWORD(v12.lpVtbl) = HolographicPositioner::_GetApplicationViewUniqueIdForTracing(a2);
+      p_ApplicationViewUniqueIdForTracing = &v12;
       v8 = &ApplicationViewUniqueIdForTracing;
       ApplicationViewUniqueIdForTracing = 2;
       goto LABEL_7;

@@ -40,7 +40,7 @@ void __fastcall PopPlNotifyDeviceFState(__int64 a1, unsigned int a2, unsigned in
   int v27; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v28; // [rsp+60h] [rbp-A0h] BYREF
   struct _EVENT_DATA_DESCRIPTOR v29; // [rsp+70h] [rbp-90h] BYREF
-  int *v30; // [rsp+90h] [rbp-70h]
+  unsigned int *v30; // [rsp+90h] [rbp-70h]
   __int64 v31; // [rsp+98h] [rbp-68h]
   __int64 v32; // [rsp+A0h] [rbp-60h]
   __int64 v33; // [rsp+A8h] [rbp-58h]
@@ -87,7 +87,7 @@ void __fastcall PopPlNotifyDeviceFState(__int64 a1, unsigned int a2, unsigned in
       if ( (unsigned int)dword_140E075F8 > 5 )
       {
         v31 = 2LL;
-        v30 = (int *)&v23;
+        v30 = &v23;
         v15 = "Beginning";
         v32 = v28;
         v33 = 16LL;

@@ -48,16 +48,16 @@ __int64 __fastcall InputDialMenuStateModel::AddKnownIconEntryToCustomMenuSection
     switch ( a6 )
     {
       case 1u:
-        v13 = &unk_180438FD8;
+        v13 = word_180438FD8;
         break;
       case 2u:
-        v13 = &unk_180438FE0;
+        v13 = word_180438FE0;
         break;
       case 3u:
-        v13 = &unk_180438F8C;
+        v13 = word_180438F8C;
         break;
       case 4u:
-        v13 = &unk_180438FDC;
+        v13 = word_180438FDC;
         break;
       case 5u:
         v13 = &unk_180438F98;
@@ -90,7 +90,7 @@ LABEL_24:
   }
   else
   {
-    v13 = &unk_18041B578;
+    v13 = word_18041B578;
   }
   v17[0] = a7;
   v17[1] = 0;

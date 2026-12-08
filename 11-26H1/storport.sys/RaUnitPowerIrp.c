@@ -83,7 +83,7 @@ __int64 __fastcall RaUnitPowerIrp(__int64 a1, __int64 a2)
   unsigned int v69; // [rsp+6Ch] [rbp+3h]
   GUID Guid; // [rsp+70h] [rbp+7h] BYREF
 
-  v4 = RaUnitAcquireRemoveLock(a1, a2, 1);
+  v4 = RaUnitAcquireRemoveLock(a1, (_IRP *)a2, 1);
   v5 = 0;
   v65 = v4;
   if ( v4 < 0 )

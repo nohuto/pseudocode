@@ -283,7 +283,7 @@ LABEL_97:
           {
             goto LABEL_50;
           }
-          v32 = (const EVENT_DESCRIPTOR *)&EventRender;
+          v32 = &EventRender;
         }
         McTemplateK0p_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, v32, v31, v66);
       }

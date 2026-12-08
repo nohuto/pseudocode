@@ -27,10 +27,10 @@ void __fastcall CRatingsControl::~CRatingsControl(CRatingsControl *this)
   {
     ImageList_Destroy(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 17);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 11);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 12);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 17);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 11);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 12);
   *(_QWORD *)this = &CSHAccessibleHWNDBase::`vftable'{for `IAccessible'};
   *((_QWORD *)this + 1) = &CSHAccessibleHWNDBase::`vftable'{for `IOleWindow'};
   *((_QWORD *)this + 2) = &CSHAccessibleHWNDBase::`vftable'{for `IEnumVARIANT'};

@@ -46,7 +46,7 @@ __int64 __fastcall TopBottomSnapLayout::CalculateSnapRegion(__int64 a1, __int64 
   __int128 v36; // [rsp+78h] [rbp-90h] BYREF
   __int128 v37; // [rsp+88h] [rbp-80h]
   __int128 v38; // [rsp+98h] [rbp-70h]
-  _BYTE v39[16]; // [rsp+A8h] [rbp-60h] BYREF
+  RECT v39; // [rsp+A8h] [rbp-60h] BYREF
   int v40[4]; // [rsp+B8h] [rbp-50h] BYREF
   int v41[4]; // [rsp+C8h] [rbp-40h] BYREF
   _BYTE v42[48]; // [rsp+D8h] [rbp-30h] BYREF
@@ -71,7 +71,7 @@ __int64 __fastcall TopBottomSnapLayout::CalculateSnapRegion(__int64 a1, __int64 
       *(_OWORD *)v41 = 0LL;
       v34 = 0LL;
       v35 = 0LL;
-      v12 = (RECT *)SnapLayoutHelpers::DetermineDefaultSnapRegionRect((__int64)v40, v10, v11);
+      v12 = (RECT *)SnapLayoutHelpers::DetermineDefaultSnapRegionRect((RECT *)v40, v10, v11);
       RectForRegion = SnapLayoutHelpers::GetRectForRegion(
                         v12,
                         0,
@@ -95,7 +95,7 @@ __int64 __fastcall TopBottomSnapLayout::CalculateSnapRegion(__int64 a1, __int64 
       *(_OWORD *)v40 = 0LL;
       v37 = 0LL;
       v38 = 0LL;
-      v17 = (RECT *)SnapLayoutHelpers::DetermineDefaultSnapRegionRect((__int64)v39, v9, (int *)(a4 + 8));
+      v17 = (RECT *)SnapLayoutHelpers::DetermineDefaultSnapRegionRect(&v39, v9, (int *)(a4 + 8));
       v18 = SnapLayoutHelpers::GetRectForRegion(
               v17,
               0,
@@ -137,7 +137,7 @@ LABEL_10:
     }
     else
     {
-      v14 = *(__m128i *)SnapLayoutHelpers::DetermineDefaultSnapRegionRect((__int64)v39, v10, v11);
+      v14 = *(__m128i *)SnapLayoutHelpers::DetermineDefaultSnapRegionRect(&v39, v10, v11);
     }
     *(_OWORD *)v40 = *(_OWORD *)(a5 + 40);
     v22 = *(_DWORD *)(a5 + 20);

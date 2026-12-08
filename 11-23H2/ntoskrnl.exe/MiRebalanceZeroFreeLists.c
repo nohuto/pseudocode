@@ -40,7 +40,7 @@ void __fastcall MiRebalanceZeroFreeLists(__int64 a1)
   v5 = *(_QWORD *)(a1 + 200);
   KeAcquireInStackQueuedSpinLock(&qword_140C67440, &LockHandle);
   *(_QWORD *)(a1 + 16464) = 0LL;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -8,7 +8,7 @@
  *     KeReleaseQueuedSpinLock
  */
 
-void __fastcall IopInsertRemoveDevice(__int64 a1, __int64 a2, char a3)
+void __fastcall IopInsertRemoveDevice(PDRIVER_OBJECT a1, __int64 a2, char a3)
 {
   KIRQL v6; // dl
   _QWORD *i; // rcx
@@ -16,8 +16,8 @@ void __fastcall IopInsertRemoveDevice(__int64 a1, __int64 a2, char a3)
   v6 = KeAcquireQueuedSpinLock(0xAuLL);
   if ( a3 )
   {
-    *(_QWORD *)(a2 + 16) = *(_QWORD *)(a1 + 8);
-    *(_QWORD *)(a1 + 8) = a2;
+    *(_QWORD *)(a2 + 16) = a1->DeviceObject;
+    a1->DeviceObject = (PDEVICE_OBJECT)a2;
   }
   else
   {

@@ -251,9 +251,9 @@ __int64 __fastcall NtfsQueryDirectory(__int64 a1, _IRP *a2, __int64 a3, __int64 
   unsigned __int64 v201; // [rsp+140h] [rbp-108h]
   _QWORD *v202; // [rsp+148h] [rbp-100h]
   __int64 v203; // [rsp+150h] [rbp-F8h]
-  void *v204; // [rsp+158h] [rbp-F0h]
+  _QWORD *v204; // [rsp+158h] [rbp-F0h]
   __int64 v205; // [rsp+160h] [rbp-E8h]
-  _DWORD *v206; // [rsp+168h] [rbp-E0h]
+  _QWORD *v206; // [rsp+168h] [rbp-E0h]
   _OWORD v207[2]; // [rsp+170h] [rbp-D8h] BYREF
   __int64 v208; // [rsp+190h] [rbp-B8h]
   _QWORD Source[12]; // [rsp+1A0h] [rbp-A8h] BYREF
@@ -631,11 +631,11 @@ LABEL_294:
   ExReleasePushLockEx(v108 + 656, 0LL);
   if ( v181 )
   {
-    NtfsAcquireSharedFcb(a1, v181, 0LL, 1);
+    NtfsAcquireSharedFcb((GUID *)a1, v181, 0LL, 1);
   }
   *((_QWORD *)v163 + 22) = 0LL;
 LABEL_54:
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)&v162[1] + 184LL), *(__int64 *)&v162[1], 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)&v162[1] + 184LL), *(__int64 *)&v162[1], 0);
   HIBYTE(v158) = 1;
   if ( (_BYTE)v158
     && (*(_DWORD *)(a1 + 12) & 0x200) == 0
@@ -647,7 +647,7 @@ LABEL_54:
   v32 = v20[1];
   v160 = (v32 & 1) != 0
       && ((v32 & 0x4000000) != 0 || (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)&v162[1] + 184LL) + 16LL) & 0x400) == 0);
-  v33 = TxfSetupTransactionContextFromCcb(a1, (__int64)CurrentStackLocation->FileObject, 0, 0, 0LL);
+  v33 = TxfSetupTransactionContextFromCcb(a1, CurrentStackLocation->FileObject, 0, 0, 0LL);
   v17 = v33;
   v164 = v33;
   if ( v33 )
@@ -681,7 +681,7 @@ LABEL_54:
     v18 = *(_QWORD *)&v162[1];
     goto LABEL_17;
   }
-  v194 = (char *)NtfsMapUserBuffer((__int64)Irp, 16);
+  v194 = (char *)NtfsMapUserBuffer(Irp, 16);
   v36 = 0LL;
   if ( Irp->MdlAddress )
   {
@@ -1901,7 +1901,7 @@ LABEL_17:
   NtfsCleanupTransaction(a1, v17, 0);
   if ( v17 >= 0 || (unsigned int)(v17 + 2147483643) <= 1 || v17 == -1073741809 )
   {
-    NtfsUpdateFileTimestampsForAccess((__int64)CurrentStackLocation->FileObject, *(_QWORD *)(v18 + 184), (__int64)v20);
+    NtfsUpdateFileTimestampsForAccess(CurrentStackLocation->FileObject, *(_QWORD *)(v18 + 184), (__int64)v20);
   }
   if ( (_BYTE)v158 )
   {
@@ -1956,7 +1956,7 @@ LABEL_17:
   {
     ExFreePoolWithTag(PoolWithTag, 0);
   }
-  if ( v20 != v206 )
+  if ( v20 != (_DWORD *)v206 )
   {
     DeallocateLocalIndexCcb(v20);
   }

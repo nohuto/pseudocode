@@ -26,32 +26,30 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
   __int64 v8; // r9
   char v9; // r14
   __int64 v10; // rdx
-  __int64 v11; // r8
-  char v12; // r15
+  char v11; // r15
   __int64 UserSessionState; // rax
-  __int64 v14; // rdx
+  __int64 v13; // rdx
   unsigned __int32 SpecificValueCaps; // ebx
-  __int64 v16; // r8
+  __int64 v15; // r8
   int SpecificButtonCaps; // eax
-  char v18; // di
-  PKEVENT v19; // r14
+  char v17; // di
+  PKEVENT v18; // r14
   LARGE_INTEGER PerformanceCounter; // rax
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  char v23; // bl
-  char v24; // di
-  __int64 v25; // rax
-  LARGE_INTEGER v26; // rax
-  bool v28; // zf
-  int v29; // edx
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  __int64 v32; // r9
-  char v33; // si
-  __int64 v34; // rax
-  char v35; // bl
-  char v36; // di
-  __int64 v37; // rax
+  __int64 v20; // rdx
+  char v21; // bl
+  char v22; // di
+  __int64 v23; // rax
+  LARGE_INTEGER v24; // rax
+  bool v26; // zf
+  int v27; // edx
+  __int64 v28; // rcx
+  __int64 v29; // r8
+  __int64 v30; // r9
+  char v31; // si
+  __int64 v32; // rax
+  char v33; // bl
+  char v34; // di
+  __int64 v35; // rax
   PHIDP_VALUE_CAPS ValueCaps; // [rsp+20h] [rbp-E0h]
   PUSHORT ValueCapsLength; // [rsp+28h] [rbp-D8h]
   _HIDP_PREPARSED_DATA *ValueCapsLengtha; // [rsp+28h] [rbp-D8h]
@@ -69,11 +67,11 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
   LARGE_INTEGER Timeout; // [rsp+88h] [rbp-78h] BYREF
   const WCHAR *QuadPart; // [rsp+90h] [rbp-70h] BYREF
   PVOID Object; // [rsp+98h] [rbp-68h] BYREF
-  _HIDP_VALUE_CAPS v55; // [rsp+A0h] [rbp-60h] BYREF
+  _HIDP_VALUE_CAPS v53; // [rsp+A0h] [rbp-60h] BYREF
   _HIDP_BUTTON_CAPS ButtonCaps; // [rsp+F0h] [rbp-10h] BYREF
 
   UsageValue = a4;
-  memset(&v55, 0, sizeof(v55));
+  memset(&v53, 0, sizeof(v53));
   memset(&ButtonCaps, 0, sizeof(ButtonCaps));
   v9 = 1;
   ButtonCapsLength[0] = 1;
@@ -94,14 +92,14 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
   {
     v9 = 0;
   }
-  v12 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+  v11 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v10, v11);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v10);
     WPP_RECORDER_AND_TRACE_SF_qDDdd(
       WPP_GLOBAL_Control->Logger,
       v9,
-      v12,
+      v11,
       *(void **)(UserSessionState + 20504),
       (__int64)ValueCaps,
       (__int64)ValueCapsLength,
@@ -112,10 +110,10 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
   PreparsedDataa = *(_HIDP_PREPARSED_DATA **)(a2 + 16);
   if ( a3 == 82 )
   {
-    SpecificValueCaps = HidP_GetSpecificValueCaps(HidP_Feature, 0xDu, 0, 0x52u, &v55, ButtonCapsLength, PreparsedDataa);
+    SpecificValueCaps = HidP_GetSpecificValueCaps(HidP_Feature, 0xDu, 0, 0x52u, &v53, ButtonCapsLength, PreparsedDataa);
     if ( SpecificValueCaps == 1114112 )
     {
-      **(_BYTE **)(a2 + 32) = v55.ReportID;
+      **(_BYTE **)(a2 + 32) = v53.ReportID;
       SpecificValueCaps = HidP_SetUsageValue(
                             HidP_Feature,
                             0xDu,
@@ -143,27 +141,27 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
     {
       goto LABEL_38;
     }
-    v28 = UsageValue == 0;
+    v26 = UsageValue == 0;
     **(_BYTE **)(a2 + 32) = ButtonCaps.ReportID;
-    if ( v28 )
+    if ( v26 )
     {
 LABEL_16:
-      v18 = 0;
+      v17 = 0;
       Object = 0LL;
       Timeout.QuadPart = 0LL;
       FileHandle = 0LL;
       EventHandle = 0LL;
       SpecificButtonCaps = RIMGetDeviceObjectPointer(
                              (UNICODE_STRING *)a1 + 12,
-                             v14,
-                             v16,
+                             v13,
+                             v15,
                              &FileHandle,
                              &Object,
                              (PDEVICE_OBJECT *)&Timeout);
       SpecificValueCaps = SpecificButtonCaps;
       if ( SpecificButtonCaps >= 0 )
       {
-        v19 = IoCreateNotificationEvent(0LL, &EventHandle);
+        v18 = IoCreateNotificationEvent(0LL, &EventHandle);
         PerformanceCounter = KeQueryPerformanceCounter(0LL);
         ReportLengtha = *(unsigned __int16 *)(a2 + 48);
         PreparsedDatab = *(PHIDP_PREPARSED_DATA *)(a2 + 32);
@@ -181,31 +179,31 @@ LABEL_16:
                               0);
         if ( SpecificValueCaps == 259 )
         {
-          if ( v19 )
+          if ( v18 )
           {
             Timeout.QuadPart = -10000000LL;
             if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
               || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-              || (v23 = 1, WPP_GLOBAL_Control->Level < 4u) )
+              || (v21 = 1, WPP_GLOBAL_Control->Level < 4u) )
             {
-              v23 = 0;
+              v21 = 0;
             }
-            v24 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-            if ( v23 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+            v22 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+            if ( v21 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
             {
-              v25 = W32GetUserSessionState(WPP_GLOBAL_Control, v21, v22);
+              v23 = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
               WPP_RECORDER_AND_TRACE_SF_(
                 WPP_GLOBAL_Control->Logger,
-                v23,
-                v24,
-                *(void **)(v25 + 20504),
+                v21,
+                v22,
+                *(void **)(v23 + 20504),
                 4u,
                 1u,
                 0x42u,
                 (GUID *)&WPP_3130e51692ac30c6ef930fb511443ae2_Traceguids);
             }
-            SpecificValueCaps = KeWaitForSingleObject(v19, Executive, 0, 0, &Timeout);
-            v18 = 0;
+            SpecificValueCaps = KeWaitForSingleObject(v18, Executive, 0, 0, &Timeout);
+            v17 = 0;
           }
           else
           {
@@ -215,11 +213,11 @@ LABEL_16:
         ObfDereferenceObject(Object);
         ZwClose(FileHandle);
         ZwClose(EventHandle);
-        v26 = KeQueryPerformanceCounter(0LL);
+        v24 = KeQueryPerformanceCounter(0LL);
         RimTelemetry::LogBlockingIoControlRequest(
           "DeliverConfigRequest",
           a1,
-          (unsigned __int64)(1000 * (v26.QuadPart - (_QWORD)QuadPart)) / gliQpcFreq.QuadPart,
+          (unsigned __int64)(1000 * (v24.QuadPart - (_QWORD)QuadPart)) / gliQpcFreq.QuadPart,
           SpecificValueCaps,
           0);
         SpecificButtonCaps = SpecificValueCaps;
@@ -249,23 +247,23 @@ LABEL_16:
 LABEL_38:
   if ( a3 != 87 && a3 != 88 )
   {
-    v18 = 0;
+    v17 = 0;
 LABEL_27:
     if ( SpecificButtonCaps < 0 )
     {
       if ( (unsigned int)dword_1402ABF20 > 5 && tlgKeywordOn((__int64)&dword_1402ABF20, 0x400000000000LL) )
       {
-        v29 = *((_DWORD *)a1 + 12);
+        v27 = *((_DWORD *)a1 + 12);
         LODWORD(EventHandle) = UsageValue;
         QuadPart = (const WCHAR *)*((_QWORD *)a1 + 25);
         LODWORD(FileHandle) = SpecificValueCaps;
         LOWORD(UsageValue) = a3;
-        Timeout.QuadPart = (LONGLONG)RimDeviceTypeToRimInputTypeString((__int64)a1, v29);
+        Timeout.QuadPart = (LONGLONG)RimDeviceTypeToRimInputTypeString((__int64)a1, v27);
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-          v30,
+          v28,
           byte_1402872EA,
-          v31,
-          v32,
+          v29,
+          v30,
           (const WCHAR **)&Timeout,
           &QuadPart,
           (__int64)&UsageValue,
@@ -276,17 +274,17 @@ LABEL_27:
         && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
         && WPP_GLOBAL_Control->Level >= 2u )
       {
-        v18 = 1;
+        v17 = 1;
       }
-      v33 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-      if ( v18 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      v31 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      if ( v17 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v34 = W32GetUserSessionState(WPP_GLOBAL_Control, v14, v16);
+        v32 = W32GetUserSessionState(WPP_GLOBAL_Control, v13);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v18,
-          v33,
-          *(void **)(v34 + 20504),
+          v17,
+          v31,
+          *(void **)(v32 + 20504),
           2u,
           1u,
           0x44u,
@@ -295,18 +293,18 @@ LABEL_27:
     }
     return SpecificValueCaps;
   }
-  v35 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v33 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
      && WPP_GLOBAL_Control->Level >= 4u;
-  v36 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-  if ( v35 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  v34 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+  if ( v33 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v37 = W32GetUserSessionState(WPP_GLOBAL_Control, v14, v16);
+    v35 = W32GetUserSessionState(WPP_GLOBAL_Control, v13);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
-      v35,
-      v36,
-      *(void **)(v37 + 20504),
+      v33,
+      v34,
+      *(void **)(v35 + 20504),
       4u,
       1u,
       0x43u,

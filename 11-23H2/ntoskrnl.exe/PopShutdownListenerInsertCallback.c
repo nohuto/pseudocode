@@ -56,7 +56,7 @@ __int64 __fastcall PopShutdownListenerInsertCallback(_QWORD *a1)
         SchedulerAssist[5] &= v10;
         if ( v11 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

@@ -21,7 +21,7 @@ __int64 __fastcall CAppSuggestedLocationsFolder::GetDisplayNameOf(
   CAppSuggestedLocationsFolder *v8; // rcx
   unsigned int v9; // edi
   const WCHAR *v10; // rcx
-  int v11; // eax
+  unsigned int v11; // eax
   void *ppv; // [rsp+30h] [rbp-D0h] BYREF
   LPCWSTR psz; // [rsp+38h] [rbp-C8h] BYREF
   PROPVARIANT propvar; // [rsp+40h] [rbp-C0h] BYREF

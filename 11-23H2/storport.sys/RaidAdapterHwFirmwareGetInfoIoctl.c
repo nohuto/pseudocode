@@ -57,7 +57,7 @@ LABEL_14:
     goto LABEL_14;
   }
   memset_0(MasterIrp, 0, CurrentStackLocation->Parameters.Read.Length);
-  v8 = RaTranslateMiniportFirmwareInfoToHwFirmwareInfo((__int64)a2, (__int64)v3);
+  v8 = RaTranslateMiniportFirmwareInfoToHwFirmwareInfo(a2, (__int64)v3);
   Length = CurrentStackLocation->Parameters.Read.Length;
   InfoFromMiniport = v8;
   if ( Length >= *(_DWORD *)(&MasterIrp->Size + 1) )

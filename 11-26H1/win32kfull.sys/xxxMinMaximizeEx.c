@@ -68,13 +68,13 @@ void __fastcall xxxMinMaximizeEx(__int64 a1, unsigned int a2, int a3, struct tag
 {
   struct tagMONITOR *v4; // r15
   __int64 v5; // rdi
-  __int64 v6; // rbx
+  struct tagMONITOR **v6; // rbx
   __int64 v7; // rax
   __m128i v8; // xmm6
   unsigned __int64 v9; // r12
   __int64 v10; // r13
   char v11; // cl
-  ULONG_PTR v12; // rax
+  struct tagMONITOR *v12; // rax
   char v13; // si
   char v14; // r14
   unsigned int v15; // ebx
@@ -95,8 +95,8 @@ void __fastcall xxxMinMaximizeEx(__int64 a1, unsigned int a2, int a3, struct tag
   __int64 v30; // rdx
   __int64 v31; // rcx
   __int64 UserSessionState; // rax
-  struct CHECKPOINT *Prop; // rax
-  struct CHECKPOINT *v34; // r14
+  __int64 Prop; // rax
+  __int64 v34; // r14
   int IsEnabledDeviceUsageNoInline; // eax
   int v36; // esi
   struct tagWND *v37; // rdx
@@ -190,7 +190,7 @@ void __fastcall xxxMinMaximizeEx(__int64 a1, unsigned int a2, int a3, struct tag
   char v125; // [rsp+59h] [rbp-AFh]
   char v126; // [rsp+5Ah] [rbp-AEh]
   int v127; // [rsp+68h] [rbp-A0h]
-  int v128; // [rsp+6Ch] [rbp-9Ch]
+  unsigned int v128; // [rsp+6Ch] [rbp-9Ch]
   char v129; // [rsp+70h] [rbp-98h]
   unsigned int v130; // [rsp+74h] [rbp-94h]
   int v131; // [rsp+78h] [rbp-90h]
@@ -223,7 +223,7 @@ void __fastcall xxxMinMaximizeEx(__int64 a1, unsigned int a2, int a3, struct tag
   v155 = 0LL;
   v5 = a1;
   v142 = *(struct tagTHREADINFO **)(a1 + 104);
-  v6 = (__int64)a4;
+  v6 = a4;
   v7 = *(_QWORD *)(a1 + 40);
   v8 = 0LL;
   v9 = a2;
@@ -238,7 +238,7 @@ void __fastcall xxxMinMaximizeEx(__int64 a1, unsigned int a2, int a3, struct tag
   v128 = a2;
   v144 = ((unsigned int)v7 >> 5) & 1;
   v145 = a4[2];
-  v12 = (ULONG_PTR)a4[1];
+  v12 = a4[1];
   v133 = 0LL;
   v130 = 0;
   v139 = 0;
@@ -252,7 +252,7 @@ void __fastcall xxxMinMaximizeEx(__int64 a1, unsigned int a2, int a3, struct tag
   v141 = 1;
   v129 = v11;
   v146 = v4;
-  BugCheckParameter3[0] = v12;
+  BugCheckParameter3[0] = (ULONG_PTR)v12;
   v143 = 0LL;
   if ( v12 && (a3 & 8) != 0 )
   {
@@ -287,7 +287,7 @@ LABEL_7:
     v15 = (unsigned int)v10 >> 23;
     LOBYTE(v15) = (v10 & 0x800000) != 0;
     v137 = v15;
-    v6 = v147[0];
+    v6 = (struct tagMONITOR **)v147[0];
   }
   if ( v14 )
   {
@@ -323,7 +323,7 @@ LABEL_7:
   }
   if ( (v10 & 0x40000) == 0 && (*(_DWORD *)(v5 + 384) & 0x10) != 0 )
   {
-    WindowActions::xxxInterceptMinMaximize((_QWORD *)v5, v9, v10, v6);
+    WindowActions::xxxInterceptMinMaximize((_QWORD *)v5, v9, v10, (__int64)v6);
     return;
   }
   CDwmWindowNotifyBatch::CDwmWindowNotifyBatch((CDwmWindowNotifyBatch *)v151, (struct tagWND *)v5);
@@ -395,11 +395,11 @@ LABEL_7:
   if ( (v10 & 4) != 0 )
   {
     UserSessionState = W32GetUserSessionState(v31, v30);
-    Prop = (struct CHECKPOINT *)GetProp(v5, *(unsigned __int16 *)(UserSessionState + 42518), 1u);
+    Prop = GetProp(v5, *(unsigned __int16 *)(UserSessionState + 42518), 1u);
   }
   else
   {
-    Prop = CHECKPOINT::Restore((struct tagWND *)v5, &v143);
+    Prop = (__int64)CHECKPOINT::Restore((struct tagWND *)v5, &v143);
   }
   v34 = Prop;
   if ( !Prop )
@@ -450,13 +450,13 @@ LABEL_64:
   if ( v124 )
   {
     v42 = *(__m128i *)BugCheckParameter3[0];
-    *((_DWORD *)v34 + 4) &= 0xFFFFFFF1;
+    *(_DWORD *)(v34 + 16) &= 0xFFFFFFF1;
   }
   else
   {
-    v42 = *(__m128i *)((char *)v34 + 20);
+    v42 = *(__m128i *)(v34 + 20);
   }
-  v43 = *(__m128i *)((char *)v34 + 36);
+  v43 = *(__m128i *)(v34 + 36);
   v44 = *((_DWORD *)PtiCurrent() + 178);
   if ( ((*(_BYTE *)(**((_QWORD **)PtiCurrent() + 62) + 16LL) | (unsigned __int8)v44) & 0x40) != 0
     && (unsigned int)xxxCallHook(1LL, *(_QWORD *)v5, v9, 5) )
@@ -466,7 +466,7 @@ LABEL_64:
   if ( (_DWORD)v9 == 204 )
   {
     v36 |= 0x14u;
-    if ( (*((_DWORD *)v34 + 4) & 4) != 0 )
+    if ( (*(_DWORD *)(v34 + 16) & 4) != 0 )
     {
       v128 = 2;
       v142 = PtiCurrent();
@@ -508,7 +508,7 @@ LABEL_130:
       v128 = 1;
       if ( (*(_BYTE *)(*(_QWORD *)(v5 + 40) + 31LL) & 0x20) != 0 )
       {
-        v74 = *((_DWORD *)v34 + 4);
+        v74 = *(_DWORD *)(v34 + 16);
         if ( (v74 & 2) != 0 )
         {
           LODWORD(v9) = 3;
@@ -542,7 +542,7 @@ LABEL_82:
         v132 = 1;
         if ( (v54 & 0x20) != 0 )
         {
-          *((_DWORD *)v34 + 4) |= 4u;
+          *(_DWORD *)(v34 + 16) |= 4u;
         }
         v57 = v125;
         v58 = 0;
@@ -569,7 +569,7 @@ LABEL_82:
       }
       if ( (*(_BYTE *)(*(_QWORD *)(v5 + 40) + 31LL) & 0x20) != 0 )
       {
-        if ( !xxxSendTransformableMessageTimeout((struct tagWND *)v5, 0x13u, 0, 0, 0LL, 1, 1) )
+        if ( !xxxSendTransformableMessageTimeout((_SLIST_HEADER **)v5, 19LL, 0LL, 0LL, 0, 0, 0LL, 1, 1) )
         {
           goto LABEL_265;
         }
@@ -630,9 +630,9 @@ LABEL_82:
           if ( v95 )
           {
             AdvancedWindowPos::MarkWindowAsArranged((AdvancedWindowPos *)v5, v96);
-            if ( *((_BYTE *)v34 + 54) )
+            if ( *(_BYTE *)(v34 + 54) )
             {
-              v98 = *((_DWORD *)v34 + 14);
+              v98 = *(_DWORD *)(v34 + 56);
               if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                 && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
                 && WPP_GLOBAL_Control->Level >= 4u )
@@ -660,7 +660,7 @@ LABEL_82:
               v102 = v147[0];
               *(_DWORD *)(v147[0] + 24) = v98;
               *(_BYTE *)(v102 + 28) = 1;
-              *((_BYTE *)v34 + 54) = 0;
+              *(_BYTE *)(v34 + 54) = 0;
             }
           }
           else
@@ -684,7 +684,7 @@ LABEL_82:
       {
         goto LABEL_217;
       }
-      if ( v128 != 2 && *((_WORD *)v34 + 26) )
+      if ( v128 != 2 && *(_WORD *)(v34 + 52) )
       {
         v56 |= 0x80000u;
       }
@@ -702,7 +702,7 @@ LABEL_82:
         v61 = v127;
         if ( (v127 & 0x40) == 0 )
         {
-          xxxSetForegroundWindowWithOptions(v5, 6LL, 4097LL);
+          xxxSetForegroundWindowWithOptions(v5, 6LL, 4097, 0);
         }
       }
       else
@@ -819,7 +819,7 @@ LABEL_226:
             *(_QWORD *)(*(_QWORD *)(v113 + 40) + 128LL) = v115;
             *(_DWORD *)(*(_QWORD *)(v113 + 40) + 156LL) |= 0x200u;
           }
-          xxxEndDeferWindowPosEx((struct tagSMWP *)v113);
+          xxxEndDeferWindowPosEx((struct tagSMWP *)v113, 0);
         }
       }
       if ( v135 )
@@ -835,7 +835,7 @@ LABEL_226:
         && *(_QWORD *)(v5 + 104) == GetDesktopWindow(v5)
         && !(unsigned int)xxxActivateOnMinimize(v116) )
       {
-        xxxActivateWindowWithOptions(v5, 2LL, 49LL, 1LL, 0);
+        xxxActivateWindowWithOptions((const struct tagWND *)v5, 2u, 49, 1, 0);
       }
       if ( v139 )
       {
@@ -843,7 +843,7 @@ LABEL_226:
       }
       if ( v136 )
       {
-        xxxSendTransformableMessageTimeout((struct tagWND *)v5, 6u, 0, 0, 0LL, 1, 1);
+        xxxSendTransformableMessageTimeout((_SLIST_HEADER **)v5, 6LL, 1uLL, 0LL, 0, 0, 0LL, 1, 1);
       }
       if ( v140 )
       {
@@ -889,22 +889,22 @@ LABEL_75:
       v77 = (void *)ReferenceDwmApiPort(v76, v75);
       if ( v77 )
       {
-        UserSessionSwitchLeaveCrit();
+        UserSessionSwitchLeaveCrit(v76, v75);
         DwmSyncNotifyMinimizing(v77, *(_QWORD *)v5);
         EnterCrit(1LL, 0LL);
       }
     }
-    v78 = *((_DWORD *)v34 + 4);
+    v78 = *(_DWORD *)(v34 + 16);
     v131 = 2;
     if ( (v78 & 1) == 0 )
     {
       v78 &= ~0x10u;
-      *((_DWORD *)v34 + 4) = v78;
+      *(_DWORD *)(v34 + 16) = v78;
     }
     if ( (v78 & 0x10) == 0 )
     {
       ParkIcon((const struct tagWND *)v5, (LONG *)v34);
-      *((_DWORD *)v34 + 4) |= 0x10u;
+      *(_DWORD *)(v34 + 16) |= 0x10u;
     }
     if ( v125 )
     {
@@ -918,13 +918,13 @@ LABEL_75:
     else
     {
       v47 = *(_DWORD *)v34;
-      v49 = *((_DWORD *)v34 + 1);
+      v49 = *(_DWORD *)(v34 + 4);
       v133.m128i_i32[0] = *(_DWORD *)v34;
       v133.m128i_i32[1] = v49;
       v79 = *(_QWORD *)(W32GetUserSessionState(v76, v75) + 21040);
       v50 = *(_DWORD *)v34 + *(_DWORD *)(v79 + 2124);
       v133.m128i_i32[2] = v50;
-      v48 = *((_DWORD *)v34 + 1) + *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v79, v80) + 21040) + 2128LL);
+      v48 = *(_DWORD *)(v34 + 4) + *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v79, v80) + 21040) + 2128LL);
       v133.m128i_i32[3] = v48;
       v8 = v133;
     }
@@ -948,22 +948,22 @@ LABEL_75:
         break;
       }
     }
-    v84 = *((_DWORD *)v34 + 4) & 0xFFFFFFBF | *(_BYTE *)(*(_QWORD *)(v5 + 40) + 20LL) & 0x40;
-    *((_DWORD *)v34 + 4) = v84;
+    v84 = *(_DWORD *)(v34 + 16) & 0xFFFFFFBF | *(_BYTE *)(*(_QWORD *)(v5 + 40) + 20LL) & 0x40;
+    *(_DWORD *)(v34 + 16) = v84;
     if ( !v124 )
     {
       if ( (*(_BYTE *)(*(_QWORD *)(v5 + 40) + 31LL) & 1) != 0 )
       {
         v132 = 1;
-        *((_DWORD *)v34 + 4) = v84 & 0xFFFFFFF5 | 2;
+        *(_DWORD *)(v34 + 16) = v84 & 0xFFFFFFF5 | 2;
       }
       else
       {
-        *((_DWORD *)v34 + 4) = v84 & 0xFFFFFFFD;
+        *(_DWORD *)(v34 + 16) = v84 & 0xFFFFFFFD;
         if ( (unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline() )
         {
           v87 = (struct tagWND *)IsArranged((const struct tagWND *)v5);
-          *((_DWORD *)v34 + 4) = *((_DWORD *)v34 + 4) & 0xFFFFFFF7 | (8 * (_DWORD)v87);
+          *(_DWORD *)(v34 + 16) = *(_DWORD *)(v34 + 16) & 0xFFFFFFF7 | (8 * (_DWORD)v87);
           v86 = (_DWORD)v87 == 0;
         }
         else
@@ -973,7 +973,7 @@ LABEL_75:
           {
             v85 = 0;
           }
-          *((_DWORD *)v34 + 4) = v85 | *((_DWORD *)v34 + 4) & 0xFFFFFFF7;
+          *(_DWORD *)(v34 + 16) = v85 | *(_DWORD *)(v34 + 16) & 0xFFFFFFF7;
           v86 = !IsArranged((const struct tagWND *)v5);
         }
         if ( !v86 )

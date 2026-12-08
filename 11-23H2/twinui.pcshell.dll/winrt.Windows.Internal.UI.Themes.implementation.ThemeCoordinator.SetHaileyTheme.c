@@ -98,7 +98,7 @@ __int64 __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCo
         if ( v5 != -1 )
         {
           v19 = 0LL;
-          tip::tip_test<_tip_EduDefaultThemeApplied>::start_and_watch_errors((__int64 *)&v19, (__int64)&v17.Data4[4]);
+          tip::tip_test<_tip_EduDefaultThemeApplied>::start_and_watch_errors(&v19, (__int64)&v17.Data4[4]);
           tip::tip_test<XamlExplorerHostTipTests::_tip_OnLaunchedTest>::~tip_test<XamlExplorerHostTipTests::_tip_OnLaunchedTest>((__int64)&v19);
           v7 = (*(__int64 (__fastcall **)(struct IThemeManager2 *, _QWORD, _QWORD, __int64, _DWORD, _DWORD))(*(_QWORD *)ppv + 96LL))(
                  ppv,

@@ -68,29 +68,33 @@ __int64 __fastcall RIMAllocateHidDesc(
   __int128 v34; // xmm0
   __int128 v35; // xmm1
   int v36; // eax
-  int v37; // eax
-  char v38; // dl
-  char v40; // dl
-  char v41; // dl
-  __int64 v42; // [rsp+48h] [rbp-C0h]
-  char v43; // [rsp+58h] [rbp-B0h]
-  unsigned __int16 v44; // [rsp+58h] [rbp-B0h]
-  ULONG v45; // [rsp+60h] [rbp-A8h] BYREF
+  __int64 v37; // rdx
+  __int64 v38; // rcx
+  __int64 v39; // r8
+  __int64 v40; // r9
+  int v41; // eax
+  char v42; // dl
+  char v44; // dl
+  char v45; // dl
+  __int64 v46; // [rsp+48h] [rbp-C0h]
+  char v47; // [rsp+58h] [rbp-B0h]
+  unsigned __int16 v48; // [rsp+58h] [rbp-B0h]
+  ULONG v49; // [rsp+60h] [rbp-A8h] BYREF
   ULONG Tag[2]; // [rsp+68h] [rbp-A0h] BYREF
-  unsigned __int64 v47; // [rsp+70h] [rbp-98h] BYREF
-  unsigned __int64 v48; // [rsp+78h] [rbp-90h] BYREF
-  SIZE_T v49; // [rsp+88h] [rbp-80h] BYREF
-  int v50; // [rsp+90h] [rbp-78h]
-  __int64 v51; // [rsp+98h] [rbp-70h] BYREF
-  __int64 v52; // [rsp+A0h] [rbp-68h] BYREF
-  SIZE_T v53[2]; // [rsp+A8h] [rbp-60h] BYREF
-  __int64 *v54; // [rsp+B8h] [rbp-50h] BYREF
-  ULONG *v55; // [rsp+C0h] [rbp-48h]
-  unsigned __int16 *v56; // [rsp+C8h] [rbp-40h]
-  _OWORD v57[4]; // [rsp+D8h] [rbp-30h] BYREF
+  unsigned __int64 v51; // [rsp+70h] [rbp-98h] BYREF
+  unsigned __int64 v52; // [rsp+78h] [rbp-90h] BYREF
+  SIZE_T v53; // [rsp+88h] [rbp-80h] BYREF
+  int v54; // [rsp+90h] [rbp-78h]
+  __int64 v55; // [rsp+98h] [rbp-70h] BYREF
+  __int64 v56; // [rsp+A0h] [rbp-68h] BYREF
+  SIZE_T v57[2]; // [rsp+A8h] [rbp-60h] BYREF
+  __int64 *v58; // [rsp+B8h] [rbp-50h] BYREF
+  ULONG *v59; // [rsp+C0h] [rbp-48h]
+  unsigned __int16 *v60; // [rsp+C8h] [rbp-40h]
+  _OWORD v61[4]; // [rsp+D8h] [rbp-30h] BYREF
   __m128i BackTrace[10]; // [rsp+118h] [rbp+10h] BYREF
-  __m128i v59[13]; // [rsp+1B8h] [rbp+B0h] BYREF
-  WCHAR v62; // [rsp+2A8h] [rbp+1A0h]
+  __m128i v63[13]; // [rsp+1B8h] [rbp+B0h] BYREF
+  unsigned __int16 v66; // [rsp+2A8h] [rbp+1A0h]
 
   if ( !a3 )
   {
@@ -139,9 +143,9 @@ __int64 __fastcall RIMAllocateHidDesc(
     return 0LL;
   }
   v11 = gpLeakTrackingAllocator;
-  v49 = 120LL;
+  v53 = 120LL;
   Tag[0] = 1147695954;
-  v51 = 260LL;
+  v55 = 260LL;
   v12 = *(_DWORD *)gpLeakTrackingAllocator;
   if ( *(_DWORD *)gpLeakTrackingAllocator )
   {
@@ -151,15 +155,15 @@ __int64 __fastcall RIMAllocateHidDesc(
       {
         goto LABEL_122;
       }
-      v47 = 0LL;
-      if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1147695954, &v47) )
+      v51 = 0LL;
+      if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1147695954, &v51) )
       {
-        v54 = &v51;
-        v55 = Tag;
+        v58 = &v55;
+        v59 = Tag;
         UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = (__int64)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___(
                                                                                                     (__int64)v11,
-                                                                                                    (__int64)&v54,
-                                                                                                    &v49);
+                                                                                                    (__int64)&v58,
+                                                                                                    &v53);
         goto LABEL_33;
       }
       UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = (__int64)ExAllocatePool2(
@@ -178,7 +182,7 @@ __int64 __fastcall RIMAllocateHidDesc(
         if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(
                (__int64)v11,
                UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64,
-               v47,
+               v51,
                BackTrace) )
         {
           goto LABEL_36;
@@ -187,7 +191,7 @@ __int64 __fastcall RIMAllocateHidDesc(
       else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<1>(
                   (__int64)v11,
                   (unsigned __int64 *)UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64,
-                  v47,
+                  v51,
                   BackTrace) )
       {
         UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 += 16LL;
@@ -201,7 +205,7 @@ __int64 __fastcall RIMAllocateHidDesc(
     {
       goto LABEL_122;
     }
-    Pool2 = ExAllocatePool2((POOL_FLAGS)(v51 & 0xFFFFFFFFFFFFFFFDuLL), 0x88uLL, Tag[0]);
+    Pool2 = ExAllocatePool2((POOL_FLAGS)(v55 & 0xFFFFFFFFFFFFFFFDuLL), 0x88uLL, Tag[0]);
     UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = (__int64)Pool2;
     if ( !Pool2
       || (_InterlockedAdd64((volatile signed __int64 *)v11 + 14, 1uLL),
@@ -231,15 +235,15 @@ LABEL_33:
 LABEL_122:
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-      || (v41 = 1, WPP_GLOBAL_Control->Level < 3u) )
+      || (v45 = 1, WPP_GLOBAL_Control->Level < 3u) )
     {
-      v41 = 0;
+      v45 = 0;
     }
-    if ( v41 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    if ( v45 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_AND_TRACE_SF_S(
         WPP_GLOBAL_Control->Logger,
-        v41,
+        v45,
         WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED,
         gRimLog,
         3u,
@@ -262,14 +266,14 @@ LABEL_36:
     goto LABEL_76;
   }
   v16 = gpLeakTrackingAllocator;
-  v56 = (unsigned __int16 *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 44);
+  v60 = (unsigned __int16 *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 44);
   v17 = *(unsigned __int16 *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 44);
-  v45 = 1886417746;
-  v52 = 68LL;
+  v49 = 1886417746;
+  v56 = 68LL;
   v18 = 5 * v17;
   v19 = *(_DWORD *)gpLeakTrackingAllocator;
   v20 = 2 * v18;
-  v53[0] = v20;
+  v57[0] = v20;
   if ( !v19 )
   {
     v21 = (__int64)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_NON_PAGED, v20, 'ppsR');
@@ -283,36 +287,36 @@ LABEL_36:
   {
     if ( v19 == 2 )
     {
-      v48 = 0LL;
-      if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1886417746, &v48) )
+      v52 = 0LL;
+      if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1886417746, &v52) )
       {
-        v54 = &v52;
-        v55 = &v45;
+        v58 = &v56;
+        v59 = &v49;
         v21 = (__int64)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___(
                          (__int64)v16,
-                         (__int64)&v54,
-                         v53);
+                         (__int64)&v58,
+                         v57);
         goto LABEL_60;
       }
-      v43 = v23;
+      v47 = v23;
       if ( v20 < 0x1000 || (v20 & 0xFFF) != 0 )
       {
         v20 += 16LL;
-        v43 = 1;
-        v53[0] = v20;
+        v47 = 1;
+        v57[0] = v20;
       }
       v21 = (__int64)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_NON_PAGED, v20, v24);
       if ( v21 )
       {
         _InterlockedAdd64((volatile signed __int64 *)v16 + 16, 1uLL);
-        NSInstrumentation::CBackTrace::CBackTrace((PVOID *)v59);
-        if ( v43 && (unsigned __int64)(v21 & 0xFFF) + 16 < 0x1000 )
+        NSInstrumentation::CBackTrace::CBackTrace((PVOID *)v63);
+        if ( v47 && (unsigned __int64)(v21 & 0xFFF) + 16 < 0x1000 )
         {
           if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<1>(
                  (__int64)v16,
                  (unsigned __int64 *)v21,
-                 v48,
-                 v59) )
+                 v52,
+                 v63) )
           {
             v21 += 16LL;
             goto LABEL_60;
@@ -321,8 +325,8 @@ LABEL_36:
         else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(
                     (__int64)v16,
                     v21,
-                    v48,
-                    v59) )
+                    v52,
+                    v63) )
         {
           goto LABEL_60;
         }
@@ -339,7 +343,7 @@ LABEL_59:
   {
     goto LABEL_59;
   }
-  v22 = ExAllocatePool2((POOL_FLAGS)(v52 & 0xFFFFFFFFFFFFFFFDuLL), v20 + 16, v45);
+  v22 = ExAllocatePool2((POOL_FLAGS)(v56 & 0xFFFFFFFFFFFFFFFDuLL), v20 + 16, v49);
   v21 = (__int64)v22;
   if ( !v22
     || (_InterlockedAdd64((volatile signed __int64 *)v16 + 14, 1uLL),
@@ -382,7 +386,7 @@ LABEL_60:
     }
     if ( v26 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      LODWORD(v42) = *v56;
+      LODWORD(v46) = *v60;
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
         v26,
@@ -392,7 +396,7 @@ LABEL_60:
         1u,
         0x39u,
         (GUID *)&WPP_ee34c2b37e913f5a3c321c531693c890_Traceguids,
-        v42);
+        v46);
     }
     RIMFreeHidDesc((char *)UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64);
     return 0LL;
@@ -401,15 +405,15 @@ LABEL_76:
   *(_QWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 16) = a3;
   *(_QWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 104) = *(_QWORD *)a5;
   *(_DWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 112) = *(_DWORD *)(a5 + 8);
-  v44 = a4[1];
-  if ( v44 == 13
+  v48 = a4[1];
+  if ( v48 == 13
     && ((v27 = *a4, (unsigned __int16)(v27 - 1) <= 1u) || (LOWORD(v27) = v27 - 4, (unsigned __int16)v27 <= 1u)) )
   {
     EtwTracePointerDeviceArrivalStart(v27);
     v28 = *(_QWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 104);
-    v50 = *(_DWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 112);
-    v49 = v28;
-    v29 = RIMCreatePointerDeviceInfo(a1, a2, a3, a4, a6, a7, (__int64)&v49);
+    v54 = *(_DWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 112);
+    v53 = v28;
+    v29 = RIMCreatePointerDeviceInfo(a1, a2, a3, a4, a6, a7, (__int64)&v53);
     v30 = *a4;
     if ( v29 >= 0 )
     {
@@ -424,7 +428,7 @@ LABEL_76:
         {
           if ( !*(_QWORD *)(a2 + 472) )
           {
-            v45 = 0x20000;
+            v49 = 0x20000;
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1274);
           }
           RIMApiSetSetUserPTPEnabledPreference(
@@ -446,7 +450,7 @@ LABEL_82:
          && WPP_GLOBAL_Control->Level >= 4u;
       if ( v31 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        LODWORD(v42) = a4[1];
+        LODWORD(v46) = a4[1];
         WPP_RECORDER_AND_TRACE_SF_DD(
           WPP_GLOBAL_Control->Logger,
           v31,
@@ -456,7 +460,7 @@ LABEL_82:
           1u,
           0x3Bu,
           (GUID *)&WPP_ee34c2b37e913f5a3c321c531693c890_Traceguids,
-          v42,
+          v46,
           *a4);
       }
       *(_QWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 16) = 0LL;
@@ -464,15 +468,15 @@ LABEL_82:
       RIMFreeHidDesc((char *)UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64);
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-        || (v40 = 1, WPP_GLOBAL_Control->Level < 4u) )
+        || (v44 = 1, WPP_GLOBAL_Control->Level < 4u) )
       {
-        v40 = 0;
+        v44 = 0;
       }
-      if ( v40 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      if ( v44 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         WPP_RECORDER_AND_TRACE_SF_q(
           WPP_GLOBAL_Control->Logger,
-          v40,
+          v44,
           WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED,
           gRimLog,
           4u,
@@ -489,24 +493,24 @@ LABEL_82:
   else
   {
     v33 = *((_OWORD *)a4 + 1);
-    v57[0] = *(_OWORD *)a4;
+    v61[0] = *(_OWORD *)a4;
     v34 = *((_OWORD *)a4 + 2);
-    v57[1] = v33;
+    v61[1] = v33;
     v35 = *((_OWORD *)a4 + 3);
-    v57[2] = v34;
-    v57[3] = v35;
-    LOBYTE(v36) = RIMIsInteractiveCtrl(v57);
+    v61[2] = v34;
+    v61[3] = v35;
+    LOBYTE(v36) = RIMIsInteractiveCtrl(v61);
     if ( v36 )
     {
       *(_DWORD *)(a2 + 200) |= 0x100u;
     }
     else
     {
-      v62 = *a4;
+      v66 = *a4;
       if ( qword_1C028E328
-        && (int)qword_1C028E328() >= 0
+        && (int)qword_1C028E328(v38, v37, v39, v40) >= 0
         && qword_1C028E330
-        && (v37 = qword_1C028E330(v44, v62, a5 + 6, 0LL), LOBYTE(v32) = 0, v37) )
+        && (v41 = qword_1C028E330(v48, v66, a5 + 6, 0LL), LOBYTE(v32) = 0, v41) )
       {
         *(_DWORD *)(a2 + 200) |= 0x200u;
       }
@@ -519,15 +523,15 @@ LABEL_82:
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-    || (v38 = 1, WPP_GLOBAL_Control->Level < 4u) )
+    || (v42 = 1, WPP_GLOBAL_Control->Level < 4u) )
   {
-    v38 = v32;
+    v42 = v32;
   }
-  if ( v38 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  if ( v42 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,
-      v38,
+      v42,
       WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED,
       gRimLog,
       4u,

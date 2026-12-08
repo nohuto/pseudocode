@@ -22,10 +22,11 @@ void __fastcall WPP_IFR_SF_ddLLdiDD(
         unsigned int flags,
         unsigned int id)
 {
-  if ( (word_1C009FD34 & 0x800) != 0 && unk_1C009FD31 >= 4u )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x800) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= 4u )
   {
     FxWmiTraceMessage(
-      unk_1C009FD20,
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
       43LL,
       (_GUID *)&WPP_InterruptObject_cpp_Traceguids,
       0x15u,

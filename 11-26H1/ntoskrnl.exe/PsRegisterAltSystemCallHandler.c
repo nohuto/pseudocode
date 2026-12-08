@@ -72,7 +72,7 @@ __int64 __fastcall PsRegisterAltSystemCallHandler(__int64 a1, unsigned int a2, _
                    v12,
                    PsAltSystemCallRegistrationLock)) )
     {
-      ExfReleasePushLock(&PsAltSystemCallRegistrationLock);
+      ExfReleasePushLock((struct _LIST_ENTRY *)&PsAltSystemCallRegistrationLock);
     }
     KeAbPostRelease((ULONG_PTR)&PsAltSystemCallRegistrationLock);
     KeLeaveCriticalRegion();
@@ -87,7 +87,7 @@ __int64 __fastcall PsRegisterAltSystemCallHandler(__int64 a1, unsigned int a2, _
   if ( (v11 & 2) != 0
     || v11 != _InterlockedCompareExchange64((volatile signed __int64 *)&PsAltSystemCallRegistrationLock, v12, v11) )
   {
-    ExfReleasePushLock(&PsAltSystemCallRegistrationLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&PsAltSystemCallRegistrationLock);
   }
   KeAbPostRelease((ULONG_PTR)&PsAltSystemCallRegistrationLock);
   KeLeaveCriticalRegion();

@@ -37,7 +37,7 @@ __int64 __fastcall MiInitializeSharedUserData(__int64 a1)
   unsigned __int64 v18; // [rsp+20h] [rbp-48h]
   unsigned __int64 SharedPageVa; // [rsp+28h] [rbp-40h]
   unsigned __int8 v20; // [rsp+70h] [rbp+8h] BYREF
-  unsigned int v21; // [rsp+78h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v21; // [rsp+78h] [rbp+10h] BYREF
   ULONG_PTR ProtoPool; // [rsp+80h] [rbp+18h]
 
   v20 = 0;
@@ -79,7 +79,7 @@ __int64 __fastcall MiInitializeSharedUserData(__int64 a1)
       qword_140E2D9E8[i] = (__int64)v13;
       v14 = 48 * v12;
       v15 = 48 * v12 - 0x220000000000LL;
-      v21 = 0;
+      v21.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
       {
         do

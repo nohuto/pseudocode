@@ -40,7 +40,7 @@ void __fastcall NtfsPrePostIrp(__int64 a1, PIRP a2, __int64 a3)
   }
   if ( *(_QWORD *)(a1 + 392) )
   {
-    TxfDereferenceTransaction((__int64 *)(a1 + 392), 1);
+    TxfDereferenceTransaction((CLFS_WRITE_ENTRY *)(a1 + 392), 1);
   }
   *(_DWORD *)(a1 + 4) |= 0x400u;
   NtfsCleanupIrpContext(a1, 0);

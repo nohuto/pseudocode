@@ -17,7 +17,7 @@ __int64 __fastcall KiGenericCallDpcInitiatorDpc(__int64 a1, __int64 a2)
 
   CurrentPrcb = KeGetCurrentPrcb();
   DpcWatchdogCount = CurrentPrcb->DpcWatchdogCount;
-  KiInitiateGenericCallDpc((__int64)CurrentPrcb, (PKDEFERRED_ROUTINE *)a2);
+  KiInitiateGenericCallDpc(CurrentPrcb, (PKDEFERRED_ROUTINE *)a2);
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(0xDuLL);
   if ( KiIrqlFlags )

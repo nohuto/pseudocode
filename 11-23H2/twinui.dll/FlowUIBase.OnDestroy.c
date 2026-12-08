@@ -17,27 +17,27 @@
 
 void __fastcall FlowUIBase::OnDestroy(FlowUIBase *this, __int64 a2)
 {
-  PVOID *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   RTL_SRWLOCK **v4; // r14
   RTL_SRWLOCK *v5; // rdi
   RTL_SRWLOCK *v6; // rbx
   __int64 v7; // rdx
   RTL_SRWLOCK *v8; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  v3 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xAu, (__int64)&WPP_12322ab774f73d0db76a30000e031099_Traceguids);
-    v3 = (PVOID *)WPP_GLOBAL_Control;
+    WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0xAu, (__int64)&WPP_12322ab774f73d0db76a30000e031099_Traceguids);
+    v3 = WPP_GLOBAL_Control;
   }
   v4 = (RTL_SRWLOCK **)((char *)this + 304);
   if ( *((_QWORD *)this + 38) )
   {
-    if ( v3 != &WPP_GLOBAL_Control && (*((_BYTE *)v3 + 108) & 1) != 0 && *((_BYTE *)v3 + 105) >= 4u )
+    if ( v3 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v3[2].Flags[0] & 1) != 0 && v3[2].Level >= 4u )
     {
-      WPP_SF_((__int64)v3[12], 0xBu, (__int64)&WPP_12322ab774f73d0db76a30000e031099_Traceguids);
+      WPP_SF_(v3[2].Logger, 0xBu, (__int64)&WPP_12322ab774f73d0db76a30000e031099_Traceguids);
     }
     (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 28) + 32LL))(
       *((_QWORD *)this + 28),

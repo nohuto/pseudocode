@@ -71,7 +71,7 @@ __int64 __fastcall EffectPack::AugmentOEMSpeechProcessingSupport(
   int v41; // eax
   SystemEffectDescriptor *v42; // rax
   __int64 v43; // rax
-  __int64 v44; // rax
+  struct _GUID *v44; // rax
   __int64 v45; // rax
   const WCHAR *v46; // r8
   _DWORD *v47; // rcx
@@ -84,7 +84,7 @@ __int64 __fastcall EffectPack::AugmentOEMSpeechProcessingSupport(
   struct _tagpropertykey v54; // [rsp+F0h] [rbp-10h] BYREF
   EffectPack *v55; // [rsp+108h] [rbp+8h] BYREF
   int v56; // [rsp+110h] [rbp+10h]
-  __int128 v57; // [rsp+114h] [rbp+14h]
+  struct _GUID v57; // [rsp+114h] [rbp+14h]
   int v58[11]; // [rsp+130h] [rbp+30h] BYREF
   struct _GUID v59; // [rsp+15Ch] [rbp+5Ch]
   int v60; // [rsp+16Ch] [rbp+6Ch]
@@ -116,7 +116,7 @@ __int64 __fastcall EffectPack::AugmentOEMSpeechProcessingSupport(
     v54 = *v6;
     v55 = this;
     v56 = v4;
-    v57 = (__int128)*a3;
+    v57 = *a3;
     lambda_e14f3e19bcc637b124e623d61c2a7031_::_lambda_e14f3e19bcc637b124e623d61c2a7031_(
       (__int64)v52,
       &v49,
@@ -202,7 +202,7 @@ LABEL_10:
             v36 = (_OWORD *)lambda_c135c7e7439fe68344555637e9159d17_::_lambda_c135c7e7439fe68344555637e9159d17_(
                               (__int64)v61,
                               (__int64)this,
-                              (__int128 *)&v54,
+                              &v54,
                               (__int64)v58,
                               a3,
                               &v49,
@@ -285,7 +285,9 @@ LABEL_46:
         v43 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)this + 214, v4);
         if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v43, a3) != -1 )
         {
-          v44 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)this + 248, v4);
+          v44 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                                  (unsigned __int64 *)this + 248,
+                                  v4);
           if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(v44, a3) )
           {
             AECInsertionPolicy = -2147024882;

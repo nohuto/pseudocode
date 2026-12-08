@@ -38,13 +38,13 @@ __int64 __fastcall KeInsertQueueEx(__int64 a1, _QWORD *a2, int a3, char a4)
   __int64 v26; // r12
   __int64 v27; // rbx
   __int64 v28; // rax
-  char v29; // [rsp+30h] [rbp-58h]
+  unsigned __int8 v29; // [rsp+30h] [rbp-58h]
   struct _KPRCB *CurrentPrcb; // [rsp+90h] [rbp+8h]
   _QWORD *v31; // [rsp+98h] [rbp+10h]
-  int v32; // [rsp+A0h] [rbp+18h]
-  unsigned int v33; // [rsp+A8h] [rbp+20h] BYREF
+  unsigned int v32; // [rsp+A0h] [rbp+18h]
+  _KSCHEDULING_GROUP_POLICY v33; // [rsp+A8h] [rbp+20h] BYREF
 
-  LOBYTE(v33) = a4;
+  LOBYTE(v33.Value) = a4;
   v32 = a3;
   v31 = a2;
   v4 = a3;
@@ -63,7 +63,7 @@ __int64 __fastcall KeInsertQueueEx(__int64 a1, _QWORD *a2, int a3, char a4)
   }
   CurrentPrcb = KeGetCurrentPrcb();
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
     v10 = *(_BYTE *)(CurrentThread + 388) == 2 && *(_DWORD *)(CurrentThread + 536) == KeGetPcr()->Prcb.Number;
     EtwTraceEnqueueWork(CurrentThread, (__int64)v6, v10);
@@ -77,7 +77,7 @@ __int64 __fastcall KeInsertQueueEx(__int64 a1, _QWORD *a2, int a3, char a4)
     v32 = v4;
   }
   v11 = _interlockedbittestandset((volatile signed __int32 *)a1, 7u);
-  v33 = 0;
+  v33.Value = 0;
   if ( v11 )
   {
     do
@@ -90,7 +90,7 @@ __int64 __fastcall KeInsertQueueEx(__int64 a1, _QWORD *a2, int a3, char a4)
     }
     while ( _interlockedbittestandset((volatile signed __int32 *)a1, 7u) );
   }
-  v33 = *(_DWORD *)(a1 + 4);
+  v33.Value = *(_DWORD *)(a1 + 4);
   if ( (__int64 *)*v5 != v5
     && *(_DWORD *)(a1 + 40) < *(_DWORD *)(a1 + 44)
     && (*(_QWORD *)(CurrentThread + 232) != a1 || *(_BYTE *)(CurrentThread + 643) != 15) )
@@ -178,7 +178,7 @@ LABEL_29:
         *v23 = v28;
         *(_QWORD *)(v28 + 8) = v23;
         *(_BYTE *)(v20 + 17) = 5;
-        KiInsertQueueInternal(*(_QWORD *)(v20 + 24), (_QWORD *)v20);
+        KiInsertQueueInternal(*(_QWORD *)(v20 + 24), (LIST_ENTRY *)v20);
       }
       else
       {
@@ -226,6 +226,6 @@ LABEL_29:
   }
 LABEL_38:
   _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, v32, v29);
-  return v33;
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, v32, v29);
+  return v33.Value;
 }

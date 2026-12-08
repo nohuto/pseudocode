@@ -19,17 +19,17 @@ void __fastcall JobManagerCallback(PVOID a1, unsigned __int8 a2)
   ULONG dwMilliseconds; // edi
   HANDLE NextProcessFromJob; // rbp
   DWORD LastError; // eax
-  CMachine *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   unsigned __int16 v9; // dx
   DWORD v10; // eax
   struct _WINLOGON_JOB *v11; // [rsp+60h] [rbp+8h] BYREF
 
   v11 = (struct _WINLOGON_JOB *)a1;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x14u, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids, a2);
   }
   JobManagerpLock();
   if ( !JobManagerIsStarted || !*((_DWORD *)a1 + 13) )
@@ -46,30 +46,30 @@ void __fastcall JobManagerCallback(PVOID a1, unsigned __int8 a2)
     if ( !dwMilliseconds )
     {
       v8 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x200) == 0
+        || WPP_GLOBAL_Control->Level < 5u )
       {
         goto LABEL_36;
       }
       v9 = 25;
       goto LABEL_35;
     }
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_ql(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x15u, v4, *((_QWORD *)a1 + 3), dwMilliseconds);
+      WPP_SF_ql(WPP_GLOBAL_Control->Logger, 0x15u, v4, *((_QWORD *)a1 + 3), dwMilliseconds);
     }
     NextProcessFromJob = GetNextProcessFromJob(*((HANDLE *)a1 + 3));
     if ( NextProcessFromJob )
     {
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         WPP_SF_q(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x16u,
           (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids,
           *((_QWORD *)a1 + 3));
@@ -85,12 +85,12 @@ void __fastcall JobManagerCallback(PVOID a1, unsigned __int8 a2)
       if ( !RegisterWaitForSingleObject((PHANDLE)a1 + 5, NextProcessFromJob, JobManagerCallback, a1, dwMilliseconds, 8u) )
       {
         LastError = GetLastError();
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x17u,
             (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids,
             LastError);
@@ -102,13 +102,13 @@ LABEL_42:
       return;
     }
     v8 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       v9 = 24;
 LABEL_35:
-      WPP_SF_q(*((_QWORD *)v8 + 2), v9, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids, *((_QWORD *)a1 + 3));
+      WPP_SF_q(v8->Logger, v9, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids, *((_QWORD *)a1 + 3));
     }
   }
 LABEL_36:
@@ -116,15 +116,11 @@ LABEL_36:
   if ( !(unsigned int)TerminateJob((struct _WINLOGON_JOB *)a1, 0x42Bu) )
   {
     v10 = GetLastError();
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Au,
-        (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids,
-        v10);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids, v10);
     }
   }
   DeletepJob(&v11, 1);

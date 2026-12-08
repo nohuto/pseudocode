@@ -17,7 +17,7 @@ __int64 __fastcall FxRegKey::CreateWithDvIsolation(
         unsigned int *CreateDisposition,
         _FX_DRIVER_GLOBALS *pFxDriverGlobals)
 {
-  char v8; // di
+  unsigned __int8 v8; // di
   unsigned int v12; // ebx
 
   v8 = 0;

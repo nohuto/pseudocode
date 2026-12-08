@@ -11,21 +11,21 @@
  */
 
 void __fastcall ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll(
-        __int64 a1)
+        PROPVARIANT *a1)
 {
-  int v2; // esi
+  LONG v2; // esi
   __int64 v3; // rbp
   volatile signed __int32 *v4; // rbx
 
-  if ( *(_QWORD *)a1 )
+  if ( *(_QWORD *)&a1->vt )
   {
     v2 = 0;
-    if ( *(int *)(a1 + 8) > 0 )
+    if ( a1->lVal > 0 )
     {
       v3 = 0LL;
       do
       {
-        v4 = *(volatile signed __int32 **)(*(_QWORD *)a1 + v3 + 8);
+        v4 = *(volatile signed __int32 **)(*(_QWORD *)&a1->vt + v3 + 8);
         if ( v4 && _InterlockedExchangeAdd(v4 + 2, 0xFFFFFFFF) == 1 )
         {
           (**(void (__fastcall ***)(volatile signed __int32 *))v4)(v4);
@@ -37,14 +37,14 @@ void __fastcall ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,A
         ++v2;
         v3 += 16LL;
       }
-      while ( v2 < *(_DWORD *)(a1 + 8) );
+      while ( v2 < a1->lVal );
     }
-    free(*(void **)a1);
-    *(_QWORD *)a1 = 0LL;
-    *(_QWORD *)(a1 + 8) = 0LL;
+    free(*(void **)&a1->vt);
+    *(_QWORD *)&a1->vt = 0LL;
+    a1->hVal.QuadPart = 0LL;
   }
   else
   {
-    *(_QWORD *)(a1 + 8) = 0LL;
+    a1->hVal.QuadPart = 0LL;
   }
 }

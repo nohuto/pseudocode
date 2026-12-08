@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<WinRTInAppBackHand
   void *v6; // rax
   __int64 v7; // r14
   struct Microsoft::WRL::Details::ModuleBase *v9; // rcx
-  __int64 v10; // rbx
+  struct IWICBitmapSource *v10; // rbx
   int v11; // eax
   unsigned int v12; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
@@ -51,9 +51,13 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<WinRTInAppBackHand
     *(_QWORD *)(v7 + 48) = 0LL;
     *(_QWORD *)(v7 + 56) = 0LL;
     *(_QWORD *)(v7 + 64) = 0LL;
-    v10 = *a3;
-    Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=((__int64 *)(v7 + 48), *a2);
-    Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=((__int64 *)(v7 + 56), v10);
+    v10 = (struct IWICBitmapSource *)*a3;
+    Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
+      (RTL_SRWLOCK *)(v7 + 48),
+      (struct IWICBitmapSource *)*a2);
+    Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
+      (RTL_SRWLOCK *)(v7 + 56),
+      v10);
     v11 = Microsoft::WRL::Details::MakeAndInitialize<CreationThreadDispatcher,CreationThreadDispatcher,>((volatile signed __int32 **)(v7 + 64));
     v12 = v11;
     if ( v11 >= 0 )

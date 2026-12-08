@@ -38,7 +38,7 @@ bool __fastcall GamingOverlayExperienceManager::HandleHolographicHotkey(
     {
       ppvOut = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-      v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this + 8, &v8);
+      v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this + 1, &v8);
       v6 = (unsigned int)IUnknown_QueryService(
                            *v5,
                            &GUID_40e2a5e3_4191_4768_937b_90416fbe69bd,

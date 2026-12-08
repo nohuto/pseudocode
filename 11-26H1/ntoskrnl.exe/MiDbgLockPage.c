@@ -17,7 +17,7 @@ __int64 __fastcall MiDbgLockPage(__int64 a1)
   int v6; // ecx
   int ProtectionPfnCompatible; // eax
   int v8; // ecx
-  unsigned int v9; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *(_DWORD *)a1;
   v3 = 48LL * (*(_QWORD *)(a1 + 56) >> 12) - 0x220000000000LL;
@@ -43,7 +43,7 @@ __int64 __fastcall MiDbgLockPage(__int64 a1)
     else
     {
       v4 = 2;
-      v9 = 0;
+      v9.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
       {
         do

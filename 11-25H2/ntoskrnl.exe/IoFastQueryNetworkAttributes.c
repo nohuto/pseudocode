@@ -14,10 +14,10 @@ BOOLEAN __stdcall IoFastQueryNetworkAttributes(
         PFILE_NETWORK_OPEN_INFORMATION Buffer)
 {
   return IopFastQueryNetworkAttributes(
-           (__int64)ObjectAttributes,
+           ObjectAttributes,
            DesiredAccess,
            KeGetCurrentThread()->PreviousMode,
            OpenOptions,
-           (__int64)IoStatus,
+           IoStatus,
            (__int64)Buffer);
 }

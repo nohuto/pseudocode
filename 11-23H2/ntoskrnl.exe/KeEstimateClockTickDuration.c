@@ -30,7 +30,7 @@ int *__fastcall KeEstimateClockTickDuration(
   v13 = 2;
   if ( v8 )
   {
-    KiGetNextTimerExpirationDueTime(a1, 0, a5, a3, a4, v12, &v13, 0LL);
+    KiGetNextTimerExpirationDueTime((struct _KPRCB *)a1, 0, a5, a3, a4, v12, &v13, 0LL);
     if ( v9 <= v12[0] )
     {
       v9 = v12[0];
@@ -41,7 +41,7 @@ int *__fastcall KeEstimateClockTickDuration(
   {
     if ( !(_BYTE)KiDynamicTickDisableReason && !KiClockState )
     {
-      KiGetNextTimerExpirationDueTime(a1, 1, a5, a3, a4, v12, &v13, 0LL);
+      KiGetNextTimerExpirationDueTime((struct _KPRCB *)a1, 1, a5, a3, a4, v12, &v13, 0LL);
       if ( a5 + (unsigned int)KiLastRequestedTimeIncrement < v12[0] )
       {
         v9 = v12[0];

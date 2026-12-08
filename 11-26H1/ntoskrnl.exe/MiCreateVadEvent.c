@@ -25,7 +25,7 @@ __int64 __fastcall MiCreateVadEvent(
         __int64 a5,
         __int64 *a6)
 {
-  __int64 v10; // rdi
+  unsigned __int64 v10; // rdi
   _BYTE *VadEvent; // rax
   __int64 v12; // rbx
   _BYTE *v13; // rsi

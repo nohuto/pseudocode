@@ -25,13 +25,13 @@ __int64 __fastcall CActionExecutionBroker::Execute(
   DWORD CurrentThreadId; // eax
   __int64 v11; // [rsp+30h] [rbp-10h] BYREF
   struct Windows::ApplicationModel::Actions::IActionArgs *v12; // [rsp+38h] [rbp-8h] BYREF
-  volatile signed __int32 *v13; // [rsp+68h] [rbp+28h] BYREF
+  struct Windows::ApplicationModel::Actions::IActionArgs *v13; // [rsp+68h] [rbp+28h] BYREF
   __int64 v14; // [rsp+70h] [rbp+30h] BYREF
   __int64 v15; // [rsp+78h] [rbp+38h] BYREF
 
   if ( a2 )
   {
-    v13 = (volatile signed __int32 *)a2;
+    v13 = a2;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v13);
     v14 = (__int64)this - 16;
     Microsoft::WRL::ComPtr<CActionExecutionBroker>::InternalAddRef(&v14);
@@ -40,11 +40,11 @@ __int64 __fastcall CActionExecutionBroker::Execute(
     v12 = a2;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v12);
     v6 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_5c1731f1a19dd4c91cdcd828b0a3bc27_____lambda_5c1731f1a19dd4c91cdcd828b0a3bc27___(
-           &v13,
+           (volatile signed __int32 **)&v13,
            (volatile signed __int32 *)&v11);
     v7 = (__int64)*v6;
     *v6 = 0LL;
-    v8 = v13;
+    v8 = (volatile signed __int32 *)v13;
     v15 = v7;
     if ( v13 )
     {

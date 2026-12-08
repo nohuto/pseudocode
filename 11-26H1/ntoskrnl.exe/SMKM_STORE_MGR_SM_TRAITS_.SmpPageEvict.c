@@ -42,7 +42,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmpPageEvict(__int64 a1, unsigned 
   __int64 v15; // rax
   __int64 v16; // rcx
   unsigned int v17; // edx
-  int v18; // r10d
+  __int64 v18; // r10
   ULONG updated; // r12d
   struct _KTHREAD *CurrentThread; // rcx
   bool v21; // zf
@@ -69,7 +69,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmpPageEvict(__int64 a1, unsigned 
   __int16 v42; // r8
   __int64 v43; // r12
   unsigned int v45; // edx
-  int v46; // ecx
+  __int64 v46; // rcx
   __int64 v47; // rax
   size_t v48; // rbx
   KIRQL v49; // [rsp+30h] [rbp-D0h]
@@ -129,9 +129,9 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmpPageEvict(__int64 a1, unsigned 
             }
             else
             {
-              v46 = -1;
+              LODWORD(v46) = -1;
             }
-            if ( v46 > 0 )
+            if ( (int)v46 > 0 )
             {
               LODWORD(v15) = (unsigned int)(v15 + v14) >> 1;
               v45 = v14;
@@ -164,9 +164,9 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmpPageEvict(__int64 a1, unsigned 
           }
           else
           {
-            v18 = -1;
+            LODWORD(v18) = -1;
           }
-          if ( v18 >= 0 )
+          if ( (int)v18 >= 0 )
           {
             v15 = v17;
             v17 = v14;

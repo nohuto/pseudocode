@@ -8,12 +8,12 @@
 
 __int64 __fastcall DpiGdoDispatchIoctl(__int64 a1, _IRP *a2)
 {
-  unsigned int v3; // edi
+  unsigned __int32 v3; // edi
   ULONG_PTR Information; // rax
 
   if ( a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 2293792 )
   {
-    v3 = DpiGdoHandleVideoParameters(a1, (__int64)a2);
+    v3 = DpiGdoHandleVideoParameters(a1, a2);
     Information = a2->IoStatus.Information;
   }
   else

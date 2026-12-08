@@ -15,7 +15,7 @@
 
 __int64 __fastcall SymCryptTwistedEdwardsDouble(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
 {
-  _DWORD *v9; // r12
+  _KSEMAPHORE *v9; // r12
   __int64 *v11; // rdi
   __int64 v12; // rbx
   __int64 v13; // rsi
@@ -28,7 +28,7 @@ __int64 __fastcall SymCryptTwistedEdwardsDouble(__int64 a1, __int64 a2, __int64 
   _QWORD v22[7]; // [rsp+60h] [rbp-88h] BYREF
 
   memset_0(v22, 0, 0x40uLL);
-  v9 = *(_DWORD **)(a1 + 616);
+  v9 = *(_KSEMAPHORE **)(a1 + 616);
   v11 = v22;
   v12 = (unsigned int)SymCryptSizeofModElementFromModulus((__int64)v9);
   v13 = 8LL;

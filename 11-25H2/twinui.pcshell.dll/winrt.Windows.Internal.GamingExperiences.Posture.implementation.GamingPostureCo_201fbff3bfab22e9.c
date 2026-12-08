@@ -104,7 +104,7 @@ void __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
         v7 = (__int64 *)winrt::Windows::Foundation::Uri::Uri(
                           (winrt::Windows::Foundation::Uri *)(v1 + 40),
                           (const struct winrt::param::hstring *)(v1 + 48));
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v1 + 425), v7);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v1 + 425), v7);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(v1 + 40));
       }
       v8 = (__int64 *)(v1 + 80);

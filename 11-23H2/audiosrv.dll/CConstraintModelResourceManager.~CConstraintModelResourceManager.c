@@ -20,7 +20,7 @@ void __fastcall CConstraintModelResourceManager::~CConstraintModelResourceManage
   ATL::CAtlList<ATL::CAutoPtr<ReacquireResourceWorkItem>,ATL::CAutoPtrElementTraits<ReacquireResourceWorkItem>>::RemoveAll((__int64)this + 272);
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 232));
   wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)this + 26);
-  ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll((__int64)this + 160);
+  ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll((_RTL_CRITICAL_SECTION *)this + 4);
   DeleteCriticalSection((LPCRITICAL_SECTION)this + 3);
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 64));
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 24));

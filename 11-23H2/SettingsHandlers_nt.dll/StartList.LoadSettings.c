@@ -46,7 +46,7 @@ __int64 __fastcall StartList::LoadSettings(StartList *this)
   __int64 v12; // rcx
   __int64 v13; // r8
   unsigned int v14; // edi
-  _QWORD *v15; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v15; // rcx
   USHORT v16; // dx
   int v17; // r9d
   int v18; // eax
@@ -181,9 +181,11 @@ LABEL_39:
     ATL::CSimpleStringT<unsigned short,0>::SetString(&v28, v37, v19);
 LABEL_20:
     v20 = ATL::CRegKey::SetStringValue(v36, L"SecureConfiguration", (const BYTE *)&pszDefault);
-    if ( v20 && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( v20
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, v20);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Du, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, v20);
     }
     ATL::CRegKey::Close(v35);
     ATL::CStringData::Release((ATL::CStringData *)(*(_QWORD *)v30 - 24LL));
@@ -197,7 +199,8 @@ LABEL_20:
     if ( v18 < 0 )
     {
       v15 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
       {
         goto LABEL_16;
       }
@@ -208,14 +211,14 @@ LABEL_20:
     goto LABEL_20;
   }
   v15 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
   {
     goto LABEL_16;
   }
   v16 = 20;
   v17 = UserValue;
 LABEL_15:
-  WPP_SF_D(v15[2], v16, v13, v17);
+  WPP_SF_D(v15->Logger, v16, v13, v17);
 LABEL_16:
   ATL::CRegKey::Close(v35);
   ATL::CStringData::Release((ATL::CStringData *)(*(_QWORD *)v30 - 24LL));

@@ -36,10 +36,10 @@ char __fastcall NtfsParseNameForCreate(
   bool v26; // zf
   __int16 v27; // r8
   __int64 v28; // r9
-  _WORD *v29; // rax
-  __int16 v30; // ax
+  unsigned __int16 *v29; // rax
+  unsigned __int16 v30; // ax
   __int16 v31; // ax
-  int v33; // edx
+  __int64 v33; // rdx
   const UNICODE_STRING *v34; // rax
   _OWORD *v35; // rcx
   __int64 v36; // rax
@@ -115,7 +115,7 @@ char __fastcall NtfsParseNameForCreate(
         v21 = v48[0];
         if ( !v24 )
         {
-          v33 = 3 - ((_BYTE)v50 != 0);
+          LODWORD(v33) = 3 - ((_BYTE)v50 != 0);
           goto LABEL_25;
         }
         if ( LODWORD(v48[0]) != 1 )
@@ -146,7 +146,7 @@ char __fastcall NtfsParseNameForCreate(
       }
       if ( (v48[0] & 8) != 0 )
       {
-        v33 = 5;
+        LODWORD(v33) = 5;
       }
       else
       {
@@ -165,15 +165,15 @@ char __fastcall NtfsParseNameForCreate(
           }
           return 0;
         }
-        v33 = 1;
+        LODWORD(v33) = 1;
       }
 LABEL_25:
-      if ( v33 == 2 || v33 == 3 || v33 == 5 )
+      if ( (_DWORD)v33 == 2 || (_DWORD)v33 == 3 || (_DWORD)v33 == 5 )
       {
         return 0;
       }
       LOWORD(v20) = v42;
-      if ( v33 && (v48[0] & 1) != 0 )
+      if ( (_DWORD)v33 && (v48[0] & 1) != 0 )
       {
         if ( (unsigned __int16)v42 > 2u || (_WORD)v42 == 2 && *v46 != 92 )
         {

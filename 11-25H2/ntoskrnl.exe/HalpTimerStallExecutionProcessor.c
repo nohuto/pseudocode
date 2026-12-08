@@ -136,7 +136,7 @@ LABEL_46:
     {
       if ( *(_BYTE *)(v34 + 18) == 1 )
       {
-        KeFirstGroupAffinityEx((__int64)&v44, *(unsigned __int16 **)(CurrentThread + 576));
+        KeFirstGroupAffinityEx(&v44, *(unsigned __int16 **)(CurrentThread + 576));
         goto LABEL_46;
       }
       if ( *(_BYTE *)(v34 + 18) != 2 )
@@ -194,13 +194,13 @@ LABEL_49:
       }
       if ( (v33 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
     }
     while ( v32 );
   }
-  KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
-  KiCheckForThreadDispatch(CurrentPrcb);
+  KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
+  KiCheckForThreadDispatch(CurrentPrcb, CurrentIrql);
   PreviousAffinity = v44;
   KeGetCurrentIrql();
   v6 = a3;

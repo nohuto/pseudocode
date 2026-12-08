@@ -35,7 +35,7 @@ __int64 __fastcall PspStorageEmptyArrayNonReadonly(unsigned __int64 *BugCheckPar
         v10 = _InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL);
         if ( (v10 & 2) != 0 && (v10 & 4) == 0 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
         }
         KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
         KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -47,7 +47,7 @@ __int64 __fastcall PspStorageEmptyArrayNonReadonly(unsigned __int64 *BugCheckPar
         v8 = _InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL);
         if ( (v8 & 2) != 0 && (v8 & 4) == 0 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
         }
         KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
         KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

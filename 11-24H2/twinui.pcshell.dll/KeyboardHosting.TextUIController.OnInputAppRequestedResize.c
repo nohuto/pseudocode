@@ -36,7 +36,7 @@ __int64 __fastcall KeyboardHosting::TextUIController::OnInputAppRequestedResize(
   Microsoft::WRL::Details *v16; // [rsp+38h] [rbp-C8h] BYREF
   Microsoft::WRL::Details **v17; // [rsp+40h] [rbp-C0h] BYREF
   int v18; // [rsp+50h] [rbp-B0h] BYREF
-  __int128 v19; // [rsp+54h] [rbp-ACh]
+  struct tagRECT v19; // [rsp+54h] [rbp-ACh]
   Microsoft::WRL::Details *v20; // [rsp+68h] [rbp-98h]
   KeyboardHosting::TextUIController *v21; // [rsp+70h] [rbp-90h]
   void **v22; // [rsp+78h] [rbp-88h] BYREF
@@ -55,7 +55,7 @@ __int64 __fastcall KeyboardHosting::TextUIController::OnInputAppRequestedResize(
   if ( v6 >= 0 )
   {
     v18 = (int)v15;
-    v19 = (__int128)*a3;
+    v19 = *a3;
     v20 = v16;
     if ( v16 )
     {

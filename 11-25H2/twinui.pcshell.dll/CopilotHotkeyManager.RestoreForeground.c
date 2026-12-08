@@ -44,7 +44,7 @@ void __fastcall CopilotHotkeyManager::RestoreForeground(CopilotHotkeyManager *th
         (__int64)"pcshell\\twinui\\copilothotkeymanager\\lib\\copilothotkeymanager.cpp",
         v4);
     }
-    if ( !UnregisterClassW(L"CopilotKeyPressFocusFrame", &_ImageBase) )
+    if ( !UnregisterClassW(L"CopilotKeyPressFocusFrame", (HINSTANCE)&_ImageBase) )
     {
       wil::details::in1diag3::_Log_GetLastError(
         retaddr,

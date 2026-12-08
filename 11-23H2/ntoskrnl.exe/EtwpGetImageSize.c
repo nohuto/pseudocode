@@ -6,22 +6,22 @@
  *     <none>
  */
 
-__int64 __fastcall EtwpGetImageSize(__int64 a1, _QWORD *a2)
+__int64 __fastcall EtwpGetImageSize(PIMAGE_NT_HEADERS a1, _QWORD *a2)
 {
-  __int64 v2; // rax
-  __int16 v3; // r8
+  __int64 SizeOfImage; // rax
+  unsigned __int16 Magic; // r8
 
-  v2 = 0LL;
+  SizeOfImage = 0LL;
   if ( !a1 )
   {
     return 3221225485LL;
   }
   *a2 = 0LL;
-  v3 = *(_WORD *)(a1 + 24);
-  if ( v3 == 267 || v3 == 523 )
+  Magic = a1->OptionalHeader.Magic;
+  if ( Magic == 267 || Magic == 523 )
   {
-    v2 = *(unsigned int *)(a1 + 80);
-    *a2 = v2;
+    SizeOfImage = a1->OptionalHeader.SizeOfImage;
+    *a2 = SizeOfImage;
   }
-  return v2 == 0 ? 0xC000007B : 0;
+  return SizeOfImage == 0 ? 0xC000007B : 0;
 }

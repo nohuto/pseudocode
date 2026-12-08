@@ -43,11 +43,14 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmCompressManagerUpdateTopology(__int
     {
       v5 = *(_QWORD *)(a1 + 24) + 272LL * v4;
       KeQueryNodeActiveAffinityEx(v4, (unsigned __int16 *)v5, 0LL);
-      RtlAndAffinityEx((unsigned __int16 *)v5, &v1->Count, v5);
+      RtlAndAffinityEx((unsigned __int16 *)v5, &v1->Count, (struct _KAFFINITY_EX *)v5);
       v6 = RtlCountSetBitsAffinityEx((unsigned __int16 *)v5);
       *(_DWORD *)(v5 + 264) = v6;
       *(_DWORD *)(a1 + 592) += v6;
-      RtlOrAffinityEx((struct _KAFFINITY_EX *)(a1 + 328), (struct _KAFFINITY_EX *)v5, a1 + 328);
+      RtlOrAffinityEx(
+        (struct _KAFFINITY_EX *)(a1 + 328),
+        (struct _KAFFINITY_EX *)v5,
+        (struct _KAFFINITY_EX *)(a1 + 328));
       ++v4;
     }
     while ( v4 < v3 );

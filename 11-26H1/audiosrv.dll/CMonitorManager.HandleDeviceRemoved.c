@@ -19,10 +19,10 @@
 void __fastcall CMonitorManager::HandleDeviceRemoved(CMonitorManager *this, unsigned __int16 *a2)
 {
   __int64 v2; // rbx
-  CMonitorManager::CaptureMonitor *v3; // rsi
+  CMonitorManager *v3; // rsi
   __int64 v4; // rcx
   _QWORD *v5; // rax
-  __int64 *Next; // rax
+  struct IAudioEndpointVolumeCallback **Next; // rax
   unsigned __int64 i; // r14
   CMonitorManager::CaptureMonitor *v8; // rbx
   __int64 v9; // kr00_8
@@ -54,7 +54,9 @@ void __fastcall CMonitorManager::HandleDeviceRemoved(CMonitorManager *this, unsi
   v11 = v5;
   while ( v5 )
   {
-    Next = ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(v4, &v11);
+    Next = (struct IAudioEndpointVolumeCallback **)ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(
+                                                     v4,
+                                                     &v11);
     ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v22, *Next);
     if ( CMonitorManager::CaptureMonitor::IsConnectedTo(v22, v20) )
     {
@@ -84,7 +86,7 @@ void __fastcall CMonitorManager::HandleDeviceRemoved(CMonitorManager *this, unsi
   {
     ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
       &v19,
-      *(_QWORD *)(v15 + 8 * i));
+      *(struct IAudioEndpointVolumeCallback **)(v15 + 8 * i));
     v8 = v19;
     if ( *((_BYTE *)v19 + 49) )
     {

@@ -50,7 +50,7 @@ _DWORD *__fastcall ViIrpAllocateLockedPacket(CCHAR a1, int a2, unsigned __int64 
     else
     {
       IoInitializeIrp(v11, v9, a1);
-      v12 = VfPacketCreateAndLock((unsigned __int64)v11);
+      v12 = VfPacketCreateAndLock(v11);
       v4 = v12;
       if ( v12 )
       {

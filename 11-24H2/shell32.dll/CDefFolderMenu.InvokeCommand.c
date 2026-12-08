@@ -405,7 +405,9 @@ LABEL_78:
       if ( v6 < 0
         || (v32 = (IUnknown *)*((_QWORD *)this - 1)) != 0LL
         && (v6 = CoMarshalInterThreadInterfaceInStream(&IID_IUnknown, v32, v31 + 1), v6 < 0)
-        || (v31[2] = (LPSTREAM)v39, *((_DWORD *)v31 + 6) = v42, !SHCreateThread(DeleteItemsThreadProc, v31, 8u, 0LL)) )
+        || (v31[2] = (LPSTREAM)v39,
+            *((_DWORD *)v31 + 6) = v42,
+            !SHCreateThread((LPTHREAD_START_ROUTINE)DeleteItemsThreadProc, v31, 8u, 0LL)) )
       {
         SafeReleaseMarshalInterface(v31);
         SafeReleaseMarshalInterface(v31 + 1);

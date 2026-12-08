@@ -14,7 +14,7 @@ __int64 __fastcall CDefView::SetCallback(CDefView *this, struct IShellFolderView
   *a3 = 0LL;
   v3 = (char *)this + 912;
   *a3 = (struct IShellFolderViewCB *)*((_QWORD *)this + 113);
-  SafeRelease<IViewSettings>((__int64 *)this + 114);
+  SafeRelease<IViewSettings>((IUnknown *)this + 114);
   *((_QWORD *)this + 113) = a2;
   if ( a2 )
   {

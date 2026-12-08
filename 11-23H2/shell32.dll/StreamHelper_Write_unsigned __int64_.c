@@ -10,7 +10,11 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall StreamHelper_Write<unsigned __int64>(__int64 a1, _WORD *a2, __int64 a3, const unsigned __int16 *a4)
+__int64 __fastcall StreamHelper_Write<unsigned __int64>(
+        __int64 a1,
+        _WORD *a2,
+        struct IStream *a3,
+        const unsigned __int16 *a4)
 {
   int v6; // eax
   unsigned int v7; // edi
@@ -36,7 +40,7 @@ __int64 __fastcall StreamHelper_Write<unsigned __int64>(__int64 a1, _WORD *a2, _
   v23 = a1;
   if ( a3 )
   {
-    v6 = (*(__int64 (__fastcall **)(__int64, __int64 *, __int64, char *))(*(_QWORD *)a3 + 32LL))(a3, &v23, 8LL, v24);
+    v6 = ((__int64 (__fastcall *)(struct IStream *, __int64 *, __int64, char *))a3->lpVtbl->Write)(a3, &v23, 8LL, v24);
     v7 = v6;
     if ( v6 < 0 )
     {

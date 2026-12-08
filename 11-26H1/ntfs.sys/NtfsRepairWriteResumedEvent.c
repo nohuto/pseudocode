@@ -25,7 +25,7 @@ __int64 NtfsRepairWriteResumedEvent()
   _EVENT_DATA_DESCRIPTOR UserData[20]; // [rsp+30h] [rbp-158h] BYREF
 
   v0 = 0;
-  v1 = &NtfsRepairBlockedEventVerbCount;
+  v1 = NtfsRepairBlockedEventVerbCount;
   v2 = 3LL;
   do
   {

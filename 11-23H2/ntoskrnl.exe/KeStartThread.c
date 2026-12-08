@@ -86,7 +86,7 @@ __int64 __fastcall KeStartThread(__int64 a1, unsigned __int16 *a2, int *a3)
   *(_BYTE *)(a1 + 195) = v9;
   if ( !a2 || (unsigned int)KeIsEmptyAffinityEx(a2) )
   {
-    KiCopyAffinityEx((__int64)v34, HIWORD(v34[0]), (unsigned __int16 *)(v7 + 80));
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v34, HIWORD(v34[0]), (unsigned __int16 *)(v7 + 80));
     a2 = (unsigned __int16 *)v34;
     if ( v7 == *(_QWORD *)(CurrentThread + 544) )
     {
@@ -123,8 +123,8 @@ LABEL_6:
     v10 = *(_QWORD *)&a2[4 * (unsigned __int16)CurrentThread + 4];
   }
   v31 = v10;
-  KiCopyAffinityEx(*(_QWORD *)(a1 + 576), *(_WORD *)(*(_QWORD *)(a1 + 576) + 2LL), a2);
-  KiCopyAffinityEx(*(_QWORD *)(a1 + 552), *(_WORD *)(*(_QWORD *)(a1 + 552) + 2LL), a2);
+  KiCopyAffinityEx(*(_KSTATIC_AFFINITY_BLOCK **)(a1 + 576), *(_WORD *)(*(_QWORD *)(a1 + 576) + 2LL), a2);
+  KiCopyAffinityEx(*(_KSTATIC_AFFINITY_BLOCK **)(a1 + 552), *(_WORD *)(*(_QWORD *)(a1 + 552) + 2LL), a2);
   *(_WORD *)(a1 + 584) = CurrentThread;
   *(_WORD *)(a1 + 560) = CurrentThread;
   KiUpdateNodeAffinitizedFlag(a1);
@@ -154,7 +154,7 @@ LABEL_6:
     *v23 = &KiProcessListHead;
     *v22 = v23;
     qword_140C426D8 = v7 + 848;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
   }
   *(_DWORD *)(a1 + 120) ^= (*(_DWORD *)(a1 + 120) ^ (*(_DWORD *)(v7 + 632) << 6)) & 0x100;
   v14 = *(unsigned __int8 *)(v7 + 641);
@@ -223,7 +223,7 @@ LABEL_51:
       v28[5] &= v29;
       if ( v30 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

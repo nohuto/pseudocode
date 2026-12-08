@@ -55,7 +55,7 @@ __int64 __fastcall RaidAdapterScsiMiniportIoctlWithAddress(
   _MDL *Mdl; // rax
   unsigned __int8 v26; // al
   char v27; // r8
-  char v28; // r9
+  unsigned __int8 v28; // r9
   KIRQL CurrentIrql; // al
   __int64 *i; // rbx
   int v31; // ecx
@@ -193,7 +193,7 @@ __int64 __fastcall RaidAdapterScsiMiniportIoctlWithAddress(
   v10 = 0LL;
   v143 = 0LL;
   v11 = 0LL;
-  SrbIoctlFromIrp = RaidGetSrbIoctlFromIrp((__int64)a2, &VirtualAddress, &Length, &v140, 2);
+  SrbIoctlFromIrp = RaidGetSrbIoctlFromIrp(a2, &VirtualAddress, &Length, &v140, 2);
   v13 = SrbIoctlFromIrp;
   if ( SrbIoctlFromIrp < 0 )
   {
@@ -740,7 +740,7 @@ LABEL_56:
       Unit = RaidAdapterFindUnit(a1, v141);
       v55 = v144;
       v143 = Unit;
-      if ( !Unit || (unsigned int)RaUnitAcquireRemoveLock((__int64)Unit, (__int64)v144, 1) )
+      if ( !Unit || (unsigned int)RaUnitAcquireRemoveLock((__int64)Unit, v144, 1) )
       {
         goto LABEL_62;
       }

@@ -179,7 +179,7 @@ NTSTATUS NtQueryValueKey(
     v30 = (void *)*((_QWORD *)v33 + 1);
     Object = v30;
   }
-  v13 = CmpCaptureUnicodeString((__int64)&DestinationString, (unsigned int *)&ValueName->Length, PreviousMode);
+  v13 = CmpCaptureUnicodeString(&DestinationString, (unsigned int *)&ValueName->Length, PreviousMode);
   v35 = v13;
   if ( v13 < 0 )
   {
@@ -268,7 +268,7 @@ NTSTATUS NtQueryValueKey(
   {
 LABEL_43:
     *((_QWORD *)&Parameter + 1) = v33;
-    v13 = KeExpandKernelStackAndCallout(CmQueryValueKeyCallout, &Parameter, 0x4800uLL);
+    v13 = KeExpandKernelStackAndCallout((PEXPAND_STACK_CALLOUT)CmQueryValueKeyCallout, &Parameter, 0x4800uLL);
     if ( v13 >= 0 )
     {
       v13 = Parameter;
@@ -287,7 +287,7 @@ LABEL_57:
     goto LABEL_58;
   }
   *((_QWORD *)&Parameter + 1) = v37;
-  v13 = KeExpandKernelStackAndCallout(CmQueryValueKeyCallout, &Parameter, 0x4800uLL);
+  v13 = KeExpandKernelStackAndCallout((PEXPAND_STACK_CALLOUT)CmQueryValueKeyCallout, &Parameter, 0x4800uLL);
   if ( v13 < 0 )
   {
     goto LABEL_56;
@@ -342,7 +342,7 @@ LABEL_58:
   }
   if ( v27 )
   {
-    KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+    KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
   }
   if ( v33 )
   {

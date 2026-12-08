@@ -27,7 +27,7 @@ __int64 __fastcall VrpPostUnloadKey(__int64 a1, __int64 a2)
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a2 + 16));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a2 + 16));
     }
     KeAbPostRelease(a2 + 16);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

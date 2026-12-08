@@ -558,7 +558,7 @@ LABEL_167:
     {
       if ( v13 )
       {
-        KiSetProcessorIdle((__int64)v8, 0, 0);
+        KiSetProcessorIdle(v8, 0, 0);
         goto LABEL_45;
       }
       goto LABEL_23;

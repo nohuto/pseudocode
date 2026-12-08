@@ -14,24 +14,24 @@
 
 void __fastcall CServiceModule::StartEnabledPenProcesses(CServiceModule *this)
 {
-  struct _GUID *v2; // rcx
-  __int64 v3; // r8
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
+  TRACEHANDLE Logger; // r8
   __int64 v4; // rcx
   const struct _GUID *v5; // rcx
-  struct _GUID *v6; // rax
+  WPP_TRACE_CONTROL_BLOCK *v6; // rax
   __int64 v7; // r8
 
   v2 = WPP_GLOBAL_Control;
-  v3 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
-  if ( v3 )
+  Logger = WPP_GLOBAL_Control[1].Logger;
+  if ( Logger )
   {
-    PrivateTraceEvent(WPP_GLOBAL_Control, 1562, v3, 1);
+    PrivateTraceEvent((const struct _GUID *)WPP_GLOBAL_Control, 1562, Logger, 1);
     v2 = WPP_GLOBAL_Control;
   }
-  if ( v2 != (struct _GUID *)&WPP_GLOBAL_Control && (v2[1].Data4[4] & 0x10) != 0 )
+  if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v2[1].Data1,
+      v2->Logger,
       0x2Bu,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::StartEnabledPenProcesses");
@@ -44,16 +44,17 @@ void __fastcall CServiceModule::StartEnabledPenProcesses(CServiceModule *this)
   }
   (*(void (__fastcall **)(CServiceModule *))(*(_QWORD *)this + 48LL))(this);
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x2Cu,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::StartEnabledPenProcesses");
     v6 = WPP_GLOBAL_Control;
   }
-  v7 = *(_QWORD *)v6[3].Data4;
+  v7 = v6[1].Logger;
   if ( v7 )
   {
     PrivateTraceEvent(v5, 1562, v7, 2);

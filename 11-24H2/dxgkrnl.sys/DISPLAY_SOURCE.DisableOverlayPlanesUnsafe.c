@@ -13,7 +13,7 @@
 
 void __fastcall DISPLAY_SOURCE::DisableOverlayPlanesUnsafe(DISPLAY_SOURCE *this, char a2)
 {
-  unsigned int i; // edi
+  __int64 i; // rdi
   struct _DISPLAY_PLANE_CONFIG *LatestPlaneConfigInternal; // rax
   struct _POST_COMPOSITION_CONFIG *LatestPostCompositionConfigInternal; // rax
   struct tagRECT v7; // [rsp+80h] [rbp-18h] BYREF
@@ -36,7 +36,7 @@ void __fastcall DISPLAY_SOURCE::DisableOverlayPlanesUnsafe(DISPLAY_SOURCE *this,
   if ( *((_BYTE *)this + 3792) || a2 )
   {
     DISPLAY_SOURCE::ClearAllQueryStateUnsafe(this);
-    for ( i = a2 == 0; i < *((_DWORD *)this + 946); ++i )
+    for ( i = a2 == 0; (unsigned int)i < *((_DWORD *)this + 946); LODWORD(i) = i + 1 )
     {
       LatestPlaneConfigInternal = DISPLAY_SOURCE::GetLatestPlaneConfigInternal(this, i);
       if ( LatestPlaneConfigInternal )

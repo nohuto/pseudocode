@@ -231,7 +231,7 @@ __int64 __fastcall CShellSnapComponent::PerformDelayedInitialization(CShellSnapC
                 {
                   ppvOut = 0LL;
                   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-                  v33 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 40, &v46);
+                  v33 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 5, &v46);
                   IUnknown_QueryService(
                     *v33,
                     (const GUID *const)&SID_VirtualDesktopManager,
@@ -240,7 +240,7 @@ __int64 __fastcall CShellSnapComponent::PerformDelayedInitialization(CShellSnapC
                   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v46);
                   v62 = 0LL;
                   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v62);
-                  v34 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 40, &v46);
+                  v34 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 5, &v46);
                   v35 = IUnknown_QueryService(
                           *v34,
                           &GUID_af6eec2f_c097_4f4a_b536_3cb918550cb3,

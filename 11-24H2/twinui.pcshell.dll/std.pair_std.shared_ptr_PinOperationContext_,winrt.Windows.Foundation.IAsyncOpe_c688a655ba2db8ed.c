@@ -11,7 +11,7 @@ _QWORD *__fastcall std::pair<std::shared_ptr<PinOperationContext>,winrt::Windows
         _QWORD *a1,
         __int64 *a2)
 {
-  std::shared_ptr<KBViewInfo>::operator=(a1, a2);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 2, a2 + 2);
+  std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)a1, (HSTRING_HEADER *)a2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1 + 2, (struct IUnknown *)a2 + 2);
   return a1;
 }

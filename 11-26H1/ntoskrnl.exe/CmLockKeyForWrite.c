@@ -83,7 +83,7 @@ __int64 __fastcall CmLockKeyForWrite(__int64 a1)
         *((_BYTE *)v10 + 10) = 1;
       }
     }
-    v6 = CmpPerformSiloKeyLockTrackerEnabledCheck((__int64)ContextForSiloNoRef);
+    v6 = CmpPerformSiloKeyLockTrackerEnabledCheck(ContextForSiloNoRef);
     if ( v6 >= 0 )
     {
       p_Blink = &ContextForSiloNoRef->Header.WaitListHead.Blink;
@@ -117,7 +117,7 @@ LABEL_32:
       }
       SiloKeyLockEntry[3] = v20;
       KsepCacheLock(ContextForSiloNoRef);
-      v6 = CmpPerformSiloKeyLockTrackerEnabledCheck((__int64)ContextForSiloNoRef);
+      v6 = CmpPerformSiloKeyLockTrackerEnabledCheck(ContextForSiloNoRef);
       if ( v6 >= 0 )
       {
         SListFaultAddress = (struct _LIST_ENTRY ***)ContextForSiloNoRef->SListFaultAddress;

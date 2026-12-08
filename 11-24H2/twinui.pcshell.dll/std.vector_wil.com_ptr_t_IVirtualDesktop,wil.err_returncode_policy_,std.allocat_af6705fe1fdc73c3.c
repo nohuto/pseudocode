@@ -31,7 +31,7 @@ __int64 **__fastcall std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returnc
     while ( v3 != v2 )
     {
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        v6++,
+        (HSTRING_HEADER *)v6++,
         v3++);
     }
     std::_Destroy_range<std::allocator<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>>(v6, v6);

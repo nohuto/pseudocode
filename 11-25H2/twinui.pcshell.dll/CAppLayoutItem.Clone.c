@@ -15,12 +15,11 @@ __int64 __fastcall CAppLayoutItem::Clone(CAppLayoutItem *this, struct IAppLayout
 {
   int v4; // ebx
   __int64 v6; // [rsp+30h] [rbp-18h]
-  struct IAppLayoutItem *v7; // [rsp+50h] [rbp+8h] BYREF
-  RTL_SRWLOCK *v8; // [rsp+58h] [rbp+10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v7; // [rsp+50h] [rbp+8h] BYREF
 
   *a2 = 0LL;
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v8, (RTL_SRWLOCK *)this + 3);
-  v7 = 0LL;
+  Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)&v7.Size, (RTL_SRWLOCK *)this + 3);
+  v7.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v7);
   v4 = CAppLayoutItem::s_CreateInstance_Clone(
          *((_DWORD *)this + 8),
@@ -33,11 +32,11 @@ __int64 __fastcall CAppLayoutItem::Clone(CAppLayoutItem *this, struct IAppLayout
          &v7);
   if ( v4 >= 0 )
   {
-    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v7);
-    *a2 = v7;
+    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v7);
+    *a2 = (struct IAppLayoutItem *)v7.Ptr;
     v4 = 0;
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v7);
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v8);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)&v7.Size);
   return (unsigned int)v4;
 }

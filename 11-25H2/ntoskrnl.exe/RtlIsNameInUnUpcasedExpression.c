@@ -27,12 +27,12 @@ BOOLEAN RtlIsNameInUnUpcasedExpression(
   UnicodeString.Buffer = 0LL;
   if ( IgnoreCase && !UpcaseTable )
   {
-    v6 = RtlpUpcaseUnicodeStringPrivate((__int64)&v10, &Name->Length);
+    v6 = RtlpUpcaseUnicodeStringPrivate(&v10, &Name->Length);
     if ( v6 < 0 )
     {
       RtlRaiseStatus(v6);
     }
-    v7 = RtlpUpcaseUnicodeStringPrivate((__int64)&UnicodeString, &Expression->Length);
+    v7 = RtlpUpcaseUnicodeStringPrivate(&UnicodeString, &Expression->Length);
     if ( v7 < 0 )
     {
       RtlRaiseStatus(v7);

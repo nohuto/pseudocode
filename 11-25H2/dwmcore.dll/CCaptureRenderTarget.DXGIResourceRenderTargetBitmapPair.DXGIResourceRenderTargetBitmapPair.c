@@ -14,9 +14,9 @@ CCaptureRenderTarget::DXGIResourceRenderTargetBitmapPair *__fastcall CCaptureRen
   *(_QWORD *)this = *(_QWORD *)a2;
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     (_QWORD *)this + 1,
-    *((_QWORD *)a2 + 1));
+    *((struct ID3D11Texture2D **)a2 + 1));
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     (_QWORD *)this + 2,
-    *((_QWORD *)a2 + 2));
+    *((struct ID3D11Texture2D **)a2 + 2));
   return this;
 }

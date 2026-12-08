@@ -16,27 +16,27 @@ __int64 __fastcall XWinRT::detail::InvalidationChecker<Windows::Foundation::Coll
         __int64 ***a4)
 {
   int v8; // ebx
-  __int64 (__fastcall ***v9)(_QWORD, GUID *, __int64 *); // rdi
-  __int64 (__fastcall *v10)(_QWORD, GUID *, __int64 *); // rbx
+  __int64 (__fastcall ***v9)(_QWORD, GUID *, struct IUnknown *); // rdi
+  __int64 (__fastcall *v10)(_QWORD, GUID *, struct IUnknown *); // rbx
   __int64 *v11; // rdx
   __int64 v12; // rcx
-  __int64 v14; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v14; // [rsp+40h] [rbp+8h] BYREF
 
   v8 = *a1;
   if ( *a1 >= 0 )
   {
-    v14 = 0LL;
-    v9 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))(*a3)[5];
+    v14.lpVtbl = 0LL;
+    v9 = (__int64 (__fastcall ***)(_QWORD, GUID *, struct IUnknown *))(*a3)[5];
     v10 = **v9;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
     v8 = v10(v9, &GUID_f0a9a686_2b1f_546a_8339_58c01533ec25, &v14);
     if ( v8 >= 0 )
     {
-      v8 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v14 + 48LL))(v14, *a3[1]);
+      v8 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD))v14.lpVtbl->QueryInterface + 6))(v14.lpVtbl, *a3[1]);
     }
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
     XWinRT::IntVersionTag::IntVersionTag(&v14, a2);
-    if ( a1[1] != (_DWORD)v14 )
+    if ( a1[1] != LODWORD(v14.lpVtbl) )
     {
       *a1 = -2147483636;
       if ( v8 < 0 )

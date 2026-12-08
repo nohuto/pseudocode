@@ -38,7 +38,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::AddThemesToColl
         int a4,
         int a5)
 {
-  SystemSettings::Personalization::ThemeHelper *v6; // r15
+  __int64 v6; // r15
   __m128i *v7; // rbx
   int v8; // eax
   unsigned int v9; // edi
@@ -100,7 +100,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::AddThemesToColl
   v62 = a3;
   v61 = a2;
   v60 = (unsigned __int64)this;
-  v6 = this;
+  v6 = (__int64)this;
   *(_OWORD *)v54 = 0LL;
   v7 = 0LL;
   v55 = 0LL;
@@ -110,7 +110,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::AddThemesToColl
   {
     LODWORD(v51) = -1;
   }
-  v8 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(**((_QWORD **)v6 + 34) + 64LL))(*((_QWORD *)v6 + 34), v53);
+  v8 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)(v6 + 272) + 64LL))(*(_QWORD *)(v6 + 272), v53);
   v9 = v8;
   if ( v8 < 0 )
   {
@@ -194,10 +194,10 @@ LABEL_13:
     while ( v17 < SLODWORD(v53[0]) );
   }
   v20 = 0;
-  v21 = *((_QWORD *)v6 + 109);
-  v22 = *((_QWORD *)v6 + 108);
+  v21 = *(_QWORD *)(v6 + 872);
+  v22 = *(_QWORD *)(v6 + 864);
   v23 = v22 + v21;
-  v24 = (__int64 *)*((_QWORD *)v6 + 105);
+  v24 = *(__int64 **)(v6 + 840);
   v56 = 0LL;
   v57 = 0LL;
   if ( v24 )
@@ -235,12 +235,14 @@ LABEL_13:
   for ( i = (_QWORD *)v56; i != v28; i += 4 )
   {
     LODWORD(v51) = 0;
-    if ( SystemSettings::Personalization::ThemeHelper::TryFindThemeWithFilePath((__int64)v6, i, (unsigned int *)&v51)
-      && v20 < a5 )
+    if ( SystemSettings::Personalization::ThemeHelper::TryFindThemeWithFilePath(v6, i, (unsigned int *)&v51) && v20 < a5 )
     {
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61797375>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61797375>::GetImpl'::`2'::impl) )
       {
-        if ( !SystemSettings::Personalization::ThemeHelper::TryAddThemeToCollection(v6, a2, (unsigned int)v51) )
+        if ( !SystemSettings::Personalization::ThemeHelper::TryAddThemeToCollection(
+                (wil::details *)v6,
+                a2,
+                (unsigned int)v51) )
         {
           continue;
         }
@@ -250,7 +252,7 @@ LABEL_13:
       {
         v53[0] = (__int64)*a2;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::InternalAddRef(v53);
-        v30 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection((__int64)v6, v53, (unsigned int)v51);
+        v30 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection(v6, v53, (unsigned int)v51);
         if ( v30 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -278,7 +280,10 @@ LABEL_13:
   while ( v33 != (unsigned int *)v18 )
   {
     LODWORD(v53[0]) = 0;
-    ThemeCategory = SystemSettings::Personalization::ThemeHelper::GetThemeCategory(v6, *v33, (enum tagTHEMECAT *)v53);
+    ThemeCategory = SystemSettings::Personalization::ThemeHelper::GetThemeCategory(
+                      (SystemSettings::Personalization::ThemeHelper *)v6,
+                      *v33,
+                      (enum tagTHEMECAT *)v53);
     v37 = ThemeCategory;
     if ( ThemeCategory < 0 )
     {
@@ -293,7 +298,7 @@ LABEL_13:
     {
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61797375>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61797375>::GetImpl'::`2'::impl) )
       {
-        v6 = (SystemSettings::Personalization::ThemeHelper *)v60;
+        v6 = v60;
         if ( SystemSettings::Personalization::ThemeHelper::TryAddThemeToCollection((wil::details *)v60, v61, *v33) )
         {
           goto LABEL_55;
@@ -305,7 +310,7 @@ LABEL_13:
       {
         Block = *v61;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::InternalAddRef((__int64 *)&Block);
-        v6 = (SystemSettings::Personalization::ThemeHelper *)v60;
+        v6 = v60;
         v39 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection(v60, &Block, v38);
         if ( v39 < 0 )
         {
@@ -326,7 +331,7 @@ LABEL_55:
     {
       ++v33;
       v35 += 4;
-      v6 = (SystemSettings::Personalization::ThemeHelper *)v60;
+      v6 = v60;
     }
   }
   v40 = v32;
@@ -335,7 +340,7 @@ LABEL_55:
   {
     LODWORD(Block) = 0;
     v51 = 0LL;
-    v42 = (__int64 *)*((_QWORD *)v6 + 34);
+    v42 = *(__int64 **)(v6 + 272);
     v43 = *v42;
     v51 = 0LL;
     v44 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, RTL_SRWLOCK **, unsigned __int64))(v43 + 72))(
@@ -390,7 +395,7 @@ LABEL_77:
     {
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61797375>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61797375>::GetImpl'::`2'::impl) )
       {
-        v6 = (SystemSettings::Personalization::ThemeHelper *)v60;
+        v6 = v60;
         if ( !SystemSettings::Personalization::ThemeHelper::TryAddThemeToCollection((wil::details *)v60, v61, *v40) )
         {
           ++v40;
@@ -402,7 +407,7 @@ LABEL_77:
       {
         v51 = *v61;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::InternalAddRef((__int64 *)&v51);
-        v6 = (SystemSettings::Personalization::ThemeHelper *)v60;
+        v6 = v60;
         v47 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection(v60, &v51, v46);
         if ( v47 < 0 )
         {
@@ -422,7 +427,7 @@ LABEL_77:
     {
       ++v40;
       v41 += 4;
-      v6 = (SystemSettings::Personalization::ThemeHelper *)v60;
+      v6 = v60;
     }
   }
   v48 = v61;
@@ -434,7 +439,7 @@ LABEL_77:
     }
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61797375>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61797375>::GetImpl'::`2'::impl) )
     {
-      if ( !SystemSettings::Personalization::ThemeHelper::TryAddThemeToCollection(v6, v48, *v32) )
+      if ( !SystemSettings::Personalization::ThemeHelper::TryAddThemeToCollection((wil::details *)v6, v48, *v32) )
       {
 LABEL_84:
         ++v32;
@@ -446,7 +451,7 @@ LABEL_84:
     {
       v60 = (unsigned __int64)*v48;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::InternalAddRef((__int64 *)&v60);
-      v50 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection((__int64)v6, &v60, v49);
+      v50 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection(v6, &v60, v49);
       if ( v50 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(

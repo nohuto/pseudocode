@@ -27,7 +27,7 @@ void __fastcall ndisInvokeIterativeDatapath<0,void (void *,_NET_BUFFER_LIST *,un
   v8 = (__int64 *)&v14;
   v14 = 0LL;
   v15 = 0LL;
-  ndisIterativeDPAddNblsToTracker<0>(&v14, a1, a4, a3);
+  ndisIterativeDPAddNblsToTracker<0>(&v14, (struct _NET_BUFFER_LIST *)a1, a4, a3);
   while ( a5->Header.Type == 5 )
   {
     if ( !*v8 )

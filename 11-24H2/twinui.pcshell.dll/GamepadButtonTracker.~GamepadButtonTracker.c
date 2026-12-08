@@ -12,19 +12,19 @@
 
 void __fastcall GamepadButtonTracker::~GamepadButtonTracker(GamepadButtonTracker *this)
 {
-  __int64 *v2; // rdi
+  RTL_SRWLOCK *v2; // rdi
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v3; // rsi
   __int64 v4; // rdx
   char *v5; // rbx
   char *v6; // rcx
-  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v7; // [rsp+30h] [rbp+8h] BYREF
 
   *((_WORD *)this + 12) = 0;
-  v2 = (__int64 *)((char *)this + 16);
+  v2 = (RTL_SRWLOCK *)((char *)this + 16);
   if ( *((_QWORD *)this + 2) )
   {
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 2);
-    v7 = 0LL;
+    v7.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v2, &v7);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
   }
@@ -32,8 +32,8 @@ void __fastcall GamepadButtonTracker::~GamepadButtonTracker(GamepadButtonTracker
   if ( *((_QWORD *)this + 1) )
   {
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 1);
-    v7 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 1, &v7);
+    v7.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 1, &v7);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
   }
   wil::com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManagerCorrelatedTermination,wil::err_exception_policy>::~com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManagerCorrelatedTermination,wil::err_exception_policy>((__int64 *)this + 17);

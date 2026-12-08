@@ -23,7 +23,7 @@ __int64 __fastcall MiDecommitFreePage(__int64 a1, __int64 a2, ULONG_PTR a3)
   __int64 v7; // rax
   int v8; // r13d
   __int64 v10; // rdi
-  __int64 v11; // rax
+  unsigned __int64 v11; // rax
   unsigned __int64 v12; // r9
   __int64 *v13; // r10
   __int64 v14; // r8
@@ -57,7 +57,7 @@ __int64 __fastcall MiDecommitFreePage(__int64 a1, __int64 a2, ULONG_PTR a3)
   {
     v25 = *(_QWORD *)(a3 + 16) >> 5;
     v10 = ((unsigned int)*(_QWORD *)(a3 + 8) >> 3) & 0x1FF;
-    v11 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(a3 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL);
+    v11 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(a3 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000);
     v12 = v11;
     v13 = (__int64 *)(v11 + 8 * v10);
     v14 = ((unsigned __int64)*v13 >> 12) & 0xFFFFFFFFFFLL;
@@ -159,7 +159,7 @@ __int64 __fastcall MiDecommitFreePage(__int64 a1, __int64 a2, ULONG_PTR a3)
     {
       MiReleasePageFileInfo(*((_QWORD *)qword_140E30108 + ((*(_QWORD *)(a3 + 40) >> 43) & 0x3FFLL)), v26, 1);
     }
-    MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a3 + 0x220000000000LL) >> 4));
+    MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a3 + 0x220000000000LL) >> 4), 2);
     v17 = 4;
   }
 LABEL_19:

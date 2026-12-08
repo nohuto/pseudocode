@@ -46,7 +46,7 @@ __int64 __fastcall CCaptureRenderTarget::EnsureResources(
   char *v21; // rcx
   unsigned __int32 v22; // [rsp+30h] [rbp-79h] BYREF
   struct ID3D11Texture2D *v23; // [rsp+38h] [rbp-71h] BYREF
-  CGlobalDrawingContext *v24; // [rsp+40h] [rbp-69h] BYREF
+  struct ID3D11Texture2D *v24; // [rsp+40h] [rbp-69h] BYREF
   char *v25; // [rsp+48h] [rbp-61h] BYREF
   const char *v26; // [rsp+50h] [rbp-59h] BYREF
   int v27; // [rsp+58h] [rbp-51h]
@@ -124,7 +124,7 @@ LABEL_17:
         *((_BYTE *)this + 2903) = HIDWORD(v28) > 1;
       }
       v24 = 0LL;
-      v12 = ((__int64 (__fastcall *)(struct ID3D11Texture2D *, GUID *, CGlobalDrawingContext **))v23->lpVtbl->QueryInterface)(
+      v12 = ((__int64 (__fastcall *)(struct ID3D11Texture2D *, GUID *, struct ID3D11Texture2D **))v23->lpVtbl->QueryInterface)(
               v23,
               &GUID_035f3ab4_482e_4e50_b41f_8a7f8bd8960b,
               &v24);
@@ -158,7 +158,7 @@ LABEL_17:
       {
         wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
           *((_QWORD **)this + 377),
-          (__int64)v24);
+          v24);
         *((_QWORD *)this + 377) += 8LL;
       }
       v25 = 0LL;
@@ -193,7 +193,7 @@ LABEL_17:
       {
         CloseHandle(v21);
       }
-      wil::com_ptr_t<IDXGIResource,wil::err_returncode_policy>::~com_ptr_t<IDXGIResource,wil::err_returncode_policy>(&v24);
+      wil::com_ptr_t<IDXGIResource,wil::err_returncode_policy>::~com_ptr_t<IDXGIResource,wil::err_returncode_policy>((CGlobalDrawingContext **)&v24);
       if ( v23 )
       {
         ((void (__fastcall *)(struct ID3D11Texture2D *))v23->lpVtbl->Release)(v23);
@@ -201,7 +201,7 @@ LABEL_17:
     }
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v12, 0x24Au, 0LL);
 LABEL_16:
-    wil::com_ptr_t<IDXGIResource,wil::err_returncode_policy>::~com_ptr_t<IDXGIResource,wil::err_returncode_policy>(&v24);
+    wil::com_ptr_t<IDXGIResource,wil::err_returncode_policy>::~com_ptr_t<IDXGIResource,wil::err_returncode_policy>((CGlobalDrawingContext **)&v24);
     goto LABEL_17;
   }
   MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, Fence, 0x212u, 0LL);

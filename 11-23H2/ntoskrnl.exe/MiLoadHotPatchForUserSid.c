@@ -118,7 +118,7 @@ LABEL_23:
     MiInsertHotPatchRecord(v13 + 3, (unsigned __int64)HotPatchRecord, 1LL);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&xmmword_140C69908, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&xmmword_140C69908);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&xmmword_140C69908);
     }
     KeAbPostRelease((ULONG_PTR)&xmmword_140C69908);
     v19 = CurrentThread->SpecialApcDisable++ == -1;
@@ -133,7 +133,7 @@ LABEL_23:
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&xmmword_140C69908, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&xmmword_140C69908);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&xmmword_140C69908);
     }
     KeAbPostRelease((ULONG_PTR)&xmmword_140C69908);
     v19 = CurrentThread->SpecialApcDisable++ == -1;

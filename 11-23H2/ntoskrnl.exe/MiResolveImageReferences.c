@@ -140,7 +140,7 @@ LABEL_59:
       goto LABEL_86;
     }
     CurrentApiSetSchema = PsQueryCurrentApiSetSchema();
-    v13 = ApiSetResolveToHost(CurrentApiSetSchema, &UnicodeString.Length, (__int64)a2, &v32, (__int64)&StringIn);
+    v13 = ApiSetResolveToHost(CurrentApiSetSchema, &UnicodeString.Length, (__int64)a2, &v32, &StringIn);
     if ( v13 < 0 )
     {
       goto LABEL_87;

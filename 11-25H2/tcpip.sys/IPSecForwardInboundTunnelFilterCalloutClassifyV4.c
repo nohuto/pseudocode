@@ -22,7 +22,7 @@ char __fastcall IPSecForwardInboundTunnelFilterCalloutClassifyV4(
 {
   _RTL_DYNAMIC_HASH_TABLE_ENTRY *v7; // rbx
   char result; // al
-  SLIST_HEADER *Alignment; // rbx
+  NET_BUFFER_LIST *Alignment; // rbx
   _RTL_DYNAMIC_HASH_TABLE_ENTRY *v13; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v14; // [rsp+58h] [rbp-A8h] BYREF
   _BYTE *v15; // [rsp+60h] [rbp-A0h]
@@ -46,7 +46,7 @@ char __fastcall IPSecForwardInboundTunnelFilterCalloutClassifyV4(
   result = IPSecInboundForwardDoTunnelProcessing(0, (__int64)a3, (__int64)a1);
   if ( result )
   {
-    Alignment = (SLIST_HEADER *)a3;
+    Alignment = a3;
     do
     {
       result = IPSecInboundTunnelFilterCalloutClassifyCommon(
@@ -63,7 +63,7 @@ char __fastcall IPSecForwardInboundTunnelFilterCalloutClassifyV4(
       {
         break;
       }
-      Alignment = (SLIST_HEADER *)Alignment->Alignment;
+      Alignment = (NET_BUFFER_LIST *)Alignment->Link.Alignment;
     }
     while ( Alignment );
     v7 = v13;

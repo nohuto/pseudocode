@@ -24,15 +24,15 @@
  *     PerfInfoLogIpiSend
  */
 
-__int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __int64 a5)
+__int64 __fastcall KiIpiSendRequest(struct _KPRCB *a1, int a2, _KSTATIC_AFFINITY_BLOCK *a3, _OWORD *a4, __int64 a5)
 {
   unsigned __int16 v5; // bx
-  char *v9; // rdi
-  _QWORD *v10; // r14
-  _WORD *v11; // r13
-  unsigned __int16 v12; // cx
+  _KAFFINITY_EX *p_KeIpiSendAffinity; // rdi
+  $B38C3B1372D6E954799962D5DD404846 *v10; // r14
+  _KAFFINITY_EX *p_KeIpiSendIpiSet; // r13
+  unsigned __int16 Size; // cx
   unsigned __int16 v13; // dx
-  unsigned __int16 v14; // ax
+  unsigned __int16 Count; // ax
   bool v15; // cc
   unsigned __int16 v16; // cx
   __int64 v17; // rax
@@ -61,7 +61,7 @@ __int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __
   unsigned int v40; // r9d
   __int64 v41; // rdx
   __int64 v42; // r8
-  __int64 v43; // rdx
+  unsigned __int64 v43; // rdx
   __int64 v44; // rax
   int v45; // esi
   unsigned __int16 v46; // cx
@@ -71,7 +71,7 @@ __int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __
   __int64 v50; // rcx
   unsigned __int16 i; // cx
   int v52; // ecx
-  signed __int64 v53; // rsi
+  char *v53; // rsi
   __int64 v54; // r8
   int v55; // ecx
   ULONG *v56; // r8
@@ -81,7 +81,7 @@ __int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __
   int v60; // [rsp+38h] [rbp-89h]
   int v61; // [rsp+3Ch] [rbp-85h]
   int v62; // [rsp+40h] [rbp-81h]
-  unsigned int v63; // [rsp+44h] [rbp-7Dh]
+  unsigned int Number; // [rsp+44h] [rbp-7Dh]
   __int128 v64; // [rsp+48h] [rbp-79h] BYREF
   int v65; // [rsp+58h] [rbp-69h]
   int v66; // [rsp+60h] [rbp-61h]
@@ -99,7 +99,7 @@ __int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __
   v70 = 0LL;
   v67 = 0LL;
   memset(v72, 0, 32);
-  if ( (DWORD2(PerfGlobalGroupMask) & 0x400000) != 0 )
+  if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x400000) != 0 )
   {
     v58 = 1;
     EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v72, 0x40400000u);
@@ -108,25 +108,25 @@ __int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __
   {
     v58 = 0;
   }
-  v9 = (char *)(a1 + 12232);
-  v10 = (_QWORD *)(a1 + 12240);
-  *(_QWORD *)(a1 + 12232) = 2097153LL;
-  v11 = (_WORD *)(a1 + 12496);
-  memset_0((void *)(a1 + 12240), 0, 0x100uLL);
-  *(_QWORD *)(a1 + 12496) = 2097153LL;
-  memset_0((void *)(a1 + 12504), 0, 0x100uLL);
-  v12 = *(_WORD *)(a1 + 12234);
-  v13 = v12;
+  p_KeIpiSendAffinity = &a1->StaticAffinity.KeIpiSendAffinity;
+  v10 = &a1->StaticAffinity.KeIpiSendAffinity.8;
+  *(_QWORD *)&a1->StaticAffinity.KeIpiSendAffinity.Count = 2097153LL;
+  p_KeIpiSendIpiSet = &a1->StaticAffinity.KeIpiSendIpiSet;
+  memset_0(&a1->StaticAffinity.KeIpiSendAffinity.8, 0, sizeof(a1->StaticAffinity.KeIpiSendAffinity.8));
+  *(_QWORD *)&a1->StaticAffinity.KeIpiSendIpiSet.Count = 2097153LL;
+  memset_0(&a1->StaticAffinity.KeIpiSendIpiSet.8, 0, sizeof(a1->StaticAffinity.KeIpiSendIpiSet.8));
+  Size = a1->StaticAffinity.KeIpiSendAffinity.Size;
+  v13 = Size;
   if ( a2 )
   {
-    if ( (unsigned __int16)KeActiveProcessors <= v12 )
+    if ( (unsigned __int16)KeActiveProcessors <= Size )
     {
       v13 = KeActiveProcessors;
     }
-    *(_WORD *)(a1 + 12234) = v12;
+    a1->StaticAffinity.KeIpiSendAffinity.Size = Size;
     v46 = 0;
-    *(_WORD *)v9 = v13;
-    *(_DWORD *)(a1 + 12236) = 0;
+    p_KeIpiSendAffinity->Count = v13;
+    a1->StaticAffinity.KeIpiSendAffinity.Reserved = 0;
     if ( v13 )
     {
       v56 = &KeActiveProcessors + 2;
@@ -134,24 +134,24 @@ __int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __
       v46 = v13;
       do
       {
-        *(_QWORD *)((char *)v56 + v9 - (char *)(&KeActiveProcessors + 2) + 8) = *(_QWORD *)v56;
+        *(_QWORD *)((char *)v56 + (char *)p_KeIpiSendAffinity - (char *)(&KeActiveProcessors + 2) + 8) = *(_QWORD *)v56;
         v56 += 2;
         --v57;
       }
       while ( v57 );
     }
-    for ( ; v46 < *(_WORD *)(a1 + 12234); *(_QWORD *)&v9[8 * v47 + 8] = 0LL )
+    for ( ; v46 < a1->StaticAffinity.KeIpiSendAffinity.Size; p_KeIpiSendAffinity->Bitmap[v47] = 0LL )
     {
       v47 = v46++;
     }
     if ( a2 == 1 )
     {
-      v48 = *((_DWORD *)KiGlobalState + *(unsigned int *)(a1 + 36)) >> 6;
-      if ( *(unsigned __int16 *)v9 > (unsigned int)v48 )
+      v48 = *((_DWORD *)KiGlobalState + a1->Number) >> 6;
+      if ( p_KeIpiSendAffinity->Count > (unsigned int)v48 )
       {
-        v49 = &v9[8 * v48];
+        v49 = (char *)p_KeIpiSendAffinity + 8 * v48;
         v50 = *((_QWORD *)v49 + 1);
-        _bittestandreset64(&v50, *((_DWORD *)KiGlobalState + *(unsigned int *)(a1 + 36)) & 0x3F);
+        _bittestandreset64(&v50, *((_DWORD *)KiGlobalState + a1->Number) & 0x3F);
         *((_QWORD *)v49 + 1) = v50;
       }
     }
@@ -165,10 +165,10 @@ __int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __
         {
           v59 = 0;
           KiSubtractAffinityEx(
-            (struct _KAFFINITY_EX *)(a1 + 12232),
+            &a1->StaticAffinity.KeIpiSendAffinity,
             &KeSleepingProcessors,
-            (struct _KAFFINITY_EX *)(a1 + 12232),
-            *(_WORD *)(a1 + 12234));
+            &a1->StaticAffinity.KeIpiSendAffinity,
+            a1->StaticAffinity.KeIpiSendAffinity.Size);
           break;
         }
       }
@@ -176,30 +176,30 @@ __int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __
   }
   else
   {
-    v14 = *(_WORD *)a3;
-    v15 = *(_WORD *)a3 <= v12;
-    *(_WORD *)(a1 + 12234) = v12;
-    *(_DWORD *)(a1 + 12236) = 0;
+    Count = a3->KeFlushTbAffinity.Count;
+    v15 = a3->KeFlushTbAffinity.Count <= Size;
+    a1->StaticAffinity.KeIpiSendAffinity.Size = Size;
+    a1->StaticAffinity.KeIpiSendAffinity.Reserved = 0;
     v16 = 0;
     if ( v15 )
     {
-      v13 = v14;
+      v13 = Count;
     }
-    *(_WORD *)v9 = v13;
+    p_KeIpiSendAffinity->Count = v13;
     if ( v13 )
     {
-      v53 = a3 - v9;
+      v53 = (char *)((char *)a3 - (char *)p_KeIpiSendAffinity);
       v54 = v13;
       v16 = v13;
       do
       {
-        *v10 = *(_QWORD *)((char *)v10 + v53);
-        ++v10;
+        v10->Bitmap[0] = *(unsigned __int64 *)((char *)v10->Bitmap + (_QWORD)v53);
+        v10 = ($B38C3B1372D6E954799962D5DD404846 *)((char *)v10 + 8);
         --v54;
       }
       while ( v54 );
     }
-    for ( ; v16 < *(_WORD *)(a1 + 12234); *(_QWORD *)&v9[8 * v17 + 8] = 0LL )
+    for ( ; v16 < a1->StaticAffinity.KeIpiSendAffinity.Size; p_KeIpiSendAffinity->Bitmap[v17] = 0LL )
     {
       v17 = v16++;
     }
@@ -207,13 +207,13 @@ __int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __
   }
   v19 = v18 & 0xF | ((_QWORD)v69 << 7);
   v61 = 0;
-  v63 = *(_DWORD *)(a1 + 36);
+  Number = a1->Number;
   v20 = 0;
   result = (unsigned __int16)KiSubNodeCount;
   v22 = 0;
-  *(_DWORD *)(a1 + 11652) = (unsigned __int16)KiSubNodeCount;
+  a1->TargetCount = (unsigned __int16)KiSubNodeCount;
   v23 = 0;
-  *(_DWORD *)(a1 + 11648) = 1;
+  a1->PacketBarrier = 1;
   v24 = 0;
   v62 = 0;
   v60 = 0;
@@ -237,14 +237,14 @@ __int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __
     v72[2] = 0LL;
     *(_DWORD *)((char *)&v71 + 10) = 0;
     HIWORD(v71) = 0;
-    if ( *(_WORD *)v9 <= (unsigned __int16)v27 )
+    if ( p_KeIpiSendAffinity->Count <= (unsigned __int16)v27 )
     {
       *(_QWORD *)&v71 = 0LL;
 LABEL_32:
       v60 = ++v23;
       goto LABEL_33;
     }
-    v28 = *(_QWORD *)&v9[8 * v27 + 8] & v26;
+    v28 = p_KeIpiSendAffinity->Bitmap[v27] & v26;
     *(_QWORD *)&v71 = v28;
     if ( !v28 )
     {
@@ -268,7 +268,7 @@ LABEL_15:
         v33 = *((unsigned int *)qword_140F23608 + 64 * v30 + (unsigned int)(unsigned __int8)v32);
         v34 = *((_QWORD *)&KiProcessorBlock + v33);
         _m_prefetchw((const void *)(v34 + 39616));
-        v35 = (signed __int64 *)(v34 + ((v63 + 827LL) << 6));
+        v35 = (signed __int64 *)(v34 + ((Number + 827LL) << 6));
         _m_prefetchw(v35);
         if ( !v29 )
         {
@@ -302,18 +302,18 @@ LABEL_15:
           v39 = *((_DWORD *)KiGlobalState + v33);
           v40 = v39 & 0x3F;
           v41 = v39 >> 6;
-          if ( (unsigned __int16)*v11 <= (unsigned int)v41 )
+          if ( p_KeIpiSendIpiSet->Count <= (unsigned int)v41 )
           {
-            if ( *(unsigned __int16 *)(a1 + 12498) <= (unsigned int)v41 )
+            if ( a1->StaticAffinity.KeIpiSendIpiSet.Size <= (unsigned int)v41 )
             {
               goto LABEL_26;
             }
-            *v11 = v41 + 1;
+            p_KeIpiSendIpiSet->Count = v41 + 1;
           }
-          v42 = 4 * v41;
-          v43 = *(_QWORD *)&v11[4 * v41 + 4];
-          _bittestandset64(&v43, v40);
-          *(_QWORD *)&v11[v42 + 4] = v43;
+          v42 = v41;
+          v43 = p_KeIpiSendIpiSet->Bitmap[v41];
+          _bittestandset64((__int64 *)&v43, v40);
+          p_KeIpiSendIpiSet->Bitmap[v42] = v43;
         }
 LABEL_26:
         v44 = *(_QWORD *)(v34 + 36536);
@@ -341,10 +341,10 @@ LABEL_33:
   while ( v24 < (unsigned __int16)KiSubNodeCount );
   if ( v23 )
   {
-    result = (unsigned int)(_InterlockedExchangeAdd((volatile signed __int32 *)(a1 + 11652), -v23) - v23);
+    result = (unsigned int)(_InterlockedExchangeAdd(&a1->TargetCount, -v23) - v23);
     if ( !(_DWORD)result )
     {
-      *(_DWORD *)(a1 + 11648) = 0;
+      a1->PacketBarrier = 0;
       return result;
     }
   }
@@ -355,18 +355,18 @@ LABEL_36:
   {
     if ( v20 )
     {
-      ++*(_DWORD *)(a1 + 36560);
-      KiIpiEnlightenedGuestPriorityKick(a1 + 12496);
+      ++a1->SynchCounters.IpiSendRequestRoutineCount;
+      KiIpiEnlightenedGuestPriorityKick((__int64)&a1->StaticAffinity.KeIpiSendIpiSet);
       DWORD1(v64) = 0;
       v65 = 0;
-      if ( (unsigned int)KeIsEmptyAffinityEx((unsigned __int16 *)(a1 + 12496)) )
+      if ( (unsigned int)KeIsEmptyAffinityEx(&a1->StaticAffinity.KeIpiSendIpiSet.Count) )
       {
         v55 = -1073741811;
       }
       else
       {
         LODWORD(v64) = 2;
-        *((_QWORD *)&v64 + 1) = a1 + 12496;
+        *((_QWORD *)&v64 + 1) = &a1->StaticAffinity.KeIpiSendIpiSet;
         result = HalpInterruptSendIpi(&v64, 0xE1u);
         v55 = result;
         if ( (int)result >= 0 )
@@ -383,13 +383,13 @@ LABEL_76:
   v45 = v59;
   if ( (unsigned int)(v59 - 1) <= 1 )
   {
-    ++*(_DWORD *)(a1 + 36556);
+    ++a1->SynchCounters.IpiSendRequestBroadcastCount;
   }
   else
   {
-    ++*(_DWORD *)(a1 + 36560);
+    ++a1->SynchCounters.IpiSendRequestRoutineCount;
   }
-  KiIpiEnlightenedGuestPriorityKick(a1 + 12232);
+  KiIpiEnlightenedGuestPriorityKick((__int64)&a1->StaticAffinity.KeIpiSendAffinity);
   v65 = 0;
   v64 = 0LL;
   if ( v59 )
@@ -413,18 +413,18 @@ LABEL_58:
   }
   while ( 1 )
   {
-    if ( v5 >= *(_WORD *)v9 )
+    if ( v5 >= p_KeIpiSendAffinity->Count )
     {
       goto LABEL_57;
     }
-    if ( *(_QWORD *)&v9[8 * v5 + 8] )
+    if ( p_KeIpiSendAffinity->Bitmap[v5] )
     {
       break;
     }
     ++v5;
   }
   LODWORD(v64) = 2;
-  *((_QWORD *)&v64 + 1) = a1 + 12232;
+  *((_QWORD *)&v64 + 1) = &a1->StaticAffinity.KeIpiSendAffinity;
 LABEL_60:
   result = HalpInterruptSendIpi(&v64, 0xE1u);
   v52 = result;
@@ -435,7 +435,7 @@ LABEL_60:
 LABEL_61:
   if ( v58 )
   {
-    return PerfInfoLogIpiSend((__int64)v72, v18, v70, v45, (unsigned __int16 *)(a1 + 12232));
+    return PerfInfoLogIpiSend((__int64)v72, v18, v70, v45, &a1->StaticAffinity.KeIpiSendAffinity.Count);
   }
   return result;
 }

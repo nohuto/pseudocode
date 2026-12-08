@@ -24,7 +24,7 @@ __int64 __fastcall CAutoplayDialog::InitNoContentAutoplay(
         const unsigned __int16 *a8,
         const unsigned __int16 *a9)
 {
-  PVOID v13; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v13; // rcx
   int Instance; // ebx
   __int64 v15; // rdx
   __int64 v16; // rcx
@@ -40,18 +40,18 @@ __int64 __fastcall CAutoplayDialog::InitNoContentAutoplay(
   LPVOID pv; // [rsp+70h] [rbp+20h] BYREF
 
   v13 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 7), 0x16u, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids, a4);
+    WPP_SF_S(WPP_GLOBAL_Control[1].Logger, 0x16u, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids, a4);
   }
-  Instance = _AllocString<CTCoAllocPolicy>((__int64)v13, (__int64)a2, a4, (_QWORD *)this + 2);
+  Instance = _AllocString<CTCoAllocPolicy>((__int64)v13, (__int64)a2, a4, (HSTRING_HEADER *)((char *)this + 16));
   if ( Instance >= 0 )
   {
     Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-      (__int64 *)this + 47,
-      (__int64)a2);
+      (RTL_SRWLOCK *)this + 47,
+      (struct IWICBitmapSource *)a2);
     *((_DWORD *)this + 82) = a5;
     *((_DWORD *)this + 106) = a6;
     *((struct _GUID *)this + 7) = *a3;
@@ -60,16 +60,16 @@ __int64 __fastcall CAutoplayDialog::InitNoContentAutoplay(
       Instance = 0;
       if ( a7 )
       {
-        Instance = _AllocString<CTCoAllocPolicy>(v16, v15, a7, (_QWORD *)this + 54);
+        Instance = _AllocString<CTCoAllocPolicy>(v16, v15, a7, (HSTRING_HEADER *)this + 18);
       }
       if ( a8 )
       {
-        Instance = _AllocString<CTCoAllocPolicy>(v16, v15, a8, (_QWORD *)this + 3);
+        Instance = _AllocString<CTCoAllocPolicy>(v16, v15, a8, (HSTRING_HEADER *)this + 1);
       }
       if ( Instance >= 0 )
       {
         if ( !a9
-          || (v17 = _AllocString<CTCoAllocPolicy>(v16, v15, a9, (_QWORD *)this + 55),
+          || (v17 = _AllocString<CTCoAllocPolicy>(v16, v15, a9, (HSTRING_HEADER *)((char *)this + 440)),
               *((_DWORD *)this + 82) |= 4u,
               Instance = v17,
               v17 >= 0) )
@@ -111,14 +111,14 @@ __int64 __fastcall CAutoplayDialog::InitNoContentAutoplay(
                     if ( Instance >= 0 )
                     {
                       v24 = 0LL;
-                      Instance = SHFormatResMessageArgAlloc(&_ImageBase, 0x26FBu, (WCHAR *)&v24);
+                      Instance = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26FBu, (WCHAR *)&v24);
                       if ( Instance >= 0 )
                       {
                         Instance = CAutoPlayHandlerChooser::Init(this, v26, v24, v25);
                         if ( Instance >= 0 )
                         {
                           pv = 0LL;
-                          Instance = SHFormatResMessageArgAlloc(&_ImageBase, 0x2707u, (WCHAR *)&pv);
+                          Instance = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x2707u, (WCHAR *)&pv);
                           if ( Instance >= 0 )
                           {
                             Instance = CAutoPlayHandlerChooser::SetToastText(

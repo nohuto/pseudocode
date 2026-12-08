@@ -18,7 +18,7 @@
 __int64 __fastcall ACPIWakeDisableAsync(__int64 a1, _QWORD **a2, __int64 a3, _QWORD **a4)
 {
   int v4; // edi
-  _QWORD *v8; // rax
+  _QWORD **v8; // rax
   int v9; // ebp
   const char *v10; // rsi
   const char *v11; // r9
@@ -48,11 +48,11 @@ __int64 __fastcall ACPIWakeDisableAsync(__int64 a1, _QWORD **a2, __int64 a3, _QW
 
   v4 = 0;
   memset(v35, 0, 0x78uLL);
-  v8 = *a2;
+  v8 = (_QWORD **)*a2;
   v9 = 0;
   while ( v8 != a2 )
   {
-    v8 = (_QWORD *)*v8;
+    v8 = (_QWORD **)*v8;
     ++v9;
   }
   v10 = byte_1400753D8;

@@ -24,9 +24,9 @@ _QWORD *__fastcall KeyboardHosting::TextUIViewRegistry::RemoveViewInfosByProcess
         int a3)
 {
   int PrimaryViewId_NoLock; // r13d
-  __int64 *v7; // rbx
-  __int64 *v8; // r15
-  __int64 *i; // rsi
+  HSTRING_HEADER *v7; // rbx
+  HSTRING_HEADER *v8; // r15
+  HSTRING_HEADER *i; // rsi
   __int64 *v10; // rcx
   _QWORD *v11; // rbx
   const struct _tlgProvider_t *v12; // rax
@@ -51,25 +51,25 @@ _QWORD *__fastcall KeyboardHosting::TextUIViewRegistry::RemoveViewInfosByProcess
     PrimaryViewId_NoLock = KeyboardHosting::TextUIViewRegistry::GetPrimaryViewId_NoLock(this);
     v16 = a3;
     v17 = a2;
-    v7 = (__int64 *)*((_QWORD *)this + 1);
-    v8 = (__int64 *)*((_QWORD *)this + 2);
+    v7 = (HSTRING_HEADER *)*((_QWORD *)this + 1);
+    v8 = (HSTRING_HEADER *)*((_QWORD *)this + 2);
     while ( v7 != v8 && !lambda_929277ac521dc47c3b1fb156be250a52_::operator()((__int64)&v16, v7) )
     {
-      v7 += 2;
+      v7 = (HSTRING_HEADER *)((char *)v7 + 16);
     }
     if ( v7 != v8 )
     {
-      for ( i = v7 + 2; i != v8; i += 2 )
+      for ( i = (HSTRING_HEADER *)&v7->Reserved.Reserved2[16]; i != v8; i = (HSTRING_HEADER *)((char *)i + 16) )
       {
         if ( !lambda_929277ac521dc47c3b1fb156be250a52_::operator()((__int64)&v16, i) )
         {
           std::shared_ptr<KBViewInfo>::operator=(v7, i);
-          v7 += 2;
+          v7 = (HSTRING_HEADER *)((char *)v7 + 16);
         }
       }
     }
     v10 = (__int64 *)*((_QWORD *)this + 2);
-    if ( v7 != v10 )
+    if ( v7 != (HSTRING_HEADER *)v10 )
     {
       v11 = std::_Move_unchecked<std::shared_ptr<KeyboardHosting::TextUIViewInfo> *,std::shared_ptr<KeyboardHosting::TextUIViewInfo> *>(
               v10,

@@ -29,7 +29,7 @@ __int64 __fastcall CPerEndpointVolumeAudioSession::UpdateAudioVolume(
   unsigned int v15; // ebx
   unsigned int v16; // esi
   float *v17; // rdi
-  _UNKNOWN **v18; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v18; // rcx
   int v19; // eax
   struct IVolumeStrip *v20[2]; // [rsp+40h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
@@ -67,18 +67,20 @@ __int64 __fastcall CPerEndpointVolumeAudioSession::UpdateAudioVolume(
         if ( a5 )
         {
           v17 = a6;
-          v18 = (_UNKNOWN **)WPP_GLOBAL_Control;
+          v18 = WPP_GLOBAL_Control;
           do
           {
-            if ( v18 != &WPP_GLOBAL_Control && (*((_DWORD *)v18 + 7) & 0x200000) != 0 && *((_BYTE *)v18 + 25) >= 4u )
+            if ( v18 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (v18->Flags[0] & 0x200000) != 0
+              && v18->Level >= 4u )
             {
               WPP_SF_dg(
-                (__int64)v18[2],
+                v18->Logger,
                 0x46u,
                 (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids,
                 v15,
                 (float)(a4 * *v17));
-              v18 = (_UNKNOWN **)WPP_GLOBAL_Control;
+              v18 = WPP_GLOBAL_Control;
             }
             if ( v15 < v22 )
             {
@@ -96,7 +98,7 @@ __int64 __fastcall CPerEndpointVolumeAudioSession::UpdateAudioVolume(
                   (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
                   (const char *)(unsigned int)v19);
               }
-              v18 = (_UNKNOWN **)WPP_GLOBAL_Control;
+              v18 = WPP_GLOBAL_Control;
             }
             ++v15;
             ++v17;

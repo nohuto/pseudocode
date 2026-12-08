@@ -33,7 +33,7 @@ __int64 __fastcall EffectPack::GetLfx(
   {
     return 0LL;
   }
-  v8 = gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)this + 180, v5);
+  v8 = gsl::span<SystemEffectDescriptor,-1>::operator[]((_RTL_CRITICAL_SECTION *)this + 36, v5);
   v10 = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
   return EffectPack::GetInitializedSystemEffectInterface(
            (__int64)this,

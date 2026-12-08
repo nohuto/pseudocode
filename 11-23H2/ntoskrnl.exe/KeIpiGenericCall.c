@@ -131,7 +131,7 @@ ULONG_PTR __stdcall KeIpiGenericCall(PKIPI_BROADCAST_WORKER BroadcastFunction, U
       }
       __writecr8(0xCuLL);
     }
-    KiIpiStallOnPacketTargetsPrcb(CurrentPrcb, (__int64)KeGetCurrentPrcb());
+    KiIpiStallOnPacketTargetsPrcb(CurrentPrcb, KeGetCurrentPrcb());
   }
   KxReleaseSpinLock((volatile signed __int64 *)&KiReverseStallIpiLock);
   if ( (_DWORD)KiIrqlFlags )
@@ -146,7 +146,7 @@ ULONG_PTR __stdcall KeIpiGenericCall(PKIPI_BROADCAST_WORKER BroadcastFunction, U
       v19[5] &= v20;
       if ( v16 )
       {
-        KiRemoveSystemWorkPriorityKick(v18);
+        KiRemoveSystemWorkPriorityKick((__int64)v18);
       }
     }
   }

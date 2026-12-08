@@ -31,7 +31,7 @@ __int64 __fastcall MiLoadHotPatch(UNICODE_STRING *a1, char a2, int *a3, unsigned
   int v8; // eax
   unsigned int v9; // ebx
   signed int v10; // edi
-  int v11; // edx
+  unsigned int v11; // edx
   PVOID v12; // r14
   unsigned int v13; // eax
   _DWORD *HotPatchRecord; // r15

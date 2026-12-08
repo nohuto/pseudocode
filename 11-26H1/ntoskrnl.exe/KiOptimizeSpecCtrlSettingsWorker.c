@@ -47,7 +47,7 @@ ULONG_PTR __fastcall KiOptimizeSpecCtrlSettingsWorker(volatile signed __int32 *A
   unsigned int v21; // edi
   unsigned int v22; // r15d
   char v23; // r12
-  signed __int32 v24; // edx
+  volatile signed __int32 v24; // edx
   int v25; // r14d
   signed __int32 v26; // eax
   int v27; // r8d
@@ -63,8 +63,8 @@ ULONG_PTR __fastcall KiOptimizeSpecCtrlSettingsWorker(volatile signed __int32 *A
   unsigned int v37; // edi
   unsigned int v38; // r15d
   char v39; // r12
-  signed __int32 v40; // edx
-  unsigned int v41; // ecx
+  volatile signed __int32 v40; // edx
+  unsigned __int32 v41; // ecx
   int v42; // r14d
   signed __int32 v43; // eax
   unsigned __int16 v44; // ax
@@ -86,7 +86,7 @@ ULONG_PTR __fastcall KiOptimizeSpecCtrlSettingsWorker(volatile signed __int32 *A
   }
   if ( CurrentPrcb->CpuVendor == 1 )
   {
-    KiDetectAmdNonArchSsbdSupport((__int64)CurrentPrcb);
+    KiDetectAmdNonArchSsbdSupport(CurrentPrcb);
   }
   if ( (KiSpeculationFeatures & 0x80) != 0 && (KiSpeculationFeatures & 0x100) == 0 )
   {
@@ -439,10 +439,10 @@ LABEL_146:
       _InterlockedOr64(&KiSpeculationFeatures, 0x2000000000uLL);
       goto LABEL_79;
     }
-    if ( KiIsBranchConfusionPresent((__int64)CurrentPrcb) )
+    if ( KiIsBranchConfusionPresent(CurrentPrcb) )
     {
       _InterlockedOr64(&KiSpeculationFeatures, 0x8000uLL);
-      if ( KiIsBranchConfusionMitigationDesired((__int64)CurrentPrcb, &KiSpeculationFeatures) )
+      if ( KiIsBranchConfusionMitigationDesired(CurrentPrcb, &KiSpeculationFeatures) )
       {
         if ( KiIsBranchConfusionMitigationSupported(v32, v31) )
         {
@@ -463,7 +463,7 @@ LABEL_172:
     }
     if ( KiIsTsaMitigationDesired() )
     {
-      if ( KiIsTsaMitigationSupported((__int64)CurrentPrcb) )
+      if ( KiIsTsaMitigationSupported(CurrentPrcb) )
       {
         CurrentPrcb->BpbFeatures.AllFlags |= 0x40u;
 LABEL_179:
@@ -485,7 +485,7 @@ LABEL_179:
         }
         if ( (KiSpeculationFeatures & 4) != 0 )
         {
-          if ( KiIsSrsoMitigationDesired((__int64)CurrentPrcb) )
+          if ( KiIsSrsoMitigationDesired(CurrentPrcb) )
           {
 LABEL_189:
             if ( Argument )
@@ -603,6 +603,6 @@ LABEL_79:
     }
   }
   KiSetMicrocodeUpdateOptions(v4, CoreProcessorSet);
-  KiSetVirtualMitigationControl((__int64)CurrentPrcb);
+  KiSetVirtualMitigationControl(CurrentPrcb);
   return 0LL;
 }

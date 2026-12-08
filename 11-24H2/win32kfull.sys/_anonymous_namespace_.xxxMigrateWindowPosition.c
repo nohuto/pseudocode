@@ -34,7 +34,7 @@ char __fastcall anonymous_namespace_::xxxMigrateWindowPosition(
         __m128i *a7)
 {
   __m128i *v7; // r12
-  struct tagRECT v10; // xmm1
+  __m128i v10; // xmm1
   char v11; // si
   char v12; // di
   __int64 UserSessionState; // rax
@@ -106,7 +106,7 @@ char __fastcall anonymous_namespace_::xxxMigrateWindowPosition(
   {
     a4 = (struct tagRECT *)(*((_QWORD *)this + 5) + 88LL);
   }
-  v10 = *a4;
+  v10 = *(__m128i *)a4;
   v69 = *(__m128i *)a4;
   if ( a7 )
   {
@@ -141,9 +141,9 @@ char __fastcall anonymous_namespace_::xxxMigrateWindowPosition(
       v69.m128i_i32[3],
       v69.m128i_i32[2] - v69.m128i_i32[0],
       v69.m128i_i32[3] - v69.m128i_i32[1]);
-    v10 = (struct tagRECT)v69;
+    v10 = v69;
   }
-  v70 = v10;
+  v70 = (struct tagRECT)v10;
   v14 = CMonitorTopology::MonitorDataFromRect(a3, this, &v70);
   v15 = (__int64)v14;
   if ( !v14 )
@@ -388,7 +388,14 @@ LABEL_29:
     }
     else
     {
-      xxxSetWindowPos(this, v69.m128i_i32[2] - v69.m128i_i32[0], v69.m128i_i32[3] - v69.m128i_i32[1], v65);
+      xxxSetWindowPos(
+        this,
+        0LL,
+        v69.m128i_i32[0],
+        v69.m128i_i32[1],
+        v69.m128i_i32[2] - v69.m128i_i32[0],
+        v69.m128i_i32[3] - v69.m128i_i32[1],
+        v65);
     }
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

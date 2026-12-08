@@ -11,7 +11,7 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall TxfConvertMungedNameToTxfFileId(unsigned __int16 *a1, __int64 a2, __int64 *a3)
+__int64 __fastcall TxfConvertMungedNameToTxfFileId(unsigned __int16 *Buffer, UNICODE_STRING *a2, __int64 *a3)
 {
   unsigned int v3; // r9d
   unsigned int v5; // r8d
@@ -27,7 +27,7 @@ __int64 __fastcall TxfConvertMungedNameToTxfFileId(unsigned __int16 *a1, __int64
   v13 = 0LL;
   if ( a2 )
   {
-    if ( *(_WORD *)a2 != 32 )
+    if ( a2->Length != 32 )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -38,7 +38,7 @@ LABEL_20:
       }
       return 3221225485LL;
     }
-    a1 = *(unsigned __int16 **)(a2 + 8);
+    Buffer = a2->Buffer;
   }
   v6 = &v13;
   if ( a3 )
@@ -50,9 +50,9 @@ LABEL_9:
   v8 = 0;
   while ( 1 )
   {
-    v9 = *a1;
+    v9 = *Buffer;
     v10 = 55;
-    ++a1;
+    ++Buffer;
     if ( (unsigned int)(v9 - 48) <= 9 )
     {
       v10 = 48;

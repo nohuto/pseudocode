@@ -88,7 +88,7 @@ __int64 __fastcall SLQueryLicenseValueInternal(
   __int64 v63; // [rsp+E8h] [rbp-120h]
   const UNICODE_STRING *v64; // [rsp+F0h] [rbp-118h]
   _DWORD *v65; // [rsp+F8h] [rbp-110h]
-  const void **p_Buffer; // [rsp+108h] [rbp-100h]
+  wchar_t **p_Buffer; // [rsp+108h] [rbp-100h]
   _QWORD v67[8]; // [rsp+110h] [rbp-F8h] BYREF
   _BYTE Buf1[112]; // [rsp+150h] [rbp-B8h] BYREF
 
@@ -108,7 +108,7 @@ __int64 __fastcall SLQueryLicenseValueInternal(
   Str1 = 0LL;
   P = 0LL;
   v58 = 0;
-  if ( !a2 || !a6 || (v9 = 0, v47 = 0, p_Buffer = (const void **)&a2->Buffer, !a2->Buffer) || a2->Length < 2u )
+  if ( !a2 || !a6 || (v9 = 0, v47 = 0, p_Buffer = &a2->Buffer, !a2->Buffer) || a2->Length < 2u )
   {
     v9 = -1073741811;
     goto LABEL_85;
@@ -312,7 +312,7 @@ LABEL_16:
       *(_BYTE *)(v7 + 46992) = 1;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v7 + 46840), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v7 + 46840));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v7 + 46840));
       }
       KeAbPostRelease(v7 + 46840);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

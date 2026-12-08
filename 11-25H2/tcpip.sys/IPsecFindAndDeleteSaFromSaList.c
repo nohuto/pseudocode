@@ -22,10 +22,10 @@ char __fastcall IPsecFindAndDeleteSaFromSaList(__int64 a1, int a2)
   __int64 *v5; // rbx
   __int64 *i; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v9; // [rsp+50h] [rbp+8h] BYREF
+  volatile signed __int32 *v9; // [rsp+50h] [rbp+8h] BYREF
   __int64 *v10; // [rsp+60h] [rbp+18h] BYREF
 
-  v9 = a1;
+  v9 = (volatile signed __int32 *)a1;
   v10 = 0LL;
   v2 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -38,7 +38,7 @@ char __fastcall IPsecFindAndDeleteSaFromSaList(__int64 a1, int a2)
       IPSecAcquireLockItomIf((__int64)v10, &LockHandle);
       for ( i = (__int64 *)v5[4]; i != v5 + 4; i = (__int64 *)*i )
       {
-        if ( *(i - 1) == v9 )
+        if ( (volatile signed __int32 *)*(i - 1) == v9 )
         {
           v2 = 1;
           IPsecRemoveFromSaList((__int64)v5, i - 1, 1);

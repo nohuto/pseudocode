@@ -31,25 +31,30 @@
  *     SeReleaseImageValidationContext
  */
 
-__int64 __fastcall MiValidateSectionCreate(ULONG_PTR a1, ULONG_PTR a2, unsigned int a3, __int64 a4, int a5)
+__int64 __fastcall MiValidateSectionCreate(
+        ULONG_PTR a1,
+        ULONG_PTR a2,
+        unsigned int a3,
+        __int64 a4,
+        int a5,
+        __int64 a6,
+        __int64 a7)
 {
-  __int64 v7; // r8
-  __int64 v8; // r9
-  int v9; // ebx
+  __int64 v9; // r8
+  __int64 v10; // r9
+  int v11; // ebx
   struct _KTHREAD *CurrentThread; // r12
-  int v11; // ecx
-  int v12; // edx
-  int v13; // r13d
-  int v14; // esi
-  __int64 v15; // r8
-  __int64 v16; // r9
-  signed __int64 v17; // rbx
-  unsigned int v18; // r12d
-  unsigned int v19; // r13d
-  ULONG_PTR v20; // rdx
-  __int64 v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // rcx
+  int v13; // ecx
+  int v14; // edx
+  int v15; // r13d
+  int v16; // esi
+  __int64 v17; // r8
+  __int64 v18; // r9
+  signed __int64 v19; // rbx
+  unsigned int v20; // r12d
+  unsigned int v21; // r13d
+  ULONG_PTR v22; // rdx
+  __int64 v23; // rax
   __int64 v24; // r8
   __int64 v25; // r9
   unsigned int v26; // esi
@@ -89,7 +94,7 @@ __int64 __fastcall MiValidateSectionCreate(ULONG_PTR a1, ULONG_PTR a2, unsigned 
   memset_0(v59, 0, 0x50uLL);
   v46 = 0;
   v56 = *(_QWORD *)(a2 + 96) & 0xFFFFFFFFFFFFFFF8uLL;
-  v9 = 6;
+  v11 = 6;
   v45 = 6;
   v44 = 0;
   v50 = 0;
@@ -102,40 +107,40 @@ __int64 __fastcall MiValidateSectionCreate(ULONG_PTR a1, ULONG_PTR a2, unsigned 
       dword_140E2D878 = 115;
       return 3221226547LL;
     }
-    v11 = a5 | 0x10000000;
+    v13 = a5 | 0x10000000;
   }
   else
   {
-    v11 = a5;
+    v13 = a5;
     if ( (*(_DWORD *)(*(_QWORD *)(a1 + 8) + 52LL) & 0x10) != 0 )
     {
-      v11 = a5 | 0x40;
+      v13 = a5 | 0x40;
     }
   }
-  v12 = v11 | 0x1000000;
+  v14 = v13 | 0x1000000;
   if ( (*(_BYTE *)(a2 + 62) & 0xC) != 4 )
   {
-    v12 = v11;
+    v14 = v13;
   }
-  if ( (v12 & 0x40000000) != 0 && !*(_QWORD *)(a2 + 144) )
+  if ( (v14 & 0x40000000) != 0 && !*(_QWORD *)(a2 + 144) )
   {
     dword_140E2D878 = 116;
     return 3221225595LL;
   }
-  if ( (v12 & 5) != 0 )
+  if ( (v14 & 5) != 0 )
   {
-    v9 = 7;
+    v11 = 7;
     v45 = 7;
     v44 = 2;
   }
-  v13 = 0;
+  v15 = 0;
   v49 = 0;
-  v47 = v9 & 1;
-  if ( (v9 & 1) != 0 )
+  v47 = v11 & 1;
+  if ( (v11 & 1) != 0 )
   {
     CurrentThread = KeGetCurrentThread();
     v52 = (__int64)CurrentThread;
-    v26 = PsSetSystemPagePriorityThread((__int64)CurrentThread, 1, v7, v8);
+    v26 = PsSetSystemPagePriorityThread((__int64)CurrentThread, 1, v9, v10);
     v50 = v26;
     if ( (*(_DWORD *)(a2 + 56) & 0x8000000) != 0 )
     {
@@ -145,80 +150,80 @@ __int64 __fastcall MiValidateSectionCreate(ULONG_PTR a1, ULONG_PTR a2, unsigned 
         PsRevertToUserPagePriorityThread((__int64)CurrentThread, v26, v39, v40);
         return (unsigned int)PerSessionProtos;
       }
-      v13 = 1;
+      v15 = 1;
       v49 = 1;
-      v9 = v45;
+      v11 = v45;
     }
     MiPrefetchControlArea(a2, CLFS_LSN_NULL_EXT, 0LL, 1u, 0, 0xFFFFFFFF);
   }
-  v14 = MiMapImageInSystemSpace((__int64 *)a2, v9, (__int64)v59);
-  if ( v14 < 0 )
+  v16 = MiMapImageInSystemSpace((__int64 *)a2, v11, (__int64)v59);
+  if ( v16 < 0 )
   {
-    if ( v13 )
+    if ( v15 )
     {
       MiDereferencePerSessionProtos((__int64 *)a2, 0xFFFFFFFF);
     }
     if ( v47 )
     {
-      PsRevertToUserPagePriorityThread((__int64)CurrentThread, v50, v15, v16);
+      PsRevertToUserPagePriorityThread((__int64)CurrentThread, v50, v17, v18);
     }
-    return (unsigned int)v14;
+    return (unsigned int)v16;
   }
   v53 = v59[0];
   v55 = *(_QWORD *)a2;
-  v17 = *(_QWORD *)(v56 + 40);
-  v42 = v17;
-  if ( v17 )
+  v19 = *(_QWORD *)(v56 + 40);
+  v42 = v19;
+  if ( v19 )
   {
-    if ( (v17 & 0xFFFFFFFFFFFFFFF8uLL) <= 0x7FFFFFFFFFFFFFF8LL )
+    if ( (v19 & 0xFFFFFFFFFFFFFFF8uLL) <= 0x7FFFFFFFFFFFFFF8LL )
     {
-      v18 = 1;
-      v42 = v17 & 3;
+      v20 = 1;
+      v42 = v19 & 3;
     }
     else
     {
       v27 = *(_QWORD *)(v56 + 40);
-      if ( (v17 & 3) != 0 )
+      if ( (v19 & 3) != 0 )
       {
-        v27 = v17 & 0xFFFFFFFFFFFFFFFCuLL;
-        v18 = ((*(_QWORD *)(v56 + 40) & 3LL) != 1) + 2;
+        v27 = v19 & 0xFFFFFFFFFFFFFFFCuLL;
+        v20 = ((*(_QWORD *)(v56 + 40) & 3LL) != 1) + 2;
       }
       else
       {
-        v18 = 4;
+        v20 = 4;
       }
       v42 = v27 & 0xFFFFFFFFFFFFFFFBuLL;
     }
   }
   else
   {
-    v18 = 0;
+    v20 = 0;
   }
   P = (PVOID)v59[0];
-  v19 = v60;
-  v20 = v60 << 12;
-  v21 = *(_QWORD *)(v56 + 32);
-  if ( v21 && *(_QWORD *)(v21 + 40) != *(_QWORD *)(v21 + 48) )
+  v21 = v60;
+  v22 = v60 << 12;
+  v23 = *(_QWORD *)(v56 + 32);
+  if ( v23 && *(_QWORD *)(v23 + 40) != *(_QWORD *)(v23 + 48) )
   {
     if ( v44 != 2 )
     {
-      v19 = (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)a2 + 56LL) + 64LL) >> 12)
+      v21 = (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)a2 + 56LL) + 64LL) >> 12)
           + ((*(_DWORD *)(*(_QWORD *)(*(_QWORD *)a2 + 56LL) + 64LL) & 0xFFF) != 0);
-      v20 = v19 << 12;
+      v22 = v21 << 12;
     }
-    Pool = MiAllocatePool(0x100uLL, v20, 1749642573);
+    Pool = MiAllocatePool(0x100uLL, v22, 1749642573);
     v29 = (__int64)Pool;
     P = Pool;
     if ( Pool )
     {
-      v14 = 0;
+      v16 = 0;
       v30 = Pool;
       v58 = Pool;
       v31 = 0;
       while ( 1 )
       {
         v48 = v31;
-        if ( v31 >= v19 )
+        if ( v31 >= v21 )
         {
           break;
         }
@@ -227,39 +232,39 @@ __int64 __fastcall MiValidateSectionCreate(ULONG_PTR a1, ULONG_PTR a2, unsigned 
         v31 = v48 + 1;
         v30 = v58;
       }
-      MiRevertRelocations(v29, (__int64 *)a2, v19);
+      MiRevertRelocations(v29, (__int64 *)a2, v21);
     }
     else
     {
-      v14 = -1073741670;
+      v16 = -1073741670;
     }
   }
-  if ( v14 >= 0 )
+  if ( v16 >= 0 )
   {
     if ( qword_140F05020 )
     {
-      v14 = guard_dispatch_icall_no_overrides(a1);
+      v16 = guard_dispatch_icall_no_overrides(a1);
     }
     else
     {
-      v14 = -1073740760;
+      v16 = -1073740760;
     }
-    if ( v14 == 301 )
+    if ( v16 == 301 )
     {
       MiImageCantMove(a2);
       v46 = 1;
     }
     else
     {
-      v46 = v14 == 302;
-      if ( v14 != 302 )
+      v46 = v16 == 302;
+      if ( v16 != 302 )
       {
         goto LABEL_16;
       }
     }
     if ( (*(_BYTE *)(a2 + 62) & 0xC) == 4 )
     {
-      KeBugCheckEx(0x1Au, 0x5150EuLL, a1, v14, 0LL);
+      KeBugCheckEx(0x1Au, 0x5150EuLL, a1, v16, 0LL);
     }
     MiStrongCodeImage(a2, 1u);
   }
@@ -277,20 +282,20 @@ LABEL_16:
   {
     if ( (MiFlags & 0x20000) != 0 )
     {
-      MiFlushEntireTbDueToAttributeChange(v23, v22, v24);
+      MiFlushEntireTbDueToAttributeChange();
     }
     PsRevertToUserPagePriorityThread(v52, v50, v24, v25);
   }
-  if ( v14 < 0 )
+  if ( v16 < 0 )
   {
     dword_140E2D878 = 117;
-    return (unsigned int)v14;
+    return (unsigned int)v16;
   }
-  if ( v18 <= 1 )
+  if ( v20 <= 1 )
   {
     if ( (v42 & 0xFFFFFFFFFFFFFFF8uLL) > 0x7FFFFFFFFFFFFFF8LL )
     {
-      if ( v18 )
+      if ( v20 )
       {
         v32 = v42 & 0xFFFFFFFFFFFFFFFCuLL | 2;
       }
@@ -314,9 +319,9 @@ LABEL_16:
     {
       while ( 1 )
       {
-        v35 = _InterlockedCompareExchange64((volatile signed __int64 *)(v56 + 40), v32, v17);
-        v34 = v17 == v35;
-        v17 = v35;
+        v35 = _InterlockedCompareExchange64((volatile signed __int64 *)(v56 + 40), v32, v19);
+        v34 = v19 == v35;
+        v19 = v35;
         if ( v34 )
         {
           goto LABEL_49;
@@ -342,35 +347,35 @@ LABEL_16:
     v43 = v42 & 0xFFFFFFFFFFFFFFF8uLL;
     if ( qword_140F050E0 )
     {
-      v14 = guard_dispatch_icall_no_overrides(v35 & 0xFFFFFFFFFFFFFFF8uLL);
+      v16 = guard_dispatch_icall_no_overrides(v35 & 0xFFFFFFFFFFFFFFF8uLL);
       v41 = (void *)v43;
     }
     else
     {
-      v14 = 0;
+      v16 = 0;
     }
     SeReleaseImageValidationContext(v41);
-    if ( v14 >= 0 )
+    if ( v16 >= 0 )
     {
 LABEL_95:
-      v42 = v17;
+      v42 = v19;
 LABEL_49:
-      v17 = v42;
+      v19 = v42;
       goto LABEL_50;
     }
     dword_140E2D878 = 130;
-    return (unsigned int)v14;
+    return (unsigned int)v16;
   }
   v33 = v55;
-  if ( v18 <= 3 )
+  if ( v20 <= 3 )
   {
-    v42 = v42 & 0xFFFFFFFFFFFFFFFCuLL | v17 & 3;
+    v42 = v42 & 0xFFFFFFFFFFFFFFFCuLL | v19 & 3;
   }
 LABEL_50:
   if ( (v42 & 3) == 0 )
   {
 LABEL_51:
-    if ( v14 >= 0 )
+    if ( v16 >= 0 )
     {
       MiWriteSegmentSignatureFlags(v33, *(_BYTE *)(v33 + 15) & 0x80 | 1);
       if ( v46 )
@@ -378,7 +383,7 @@ LABEL_51:
         MiStrongCodeImage(a2, 2u);
       }
     }
-    return (unsigned int)v14;
+    return (unsigned int)v16;
   }
   if ( (MiFlags & 0x2000) != 0
     && (*(_DWORD *)(a2 + 92) & 0xC0000) != 0
@@ -390,7 +395,7 @@ LABEL_51:
   else
   {
     result = MiWalkEntireImage(a2, 0LL, 1, a3);
-    v14 = result;
+    v16 = result;
     if ( (int)result >= 0 )
     {
       v37 = v42 & 0xFFFFFFFFFFFFFFFCuLL;
@@ -398,7 +403,7 @@ LABEL_51:
       {
         v37 = v42 & 0xFFFFFFFFFFFFFFF8uLL | 4;
       }
-      _InterlockedCompareExchange64((volatile signed __int64 *)(v56 + 40), v37, v17);
+      _InterlockedCompareExchange64((volatile signed __int64 *)(v56 + 40), v37, v19);
       goto LABEL_51;
     }
     dword_140E2D878 = 119;

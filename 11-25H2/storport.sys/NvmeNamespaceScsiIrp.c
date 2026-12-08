@@ -22,7 +22,7 @@ __int64 __fastcall NvmeNamespaceScsiIrp(__int64 a1, unsigned __int64 a2)
 {
   __int64 v2; // rax
   unsigned int v3; // ebx
-  unsigned __int64 v5; // r13
+  __int64 v5; // r13
   __int64 v6; // r12
   __int64 v7; // r14
   bool v8; // zf

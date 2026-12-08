@@ -12,7 +12,7 @@ __int64 __fastcall lambda_4bcb10ded28efb1406062cf5318a9842_::_lambda_4bcb10ded28
         __int64 a3,
         __int64 a4,
         _DWORD *a5,
-        _QWORD *a6,
+        _EVENT_DATA_DESCRIPTOR *a6,
         _DWORD *a7,
         _QWORD *a8,
         _DWORD *a9)
@@ -49,7 +49,7 @@ __int64 __fastcall lambda_4bcb10ded28efb1406062cf5318a9842_::_lambda_4bcb10ded28
   *(_QWORD *)(a4 + 8) = v10;
   *(_BYTE *)(a4 + 24) = 1;
   *(_DWORD *)(v9 + 72) = *a5;
-  *(_QWORD *)(v9 + 80) = *a6;
+  *(_QWORD *)(v9 + 80) = a6->Ptr;
   *(_DWORD *)(v9 + 88) = *a7;
   *(_QWORD *)(v9 + 96) = *a8;
   result = v9;

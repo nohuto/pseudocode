@@ -53,14 +53,14 @@ __int64 __fastcall IppAddAutoConfiguredRoutesForAddress(__int64 a1, char a2)
     IppGetHostRouteRW(a1, (__int64)&v17);
     updated = IppUpdateUnicastRouteUnderLock(
                 2,
-                (_DWORD)v2,
-                0,
+                v2,
+                0LL,
                 **(_QWORD **)(a1 + 16),
                 8 * *(_BYTE *)(*(_QWORD *)(v7 + 16) + 6LL),
                 0LL,
                 0,
                 0,
-                (__int64)&v17,
+                v17.m128i_i8,
                 0LL,
                 a1);
     v8 = updated;

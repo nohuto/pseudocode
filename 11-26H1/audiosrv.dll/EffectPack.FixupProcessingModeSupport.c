@@ -90,7 +90,7 @@ __int64 __fastcall EffectPack::FixupProcessingModeSupport(EffectPack *this, __in
       && !v8 )
     {
       v9 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                       (unsigned __int64 *)this + 180,
+                                       (_RTL_CRITICAL_SECTION *)this + 36,
                                        v6);
       v10 = *((_QWORD *)this + 196);
       *(GUID *)Block = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
@@ -98,7 +98,7 @@ __int64 __fastcall EffectPack::FixupProcessingModeSupport(EffectPack *this, __in
               v9,
               (struct _GUID *)Block,
               *(_DWORD *)(v10 + 1792),
-              *(struct _GUID **)(v10 + 1800));
+              *(const struct _GUID **)(v10 + 1800));
       v12 = v11;
       if ( v11 < 0 )
       {
@@ -110,7 +110,7 @@ __int64 __fastcall EffectPack::FixupProcessingModeSupport(EffectPack *this, __in
         return v12;
       }
       v13 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                        (unsigned __int64 *)this + 182,
+                                        (_RTL_CRITICAL_SECTION *)((char *)this + 1456),
                                         v6);
       v14 = *((_QWORD *)this + 196);
       *(GUID *)Block = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
@@ -118,7 +118,7 @@ __int64 __fastcall EffectPack::FixupProcessingModeSupport(EffectPack *this, __in
               v13,
               (struct _GUID *)Block,
               *(_DWORD *)(v14 + 1808),
-              *(struct _GUID **)(v14 + 1816));
+              *(const struct _GUID **)(v14 + 1816));
       v16 = v15;
       if ( v15 < 0 )
       {
@@ -281,7 +281,7 @@ LABEL_54:
           }
         }
         v45 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                          (unsigned __int64 *)this + 182,
+                                          (_RTL_CRITICAL_SECTION *)((char *)this + 1456),
                                           v4);
         v46 = SystemEffectDescriptor::SetDefaultEffectChain(
                 v45,
@@ -292,7 +292,7 @@ LABEL_54:
         if ( v46 >= 0 )
         {
           v48 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                            (unsigned __int64 *)this + 184,
+                                            (_RTL_CRITICAL_SECTION *)((char *)this + 1472),
                                             v4);
           v46 = SystemEffectDescriptor::SetDefaultEffectChain(
                   v48,
@@ -329,7 +329,7 @@ LABEL_54:
             }
             if ( (int)v59 <= 0
               || (v52 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                                    (unsigned __int64 *)this + 182,
+                                                    (_RTL_CRITICAL_SECTION *)((char *)this + 1456),
                                                     v4),
                   v61[7] = 0LL,
                   OverridingChain = SystemEffectDescriptor::CreateOverridingChain(
@@ -374,9 +374,9 @@ LABEL_75:
         ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(&v55);
         return EffectChain;
       }
-      _o_terminate(v31, a2, v22, v23);
+      _o_terminate(v31, a2);
 LABEL_78:
-      _o_terminate(this, a2, a3, a4);
+      _o_terminate(this, a2);
       __debugbreak();
       JUMPOUT(0x180009E04LL);
     }

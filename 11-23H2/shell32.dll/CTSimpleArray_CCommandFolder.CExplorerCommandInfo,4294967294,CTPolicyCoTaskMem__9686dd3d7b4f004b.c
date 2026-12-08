@@ -12,7 +12,7 @@ __int64 __fastcall CTSimpleArray<CCommandFolder::CExplorerCommandInfo,4294967294
         _QWORD *a1,
         unsigned __int64 a2)
 {
-  __int64 v5; // rsi
+  unsigned __int64 v5; // rsi
   __int64 v6; // r8
 
   if ( a2 >= a1[1] )

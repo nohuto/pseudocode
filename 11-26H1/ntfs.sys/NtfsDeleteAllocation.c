@@ -53,7 +53,7 @@ ULONG __fastcall NtfsDeleteAllocation(
         char a7)
 {
   unsigned int *QuadPart; // r12
-  __int64 v8; // rdi
+  LONGLONG v8; // rdi
   unsigned int v9; // r15d
   __int64 v10; // rsi
   LONG HighPart; // eax
@@ -80,7 +80,7 @@ ULONG __fastcall NtfsDeleteAllocation(
   int v35; // [rsp+64h] [rbp-5Dh]
   int v36[2]; // [rsp+68h] [rbp-59h] BYREF
   __int64 v37; // [rsp+70h] [rbp-51h] BYREF
-  unsigned __int64 v38; // [rsp+78h] [rbp-49h] BYREF
+  LONGLONG v38; // [rsp+78h] [rbp-49h] BYREF
   LONGLONG v39; // [rsp+80h] [rbp-41h] BYREF
   __int64 v40; // [rsp+88h] [rbp-39h] BYREF
   unsigned int *v41; // [rsp+90h] [rbp-31h]
@@ -185,7 +185,7 @@ LABEL_11:
                             0,
                             (LONGLONG *)v36,
                             &v39,
-                            (PLONGLONG)&v38)
+                            &v38)
       && *(__int64 *)v36 < v8 )
     {
       v8 = *(_QWORD *)v36;
@@ -234,7 +234,7 @@ LABEL_11:
             v26 = v32 - 128;
           }
           v32 = v26;
-          NtfsGetNextNtfsMcbEntry((__int64)&a3[16].ValidDataLength, &v40, v26, (LONGLONG *)&v33, &v39, (PLONGLONG)&v38);
+          NtfsGetNextNtfsMcbEntry((__int64)&a3[16].ValidDataLength, &v40, v26, (LONGLONG *)&v33, &v39, &v38);
           v19 = 1;
           v31 = 1;
           v18 = -v35 & v33;
@@ -254,7 +254,7 @@ LABEL_24:
         {
           if ( (*(_DWORD *)(a1 + 12) & 0x400) == 0 )
           {
-            NtfsUpdateFileQuota(a1, v20, (__int64 *)&v38, 1, 0);
+            NtfsUpdateFileQuota(a1, v20, &v38, 1, 0);
             v18 = v33;
           }
         }
@@ -271,7 +271,7 @@ LABEL_24:
         v24 = FileObject;
         if ( FileObject->SectionObjectPointer != (PSECTION_OBJECT_POINTERS)(a3[12].AllocationSize.QuadPart + 16) && a1 )
         {
-          NtfsCreateInternalAttributeStream(a1, 0LL, 0LL);
+          NtfsCreateInternalAttributeStream(a1, a3, 0, 0, 0LL, 0LL);
           v24 = (_FILE_OBJECT *)a3[11].ValidDataLength.QuadPart;
         }
         AllocationSize = a3[12].AllocationSize;

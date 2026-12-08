@@ -388,7 +388,7 @@ LABEL_43:
         else
         {
           v8 |= 1u;
-          v38 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(BugCheckParameter2 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL)
+          v38 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(BugCheckParameter2 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000)
               + 8 * ((*(_QWORD *)(BugCheckParameter2 + 8) >> 3) & 0x1FFLL);
         }
         v39 = MI_READ_PTE_LOCK_FREE(v38);

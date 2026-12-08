@@ -14,7 +14,7 @@ _DWORD *__fastcall IopCombineLegacyResources(__int64 a1)
   unsigned int v2; // ebp
   __int64 v3; // rdi
   __int64 v4; // rbx
-  _DWORD *v5; // rcx
+  struct _CM_RESOURCE_LIST *v5; // rcx
   _DWORD *Pool2; // rax
   char *v7; // r14
   __int64 v8; // rbp
@@ -29,7 +29,7 @@ _DWORD *__fastcall IopCombineLegacyResources(__int64 a1)
   {
     do
     {
-      v5 = *(_DWORD **)(v4 + 416);
+      v5 = *(struct _CM_RESOURCE_LIST **)(v4 + 416);
       if ( v5 )
       {
         v2 += PnpDetermineResourceListSize(v5);
@@ -50,7 +50,7 @@ _DWORD *__fastcall IopCombineLegacyResources(__int64 a1)
           v8 = *(_QWORD *)(v3 + 416);
           if ( v8 )
           {
-            v9 = PnpDetermineResourceListSize(*(_DWORD **)(v3 + 416));
+            v9 = PnpDetermineResourceListSize(*(PCM_RESOURCE_LIST *)(v3 + 416));
             if ( v9 )
             {
               v10 = (unsigned int)(v9 - 4);

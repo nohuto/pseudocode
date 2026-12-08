@@ -55,7 +55,7 @@ void __fastcall KeSetSchedulingGroupWeights(unsigned int a1, __int64 a2, __int64
   }
   KiUpdateMinimumWeight(0, 1, *(_DWORD **)(*(_QWORD *)a2 + 96LL));
   KiAssignSchedulingGroupWeights(0, 1, *(_QWORD *)(*(_QWORD *)a2 + 96LL));
-  KxReleaseQueuedSpinLock((signed __int64)&v17);
+  KxReleaseQueuedSpinLock(&v17);
   OldIrql = v17.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

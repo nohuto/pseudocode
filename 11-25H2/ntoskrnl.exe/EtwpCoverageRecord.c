@@ -37,7 +37,7 @@ void __fastcall EtwpCoverageRecord(int **a1, __int64 a2)
   unsigned int *Internal; // r13
   int v15; // r11d
   __int64 v16; // rdx
-  __int64 v17; // rcx
+  int *v17; // rcx
   int *v18; // rcx
   const CHAR *v19; // rdx
   int *v20; // rcx
@@ -56,7 +56,7 @@ void __fastcall EtwpCoverageRecord(int **a1, __int64 a2)
   int v33; // [rsp+60h] [rbp-A0h] BYREF
   int v34; // [rsp+64h] [rbp-9Ch] BYREF
   _QWORD v35[3]; // [rsp+68h] [rbp-98h] BYREF
-  _BYTE v36[32]; // [rsp+80h] [rbp-80h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v36[2]; // [rsp+80h] [rbp-80h] BYREF
   int *v37; // [rsp+A0h] [rbp-60h]
   __int64 v38; // [rsp+A8h] [rbp-58h]
   int *v39; // [rsp+B0h] [rbp-50h]
@@ -123,10 +123,10 @@ void __fastcall EtwpCoverageRecord(int **a1, __int64 a2)
           if ( *((_DWORD *)a1 + 16) == 1 )
           {
             v16 = -10000LL * *((unsigned int *)a1 + 7);
-            v17 = (__int64)(*a1 + 60);
+            v17 = *a1 + 60;
             v35[0] = 0LL;
             v35[1] = -1LL;
-            KeSetTimer2(v17, v16, 0LL, v35);
+            KeSetTimer2((__int64)v17, v16, 0LL, (__int64)v35);
           }
           goto LABEL_8;
         }
@@ -169,7 +169,7 @@ LABEL_8:
     v43 = &v28;
     v44 = 4LL;
     tlgCreate1Sz_char((__int64)v45, v19);
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E09250, byte_140054F5D, 0LL, 0LL, 7, v36);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E09250, (unsigned __int8 *)byte_140054F5D, 0LL, 0LL, 7u, v36);
   }
   if ( EtwpCoverageCoreTracingEnabled
     && (unsigned int)dword_140E09250 > 5
@@ -197,6 +197,6 @@ LABEL_8:
     v34 = v4;
     v45[3] = 4LL;
     tlgCreate1Sz_char((__int64)v46, v21);
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E09250, qword_140055090, 0LL, 0LL, 9, v36);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E09250, (unsigned __int8 *)qword_140055090, 0LL, 0LL, 9u, v36);
   }
 }

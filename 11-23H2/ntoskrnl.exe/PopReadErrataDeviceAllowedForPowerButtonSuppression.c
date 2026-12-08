@@ -8,7 +8,7 @@
 
 bool PopReadErrataDeviceAllowedForPowerButtonSuppression()
 {
-  char v0; // bl
+  bool v0; // bl
   int v2; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = 1;

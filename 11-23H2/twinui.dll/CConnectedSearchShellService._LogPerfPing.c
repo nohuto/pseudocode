@@ -157,7 +157,7 @@ __int64 __fastcall CConnectedSearchShellService::_LogPerfPing(CConnectedSearchSh
             }
             v11 = lambda_bcbb7e4b6593598590769be8d81de487_::_lambda_bcbb7e4b6593598590769be8d81de487__0(
                     (__int64)v29,
-                    (volatile int *)&v30,
+                    &v30,
                     (__int64)&v20,
                     (__int64)&v24,
                     v18,

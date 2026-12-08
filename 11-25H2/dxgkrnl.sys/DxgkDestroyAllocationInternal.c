@@ -67,7 +67,7 @@ __int64 __fastcall DxgkDestroyAllocationInternal(
         unsigned __int8 a11)
 {
   char *v11; // r15
-  struct DXGPROCESS *v13; // r10
+  _EX_RUNDOWN_REF *v13; // r10
   int Value; // ebx
   const unsigned int **v15; // rdx
   unsigned int v16; // esi
@@ -85,7 +85,7 @@ __int64 __fastcall DxgkDestroyAllocationInternal(
   unsigned __int8 v28; // di
   unsigned __int8 v29; // al
   unsigned int v31; // r12d
-  const unsigned int *v32; // r9
+  char *v32; // r9
   struct DXGDEVICE *v33; // rbx
   __int64 v34; // rax
   __int64 v35; // rax
@@ -137,7 +137,7 @@ __int64 __fastcall DxgkDestroyAllocationInternal(
   unsigned int v81; // [rsp+5Ch] [rbp-3DCh]
   struct DXGRESOURCE *v82; // [rsp+60h] [rbp-3D8h] BYREF
   struct DXGDEVICE *v83; // [rsp+68h] [rbp-3D0h] BYREF
-  char **v84; // [rsp+70h] [rbp-3C8h]
+  const unsigned int **v84; // [rsp+70h] [rbp-3C8h]
   struct DXGALLOCATION *v85; // [rsp+78h] [rbp-3C0h]
   int v86; // [rsp+80h] [rbp-3B8h]
   struct DXGALLOCATION **v87; // [rsp+88h] [rbp-3B0h]
@@ -158,11 +158,11 @@ __int64 __fastcall DxgkDestroyAllocationInternal(
 
   v87 = a4;
   v11 = a3;
-  v13 = a1;
+  v13 = (_EX_RUNDOWN_REF *)a1;
   v88 = a1;
   Value = a8.Value;
   v15 = a6;
-  v84 = (char **)a6;
+  v84 = a6;
   v90 = a10;
   v16 = 0;
   if ( a11 )
@@ -171,18 +171,18 @@ __int64 __fastcall DxgkDestroyAllocationInternal(
     v89 = 0;
     while ( v31 < a7 )
     {
-      v32 = (const unsigned int *)&a9[4 * v31];
+      v32 = &a9[4 * v31];
       if ( (unsigned __int64)v32 >= MmUserProbeAddress )
       {
-        v32 = (const unsigned int *)MmUserProbeAddress;
+        v32 = (char *)MmUserProbeAddress;
       }
       RtlCopyVolatileMemory(&v11[4 * v31++], v32, 4uLL);
       v89 = v31;
     }
-    v15 = (const unsigned int **)v84;
-    *v84 = v11;
+    v15 = v84;
+    *v84 = (const unsigned int *)v11;
     v17 = a7;
-    v13 = v88;
+    v13 = (_EX_RUNDOWN_REF *)v88;
     a4 = v87;
   }
   else
@@ -201,7 +201,7 @@ __int64 __fastcall DxgkDestroyAllocationInternal(
     }
   }
   v82 = 0LL;
-  v18 = ValidateDestroyAllocation((_EX_RUNDOWN_REF *)v13, a2, a5, *v15, v17, a4, &v82);
+  v18 = ValidateDestroyAllocation(v13, a2, a5, *v15, v17, a4, &v82);
   if ( v18 == 255 )
   {
     return 0LL;
@@ -314,7 +314,7 @@ LABEL_27:
     DXGSESSIONMODECHANGELOCK::DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)&v73);
     v83 = 0LL;
     DXGPROCESSCOPYPROTECTIONMUTEX::DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v91, v88);
-    v84 = *(char ***)(*((_QWORD *)a2 + 2) + 16LL);
+    v84 = *(const unsigned int ***)(*((_QWORD *)a2 + 2) + 16LL);
     if ( v82 )
     {
       if ( *((struct DXGDEVICE **)v82 + 1) != a2 )
@@ -463,7 +463,7 @@ LABEL_16:
     {
       v27 = v74;
     }
-    v84 = (char **)v27;
+    v84 = (const unsigned int **)v27;
     WdLogSingleEntry5(8LL, v27, v77, v78, v76, v24);
     WdLogGlobalForLineNumber = 10276;
     if ( !(_BYTE)v84 )

@@ -20,12 +20,12 @@ __int64 __fastcall HolographicPositioner::_CreateTitleBarConfiguration(
   __int64 v6; // r9
   int v7; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  volatile signed __int32 *v10; // [rsp+30h] [rbp+8h] BYREF
+  HolographicPositioner *v10; // [rsp+30h] [rbp+8h] BYREF
 
-  v10 = (volatile signed __int32 *)this;
+  v10 = this;
   *a2 = 0LL;
-  Microsoft::WRL::Details::Make<ApplicationViewTitlebarConfiguration,>(&v10);
-  v3 = v10;
+  Microsoft::WRL::Details::Make<ApplicationViewTitlebarConfiguration,>((volatile signed __int32 **)&v10);
+  v3 = (volatile signed __int32 *)v10;
   if ( v10 )
   {
     *((_WORD *)v10 + 24) = 1;
@@ -61,6 +61,6 @@ __int64 __fastcall HolographicPositioner::_CreateTitleBarConfiguration(
     (__int64)"pcshell\\twinui\\holographicpositioner\\lib\\holographicpositioner.cpp",
     (const char *)v6);
 LABEL_7:
-  Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease(&v10);
+  Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease((volatile signed __int32 **)&v10);
   return v4;
 }

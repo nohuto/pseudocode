@@ -11,7 +11,7 @@ unsigned __int64 __fastcall KiActivateWaiterKQueue(__int64 a1)
 {
   unsigned __int64 result; // rax
   unsigned __int64 *v3; // rsi
-  __int64 v4; // rdi
+  unsigned __int64 *v4; // rdi
   unsigned __int64 v5; // rax
   unsigned __int64 **v6; // rcx
 
@@ -19,7 +19,7 @@ unsigned __int64 __fastcall KiActivateWaiterKQueue(__int64 a1)
   if ( (unsigned int)result < *(_DWORD *)(a1 + 44) )
   {
     v3 = *(unsigned __int64 **)(a1 + 24);
-    v4 = a1 + 24;
+    v4 = (unsigned __int64 *)(a1 + 24);
     if ( v3 != (unsigned __int64 *)(a1 + 24) )
     {
       result = a1 + 8;
@@ -34,19 +34,19 @@ unsigned __int64 __fastcall KiActivateWaiterKQueue(__int64 a1)
             *v6 = (unsigned __int64 *)v5;
             *(_QWORD *)(v5 + 8) = v6;
             *v3 = 0LL;
-            if ( KiWakeQueueWaiter((__int64)KeGetCurrentPrcb(), a1, (__int64)v3) )
+            if ( KiWakeQueueWaiter((__int64)KeGetCurrentPrcb(), (PRKQUEUE)a1, (__int64)v3) )
             {
               result = (unsigned int)(*(_DWORD *)(a1 + 4) - 1);
               *(_DWORD *)(a1 + 4) = result;
               goto LABEL_3;
             }
-            result = *(_QWORD *)v4;
-            if ( *(_QWORD *)(*(_QWORD *)v4 + 8LL) == v4 )
+            result = *v4;
+            if ( *(unsigned __int64 **)(*v4 + 8) == v4 )
             {
               *v3 = result;
-              v3[1] = v4;
+              v3[1] = (unsigned __int64)v4;
               *(_QWORD *)(result + 8) = v3;
-              *(_QWORD *)v4 = v3;
+              *v4 = (unsigned __int64)v3;
               goto LABEL_3;
             }
           }

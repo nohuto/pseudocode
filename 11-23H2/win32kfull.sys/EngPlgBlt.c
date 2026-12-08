@@ -172,7 +172,7 @@ BOOL __stdcall EngPlgBlt(
   __int128 v136; // [rsp+290h] [rbp-288h] BYREF
   __int128 v137; // [rsp+2A0h] [rbp-278h] BYREF
   _BYTE v138[160]; // [rsp+2B0h] [rbp-268h] BYREF
-  _BYTE v139[4]; // [rsp+350h] [rbp-1C8h] BYREF
+  char v139[4]; // [rsp+350h] [rbp-1C8h] BYREF
   char v140[156]; // [rsp+354h] [rbp-1C4h] BYREF
   CLIPOBJ pcoa; // [rsp+3F0h] [rbp-128h] BYREF
   POINTFIX v142; // [rsp+490h] [rbp-88h] BYREF
@@ -286,7 +286,7 @@ BOOL __stdcall EngPlgBlt(
         {
           ERECTL::bOffsetAdd((ERECTL *)&v136, (const struct _POINTL *)(v101 + 2560), 0);
         }
-        ERECTL::operator*=(&v131.left, (int *)&v136);
+        ERECTL::operator*=(&v131.left, (XLATEOBJ *)&v136);
         if ( ERECTL::bEmpty((ERECTL *)&v131) )
         {
           goto LABEL_153;
@@ -420,7 +420,7 @@ LABEL_42:
           v81 = (struct REGION *)v100;
         }
         PDEVOBJ::vSync((__int64)&v110, (__int64)v102, 0LL, 0LL);
-        ERECTL::operator*=(&v132.left, &prcl->left);
+        ERECTL::operator*=(&v132.left, (XLATEOBJ *)prcl);
         if ( ERECTL::bEmpty((ERECTL *)&v132) )
         {
 LABEL_153:
@@ -807,7 +807,7 @@ LABEL_129:
                     {
                       v62 = 0LL;
                     }
-                    ((void (__fastcall *)(unsigned __int64, _QWORD, int *, _BYTE *, XLATEOBJ *, _QWORD, RECTL **, RECTL *, __int64 *, __int64 *, int))v60)(
+                    ((void (__fastcall *)(unsigned __int64, _QWORD, int *, char *, XLATEOBJ *, _QWORD, RECTL **, RECTL *, __int64 *, __int64 *, int))v60)(
                       v62,
                       (v92 + 24) & ((unsigned __int128)-(__int128)v92 >> 64),
                       v61,
@@ -833,7 +833,7 @@ LABEL_129:
                     {
                       v59 = 0LL;
                     }
-                    ((void (__fastcall *)(unsigned __int64, unsigned __int64, int *, _BYTE *, XLATEOBJ *, RECTL *, __int64 *, __int64 *, _QWORD, _QWORD, int))v57)(
+                    ((void (__fastcall *)(unsigned __int64, unsigned __int64, int *, char *, XLATEOBJ *, RECTL *, __int64 *, __int64 *, _QWORD, _QWORD, int))v57)(
                       v59,
                       (v92 + 24) & -(__int64)(v92 != 0),
                       v58,

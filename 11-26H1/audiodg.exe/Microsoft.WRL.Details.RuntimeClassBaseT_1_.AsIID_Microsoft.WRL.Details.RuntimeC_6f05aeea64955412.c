@@ -10,21 +10,21 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice,Microsoft::WRL::FtmBase>>(
         __int64 a1,
-        __int64 a2,
+        GUID *a2,
         _QWORD *a3)
 {
   int CanCastTo; // ebx
   bool v5; // zf
 
   *a3 = 0LL;
-  if ( *(_DWORD *)a2 )
+  if ( a2->Data1 )
   {
-    if ( *(_DWORD *)a2 != -1350114592 )
+    if ( a2->Data1 != -1350114592 )
     {
-      if ( *(_DWORD *)a2 == 2043448693
-        && *(_DWORD *)(a2 + 4) == 1283298918
-        && *(_DWORD *)(a2 + 8) == -564741744
-        && *(_DWORD *)(a2 + 12) == 960676110 )
+      if ( a2->Data1 == 2043448693
+        && *(_DWORD *)&a2->Data2 == 1283298918
+        && *(_DWORD *)a2->Data4 == -564741744
+        && *(_DWORD *)&a2->Data4[4] == 960676110 )
       {
         *a3 = a1;
         CanCastTo = 0;
@@ -35,26 +35,26 @@ LABEL_10:
 LABEL_4:
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,Microsoft::WRL::FtmBase>::CanCastTo(
                     a1 + 8,
-                    (const struct _GUID *)a2);
+                    a2);
       if ( CanCastTo < 0 )
       {
         return (unsigned int)CanCastTo;
       }
       goto LABEL_10;
     }
-    if ( *(_DWORD *)(a2 + 4) != 1282060589 || *(_DWORD *)(a2 + 8) != -1428727140 )
+    if ( *(_DWORD *)&a2->Data2 != 1282060589 || *(_DWORD *)a2->Data4 != -1428727140 )
     {
       goto LABEL_4;
     }
-    v5 = *(_DWORD *)(a2 + 12) == -1877077915;
+    v5 = *(_DWORD *)&a2->Data4[4] == -1877077915;
   }
   else
   {
-    if ( *(_DWORD *)(a2 + 4) || *(_DWORD *)(a2 + 8) != 192 )
+    if ( *(_DWORD *)&a2->Data2 || *(_DWORD *)a2->Data4 != 192 )
     {
       goto LABEL_4;
     }
-    v5 = *(_DWORD *)(a2 + 12) == 1174405120;
+    v5 = *(_DWORD *)&a2->Data4[4] == 1174405120;
   }
   if ( !v5 )
   {

@@ -34,10 +34,11 @@ void __fastcall ObDereferenceDeviceMap(__int64 a1, unsigned int a2)
   char *ServerSiloGlobals; // rax
   struct _KTHREAD *CurrentThread; // rcx
   unsigned __int64 *v9; // rdi
-  AutoBoost *v10; // rax
-  void *v11; // rdx
-  AutoBoost *v12; // rbp
-  __int64 v13; // rax
+  struct _KLOCK_ENTRIES *v10; // r9
+  AutoBoost *v11; // rax
+  void *v12; // rdx
+  AutoBoost *v13; // rbp
+  __int64 v14; // rax
 
   v3 = (volatile signed __int64 *)a1;
   _m_prefetchw((const void *)(a1 + 240));
@@ -56,35 +57,35 @@ void __fastcall ObDereferenceDeviceMap(__int64 a1, unsigned int a2)
   {
     __fastfail(0xEu);
   }
-  ServerSiloGlobals = (char *)PsGetServerSiloGlobals(*(_QWORD *)(a1 + 16));
+  ServerSiloGlobals = (char *)PsGetServerSiloGlobals(*(_EJOB **)(a1 + 16));
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
   v9 = (unsigned __int64 *)(ServerSiloGlobals + 120);
-  v10 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(ServerSiloGlobals + 120), 0LL);
-  v12 = v10;
+  v11 = (AutoBoost *)KeAbPreAcquire((__int64)(ServerSiloGlobals + 120), 0LL, 0LL, v10);
+  v13 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v9, v10, (struct _KTHREAD *)v9);
+    ExfAcquirePushLockExclusiveEx(v9, v11, (struct _KTHREAD *)v9);
   }
-  if ( v12 )
+  if ( v13 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v12, v11);
+      AutoBoost::KiAbpPostAcquire(v13, v12);
     }
     else
     {
-      *((_BYTE *)v12 + 10) = 1;
+      *((_BYTE *)v13 + 10) = 1;
     }
   }
-  v13 = _InterlockedExchangeAdd64(v3 + 30, -a2) - v5;
-  if ( v13 > 0 )
+  v14 = _InterlockedExchangeAdd64(v3 + 30, -a2) - v5;
+  if ( v14 > 0 )
   {
     v3 = 0LL;
   }
   else
   {
-    if ( v13 )
+    if ( v14 )
     {
       __fastfail(0xEu);
     }

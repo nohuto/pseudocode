@@ -32,7 +32,7 @@ LONG_PTR __fastcall CAutoComplete::_ListViewWndProc(CAutoComplete *this, UINT a2
       {
         return CallWindowProcW(*((WNDPROC *)this + 146), *((HWND *)this + 161), a2, a3, a4);
       }
-      SafeRelease<IViewSettings>((__int64 *)this + 6);
+      SafeRelease<IViewSettings>((IUnknown *)this + 6);
       if ( CreateStdAccessibleObject(
              *((HWND *)this + 161),
              -4,

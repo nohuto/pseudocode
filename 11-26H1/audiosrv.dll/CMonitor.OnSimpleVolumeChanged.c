@@ -21,12 +21,12 @@ __int64 __fastcall CMonitor::OnSimpleVolumeChanged(CMonitor *this, float a2, __i
   int v13; // [rsp+20h] [rbp-28h]
 
   v6 = a3;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     v13 = a3;
-    WPP_SF_gd(*((_QWORD *)WPP_GLOBAL_Control + 2), v4, a3, a2, v13);
+    WPP_SF_gd(WPP_GLOBAL_Control->Logger, v4, a3, a2, v13);
   }
   v8 = (char *)operator new[](0x28uLL, (const struct std::nothrow_t *)&std::nothrow);
   v9 = v8;
@@ -57,15 +57,11 @@ LABEL_16:
   {
     LastError = (unsigned __int16)LastError | 0x80070000;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x24u,
-      (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids,
-      LastError);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x24u, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids, LastError);
   }
 LABEL_17:
   free(v9);

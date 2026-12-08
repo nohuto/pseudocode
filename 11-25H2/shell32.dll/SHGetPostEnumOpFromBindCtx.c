@@ -37,8 +37,8 @@ __int64 __fastcall SHGetPostEnumOpFromBindCtx(struct IBindCtx *a1, struct tagENU
       IUnknown_Set((IUnknown **)a2 + 1, (IUnknown *)ppv);
       IUnknown_Set((IUnknown **)a2 + 2, punk);
     }
-    SafeRelease<IViewSettings>((__int64 *)&ppv);
-    SafeRelease<IViewSettings>((__int64 *)&punk);
+    SafeRelease<IViewSettings>((IUnknown *)&ppv);
+    SafeRelease<IViewSettings>((IUnknown *)&punk);
     ((void (__fastcall *)(IPropertyBag *))propBag->lpVtbl->Release)(propBag);
   }
   return (unsigned int)ObjectFromBindCtx;

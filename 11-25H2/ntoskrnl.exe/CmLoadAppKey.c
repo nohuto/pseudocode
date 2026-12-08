@@ -160,7 +160,7 @@ __int64 __fastcall CmLoadAppKey(
   __int64 v109; // [rsp+1E8h] [rbp+E8h]
   __int64 *v110; // [rsp+1F0h] [rbp+F0h]
   __int64 v111; // [rsp+1F8h] [rbp+F8h]
-  LUID_AND_ATTRIBUTES *v112; // [rsp+200h] [rbp+100h]
+  int *v112; // [rsp+200h] [rbp+100h]
   __int64 v113; // [rsp+208h] [rbp+108h]
   LUID_AND_ATTRIBUTES *Privilege; // [rsp+210h] [rbp+110h]
   __int64 v115; // [rsp+218h] [rbp+118h]
@@ -641,7 +641,7 @@ LABEL_42:
           v106 = &v70;
           v108 = (__int64 *)v66;
           v110 = (__int64 *)&v72;
-          v112 = (LUID_AND_ATTRIBUTES *)&v71;
+          v112 = &v71;
           Privilege = Pool->Privilege;
           p_HighPart = &Pool->Privilege[0].Luid.HighPart;
           v120 = Pool[5].Privilege;
@@ -691,7 +691,7 @@ LABEL_42:
             v106 = &v71;
             v108 = (__int64 *)&v72;
             v110 = (__int64 *)v66;
-            v112 = Pool->Privilege;
+            v112 = (int *)Pool->Privilege;
             Privilege = (LUID_AND_ATTRIBUTES *)&Pool->Privilege[0].Luid.HighPart;
             v115 = (unsigned int)(12 * v62);
             v118 = Pool[5].Privilege;
@@ -711,7 +711,13 @@ LABEL_42:
             v117 = 2LL;
             v121 = 2LL;
             v123 = (unsigned int)(8 * v64);
-            tlgWriteTransfer_EtwWriteTransfer(&dword_140E09FD8, word_140056A02, 0LL, 0LL, 12, v103);
+            tlgWriteTransfer_EtwWriteTransfer(
+              (__int64)&dword_140E09FD8,
+              (unsigned __int8 *)word_140056A02,
+              0LL,
+              0LL,
+              0xCu,
+              v103);
           }
         }
       }

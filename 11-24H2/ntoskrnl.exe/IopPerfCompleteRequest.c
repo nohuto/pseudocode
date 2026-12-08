@@ -20,6 +20,7 @@ __int64 __fastcall IopPerfCompleteRequest(__int64 BugCheckParameter1, unsigned _
   __int64 v7; // rsi
   unsigned __int8 *v8; // rbx
   __int64 v9; // rcx
+  __int64 result; // rax
   signed __int32 v11; // r14d
   bool v12; // sf
   char v13; // al
@@ -58,8 +59,8 @@ __int64 __fastcall IopPerfCompleteRequest(__int64 BugCheckParameter1, unsigned _
     if ( *((_QWORD *)v8 + 5) )
     {
       if ( (IopPerfStatus & 2) != 0
-        && IopIrpHasExtensionType(BugCheckParameter1, 1u)
-        && !IopIrpHasExtensionType(BugCheckParameter1, 4u) )
+        && IopIrpHasExtensionType((PIRP)BugCheckParameter1, 1u)
+        && !IopIrpHasExtensionType((PIRP)BugCheckParameter1, 4u) )
       {
         IopProcessIoTracking(
           *(_QWORD *)&SharedUserData.SystemTime.LowPart - *(_QWORD *)(*(_QWORD *)(BugCheckParameter1 + 200) + 40LL),
@@ -92,7 +93,7 @@ __int64 __fastcall IopPerfCompleteRequest(__int64 BugCheckParameter1, unsigned _
   v20 = v11;
   v21 = v19;
   v22 = 20;
-  EtwTraceKernelEvent((unsigned int)&v21, 1, 536870928, 308, 5249026);
+  EtwTraceKernelEvent((char *)&v21, 1u, 0x20000010u, 308, 5249026);
   if ( v8 )
   {
     v12 = *(int *)(BugCheckParameter1 + 48) < 0;
@@ -130,5 +131,6 @@ LABEL_18:
   v17 = BugCheckParameter1;
   v18 = v11;
   v25 = 12;
-  return EtwTraceKernelEvent((unsigned int)&v24, 1, 536870928, 309, 5249026);
+  EtwTraceKernelEvent((char *)&v24, 1u, 0x20000010u, 309, 5249026);
+  return result;
 }

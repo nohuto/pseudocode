@@ -24,7 +24,7 @@ void __fastcall KiMoveScbThreadsToNewReadylist(
   char v9; // r13
   unsigned int ReadySummary; // ebp
   unsigned int v11; // eax
-  __int64 v12; // rbp
+  struct _KPRCB *v12; // rbp
   _LIST_ENTRY *v13; // rbx
   _LIST_ENTRY *Flink; // rsi
   __int64 p_Blink; // rdi
@@ -78,7 +78,7 @@ void __fastcall KiMoveScbThreadsToNewReadylist(
   {
     _BitScanReverse(&v11, ReadySummary);
     v26 = ReadySummary ^ (1 << v11);
-    v12 = (__int64)v30;
+    v12 = v30;
     v13 = &a1->ReadyListHead[v11];
     v25 = v11;
     Flink = v13->Flink;
@@ -102,7 +102,7 @@ void __fastcall KiMoveScbThreadsToNewReadylist(
       Flink = Flink->Flink;
       if ( v8 )
       {
-        KiInsertDeferredReadyList((__int64 *)a4, p_Blink);
+        KiInsertDeferredReadyList(a4, p_Blink);
       }
       else
       {
@@ -110,7 +110,7 @@ void __fastcall KiMoveScbThreadsToNewReadylist(
         {
           continue;
         }
-        if ( KiIsThreadConstrainedBySchedulingGroup(p_Blink) && !KiCheckForMaxOverQuotaScb((__int64)a1) )
+        if ( KiIsThreadConstrainedBySchedulingGroup((_KTHREAD *)p_Blink) && !KiCheckForMaxOverQuotaScb(a1) )
         {
           do
           {
@@ -130,7 +130,7 @@ void __fastcall KiMoveScbThreadsToNewReadylist(
         KiAddThreadToPrcbQueue(v12, p_Blink, *(char *)(p_Blink + 195), 0, v17 != 0, &v29);
         if ( (WORD2(xmmword_140FC7B50) & 0x800) != 0 )
         {
-          EtwTraceReadyQueueInsertion(p_Blink, *(_DWORD *)(v12 + 36), v29, 0LL);
+          EtwTraceReadyQueueInsertion(p_Blink, v12->Number, v29, 0LL);
         }
         a4 = v31;
         v4 = 0LL;

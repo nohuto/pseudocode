@@ -26,7 +26,7 @@ __int64 __fastcall SystemSettings::DataModel::AdaptiveColorAndNightLightWarning:
   __int64 *v6; // rdx
   int v8[2]; // [rsp+20h] [rbp-58h] BYREF
   __int64 v9; // [rsp+28h] [rbp-50h] BYREF
-  __int64 (__fastcall ***v10)(_QWORD, GUID *, __int64 *); // [rsp+30h] [rbp-48h] BYREF
+  SystemSettings::DataModel::AdaptiveColorAndNightLightWarning *v10; // [rsp+30h] [rbp-48h] BYREF
   __int64 v11; // [rsp+38h] [rbp-40h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+40h] [rbp-38h] BYREF
   __int64 v13; // [rsp+58h] [rbp-20h]
@@ -53,8 +53,10 @@ __int64 __fastcall SystemSettings::DataModel::AdaptiveColorAndNightLightWarning:
       (const char *)(unsigned int)v4,
       v8[0]);
   }
-  v10 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this;
-  v5 = wil::com_weak_query<SystemSettings::DataModel::AdaptiveColorAndNightLightWarning *>(&v11, &v10);
+  v10 = this;
+  v5 = wil::com_weak_query<SystemSettings::DataModel::AdaptiveColorAndNightLightWarning *>(
+         &v11,
+         (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v10);
   v6 = lambda_b220e006eac5c2ef40d0e33ed725feab_::_lambda_b220e006eac5c2ef40d0e33ed725feab_(
          &hstringHeader,
          v5,

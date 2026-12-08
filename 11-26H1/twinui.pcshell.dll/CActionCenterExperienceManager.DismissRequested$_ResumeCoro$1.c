@@ -201,7 +201,7 @@ LABEL_18:
       wil::ActivityBase<NotificationCenterLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)a1 + 20);
       LOBYTE(v21) = 1;
       winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-        (__int64 *)(v16 + 512),
+        (struct IUnknown *)(v16 + 512),
         v21);
       NotificationCenterUITelemetry::NotificationCenterTelemetry::DismissActionCenter::~DismissActionCenter((volatile signed __int32 **)a1 + 20);
     }

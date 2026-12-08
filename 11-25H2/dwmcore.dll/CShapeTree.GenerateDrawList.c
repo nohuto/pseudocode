@@ -96,7 +96,7 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
   _BYTE v62[64]; // [rsp+120h] [rbp+20h] BYREF
   int v63; // [rsp+160h] [rbp+60h]
   struct D2D_RECT_F v64; // [rsp+170h] [rbp+70h] BYREF
-  __int128 v65; // [rsp+180h] [rbp+80h] BYREF
+  _EVENT_DATA_DESCRIPTOR v65; // [rsp+180h] [rbp+80h] BYREF
   char v66; // [rsp+190h] [rbp+90h]
   __int64 v67[3]; // [rsp+198h] [rbp+98h] BYREF
   _BYTE v68[8]; // [rsp+1B0h] [rbp+B0h] BYREF
@@ -172,22 +172,22 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
         v64 = 0LL;
         CMILMatrix::Transform2DBoundsHelper<0>((__int64)v62, (const struct D2D_RECT_F *)v49, &v64.left);
         v65 = 0LL;
-        CDrawingContext::GetClipBoundsWorld((__int64)a2, (float *)&v65);
-        if ( *(float *)&v65 > v64.left )
+        CDrawingContext::GetClipBoundsWorld((__int64)a2, &v65);
+        if ( *(float *)&v65.Ptr > v64.left )
         {
-          LODWORD(v64.left) = v65;
+          v64.left = *(FLOAT *)&v65.Ptr;
         }
-        if ( *((float *)&v65 + 1) > v64.top )
+        if ( *((float *)&v65.Ptr + 1) > v64.top )
         {
-          v64.top = *((FLOAT *)&v65 + 1);
+          v64.top = *((FLOAT *)&v65.Ptr + 1);
         }
-        if ( v64.right > *((float *)&v65 + 2) )
+        if ( v64.right > *(float *)&v65.Size )
         {
-          v64.right = *((FLOAT *)&v65 + 2);
+          LODWORD(v64.right) = v65.Size;
         }
-        if ( v64.bottom > *((float *)&v65 + 3) )
+        if ( v64.bottom > *(float *)&v65.Reserved )
         {
-          v64.bottom = *((FLOAT *)&v65 + 3);
+          LODWORD(v64.bottom) = v65.Reserved;
         }
         if ( IsEmpty(&v64) )
         {
@@ -306,16 +306,16 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
             v61 = 0;
             CDrawListEntryBuilder::CDrawListEntryBuilder((CDrawListEntryBuilder *)v72);
             v50 = 0LL;
-            *(_QWORD *)&v65 = &v50;
-            *((_QWORD *)&v65 + 1) = 0LL;
+            v65.Ptr = (ULONGLONG)&v50;
+            *(_QWORD *)&v65.Size = 0LL;
             v66 = 1;
             v47 = 257;
             v48 = 1;
-            v9 = CSurfaceDrawListBrush::CreateWithContentRect((__int64)&v55, &v47, (float *)v67, (__int64)&v65 + 8);
+            v9 = CSurfaceDrawListBrush::CreateWithContentRect((__int64)&v55, &v47, (float *)v67, (__int64)&v65.Size);
             if ( v66 )
             {
-              v33 = *(CSurfaceDrawListBrush **)v65;
-              *(_QWORD *)v65 = *((_QWORD *)&v65 + 1);
+              v33 = *(CSurfaceDrawListBrush **)v65.Ptr;
+              *(_QWORD *)v65.Ptr = *(_QWORD *)&v65.Size;
               if ( v33 )
               {
                 CSurfaceDrawListBrush::`vector deleting destructor'(v33, 1);
@@ -329,16 +329,16 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
             {
               v34 = v50;
               v35 = 0LL;
-              DWORD2(v65) = 0;
+              v65.Size = 0;
               v36 = _mm_cvtps_pd(v11);
               v37 = (v13 - *(float *)v4.m128i_i32) / (v22 - v51);
               *(float *)&v38 = v37;
               v35.m128d_f64[0] = *(float *)v4.m128i_i32 - v51 * v37;
-              *(_QWORD *)&v65 = v38;
+              v65.Ptr = v38;
               v39 = (v17 - v36.m128d_f64[0]) / (v23 - v10);
               v36.m128d_f64[0] = v36.m128d_f64[0] - v10 * v39;
-              *((float *)&v65 + 3) = v39;
-              *(_OWORD *)((char *)v50 + 8) = v65;
+              *(float *)&v65.Reserved = v39;
+              *(_EVENT_DATA_DESCRIPTOR *)((char *)v50 + 8) = v65;
               *((_QWORD *)v34 + 3) = _mm_unpacklo_ps(_mm_cvtpd_ps(v35), _mm_cvtpd_ps(v36)).m128_u64[0];
               *(_QWORD *)&v64.left = v50;
               v50 = 0LL;

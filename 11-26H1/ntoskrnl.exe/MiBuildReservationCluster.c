@@ -59,7 +59,7 @@ __int64 __fastcall MiBuildReservationCluster(_QWORD *a1, __int64 a2, unsigned in
   __int64 v27; // r12
   unsigned __int64 updated; // r14
   unsigned __int64 v29; // rbx
-  unsigned int v30; // ecx
+  unsigned int Value; // ecx
   unsigned __int64 v31; // rdi
   unsigned __int64 v32; // rdi
   unsigned int v33; // eax
@@ -104,7 +104,7 @@ __int64 __fastcall MiBuildReservationCluster(_QWORD *a1, __int64 a2, unsigned in
   unsigned int v73; // [rsp+3Ch] [rbp-A5h] BYREF
   int v74; // [rsp+40h] [rbp-A1h] BYREF
   int v75; // [rsp+44h] [rbp-9Dh]
-  __int64 v76; // [rsp+48h] [rbp-99h] BYREF
+  _KSCHEDULING_GROUP_POLICY v76; // [rsp+48h] [rbp-99h] BYREF
   unsigned __int64 v77; // [rsp+50h] [rbp-91h]
   __int64 v78; // [rsp+58h] [rbp-89h]
   __int64 v79; // [rsp+60h] [rbp-81h]
@@ -239,13 +239,13 @@ LABEL_131:
   v77 = *(_QWORD *)(8 * v10 - 0x21FFFFFFFFF8LL) | 0x8000000000000000uLL;
   v81 = *(_QWORD *)(v11 + 40) & 0xFFFFFFFFFFLL;
   v18 = 48 * v81 - 0x220000000000LL;
-  LODWORD(v76) = 0;
+  v76.Value = 0;
   v89 = v18;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v18 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v76);
+      KeYieldProcessorEx(&v76);
     }
     while ( *(__int64 *)(v18 + 24) < 0 );
   }
@@ -320,11 +320,11 @@ LABEL_21:
     updated = v17 & 0xFFFFFFFFF801FC1FuLL;
     v86 = v17 & 0xFFFFFFFFF801FC1FuLL;
     v29 = v17 & 0xFFFFFFFFF801FC1FuLL;
-    v30 = *v95;
-    LODWORD(v76) = v30;
-    if ( (unsigned int)v27 >= v30 - 1 )
+    Value = *v95;
+    v76.Value = Value;
+    if ( (unsigned int)v27 >= Value - 1 )
     {
-      LODWORD(v27) = v30 - 1;
+      LODWORD(v27) = Value - 1;
     }
     if ( !qword_140E2DB00 || (v17 & 0x10) != 0 )
     {
@@ -403,14 +403,14 @@ LABEL_21:
       while ( (_DWORD)v27 );
       v33 = v73;
       updated = v86;
-      v30 = v76;
+      Value = v76.Value;
       LOWORD(v26) = v77;
       v72 = v34;
       v25 = v87;
     }
     v16 -= v33;
     v38 = v72 - v33;
-    v39 = v30 - v16;
+    v39 = Value - v16;
     v73 = v72 - v33;
     if ( v75 )
     {
@@ -517,7 +517,7 @@ LABEL_122:
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v93);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v93);
     }
     while ( *(__int64 *)(v18 + 24) < 0 );
   }

@@ -77,7 +77,7 @@ __int64 __fastcall CWindowNode::OnChanged(CWindowNode *a1, int a2, struct CCompo
         v24 = 0;
         v19 = 0LL;
         CWindowNode::GetFlipExSurfaceClipShape(a1, &v23);
-        if ( (int)CWindowNode::GetEffectiveBounds((__int64)a1, 1, (__int64 *)&v23, (int *)&v19, 0LL) >= 0 )
+        if ( (int)CWindowNode::GetEffectiveBounds((__int64)a1, 1, (__int64 *)&v23, &v19, 0LL) >= 0 )
         {
           v27[0] = &CRectanglesShape::`vftable';
           v21 = 0LL;

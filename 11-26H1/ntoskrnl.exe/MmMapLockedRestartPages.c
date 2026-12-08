@@ -26,5 +26,5 @@ __int64 __fastcall MmMapLockedRestartPages(_DWORD *a1, int a2, int a3)
     return 0LL;
   }
   AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-  return MiMapMdlCommon(a1, v8, (__int64)AnyMultiplexedVm, v9, v5);
+  return MiMapMdlCommon((PMDL)a1, v8, (__int64)AnyMultiplexedVm, v9, v5);
 }

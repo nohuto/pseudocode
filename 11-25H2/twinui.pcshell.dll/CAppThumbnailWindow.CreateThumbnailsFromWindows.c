@@ -25,7 +25,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateThumbnailsFromWindows(__int64 a1, 
   const char *v10; // r9
   __int64 result; // rax
   __int64 v12; // rdi
-  __int64 (__fastcall *v13)(__int64, _QWORD, HWND, _QWORD, _QWORD, _DWORD *, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v13)(__int64, _QWORD, HWND, _QWORD, _QWORD, _DWORD *, GUID *, struct IInspectable **); // rbx
   int v14; // eax
   unsigned int v15; // ebx
   int v16; // eax
@@ -33,8 +33,8 @@ __int64 __fastcall CAppThumbnailWindow::CreateThumbnailsFromWindows(__int64 a1, 
   unsigned int v18; // ebx
   int v19; // eax
   unsigned int v20; // ebx
-  __int64 v21; // [rsp+50h] [rbp-88h] BYREF
-  __int64 v22; // [rsp+58h] [rbp-80h] BYREF
+  struct IInspectable *v21; // [rsp+50h] [rbp-88h] BYREF
+  struct IInspectable *v22; // [rsp+58h] [rbp-80h] BYREF
   __int64 v23; // [rsp+60h] [rbp-78h]
   void *v24; // [rsp+68h] [rbp-70h]
   tagRECT Rect; // [rsp+70h] [rbp-68h] BYREF
@@ -63,8 +63,8 @@ __int64 __fastcall CAppThumbnailWindow::CreateThumbnailsFromWindows(__int64 a1, 
       v26[3] = Rect.bottom - Rect.top;
       v21 = 0LL;
       v12 = *(_QWORD *)(v6 + 16);
-      v13 = *(__int64 (__fastcall **)(__int64, _QWORD, HWND, _QWORD, _QWORD, _DWORD *, GUID *, __int64 *))(*(_QWORD *)v12 + 64LL);
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(&v21);
+      v13 = *(__int64 (__fastcall **)(__int64, _QWORD, HWND, _QWORD, _QWORD, _DWORD *, GUID *, struct IInspectable **))(*(_QWORD *)v12 + 64LL);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v21);
       v14 = v13(v12, *a2, v9, 0LL, 0LL, v26, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &v21);
       v15 = v14;
       if ( v14 < 0 )
@@ -74,11 +74,11 @@ __int64 __fastcall CAppThumbnailWindow::CreateThumbnailsFromWindows(__int64 a1, 
           759LL,
           (__int64)"pcshell\\twinui\\multitaskingview\\lib\\appthumbnailwindow.cpp",
           (const char *)(unsigned int)v14);
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v21);
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(a2);
         return v15;
       }
-      v16 = (*(__int64 (__fastcall **)(__int64, tagRECT *, _QWORD, _QWORD))(*(_QWORD *)v21 + 24LL))(
+      v16 = ((__int64 (__fastcall *)(struct IInspectable *, tagRECT *, _QWORD, _QWORD))v21->lpVtbl->GetIids)(
               v21,
               &Rect,
               0LL,
@@ -96,12 +96,12 @@ __int64 __fastcall CAppThumbnailWindow::CreateThumbnailsFromWindows(__int64 a1, 
           760LL,
           (__int64)"pcshell\\twinui\\multitaskingview\\lib\\appthumbnailwindow.cpp",
           (const char *)v18);
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v21);
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(a2);
         return v18;
       }
       LOBYTE(v17) = 1;
-      v19 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64))(*(_QWORD *)v21 + 152LL))(v21, 0LL, v17);
+      v19 = ((__int64 (__fastcall *)(struct IInspectable *, _QWORD, __int64))v21->lpVtbl[3].AddRef)(v21, 0LL, v17);
       v20 = v19;
       if ( v19 < 0 )
       {
@@ -113,7 +113,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateThumbnailsFromWindows(__int64 a1, 
         std::vector<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>>::_Emplace_reallocate<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy> const &>(
           (__int64 **)a4,
           *(__int64 **)(a4 + 8),
-          &v22);
+          (__int64 *)&v22);
       }
       else
       {
@@ -122,7 +122,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateThumbnailsFromWindows(__int64 a1, 
           v21);
         *(_QWORD *)(a4 + 8) += 8LL;
       }
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v21);
       ++v7;
       v6 = v23;
     }
@@ -136,7 +136,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateThumbnailsFromWindows(__int64 a1, 
       761LL,
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\appthumbnailwindow.cpp",
       (const char *)v20);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v21);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(a2);
     result = v20;
   }

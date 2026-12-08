@@ -202,10 +202,10 @@ __int64 __fastcall SymCryptEcDsaVerify(
       if ( (unsigned int)SymCryptModElementIsZero(*(_QWORD *)(v8 + 624), v40)
         || (unsigned int)SymCryptModInv(*(_DWORD **)(v8 + 624), (__int64)v40)
         || (unsigned int)SymCryptEcDsaTruncateHash(v8, a2, a3, a7, v50, (__int64)v25, v7, v16)
-        || (SymCryptModMul(*(_DWORD **)(v8 + 624), (__int64)v50),
-            SymCryptModMul(*(_DWORD **)(v8 + 624), (__int64)v52),
-            SymCryptModElementToInt(*(_DWORD **)(v8 + 624), (__int64)v50, v57, (__int64)v7, v16),
-            SymCryptModElementToInt(*(_DWORD **)(v8 + 624), (__int64)v48, *((__int64 *)&v57 + 1), (__int64)v7, v16),
+        || (SymCryptModMul(*(PRKSEMAPHORE *)(v8 + 624), (__int64)v50),
+            SymCryptModMul(*(PRKSEMAPHORE *)(v8 + 624), (__int64)v52),
+            SymCryptModElementToInt(*(PRKSEMAPHORE *)(v8 + 624), (__int64)v50, v57, (__int64)v7, v16),
+            SymCryptModElementToInt(*(PRKSEMAPHORE *)(v8 + 624), (__int64)v48, *((__int64 *)&v57 + 1), (__int64)v7, v16),
             *((_QWORD *)&v62 + 1) = *(_QWORD *)(a1 + 16),
             v61 = v57,
             (unsigned int)SymCryptEcpointMultiScalarMul(

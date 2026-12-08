@@ -112,7 +112,7 @@ LABEL_2:
                *(_DEVICE_OBJECT **)(v3 + 224),
                v3,
                v10,
-               (IO_COMPLETION_ROUTINE *)&NtfsDsmMapOrAllocationCompletionRoutine,
+               (IO_COMPLETION_ROUTINE *)NtfsDsmMapOrAllocationCompletionRoutine,
                &Event,
                PoolWithTag,
                0x40u,

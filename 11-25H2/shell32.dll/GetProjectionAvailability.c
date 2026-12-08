@@ -172,7 +172,7 @@ __int64 __fastcall GetProjectionAvailability(enum PROJECTION_TOPOLOGY_FLAGS *a1)
   int v146; // r10d
   char *v147; // r8
   unsigned __int64 v148; // rcx
-  unsigned __int8 v149; // al
+  char v149; // al
   char *v150; // rcx
   UINT v151; // r8d
   unsigned __int8 *v152; // rdx
@@ -526,7 +526,7 @@ __int64 __fastcall GetProjectionAvailability(enum PROJECTION_TOPOLOGY_FLAGS *a1)
   UINT v500; // r10d
   size_t v501; // r8
   unsigned __int64 v502; // rcx
-  unsigned __int8 v503; // al
+  char v503; // al
   size_t v504; // rcx
   UINT v505; // r8d
   unsigned __int8 *v506; // rdx
@@ -919,16 +919,7 @@ LABEL_4:
       v795 = 0;
       ullAugend = 0LL;
       CDSA_Base<_AdapterInfo>::Create((HDSA *)&ullAugend);
-      v14 = _BuildDisplayIndex(
-              (__int64)v8,
-              v15,
-              numPathArrayElements,
-              (HDSA *)&ullAugend,
-              v764,
-              v765,
-              0,
-              uAddend,
-              &v795);
+      v14 = _BuildDisplayIndex(v8, v15, numPathArrayElements, (HDSA *)&ullAugend, v764, v765, 0, uAddend, &v795);
       if ( v14 >= 0 && (int)v795 > 1 )
       {
         v796 = 0;

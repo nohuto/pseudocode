@@ -32,10 +32,10 @@ __int64 __fastcall SnapFlyoutHost::XamlExplorerHostThreadProc(RTL_SRWLOCK *this)
   RTL_SRWLOCK *v2; // r14
   HANDLE CurrentThread; // rax
   HRESULT v4; // eax
-  __int64 *v5; // rax
-  __int64 *v6; // rax
+  struct IUnknown *v5; // rax
+  struct IUnknown *v6; // rax
   const char *v7; // r9
-  __int64 *v8; // rax
+  const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *(__fastcall **v8)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *, __int64 *); // rax
   const char *v9; // r9
   RTL_SRWLOCK *v10; // rbx
   char *Ptr; // r13
@@ -50,13 +50,13 @@ __int64 __fastcall SnapFlyoutHost::XamlExplorerHostThreadProc(RTL_SRWLOCK *this)
   __int64 v20; // r8
   PVOID v21; // rbx
   const char *v22; // r9
-  __int64 v24; // [rsp+30h] [rbp-48h] BYREF
+  RTL_SRWLOCK v24; // [rsp+30h] [rbp-48h] BYREF
   HANDLE pHandles; // [rsp+38h] [rbp-40h] BYREF
   RTL_SRWLOCK *v26[7]; // [rsp+40h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
   DWORD dwindex; // [rsp+88h] [rbp+10h] BYREF
   __int64 (__fastcall ***v31)(_QWORD, void *, __int64 *); // [rsp+90h] [rbp+18h] BYREF
-  __int64 v32; // [rsp+98h] [rbp+20h] BYREF
+  RTL_SRWLOCK v32; // [rsp+98h] [rbp+20h] BYREF
 
   v1 = this;
   v2 = this;
@@ -71,14 +71,14 @@ __int64 __fastcall SnapFlyoutHost::XamlExplorerHostThreadProc(RTL_SRWLOCK *this)
       (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapflyouthost.cpp",
       (const char *)(unsigned int)v4);
   }
-  v24 = 0LL;
-  v32 = 0LL;
+  v24.Ptr = 0LL;
+  v32.Ptr = 0LL;
   try
   {
-    v5 = winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication::Current(&v31);
+    v5 = (struct IUnknown *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication::Current(&v31);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v24, v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
-    v6 = winrt::Windows::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread(&v31);
+    v6 = (struct IUnknown *)winrt::Windows::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread(&v31);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v32, v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
   }
@@ -92,12 +92,12 @@ __int64 __fastcall SnapFlyoutHost::XamlExplorerHostThreadProc(RTL_SRWLOCK *this)
     v1 = this;
     v2 = v26[0];
   }
-  if ( v24 && v32 )
+  if ( v24.Ptr && v32.Ptr )
   {
     wil::AcquireSRWLockExclusive(v26, v1 + 22);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v1[13], &v32);
-    v8 = (__int64 *)winrt::Windows::System::DispatcherQueue::GetForCurrentThread((const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *(__fastcall **)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *, __int64 *))&v31);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v1[12], v8);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v1 + 13, (struct IUnknown *)&v32);
+    v8 = winrt::Windows::System::DispatcherQueue::GetForCurrentThread((const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *(__fastcall **)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *, __int64 *))&v31);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v1 + 12, (struct IUnknown *)v8);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
     if ( !v1[12].Ptr )
     {

@@ -79,7 +79,7 @@ __int64 __fastcall NtfsSetEndOfFileInfo(__int64 a1, void *a2, _IRP *a3, unsigned
   int v35; // edx
   char v36; // al
   __int64 v37; // rcx
-  _DWORD *v38; // rdi
+  _FILE_OBJECT *v38; // rdi
   __int64 v39; // rdx
   __int16 v40; // r8
   __int64 v41; // r9
@@ -88,7 +88,7 @@ __int64 __fastcall NtfsSetEndOfFileInfo(__int64 a1, void *a2, _IRP *a3, unsigned
   __int64 v44; // rdi
   _QWORD *v45; // rbx
   int v46; // eax
-  _DWORD *v47; // r12
+  __int64 v47; // r12
   _QWORD *i; // rbx
   __int64 v49; // rdi
   __int64 v50; // rax
@@ -310,7 +310,7 @@ LABEL_12:
     v18 = *(__int64 **)(a4 + 32);
     if ( v18 == v15 && !v124 )
     {
-      v38 = Object;
+      v38 = (_FILE_OBJECT *)Object;
 LABEL_45:
       v137 = 0LL;
       if ( !a5 || (*(_BYTE *)(a5 + 4) & 0x70) == 0x70 )
@@ -371,9 +371,9 @@ LABEL_48:
           *(_QWORD *)(v10 + 192) = v41;
         }
       }
-      v38[20] |= 0x1000u;
+      v38->Flags |= 0x1000u;
       v43 = a6;
-      NtfsUpdateScbFromFileObject((__int64)v38, a4, a6);
+      NtfsUpdateScbFromFileObject(v38, a4, a6);
       if ( (*(_DWORD *)(v10 + 4) & 0x10) != 0 )
       {
         NtfsUpdateStandardInformation((_LIST_ENTRY *)a1, v10, 0LL);
@@ -404,7 +404,7 @@ LABEL_48:
       v44 = *(_QWORD *)(a1 + 96);
       if ( (*(_DWORD *)(a1 + 16) & 0x80000) != 0 )
       {
-        v47 = (_DWORD *)(a1 + 4);
+        v47 = a1 + 4;
       }
       else
       {
@@ -470,7 +470,7 @@ LABEL_375:
             NtfsReleaseFcbEx(a1, *(_QWORD *)(*(_QWORD *)(v44 + 40) + 176LL), 0);
           }
         }
-        v47 = (_DWORD *)(a1 + 4);
+        v47 = a1 + 4;
         *(_DWORD *)(a1 + 4) &= ~0x2000u;
         for ( i = NtfsFindRollbackStructByType((_QWORD **)(a1 + 272), 1831, 0LL);
               i;
@@ -509,7 +509,7 @@ LABEL_375:
       {
         NtfsUpdateFileDupInfo(a1, v10, v9);
       }
-      v51 = v47;
+      v51 = (_DWORD *)v47;
       v52 = (__int64 *)(a4 + 184);
       if ( !*(_DWORD *)(a4 + 200) )
       {
@@ -518,7 +518,7 @@ LABEL_375:
         {
           NtfsDeleteInternalAttributeStream(a1, a4, 0, 0);
           v121 = 0;
-          v51 = v47;
+          v51 = (_DWORD *)v47;
           v52 = (__int64 *)(a4 + 184);
         }
       }
@@ -528,7 +528,7 @@ LABEL_375:
     v127 = 1;
     if ( (__int64)v15 < (__int64)v18 )
     {
-      v129 = NtfsPrepareToShrinkFileSize(a1, (__int64)Object, a4, v15);
+      v129 = NtfsPrepareToShrinkFileSize(a1, (_FILE_OBJECT *)Object, a4, v15);
       if ( v129 )
       {
         local_unwind_0((__int64)v136, (__int64)&loc_1C015AFAD);
@@ -578,9 +578,9 @@ LABEL_178:
 LABEL_181:
       if ( !v11 )
       {
-        v38 = Object;
+        v38 = (_FILE_OBJECT *)Object;
 LABEL_44:
-        v38[20] |= 0x2000u;
+        v38->Flags |= 0x2000u;
         goto LABEL_45;
       }
       v60 = (__int64 *)(a4 + 24);
@@ -785,7 +785,7 @@ LABEL_41:
               }
               *(_QWORD *)Priority = v133->Tail.Overlay.Thread;
               v99 = v95;
-              v38 = Object;
+              v38 = (_FILE_OBJECT *)Object;
               if ( !CcCopyWriteEx((PFILE_OBJECT)Object, &FileOffset, v99, 1u, MappedSystemVa, *(PETHREAD *)Priority) )
               {
                 NtfsRaiseStatusInternal(a1, 0xC00000D8, 0LL, 0LL, 999938LL);
@@ -798,7 +798,7 @@ LABEL_41:
             }
             else
             {
-              v38 = Object;
+              v38 = (_FILE_OBJECT *)Object;
             }
             NtfsWriteFileSizes(a1, a4, 0LL, (*(_DWORD *)(v10 + 4) & 4) != 0, 1, 1);
             goto LABEL_44;
@@ -1210,7 +1210,7 @@ LABEL_136:
   }
   if ( a6 )
   {
-    NtfsUpdateScbFromFileObject((__int64)Object, a4, 1);
+    NtfsUpdateScbFromFileObject((PFILE_OBJECT)Object, a4, 1);
     if ( (*(_DWORD *)(v10 + 4) & 0x10) != 0 )
     {
       NtfsUpdateStandardInformation((_LIST_ENTRY *)a1, v10, 0LL);
@@ -1272,7 +1272,7 @@ LABEL_89:
       ObfReferenceObject(Object);
       *PoolWithTag = Object;
       PoolWithTag[1] = v57;
-      NtfsPostSpecial(0LL, *v52, (__int64 (__fastcall *)(int))&NtfsPagingFileExtendWorker, PoolWithTag, 27);
+      NtfsPostSpecial(0LL, *v52, (__int64 (__fastcall *)(int))NtfsPagingFileExtendWorker, PoolWithTag, 27);
     }
   }
   if ( v122 )

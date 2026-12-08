@@ -71,7 +71,7 @@ void __fastcall TxfLogOldStreamData(
   PVOID Bcb; // [rsp+B0h] [rbp-58h] BYREF
   PVOID Src[10]; // [rsp+B8h] [rbp-50h] BYREF
   PFILE_OBJECT FileObject; // [rsp+118h] [rbp+10h]
-  LARGE_INTEGER *FileOffset; // [rsp+128h] [rbp+20h]
+  PLARGE_INTEGER FileOffset; // [rsp+128h] [rbp+20h]
   BOOLEAN v60; // [rsp+180h] [rbp+78h]
 
   FileOffset = a4;
@@ -140,7 +140,7 @@ void __fastcall TxfLogOldStreamData(
       {
         if ( !ExIsResourceAcquiredSharedLite((PERESOURCE)(v53[13] + 64LL)) )
         {
-          NtfsAcquireSharedFcb(a1, (__int64)v53, 0LL, 0);
+          NtfsAcquireSharedFcb((GUID *)a1, (__int64)v53, 0LL, 0);
           v41 = 1;
         }
       }

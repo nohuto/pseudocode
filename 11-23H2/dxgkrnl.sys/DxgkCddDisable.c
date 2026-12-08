@@ -104,10 +104,10 @@ __int64 __fastcall DxgkCddDisable(__int64 a1, int a2, __int64 a3)
   struct tagRECT v61; // [rsp+80h] [rbp-80h] BYREF
   struct _LUID *v62; // [rsp+90h] [rbp-70h]
   _BYTE v63[24]; // [rsp+98h] [rbp-68h] BYREF
-  _BYTE v64[80]; // [rsp+B0h] [rbp-50h] BYREF
+  char v64[80]; // [rsp+B0h] [rbp-50h] BYREF
   char v65[8]; // [rsp+100h] [rbp+0h] BYREF
   _BYTE v66[64]; // [rsp+108h] [rbp+8h] BYREF
-  _BYTE v67[88]; // [rsp+148h] [rbp+48h] BYREF
+  char v67[88]; // [rsp+148h] [rbp+48h] BYREF
   char v68[8]; // [rsp+1A0h] [rbp+A0h] BYREF
   char v69[64]; // [rsp+1A8h] [rbp+A8h] BYREF
   char v70[88]; // [rsp+1E8h] [rbp+E8h] BYREF

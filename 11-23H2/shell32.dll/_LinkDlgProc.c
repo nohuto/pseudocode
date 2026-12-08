@@ -160,7 +160,11 @@ LABEL_59:
       *(_DWORD *)(v17 + 48) = 1;
       if ( *(_QWORD *)(v17 + 56) )
       {
-        SHCreateThread(LinkCheckThreadProc, (void *)v17, 0, (LPTHREAD_START_ROUTINE)_LinkAddRefSyncCallBack);
+        SHCreateThread(
+          (LPTHREAD_START_ROUTINE)LinkCheckThreadProc,
+          (void *)v17,
+          0,
+          (LPTHREAD_START_ROUTINE)_LinkAddRefSyncCallBack);
       }
       *(_DWORD *)(v17 + 36) = 0;
       v25 = (PropSheetAccAnnotation *)operator new(0x10uLL, (const struct std::nothrow_t *)&std::nothrow);

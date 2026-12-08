@@ -27,7 +27,7 @@ NTSTATUS __fastcall SepSetProcessTrustLabelAceForToken(_QWORD *Object)
   ULONG v5; // r15d
   NTSTATUS result; // eax
   _WORD *v7; // rsi
-  int Acl; // ebx
+  NTSTATUS Acl; // ebx
   __int16 v9; // ax
   __int64 v10; // rax
   ACL *v11; // rdi
@@ -123,7 +123,7 @@ LABEL_20:
       }
       else
       {
-        Acl = -1073741670;
+        Acl = STATUS_INSUFFICIENT_RESOURCES;
       }
     }
     else
@@ -180,13 +180,13 @@ LABEL_35:
       }
       if ( !v11->AceCount )
       {
-        Acl = -1073741811;
+        Acl = STATUS_INVALID_PARAMETER;
         goto LABEL_30;
       }
       if ( v2 >= (ACL *)((char *)v11 + v11->AclSize) )
       {
 LABEL_42:
-        Acl = -1073741811;
+        Acl = STATUS_INVALID_PARAMETER;
         goto LABEL_30;
       }
       goto LABEL_20;

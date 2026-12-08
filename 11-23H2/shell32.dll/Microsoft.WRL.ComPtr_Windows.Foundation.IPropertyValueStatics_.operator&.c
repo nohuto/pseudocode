@@ -73,8 +73,8 @@
 
 _QWORD *__fastcall Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
         __int64 a1,
-        _QWORD *a2)
+        struct _GUID *a2)
 {
-  *a2 = a1;
-  return a2;
+  *(_QWORD *)&a2->Data1 = a1;
+  return &a2->Data1;
 }

@@ -35,7 +35,7 @@ __int64 __fastcall lambda_b5d11aff75991793aa77616e03ffaf61_::operator()(__int64 
   v17 = 0LL;
   v2 = **a1;
   v3 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v2 + 32LL);
-  v4 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v17);
+  v4 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v17);
   v5 = v3(v2, *(unsigned int *)a1[1], &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v4);
   v6 = v5;
   if ( v5 < 0 )

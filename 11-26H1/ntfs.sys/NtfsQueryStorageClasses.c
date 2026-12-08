@@ -10,14 +10,14 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsQueryStorageClasses(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsQueryStorageClasses(__int64 a1, PIRP a2)
 {
-  __int64 v2; // r15
+  _IO_STACK_LOCATION *CurrentStackLocation; // r15
   int v3; // r12d
-  __int64 v6; // rbx
-  __int64 v7; // r13
+  PFILE_OBJECT FileObject; // rbx
+  _QWORD *FsContext; // r13
   __int64 v8; // r14
-  __int64 v9; // rbx
+  unsigned __int8 *FsContext2; // rbx
   int v10; // eax
   int v11; // r9d
   int v12; // ecx
@@ -29,26 +29,26 @@ __int64 __fastcall NtfsQueryStorageClasses(__int64 a1, _QWORD *a2)
   __int64 v18; // rbx
   unsigned __int16 v19; // ax
   unsigned int v21; // [rsp+58h] [rbp-40h]
-  __int64 v22; // [rsp+A8h] [rbp+10h] BYREF
-  unsigned int *v23; // [rsp+B0h] [rbp+18h] BYREF
+  ULONG_PTR v22; // [rsp+A8h] [rbp+10h] BYREF
+  _IRP *MasterIrp; // [rsp+B0h] [rbp+18h] BYREF
 
-  v2 = a2[23];
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v3 = 0;
   v22 = 0LL;
-  v6 = *(_QWORD *)(v2 + 48);
-  v7 = *(_QWORD *)(v6 + 24);
-  if ( v7 )
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = FileObject->FsContext;
+  if ( FsContext )
   {
-    v8 = *(_QWORD *)(v7 + 192);
-    v9 = *(_QWORD *)(v6 + 32);
+    v8 = FsContext[24];
+    FsContext2 = (unsigned __int8 *)FileObject->FsContext2;
     v10 = *(_DWORD *)(v8 + 4);
-    if ( (v10 & 1) == 0 && (!v9 || *(_BYTE *)(v9 + 88) != 4 || (v10 & 2) == 0) )
+    if ( (v10 & 1) == 0 && (!FsContext2 || FsContext2[88] != 4 || (v10 & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, -1073741202, 0, 0, 0LL);
     }
-    if ( v9 )
+    if ( FsContext2 )
     {
-      v11 = *(unsigned __int8 *)(v9 + 88);
+      v11 = FsContext2[88];
     }
     else
     {
@@ -58,19 +58,19 @@ __int64 __fastcall NtfsQueryStorageClasses(__int64 a1, _QWORD *a2)
   else
   {
     v8 = 0LL;
-    v9 = 0LL;
+    FsContext2 = 0LL;
     v11 = 1;
   }
-  a2[7] = 0LL;
-  if ( !v9 || !_bittest16((const signed __int16 *)(v9 + 104), 9u) )
+  a2->IoStatus.Information = 0LL;
+  if ( !FsContext2 || !_bittest16((const signed __int16 *)FsContext2 + 52, 9u) )
   {
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
     {
-      if ( v9 )
+      if ( FsContext2 )
       {
-        v3 = *(unsigned __int16 *)(v9 + 104);
-        v17 = (unsigned __int16 *)(v9 + 16);
+        v3 = *((unsigned __int16 *)FsContext2 + 52);
+        v17 = (unsigned __int16 *)(FsContext2 + 16);
       }
       else
       {
@@ -93,8 +93,8 @@ __int64 __fastcall NtfsQueryStorageClasses(__int64 a1, _QWORD *a2)
         v19 >> 1,
         v18 + 32,
         v11,
-        *(_QWORD *)(v7 + 184),
-        *(_QWORD *)(*(_QWORD *)(v7 + 184) + 8LL),
+        FsContext[23],
+        *(_QWORD *)(FsContext[23] + 8LL),
         v21,
         *((_QWORD *)v17 + 1),
         v3);
@@ -137,13 +137,17 @@ LABEL_68:
   if ( (v12 & 0x8000001) == 1 )
   {
 LABEL_23:
-    v23 = (unsigned int *)a2[3];
-    if ( v23 )
+    MasterIrp = a2->AssociatedIrp.MasterIrp;
+    if ( MasterIrp )
     {
-      v15 = NtfsCallQueryStorageTieringClassesIoctl(a1, *(_DWORD *)(v2 + 8), &v23, &v22);
-      v16 = v23;
+      v15 = NtfsCallQueryStorageTieringClassesIoctl(
+              a1,
+              CurrentStackLocation->Parameters.Read.Length,
+              (unsigned int **)&MasterIrp,
+              &v22);
+      v16 = (unsigned int *)MasterIrp;
       v13 = v15;
-      a2[7] = v22;
+      a2->IoStatus.Information = v22;
       *v16 = 1088;
       if ( (*(_DWORD *)(v8 + 8204) & 2) != 0 )
       {

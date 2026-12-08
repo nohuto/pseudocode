@@ -98,7 +98,7 @@ __int64 __fastcall MmPrefetchPagesEx(unsigned int a1, __int64 a2, unsigned __int
     v26[1] = 0;
     *v26 = 1;
     v26[2] = 511;
-    MiLockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+    MiLockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
     v5 = 10;
   }
   else
@@ -146,7 +146,7 @@ __int64 __fastcall MmPrefetchPagesEx(unsigned int a1, __int64 a2, unsigned __int
     {
       MiNotifyPageHeat((__int64)v4);
     }
-    MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
     LOBYTE(v5) = v5 & 0xF7;
     ExFreePoolWithTag(v4, 0);
   }
@@ -244,7 +244,7 @@ LABEL_42:
 LABEL_19:
   if ( (v5 & 8) != 0 )
   {
-    MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
   }
   v9 = BugCheckParameter2;
 LABEL_22:

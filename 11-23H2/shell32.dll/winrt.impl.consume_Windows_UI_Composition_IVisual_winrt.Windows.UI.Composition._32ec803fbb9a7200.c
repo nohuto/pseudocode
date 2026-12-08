@@ -13,39 +13,39 @@
 
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall winrt::impl::consume_Windows_UI_Composition_IVisual<winrt::Windows::UI::Composition::SpriteVisual>::Size(
-        __int64 *a1,
+        struct IInspectable *a1,
         _QWORD *a2)
 {
-  __int64 v3; // rcx
-  __int64 v4; // rbx
+  struct IInspectableVtbl *lpVtbl; // rcx
+  struct IInspectableVtbl *v4; // rbx
   __int64 result; // rax
-  __int64 v6; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v7; // [rsp+28h] [rbp-20h] BYREF
+  struct IInspectableVtbl *v6; // [rsp+20h] [rbp-28h] BYREF
+  struct IInspectableVtbl *v7; // [rsp+28h] [rbp-20h] BYREF
 
-  v3 = *a1;
-  if ( v3 )
+  lpVtbl = a1->lpVtbl;
+  if ( lpVtbl )
   {
     v7 = 0LL;
-    (**(void (__fastcall ***)(__int64, void *, __int64 *))v3)(
-      v3,
+    (*(void (__fastcall **)(struct IInspectableVtbl *, void *, struct IInspectableVtbl **))lpVtbl->QueryInterface)(
+      lpVtbl,
       &winrt::impl::guid_v<winrt::Windows::UI::Composition::IVisual>,
       &v7);
-    v3 = v7;
+    lpVtbl = v7;
     v4 = v7;
   }
   else
   {
     v4 = 0LL;
   }
-  v6 = v3;
-  result = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v3 + 288LL))(v3, *a2);
+  v6 = lpVtbl;
+  result = (*((__int64 (__fastcall **)(struct IInspectableVtbl *, _QWORD))lpVtbl->QueryInterface + 36))(lpVtbl, *a2);
   if ( (int)result < 0 )
   {
     winrt::throw_hresult(result);
   }
   if ( v4 )
   {
-    return winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&v6);
+    return winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)&v6);
   }
   return result;
 }

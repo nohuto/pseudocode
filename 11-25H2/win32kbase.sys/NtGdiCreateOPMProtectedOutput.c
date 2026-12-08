@@ -16,13 +16,13 @@ __int64 __fastcall NtGdiCreateOPMProtectedOutput(_OWORD *a1, void **a2)
   __int64 v6; // r8
   __int64 v7; // r9
   unsigned int v8; // esi
-  ULONG64 v9; // rcx
+  _OWORD *v9; // rcx
   __int64 SessionState; // rax
   int v11; // eax
   __int64 v12; // rdx
   __int64 v13; // r8
   int v14; // ebx
-  unsigned __int64 v15; // rcx
+  void **v15; // rcx
   int v16; // [rsp+30h] [rbp-48h] BYREF
   void *v17; // [rsp+38h] [rbp-40h] BYREF
   struct _LUID v18[2]; // [rsp+40h] [rbp-38h] BYREF
@@ -33,8 +33,8 @@ __int64 __fastcall NtGdiCreateOPMProtectedOutput(_OWORD *a1, void **a2)
   {
     v17 = (void *)-1LL;
     *(_OWORD *)&v18[0].LowPart = 0LL;
-    v9 = (ULONG64)(a1 + 1);
-    if ( a1 + 1 < a1 || v9 > MmUserProbeAddress )
+    v9 = a1 + 1;
+    if ( a1 + 1 < a1 || (unsigned __int64)v9 > MmUserProbeAddress )
     {
       *(_BYTE *)MmUserProbeAddress = 0;
     }
@@ -57,13 +57,13 @@ __int64 __fastcall NtGdiCreateOPMProtectedOutput(_OWORD *a1, void **a2)
     {
       v14 = -1073741198;
     }
-    v15 = (unsigned __int64)(a2 + 1);
-    if ( (unsigned __int64)(a2 + 1) > MmUserProbeAddress || v15 <= (unsigned __int64)a2 )
+    v15 = a2 + 1;
+    if ( (unsigned __int64)(a2 + 1) > MmUserProbeAddress || v15 <= a2 )
     {
       *(_BYTE *)MmUserProbeAddress = 0;
     }
     *a2 = v17;
-    UserSessionSwitchLeaveCritWithNonPaged(v15, v12, v13);
+    UserSessionSwitchLeaveCritWithNonPaged((__int64)v15, v12, v13);
     if ( v14 < 0 )
     {
       return (unsigned int)v14;

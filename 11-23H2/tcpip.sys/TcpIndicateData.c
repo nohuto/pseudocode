@@ -55,7 +55,7 @@ __int64 __fastcall TcpIndicateData(__int64 a1, __int64 a2, _QWORD **a3, __int64 
   __int64 v47; // [rsp+78h] [rbp-11h]
   int v48; // [rsp+80h] [rbp-9h]
   _QWORD *v50; // [rsp+E8h] [rbp+5Fh] BYREF
-  _QWORD *v51; // [rsp+F0h] [rbp+67h]
+  _QWORD **v51; // [rsp+F0h] [rbp+67h]
   _QWORD *v52; // [rsp+F8h] [rbp+6Fh]
 
   v51 = a3;

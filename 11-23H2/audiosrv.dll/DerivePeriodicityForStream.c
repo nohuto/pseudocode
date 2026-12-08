@@ -71,19 +71,19 @@ __int64 __fastcall DerivePeriodicityForStream(
   void *v55; // rcx
   void *v56; // rcx
   void *v57; // rcx
-  void *v58; // rcx
+  struct tWAVEFORMATEX *v58; // rcx
   int v59; // eax
   __int64 v60; // rax
   void *v61; // rcx
   void *v62; // rcx
   void *v63; // rcx
   struct tWAVEFORMATEX *v64; // rcx
-  __int64 *v65; // rcx
+  struct tWAVEFORMATEX *v65; // rcx
   void *v66; // rcx
   void *v67; // rcx
   void *v68; // rcx
   struct tWAVEFORMATEX *v69; // rcx
-  __int64 *v70; // rcx
+  struct tWAVEFORMATEX *v70; // rcx
   LPVOID v71; // [rsp+78h] [rbp-90h] BYREF
   LPVOID v72; // [rsp+80h] [rbp-88h] BYREF
   LPVOID v73[2]; // [rsp+88h] [rbp-80h] BYREF
@@ -98,7 +98,7 @@ __int64 __fastcall DerivePeriodicityForStream(
   LPVOID *v82; // [rsp+E8h] [rbp-20h]
   struct tWAVEFORMATEX *v83; // [rsp+F0h] [rbp-18h] BYREF
   char v84; // [rsp+F8h] [rbp-10h]
-  void **p_pcbData; // [rsp+100h] [rbp-8h]
+  const struct tWAVEFORMATEX **p_pcbData; // [rsp+100h] [rbp-8h]
   struct tWAVEFORMATEX *v86; // [rsp+108h] [rbp+0h] BYREF
   char v87; // [rsp+110h] [rbp+8h]
   struct _GUID v88; // [rsp+118h] [rbp+10h] BYREF
@@ -279,7 +279,7 @@ LABEL_8:
   }
   if ( (MixFormat & 0x80000000) == 0 )
   {
-    p_pcbData = (void **)&pcbData;
+    p_pcbData = &pcbData;
     v86 = 0LL;
     v87 = 1;
     v82 = &v72;
@@ -337,7 +337,7 @@ LABEL_8:
     }
     if ( v87 )
     {
-      v58 = *p_pcbData;
+      v58 = (struct tWAVEFORMATEX *)*p_pcbData;
       *p_pcbData = v86;
       if ( v58 )
       {
@@ -388,7 +388,7 @@ LABEL_8:
           {
             CoTaskMemFree(v69);
           }
-          v70 = (__int64 *)pv;
+          v70 = pv;
           pv = 0LL;
           if ( v70 )
           {
@@ -426,7 +426,7 @@ LABEL_8:
         {
           CoTaskMemFree(v64);
         }
-        v65 = (__int64 *)pv;
+        v65 = pv;
         pv = 0LL;
         if ( v65 )
         {

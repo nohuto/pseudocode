@@ -21,11 +21,11 @@ __int64 __fastcall MiGetCloneCharges(__int64 a1, char a2, __int64 a3, __int64 a4
   int v6; // edi
 
   v6 = a2 & 1;
-  if ( (a2 & 1) == 0 || (unsigned int)MiChargeCommit(a1, 1LL, 0LL, a4) )
+  if ( (a2 & 1) == 0 || (unsigned int)MiChargeCommit((ULONG_PTR *)a1, 1uLL, 0) )
   {
     if ( (a2 & 2) != 0 )
     {
-      if ( !(unsigned int)MiChargeCommit(a1, 1LL, 0LL, a4) )
+      if ( !(unsigned int)MiChargeCommit((ULONG_PTR *)a1, 1uLL, 0) )
       {
         if ( v6 )
         {

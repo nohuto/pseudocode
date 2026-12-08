@@ -72,7 +72,7 @@ void __fastcall TouchGestureProcessor::ContinueSwipe(
       0);
     v19 = (std::_Ref_count_base *)((char *)v13 + 16);
     v20 = v13;
-    std::shared_ptr<KBViewInfo>::operator=(v21, (__int64 *)&v19);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v21, (__int64 *)&v19);
     if ( v20 )
     {
       std::_Ref_count_base::_Decref(v20);

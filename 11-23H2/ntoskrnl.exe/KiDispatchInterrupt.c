@@ -40,14 +40,14 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
   __int16 v3; // r8
   unsigned __int64 v4; // rax
   struct _KPRCB *CurrentPrcb; // rsi
-  ULONG_PTR CurrentThread; // r14
+  struct _KTHREAD *CurrentThread; // r14
   struct _KPRCB *v7; // rcx
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v9; // eax
   signed __int32 v10; // ett
   unsigned __int64 v11; // r9
   unsigned __int64 v12; // r8
-  __int64 v13; // rax
+  __int64 CurrentRunTime; // rax
   unsigned __int64 v14; // rcx
   unsigned __int64 v15; // rax
   bool v16; // zf
@@ -85,7 +85,7 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
   _QWORD *v48; // [rsp+40h] [rbp-49h] BYREF
   _QWORD *v49; // [rsp+48h] [rbp-41h] BYREF
   _SINGLE_LIST_ENTRY *v50; // [rsp+50h] [rbp-39h]
-  ULONG_PTR v51; // [rsp+58h] [rbp-31h]
+  struct _KTHREAD *v51; // [rsp+58h] [rbp-31h]
   struct _KPRCB *v52; // [rsp+60h] [rbp-29h]
   unsigned __int64 v53; // [rsp+68h] [rbp-21h] BYREF
   _KLOCK_QUEUE_HANDLE v54; // [rsp+70h] [rbp-19h] BYREF
@@ -119,9 +119,9 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
   }
   _disable();
   CurrentPrcb = KeGetCurrentPrcb();
-  CurrentThread = (ULONG_PTR)CurrentPrcb->CurrentThread;
+  CurrentThread = CurrentPrcb->CurrentThread;
   v51 = CurrentThread;
-  *(_BYTE *)(CurrentThread + 390) = a1;
+  CurrentThread->WaitIrql = a1;
   if ( (CurrentPrcb->DpcRequestSummary & 0xBF) != 0 )
   {
     KiSwapStacksAndRetireDpcList(CurrentPrcb, (__int64)CurrentPrcb->DpcStack);
@@ -151,26 +151,26 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
     return;
   }
   if ( CurrentPrcb->NextThread
-    && ((*(_BYTE *)(CurrentThread + 2) & 4) == 0 || !KiDeferGroupSchedulingPreemption(CurrentThread, CurrentPrcb)) )
+    && ((CurrentThread->Header.Size & 4) == 0 || !KiDeferGroupSchedulingPreemption((__int64)CurrentThread, CurrentPrcb)) )
   {
     _disable();
     CurrentPrcb->NestingLevel = 1;
     v11 = __rdtsc();
     v12 = v11 - CurrentPrcb->StartCycles;
-    *(_QWORD *)(CurrentThread + 72) += v12;
-    v13 = *(unsigned int *)(CurrentThread + 80);
+    CurrentThread->CycleTime += v12;
+    CurrentRunTime = CurrentThread->CurrentRunTime;
     v14 = v12 * CurrentPrcb->CpuCycleScalingFactor;
     CurrentPrcb->StartCycles = v11;
-    v15 = (v14 >> 16) + v13;
+    v15 = (v14 >> 16) + CurrentRunTime;
     if ( v15 > 0xFFFFFFFF )
     {
       LODWORD(v15) = -1;
     }
-    v16 = (*(_BYTE *)(CurrentThread + 2) & 0xBE) == 0;
-    *(_DWORD *)(CurrentThread + 80) = v15;
+    v16 = (CurrentThread->Header.Size & 0xBE) == 0;
+    CurrentThread->CurrentRunTime = v15;
     if ( !v16 )
     {
-      KiEndThreadAccountingPeriodEx(CurrentPrcb, CurrentThread, v12, 1);
+      KiEndThreadAccountingPeriodEx(CurrentPrcb, (__int64)CurrentThread, v12, 1);
     }
     v17 = KeGetCurrentPrcb();
     v18 = (signed __int32 *)v17->SchedulerAssist;
@@ -190,7 +190,7 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
       }
     }
     _enable();
-    v21 = *(unsigned __int8 *)(CurrentThread + 792) | *(unsigned __int8 *)(CurrentThread + 870);
+    v21 = CurrentThread->AbEntrySummary | CurrentThread->AbOrphanedEntrySummary;
     v49 = 0LL;
     if ( v21 == 63 )
     {
@@ -200,13 +200,13 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
     v48 = 0LL;
     p_AbSelfIoBoostsList = &v52->AbSelfIoBoostsList;
     v58 = 0;
-    v23 = *(unsigned __int8 *)(CurrentThread + 792) | *(unsigned __int8 *)(CurrentThread + 870);
+    v23 = CurrentThread->AbEntrySummary | CurrentThread->AbOrphanedEntrySummary;
     v50 = &v52->AbSelfIoBoostsList;
     if ( v23 == 63 )
     {
       goto LABEL_86;
     }
-    v24 = (*(unsigned __int8 *)(CurrentThread + 792) | *(unsigned __int8 *)(CurrentThread + 870)) ^ 0x3F;
+    v24 = (CurrentThread->AbEntrySummary | CurrentThread->AbOrphanedEntrySummary) ^ 0x3F;
     v16 = !_BitScanForward((unsigned int *)&v25, v24);
     v58 = v25;
     if ( v16 )
@@ -217,7 +217,7 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
     {
       v24 &= v24 - 1;
       v26 = 96 * v25;
-      v27 = (unsigned __int8 *)(v26 + CurrentThread + 1696);
+      v27 = (unsigned __int8 *)&CurrentThread[1].Process + v26;
       v55 = 0LL;
       v28 = *(_QWORD *)v27;
       *(_QWORD *)&v55 = v28;
@@ -243,7 +243,7 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
             goto LABEL_81;
           }
         }
-        else if ( KiAbOwnerComputeCpuPriorityKey(v26 + CurrentThread + 1696) == v27[48] )
+        else if ( KiAbOwnerComputeCpuPriorityKey((__int64)&CurrentThread[1].Process + v26) == v27[48] )
         {
           goto LABEL_81;
         }
@@ -301,7 +301,7 @@ LABEL_69:
             CurrentThread = v51;
             p_AbSelfIoBoostsList = v50;
 LABEL_72:
-            KxReleaseQueuedSpinLock((signed __int64)&v54);
+            KxReleaseQueuedSpinLock(&v54);
             if ( v30 )
             {
               v40 = (__int64)&v27[-96 * v27[16] - 1696];
@@ -359,7 +359,7 @@ LABEL_72:
             goto LABEL_72;
           }
         }
-        KxReleaseQueuedSpinLock((signed __int64)&v54);
+        KxReleaseQueuedSpinLock(&v54);
       }
 LABEL_81:
       v16 = !_BitScanForward((unsigned int *)&v25, v24);
@@ -379,7 +379,7 @@ LABEL_81:
           _InterlockedDecrement16(v43 + 434);
         }
 LABEL_86:
-        KiReadyDeferredReadyList((__int64)v52, &v49);
+        KiReadyDeferredReadyList(v52, &v49);
 LABEL_87:
         v59 = 0;
         v53 = (unsigned __int64)CurrentPrcb & 0xFFFFFFFFFFFFFFFEuLL;
@@ -401,7 +401,7 @@ LABEL_87:
                                         + SharedUserData.TickCount.LowPart;
         }
         *(_BYTE *)(NextThread + 388) = 2;
-        *(_BYTE *)(CurrentThread + 643) = 31;
+        CurrentThread->WaitReason = 31;
         KiQueueReadyThread(CurrentPrcb, (__int64 *)&v53, CurrentThread);
         IsUserVaAccessAllowed = KeIsUserVaAccessAllowed(0LL);
         if ( KeSmapEnabled )
@@ -409,7 +409,7 @@ LABEL_87:
           __asm { stac }
         }
         LOBYTE(v46) = 1;
-        KiSwapContext(CurrentThread, NextThread, v46);
+        KiSwapContext((__int64)CurrentThread, NextThread, v46);
         if ( !IsUserVaAccessAllowed && KeSmapEnabled )
         {
           __asm { clac }

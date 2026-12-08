@@ -10,7 +10,7 @@ char __fastcall PopDripsWatchdogStopTimer(__int64 a1)
 {
   char result; // al
 
-  result = KeCancelTimer2(a1);
+  result = KeCancelTimer2((_KTIMER2 *)a1);
   if ( result )
   {
     *(_DWORD *)(a1 + 180) &= ~2u;

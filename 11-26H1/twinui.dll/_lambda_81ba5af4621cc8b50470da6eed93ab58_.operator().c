@@ -45,7 +45,7 @@ void __fastcall lambda_81ba5af4621cc8b50470da6eed93ab58_::operator()(__int64 a1)
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
         (LPVOID *)v5 + 34,
         (__int64)lpVtbl,
-        0xFFFFFFFFFFFFFFFFuLL);
+        (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v11);
     }
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v10);

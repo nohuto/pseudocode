@@ -37,7 +37,7 @@ __int64 __fastcall MiChangePageAttributeLargeFreeZeroPage(__int64 a1, int a2, in
   struct _KPRCB *v23; // rcx
   _DWORD *v24; // r8
   int v25; // eax
-  BOOL v26; // ebx
+  _BOOL8 v26; // rbx
   unsigned __int64 v27; // [rsp+30h] [rbp-58h] BYREF
   BOOL v28; // [rsp+38h] [rbp-50h]
   int v29; // [rsp+3Ch] [rbp-4Ch]

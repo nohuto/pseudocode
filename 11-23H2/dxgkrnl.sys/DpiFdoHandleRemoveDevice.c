@@ -55,17 +55,17 @@ __int64 __fastcall DpiFdoHandleRemoveDevice(PDEVICE_OBJECT DeviceObject, PIRP Ir
     if ( (unsigned int)(*((_DWORD *)DeviceExtension + 5) - 2) <= 1
       && (unsigned int)(*((_DWORD *)DeviceExtension + 60) - 1) <= 1 )
     {
-      DpiFdoHandleStopDevice((__int64)DeviceObject, (__int64)Irp);
+      DpiFdoHandleStopDevice(DeviceObject, Irp);
     }
     if ( *((_DWORD *)DeviceExtension + 4) == 1953656900 && *((_DWORD *)DeviceExtension + 5) == 2 )
     {
-      DpiPdoDestroyPendingPdoObjects((__int64)DeviceObject);
+      DpiPdoDestroyPendingPdoObjects(DeviceObject);
     }
   }
   IoReleaseRemoveLockAndWaitEx((PIO_REMOVE_LOCK)DeviceExtension + 2, Irp, 0x20u);
   if ( *((_DWORD *)DeviceExtension + 4) == 1953656900 && *((_DWORD *)DeviceExtension + 5) == 2 )
   {
-    DpiFdoRemoveChildDescriptors((__int64)DeviceObject);
+    DpiFdoRemoveChildDescriptors(DeviceObject);
   }
   *(_DWORD *)&DeviceExtension[4 * (*((_DWORD *)DeviceExtension + 69) & 7) + 244] = *((_DWORD *)DeviceExtension + 60);
   v6 = *((_DWORD *)DeviceExtension + 59);
@@ -116,7 +116,7 @@ __int64 __fastcall DpiFdoHandleRemoveDevice(PDEVICE_OBJECT DeviceObject, PIRP Ir
     }
     if ( *((_DWORD *)DeviceExtension + 126) )
     {
-      DpiLdaUnLinkDeviceFromChain((__int64)DeviceObject);
+      DpiLdaUnLinkDeviceFromChain(DeviceObject);
     }
     v13 = (void *)*((_QWORD *)DeviceExtension + 139);
     if ( v13 )
@@ -140,7 +140,7 @@ __int64 __fastcall DpiFdoHandleRemoveDevice(PDEVICE_OBJECT DeviceObject, PIRP Ir
     }
     if ( DeviceExtension[1158] == 1 )
     {
-      DpiAcpiUnregisterAcpiCallbacks((__int64)DeviceObject);
+      DpiAcpiUnregisterAcpiCallbacks(DeviceObject);
     }
     v15 = (void (__fastcall *)(_QWORD))*((_QWORD *)DeviceExtension + 73);
     if ( v15 )

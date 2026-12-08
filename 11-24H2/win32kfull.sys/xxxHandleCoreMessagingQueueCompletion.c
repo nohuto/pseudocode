@@ -42,10 +42,12 @@ void __fastcall xxxHandleCoreMessagingQueueCompletion(
     v9 = (__int64 *)MmUserProbeAddress;
   }
   v10 = *v9;
-  if ( (((unsigned int)a3 & 0x80000000) != 0 || a3 != ApcContext) && !v10 && !(unsigned int)PostMessage(a1, 96LL, 1LL) )
+  if ( (((unsigned int)a3 & 0x80000000) != 0 || a3 != ApcContext)
+    && !v10
+    && !(unsigned int)PostMessage(a1, 0x60u, 1LL, 0LL) )
   {
     Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(v14, (__int64)a1);
-    xxxSendTransformableMessageTimeout(a1, 0x60u, 0, 0, 0LL, 1, 1);
+    xxxSendTransformableMessageTimeout((const struct tagTHREADINFO **)a1, 96LL, 2uLL, 0LL, 0, 0, 0LL, 1u, 1);
     Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)v14, v11);
   }
   KeyContext = a2->KeyContext;

@@ -87,17 +87,17 @@ char __fastcall KiCheckForThreadDispatch(struct _KPRCB *a1, __int64 a2)
     if ( NextThread )
     {
       KiAbProcessPreContextSwitch(&a1->CurrentThread->Header.Lock, 0);
-      KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, (unsigned __int64 *)&v16);
+      KiAcquirePrcbLocksForIsolationUnit(a1, 0, (unsigned __int64 *)&v16);
       v7 = a1->NextThread;
       a1->NextThread = 0LL;
       KiCaptureTotalCyclesCurrentThread(a1, (__int64)CurrentThread);
-      KiUpdatePriorityMatrixForRunningTransition(a1, (__int64)v7);
+      KiUpdatePriorityMatrixForRunningTransition(a1, v7);
       CurrentThread->WaitReason = 32;
       CurrentThread->WaitIrql = v4;
       KiQueueReadyThread(a1, &v16, (__int64)CurrentThread);
       LOBYTE(v8) = v4;
       LOBYTE(v7) = KiSwapContext((__int64)CurrentThread, (__int64)v7, v8);
-      LOBYTE(NextThread) = KiAbProcessPostContextSwitch(CurrentThread);
+      KiAbProcessPostContextSwitch((__int64)CurrentThread);
       v6 = (_BYTE)v7 == 0;
     }
     else
@@ -109,17 +109,15 @@ char __fastcall KiCheckForThreadDispatch(struct _KPRCB *a1, __int64 a2)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(a2) = 1;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
       }
       __writecr8(1uLL);
       CurrentThread->MiscFlags &= ~0x40u;
-      LOBYTE(NextThread) = KiDeliverApc(0LL, 0LL, 0LL);
+      KiDeliverApc(0, 0LL, 0LL);
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(a2) = v4;
-      LOBYTE(NextThread) = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v4);
     }
     __writecr8(v4);
   }

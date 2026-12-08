@@ -6,12 +6,12 @@
  *     memmove
  */
 
-unsigned __int64 __fastcall RtlpCopyBitMapTailToHead(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4)
+unsigned __int64 __fastcall RtlpCopyBitMapTailToHead(__int64 a1, PRTL_BITMAP a2, unsigned int a3, unsigned int a4)
 {
   unsigned __int64 result; // rax
-  _QWORD *v5; // rdi
+  unsigned int **p_Buffer; // rdi
   unsigned __int64 v6; // rsi
-  const void **v7; // rbx
+  unsigned __int64 *v7; // rbx
   unsigned __int64 v8; // r11
   char v9; // r10
   size_t v10; // r9
@@ -33,9 +33,9 @@ unsigned __int64 __fastcall RtlpCopyBitMapTailToHead(__int64 a1, __int64 a2, uns
   _UNKNOWN *retaddr; // [rsp+38h] [rbp+0h] BYREF
 
   result = (unsigned __int64)&retaddr;
-  v5 = (_QWORD *)(a2 + 8);
+  p_Buffer = &a2->Buffer;
   v6 = (unsigned __int64)a3 >> 3;
-  v7 = (const void **)(a1 + 8);
+  v7 = (unsigned __int64 *)(a1 + 8);
   v8 = a3;
   v9 = a4;
   if ( (a3 & 7) != 0 )
@@ -43,10 +43,10 @@ unsigned __int64 __fastcall RtlpCopyBitMapTailToHead(__int64 a1, __int64 a2, uns
     v12 = (unsigned __int64)a4 >> 5;
     v13 = a3 & 0x1F;
     v14 = a4 & 0x1F;
-    v15 = (unsigned int *)(*v5 + 4 * (v12 + (v8 >> 5)));
-    result = (unsigned __int64)*v7;
+    v15 = &(*p_Buffer)[v12 + (v8 >> 5)];
+    result = *v7;
     v16 = v15;
-    v17 = (char *)*v7 + 4 * v12;
+    v17 = (_DWORD *)(*v7 + 4 * v12);
     if ( v14 )
     {
       v18 = 32 - v13;
@@ -88,12 +88,12 @@ unsigned __int64 __fastcall RtlpCopyBitMapTailToHead(__int64 a1, __int64 a2, uns
     v11 = v9 & 7;
     if ( v11 )
     {
-      result = (unsigned __int64)*v7;
-      *(_BYTE *)(*v5 + v10 + v6) = ((1 << v11) - 1) & *((_BYTE *)*v7 + v10) | *(_BYTE *)(*v5 + v10 + v6) & ~((1 << v11) - 1);
+      result = *v7;
+      *((_BYTE *)*p_Buffer + v10 + v6) = ((1 << v11) - 1) & *(_BYTE *)(v10 + *v7) | *((_BYTE *)*p_Buffer + v10 + v6) & ~((1 << v11) - 1);
     }
     if ( v10 )
     {
-      return (unsigned __int64)memmove((void *)(v6 + *v5), *v7, v10);
+      return (unsigned __int64)memmove((char *)*p_Buffer + v6, (const void *)*v7, v10);
     }
   }
   return result;

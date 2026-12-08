@@ -58,7 +58,7 @@ __int64 __fastcall PopPowerRequestReferenceAcquire(_DWORD *Object, unsigned int 
       PopDiagTracePowerRequestChange((__int64)Object);
       v6 = 0;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -72,7 +72,7 @@ __int64 __fastcall PopPowerRequestReferenceAcquire(_DWORD *Object, unsigned int 
         SchedulerAssist[5] &= v12;
         if ( v13 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

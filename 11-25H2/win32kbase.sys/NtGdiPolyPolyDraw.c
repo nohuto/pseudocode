@@ -77,7 +77,7 @@ unsigned __int64 __fastcall NtGdiPolyPolyDraw(__int64 a1, void *a2, void *a3, __
   }
   if ( a5 == 2 )
   {
-    v27 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2, a3, a4) + 24) + 2200LL);
+    v27 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2) + 24) + 2200LL);
     if ( v27 )
     {
       v28 = v27();
@@ -175,7 +175,7 @@ LABEL_19:
       switch ( a5 )
       {
         case 1:
-          v29 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v36, v15, v18) + 24) + 2184LL);
+          v29 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v36) + 24) + 2184LL);
           if ( v29 )
           {
             v9 = v29();
@@ -187,7 +187,7 @@ LABEL_19:
           LODWORD(v25) = (unsigned int)GrePolyPolygon(v36, (__int64)v11, (__int64)p_Buffer, v33, v16);
           break;
         case 2:
-          v30 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v36, v15, v18) + 24) + 2232LL);
+          v30 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v36) + 24) + 2232LL);
           if ( v30 )
           {
             v9 = v30();
@@ -199,7 +199,7 @@ LABEL_19:
           LODWORD(v25) = (unsigned int)GrePolyPolyline(v36, (__int64)v11, (__int64)p_Buffer, v33, v16);
           break;
         case 3:
-          v32 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v36, v15, v18) + 24) + 2216LL);
+          v32 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v36) + 24) + 2216LL);
           if ( v32 )
           {
             v9 = v32();
@@ -211,7 +211,7 @@ LABEL_19:
           LODWORD(v25) = (unsigned int)GrePolyBezier(v36, (__int64)v11, Buffer, v18);
           break;
         case 4:
-          v31 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v36, v15, v18) + 24) + 2264LL);
+          v31 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v36) + 24) + 2264LL);
           if ( v31 )
           {
             v9 = v31();
@@ -223,7 +223,7 @@ LABEL_19:
           LODWORD(v25) = (unsigned int)GrePolylineTo(v36, (__int64)v11, Buffer, v18);
           break;
         case 5:
-          v22 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v36, v15, v18) + 24);
+          v22 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v36) + 24);
           v23 = *(__int64 (**)(void))(v22 + 2248);
           if ( v23 )
           {
@@ -234,9 +234,7 @@ LABEL_19:
             v24 = Buffer;
             v25 = *(__int64 (__fastcall **)(__int64, struct _POINTL *, _QWORD))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(
                                                                                               v22,
-                                                                                              v21,
-                                                                                              v15,
-                                                                                              v18)
+                                                                                              v21)
                                                                                           + 24)
                                                                               + 2256LL);
             if ( v25 )

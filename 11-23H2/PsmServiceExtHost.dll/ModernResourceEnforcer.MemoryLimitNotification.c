@@ -106,7 +106,7 @@ void __fastcall ModernResourceEnforcer::MemoryLimitNotification(
       *(_WORD *)(2 * v12 + v16) = 0;
       utl::basic_string<unsigned short,utl::char_traits<unsigned short>,utl::allocator<unsigned short>>::_Reinit(
         (__int64)(v9 + 8),
-        (__int64 *)&v27,
+        &v27,
         v12);
       goto LABEL_14;
     }

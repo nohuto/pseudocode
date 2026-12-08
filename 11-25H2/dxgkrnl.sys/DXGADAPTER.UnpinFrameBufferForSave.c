@@ -40,7 +40,7 @@ __int64 __fastcall DXGADAPTER::UnpinFrameBufferForSave(DXGADAPTER *this, unsigne
     v5 = *(_MDL **)(v4 + 72);
     if ( !v5 )
     {
-      WdLogSingleEntry0(1LL);
+      WdLogSingleEntry0(1LL, a2, a3);
       WdLogGlobalForLineNumber = 11625;
       DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pMdl != nullptr", 11625LL, 0LL, 0LL, 0LL, 0LL);
     }

@@ -18,19 +18,19 @@ void __fastcall CIconicRepresentationLoader::_RequestImmersiveWindowIconic(
   __int64 v5; // rbx
   volatile signed __int32 *v6; // rcx
   __int128 v7; // [rsp+30h] [rbp-18h] BYREF
-  volatile signed __int32 *v8; // [rsp+50h] [rbp+8h] BYREF
+  CIconicRepresentationLoader *v8; // [rsp+50h] [rbp+8h] BYREF
   __int64 v9; // [rsp+58h] [rbp+10h] BYREF
 
-  v8 = (volatile signed __int32 *)this;
+  v8 = this;
   DWORD2(v7) = a3->cx;
   *(_QWORD *)&v7 = a2;
   CurrentThreadId = GetCurrentThreadId();
   v4 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_9c2b2607430c7e9a33ad574bfbea2d3d______lambda_9c2b2607430c7e9a33ad574bfbea2d3d____(
-         &v8,
+         (volatile signed __int32 **)&v8,
          &v7);
   v5 = (__int64)*v4;
   *v4 = 0LL;
-  v6 = v8;
+  v6 = (volatile signed __int32 *)v8;
   v9 = v5;
   if ( v8 )
   {

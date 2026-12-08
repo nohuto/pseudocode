@@ -16,7 +16,7 @@
 
 __int64 __fastcall CDragVisual::SetSite(CDragVisual *this, IUnknown *punk)
 {
-  __int64 *v2; // rbp
+  IUnknown *v2; // rbp
   char v5; // bl
   __int64 *v6; // rbx
   int *v7; // rbx
@@ -26,11 +26,11 @@ __int64 __fastcall CDragVisual::SetSite(CDragVisual *this, IUnknown *punk)
   __int64 v12; // [rsp+70h] [rbp+18h] BYREF
   __int64 v13; // [rsp+78h] [rbp+20h] BYREF
 
-  v2 = (__int64 *)((char *)this + 16);
+  v2 = (IUnknown *)((char *)this + 16);
   if ( *((_QWORD *)this + 2) || !punk )
   {
     v5 = 0;
-    if ( *v2 && !punk )
+    if ( v2->lpVtbl && !punk )
     {
       Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)this + 17);
     }
@@ -39,7 +39,7 @@ __int64 __fastcall CDragVisual::SetSite(CDragVisual *this, IUnknown *punk)
   {
     v5 = 1;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::operator=(v2, (__int64)punk);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=(v2, punk);
   if ( v5 )
   {
     punka = 0LL;

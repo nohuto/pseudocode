@@ -23,7 +23,7 @@ void __fastcall WindowsStorage::Utilities::NamespaceMap<std::shared_ptr<CRecycle
   __int64 v9; // rdx
   __int64 v10; // r8
   std::_Ref_count_base *v11; // rcx
-  __int128 v12; // [rsp+20h] [rbp-48h] BYREF
+  tagRECT v12; // [rsp+20h] [rbp-48h] BYREF
   _QWORD *v13; // [rsp+30h] [rbp-38h]
   UINT32 length; // [rsp+38h] [rbp-30h] BYREF
   _BYTE v15[8]; // [rsp+40h] [rbp-28h] BYREF
@@ -35,7 +35,7 @@ void __fastcall WindowsStorage::Utilities::NamespaceMap<std::shared_ptr<CRecycle
   WindowsStorage::Utilities::NamespaceMap<std::shared_ptr<CRecycleBinManager::CacheData>,nt_path_segment_tokenizer<unsigned short>>::FindChildNode(
     a1,
     (__int64)v15,
-    &v12,
+    (__int128 *)&v12.left,
     1,
     (__int64)StringRawBuffer,
     length);
@@ -52,14 +52,14 @@ void __fastcall WindowsStorage::Utilities::NamespaceMap<std::shared_ptr<CRecycle
     v9 = v6[1];
     v6[1] = *(_QWORD *)(v8 + 48);
     *(_QWORD *)(v8 + 48) = v9;
-    if ( *((_QWORD *)&v12 + 1) )
+    if ( *(_QWORD *)&v12.right )
     {
-      std::_Ref_count_base::_Decref(*((std::_Ref_count_base **)&v12 + 1));
+      std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)&v12.right);
     }
   }
   else
   {
-    std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)(v16 + 40), a3);
+    std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)(v16 + 40), a3);
     *(_BYTE *)(v10 + 56) = 1;
   }
   v11 = (std::_Ref_count_base *)a3[1];

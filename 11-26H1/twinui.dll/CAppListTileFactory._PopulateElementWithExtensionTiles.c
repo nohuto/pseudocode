@@ -15,18 +15,22 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CAppListTileFactory::_PopulateElementWithExtensionTiles(__int64 a1, __int64 *a2, int a3, __int64 a4)
+__int64 __fastcall CAppListTileFactory::_PopulateElementWithExtensionTiles(
+        __int64 a1,
+        struct IObjectArray *a2,
+        int a3,
+        __int64 a4)
 {
   __int64 v5; // rdi
   __int64 v8; // rdx
   int ElementForAppListItem; // ebx
   __int64 v10; // rax
   bool v11; // r15
-  __int64 v12; // rax
+  struct IObjectArrayVtbl *lpVtbl; // rax
   unsigned int v13; // esi
   void *v14; // rdx
-  __int64 v15; // rax
-  __int64 (__fastcall *v16)(__int64 *, _QWORD, GUID *, __int64 **); // rbx
+  struct IObjectArrayVtbl *v15; // rax
+  HRESULT (__stdcall *GetAt)(IObjectArray *, UINT, const IID *const, void **); // rbx
   CAppListTileElement *v17; // rdi
   _QWORD *v18; // rdx
   unsigned int v19; // eax
@@ -53,9 +57,9 @@ __int64 __fastcall CAppListTileFactory::_PopulateElementWithExtensionTiles(__int
   }
   v10 = element_cast<DirectUI::ItemList>(a4);
   v11 = v10 && (unsigned __int8)DirectUI::ItemList::IsReorderable(v10);
-  v12 = *a2;
+  lpVtbl = a2->lpVtbl;
   v31 = 0;
-  ElementForAppListItem = (*(__int64 (__fastcall **)(__int64 *, unsigned int *))(v12 + 24))(a2, &v31);
+  ElementForAppListItem = ((__int64 (__fastcall *)(struct IObjectArray *, unsigned int *))lpVtbl->GetCount)(a2, &v31);
   if ( ElementForAppListItem < 0 )
   {
     goto LABEL_30;
@@ -71,11 +75,15 @@ __int64 __fastcall CAppListTileFactory::_PopulateElementWithExtensionTiles(__int
   }
   while ( v13 < v31 )
   {
-    v15 = *a2;
+    v15 = a2->lpVtbl;
     v24 = 0LL;
-    v16 = *(__int64 (__fastcall **)(__int64 *, _QWORD, GUID *, __int64 **))(v15 + 32);
+    GetAt = v15->GetAt;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v24);
-    ElementForAppListItem = v16(a2, v13, &GUID_b705ff87_550f_46e9_9b40_df628c8fb926, &v24);
+    ElementForAppListItem = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 **))GetAt)(
+                              a2,
+                              v13,
+                              &GUID_b705ff87_550f_46e9_9b40_df628c8fb926,
+                              &v24);
     if ( ElementForAppListItem < 0 )
     {
       goto LABEL_17;

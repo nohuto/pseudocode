@@ -99,5 +99,5 @@ NTSTATUS RtlCreateUserProcessEx(
            v8,
            (__int64)ProcessParameters,
            v19,
-           (__int64)ProcessInformation);
+           ProcessInformation);
 }

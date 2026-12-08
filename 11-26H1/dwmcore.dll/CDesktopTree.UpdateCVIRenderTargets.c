@@ -136,7 +136,7 @@ int __fastcall CDesktopTree::UpdateCVIRenderTargets(struct CVisualTree *a1, __in
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 1) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_RENDER_CVIPASS_Start,
         (__int64)Blink,
         1u,
@@ -179,7 +179,7 @@ int __fastcall CDesktopTree::UpdateCVIRenderTargets(struct CVisualTree *a1, __in
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 1) != 0 )
         {
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_RENDER_CVIPASS_Stop,
             (__int64)Blink,
             1u,

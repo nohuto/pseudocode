@@ -106,7 +106,12 @@ __int64 __fastcall NtfsFsdRead(__int64 a1, unsigned __int64 a2)
       v30 = 0LL;
       Parameter[0] = a2;
       Parameter[1] = v6;
-      KeExpandKernelStackAndCalloutEx(NtfsPagingFileIoCallout, Parameter, 0x6000uLL, 0, NtfsReserveStackStorage);
+      KeExpandKernelStackAndCalloutEx(
+        (PEXPAND_STACK_CALLOUT)NtfsPagingFileIoCallout,
+        Parameter,
+        0x6000uLL,
+        0,
+        NtfsReserveStackStorage);
     }
     if ( (_OWORD *)v9 == v26 )
     {

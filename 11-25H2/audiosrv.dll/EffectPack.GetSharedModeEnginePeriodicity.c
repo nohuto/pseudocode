@@ -28,7 +28,7 @@ __int64 __fastcall EffectPack::GetSharedModeEnginePeriodicity(
         _DWORD *a6,
         _DWORD *a7,
         _DWORD *a8,
-        _DWORD *a9)
+        GUID *a9)
 {
   unsigned int v9; // ebx
   unsigned __int64 v12; // rcx
@@ -65,7 +65,7 @@ __int64 __fastcall EffectPack::GetSharedModeEnginePeriodicity(
   __int16 v43; // r8
   __int64 v44; // rax
   unsigned __int16 **v46; // rax
-  int v47; // eax
+  unsigned int v47; // eax
   unsigned __int16 v48; // dx
   unsigned __int16 v49; // dx
   unsigned __int16 v50; // r8
@@ -456,7 +456,7 @@ LABEL_61:
     {
       v47 = *((_DWORD *)v46 + 5);
     }
-    *a9 = v47;
+    a9->Data1 = v47;
   }
   return v9;
 }

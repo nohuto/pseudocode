@@ -86,12 +86,12 @@ __int64 __fastcall s_DoInvokeVerb(LPVOID lpThreadParameter)
   {
     SHProcessMessagesUntilTimeout();
   }
-  SafeRelease<IViewSettings>((__int64 *)lpThreadParameter + 7);
-  SafeRelease<IViewSettings>((__int64 *)lpThreadParameter);
-  SafeRelease<IViewSettings>((__int64 *)lpThreadParameter + 1);
+  SafeRelease<IViewSettings>((IUnknown *)lpThreadParameter + 7);
+  SafeRelease<IViewSettings>((IUnknown *)lpThreadParameter);
+  SafeRelease<IViewSettings>((IUnknown *)lpThreadParameter + 1);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_45080165>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_45080165>::GetImpl'::`2'::impl) )
   {
-    SafeRelease<IViewSettings>((__int64 *)lpThreadParameter + 8);
+    SafeRelease<IViewSettings>((IUnknown *)lpThreadParameter + 8);
   }
   CoTaskMemFree(*((LPVOID *)lpThreadParameter + 2));
   CoTaskMemFree(*((LPVOID *)lpThreadParameter + 5));

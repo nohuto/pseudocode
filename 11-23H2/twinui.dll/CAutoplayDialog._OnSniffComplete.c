@@ -88,11 +88,11 @@ __int64 __fastcall CAutoplayDialog::_OnSniffComplete(CAutoplayDialog *this, unsi
                    1LL,
                    v7,
                    (char *)this + 344);
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[1].Level >= 4u )
       {
-        WPP_SF_DS(*((_QWORD *)WPP_GLOBAL_Control + 7), v9, v10, *((_DWORD *)this + 88), *v8);
+        WPP_SF_DS(WPP_GLOBAL_Control[1].Logger, v9, v10, *((_DWORD *)this + 88), *v8);
       }
       if ( Instance < 0 )
       {
@@ -147,11 +147,11 @@ LABEL_28:
         AutoplayUITelemetry::VolumeAutoplaySniffComplete::~VolumeAutoplaySniffComplete(v15);
         return 1LL;
       }
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[1].Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 7), 0x11u, (__int64)&WPP_e749d865168d34635d0bc124a43c07cf_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control[1].Logger, 0x11u, (__int64)&WPP_e749d865168d34635d0bc124a43c07cf_Traceguids);
       }
     }
     CAutoplayDialog::HandleCancel(this);

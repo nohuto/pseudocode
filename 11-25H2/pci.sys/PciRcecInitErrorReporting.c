@@ -14,7 +14,7 @@ void __fastcall PciRcecInitErrorReporting(__int64 a1)
   UCHAR v4; // dl
   volatile signed __int64 *v5; // rdi
   unsigned __int16 v6; // r8
-  GUID *v7; // rdx
+  __int64 v7; // rdx
   __int64 v8; // r9
   __int64 v9; // rcx
   LPGUID MessageGuid; // [rsp+20h] [rbp-38h]
@@ -63,7 +63,7 @@ LABEL_12:
     v4 = 3;
     goto LABEL_7;
   }
-  v7 = (GUID *)(a1 + 216);
+  v7 = a1 + 216;
   *(_QWORD *)(a1 + 224) = a1;
   v8 = a1 + 240;
   *(_DWORD *)(a1 + 220) = 0;
@@ -73,10 +73,10 @@ LABEL_12:
   v12 = (unsigned __int8 *)(a1 + 200);
   v11 = (unsigned __int8 *)(a1 + 204);
   v9 = *(_QWORD *)(a1 + 72);
-  MessageGuid = v7;
+  MessageGuid = (LPGUID)v7;
   LODWORD(v7) = *(_DWORD *)(a1 + 80);
   v14 = 0;
-  PciRpRcecInitAerAndWheaSupport(v9, (unsigned int)v7, v6, v8, MessageGuid, v11, v12, &v13, &v14);
+  PciRpRcecInitAerAndWheaSupport(v9, v7, v6, v8, MessageGuid, v11, v12, &v13, &v14);
   if ( v13 )
   {
     _InterlockedOr64(v5, 4uLL);

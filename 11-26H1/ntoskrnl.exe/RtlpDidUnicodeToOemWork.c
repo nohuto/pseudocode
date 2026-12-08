@@ -8,7 +8,7 @@
  *     RtlpIsUtf8Process
  */
 
-char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, __int64 a2)
+char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, PCUNICODE_STRING a2)
 {
   unsigned __int16 *v2; // rbx
   char v4; // di
@@ -18,7 +18,7 @@ char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, __int64 a2)
   __int16 v8; // r14
   __int64 v9; // rsi
   __int64 v10; // rax
-  unsigned int v11; // r11d
+  int v11; // r11d
   __int64 v12; // rdx
   __int64 v13; // r9
   __int64 i; // rax
@@ -49,13 +49,12 @@ char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, __int64 a2)
       if ( *(_WORD *)(v9 + 2 * v13) && (v16 = (unsigned int)(v10 + 1), (unsigned int)v16 < v6) )
       {
         LODWORD(v10) = v10 + 1;
-        if ( (*(unsigned __int8 *)(v12 + v16) | (unsigned __int16)((char)v13 << 8)) == v7
-          && *(_WORD *)(*(_QWORD *)(a2 + 8) + 2LL * v11) != v8 )
+        if ( (*(unsigned __int8 *)(v12 + v16) | (unsigned __int16)((char)v13 << 8)) == v7 && a2->Buffer[v11] != v8 )
         {
           return 0;
         }
       }
-      else if ( (char)v13 == (unsigned __int8)v7 && *(_WORD *)(*(_QWORD *)(a2 + 8) + 2LL * v11) != v8 )
+      else if ( (char)v13 == (unsigned __int8)v7 && a2->Buffer[v11] != v8 )
       {
         return 0;
       }
@@ -67,7 +66,7 @@ char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, __int64 a2)
   {
     for ( i = 0LL; (unsigned int)i < v6; i = (unsigned int)(i + 1) )
     {
-      if ( *(char *)(*((_QWORD *)v2 + 1) + i) == (unsigned __int8)v7 && *(_WORD *)(*(_QWORD *)(a2 + 8) + 2 * i) != v8 )
+      if ( *(char *)(*((_QWORD *)v2 + 1) + i) == (unsigned __int8)v7 && a2->Buffer[i] != v8 )
       {
         return 0;
       }

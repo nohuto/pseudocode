@@ -41,7 +41,7 @@ PVOID __fastcall NSInstrumentation::CLeakTrackingAllocator::AllocateQuota(
         ULONG a4)
 {
   NSInstrumentation::CLeakTrackingAllocator *v4; // rdi
-  SIZE_T v5; // rbx
+  unsigned __int64 v5; // rbx
   unsigned __int64 v6; // rsi
   int v7; // eax
   __int64 Pool2; // rbx

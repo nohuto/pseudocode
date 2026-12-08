@@ -8,12 +8,12 @@
  *     KeAbPreAcquire
  */
 
-char *__fastcall MiLockDriverMappings(__int64 a1)
+char *__fastcall MiLockDriverMappings(struct _KTHREAD *a1)
 {
   char *result; // rax
   char *v2; // rbx
 
-  --*(_WORD *)(a1 + 486);
+  --a1->SpecialApcDisable;
   result = (char *)KeAbPreAcquire((__int64)&qword_140E2DAD8, 0LL);
   v2 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2DAD8, 0LL) )

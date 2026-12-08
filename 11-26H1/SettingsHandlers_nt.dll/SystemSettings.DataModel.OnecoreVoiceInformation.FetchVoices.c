@@ -18,25 +18,23 @@ void __fastcall SystemSettings::DataModel::OnecoreVoiceInformation::FetchVoices(
   char v2; // al
   _RTL_CRITICAL_SECTION *v3; // rdi
   int valid; // eax
-  int v5[4]; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v6; // [rsp+30h] [rbp-18h]
+  _RTL_CRITICAL_SECTION v5; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  _RTL_CRITICAL_SECTION *v8; // [rsp+50h] [rbp+8h] BYREF
+  _RTL_CRITICAL_SECTION *v7; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *(_BYTE *)this;
   *(_BYTE *)this = 1;
   if ( !v2 )
   {
-    *(_OWORD *)v5 = 0LL;
-    v6 = 0LL;
+    memset(&v5, 0, 24);
     v3 = (_RTL_CRITICAL_SECTION *)((char *)this + 8);
     EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 8));
-    v8 = v3;
+    v7 = v3;
     std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>::operator=(
-      (__int64)v5,
+      (__int64)&v5,
       (__int64)this + 48);
-    Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v8);
-    valid = SystemSettings::DataModel::_anonymous_namespace_::FilterValidOnecoreVoiceInfo((__int64 **)v5);
+    Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v7);
+    valid = SystemSettings::DataModel::_anonymous_namespace_::FilterValidOnecoreVoiceInfo((__int64 **)&v5);
     if ( valid < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
@@ -46,11 +44,11 @@ void __fastcall SystemSettings::DataModel::OnecoreVoiceInformation::FetchVoices(
         (const char *)(unsigned int)valid);
     }
     EnterCriticalSection(v3);
-    v8 = v3;
+    v7 = v3;
     std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>::operator=(
       (__int64)this + 48,
-      (__int64)v5);
-    Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v8);
-    std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>::_Tidy((__int64)v5);
+      (__int64)&v5);
+    Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v7);
+    std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>::_Tidy(&v5);
   }
 }

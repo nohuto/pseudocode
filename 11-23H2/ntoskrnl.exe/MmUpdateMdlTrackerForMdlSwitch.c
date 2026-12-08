@@ -87,7 +87,7 @@ void __fastcall MmUpdateMdlTrackerForMdlSwitch(ULONG_PTR BugCheckParameter3, int
     RtlAvlRemoveNode((unsigned __int64 *)v5, v6);
     v8 = *(_QWORD *)(BugCheckParameter3 + 48);
     v9 = (unsigned __int64 *)(v5 + 8);
-    v10 = (__int64 (__fastcall *)(unsigned __int64, __int64))MiLockSwitchedMdlTrackerCompare;
+    v10 = MiLockSwitchedMdlTrackerCompare;
   }
   else
   {
@@ -169,7 +169,7 @@ LABEL_43:
 LABEL_31:
   RtlAvlInsertNodeEx(v9, (unsigned __int64)v12, v7, (unsigned __int64)v6);
 LABEL_32:
-  KxReleaseQueuedSpinLock((signed __int64)&v21);
+  KxReleaseQueuedSpinLock(&v21);
   OldIrql = v21.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

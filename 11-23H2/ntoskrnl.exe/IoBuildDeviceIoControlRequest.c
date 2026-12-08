@@ -46,7 +46,7 @@ PIRP __stdcall IoBuildDeviceIoControlRequest(
 
   return IopBuildDeviceIoControlRequest(
            IoControlCode,
-           (__int64)DeviceObject,
+           DeviceObject,
            (struct _NAMED_PIPE_CREATE_PARAMETERS *)InputBuffer,
            InputBufferLength,
            (__int64)OutputBuffer,

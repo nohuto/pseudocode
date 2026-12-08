@@ -59,14 +59,9 @@ __int64 __fastcall CApplicationManager::RestoreApplicationVisibilityOverride(
       v4 = -2147418113;
     }
   }
-  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(
-      *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-      0xDu,
-      &WPP_3678da6f3fbf3cadb1af9386d6969efa_Traceguids,
-      v4);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, &WPP_3678da6f3fbf3cadb1af9386d6969efa_Traceguids, v4);
   }
   ReleaseSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v7);

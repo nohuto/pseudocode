@@ -19,7 +19,7 @@ _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_MakePhysicalDe
   volatile signed __int32 *v4; // rcx
   LPVOID v5; // rax
   wil::details::in1diag3 *v6; // rcx
-  __int64 PhysicalDeviceAccessKeyVolatileTip; // rax
+  volatile signed __int32 *PhysicalDeviceAccessKeyVolatileTip; // rax
   volatile signed __int32 *v8; // rcx
   volatile signed __int32 *v10; // [rsp+30h] [rbp+8h] BYREF
 
@@ -35,16 +35,16 @@ _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_MakePhysicalDe
     {
       wil::details::in1diag3::FailFastImmediate_Unexpected(v6);
     }
-    PhysicalDeviceAccessKeyVolatileTip = tip2::details::merged_data<_tip_MakePhysicalDeviceAccessKeyVolatileTipTest,_tip_MakePhysicalDeviceAccessKeyVolatileTipTest>::merged_data<_tip_MakePhysicalDeviceAccessKeyVolatileTipTest,_tip_MakePhysicalDeviceAccessKeyVolatileTipTest>((__int64)v5);
+    PhysicalDeviceAccessKeyVolatileTip = (volatile signed __int32 *)tip2::details::merged_data<_tip_MakePhysicalDeviceAccessKeyVolatileTipTest,_tip_MakePhysicalDeviceAccessKeyVolatileTipTest>::merged_data<_tip_MakePhysicalDeviceAccessKeyVolatileTipTest,_tip_MakePhysicalDeviceAccessKeyVolatileTipTest>((__int64)v5);
     v8 = *a1;
     v10 = 0LL;
-    *a1 = (volatile signed __int32 *)PhysicalDeviceAccessKeyVolatileTip;
+    *a1 = PhysicalDeviceAccessKeyVolatileTip;
     if ( v8 )
     {
       tip2::details::merged_data<_tip_MakePhysicalDeviceAccessKeyVolatileTipTest,_tip_MakePhysicalDeviceAccessKeyVolatileTipTest>::Release(v8);
     }
     wil::com_ptr_t<tip2::details::merged_data<_tip_MakePhysicalDeviceAccessKeyVolatileTipTest,_tip_MakePhysicalDeviceAccessKeyVolatileTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_MakePhysicalDeviceAccessKeyVolatileTipTest,_tip_MakePhysicalDeviceAccessKeyVolatileTipTest>,wil::err_returncode_policy>(&v10);
   }
-  tip2::details::shared_data<1,0,0>::start((__int64)(*a1 + 2), a2);
+  tip2::details::shared_data<1,0,0>::start((__int64)(*a1 + 2), (GUID *)a2);
   return a2;
 }

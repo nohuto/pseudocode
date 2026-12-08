@@ -115,6 +115,6 @@ void __fastcall SeAuditHandleCreation(__int64 a1, void *a2, __int16 *a3)
     *(_DWORD *)(a1 + 20),
     1u,
     CurrentThreadProcessId,
-    a1);
+    (PACCESS_STATE)a1);
   *(_BYTE *)(a1 + 10) = v9;
 }

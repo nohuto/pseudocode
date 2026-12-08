@@ -16,7 +16,7 @@
  *     KiRequestSoftwareInterrupt
  */
 
-void __fastcall KiUpdateThreadHgsFeedback(struct _KPRCB *a1, __int64 a2, __int64 a3, char a4)
+void __fastcall KiUpdateThreadHgsFeedback(struct _KPRCB *a1, PKTHREAD a2, __int64 a3, char a4)
 {
   unsigned __int64 v7; // r9
   unsigned __int64 v8; // rcx
@@ -25,7 +25,7 @@ void __fastcall KiUpdateThreadHgsFeedback(struct _KPRCB *a1, __int64 a2, __int64
   unsigned __int8 v11; // si
   unsigned __int64 v12; // rdi
   __int64 v13; // rax
-  __int64 v14; // rax
+  __int64 HardwareFeedbackClass; // rax
   unsigned int v15; // eax
   char v16; // dl
   __int16 v17; // r8
@@ -34,15 +34,15 @@ void __fastcall KiUpdateThreadHgsFeedback(struct _KPRCB *a1, __int64 a2, __int64
   unsigned int v20; // eax
   unsigned int v21; // eax
 
-  if ( KiHgsPlusEnabled && (!a2 || *(_UNKNOWN **)(a2 + 544) != &KiInitialProcess) )
+  if ( KiHgsPlusEnabled && (!a2 || a2->Process != (_KPROCESS *)&KiInitialProcess) )
   {
-    v7 = a3 + *(_QWORD *)(a2 + 1080);
-    *(_QWORD *)(a2 + 1080) = v7;
-    v8 = __rdtsc() - *(_QWORD *)(a2 + 1072);
+    v7 = a3 + a2->HgsFeedbackCycles;
+    a2->HgsFeedbackCycles = v7;
+    v8 = __rdtsc() - a2->HgsFeedbackStartTime;
     if ( v8 > qword_140FC63E8 || a4 )
     {
-      *(_QWORD *)(a2 + 1080) = 0LL;
-      *(_QWORD *)(a2 + 1072) = __rdtsc();
+      a2->HgsFeedbackCycles = 0LL;
+      a2->HgsFeedbackStartTime = __rdtsc();
       if ( v8 > qword_140FC63E8 && v7 > qword_140FC63F8 )
       {
         CpuVendor = a1->CpuVendor;
@@ -62,50 +62,50 @@ void __fastcall KiUpdateThreadHgsFeedback(struct _KPRCB *a1, __int64 a2, __int64
 LABEL_12:
             if ( SBYTE4(xmmword_140FC7B50) < 0 )
             {
-              EtwTraceThreadFeedbackRead(a2, (__int64)KeGetCurrentPrcb(), v10);
+              EtwTraceThreadFeedbackRead((__int64)a2, KeGetCurrentPrcb(), v10);
             }
             if ( (_BYTE)v12 && v11 < (unsigned int)KiHgsPlusConfiguration )
             {
-              v14 = *(unsigned __int8 *)(a2 + 517);
-              *(_DWORD *)(a2 + 1088) = 0;
-              if ( (_BYTE)v14 == v11 )
+              HardwareFeedbackClass = a2->HardwareFeedbackClass;
+              a2->HgsInvalidFeedbackCount = 0;
+              if ( (_BYTE)HardwareFeedbackClass == v11 )
               {
-                *(_QWORD *)(a2 + 1092) = 0LL;
+                *(_QWORD *)&a2->HgsLowerPerfClassFeedbackCount = 0LL;
                 return;
               }
-              v18 = *((_WORD *)&KiHgsPlusConfiguration + v14 + 38);
+              v18 = *((_WORD *)&KiHgsPlusConfiguration + HardwareFeedbackClass + 38);
               v19 = *((_WORD *)&KiHgsPlusConfiguration + v11 + 38);
               if ( v19 >= v18 )
               {
-                *(_DWORD *)(a2 + 1092) = 0;
+                a2->HgsLowerPerfClassFeedbackCount = 0;
                 if ( v19 <= v18 )
                 {
                   v17 = 2;
                 }
                 else
                 {
-                  v21 = *(_DWORD *)(a2 + 1096) + 1;
-                  *(_DWORD *)(a2 + 1096) = v21;
-                  if ( v21 < dword_140FC6410 )
+                  v21 = a2->HgsHigherPerfClassFeedbackCount + 1;
+                  a2->HgsHigherPerfClassFeedbackCount = v21;
+                  if ( v21 < HIDWORD(qword_140FC640C) )
                   {
                     return;
                   }
                   v17 = 4;
                 }
-                *(_DWORD *)(a2 + 1096) = 0;
+                a2->HgsHigherPerfClassFeedbackCount = 0;
               }
               else
               {
-                v20 = *(_DWORD *)(a2 + 1092) + 1;
-                *(_QWORD *)(a2 + 1092) = v20;
-                if ( v20 < dword_140FC640C )
+                v20 = a2->HgsLowerPerfClassFeedbackCount + 1;
+                *(_QWORD *)&a2->HgsLowerPerfClassFeedbackCount = v20;
+                if ( v20 < (unsigned int)qword_140FC640C )
                 {
                   return;
                 }
-                *(_DWORD *)(a2 + 1092) = 0;
+                a2->HgsLowerPerfClassFeedbackCount = 0;
                 v17 = 8;
               }
-              *(_BYTE *)(a2 + 517) = v11;
+              a2->HardwareFeedbackClass = v11;
               if ( (WORD2(xmmword_140FC7B50) & 0x100) == 0 )
               {
                 goto LABEL_28;
@@ -114,31 +114,31 @@ LABEL_12:
             }
             else
             {
-              v15 = *(_DWORD *)(a2 + 1088) + 1;
-              *(_DWORD *)(a2 + 1088) = v15;
+              v15 = a2->HgsInvalidFeedbackCount + 1;
+              a2->HgsInvalidFeedbackCount = v15;
               if ( v15 < dword_140FC6400 )
               {
                 return;
               }
               if ( dword_140FC6408 )
               {
-                *(_BYTE *)(a2 + 517) = dword_140FC6404;
+                a2->HardwareFeedbackClass = dword_140FC6404;
                 v16 = dword_140FC6404;
               }
               else
               {
                 v16 = byte_140FC644C;
-                *(_BYTE *)(a2 + 517) = byte_140FC644C;
+                a2->HardwareFeedbackClass = byte_140FC644C;
               }
-              *(_QWORD *)(a2 + 1092) = 0LL;
-              *(_DWORD *)(a2 + 1088) = 0;
+              *(_QWORD *)&a2->HgsLowerPerfClassFeedbackCount = 0LL;
+              a2->HgsInvalidFeedbackCount = 0;
               if ( (WORD2(xmmword_140FC7B50) & 0x100) == 0 )
               {
                 goto LABEL_28;
               }
               v17 = 16;
             }
-            EtwTraceWorkloadClassUpdate(a2, v16, v17);
+            EtwTraceWorkloadClassUpdate((__int64)a2, v16, v17);
 LABEL_28:
             if ( !a4 )
             {

@@ -34,14 +34,14 @@ __int64 __fastcall CExecuteOpenSearchDescription::_ShowInstallDialog(
   HICON phico; // [rsp+40h] [rbp-C0h] BYREF
   TASKDIALOGCONFIG pTaskConfig; // [rsp+50h] [rbp-B0h] BYREF
   int pnButton; // [rsp+F0h] [rbp-10h] BYREF
-  __int64 v17; // [rsp+F8h] [rbp-8h] BYREF
+  struct IPropertyStore *v17; // [rsp+F8h] [rbp-8h] BYREF
   WCHAR *v18; // [rsp+100h] [rbp+0h]
   ULONG_PTR ulCookie; // [rsp+108h] [rbp+8h] BYREF
   int v20; // [rsp+110h] [rbp+10h] BYREF
   __int64 v21; // [rsp+114h] [rbp+14h]
 
   v17 = 0LL;
-  String = (*(__int64 (__fastcall **)(struct ILocationDescription *, GUID *, __int64 *))(*(_QWORD *)a3 + 176LL))(
+  String = (*(__int64 (__fastcall **)(struct ILocationDescription *, GUID *, struct IPropertyStore **))(*(_QWORD *)a3 + 176LL))(
              a3,
              &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
              &v17);
@@ -116,6 +116,6 @@ __int64 __fastcall CExecuteOpenSearchDescription::_ShowInstallDialog(
     pv = 0LL;
     CoTaskMemFree(v10);
   }
-  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v17);
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&v17);
   return (unsigned int)String;
 }

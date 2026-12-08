@@ -17,7 +17,7 @@
 void __fastcall ExUnregisterExtension(_EX_RUNDOWN_REF *a1)
 {
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int64 *p_Count; // rsi
+  _EX_RUNDOWN_REF *v2; // rsi
   __int64 *v4; // rax
   __int64 *v5; // rbp
   int v6; // eax
@@ -25,13 +25,13 @@ void __fastcall ExUnregisterExtension(_EX_RUNDOWN_REF *a1)
   int v8; // eax
 
   CurrentThread = KeGetCurrentThread();
-  p_Count = &a1[4].Count;
+  v2 = a1 + 4;
   --CurrentThread->KernelApcDisable;
   v4 = KeAbPreAcquire((__int64)&a1[4], 0LL);
   v5 = v4;
-  if ( _interlockedbittestandset64((volatile signed __int32 *)p_Count, 0LL) )
+  if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(p_Count, (char *)v4, (__int64)p_Count);
+    ExfAcquirePushLockExclusiveEx(&v2->Count, (char *)v4, (__int64)v2);
   }
   if ( v5 )
   {
@@ -51,11 +51,11 @@ void __fastcall ExUnregisterExtension(_EX_RUNDOWN_REF *a1)
     v8 = guard_dispatch_icall_no_overrides(3LL);
     ExpVerifyCallbackResult(3, v8);
   }
-  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)p_Count, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)p_Count);
+    ExfTryToWakePushLock((volatile signed __int64 *)v2);
   }
-  KeAbPostRelease((ULONG_PTR)p_Count);
+  KeAbPostRelease((ULONG_PTR)v2);
   KeLeaveCriticalRegion();
   ExpDereferenceHost((volatile signed __int64 *)a1);
 }

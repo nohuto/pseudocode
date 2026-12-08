@@ -19,7 +19,7 @@
  */
 
 __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-        _QWORD *a1,
+        HSTRING_HEADER *a1,
         char *a2,
         unsigned __int64 a3)
 {
@@ -35,8 +35,8 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
            (unsigned __int64)v7[1] + a3);
     if ( v3 >= 0 )
     {
-      StringCchCopyNW((char *)(*a1 + 2LL * a1[1]), a3 + 1, a2, a3);
-      a1[1] += a3;
+      StringCchCopyNW((char *)a1->Reserved.Reserved1 + 2 * *(_QWORD *)&a1->Reserved.Reserved2[8], a3 + 1, a2, a3);
+      *(_QWORD *)&a1->Reserved.Reserved2[8] += a3;
     }
   }
   return (unsigned int)v3;

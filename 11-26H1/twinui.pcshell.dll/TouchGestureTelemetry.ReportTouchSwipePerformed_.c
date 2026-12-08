@@ -90,7 +90,7 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
       &v35);
     CurrentPoint = winrt::Windows::UI::Input::PointerPoint::GetCurrentPoint(&v35, a2);
     v15 = (float *)winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::Position(
-                     CurrentPoint,
+                     (struct IUnknown *)CurrentPoint,
                      v33);
     TouchGestureHelper::GetCurrentImmersiveMonitor(v26, v32, v15);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v35);

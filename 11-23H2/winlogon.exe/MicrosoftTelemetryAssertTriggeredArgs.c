@@ -21,7 +21,7 @@ int __fastcall MicrosoftTelemetryAssertTriggeredArgs(__int64 a1, int a2, int a3)
   FARPROC ProcAddress; // rax
   HMODULE phModule; // [rsp+20h] [rbp-40h] BYREF
   int v9; // [rsp+28h] [rbp-38h] BYREF
-  HINSTANCE__ *v10; // [rsp+30h] [rbp-30h]
+  IMAGE_DOS_HEADER *v10; // [rsp+30h] [rbp-30h]
   void *v11; // [rsp+38h] [rbp-28h]
   char v12; // [rsp+40h] [rbp-20h]
   __int64 v13; // [rsp+48h] [rbp-18h]

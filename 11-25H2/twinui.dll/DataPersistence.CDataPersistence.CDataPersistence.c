@@ -8,6 +8,7 @@
 
 RTL_SRWLOCK *__fastcall DataPersistence::CDataPersistence::CDataPersistence(RTL_SRWLOCK *this)
 {
+  __int64 v2; // rcx
   RTL_SRWLOCK *result; // rax
 
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,IApplicationDataPersistence,IApplicationPositionPersistence,IApplicationWindowSizingPersistence>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,IApplicationDataPersistence,IApplicationPositionPersistence,IApplicationWindowSizingPersistence>((__int64)this);
@@ -18,7 +19,7 @@ RTL_SRWLOCK *__fastcall DataPersistence::CDataPersistence::CDataPersistence(RTL_
   this[17].Ptr = &DataPersistence::CDataPersistence::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IApplicationDataPersistence,IApplicationPositionPersistence,IApplicationWindowSizingPersistence>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CImmersiveShellComponentWithGITSite>,IApplicationDataPersistence,IApplicationPositionPersistence,IApplicationWindowSizingPersistence>>'};
   this[18].Ptr = &DataPersistence::CDataPersistence::`vftable'{for `IApplicationPositionPersistence'};
   this[19].Ptr = &DataPersistence::CDataPersistence::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IApplicationWindowSizingPersistence>'};
-  LODWORD(this[21].Ptr) = SHTaskPoolGetUniqueContext();
+  LODWORD(this[21].Ptr) = SHTaskPoolGetUniqueContext(v2);
   this[22].Ptr = 0LL;
   this[23].Ptr = 0LL;
   this[24].Ptr = 0LL;

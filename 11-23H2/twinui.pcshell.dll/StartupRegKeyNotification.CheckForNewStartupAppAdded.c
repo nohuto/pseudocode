@@ -59,7 +59,7 @@ void __fastcall StartupRegKeyNotification::CheckForNewStartupAppAdded(HKEY *this
   __int128 v39; // [rsp+1C0h] [rbp+B8h]
   int v40; // [rsp+1D0h] [rbp+C8h]
   __int64 v41; // [rsp+1D8h] [rbp+D0h] BYREF
-  _QWORD v42[5]; // [rsp+1E0h] [rbp+D8h] BYREF
+  LPWSTR v42[5]; // [rsp+1E0h] [rbp+D8h] BYREF
   LPWSTR lpValueName[2]; // [rsp+208h] [rbp+100h] BYREF
   __int64 v44; // [rsp+218h] [rbp+110h]
   unsigned __int64 v45; // [rsp+220h] [rbp+118h]

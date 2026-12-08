@@ -23,8 +23,8 @@ void __fastcall EtwTimLogUserCetSetContextIpValidationFailure(int a1, __int64 a2
   unsigned __int16 v10; // ax
   int v11; // eax
   const wchar_t *v12; // rcx
-  int v13; // r13d
-  PVOID v14; // r14
+  int Length; // r13d
+  wchar_t *Buffer; // r14
   __int16 v15; // ax
   int v16; // ecx
   unsigned __int16 *Pool2; // rax
@@ -50,7 +50,7 @@ void __fastcall EtwTimLogUserCetSetContextIpValidationFailure(int a1, __int64 a2
   unsigned __int64 v37; // [rsp+50h] [rbp-B0h] BYREF
   unsigned __int64 v38; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v39; // [rsp+60h] [rbp-A0h] BYREF
-  PVOID P[2]; // [rsp+68h] [rbp-98h] BYREF
+  UNICODE_STRING P; // [rsp+68h] [rbp-98h] BYREF
   struct _EVENT_DATA_DESCRIPTOR v41; // [rsp+80h] [rbp-80h] BYREF
   int *v42; // [rsp+A0h] [rbp-60h]
   __int64 v43; // [rsp+A8h] [rbp-58h]
@@ -60,7 +60,7 @@ void __fastcall EtwTimLogUserCetSetContextIpValidationFailure(int a1, __int64 a2
   _DWORD v47[2]; // [rsp+C8h] [rbp-38h] BYREF
   _DWORD *v48; // [rsp+D0h] [rbp-30h]
   __int64 v49; // [rsp+D8h] [rbp-28h]
-  PVOID v50; // [rsp+E0h] [rbp-20h]
+  wchar_t *v50; // [rsp+E0h] [rbp-20h]
   _DWORD v51[2]; // [rsp+E8h] [rbp-18h] BYREF
   unsigned __int64 *v52; // [rsp+F0h] [rbp-10h]
   __int64 v53; // [rsp+F8h] [rbp-8h]
@@ -93,7 +93,7 @@ void __fastcall EtwTimLogUserCetSetContextIpValidationFailure(int a1, __int64 a2
   v37 = 0LL;
   v7 = L"(null)";
   v8 = *(__int64 **)(a2 + 848);
-  *(_OWORD *)P = 0LL;
+  P = 0LL;
   if ( v8 )
   {
     v6 = v8;
@@ -118,16 +118,16 @@ void __fastcall EtwTimLogUserCetSetContextIpValidationFailure(int a1, __int64 a2
   v65 = v12;
   v67 = 0;
   v66 = v11;
-  EtwpQueryProcessCommandLine(a2, (__int64)P);
-  v13 = LOWORD(P[0]);
-  v14 = P[1];
+  EtwpQueryProcessCommandLine(a2, &P);
+  Length = P.Length;
+  Buffer = P.Buffer;
   v69 = 2LL;
   v68 = &v33;
-  if ( LOWORD(P[0]) )
+  if ( P.Length )
   {
-    v70 = (const wchar_t *)P[1];
-    v15 = LOWORD(P[0]) >> 1;
-    v16 = LOWORD(P[0]);
+    v70 = P.Buffer;
+    v15 = P.Length >> 1;
+    v16 = P.Length;
   }
   else
   {
@@ -216,8 +216,8 @@ LABEL_14:
     v45 = 2LL;
     v47[1] = 0;
     v49 = 2LL;
-    v50 = v14;
-    v51[0] = v13;
+    v50 = Buffer;
+    v51[0] = Length;
     v51[1] = 0;
     v53 = 8LL;
     v55 = 2LL;
@@ -234,9 +234,9 @@ LABEL_14:
       0xDu,
       &v41);
   }
-  if ( v14 )
+  if ( Buffer )
   {
-    ExFreePoolWithTag(v14, 0);
+    ExFreePoolWithTag(Buffer, 0);
   }
   if ( v18 )
   {

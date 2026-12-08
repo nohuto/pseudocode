@@ -12,9 +12,9 @@ void __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::~CProjecte
   PVOID v2; // rax
   PVOID RestartKey; // [rsp+30h] [rbp+8h] BYREF
 
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 13);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 12);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 11);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 13);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 12);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 11);
   while ( 1 )
   {
     RestartKey = 0LL;

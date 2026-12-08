@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
   unsigned int v2; // edi
   void *v5; // rax
   Windows::Internal::Shell::TaskFlow::DataEngine::UserPresenceListener *v6; // rax
-  __int64 v7; // rdx
+  IUnknown *v7; // rdx
   __int64 v8; // rbx
   volatile int *v9; // rdx
   signed __int64 v10; // rax
@@ -32,7 +32,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
   if ( v5 )
   {
     v6 = Windows::Internal::Shell::TaskFlow::DataEngine::UserPresenceListener::UserPresenceListener((Windows::Internal::Shell::TaskFlow::DataEngine::UserPresenceListener *)v5);
-    v7 = *a2;
+    v7 = (IUnknown *)*a2;
     v8 = (__int64)v6;
     v13 = 0LL;
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(

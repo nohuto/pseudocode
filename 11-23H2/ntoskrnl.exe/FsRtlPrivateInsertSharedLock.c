@@ -83,7 +83,7 @@ char __fastcall FsRtlPrivateInsertSharedLock(__int64 a1, _QWORD *a2)
         }
         if ( !*(_BYTE *)(v11 + 8) && LOBYTE(v15->LeftChild) )
         {
-          FsRtlSplitLocks((__int64)&v16[-1], 0LL, 0LL, 0LL);
+          FsRtlSplitLocks(v16 - 1, 0LL, 0LL, 0LL);
         }
         **(_QWORD **)(v11 + 48) = v15->Parent;
         *(_QWORD *)(v11 + 48) = v15[2].Parent;
@@ -101,7 +101,7 @@ char __fastcall FsRtlPrivateInsertSharedLock(__int64 a1, _QWORD *a2)
     }
     if ( *(_BYTE *)(v11 + 8) )
     {
-      FsRtlSplitLocks(v11, 0LL, 0LL, 0LL);
+      FsRtlSplitLocks((RTL_SPLAY_LINKS *)v11, 0LL, 0LL, 0LL);
     }
   }
   else

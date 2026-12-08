@@ -22,7 +22,7 @@ __int64 __fastcall SeComputeCreatorDeniedRights(
   __int16 v9; // r15
   __int16 v10; // r14
   __int64 v11; // rax
-  __int64 v12; // rdx
+  ACL *v12; // rdx
   __int64 v13; // rax
   ACL *v14; // rcx
   _DWORD *ClientToken; // rcx
@@ -60,11 +60,11 @@ __int64 __fastcall SeComputeCreatorDeniedRights(
     if ( v10 )
     {
       v11 = *(unsigned int *)(v8 + 16);
-      v12 = (_DWORD)v11 ? v11 + v8 : 0LL;
+      v12 = (_DWORD)v11 ? (ACL *)(v11 + v8) : 0LL;
     }
     else
     {
-      v12 = *(_QWORD *)(v8 + 32);
+      v12 = *(ACL **)(v8 + 32);
     }
   }
   else

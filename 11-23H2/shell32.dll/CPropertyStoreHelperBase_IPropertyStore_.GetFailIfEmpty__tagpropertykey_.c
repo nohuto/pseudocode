@@ -28,12 +28,12 @@
 __int64 __fastcall CPropertyStoreHelperBase<IPropertyStore>::GetFailIfEmpty<_tagpropertykey>(
         _QWORD *a1,
         __int64 a2,
-        _WORD *a3)
+        PROPVARIANT *a3)
 {
   __int64 result; // rax
 
-  result = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 40LL))(*a1);
-  if ( (int)result >= 0 && !*a3 )
+  result = (*(__int64 (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*a1 + 40LL))(*a1, a2);
+  if ( (int)result >= 0 && !a3->vt )
   {
     return 2147943568LL;
   }

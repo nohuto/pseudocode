@@ -16,7 +16,7 @@ __int64 __fastcall GetWindowIcon(__int64 a1, int a2)
   struct tagCURSOR *v6; // rax
   __int64 v7; // rdx
   __int64 v8; // rcx
-  struct tagCURSOR *v10; // rax
+  __int64 *v10; // rax
 
   v2 = *(_QWORD *)(a1 + 40);
   v4 = 112LL;
@@ -33,9 +33,9 @@ __int64 __fastcall GetWindowIcon(__int64 a1, int a2)
   if ( (v6
      || (v6 = *(struct tagCURSOR **)(v4 + *(_QWORD *)(a1 + 136))) != 0LL
      || (v6 = *(struct tagCURSOR **)(W32GetUserSessionState(v8, v7) + 36296)) != 0LL)
-    && (v10 = _DuplicateCursor(v6)) != 0LL )
+    && (v10 = (__int64 *)_DuplicateCursor(v6)) != 0LL )
   {
-    return *(_QWORD *)v10;
+    return *v10;
   }
   else
   {

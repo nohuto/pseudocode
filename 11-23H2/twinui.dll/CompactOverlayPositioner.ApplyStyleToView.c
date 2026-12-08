@@ -41,9 +41,9 @@ __int64 __fastcall CompactOverlayPositioner::ApplyStyleToView(
   LONG v19; // r9d
   LONG v20; // r8d
   LONG cx; // eax
-  int v22; // r11d
+  LONG v22; // r11d
   LONG v23; // eax
-  int v24; // eax
+  LONG v24; // eax
   LONG v25; // r9d
   int v26; // eax
   __int64 v27; // rdx

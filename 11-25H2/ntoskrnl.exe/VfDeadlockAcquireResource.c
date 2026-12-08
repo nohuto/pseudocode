@@ -81,7 +81,7 @@ void __fastcall VfDeadlockAcquireResource(LONG *a1, int a2, unsigned __int64 a3,
   int v47; // [rsp+6Ch] [rbp-55h]
   PVOID v48; // [rsp+70h] [rbp-51h]
   PVOID v49; // [rsp+78h] [rbp-49h] BYREF
-  unsigned __int64 v50; // [rsp+80h] [rbp-41h]
+  void *v50; // [rsp+80h] [rbp-41h]
   PVOID BackTrace[2]; // [rsp+90h] [rbp-31h] BYREF
   __int128 v52; // [rsp+A0h] [rbp-21h]
   __int128 v53; // [rsp+B0h] [rbp-11h]
@@ -89,7 +89,7 @@ void __fastcall VfDeadlockAcquireResource(LONG *a1, int a2, unsigned __int64 a3,
 
   v6 = a2;
   v47 = a2;
-  v50 = (unsigned __int64)a5;
+  v50 = a5;
   memset_0(BackTrace, 0, 0x40uLL);
   v44 = 0;
   v8 = 0LL;
@@ -134,7 +134,7 @@ LABEL_13:
     v14 = v41;
     goto LABEL_76;
   }
-  v9 = ViDeadlockSearchThread(a3);
+  v9 = ViDeadlockSearchThread((struct _KTHREAD *)a3);
   if ( v9 )
   {
     v13 = 1;
@@ -229,7 +229,7 @@ LABEL_36:
         {
           if ( !v21 )
           {
-            v25 = ViDeadlockAnalyze((ULONG_PTR)a1, v18, v13, 0, v50);
+            v25 = ViDeadlockAnalyze((ULONG_PTR)a1, v18, v13, 0, (unsigned __int64)v50);
             v13 = 1;
             if ( v25 )
             {

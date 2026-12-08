@@ -9,7 +9,7 @@
 
 void __fastcall DXGDEVICE::AddDeviceSyncObjectToList(DXGDEVICE *this, struct DXGDEVICESYNCOBJECT *a2)
 {
-  _QWORD *v4; // rax
+  struct DXGDEVICESYNCOBJECT **v4; // rax
   __int64 v5; // rcx
 
   if ( !*((_BYTE *)this + 72) && !ExIsResourceAcquiredExclusiveLite(*((PERESOURCE *)this + 17)) )
@@ -33,7 +33,7 @@ void __fastcall DXGDEVICE::AddDeviceSyncObjectToList(DXGDEVICE *this, struct DXG
       0LL,
       0LL);
   }
-  v4 = (_QWORD *)((char *)this + 544);
+  v4 = (struct DXGDEVICESYNCOBJECT **)((char *)this + 544);
   v5 = *((_QWORD *)this + 68);
   if ( *(DXGDEVICE **)(v5 + 8) != (DXGDEVICE *)((char *)this + 544) )
   {

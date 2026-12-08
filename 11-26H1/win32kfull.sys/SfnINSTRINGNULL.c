@@ -26,21 +26,14 @@
  *     SetLastNtError
  */
 
-ULONG_PTR __fastcall SfnINSTRINGNULL(
-        __int64 *a1,
-        int a2,
-        ULONG_PTR a3,
-        const void **a4,
-        __int64 a5,
-        __int64 a6,
-        char a7)
+ULONG_PTR SfnINSTRINGNULL(__int64 *a1, int a2, ULONG_PTR a3, const void **a4, __int64 a5, __int64 a6, char a7, ...)
 {
   unsigned __int8 *v9; // rdi
   struct tagTHREADINFO *v10; // rax
   struct tagTHREADINFO *v11; // r13
   unsigned int v12; // r12d
   unsigned __int64 v13; // r14
-  ULONG_PTR v14; // r14
+  __int64 v14; // r14
   const void *v15; // rax
   __int64 v16; // rax
   __int64 v17; // rcx
@@ -55,7 +48,7 @@ ULONG_PTR __fastcall SfnINSTRINGNULL(
   size_t v27; // r8
   int v28; // eax
   struct tagTHREADINFO *v29; // rax
-  ULONG_PTR Destination; // [rsp+30h] [rbp-338h] BYREF
+  __int64 Destination; // [rsp+30h] [rbp-338h] BYREF
   int v31; // [rsp+38h] [rbp-330h] BYREF
   ULONG_PTR RegionSize; // [rsp+40h] [rbp-328h] BYREF
   int *v33; // [rsp+48h] [rbp-320h]

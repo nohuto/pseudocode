@@ -27,7 +27,7 @@ __int64 __fastcall NtGdiDrawStreamInternal(
         char *a8,
         struct _DRAWSTREAMINFO *a9)
 {
-  XDCOBJ *v9; // r13
+  struct XDCOBJ *v9; // r13
   unsigned int v10; // ebx
   struct EXFORMOBJ *v11; // r12
   LONG left; // esi
@@ -86,11 +86,11 @@ __int64 __fastcall NtGdiDrawStreamInternal(
   XDCOBJ *v66; // [rsp+50h] [rbp-91h] BYREF
   struct EXFORMOBJ *v67; // [rsp+58h] [rbp-89h] BYREF
   __int64 v68; // [rsp+60h] [rbp-81h] BYREF
-  __int64 v69; // [rsp+68h] [rbp-79h] BYREF
+  struct _POINTL v69; // [rsp+68h] [rbp-79h] BYREF
   signed int v70; // [rsp+74h] [rbp-6Dh]
   _DWORD *v71; // [rsp+78h] [rbp-69h]
   char *v72; // [rsp+80h] [rbp-61h]
-  _QWORD *v73; // [rsp+88h] [rbp-59h]
+  struct _DRAWSTREAMINFO *v73; // [rsp+88h] [rbp-59h]
   struct _XLATEOBJ *v74; // [rsp+90h] [rbp-51h]
   __int64 v75; // [rsp+98h] [rbp-49h]
   struct SURFACE *v76; // [rsp+A0h] [rbp-41h]
@@ -184,8 +184,8 @@ __int64 __fastcall NtGdiDrawStreamInternal(
         v21 = *(_DWORD **)v9;
         v22 = *(_DWORD *)(*(_QWORD *)v9 + 40LL) & 1;
         v75 = *(_QWORD *)(*(_QWORD *)v9 + 496LL);
-        LODWORD(v69) = v21[2 * v22 + 254] + v69;
-        HIDWORD(v69) += v21[2 * v22 + 255];
+        v69.x += v21[2 * v22 + 254];
+        v69.y += v21[2 * v22 + 255];
         v23 = v21[10] & 1;
         LODWORD(v68) = v21[2 * v23 + 254];
         if ( (unsigned __int64)(v78.m128i_i32[0] + (__int64)(int)v68 + 0x80000000LL) <= 0xFFFFFFFF
@@ -382,7 +382,7 @@ __int64 __fastcall NtGdiDrawStreamInternal(
                                 (CLIPOBJ *)v43,
                                 (__int64)v74,
                                 (int)&v78,
-                                (int *)&v69,
+                                &v69,
                                 v70,
                                 (__int64)v72,
                                 v73);

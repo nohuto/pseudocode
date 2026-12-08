@@ -45,7 +45,7 @@ void __fastcall CAppThumbnailWindow::StartSwitchGestureOperationAsync__ResumeCor
   __int64 v8; // rbx
   __int64 v9; // r13
   _QWORD *v10; // rax
-  __int64 *InputAnimationObject; // rax
+  struct IUnknown *InputAnimationObject; // rax
   void (__fastcall ***v12)(_QWORD, void *, char *); // rcx
   __int64 v13; // rax
   __int64 v14; // r14
@@ -88,7 +88,7 @@ void __fastcall CAppThumbnailWindow::StartSwitchGestureOperationAsync__ResumeCor
         {
           MicrosoftTelemetryAssertTriggeredNoArgs();
         }
-        std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>((_QWORD *)a1 + 2, v3);
+        std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>((IID *)a1 + 1, v3);
         started = winrt::impl::consume_Windows_UI_Internal_Input_IInputGestureOperation<winrt::Windows::UI::Internal::Input::IInputGestureOperation>::TryStartAnimationAsync(
                     (__int64 **)a1 + 58,
                     (_QWORD *)a1 + 4,
@@ -124,10 +124,10 @@ LABEL_15:
             v10 = winrt::impl::consume_Windows_UI_Internal_Input_IInputGestureOperation<winrt::Windows::UI::Internal::Input::IInputGestureOperation>::AnimationData(
                     (__int64 *)(v9 + 448),
                     (_QWORD *)a1 + 11);
-            InputAnimationObject = (__int64 *)winrt::Windows::UI::Internal::Input::InputAnimationTarget::GetInputAnimationObject(
-                                                (const struct winrt::Windows::UI::Composition::Compositor *)(a1 + 104),
-                                                (const struct winrt::Windows::UI::Internal::Input::GestureAnimationData *)(v8 + 384),
-                                                (__int64)v10);
+            InputAnimationObject = (struct IUnknown *)winrt::Windows::UI::Internal::Input::InputAnimationTarget::GetInputAnimationObject(
+                                                        (const struct winrt::Windows::UI::Composition::Compositor *)(a1 + 104),
+                                                        (const struct winrt::Windows::UI::Internal::Input::GestureAnimationData *)(v8 + 384),
+                                                        (__int64)v10);
             winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v8 + 464), InputAnimationObject);
             winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 104));
             *(_BYTE *)(v8 + 171) = *((_DWORD *)a1 + 120) == 4;

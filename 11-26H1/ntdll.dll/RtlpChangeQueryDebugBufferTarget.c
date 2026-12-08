@@ -11,17 +11,17 @@
  *     ZwMapViewOfSection
  */
 
-NTSTATUS __fastcall RtlpChangeQueryDebugBufferTarget(__int64 a1, void *a2, int a3, HANDLE *a4)
+NTSTATUS __fastcall RtlpChangeQueryDebugBufferTarget(PRTL_DEBUG_INFORMATION a1, void *a2, int a3, HANDLE *a4)
 {
-  void *v4; // rax
-  __int64 v5; // rdi
+  HANDLE TargetProcessId; // rax
+  SIZE_T v5; // rdi
   __int64 v10; // rcx
   HANDLE v11; // rdx
-  PVOID *v12; // rsi
+  PVOID *p_ViewBaseTarget; // rsi
   NTSTATUS result; // eax
   NTSTATUS v14; // eax
   NTSTATUS v15; // esi
-  NTSTATUS v16; // r14d
+  int v16; // r14d
   HANDLE v17; // rdx
   HANDLE ProcessHandle; // [rsp+50h] [rbp-59h] BYREF
   ULONG_PTR ViewSize; // [rsp+58h] [rbp-51h] BYREF
@@ -31,8 +31,8 @@ NTSTATUS __fastcall RtlpChangeQueryDebugBufferTarget(__int64 a1, void *a2, int a
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+88h] [rbp-21h] BYREF
   HANDLE Handle; // [rsp+110h] [rbp+67h] BYREF
 
-  v4 = *(void **)(a1 + 48);
-  v5 = *(_QWORD *)(a1 + 88);
+  TargetProcessId = a1->TargetProcessId;
+  v5 = a1->ViewSize;
   *(_QWORD *)&ObjectAttributes.Length = 48LL;
   ProcessHandle = 0LL;
   Handle = 0LL;
@@ -41,9 +41,9 @@ NTSTATUS __fastcall RtlpChangeQueryDebugBufferTarget(__int64 a1, void *a2, int a
   memset(&ObjectAttributes.RootDirectory, 0, 40);
   ClientId = 0LL;
   v22 = 0LL;
-  if ( v4 )
+  if ( TargetProcessId )
   {
-    ClientId.UniqueProcess = v4;
+    ClientId.UniqueProcess = TargetProcessId;
     ClientId.UniqueThread = 0LL;
     result = NtOpenProcess(&ProcessHandle, PROCESS_ALL_ACCESS, &ObjectAttributes, &ClientId);
     if ( result < 0 )
@@ -79,30 +79,30 @@ NTSTATUS __fastcall RtlpChangeQueryDebugBufferTarget(__int64 a1, void *a2, int a
     v11 = 0LL;
     Handle = 0LL;
   }
-  v12 = (PVOID *)(a1 + 16);
+  p_ViewBaseTarget = &a1->ViewBaseTarget;
   if ( v10 == -1 )
   {
-    *v12 = (PVOID)(*(_QWORD *)(a1 + 8) + *(_QWORD *)(a1 + 88));
+    *p_ViewBaseTarget = (char *)a1->ViewBaseClient + a1->ViewSize;
   }
   else
   {
-    if ( *v12 )
+    if ( *p_ViewBaseTarget )
     {
-      NtUnmapViewOfSection((HANDLE)v10, *v12);
+      NtUnmapViewOfSection((HANDLE)v10, *p_ViewBaseTarget);
       v10 = (__int64)ProcessHandle;
-      *v12 = 0LL;
+      *p_ViewBaseTarget = 0LL;
     }
     NtClose((HANDLE)v10);
     v11 = Handle;
   }
-  ViewSize = *(_QWORD *)(a1 + 88);
+  ViewSize = a1->ViewSize;
   SectionOffset.QuadPart = ViewSize;
   if ( v11 )
   {
     v16 = ZwMapViewOfSection(
-            *(HANDLE *)a1,
+            a1->SectionHandleClient,
             v11,
-            (PVOID *)(a1 + 16),
+            &a1->ViewBaseTarget,
             0LL,
             0LL,
             &SectionOffset,
@@ -110,14 +110,14 @@ NTSTATUS __fastcall RtlpChangeQueryDebugBufferTarget(__int64 a1, void *a2, int a
             ViewUnmap,
             0,
             4u);
-    if ( v16 == STATUS_CONFLICTING_ADDRESSES )
+    if ( v16 == -1073741800 )
     {
       v17 = Handle;
-      *v12 = 0LL;
+      *p_ViewBaseTarget = 0LL;
       v16 = ZwMapViewOfSection(
-              *(HANDLE *)a1,
+              a1->SectionHandleClient,
               v17,
-              (PVOID *)(a1 + 16),
+              &a1->ViewBaseTarget,
               0LL,
               0LL,
               &SectionOffset,
@@ -140,41 +140,41 @@ NTSTATUS __fastcall RtlpChangeQueryDebugBufferTarget(__int64 a1, void *a2, int a
       NtClose(Handle);
     }
   }
-  *(_QWORD *)(a1 + 48) = a2;
-  *(_QWORD *)(a1 + 24) = a1 - (_QWORD)*v12;
+  a1->TargetProcessId = a2;
+  a1->ViewBaseDelta = (char *)a1 - (_BYTE *)*p_ViewBaseTarget;
   if ( a3 == 1 )
   {
-    *(_DWORD *)(v5 + a1) = 0;
-    *(_DWORD *)(v5 + a1 + 4) = *(_DWORD *)v12;
-    *(_DWORD *)(v5 + a1 + 8) = *(_DWORD *)v12;
-    *(_DWORD *)(v5 + a1 + 12) = *(_DWORD *)(a1 + 24);
-    *(_DWORD *)(v5 + a1 + 16) = *(_DWORD *)(a1 + 32);
-    *(_DWORD *)(v5 + a1 + 20) = *(_DWORD *)(a1 + 40);
-    *(_DWORD *)(v5 + a1 + 24) = *(_DWORD *)(a1 + 48);
-    *(_DWORD *)(v5 + a1 + 28) = *(_DWORD *)(a1 + 56);
-    *(_DWORD *)(v5 + a1 + 32) = *(_DWORD *)(a1 + 64);
-    *(_DWORD *)(v5 + a1 + 36) = *(_DWORD *)(a1 + 72);
-    *(_DWORD *)(v5 + a1 + 40) = *(_DWORD *)(a1 + 80);
-    *(_DWORD *)(v5 + a1 + 44) = *(_DWORD *)(a1 + 88);
-    *(_DWORD *)(v5 + a1 + 80) = *(_DWORD *)(a1 + 160);
+    *(_DWORD *)((char *)&a1->SectionHandleClient + v5) = 0;
+    *(_DWORD *)((char *)&a1->SectionHandleClient + v5 + 4) = *(_DWORD *)p_ViewBaseTarget;
+    *(_DWORD *)((char *)&a1->ViewBaseClient + v5) = *(_DWORD *)p_ViewBaseTarget;
+    *(_DWORD *)((char *)&a1->ViewBaseClient + v5 + 4) = a1->ViewBaseDelta;
+    *(_DWORD *)((char *)&a1->ViewBaseTarget + v5) = a1->EventPairClient;
+    *(_DWORD *)((char *)&a1->ViewBaseTarget + v5 + 4) = a1->EventPairTarget;
+    *(_DWORD *)((char *)&a1->ViewBaseDelta + v5) = a1->TargetProcessId;
+    *(_DWORD *)((char *)&a1->ViewBaseDelta + v5 + 4) = a1->TargetThreadHandle;
+    *(_DWORD *)((char *)&a1->EventPairClient + v5) = a1->Flags;
+    *(_DWORD *)((char *)&a1->EventPairClient + v5 + 4) = a1->OffsetFree;
+    *(_DWORD *)((char *)&a1->EventPairTarget + v5) = a1->CommitSize;
+    *(_DWORD *)((char *)&a1->EventPairTarget + v5 + 4) = a1->ViewSize;
+    *(_DWORD *)((char *)&a1->CommitSize + v5) = a1->CriticalSectionHandle;
   }
   else
   {
-    *(_OWORD *)(v5 + a1) = *(_OWORD *)a1;
-    *(_OWORD *)(v5 + a1 + 16) = *(_OWORD *)(a1 + 16);
-    *(_OWORD *)(v5 + a1 + 32) = *(_OWORD *)(a1 + 32);
-    *(_OWORD *)(v5 + a1 + 48) = *(_OWORD *)(a1 + 48);
-    *(_OWORD *)(v5 + a1 + 64) = *(_OWORD *)(a1 + 64);
-    *(_OWORD *)(v5 + a1 + 80) = *(_OWORD *)(a1 + 80);
-    *(_OWORD *)(v5 + a1 + 96) = *(_OWORD *)(a1 + 96);
-    *(_OWORD *)(v5 + a1 + 112) = *(_OWORD *)(a1 + 112);
-    *(_OWORD *)(v5 + a1 + 128) = *(_OWORD *)(a1 + 128);
-    *(_OWORD *)(v5 + a1 + 144) = *(_OWORD *)(a1 + 144);
-    *(_OWORD *)(v5 + a1 + 160) = *(_OWORD *)(a1 + 160);
-    *(_OWORD *)(v5 + a1 + 176) = *(_OWORD *)(a1 + 176);
-    *(_OWORD *)(v5 + a1 + 192) = *(_OWORD *)(a1 + 192);
-    *(_QWORD *)(v5 + a1 + 8) = *(_QWORD *)(v5 + a1 + 16);
-    *(_QWORD *)(v5 + a1) = 0LL;
+    *(_OWORD *)((char *)&a1->SectionHandleClient + v5) = *(_OWORD *)&a1->SectionHandleClient;
+    *(_OWORD *)((char *)&a1->ViewBaseTarget + v5) = *(_OWORD *)&a1->ViewBaseTarget;
+    *(_OWORD *)((char *)&a1->EventPairClient + v5) = *(_OWORD *)&a1->EventPairClient;
+    *(_OWORD *)((char *)&a1->TargetProcessId + v5) = *(_OWORD *)&a1->TargetProcessId;
+    *(_OWORD *)((char *)&a1->Flags + v5) = *(_OWORD *)&a1->Flags;
+    *(_OWORD *)((char *)&a1->CommitSize + v5) = *(_OWORD *)&a1->CommitSize;
+    *(_OWORD *)((char *)&a1->Modules + v5) = *(_OWORD *)&a1->Modules;
+    *(_OWORD *)((char *)&a1->Heaps + v5) = *(_OWORD *)&a1->Heaps;
+    *(_OWORD *)((char *)&a1->SpecificHeap + v5) = *(_OWORD *)&a1->SpecificHeap;
+    *(_OWORD *)((char *)&a1->VerifierOptions + v5) = *(_OWORD *)&a1->VerifierOptions;
+    *(_OWORD *)((char *)&a1->CriticalSectionHandle + v5) = *(_OWORD *)&a1->CriticalSectionHandle;
+    *(_OWORD *)((char *)a1->Reserved + v5) = *(_OWORD *)a1->Reserved;
+    *(_OWORD *)((char *)&a1->Reserved[2] + v5) = *(_OWORD *)&a1->Reserved[2];
+    *(PVOID *)((char *)&a1->ViewBaseClient + v5) = *(PVOID *)((char *)&a1->ViewBaseTarget + v5);
+    *(HANDLE *)((char *)&a1->SectionHandleClient + v5) = 0LL;
   }
   return 0;
 }

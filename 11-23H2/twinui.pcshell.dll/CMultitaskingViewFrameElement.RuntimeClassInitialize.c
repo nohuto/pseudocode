@@ -86,7 +86,7 @@ __int64 __fastcall CMultitaskingViewFrameElement::RuntimeClassInitialize(
   struct IDCompThumbnail *v54; // [rsp+68h] [rbp-81h] BYREF
   struct IDCompThumbnail *v55; // [rsp+70h] [rbp-79h] BYREF
   struct IMultitaskingViewElement *v56; // [rsp+78h] [rbp-71h] BYREF
-  CMultitaskingViewFrameElement *v57; // [rsp+80h] [rbp-69h]
+  struct IAnimationCoordinator *v57; // [rsp+80h] [rbp-69h]
   char v58; // [rsp+88h] [rbp-61h]
   struct IMultitaskingViewElement *v59; // [rsp+90h] [rbp-59h]
   struct IMultitaskingViewElement *v60; // [rsp+98h] [rbp-51h]
@@ -291,7 +291,7 @@ LABEL_72:
       LOBYTE(v48) = 1;
       if ( v57 )
       {
-        v36 = (*(__int64 (__fastcall **)(CMultitaskingViewFrameElement *, __int64, struct IDCompThumbnail *, __int64 *))(*(_QWORD *)v57 + 24LL))(
+        v36 = (*(__int64 (__fastcall **)(struct IAnimationCoordinator *, __int64, struct IDCompThumbnail *, __int64 *))(*(_QWORD *)v57 + 24LL))(
                 v57,
                 5LL,
                 v49,
@@ -422,7 +422,7 @@ LABEL_61:
     Point.x = 0;
     Point.y = 0;
     GetCursorPos(&Point);
-    Point = *Geometry::CPoint::ScreenToClient((tagPOINT *)&v56, *((HWND *)this + 59), (LONG *)&Point);
+    Point = *Geometry::CPoint::ScreenToClient((tagPOINT *)&v56, *((HWND *)this + 59), &Point);
     if ( Geometry::CRect::Contains((Geometry::CRect *)&v67, &Point) )
     {
       *(_QWORD *)&v62.left = 0LL;

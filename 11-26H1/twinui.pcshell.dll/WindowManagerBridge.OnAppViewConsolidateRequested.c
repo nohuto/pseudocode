@@ -20,7 +20,7 @@ __int64 __fastcall WindowManagerBridge::OnAppViewConsolidateRequested(
 
   v8 = a3;
   v3 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v7,
+                     (struct tagRECT *)v7,
                      (__int64)this,
                      (__int64)&v8);
   CurrentThreadId = GetCurrentThreadId();

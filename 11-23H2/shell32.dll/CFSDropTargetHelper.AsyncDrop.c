@@ -27,7 +27,7 @@ __int64 __fastcall CFSDropTargetHelper::AsyncDrop(
     v10 = a3;
     Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 13);
     v8 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-           (__int64 *)this + 13,
+           (struct IUnknown *)this + 13,
            &GUID_0000010e_0000_0000_c000_000000000046,
            &v10,
            &v11);
@@ -37,7 +37,7 @@ __int64 __fastcall CFSDropTargetHelper::AsyncDrop(
       v10 = (struct IUnknown *)a5;
       Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 15);
       v8 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-             (__int64 *)this + 15,
+             (struct IUnknown *)this + 15,
              &GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1,
              &v10,
              &v11);
@@ -48,13 +48,13 @@ __int64 __fastcall CFSDropTargetHelper::AsyncDrop(
               v10 = a4,
               Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 14),
               v8 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                     (__int64 *)this + 14,
+                     (struct IUnknown *)this + 14,
                      &GUID_1af3a467_214f_4298_908e_06b03e0b39f9,
                      &v10,
                      &v11),
               v8 >= 0) )
         {
-          if ( !SHCreateThread(CFSDropTargetHelper::s_DoDropThreadProc, this, 0x48u, 0LL) )
+          if ( !SHCreateThread((LPTHREAD_START_ROUTINE)CFSDropTargetHelper::s_DoDropThreadProc, this, 0x48u, 0LL) )
           {
             return (unsigned int)-2147024882;
           }

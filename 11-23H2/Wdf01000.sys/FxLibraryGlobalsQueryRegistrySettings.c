@@ -51,17 +51,17 @@ int FxLibraryGlobalsQueryRegistrySettings()
   {
     if ( FxRegKey::_QueryULong(hWdf.m_Key, &ifrDisabledName, &ifrDisabled) >= 0 && ifrDisabled == 1 )
     {
-      unk_1C009FF60 = 1;
+      FxLibraryGlobals.IfrDisabled = 1;
     }
-    unk_1C009FF61 = 0;
+    FxLibraryGlobals.SleepStudyDisabled = 0;
     if ( FxRegKey::_QueryULong(hWdf.m_Key, &ssDisabledName, &ssDisabled) >= 0 && ssDisabled == 1 )
     {
-      unk_1C009FF61 = 1;
+      FxLibraryGlobals.SleepStudyDisabled = 1;
     }
     result = FxRegKey::_QueryULong(hWdf.m_Key, &dfxOptInName, &dfxOptIn);
     if ( result >= 0 )
     {
-      unk_1C009FF62 = dfxOptIn == 1;
+      FxLibraryGlobals.WdfDirectedPowerTransitionEnabled = dfxOptIn == 1;
     }
   }
   if ( hWdf.m_Key )

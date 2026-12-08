@@ -7,8 +7,8 @@
  *     ExAcquireAutoExpandPushLockExclusive
  */
 
-ULONG __fastcall MiLockAwePagesExclusive(__int64 a1, __int64 a2)
+ULONG __fastcall MiLockAwePagesExclusive(__int64 a1, struct _KTHREAD *a2)
 {
-  --*(_WORD *)(a2 + 486);
+  --a2->SpecialApcDisable;
   return ExAcquireAutoExpandPushLockExclusive(a1 + 64, 0LL);
 }

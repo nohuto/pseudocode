@@ -42,7 +42,7 @@ __int64 __fastcall IopInitializeDeviceInstanceKey(HANDLE KeyHandle, PCUNICODE_ST
   __int64 result; // rax
   int DeviceInstancePath; // r14d
   struct _DEVICE_OBJECT *v11; // r15
-  _QWORD *v12; // rcx
+  struct _DEVICE_OBJECT *v12; // rcx
   char *v13; // rdi
   int DeviceRegProp; // eax
   __int16 v15; // ax
@@ -115,10 +115,10 @@ LABEL_6:
     goto LABEL_67;
   }
   v11 = (struct _DEVICE_OBJECT *)Object;
-  v12 = Object;
+  v12 = (struct _DEVICE_OBJECT *)Object;
   *((_DWORD *)Object + 12) |= 0x1000u;
-  *(_DWORD *)(v12[39] + 32LL) |= 0x10u;
-  if ( (unsigned int)PipAllocateDeviceNode((__int64)v12, (__int64)&v31) == -1073740946 || (v13 = (char *)v31) == 0LL )
+  v12->DeviceObjectExtension->ExtensionFlags |= 0x10u;
+  if ( (unsigned int)PipAllocateDeviceNode(v12, (__int64)&v31) == -1073740946 || (v13 = (char *)v31) == 0LL )
   {
     IoDeleteDevice(v11);
     goto LABEL_66;
@@ -232,7 +232,7 @@ LABEL_18:
           PpDeviceRegistration(v17, 1, (UNICODE_STRING *)(v13 + 56), 0);
           PnpMapDeviceObjectToDeviceInstance(*((_QWORD *)v13 + 4), (__int64)v17);
           v31 = 0LL;
-          if ( (int)PnpGetDeviceResourcesFromRegistry((__int64)v11, 0, 4, &v31, &v28) >= 0 )
+          if ( (int)PnpGetDeviceResourcesFromRegistry(v11, 0, 4, &v31, &v28) >= 0 )
           {
             v26 = v31;
             if ( v31 )

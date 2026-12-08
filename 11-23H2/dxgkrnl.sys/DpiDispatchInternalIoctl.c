@@ -56,7 +56,7 @@ __int64 __fastcall DpiDispatchInternalIoctl(__int64 a1, _IRP *a2, __int64 a3)
   DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v18, 1003);
   if ( bTracingEnabled )
   {
-    EtwStackLocation = LoadEtwStackLocation(v21, (__int64)a2);
+    EtwStackLocation = LoadEtwStackLocation(v21, a2);
     v22 = *(_OWORD *)EtwStackLocation;
     v23 = *((_OWORD *)EtwStackLocation + 1);
     v24 = *((_OWORD *)EtwStackLocation + 2);

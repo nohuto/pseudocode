@@ -16,13 +16,13 @@
 __int64 __fastcall ACPIDockIrpQueryID(ULONG_PTR a1, _IRP *a2)
 {
   __int64 DeviceExtension; // rax
-  __int64 CurrentStackLocation; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   const char *v5; // rsi
   _QWORD *v6; // rbx
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int v10; // eax
+  unsigned int Length; // eax
+  unsigned int v8; // eax
+  unsigned int v9; // eax
+  unsigned int v10; // eax
   char *IrpText; // rax
   __int64 v12; // rdx
   const char *v13; // r8
@@ -40,25 +40,25 @@ __int64 __fastcall ACPIDockIrpQueryID(ULONG_PTR a1, _IRP *a2)
   const char *v26; // rdx
   __int64 v27; // rax
   UNICODE_STRING DestinationString; // [rsp+60h] [rbp-10h] BYREF
-  unsigned __int8 v29; // [rsp+B8h] [rbp+48h]
+  unsigned __int8 MinorFunction; // [rsp+B8h] [rbp+48h]
   char v30; // [rsp+C0h] [rbp+50h]
   wchar_t *v31; // [rsp+C8h] [rbp+58h] BYREF
 
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  CurrentStackLocation = (__int64)a2->Tail.Overlay.CurrentStackLocation;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v5 = byte_140073290;
   v31 = 0LL;
   v6 = (_QWORD *)DeviceExtension;
   DestinationString = 0LL;
-  v7 = *(_DWORD *)(CurrentStackLocation + 8);
-  v29 = *(_BYTE *)(CurrentStackLocation + 1);
-  v30 = v7;
-  if ( !v7 )
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  MinorFunction = CurrentStackLocation->MinorFunction;
+  v30 = Length;
+  if ( !Length )
   {
     v26 = (const char *)v6[76];
     goto LABEL_32;
   }
-  v8 = v7 - 1;
+  v8 = Length - 1;
   if ( !v8 )
   {
     v16 = ACPIInitMultiString(&DestinationString, "ACPI\\DockDevice", v6[77], "ACPI\\DockDevice", 0LL);
@@ -97,7 +97,7 @@ LABEL_32:
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      IrpText = ACPIDebugGetIrpText(CurrentStackLocation, *(_BYTE *)(CurrentStackLocation + 1));
+      IrpText = ACPIDebugGetIrpText((__int64)CurrentStackLocation, CurrentStackLocation->MinorFunction);
       WPP_RECORDER_SF_qsdqss(
         WPP_GLOBAL_Control->AutoLogContext,
         v12,
@@ -138,7 +138,7 @@ LABEL_10:
     }
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v18 = ACPIDebugGetIrpText(v17, v29);
+      v18 = ACPIDebugGetIrpText(v17, MinorFunction);
       WPP_RECORDER_SF_qsdLqss(
         WPP_GLOBAL_Control->AutoLogContext,
         2u,

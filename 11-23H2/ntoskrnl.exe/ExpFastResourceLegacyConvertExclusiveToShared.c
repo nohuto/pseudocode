@@ -60,7 +60,7 @@ __int64 __fastcall ExpFastResourceLegacyConvertExclusiveToShared(ULONG_PTR BugCh
       v15[5] &= v16;
       if ( v17 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

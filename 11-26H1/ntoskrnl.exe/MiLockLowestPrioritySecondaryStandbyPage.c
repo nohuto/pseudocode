@@ -26,7 +26,7 @@ __int64 __fastcall MiLockLowestPrioritySecondaryStandbyPage(
   unsigned __int64 v10; // r13
   bool v11; // zf
   __int64 v13; // rsi
-  unsigned int v14; // [rsp+60h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v14; // [rsp+60h] [rbp+8h] BYREF
   unsigned __int64 *v15; // [rsp+70h] [rbp+18h]
   unsigned __int8 *v16; // [rsp+78h] [rbp+20h]
 
@@ -77,8 +77,7 @@ __int64 __fastcall MiLockLowestPrioritySecondaryStandbyPage(
           {
             if ( KiIrqlFlags )
             {
-              LOBYTE(a2) = CurrentIrql;
-              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
             }
             __writecr8(CurrentIrql);
           }
@@ -91,7 +90,7 @@ __int64 __fastcall MiLockLowestPrioritySecondaryStandbyPage(
             goto LABEL_6;
           }
           ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v9 + 32));
-          v14 = 0;
+          v14.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v13 - 0x220000000000LL + 24), 0x3FuLL) )
           {
             do
@@ -118,8 +117,7 @@ LABEL_6:
           {
             if ( KiIrqlFlags )
             {
-              LOBYTE(a2) = CurrentIrql;
-              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
             }
             __writecr8(CurrentIrql);
           }

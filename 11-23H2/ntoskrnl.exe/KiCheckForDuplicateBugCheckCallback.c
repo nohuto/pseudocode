@@ -7,21 +7,21 @@
  *     <none>
  */
 
-char __fastcall KiCheckForDuplicateBugCheckCallback(_QWORD *a1, _QWORD *a2)
+char __fastcall KiCheckForDuplicateBugCheckCallback(struct _LIST_ENTRY *a1, _QWORD *a2)
 {
-  _QWORD *i; // rax
-  _QWORD *j; // rax
+  struct _LIST_ENTRY *i; // rax
+  struct _LIST_ENTRY *j; // rax
 
-  for ( i = (_QWORD *)*a1; i != a1; i = (_QWORD *)*i )
+  for ( i = a1->Flink; i != a1; i = i->Flink )
   {
-    if ( i == a2 )
+    if ( i == (struct _LIST_ENTRY *)a2 )
     {
       return 1;
     }
   }
-  for ( j = (_QWORD *)a1[1]; j != a1; j = (_QWORD *)j[1] )
+  for ( j = a1->Blink; j != a1; j = j->Blink )
   {
-    if ( j == a2 )
+    if ( j == (struct _LIST_ENTRY *)a2 )
     {
       return 1;
     }

@@ -14,9 +14,9 @@ __int64 __fastcall CAppCrusherPopupCommand::get_Label(CAppCrusherPopupCommand *t
   WCHAR Buffer[264]; // [rsp+20h] [rbp-228h] BYREF
 
   *a2 = 0LL;
-  if ( (unsigned int)(LoadStringW(&_ImageBase, *((_DWORD *)this + 4), Buffer, 260) - 1) <= 0x103 )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, *((_DWORD *)this + 4), Buffer, 260) - 1) <= 0x103 )
   {
-    return _AllocString<CTCoAllocPolicy>(v4, v3, Buffer, a2);
+    return _AllocString<CTCoAllocPolicy>(v4, v3, Buffer, (HSTRING_HEADER *)a2);
   }
   else
   {

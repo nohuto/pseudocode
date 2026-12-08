@@ -41,11 +41,11 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
   HCURSOR CursorW; // rax
   void *v13; // rcx
   unsigned int v14; // r15d
-  UINT v15; // ebx
+  unsigned int v15; // ebx
   CDefFolderMenu *v16; // rbx
   int v17; // r14d
-  UINT v18; // r12d
-  UINT v19; // r15d
+  UINT idCmdFirst; // r12d
+  UINT indexMenu; // r15d
   int MenuPosFromID; // r13d
   HMENU MenuW; // rax
   HMENU v22; // rdi
@@ -85,7 +85,7 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
   PVOID v56; // r8
   __int64 v57; // rdx
   __int64 v58; // rcx
-  int v59; // r13d
+  signed int v59; // r13d
   char *v60; // rsi
   signed int v61; // r15d
   UINT v62; // ebx
@@ -129,28 +129,24 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
   unsigned int v105; // [rsp+90h] [rbp-70h]
   HCURSOR v106; // [rsp+98h] [rbp-68h] BYREF
   HCURSOR hCursor; // [rsp+A0h] [rbp-60h]
-  HMENU hmDst; // [rsp+A8h] [rbp-58h] BYREF
-  UINT uInsert; // [rsp+B0h] [rbp-50h]
-  UINT uIDAdjust; // [rsp+B4h] [rbp-4Ch]
-  UINT uIDAdjustMax; // [rsp+B8h] [rbp-48h]
-  char *v112; // [rsp+C0h] [rbp-40h]
+  struct _QCMINFO hmDst; // [rsp+A8h] [rbp-58h] BYREF
   IUnknown *punk; // [rsp+C8h] [rbp-38h] BYREF
   void *ppvOut; // [rsp+D0h] [rbp-30h] BYREF
-  unsigned int v115; // [rsp+D8h] [rbp-28h] BYREF
+  unsigned int v111; // [rsp+D8h] [rbp-28h] BYREF
   tagMENUITEMINFOW mii; // [rsp+E0h] [rbp-20h] BYREF
   WCHAR psz2[64]; // [rsp+130h] [rbp+30h] BYREF
   WCHAR psz1[64]; // [rsp+1B0h] [rbp+B0h] BYREF
   CHAR pszSrc[272]; // [rsp+230h] [rbp+130h] BYREF
-  __int16 v120; // [rsp+340h] [rbp+240h]
-  unsigned int v121; // [rsp+5D8h] [rbp+4D8h]
+  __int16 v116; // [rsp+340h] [rbp+240h]
+  unsigned int v117; // [rsp+5D8h] [rbp+4D8h]
 
   v7 = a3;
   v9 = this;
-  hmDst = a2;
-  uInsert = a3;
-  uIDAdjust = a4;
-  uIDAdjustMax = a5;
-  v112 = 0LL;
+  hmDst.hmenu = a2;
+  hmDst.indexMenu = a3;
+  hmDst.idCmdFirst = a4;
+  hmDst.idCmdLast = a5;
+  hmDst.pIdMap = 0LL;
   v10 = (int (__fastcall ***)(_QWORD, GUID *, void **))*((_QWORD *)this + 29);
   if ( v10 && !*((_DWORD *)v9 + 62) )
   {
@@ -209,10 +205,10 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
          *((_QWORD *)v9 + 14),
          18,
          a6,
-         &v115) >= 0 )
+         &v111) >= 0 )
   {
-    v14 = v115;
-    a6 = v115;
+    v14 = v111;
+    a6 = v111;
   }
   if ( (*((_DWORD *)v9 + 335) & 0x400) != 0 )
   {
@@ -232,8 +228,8 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
     *((_DWORD *)v9 + 332) = 0;
     *((_DWORD *)v9 + 333) = a5 - 2;
     *((_DWORD *)v9 + 334) = 1;
-    v112 = (char *)v9 + 1320;
-    uIDAdjustMax = a5 - 5;
+    hmDst.pIdMap = (const QCMINFO_IDMAP *)((char *)v9 + 1320);
+    hmDst.idCmdLast = a5 - 5;
   }
   v15 = a5 - 1;
   if ( *((_QWORD *)v9 + 14) && (v14 & 0x10002) == 0 && (*((_BYTE *)v9 + 1340) & 0x20) == 0 )
@@ -262,14 +258,14 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
       SafeRelease<IDropTarget>((__int64 *)v9 + 12);
       CDefFolderMenu::_InitDropTarget(v16);
     }
-    v18 = uIDAdjust;
-    v19 = uInsert;
-    v101 = uInsert;
+    idCmdFirst = hmDst.idCmdFirst;
+    indexMenu = hmDst.indexMenu;
+    v101 = hmDst.indexMenu;
     v15 = a5 - 1;
     MenuPosFromID = GetMenuPosFromID(a2, a5 - 1);
     if ( MenuPosFromID != -1 )
     {
-      uInsert = MenuPosFromID + 1;
+      hmDst.indexMenu = MenuPosFromID + 1;
     }
     MenuW = LoadMenuW(g_hinst, (LPCWSTR)0xD3);
     v22 = MenuW;
@@ -280,15 +276,15 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
       DestroyMenu(v22);
       if ( SubMenu )
       {
-        Shell_MergeMenus(hmDst, SubMenu, uInsert, uIDAdjust, uIDAdjustMax, 7u);
+        Shell_MergeMenus(hmDst.hmenu, SubMenu, hmDst.indexMenu, hmDst.idCmdFirst, hmDst.idCmdLast, 7u);
         DestroyMenu(SubMenu);
       }
-      v19 = v101;
+      indexMenu = v101;
     }
-    uIDAdjust = v18;
+    hmDst.idCmdFirst = idCmdFirst;
     if ( MenuPosFromID != -1 )
     {
-      uInsert = MenuPosFromID - 1;
+      hmDst.indexMenu = MenuPosFromID - 1;
     }
     v24 = LoadMenuW(g_hinst, (LPCWSTR)0xD2);
     v25 = v24;
@@ -297,22 +293,22 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
       v26 = GetSubMenu(v24, 0);
       RemoveMenu(v25, 0, 0x400u);
       DestroyMenu(v25);
-      v27 = v18;
+      v27 = idCmdFirst;
       if ( v26 )
       {
-        v27 = Shell_MergeMenus(hmDst, v26, uInsert, uIDAdjust, uIDAdjustMax, 7u);
+        v27 = Shell_MergeMenus(hmDst.hmenu, v26, hmDst.indexMenu, hmDst.idCmdFirst, hmDst.idCmdLast, 7u);
         DestroyMenu(v26);
       }
-      uIDAdjust = v27;
-      uInsert = v101;
-      if ( v18 > v27 )
+      hmDst.idCmdFirst = v27;
+      hmDst.indexMenu = v101;
+      if ( idCmdFirst > v27 )
       {
-        uIDAdjust = v18;
+        hmDst.idCmdFirst = idCmdFirst;
       }
     }
     else
     {
-      uInsert = v19;
+      hmDst.indexMenu = indexMenu;
     }
     if ( v17 )
     {
@@ -327,9 +323,10 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
     v7 = a3;
   }
 LABEL_44:
-  v28 = uIDAdjust;
-  *((_DWORD *)v9 + 40) = uIDAdjust - a4;
-  v29 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, int, _QWORD, HMENU *))(**((_QWORD **)v9 + 13) + 24LL))(
+  v28 = hmDst.idCmdFirst;
+  *((_DWORD *)v9 + 40) = hmDst.idCmdFirst - a4;
+  v29 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, int, _QWORD, struct _QCMINFO *))(**((_QWORD **)v9 + 13)
+                                                                                                  + 24LL))(
           *((_QWORD *)v9 + 13),
           *((_QWORD *)v9 + 17),
           *((_QWORD *)v9 + 18),
@@ -352,18 +349,19 @@ LABEL_166:
   }
   v31 = 1;
 LABEL_47:
-  v32 = uIDAdjust;
-  uIDAdjust = v28;
-  v33 = uInsert;
+  v32 = hmDst.idCmdFirst;
+  hmDst.idCmdFirst = v28;
+  v33 = hmDst.indexMenu;
   v34 = v15;
   v35 = a2;
   v36 = GetMenuPosFromID(a2, v34);
   if ( v36 != -1 )
   {
-    uInsert = v36 + 1;
+    hmDst.indexMenu = v36 + 1;
   }
   v37 = a6;
-  v38 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, int, _QWORD, HMENU *))(**((_QWORD **)this + 13) + 24LL))(
+  v38 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, int, _QWORD, struct _QCMINFO *))(**((_QWORD **)this + 13)
+                                                                                                  + 24LL))(
           *((_QWORD *)this + 13),
           *((_QWORD *)this + 17),
           *((_QWORD *)this + 18),
@@ -375,13 +373,13 @@ LABEL_47:
   {
     v31 = v38 == 0;
   }
-  v39 = uIDAdjust;
-  if ( v32 > uIDAdjust )
+  v39 = hmDst.idCmdFirst;
+  if ( v32 > hmDst.idCmdFirst )
   {
     v39 = v32;
-    uIDAdjust = v32;
+    hmDst.idCmdFirst = v32;
   }
-  uInsert = v33;
+  hmDst.indexMenu = v33;
   v40 = this;
   *((_DWORD *)this + 41) = v39 - a4;
   v41 = a6;
@@ -495,21 +493,21 @@ LABEL_155:
     }
     v97 = v54;
     v41 = a6;
-    uIDAdjust = HDXA_QueryContextMenu(
-                  *((struct _DSA **)this + 23),
-                  v57,
-                  *((_DWORD *)this + 62),
-                  (__int64)this + 256,
-                  (__int64)this + 768,
-                  v58,
-                  &hmDst,
-                  a6,
-                  *((int **)this + 24),
-                  (__int64)v56,
-                  v55,
-                  v97);
+    hmDst.idCmdFirst = HDXA_QueryContextMenu(
+                         *((struct _DSA **)this + 23),
+                         v57,
+                         *((_DWORD *)this + 62),
+                         (__int64)this + 256,
+                         (__int64)this + 768,
+                         v58,
+                         &hmDst,
+                         a6,
+                         *((int **)this + 24),
+                         (__int64)v56,
+                         v55,
+                         v97);
     v59 = a4;
-    *((_DWORD *)this + 42) = uIDAdjust - a4;
+    *((_DWORD *)this + 42) = hmDst.idCmdFirst - a4;
     if ( v42 )
     {
       DSA_Destroy(v42);
@@ -521,10 +519,11 @@ LABEL_155:
     {
       CDefFolderMenu::_InitFileCommands((CDefFolderMenu *)((char *)v40 - 16), a2, v59, v41);
     }
-    CDefFolderMenu::_SetMenuDefault((CDefFolderMenu *)((char *)v40 - 16), a2, v59, uIDAdjust);
+    CDefFolderMenu::_SetMenuDefault((CDefFolderMenu *)((char *)v40 - 16), a2, v59, hmDst.idCmdFirst);
   }
   *((_DWORD *)v40 + 44) = GetMenuDefaultItem(a2, 0, 0) - v59;
-  (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, int, __int64, HMENU *))(**((_QWORD **)v40 + 13) + 24LL))(
+  (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, int, __int64, struct _QCMINFO *))(**((_QWORD **)v40 + 13)
+                                                                                          + 24LL))(
     *((_QWORD *)v40 + 13),
     *((_QWORD *)v40 + 17),
     *((_QWORD *)v40 + 18),
@@ -532,8 +531,8 @@ LABEL_155:
     10,
     v37,
     &hmDst);
-  *((_DWORD *)v40 + 43) = uIDAdjust - v59;
-  v121 = v41 & 1;
+  *((_DWORD *)v40 + 43) = hmDst.idCmdFirst - v59;
+  v117 = v41 & 1;
   if ( (v41 & 1) == 0 && v105 > v59 && (_DWORD)punk == 1 )
   {
     while ( DeleteMenu(a2, a5 - 4, 0) )
@@ -543,7 +542,7 @@ LABEL_155:
   }
   SHCleanupSeparators(a2, a5);
   v60 = (char *)v40 - 16;
-  v61 = uIDAdjust;
+  v61 = hmDst.idCmdFirst;
   LODWORD(punk) = GetMenuDefaultItem(a2, 0x400u, 0);
   v62 = 0;
   for ( k = 0; k < GetMenuItemCount(a2); v62 = k )
@@ -577,7 +576,7 @@ LABEL_155:
         }
       }
       *v66 = 0;
-      v120 = 0;
+      v116 = 0;
       v68 = v63;
       v69 = (*(__int64 (__fastcall **)(CDefFolderMenu *, _QWORD, __int64))(*(_QWORD *)v64 + 40LL))(v64, v63, 4LL);
       if ( v69 >= 0 )
@@ -660,7 +659,7 @@ LABEL_155:
                 }
               }
               *v78 = 0;
-              v120 = 0;
+              v116 = 0;
               v80 = v75;
               v81 = (*(__int64 (__fastcall **)(CDefFolderMenu *, _QWORD, __int64))(*(_QWORD *)v76 + 40LL))(
                       v76,
@@ -721,7 +720,7 @@ LABEL_155:
     }
     ++k;
   }
-  if ( v121 && GetMenuDefaultItem(a2, 0x400u, 0) == -1 )
+  if ( v117 && GetMenuDefaultItem(a2, 0x400u, 0) == -1 )
   {
     CAutoWaitCursor::~CAutoWaitCursor(&v106);
     return 2147943555LL;

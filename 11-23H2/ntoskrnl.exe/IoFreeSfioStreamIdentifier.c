@@ -27,7 +27,7 @@ NTSTATUS __stdcall IoFreeSfioStreamIdentifier(PFILE_OBJECT FileObject, PVOID Sig
   bool v15; // zf
   void **v17; // rax
 
-  FileObjectExtension = (void **)IopGetFileObjectExtension((__int64)FileObject, 4, 0LL);
+  FileObjectExtension = (void **)IopGetFileObjectExtension(FileObject, 4, 0LL);
   v5 = STATUS_NOT_FOUND;
   if ( FileObjectExtension )
   {

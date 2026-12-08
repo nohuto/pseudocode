@@ -10,11 +10,11 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-HRESULT __fastcall CreateDataObjectFromShellItemArray(__int64 a1, __int64 a2, void **ppv)
+HRESULT __fastcall CreateDataObjectFromShellItemArray(struct IShellItemArray *a1, __int64 a2, void **ppv)
 {
   if ( a1 )
   {
-    return (*(__int64 (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, void **))(*(_QWORD *)a1 + 24LL))(
+    return ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, const GUID *, GUID *, void **))a1->lpVtbl->BindToHandler)(
              a1,
              0LL,
              &BHID_DataObject,

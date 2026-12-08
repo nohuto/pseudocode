@@ -142,7 +142,7 @@ LABEL_22:
           v14);
       }
     }
-    DpiReportAdapter((__int64)DeviceObject, v11);
+    DpiReportAdapter(DeviceObject, v11);
     if ( *(_QWORD *)(v11 + 3176) )
     {
       DXGADAPTER::ReportNodeMetadata((DXGADAPTER *)v11);

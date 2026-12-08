@@ -18,10 +18,9 @@ __int64 __fastcall NtUserInheritWindowMonitor(__int64 a1, __int64 a2)
   __int64 v8; // rdx
   __int64 v9; // rcx
   struct tagWND *v10; // rdi
-  __int64 v11; // rcx
   __int64 CurrentProcessWin32Process; // rax
+  __int64 v12; // rdx
   __int64 v13; // rdx
-  __int64 v14; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = 0;
@@ -35,13 +34,13 @@ __int64 __fastcall NtUserInheritWindowMonitor(__int64 a1, __int64 a2)
     if ( (v9 & 0xFFFFFFFD) != 0 )
     {
       Win32HM_LockIntoThread<0>(v6, v7, BugCheckParameter3);
-      CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v11);
-      v13 = CurrentProcessWin32Process;
+      CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
+      v12 = CurrentProcessWin32Process;
       if ( CurrentProcessWin32Process )
       {
-        v13 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
+        v12 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
       }
-      if ( v13 == *(_QWORD *)(*((_QWORD *)v10 + 2) + 464LL) )
+      if ( v12 == *(_QWORD *)(*((_QWORD *)v10 + 2) + 464LL) )
       {
         if ( !a2 || (v5 = (struct tagWND *)ValidateHwnd(a2)) != 0LL )
         {
@@ -52,7 +51,7 @@ __int64 __fastcall NtUserInheritWindowMonitor(__int64 a1, __int64 a2)
       {
         UserSetLastError(5);
       }
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v14);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v13);
     }
   }
   UserSessionSwitchLeaveCrit(v9, v8);

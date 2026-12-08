@@ -42,7 +42,6 @@ unsigned int __fastcall IoAsynchronousPageWrite(
   LARGE_INTEGER v21; // rcx
   IRP *ReserveIrp; // rax
   unsigned __int8 CurrentIrql; // bl
-  __int64 v24; // rdx
 
   SectionObjectPointer = a1->SectionObjectPointer;
   if ( SectionObjectPointer && SectionObjectPointer->SharedCacheMap )
@@ -122,8 +121,7 @@ unsigned int __fastcall IoAsynchronousPageWrite(
     guard_dispatch_icall_no_overrides((__int64)a5, a10, 0LL);
     if ( KiIrqlFlags )
     {
-      LOBYTE(v24) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v24);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
     return 259;

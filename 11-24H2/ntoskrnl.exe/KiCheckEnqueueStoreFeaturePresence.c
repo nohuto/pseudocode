@@ -6,11 +6,11 @@
  *     __security_check_cookie
  */
 
-char __fastcall KiCheckEnqueueStoreFeaturePresence(__int64 a1, _QWORD *a2)
+char __fastcall KiCheckEnqueueStoreFeaturePresence(struct _KPRCB *a1, _QWORD *a2)
 {
   _RAX = 0LL;
   __asm { cpuid }
-  if ( *(_BYTE *)(a1 + 141) == 2 && (unsigned int)_RAX >= 7 )
+  if ( a1->CpuVendor == 2 && (unsigned int)_RAX >= 7 )
   {
     _RAX = 7LL;
     __asm { cpuid }

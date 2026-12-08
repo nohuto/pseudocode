@@ -25,7 +25,7 @@ NTSTATUS __fastcall RaUnitHwFirmwareGetInfoIoctl(__int64 a1, __int64 a2)
   __int64 v11; // rax
   int InfoBufferForMiniport; // eax
   PVOID v13; // r12
-  int v14; // r14d
+  NTSTATUS v14; // r14d
   int v15; // eax
   unsigned int v16; // ecx
   bool v17; // zf
@@ -71,7 +71,7 @@ NTSTATUS __fastcall RaUnitHwFirmwareGetInfoIoctl(__int64 a1, __int64 a2)
   v48 = 0;
   if ( v8 )
   {
-    v14 = -1073741820;
+    v14 = STATUS_INFO_LENGTH_MISMATCH;
 LABEL_94:
     *(_QWORD *)(a2 + 56) = 0LL;
     goto LABEL_16;
@@ -79,7 +79,7 @@ LABEL_94:
   v9 = *(_DWORD *)(v2 + 8);
   if ( v9 < 0x38 )
   {
-    v14 = -1073741789;
+    v14 = STATUS_BUFFER_TOO_SMALL;
     goto LABEL_94;
   }
   if ( (v4[2] & 1) != 0 )
@@ -154,12 +154,12 @@ LABEL_94:
   else
   {
     v14 = RaTranslateMiniportFirmwareInfoToHwFirmwareInfo(a2, (__int64)v13);
-    if ( v14 == -1073741801 )
+    if ( v14 == STATUS_NO_MEMORY )
     {
       goto LABEL_14;
     }
   }
-  if ( v14 != -1073741670 )
+  if ( v14 != STATUS_INSUFFICIENT_RESOURCES )
   {
 LABEL_11:
     v16 = *(_DWORD *)(v2 + 8);

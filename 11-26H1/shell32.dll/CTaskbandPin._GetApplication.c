@@ -68,7 +68,7 @@ __int64 __fastcall CTaskbandPin::_GetApplication(
           *a4 = v16[0];
           v16[0] = 0LL;
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)v16);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)v16);
         goto LABEL_15;
       }
       ShellItem = CTaskbandPin::_GetShellItem(v12, v17, v16);
@@ -82,7 +82,7 @@ __int64 __fastcall CTaskbandPin::_GetApplication(
           *a4 = v16[0];
           v16[0] = 0LL;
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)v16);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)v16);
         if ( ShellItem >= 0 )
         {
           if ( !a5 || (ShellItem = GenerateAppID(v17, 0LL, 0LL, a5), ShellItem >= 0) )
@@ -96,7 +96,7 @@ LABEL_15:
           }
           if ( a4 )
           {
-            SafeRelease<IUpdatableItemSet>((__int64 *)a4);
+            SafeRelease<IUpdatableItemSet>((IUnknown *)a4);
           }
         }
       }

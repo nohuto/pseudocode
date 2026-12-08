@@ -23,7 +23,7 @@ __int64 __fastcall CContactMapActivatedEventArgs::RuntimeClassInitialize(
                a3),
         v3 >= 0) )
   {
-    Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 27, (__int64)a2);
+    Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((RTL_SRWLOCK *)this + 27, (struct INamedPropertyStore *)a2);
   }
   return (unsigned int)v3;
 }

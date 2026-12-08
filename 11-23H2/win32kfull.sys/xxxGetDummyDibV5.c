@@ -18,12 +18,12 @@ __int64 __fastcall xxxGetDummyDibV5(struct tagWINDOWSTATION *a1, struct tagGETCL
 {
   __int64 v2; // rdi
   struct tagCLIP *ClipFormat; // rax
-  __int64 ClipboardData; // rax
+  void *ClipboardData; // rax
   __int64 v7; // rax
   struct tagBITMAPINFOHEADER *v8; // rbx
   struct tagCLIP *v9; // rax
   HBRUSH v10; // rbx
-  __int64 v11; // rdx
+  void *v11; // rdx
   unsigned int v13; // edi
   __int64 v14; // r8
   struct tagCLIP *v15; // rax
@@ -39,7 +39,7 @@ __int64 __fastcall xxxGetDummyDibV5(struct tagWINDOWSTATION *a1, struct tagGETCL
       ClipboardData = xxxGetClipboardData(a1, 8u, a2);
       if ( ClipboardData )
       {
-        v7 = HMValidateHandleNoRip(ClipboardData, 6);
+        v7 = HMValidateHandleNoRip((__int64)ClipboardData, 6);
         if ( v7 )
         {
           v8 = (struct tagBITMAPINFOHEADER *)DIBtoDIBV5((struct tagBITMAPINFOHEADER *)(v7 + 20), *(_DWORD *)(v7 + 16));
@@ -68,7 +68,7 @@ __int64 __fastcall xxxGetDummyDibV5(struct tagWINDOWSTATION *a1, struct tagGETCL
             return 0LL;
           }
         }
-        v8 = xxxBMPtoDIBV5(v10, v11);
+        v8 = xxxBMPtoDIBV5(v10, (__int64)v11);
         if ( v8 )
         {
 LABEL_13:

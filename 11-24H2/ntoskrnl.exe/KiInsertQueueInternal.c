@@ -83,9 +83,9 @@ char __fastcall KiInsertQueueInternal(__int64 a1, __int64 *a2)
   CurrentPrcb = KeGetCurrentPrcb();
   v26 = CurrentPrcb;
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)v3, IsThreadRunning);
   }
   v8 = 0;

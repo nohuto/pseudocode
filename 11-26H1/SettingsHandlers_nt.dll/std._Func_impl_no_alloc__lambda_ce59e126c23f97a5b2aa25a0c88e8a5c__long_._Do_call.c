@@ -17,7 +17,7 @@ __int64 __fastcall std::_Func_impl_no_alloc__lambda_ce59e126c23f97a5b2aa25a0c88e
   int v4; // eax
   unsigned int v5; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v8; // [rsp+30h] [rbp+8h] BYREF
   __int64 v9; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = *(_QWORD *)(*(_QWORD *)(a1 + 8) + 1048LL);
@@ -26,9 +26,9 @@ __int64 __fastcall std::_Func_impl_no_alloc__lambda_ce59e126c23f97a5b2aa25a0c88e
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 8LL))(v2);
   }
-  v8 = **(_QWORD **)(a1 + 16);
+  v8.Ptr = **(PVOID **)(a1 + 16);
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v8);
-  v4 = ThemeAppModelWrapper::UninstallTheme(v3, &v8, &v9);
+  v4 = ThemeAppModelWrapper::UninstallTheme(v3, (__int64 *)&v8, &v9);
   v5 = v4;
   if ( v4 >= 0 )
   {

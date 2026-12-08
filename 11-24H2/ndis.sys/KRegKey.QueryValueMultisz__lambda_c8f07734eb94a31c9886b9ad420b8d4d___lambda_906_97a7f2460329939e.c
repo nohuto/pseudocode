@@ -23,7 +23,7 @@ NTSTATUS __fastcall KRegKey::QueryValueMultisz__lambda_c8f07734eb94a31c9886b9ad4
   _BYTE *v10; // rbp
   NTSTATUS result; // eax
   PVOID Pool2; // rax
-  NTSTATUS v13; // ebp
+  int v13; // ebp
   void *v14; // rcx
   __int64 v15; // rax
   __int64 v16; // rdx

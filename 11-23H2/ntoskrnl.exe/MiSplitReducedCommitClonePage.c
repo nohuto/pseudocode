@@ -32,7 +32,7 @@ __int64 __fastcall MiSplitReducedCommitClonePage(_QWORD *a1)
   __int64 v8; // rsi
   __int64 v9; // rbx
   struct _KTHREAD *v10; // rbp
-  volatile signed __int32 *v11; // rsi
+  __int64 v11; // rsi
   unsigned int AbEntrySummary; // eax
   unsigned int v13; // ecx
   struct _KPRCB *CurrentPrcb; // rcx
@@ -41,25 +41,22 @@ __int64 __fastcall MiSplitReducedCommitClonePage(_QWORD *a1)
   signed __int32 v17; // ett
   int SessionId; // eax
   int v19; // esi
-  __int64 v20; // rbp
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  bool v23; // zf
+  _EX_RUNDOWN_REF *v20; // rbp
+  bool v21; // zf
   unsigned __int64 valid; // rax
-  unsigned __int64 v25; // rcx
-  unsigned __int64 v26; // rdx
-  __int64 v27; // rax
-  __int64 v28; // rdx
+  unsigned __int64 v23; // rcx
+  unsigned __int64 v24; // rdx
+  __int64 v25; // rax
+  __int64 v26; // rdx
   _QWORD *CloneAddress; // rax
-  __int64 v30; // rcx
-  __int64 v31; // rbp
-  __int64 v32; // rdx
-  unsigned int v33; // [rsp+70h] [rbp+8h]
-  unsigned __int64 v34; // [rsp+78h] [rbp+10h] BYREF
-  __int64 v35; // [rsp+88h] [rbp+20h] BYREF
+  __int64 v28; // rcx
+  _EX_RUNDOWN_REF *v29; // rbp
+  unsigned int v30; // [rsp+70h] [rbp+8h]
+  unsigned __int64 v31; // [rsp+78h] [rbp+10h] BYREF
+  __int64 v32; // [rsp+88h] [rbp+20h] BYREF
 
   v2 = a1[1];
-  v34 = 0LL;
+  v31 = 0LL;
   if ( !(unsigned int)MiProcessCommitIntact(v2) )
   {
     return 3221225477LL;
@@ -72,13 +69,13 @@ __int64 __fastcall MiSplitReducedCommitClonePage(_QWORD *a1)
   v9 = 0LL;
   --CurrentThread->SpecialApcDisable;
   v10 = KeGetCurrentThread();
-  v11 = (volatile signed __int32 *)(v8 + 1232);
+  v11 = v8 + 1232;
   _disable();
   AbEntrySummary = v10->AbEntrySummary;
-  if ( v10->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v4, (__int64)v10)) != 0 )
+  if ( v10->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v4, v10)) != 0 )
   {
     _BitScanForward(&v13, AbEntrySummary);
-    v33 = v13;
+    v30 = v13;
     v10->AbEntrySummary = AbEntrySummary & ~(1 << v13);
     CurrentPrcb = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
@@ -94,12 +91,12 @@ __int64 __fastcall MiSplitReducedCommitClonePage(_QWORD *a1)
       while ( v17 != v16 );
       if ( (v16 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
-    v9 = (__int64)(&v10[1].Process + 12 * v33);
-    if ( (unsigned __int64)v11 - qword_140C65AA8 < 0x8000000000LL )
+    v9 = (__int64)(&v10[1].Process + 12 * v30);
+    if ( (unsigned __int64)(v11 - qword_140C65AA8) < 0x8000000000LL )
     {
       SessionId = MmGetSessionIdEx((__int64)v10->ApcState.Process);
     }
@@ -108,11 +105,11 @@ __int64 __fastcall MiSplitReducedCommitClonePage(_QWORD *a1)
       SessionId = -1;
     }
     *(_DWORD *)(v9 + 8) = SessionId;
-    *(_QWORD *)v9 = (unsigned __int64)v11 & 0x7FFFFFFFFFFFFFFCLL;
+    *(_QWORD *)v9 = v11 & 0x7FFFFFFFFFFFFFFCLL;
   }
-  if ( _interlockedbittestandset64(v11, 0LL) )
+  if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v11, v9, v11);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v11, (__int64 *)v9, v11);
   }
   if ( v9 )
   {
@@ -122,26 +119,26 @@ __int64 __fastcall MiSplitReducedCommitClonePage(_QWORD *a1)
   if ( v19 >= 0 )
   {
     MiLockProbePacketWorkingSet((__int64)a1);
-    valid = MiLockLowestValidPageTable(a1[13], v7, &v34);
-    v25 = v34;
+    valid = MiLockLowestValidPageTable(a1[13], v7, &v31);
+    v23 = v31;
     a1[5] = valid;
-    if ( v25 == v7 )
+    if ( v23 == v7 )
     {
-      v35 = MI_READ_PTE_LOCK_FREE(v25);
-      if ( (v35 & 1) != 0 )
+      v32 = MI_READ_PTE_LOCK_FREE(v23);
+      if ( (v32 & 1) != 0 )
       {
-        v26 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v35) >> 12) & 0xFFFFFFFFFFLL)
+        v24 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v32) >> 12) & 0xFFFFFFFFFFLL)
             - 0x220000000000LL;
-        v27 = *(_QWORD *)(v26 + 40);
-        if ( v27 < 0 )
+        v25 = *(_QWORD *)(v24 + 40);
+        if ( v25 < 0 )
         {
-          v28 = *(_QWORD *)(v26 + 8);
-          if ( v28 < 0 || (v27 & 0x10000000000LL) != 0 || !v28 )
+          v26 = *(_QWORD *)(v24 + 8);
+          if ( v26 < 0 || (v25 & 0x10000000000LL) != 0 || !v26 )
           {
-            CloneAddress = MiLocateCloneAddress(a1[11], v28 | 0x8000000000000000uLL);
+            CloneAddress = MiLocateCloneAddress(a1[11], v26 | 0x8000000000000000uLL);
             if ( CloneAddress )
             {
-              if ( *(_QWORD *)(*(_QWORD *)(v30 + 1680) + 344LL) > CloneAddress[12] )
+              if ( *(_QWORD *)(*(_QWORD *)(v28 + 1680) + 344LL) > CloneAddress[12] )
               {
                 v19 = MiCopyOnWrite(a1[1], v7, 0xFFFFFFFFFFFFFFFFuLL, 0);
                 if ( v19 >= 0 )
@@ -159,16 +156,16 @@ __int64 __fastcall MiSplitReducedCommitClonePage(_QWORD *a1)
     {
       MiReturnFullProcessCommitment(a1[11], 1uLL);
     }
-    v31 = a1[11];
-    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v31 + 1232), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    v29 = (_EX_RUNDOWN_REF *)a1[11];
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v29[154], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v31 + 1232));
+      ExfTryToWakePushLock(v29 + 154);
     }
-    KeAbPostRelease(v31 + 1232);
-    v23 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v23 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    KeAbPostRelease((ULONG_PTR)&v29[154]);
+    v21 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v21 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(1LL, v32);
+      KiCheckForKernelApcDelivery();
     }
     if ( v19 < 0 )
     {
@@ -178,16 +175,16 @@ __int64 __fastcall MiSplitReducedCommitClonePage(_QWORD *a1)
   }
   else
   {
-    v20 = a1[11];
-    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v20 + 1232), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    v20 = (_EX_RUNDOWN_REF *)a1[11];
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v20[154], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v20 + 1232));
+      ExfTryToWakePushLock(v20 + 154);
     }
-    KeAbPostRelease(v20 + 1232);
-    v23 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v23 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    KeAbPostRelease((ULONG_PTR)&v20[154]);
+    v21 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v21 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v22, v21);
+      KiCheckForKernelApcDelivery();
     }
   }
   MiLockProbePacketWorkingSet((__int64)a1);

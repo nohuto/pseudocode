@@ -22,7 +22,7 @@ __int64 __fastcall TcpGetSockOptEndpoint(
   unsigned __int64 v14; // r11
   unsigned int v15; // esi
   __int64 v16; // rcx
-  KSPIN_LOCK v17; // rax
+  __int64 v17; // rax
   int v18; // eax
   __int16 v19; // dx
   bool v20; // zf

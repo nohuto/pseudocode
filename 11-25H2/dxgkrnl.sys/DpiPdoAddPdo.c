@@ -187,10 +187,10 @@ LABEL_23:
         WdLogGlobalForLineNumber = 465;
         goto LABEL_51;
       }
-      *((_QWORD *)DeviceExtension + 14) = &DpiPdoDispatchInternalIoctl;
+      *((_QWORD *)DeviceExtension + 14) = DpiPdoDispatchInternalIoctl;
       *((_QWORD *)DeviceExtension + 16) = DpiPdoDispatchPnp;
       *((_QWORD *)DeviceExtension + 17) = DpiPdoDispatchPower;
-      *((_QWORD *)DeviceExtension + 15) = &DpiPdoDispatchIoctl;
+      *((_QWORD *)DeviceExtension + 15) = DpiPdoDispatchIoctl;
       *((_QWORD *)DeviceExtension + 36) = DpiPdoHandleStartDevice;
       *((_QWORD *)DeviceExtension + 40) = DpiPdoHandleStopDevice;
       *((_QWORD *)DeviceExtension + 45) = DpiPdoHandleQueryCapabilities;
@@ -232,7 +232,7 @@ LABEL_23:
         if ( DeviceExtension[124] != 1 )
         {
 LABEL_45:
-          DeviceIdFromDescriptor = DpiPdoGetDeviceIdFromDescriptor((__int64)DeviceObject, (__int64)Source1);
+          DeviceIdFromDescriptor = DpiPdoGetDeviceIdFromDescriptor(DeviceObject, (__int64)Source1);
           if ( DeviceIdFromDescriptor < 0 )
           {
             if ( DeviceExtension[124] != 1 )
@@ -241,7 +241,7 @@ LABEL_45:
             }
             DeviceIdFromDescriptor = 0;
           }
-          DpiPdoGetDeviceContainerIdFromDescriptor((__int64)DeviceObject);
+          DpiPdoGetDeviceContainerIdFromDescriptor(DeviceObject);
           _InterlockedAdd((volatile signed __int32 *)(a2 + 56), 1u);
           DeviceObject->Flags |= 4u;
           DeviceObject->Flags |= 0x2000u;

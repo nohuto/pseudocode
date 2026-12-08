@@ -44,8 +44,8 @@ void __fastcall lambda_273373268f6556c4ea4a19ec084bd7db_::operator()(__int64 a1)
     {
       v4 = 0;
       Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-        (__int64 *)&v2[9],
-        *(_QWORD *)(a1 + 40));
+        v2 + 9,
+        *(struct IWICBitmapSource **)(a1 + 40));
     }
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock((RTL_SRWLOCK **)&v6);
     if ( v4 >= 0 )

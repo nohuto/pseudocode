@@ -17,17 +17,17 @@
 void __fastcall ObHandleRevocationBlockAddObject(_EX_RUNDOWN_REF *a1, __int64 a2)
 {
   char v3; // r14
-  __int64 v4; // rdi
+  unsigned __int64 v4; // rdi
   BOOLEAN v5; // al
   struct _KTHREAD *CurrentThread; // rcx
-  signed __int64 *v7; // rsi
+  _EX_RUNDOWN_REF *v7; // rsi
   BOOLEAN v8; // r12
   __int64 *v9; // rax
   __int64 *v10; // rbp
   _EX_RUNDOWN_REF **Count; // rax
   signed __int64 v12; // rax
   signed __int64 v13; // rdx
-  signed __int64 v14; // rtt
+  unsigned __int64 v14; // rtt
 
   v3 = 0;
   v4 = OBJECT_HEADER_TO_HANDLE_REVOCATION_INFO(a2 - 48);
@@ -43,7 +43,7 @@ void __fastcall ObHandleRevocationBlockAddObject(_EX_RUNDOWN_REF *a1, __int64 a2
   {
     v5 = ExAcquireRundownProtection_0(a1 + 3);
     CurrentThread = KeGetCurrentThread();
-    v7 = (signed __int64 *)&a1[2];
+    v7 = a1 + 2;
     v8 = v5;
     --CurrentThread->KernelApcDisable;
     v9 = KeAbPreAcquire((__int64)&a1[2], 0LL);
@@ -70,13 +70,14 @@ void __fastcall ObHandleRevocationBlockAddObject(_EX_RUNDOWN_REF *a1, __int64 a2
       a1[1].Count = v4;
     }
     _m_prefetchw(v7);
-    v12 = *v7;
-    v13 = *v7 - 16;
-    if ( (*v7 & 0xFFFFFFFFFFFFFFF0uLL) <= 0x10 )
+    v12 = v7->Count;
+    v13 = v7->Count - 16;
+    if ( (v7->Count & 0xFFFFFFFFFFFFFFF0uLL) <= 0x10 )
     {
       v13 = 0LL;
     }
-    if ( (v12 & 2) != 0 || (v14 = *v7, v14 != _InterlockedCompareExchange64(v7, v13, v12)) )
+    if ( (v12 & 2) != 0
+      || (v14 = v7->Count, v14 != _InterlockedCompareExchange64((volatile signed __int64 *)v7, v13, v12)) )
     {
       ExfReleasePushLock(&a1[2].Count);
     }

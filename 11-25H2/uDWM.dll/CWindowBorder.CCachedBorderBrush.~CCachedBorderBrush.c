@@ -86,5 +86,5 @@ LABEL_12:
     while ( v13 != (_QWORD *)v1 );
     qword_180130DF0 -= v11;
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 6);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 6);
 }

@@ -41,7 +41,7 @@ __int64 __fastcall PiDevCfgCopyObjectProperties(
   __int64 v23; // r9
   __int64 v24; // r9
   __int64 v25; // rax
-  HANDLE v26; // r9
+  void *v26; // r9
   HANDLE v27; // rcx
   int v28; // eax
   int v29; // [rsp+20h] [rbp-69h]
@@ -149,7 +149,7 @@ LABEL_19:
             v26 = Handle;
             if ( a4 )
             {
-              v26 = (HANDLE)a4;
+              v26 = (void *)a4;
             }
             ObjectProperty = PnpGetObjectProperty(
                                a1,

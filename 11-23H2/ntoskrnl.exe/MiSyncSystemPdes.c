@@ -27,7 +27,7 @@ void __fastcall MiSyncSystemPdes(__int64 a1)
     MiUpdateSystemPdes(a1);
   }
   _InterlockedOr((volatile signed __int32 *)(a1 + 1124), 0x800u);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -33,7 +33,7 @@ __int64 __fastcall MiGetLargePage(
 {
   __int64 v9; // rdi
   __int64 v11; // rsi
-  BOOL v12; // eax
+  _BOOL8 v12; // rax
   unsigned int v13; // ebx
   __int64 v14; // r15
   unsigned int v15; // r8d
@@ -45,31 +45,30 @@ __int64 __fastcall MiGetLargePage(
   __int64 v21; // rdi
   __int64 v22; // rax
   int v23; // eax
-  unsigned int v24; // r15d
+  unsigned int AllFlags; // r15d
   unsigned int *v25; // rsi
   unsigned __int8 CurrentIrql; // bl
   __int64 v28; // rdx
   __int64 v29; // r8
-  int v30; // [rsp+30h] [rbp-C9h] BYREF
-  int v31; // [rsp+34h] [rbp-C5h]
-  int v32; // [rsp+38h] [rbp-C1h]
-  int v33; // [rsp+3Ch] [rbp-BDh] BYREF
+  _KSCHEDULING_GROUP_POLICY v30; // [rsp+30h] [rbp-C9h] BYREF
+  int v31; // [rsp+38h] [rbp-C1h]
+  int v32; // [rsp+3Ch] [rbp-BDh] BYREF
   unsigned __int64 QpcTimeStamp; // [rsp+40h] [rbp-B9h]
-  __int64 v35; // [rsp+48h] [rbp-B1h]
-  __int128 v36; // [rsp+50h] [rbp-A9h] BYREF
-  _OWORD v37[9]; // [rsp+60h] [rbp-99h] BYREF
+  __int64 v34; // [rsp+48h] [rbp-B1h]
+  __int128 v35; // [rsp+50h] [rbp-A9h] BYREF
+  _OWORD v36[9]; // [rsp+60h] [rbp-99h] BYREF
 
   v9 = a3;
-  v35 = a8;
+  v34 = a8;
   QpcTimeStamp = a7;
   v11 = a4;
-  v31 = a3;
-  memset_0(v37, 0, sizeof(v37));
-  v33 = 0;
-  v12 = (a6 & 0x10) != 0;
+  v30.AllFlags = a3;
+  memset_0(v36, 0, sizeof(v36));
   v32 = 0;
-  v30 = v12;
-  v36 = 0LL;
+  v12 = (a6 & 0x10) != 0;
+  v31 = 0;
+  v30.Value = (a6 & 0x10) != 0;
+  v35 = 0LL;
   if ( (a6 & 2) != 0 || (a6 & 4) == 0 )
   {
     v13 = v12 | 0x33410;
@@ -79,36 +78,36 @@ __int64 __fastcall MiGetLargePage(
     v13 = v12 | 0x33400;
   }
   v14 = MiPageSizes[v9];
-  MiInitializePageColorBase(0LL, v9, v11 + 1, (__int64)&v36);
+  MiInitializePageColorBase(0LL, v9, v11 + 1, (__int64)&v35);
   if ( a2 )
   {
-    v16 = &v33;
-    v33 = a2 / (v14 << 12);
+    v16 = &v32;
+    v32 = a2 / (v14 << 12);
   }
   else
   {
     v16 = (volatile signed __int32 *)(a1[2] + 56320 * v11 + (v9 << 10));
   }
-  v15 = DWORD2(v36) & 0xFFF3FFFF | ((a5 & 3) << 18);
+  v15 = DWORD2(v35) & 0xFFF3FFFF | ((a5 & 3) << 18);
   v17 = v15 ^ (unsigned __int8)(_InterlockedExchangeAdd(v16, 1u) ^ v15);
   while ( 1 )
   {
-    Page = MiGetPage(a1, v17, v13);
+    Page = MiGetPage((__int64)a1, v17, v13);
     v20 = Page;
     if ( Page != -1 )
     {
       break;
     }
     if ( QpcTimeStamp
-      && !v32
+      && !v31
       && (unsigned int)MiPerformOnDemandLargePageCoalesce(
                          a1,
-                         v31,
+                         v30.AllFlags,
                          v11,
                          (v17 >> 15) & 1,
                          (struct _KTHREAD *)QpcTimeStamp) )
     {
-      v32 = 1;
+      v31 = 1;
     }
     else
     {
@@ -129,18 +128,18 @@ __int64 __fastcall MiGetLargePage(
   {
     v23 = 0;
   }
-  v24 = v31;
-  v25 = (unsigned int *)v37;
-  v37[0] = 0LL;
-  LODWORD(v37[0]) = 129;
+  AllFlags = v30.AllFlags;
+  v25 = (unsigned int *)v36;
+  v36[0] = 0LL;
+  LODWORD(v36[0]) = 129;
   if ( v23 )
   {
-    if ( v35 )
+    if ( v34 )
     {
-      v25 = (unsigned int *)v35;
+      v25 = (unsigned int *)v34;
     }
-    MiAddPageToHeatList(v25, v20, v31);
-    if ( v25[1] && v25 == (unsigned int *)v37 )
+    MiAddPageToHeatList(v25, v20, v30.AllFlags);
+    if ( v25[1] && v25 == (unsigned int *)v36 )
     {
       MiIssuePageHeatList((int *)v25, v28, v29);
     }
@@ -152,18 +151,18 @@ __int64 __fastcall MiGetLargePage(
     {
       MiIssuePageHeatList((int *)v25, v20, v19);
     }
-    MiZeroLargePage(0LL, v21, v24, a5, v30);
+    MiZeroLargePage(0LL, v21, AllFlags, a5, v30.Value);
     *(_QWORD *)(v21 + 16) &= 0xFFFFFFFFFFFFFC1FuLL;
   }
   if ( (v13 & 1) != 0 )
   {
     CurrentIrql = 17;
-    v30 = 0;
+    v30.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v21 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v30);
+        KeYieldProcessorEx(&v30);
       }
       while ( *(__int64 *)(v21 + 24) < 0 );
     }
@@ -180,12 +179,12 @@ __int64 __fastcall MiGetLargePage(
       LOBYTE(v20) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v20);
     }
-    v30 = 0;
+    v30.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v21 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v30);
+        KeYieldProcessorEx(&v30);
       }
       while ( *(__int64 *)(v21 + 24) < 0 );
     }
@@ -197,8 +196,7 @@ __int64 __fastcall MiGetLargePage(
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v20) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v20);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }

@@ -34,7 +34,7 @@ __int64 __fastcall CSharedStreamGroupProxy::CompareEffectTogglesProcessingModePa
   void *v17; // r9
   __int64 j; // rax
   __int64 v19; // rcx
-  _QWORD *v20; // r8
+  _RTL_RUN_ONCE v20; // r8
   _QWORD *k; // rax
   __int64 v22; // rcx
   _QWORD *m; // rcx
@@ -110,8 +110,8 @@ LABEL_11:
         }
         if ( j != *((_QWORD *)&v27 + 1) && *(_DWORD *)(j + 16) && *(_DWORD *)(j + 20) == 1 )
         {
-          v20 = this[35].Ptr;
-          for ( k = this[34].Ptr; k != v20; k += 2 )
+          v20.Ptr = this[35].Ptr;
+          for ( k = this[34].Ptr; k != v20.Ptr; k += 2 )
           {
             v22 = *k - v29;
             if ( *k == (_QWORD)v29 )
@@ -135,7 +135,7 @@ LABEL_11:
               break;
             }
           }
-          if ( (k == v20) != (m == *((_QWORD **)a2 + 1)) )
+          if ( (k == v20.Ptr) != (m == *((_QWORD **)a2 + 1)) )
           {
             *(_DWORD *)a3 = 0;
             if ( v17 )

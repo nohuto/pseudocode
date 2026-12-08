@@ -12,6 +12,6 @@ __int64 __fastcall lambda_7898feb84faeb40ccb249215a3128990_::_lambda_7898feb84fa
 {
   __int64 v2; // rcx
 
-  std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>(a1, a2);
+  std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>((IID *)a1, a2);
   return v2;
 }

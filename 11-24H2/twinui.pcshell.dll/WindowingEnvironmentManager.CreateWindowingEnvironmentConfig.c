@@ -21,7 +21,7 @@ __int64 __fastcall WindowingEnvironmentManager::CreateWindowingEnvironmentConfig
   DWORD CurrentThreadId; // eax
   __int64 v12; // rcx
   int v13; // eax
-  __int64 (__fastcall *v14)(Microsoft::WRL::FtmBase *, __int64, void **); // rax
+  __int64 (__fastcall *v14)(Microsoft::WRL::FtmBase *, GUID *, void **); // rax
   int v15; // eax
   const char *v16; // r9
   __int64 result; // rax
@@ -100,17 +100,17 @@ __int64 __fastcall WindowingEnvironmentManager::CreateWindowingEnvironmentConfig
         ReleaseSRWLockExclusive(v5);
       }
     }
-    v14 = **(__int64 (__fastcall ***)(Microsoft::WRL::FtmBase *, __int64, void **))v22;
+    v14 = **(__int64 (__fastcall ***)(Microsoft::WRL::FtmBase *, GUID *, void **))v22;
     if ( v14 == Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IWindowingEnvironmentConfig,IWindowingEnvironmentConfigInternal>> )
     {
       v15 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IWindowingEnvironmentConfig,IWindowingEnvironmentConfigInternal>>(
               v22,
-              (__int64)&GUID_3c32be79_d44b_4c43_b19b_12f70e686f35,
+              &GUID_3c32be79_d44b_4c43_b19b_12f70e686f35,
               a3);
     }
     else
     {
-      v15 = v14(v22, (__int64)&GUID_3c32be79_d44b_4c43_b19b_12f70e686f35, a3);
+      v15 = v14(v22, &GUID_3c32be79_d44b_4c43_b19b_12f70e686f35, a3);
     }
     if ( v15 < 0 )
     {
@@ -133,7 +133,7 @@ __int64 __fastcall WindowingEnvironmentManager::CreateWindowingEnvironmentConfig
     LODWORD(v22) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x70,
-                     (unsigned int)"pcshell\\twinui\\windowingenvironment\\lib\\windowingenvironmentmanager.cpp",
+                     (__int64)"pcshell\\twinui\\windowingenvironment\\lib\\windowingenvironmentmanager.cpp",
                      v16);
     return (unsigned int)v22;
   }

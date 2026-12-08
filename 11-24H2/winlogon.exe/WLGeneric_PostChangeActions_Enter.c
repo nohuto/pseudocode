@@ -21,11 +21,11 @@ void __fastcall WLGeneric_PostChangeActions_Enter(struct _StateMachineCallContex
   _TP_TIMER *v2[5]; // [rsp+20h] [rbp-28h] BYREF
 
   v1 = (struct _WLSM_GLOBAL_CONTEXT *)*((_QWORD *)a1 + 1);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, (__int64)&WPP_341afdf3c4393d1fdd794db9478168e2_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_341afdf3c4393d1fdd794db9478168e2_Traceguids);
   }
   RecordBlackboxInfo(L"WluiReleaseContext", 1, v1);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_HangDetectionOnLogonUICallouts2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_HangDetectionOnLogonUICallouts2>::GetImpl'::`2'::impl) )

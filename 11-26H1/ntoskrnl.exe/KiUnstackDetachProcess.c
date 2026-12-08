@@ -255,7 +255,7 @@ __int64 __fastcall KiUnstackDetachProcess(__int64 a1, int a2)
   {
     if ( result )
     {
-      return KiDetachProcess(a1, a2);
+      return KiDetachProcess((PRKAPC_STATE)a1, a2);
     }
     else
     {
@@ -326,7 +326,7 @@ LABEL_12:
         {
           break;
         }
-        KiReleaseThreadLockLowerIrql(CurrentThread, 0LL);
+        KiReleaseThreadLockLowerIrql((__int64)CurrentThread, 0);
         KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, &v38);
       }
       if ( !CurrentThread->ApcStateIndex

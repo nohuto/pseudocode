@@ -9,7 +9,7 @@
  *     memset
  */
 
-__int64 __fastcall DrvLogDiagDisplayChange(__int64 a1, int a2)
+__int64 __fastcall DrvLogDiagDisplayChange(struct _VIDEO_WIN32K_CALLBACKS_PARAMS *a1, int a2)
 {
   __int64 DxgkWin32kInterface; // rax
   _QWORD v6[10]; // [rsp+20h] [rbp-60h] BYREF
@@ -19,9 +19,9 @@ __int64 __fastcall DrvLogDiagDisplayChange(__int64 a1, int a2)
   memset(&v6[1], 0, 36);
   if ( a1 )
   {
-    LODWORD(v6[7]) = *(_DWORD *)a1;
-    v6[8] = *(_QWORD *)(a1 + 16);
-    HIDWORD(v6[7]) = *(_DWORD *)(a1 + 24);
+    LODWORD(v6[7]) = a1->CalloutType;
+    v6[8] = a1->Param;
+    HIDWORD(v6[7]) = a1->Status;
     BYTE4(v6[6]) = 0;
   }
   else

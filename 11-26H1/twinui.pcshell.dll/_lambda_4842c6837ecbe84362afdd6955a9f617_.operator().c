@@ -25,7 +25,7 @@ __int64 __fastcall lambda_4842c6837ecbe84362afdd6955a9f617_::operator()(_QWORD *
   unsigned int v9; // [rsp+20h] [rbp-28h] BYREF
   __int128 v10; // [rsp+28h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  volatile signed __int32 *v12; // [rsp+50h] [rbp+8h] BYREF
+  struct IUnknown v12; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = (int *)a1[1];
   v3 = *(_QWORD *)(*a1 + 152LL);
@@ -38,26 +38,26 @@ __int64 __fastcall lambda_4842c6837ecbe84362afdd6955a9f617_::operator()(_QWORD *
   {
     winrt::check_hresult((signed int *)&v12, v4, &v9);
     v5 = *(_QWORD *)(a1[2] + 56LL);
-    v12 = (volatile signed __int32 *)v5;
+    v12.lpVtbl = (IUnknownVtbl *)v5;
     if ( v5 )
     {
       _InterlockedIncrement((volatile signed __int32 *)(v5 + 320));
     }
     tip2::details::shared_data<1,0,0>::begin_update(v5 + 8);
     *(_BYTE *)(v5 + 280) = 1;
-    tip2::test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>::~test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>(&v12);
-    v12 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*a1 + 152LL), (__int64 *)&v12);
+    tip2::test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>::~test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>((volatile signed __int32 **)&v12);
+    v12.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*a1 + 152LL), &v12);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
     v6 = *(_QWORD *)(a1[2] + 56LL);
-    v12 = (volatile signed __int32 *)v6;
+    v12.lpVtbl = (IUnknownVtbl *)v6;
     if ( v6 )
     {
       _InterlockedIncrement((volatile signed __int32 *)(v6 + 320));
     }
     tip2::details::shared_data<1,0,0>::begin_update(v6 + 8);
     *(_BYTE *)(v6 + 275) = 1;
-    tip2::test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>::~test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>(&v12);
+    tip2::test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>::~test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>((volatile signed __int32 **)&v12);
     if ( *(_DWORD *)(a1[2] + 32LL) )
     {
       wil::details::ThreadFailureCallbackHolder::StopWatching((wil::details::ThreadFailureCallbackHolder *)(a1[2] + 8LL));

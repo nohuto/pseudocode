@@ -13,10 +13,10 @@ void __fastcall CUser::WaitForConnectionCompletion(CUser *this)
   v1 = (void *)*((_QWORD *)this + 59);
   if ( v1
     && WaitForSingleObject(v1, 0x1Eu) == 258
-    && WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x2000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x2000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xB5u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xB5u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
   }
 }

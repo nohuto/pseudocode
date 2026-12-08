@@ -24,7 +24,7 @@ char __fastcall NtfsFastLock(
         BOOLEAN ExclusiveLock,
         _IO_STATUS_BLOCK *a8)
 {
-  PIO_STATUS_BLOCK v9; // rbx
+  _IO_STATUS_BLOCK *v9; // rbx
   char v10; // si
   char v11; // r12
   _BYTE *FsContext2; // rax
@@ -82,7 +82,7 @@ char __fastcall NtfsFastLock(
       *(_DWORD *)v16->Data4 |= 2u;
       if ( *((_QWORD *)FsContext + 73) )
       {
-        NtfsAcquireSharedFcb((__int64)v16, v14, (__int64)FsContext, 1);
+        NtfsAcquireSharedFcb(v16, v14, (__int64)FsContext, 1);
         v10 = 1;
       }
       else

@@ -37,7 +37,7 @@ __int64 __fastcall ShellTargetingTracker::InvokeBackContract(RTL_SRWLOCK *a1, in
       && ((*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*Ptr + 32LL))(*Ptr) & 1) != 0 )
     {
       v6 = lambda_87f403e9fc1a74a18294241cbaea1d3b_::_lambda_87f403e9fc1a74a18294241cbaea1d3b_(
-             &v12,
+             (HSTRING_HEADER *)&v12,
              (__int64)&a1[-16],
              Ptr);
       v7 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_3eafe3b47ea3019257372ae3da8bcc61_____lambda_3eafe3b47ea3019257372ae3da8bcc61___(

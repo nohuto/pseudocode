@@ -44,26 +44,26 @@ __int64 __fastcall TaskViewHost::Show(__int64 a1, IUnknown *a2, volatile signed 
   unsigned __int32 v14; // ebx
   volatile signed __int32 *v15; // rbx
   volatile signed __int32 *v16; // rbx
-  void *v17; // r12
-  __int64 v18; // r13
+  struct IUnknown *v17; // r12
+  struct IUnknown *v18; // r13
   volatile signed __int32 *v19; // rbx
   int Frames; // eax
   __int64 v21; // rbx
-  volatile signed __int32 *v22; // [rsp+50h] [rbp-478h] BYREF
+  struct IUnknown v22; // [rsp+50h] [rbp-478h] BYREF
   void *ppvOut; // [rsp+58h] [rbp-470h] BYREF
-  volatile signed __int32 *v24; // [rsp+60h] [rbp-468h] BYREF
+  struct IUnknown *v24; // [rsp+60h] [rbp-468h] BYREF
   __int64 v25; // [rsp+68h] [rbp-460h] BYREF
   int v26; // [rsp+70h] [rbp-458h]
   __int64 v27; // [rsp+78h] [rbp-450h]
   __int64 v28; // [rsp+80h] [rbp-448h]
   char v29; // [rsp+88h] [rbp-440h]
-  __int64 v30; // [rsp+90h] [rbp-438h]
+  struct IUnknown *v30; // [rsp+90h] [rbp-438h]
   _QWORD v31[42]; // [rsp+A0h] [rbp-428h] BYREF
   _QWORD v32[42]; // [rsp+1F0h] [rbp-2D8h] BYREF
   _QWORD v33[42]; // [rsp+340h] [rbp-188h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+4C8h] [rbp+0h]
 
-  v24 = a3;
+  v24 = (struct IUnknown *)a3;
   v27 = a1;
   v25 = (a1 + 24) & -(__int64)(a1 != 0);
   v26 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(v25, 1);
@@ -87,25 +87,25 @@ __int64 __fastcall TaskViewHost::Show(__int64 a1, IUnknown *a2, volatile signed 
       case 1:
         *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::operator->(
                        (volatile signed __int32 **)(a1 + 760),
-                       &v22)
+                       (volatile signed __int32 **)&v22)
         + 71) = 1;
         break;
       case 2:
         *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::operator->(
                        (volatile signed __int32 **)(a1 + 760),
-                       &v22)
+                       (volatile signed __int32 **)&v22)
         + 71) = 2;
         break;
       case 4:
         *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::operator->(
                        (volatile signed __int32 **)(a1 + 760),
-                       &v22)
+                       (volatile signed __int32 **)&v22)
         + 71) = 3;
         break;
       case 8:
         *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::operator->(
                        (volatile signed __int32 **)(a1 + 760),
-                       &v22)
+                       (volatile signed __int32 **)&v22)
         + 71) = 4;
         break;
       default:
@@ -116,16 +116,16 @@ __int64 __fastcall TaskViewHost::Show(__int64 a1, IUnknown *a2, volatile signed 
   {
     *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::operator->(
                    (volatile signed __int32 **)(a1 + 760),
-                   &v22)
+                   (volatile signed __int32 **)&v22)
     + 71) = 0;
   }
-  tip2::test_data_control<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::~test_data_control<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>(&v22);
+  tip2::test_data_control<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::~test_data_control<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>((volatile signed __int32 **)&v22);
 LABEL_12:
   v28 = a1;
   v29 = 1;
   v9 = CMultitaskingViewHostBase<IAllUpViewHost>::_RegisterForMonitorEvents(a1, a2);
   v10 = v9;
-  v22 = (volatile signed __int32 *)(a1 + 232);
+  v22.lpVtbl = (IUnknownVtbl *)(a1 + 232);
   if ( v9 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -143,18 +143,18 @@ LABEL_14:
   *(_DWORD *)(a1 + 280) = a4;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 232),
-    (__int64)a2);
+    a2);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 240),
-    (__int64)v24);
+    v24);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_RLTM>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_RLTM>::GetImpl'::`2'::impl)
     || !TabletModeHelpers::IsTabletMode(v12) )
   {
     v16 = (volatile signed __int32 *)Platform::Details::Heap::Allocate(128LL, 232LL);
-    v24 = v16;
-    v17 = (void *)to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopController>((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 192));
+    v24 = (struct IUnknown *)v16;
+    v17 = (struct IUnknown *)to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopController>((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 192));
     ppvOut = v17;
-    v18 = to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopDataSource>((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 176));
+    v18 = (struct IUnknown *)to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopDataSource>((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 176));
     v30 = v18;
     v19 = (volatile signed __int32 *)XamlAllUpViewController::XamlAllUpViewController(
                                        (__int64)v16,
@@ -165,13 +165,13 @@ LABEL_14:
                                        *(IUnknown **)(a1 + 248),
                                        *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64))(a1 + 80),
                                        0LL,
-                                       v18,
+                                       (__int64)v18,
                                        (__int64)v17);
-    v24 = v19;
+    v24 = (struct IUnknown *)v19;
     __abi_winrt_ptr_assign((_QWORD *)(a1 + 208), (unsigned __int64)(v19 + 4) & -(__int64)(v19 != 0LL));
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v19);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v19);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v18);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v17);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v17);
   }
   else
   {
@@ -197,7 +197,7 @@ LABEL_14:
       CThreadUseDetector::~CThreadUseDetector((LPCRITICAL_SECTION *)&v25);
       return v14;
     }
-    v24 = (volatile signed __int32 *)Platform::Details::Heap::Allocate(128LL, 232LL);
+    v24 = (struct IUnknown *)Platform::Details::Heap::Allocate(128LL, 232LL);
     v15 = (volatile signed __int32 *)XamlAllUpViewController::XamlAllUpViewController(
                                        (__int64)v24,
                                        a1,
@@ -209,9 +209,9 @@ LABEL_14:
                                        (__int64)ppvOut,
                                        0LL,
                                        0LL);
-    v24 = v15;
+    v24 = (struct IUnknown *)v15;
     __abi_winrt_ptr_assign((_QWORD *)(a1 + 208), (unsigned __int64)(v15 + 4) & -(__int64)(v15 != 0LL));
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v15);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v15);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppvOut);
   }
   Frames = TaskViewHost::CreateFrames((TaskViewHost *)a1);
@@ -230,9 +230,9 @@ LABEL_14:
   v21 = (__int64)(*(_QWORD *)(a1 + 328) - *(_QWORD *)(a1 + 320)) >> 3;
   *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::operator->(
                  (volatile signed __int32 **)(a1 + 760),
-                 &v24)
+                 (volatile signed __int32 **)&v24)
   + 70) = v21;
-  tip2::test_data_control<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::~test_data_control<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>(&v24);
+  tip2::test_data_control<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::~test_data_control<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>((volatile signed __int32 **)&v24);
   (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 88) + 24LL))(
     *(_QWORD *)(a1 + 88),
     *(unsigned int *)(a1 + 72));

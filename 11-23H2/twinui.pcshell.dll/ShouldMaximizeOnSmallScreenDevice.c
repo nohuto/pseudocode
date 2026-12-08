@@ -70,7 +70,11 @@ bool __fastcall ShouldMaximizeOnSmallScreenDevice(
   }
   v6 = *this;
   v25 = 0LL;
-  if ( (int)(*v6)((ApplicationViewHelpers *)this, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, (__int64 *)&v25) < 0 )
+  if ( ((int (__fastcall *)(__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *), GUID *, __int64 **, int *))*v6)(
+         this,
+         &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b,
+         &v25,
+         a4) < 0 )
   {
     WindowForView = (HWND)ApplicationViewHelpers::GetWindowForView(this, v7);
     v9 = GetPropW(WindowForView, L"DontMaximizeOnSmallScreen") != HANDLE_FLAG_INHERIT;

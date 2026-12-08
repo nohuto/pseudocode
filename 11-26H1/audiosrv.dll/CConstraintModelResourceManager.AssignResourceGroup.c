@@ -50,7 +50,7 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
   int ResourceGroupOrderByPriority; // edi
   int v13; // r12d
   __int64 v14; // rcx
-  _QWORD *p_Type; // rdx
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rdx
   __int64 v16; // rsi
   __int64 v17; // rcx
   unsigned int v18; // r14d
@@ -72,7 +72,7 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
   const wchar_t *v34; // r9
   int v35; // r14d
   struct AudioSrvTelemetryProvider *v36; // rax
-  const wchar_t *v37; // rax
+  _RTL_CRITICAL_SECTION *v37; // rax
   __int64 v38; // r8
   __int64 v39; // r9
   int v40; // r14d
@@ -85,7 +85,7 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
   __int64 v47; // rdx
   const wchar_t *v48; // r8
   struct AudioSrvTelemetryProvider *v49; // rax
-  const wchar_t *v50; // rax
+  _RTL_CRITICAL_SECTION *v50; // rax
   __int64 v51; // r8
   __int64 v52; // r9
   ResourceGroupInstance **v53; // rax
@@ -97,7 +97,7 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
   __int64 v59; // rdx
   const wchar_t *v60; // r8
   struct AudioSrvTelemetryProvider *v61; // rax
-  const wchar_t *v62; // rax
+  _RTL_CRITICAL_SECTION *v62; // rax
   __int64 v63; // r8
   __int64 v64; // r9
   unsigned __int64 *v66; // [rsp+28h] [rbp-D8h]
@@ -110,13 +110,13 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
   int v73; // [rsp+64h] [rbp-9Ch] BYREF
   int v74; // [rsp+68h] [rbp-98h] BYREF
   unsigned __int64 v75; // [rsp+70h] [rbp-90h] BYREF
-  _QWORD *v76; // [rsp+78h] [rbp-88h] BYREF
+  _RTL_CRITICAL_SECTION_DEBUG *v76; // [rsp+78h] [rbp-88h] BYREF
   unsigned int v77; // [rsp+80h] [rbp-80h] BYREF
   CConstraintModelResourceManager *v78; // [rsp+88h] [rbp-78h] BYREF
   const wchar_t *v79; // [rsp+90h] [rbp-70h] BYREF
   const wchar_t *v80; // [rsp+98h] [rbp-68h] BYREF
   struct _ResourceInfo *v81; // [rsp+A0h] [rbp-60h] BYREF
-  const wchar_t *v82[3]; // [rsp+A8h] [rbp-58h] BYREF
+  LPCRITICAL_SECTION v82[3]; // [rsp+A8h] [rbp-58h] BYREF
   __int64 v83; // [rsp+C0h] [rbp-40h] BYREF
   int v84; // [rsp+C8h] [rbp-38h]
   _BYTE v85[256]; // [rsp+CCh] [rbp-34h] BYREF
@@ -173,13 +173,13 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
     v98 = 0LL;
     v99 = 0LL;
     ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-      (__int64)v82,
+      (struct _GUID *)v82,
       this + 2);
-    p_Type = &this[3].DebugInfo->Type;
-    v76 = p_Type;
-    while ( p_Type )
+    DebugInfo = this[3].DebugInfo;
+    v76 = DebugInfo;
+    while ( DebugInfo )
     {
-      v16 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v14, (__int64)p_Type);
+      v16 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v14, (__int64)DebugInfo);
       if ( EndpointInfo::operator==((__int64)v100, v16 + 304) && *(_DWORD *)(v16 + 436) )
       {
         v13 = 1;
@@ -189,10 +189,10 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
       }
       ATL::CAtlList<ATL::CAutoPtr<ReacquireResourceWorkItem>,ATL::CAutoPtrElementTraits<ReacquireResourceWorkItem>>::GetNext(
         v17,
-        &v76);
-      p_Type = v76;
+        (_QWORD **)&v76);
+      DebugInfo = v76;
     }
-    ATL::CCritSecLock::~CCritSecLock((LPCRITICAL_SECTION *)v82);
+    ATL::CCritSecLock::~CCritSecLock(v82);
     LODWORD(v75) = 0;
     IsEndpointDefaultAudioEndpoint(a2, (int *)&v75);
     v18 = 0;
@@ -225,9 +225,9 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
                                                &v75);
               if ( ResourceGroupOrderByPriority < 0 )
               {
-                if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                  && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-                  && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+                  && WPP_GLOBAL_Control->Level >= 3u )
                 {
                   PrintableId = EndpointInfo::GetPrintableId(a3);
                   LODWORD(v71) = ResourceGroupOrderByPriority;
@@ -286,10 +286,10 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
             v74 = v35;
             v73 = v19;
             v72 = *((_DWORD *)a3 + 24);
-            v37 = (const wchar_t *)((char *)a3 + 64);
+            v37 = (_RTL_CRITICAL_SECTION *)((char *)a3 + 64);
             if ( *((_QWORD *)a3 + 11) > 7uLL )
             {
-              v37 = *(const wchar_t **)v37;
+              v37 = (_RTL_CRITICAL_SECTION *)v37->DebugInfo;
             }
             v82[0] = v37;
             v79 = EndpointInfo::GetPrintableId(a3);
@@ -301,7 +301,7 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
               v39,
               &v80,
               &v79,
-              v82,
+              (const wchar_t **)v82,
               (__int64)&v72,
               (__int64)&v73,
               (__int64)&v74,
@@ -320,9 +320,9 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
                    ResourceGroupOrderByPriority = v40,
                    v40 < 0) )
         {
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+            && WPP_GLOBAL_Control->Level >= 3u )
           {
             v41 = EndpointInfo::GetPrintableId(a3);
             LODWORD(v70) = v40;
@@ -333,9 +333,9 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
         }
         else
         {
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             v45 = EndpointInfo::GetPrintableId(a3);
             LODWORD(v69) = v19;
@@ -349,10 +349,10 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
             v74 = 0;
             v73 = v19;
             v72 = *((_DWORD *)a3 + 24);
-            v50 = (const wchar_t *)((char *)a3 + 64);
+            v50 = (_RTL_CRITICAL_SECTION *)((char *)a3 + 64);
             if ( *((_QWORD *)a3 + 11) > 7uLL )
             {
-              v50 = *(const wchar_t **)v50;
+              v50 = (_RTL_CRITICAL_SECTION *)v50->DebugInfo;
             }
             v82[0] = v50;
             v79 = EndpointInfo::GetPrintableId(a3);
@@ -364,7 +364,7 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
               v52,
               &v80,
               &v79,
-              v82,
+              (const wchar_t **)v82,
               (__int64)&v72,
               (__int64)&v73,
               (__int64)&v74,
@@ -376,9 +376,9 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
                                            1);
           if ( ResourceGroupOrderByPriority < 0 )
           {
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+              && WPP_GLOBAL_Control->Level >= 3u )
             {
               v57 = EndpointInfo::GetPrintableId(a3);
               LODWORD(v68) = ResourceGroupOrderByPriority;
@@ -429,13 +429,13 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
         }
         v80 = v26;
         v79 = EndpointInfo::GetPrintableId(a3);
-        v82[0] = (const wchar_t *)(v24 + 8);
+        v82[0] = (LPCRITICAL_SECTION)(v24 + 8);
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
           v27,
           byte_1801B70AC,
           v27,
           v28,
-          v82,
+          (const wchar_t **)v82,
           &v79,
           &v80,
           (__int64)&v76,
@@ -464,10 +464,10 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
     v74 = a7;
     v73 = v19;
     v72 = *((_DWORD *)a3 + 24);
-    v62 = (const wchar_t *)((char *)a3 + 64);
+    v62 = (_RTL_CRITICAL_SECTION *)((char *)a3 + 64);
     if ( *((_QWORD *)a3 + 11) > 7uLL )
     {
-      v62 = *(const wchar_t **)v62;
+      v62 = (_RTL_CRITICAL_SECTION *)v62->DebugInfo;
     }
     v82[0] = v62;
     v79 = EndpointInfo::GetPrintableId(a3);
@@ -477,7 +477,7 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
       v63,
       v64,
       &v79,
-      v82,
+      (const wchar_t **)v82,
       (__int64)&v72,
       (__int64)&v73,
       (__int64)&v74,

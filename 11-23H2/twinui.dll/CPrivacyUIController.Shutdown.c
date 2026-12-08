@@ -12,38 +12,38 @@
 void __fastcall CPrivacyUIController::Shutdown(CPrivacyUIController *this)
 {
   RTL_SRWLOCK *v1; // rbx
-  PVOID *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   RTL_SRWLOCK *v4; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = (RTL_SRWLOCK *)((char *)this + 96);
   AcquireSRWLockExclusive((PSRWLOCK)this + 12);
   v4 = v1;
-  v3 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  v3 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x12u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
-    v3 = (PVOID *)WPP_GLOBAL_Control;
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+    v3 = WPP_GLOBAL_Control;
   }
   if ( *((_DWORD *)this + 38) )
   {
-    if ( v3 != &WPP_GLOBAL_Control && (*((_BYTE *)v3 + 28) & 1) != 0 && *((_BYTE *)v3 + 25) >= 3u )
+    if ( v3 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v3->Flags[0] & 1) != 0 && v3->Level >= 3u )
     {
-      WPP_SF_((__int64)v3[2], 0x13u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+      WPP_SF_(v3->Logger, 0x13u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
     }
     (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 20) + 32LL))(
       *((_QWORD *)this + 20),
       *((unsigned int *)this + 38));
     *((_DWORD *)this + 38) = 0;
     Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)this + 20);
-    v3 = (PVOID *)WPP_GLOBAL_Control;
+    v3 = WPP_GLOBAL_Control;
   }
   if ( *((_DWORD *)this + 44) )
   {
-    if ( v3 != &WPP_GLOBAL_Control && (*((_BYTE *)v3 + 28) & 1) != 0 && *((_BYTE *)v3 + 25) >= 3u )
+    if ( v3 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v3->Flags[0] & 1) != 0 && v3->Level >= 3u )
     {
-      WPP_SF_((__int64)v3[2], 0x14u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+      WPP_SF_(v3->Logger, 0x14u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
     }
     (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 23) + 40LL))(
       *((_QWORD *)this + 23),

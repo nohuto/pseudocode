@@ -29,7 +29,7 @@ void __fastcall ndisPeriodicReceivesWorker(struct _NDIS_MINIPORT_BLOCK *a1)
   if ( BYTE1(dword_1C00F76B0) )
   {
     v2 = 1;
-    ndisTracePeriodicReceivesStart((__int64)a1);
+    ndisTracePeriodicReceivesStart(a1);
     Clock = WmiGetClock(0LL, 0LL);
   }
   else
@@ -44,7 +44,7 @@ void __fastcall ndisPeriodicReceivesWorker(struct _NDIS_MINIPORT_BLOCK *a1)
   if ( v2 )
   {
     v6 = WmiGetClock(0LL, 0LL);
-    ndisTracePeriodicReceivesEnd((__int64)a1, v6 - Clock, v5);
+    ndisTracePeriodicReceivesEnd(a1, v6 - Clock, v5);
   }
   a1->PeriodicReceiveQueue.WorkItemQueued = 0;
   _InterlockedOr(v7, 0);

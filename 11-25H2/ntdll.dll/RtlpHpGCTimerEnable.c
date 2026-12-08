@@ -56,7 +56,7 @@ __int64 __fastcall RtlpHpGCTimerEnable(__int64 a1, __int64 a2)
     {
       Heap->Work.CleanupGroupMember.AllocCaller.ReturnAddress = retaddr;
       v3 = TppInitializeTimer(
-             (__int64)Heap,
+             Heap,
              0,
              (__int64)&Timer,
              (__int64)v8,

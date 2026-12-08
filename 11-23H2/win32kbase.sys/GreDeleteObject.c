@@ -42,9 +42,9 @@ __int64 __fastcall GreDeleteObject(struct HOBJ__ *a1)
 {
   unsigned int v2; // eax
   _DWORD *v3; // r13
-  __int64 v4; // rcx
-  unsigned int v5; // edi
-  int v6; // ebx
+  unsigned int v4; // edi
+  int v5; // ebx
+  int v6; // ecx
   _DWORD *v7; // rbx
   unsigned __int64 v8; // rdx
   __int64 v9; // rcx
@@ -59,48 +59,46 @@ __int64 __fastcall GreDeleteObject(struct HOBJ__ *a1)
   PVOID v18; // rax
   __int64 v19; // r13
   int v20; // ebx
-  __int64 v21; // rax
-  struct OBJECT *v22; // rax
+  struct OBJECT *v21; // rax
+  ULONG_PTR v22; // r14
   __int64 v23; // rcx
-  ULONG_PTR v24; // r14
-  __int64 v25; // rcx
-  void *v26; // r8
-  char *v27; // rdi
-  unsigned int *v28; // rsi
-  NSInstrumentation::CLeakTrackingAllocator *v29; // rbx
-  __int64 v30; // rbx
-  unsigned __int64 *v31; // rdi
+  void *v24; // r8
+  char *v25; // rdi
+  unsigned int *v26; // rsi
+  NSInstrumentation::CLeakTrackingAllocator *v27; // rbx
+  __int64 v28; // rbx
+  unsigned __int64 *v29; // rdi
   _QWORD *i; // rsi
-  __int64 v33; // r12
-  unsigned __int64 v34; // r8
-  __int64 v35; // rdx
-  unsigned __int64 *v36; // rbx
-  ULONG v37; // esi
+  __int64 v31; // r12
+  unsigned __int64 v32; // r8
+  __int64 v33; // rdx
+  unsigned __int64 *v34; // rbx
+  ULONG v35; // esi
+  unsigned int v37; // eax
+  unsigned int v38; // eax
   unsigned int v39; // eax
   unsigned int v40; // eax
-  unsigned int v41; // eax
-  unsigned int v42; // eax
-  _ERESOURCE *v44; // rdi
-  void *v45; // rcx
-  unsigned int v46; // eax
-  unsigned int v47; // r15d
-  bool v48; // cc
+  _ERESOURCE *v42; // rdi
+  void *v43; // rcx
+  unsigned int v44; // eax
+  unsigned int v45; // r15d
+  bool v46; // cc
   __int64 *CurrentProcessWin32Process; // rax
-  __int64 *v50; // rbx
+  __int64 *v48; // rbx
   __int64 ProcessWow64Process; // rax
-  int v52; // ecx
-  unsigned __int64 v53; // r13
-  NSInstrumentation::CPointerHashTable *v54; // rcx
-  void *v55; // r8
-  int v56; // ecx
-  __int64 v57; // [rsp+48h] [rbp-49h]
-  __int64 v58; // [rsp+58h] [rbp-39h] BYREF
-  unsigned int v59; // [rsp+60h] [rbp-31h]
+  int v50; // ecx
+  unsigned __int64 v51; // r13
+  NSInstrumentation::CPointerHashTable *v52; // rcx
+  void *v53; // r8
+  int v54; // ecx
+  __int64 v55; // [rsp+48h] [rbp-49h]
+  __int64 v56; // [rsp+58h] [rbp-39h] BYREF
+  int v57; // [rsp+60h] [rbp-31h]
   PVOID Entry[5]; // [rsp+78h] [rbp-19h] BYREF
-  struct HOBJ__ *v61; // [rsp+A0h] [rbp+Fh]
-  void *v62; // [rsp+F8h] [rbp+67h] BYREF
-  _ERESOURCE *v63; // [rsp+100h] [rbp+6Fh] BYREF
-  PVOID v64; // [rsp+108h] [rbp+77h]
+  struct HOBJ__ *v59; // [rsp+A0h] [rbp+Fh]
+  void *v60; // [rsp+F8h] [rbp+67h] BYREF
+  _ERESOURCE *v61; // [rsp+100h] [rbp+6Fh] BYREF
+  PVOID v62; // [rsp+108h] [rbp+77h]
 
   if ( ((unsigned int)a1 & 0x800000) != 0 )
   {
@@ -113,68 +111,67 @@ __int64 __fastcall GreDeleteObject(struct HOBJ__ *a1)
     if ( !Entry[0] || *((_DWORD *)Entry[0] + 19) )
     {
 LABEL_115:
-      v5 = 0;
+      v4 = 0;
 LABEL_55:
       RGNOBJAPI::~RGNOBJAPI((RGNOBJAPI *)Entry);
-      return v5;
+      return v4;
     }
     v3 = 0LL;
-    HANDLELOCK::HANDLELOCK((HANDLELOCK *)&v58);
-    v5 = 1;
-    if ( !v59 )
+    HANDLELOCK::HANDLELOCK((HANDLELOCK *)&v56);
+    v4 = 1;
+    if ( !v57 )
     {
-      v6 = *(_DWORD *)Entry[0];
+      v5 = *(_DWORD *)Entry[0];
       HANDLELOCK::vLockHandle(
-        (HANDLELOCK *)&v58,
+        (HANDLELOCK *)&v56,
         (unsigned __int16)*(_DWORD *)Entry[0] | (*(_DWORD *)Entry[0] >> 8) & 0xFF0000,
         1,
         0,
         0);
-      v4 = v59;
-      if ( !v59 )
+      v6 = v57;
+      if ( !v57 )
       {
         goto LABEL_33;
       }
-      if ( *(_BYTE *)(v58 + 14) != 4 || *(_WORD *)(v58 + 12) != HIWORD(v6) )
+      if ( *(_BYTE *)(v56 + 14) != 4 || *(_WORD *)(v56 + 12) != HIWORD(v5) )
       {
-        HANDLELOCK::vUnlock((HANDLELOCK *)&v58);
-        v4 = v59;
+        HANDLELOCK::vUnlock((HANDLELOCK *)&v56);
+        v6 = v57;
       }
-      if ( !(_DWORD)v4 )
+      if ( !v6 )
       {
 LABEL_33:
-        v21 = SGDGetSessionState(v4);
-        if ( v61 != *(struct HOBJ__ **)(*(_QWORD *)(v21 + 24) + 6392LL) )
+        if ( v59 != *(struct HOBJ__ **)(*(_QWORD *)(SGDGetSessionState() + 24) + 6392LL) )
         {
-          v22 = HmgRemoveObjectImpl(v61, 1, 0, 0, 4, 0LL);
-          v24 = (ULONG_PTR)Entry[0];
-          if ( v22 == Entry[0] )
+          v21 = HmgRemoveObjectImpl(v59, 1, 0, 0, 4, 0LL);
+          v22 = (ULONG_PTR)Entry[0];
+          if ( v21 == Entry[0] )
           {
-            v61 = 0LL;
-            v25 = *(_QWORD *)(SGDGetSessionState(v23) + 24);
-            if ( v24 && v24 != *(_QWORD *)(v25 + 6400) )
+            v59 = 0LL;
+            v23 = *(_QWORD *)(SGDGetSessionState() + 24);
+            if ( v22 && v22 != *(_QWORD *)(v23 + 6400) )
             {
-              v27 = *(char **)(v24 + 32);
-              if ( v27 )
+              v25 = *(char **)(v22 + 32);
+              if ( v25 )
               {
-                if ( *(_DWORD *)(v24 + 24) == 112 )
+                if ( *(_DWORD *)(v22 + 24) == 112 )
                 {
-                  v28 = *(unsigned int **)(v25 + 6376);
-                  v29 = gpLeakTrackingAllocator;
-                  if ( *((_BYTE *)v28 + 5) )
+                  v26 = *(unsigned int **)(v23 + 6376);
+                  v27 = gpLeakTrackingAllocator;
+                  if ( *((_BYTE *)v26 + 5) )
                   {
-                    v54 = (NSInstrumentation::CPointerHashTable *)*((_QWORD *)gpLeakTrackingAllocator + 11);
-                    v62 = 0LL;
-                    if ( NSInstrumentation::CPointerHashTable::Remove(v54, (unsigned __int64)(v27 - 16), &v62) )
+                    v52 = (NSInstrumentation::CPointerHashTable *)*((_QWORD *)gpLeakTrackingAllocator + 11);
+                    v60 = 0LL;
+                    if ( NSInstrumentation::CPointerHashTable::Remove(v52, (unsigned __int64)(v25 - 16), &v60) )
                     {
                       NSInstrumentation::CSharedStorage<NSInstrumentation::CBackTraceBucket,long volatile,NSInstrumentation::CBackTraceStorageUnit,NSInstrumentation::CBackTrace>::Remove(
-                        *((NSInstrumentation::CPrioritizedWriterLock **)v29 + 13),
-                        (struct NSInstrumentation::CBackTraceStorageUnit *)((unsigned __int64)v62 & 0xFFFFFFFFFFFFFFF8uLL));
-                      _InterlockedIncrement64((volatile signed __int64 *)v29 + 17);
+                        *((NSInstrumentation::CPrioritizedWriterLock **)v27 + 13),
+                        (struct NSInstrumentation::CBackTraceStorageUnit *)((unsigned __int64)v60 & 0xFFFFFFFFFFFFFFF8uLL));
+                      _InterlockedIncrement64((volatile signed __int64 *)v27 + 17);
                       NSInstrumentation::PlatformFreeToPagedLookasideList(
-                        (_PAGED_LOOKASIDE_LIST *)(v28 + 4),
-                        v27 - 16,
-                        v55);
+                        (_PAGED_LOOKASIDE_LIST *)(v26 + 4),
+                        v25 - 16,
+                        v53);
                     }
                   }
                   else
@@ -183,76 +180,76 @@ LABEL_33:
                     {
                       NSInstrumentation::CPointerHashTable::LookupInterlockedDecrement(
                         *((NSInstrumentation::CPointerHashTable **)gpLeakTrackingAllocator + 1),
-                        *v28);
-                      v27 -= 16;
+                        *v26);
+                      v25 -= 16;
                     }
-                    _InterlockedIncrement64((volatile signed __int64 *)v29 + 15);
-                    NSInstrumentation::PlatformFreeToPagedLookasideList((_PAGED_LOOKASIDE_LIST *)(v28 + 4), v27, v26);
+                    _InterlockedIncrement64((volatile signed __int64 *)v27 + 15);
+                    NSInstrumentation::PlatformFreeToPagedLookasideList((_PAGED_LOOKASIDE_LIST *)(v26 + 4), v25, v24);
                   }
                 }
-                else if ( *(_DWORD *)(v24 + 24) > 0x70u )
+                else if ( *(_DWORD *)(v22 + 24) > 0x70u )
                 {
-                  NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, *(char **)(v24 + 32));
+                  NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, *(char **)(v22 + 32));
                 }
-                *(_QWORD *)(v24 + 32) = 0LL;
+                *(_QWORD *)(v22 + 32) = 0LL;
               }
-              v30 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(SGDGetSessionState(v25) + 24) + 6504LL) + 56LL);
-              if ( v30 )
+              v28 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(SGDGetSessionState() + 24) + 6504LL) + 56LL);
+              if ( v28 )
               {
-                if ( *(_BYTE *)(v30 + 36) )
+                if ( *(_BYTE *)(v28 + 36) )
                 {
-                  memset((void *)v24, 0, 0x80uLL);
-                  ExFreeToPagedLookasideList(*(PPAGED_LOOKASIDE_LIST *)(v30 + 24), (PVOID)v24);
+                  memset((void *)v22, 0, 0x80uLL);
+                  ExFreeToPagedLookasideList(*(PPAGED_LOOKASIDE_LIST *)(v28 + 24), (PVOID)v22);
                 }
                 else
                 {
-                  v31 = *(unsigned __int64 **)(v30 + 16);
+                  v29 = *(unsigned __int64 **)(v28 + 16);
                   KeEnterCriticalRegion();
-                  ExAcquirePushLockSharedEx(v31, 0);
-                  for ( i = *(_QWORD **)v30; i != (_QWORD *)v30; i = (_QWORD *)*i )
+                  ExAcquirePushLockSharedEx(v29, 0);
+                  for ( i = *(_QWORD **)v28; i != (_QWORD *)v28; i = (_QWORD *)*i )
                   {
-                    v33 = i[4];
-                    v34 = *(_QWORD *)(v33 + 8);
-                    v35 = *(_QWORD *)(v33 + 16);
-                    if ( v24 >= (v35 ^ v34) && v24 < (v35 ^ v34) + 0x8000 )
+                    v31 = i[4];
+                    v32 = *(_QWORD *)(v31 + 8);
+                    v33 = *(_QWORD *)(v31 + 16);
+                    if ( v22 >= (v33 ^ v32) && v22 < (v33 ^ v32) + 0x8000 )
                     {
-                      if ( (v24 & 0x7F) != 0 )
+                      if ( (v22 & 0x7F) != 0 )
                       {
-                        v56 = 2;
+                        v54 = 2;
                       }
                       else
                       {
                         if ( RtlTestBit(
-                               (PRTL_BITMAP)(*(_QWORD *)(v33 + 24) ^ v35),
-                               ((v24 >> 7) & 0x1F)
-                             + 32 * (((unsigned int)v24 - ((unsigned int)v35 ^ (unsigned int)v34)) >> 12)) )
+                               (PRTL_BITMAP)(*(_QWORD *)(v31 + 24) ^ v33),
+                               ((v22 >> 7) & 0x1F)
+                             + 32 * (((unsigned int)v22 - ((unsigned int)v33 ^ (unsigned int)v32)) >> 12)) )
                         {
-                          v36 = *(unsigned __int64 **)v33;
+                          v34 = *(unsigned __int64 **)v31;
                           KeEnterCriticalRegion();
-                          ExAcquirePushLockExclusiveEx(v36, 0);
-                          v37 = ((v24 >> 7) & 0x1F)
-                              + 32 * ((unsigned int)(v24 - (*(_DWORD *)(v33 + 8) ^ *(_DWORD *)(v33 + 16))) >> 12);
-                          RtlClearBit((PRTL_BITMAP)(*(_QWORD *)(v33 + 16) ^ *(_QWORD *)(v33 + 24)), v37);
-                          memset((void *)v24, 0, 0x80uLL);
-                          *(_DWORD *)(v33 + 32) = v37;
-                          ExReleasePushLockExclusiveEx(v36, 0);
+                          ExAcquirePushLockExclusiveEx(v34, 0);
+                          v35 = ((v22 >> 7) & 0x1F)
+                              + 32 * ((unsigned int)(v22 - (*(_DWORD *)(v31 + 8) ^ *(_DWORD *)(v31 + 16))) >> 12);
+                          RtlClearBit((PRTL_BITMAP)(*(_QWORD *)(v31 + 16) ^ *(_QWORD *)(v31 + 24)), v35);
+                          memset((void *)v22, 0, 0x80uLL);
+                          *(_DWORD *)(v31 + 32) = v35;
+                          ExReleasePushLockExclusiveEx(v34, 0);
                           KeLeaveCriticalRegion();
-                          ExReleasePushLockSharedEx(v31, 0);
+                          ExReleasePushLockSharedEx(v29, 0);
                           KeLeaveCriticalRegion();
                           goto LABEL_52;
                         }
-                        v56 = 1;
+                        v54 = 1;
                       }
-                      NSInstrumentation::PlatformAbort(v56, v24, 0LL);
+                      NSInstrumentation::PlatformAbort(v54, v22, 0LL);
                     }
                   }
-                  ExReleasePushLockSharedEx(v31, 0);
+                  ExReleasePushLockSharedEx(v29, 0);
                   KeLeaveCriticalRegion();
-                  NSInstrumentation::PlatformAbort(3, v24, 0LL);
+                  NSInstrumentation::PlatformAbort(3, v22, 0LL);
                 }
               }
 LABEL_52:
-              v5 = 1;
+              v4 = 1;
             }
             Entry[0] = 0LL;
             if ( v3 )
@@ -266,8 +263,8 @@ LABEL_52:
       }
     }
     v7 = Entry[0];
-    v64 = Entry[0];
-    v9 = *(_QWORD *)(SGDGetSessionState(v4) + 24);
+    v62 = Entry[0];
+    v9 = *(_QWORD *)(SGDGetSessionState() + 24);
     v11 = *(_QWORD *)(v9 + 8008);
     v12 = (unsigned __int16)*v7 | (*v7 >> 8) & 0xFF0000;
     if ( v12 >= 0x10000 )
@@ -323,9 +320,9 @@ LABEL_52:
     }
     if ( v12 >= 0x10000 )
     {
-      v48 = *(_DWORD *)v11 <= 0x10000u;
-      LODWORD(v63) = (unsigned __int16)v12;
-      if ( v48 )
+      v46 = *(_DWORD *)v11 <= 0x10000u;
+      LODWORD(v61) = (unsigned __int16)v12;
+      if ( v46 )
       {
         v12 = (unsigned __int16)v12;
       }
@@ -338,13 +335,13 @@ LABEL_52:
              + 13);
         if ( (_DWORD)v9 == HIWORD(v12) )
         {
-          v12 = (unsigned int)v63;
+          v12 = (unsigned int)v61;
         }
       }
     }
     if ( v12 >= v15 )
     {
-      v5 = 1;
+      v4 = 1;
     }
     else
     {
@@ -352,13 +349,13 @@ LABEL_52:
       {
         v9 = ((v12 - v14) >> 16) + 1;
         v10 = *(_QWORD *)(v13 + 8 * v9 + 8);
-        v5 = 1;
+        v4 = 1;
         v12 += -65536 * ((v12 - v14) >> 16) - v14;
       }
       else
       {
         v10 = *(_QWORD *)(v13 + 8);
-        v5 = 1;
+        v4 = 1;
       }
       if ( v12 < *(_DWORD *)(v10 + 20) )
       {
@@ -370,7 +367,7 @@ LABEL_52:
     }
     v18 = 0LL;
 LABEL_25:
-    if ( v18 != v64 )
+    if ( v18 != v62 )
     {
       v17 = 0LL;
     }
@@ -378,29 +375,29 @@ LABEL_25:
     if ( v19 )
     {
       CurrentProcessWin32Process = (__int64 *)PsGetCurrentProcessWin32Process(v9, v8, v10);
-      v50 = CurrentProcessWin32Process;
+      v48 = CurrentProcessWin32Process;
       if ( CurrentProcessWin32Process && *CurrentProcessWin32Process )
       {
         ProcessWow64Process = PsGetProcessWow64Process(*CurrentProcessWin32Process);
-        v52 = *((_DWORD *)v50 + 73);
+        v50 = *((_DWORD *)v48 + 73);
         if ( ProcessWow64Process )
         {
-          v53 = (unsigned int)__ROR4__(v19, 32 - (v52 & 0x1F));
+          v51 = (unsigned int)__ROR4__(v19, 32 - (v50 & 0x1F));
         }
         else
         {
-          v53 = __ROR8__(v19, 64 - (v52 & 0x3Fu));
+          v51 = __ROR8__(v19, 64 - (v50 & 0x3Fu));
         }
-        v3 = (_DWORD *)(*((unsigned int *)v50 + 73) ^ v53);
+        v3 = (_DWORD *)(*((unsigned int *)v48 + 73) ^ v51);
         if ( v3 )
         {
-          v20 = bPEBCacheHandle(2, v3, (_DWORD *)v17, (HANDLELOCK *)&v58, (__int64)Entry);
+          v20 = bPEBCacheHandle(2, v3, (_DWORD *)v17, (HANDLELOCK *)&v56, (__int64)Entry);
           if ( v20 )
           {
 LABEL_30:
-            if ( v59 )
+            if ( v57 )
             {
-              HANDLELOCK::vUnlock((HANDLELOCK *)&v58);
+              HANDLELOCK::vUnlock((HANDLELOCK *)&v56);
             }
             if ( v20 )
             {
@@ -416,8 +413,8 @@ LABEL_30:
       }
       else
       {
-        LODWORD(v57) = 0;
-        DbgkWerCaptureLiveKernelDump((__int64)L"win32kfull.sys", 356LL, 41LL, 0LL, 0LL, 0LL, 0LL, 0LL, v57);
+        LODWORD(v55) = 0;
+        DbgkWerCaptureLiveKernelDump((__int64)L"win32kfull.sys", 356LL, 41LL, 0LL, 0LL, 0LL, 0LL, 0LL, v55);
         v3 = 0LL;
         v20 = 0;
       }
@@ -427,24 +424,24 @@ LABEL_30:
       v3 = 0LL;
       v20 = 0;
     }
-    HANDLELOCK::vUnlock((HANDLELOCK *)&v58);
+    HANDLELOCK::vUnlock((HANDLELOCK *)&v56);
     goto LABEL_30;
   }
-  v39 = v2 - 1;
-  if ( !v39 )
+  v37 = v2 - 1;
+  if ( !v37 )
   {
     return 0LL;
   }
-  v40 = v39 - 4;
-  if ( !v40 )
+  v38 = v37 - 4;
+  if ( !v38 )
   {
     return bDeleteSurface(a1);
   }
-  v41 = v40 - 3;
-  if ( v41 )
+  v39 = v38 - 3;
+  if ( v39 )
   {
-    v42 = v41 - 2;
-    if ( !v42 )
+    v40 = v39 - 2;
+    if ( !v40 )
     {
       if ( qword_1C028C668 && (int)qword_1C028C668() >= 0 && qword_1C028C670 )
       {
@@ -455,35 +452,35 @@ LABEL_30:
         return 0;
       }
     }
-    if ( v42 == 6 )
+    if ( v40 == 6 )
     {
       return bDeleteBrush(a1, 0, 0);
     }
     return 0LL;
   }
-  v44 = *(_ERESOURCE **)(*(_QWORD *)(SGDGetSessionState(a1) + 24) + 40LL);
-  v63 = v44;
-  if ( v44 )
+  v42 = *(_ERESOURCE **)(*(_QWORD *)(SGDGetSessionState() + 24) + 40LL);
+  v61 = v42;
+  if ( v42 )
   {
     PsEnterPriorityRegion();
-    ExEnterCriticalRegionAndAcquireResourceExclusive(v44);
+    ExEnterCriticalRegionAndAcquireResourceExclusive(v42);
   }
-  EPALOBJ::EPALOBJ((EPALOBJ *)&v62, a1);
-  v45 = v62;
-  if ( !v62 || (*((_DWORD *)v62 + 6) & 0x1000000) != 0 )
+  EPALOBJ::EPALOBJ((EPALOBJ *)&v60, a1);
+  v43 = v60;
+  if ( !v60 || (*((_DWORD *)v60 + 6) & 0x1000000) != 0 )
   {
-    v47 = 0;
+    v45 = 0;
   }
   else
   {
-    v46 = XEPALOBJ::bDeletePalette((XEPALOBJ *)&v62, 0);
-    v45 = v62;
-    v47 = v46;
+    v44 = XEPALOBJ::bDeletePalette((XEPALOBJ *)&v60, 0);
+    v43 = v60;
+    v45 = v44;
   }
-  if ( v45 )
+  if ( v43 )
   {
-    HmgDecrementShareReferenceCountEx((__int64)v45, 0LL);
+    HmgDecrementShareReferenceCountEx((__int64)v43, 0LL);
   }
-  SEMOBJ::vUnlock((SEMOBJ *)&v63);
-  return v47;
+  SEMOBJ::vUnlock((SEMOBJ *)&v61);
+  return v45;
 }

@@ -161,14 +161,14 @@ LABEL_19:
     }
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v8 + 352), 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(v8 + 352);
+      ExfReleasePushLockShared((signed __int64 *)(v8 + 352));
     }
     KeAbPostRelease(v8 + 352);
     goto LABEL_19;
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v8 + 352), 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v8 + 352);
+    ExfReleasePushLockShared((signed __int64 *)(v8 + 352));
   }
   KeAbPostRelease(v8 + 352);
   AlpcpCancelMessage((_QWORD *)v8, v10, 0);

@@ -26,8 +26,18 @@ void __fastcall PopEsInit(int a1)
     if ( PopPlatformAoAc )
     {
       PopAcquireRwLockExclusive((unsigned __int64 *)&PopEsLock);
-      PoRegisterPowerSettingCallback(0LL, &GUID_ACDC_POWER_SOURCE, PopEsInStandbyAcDcCallback, 0LL, 0LL);
-      PoRegisterPowerSettingCallback(0LL, &GUID_LOW_POWER_EPOCH, PopEsInStandbyLowPowerEpochCallback, 0LL, 0LL);
+      PoRegisterPowerSettingCallback(
+        0LL,
+        &GUID_ACDC_POWER_SOURCE,
+        (PPOWER_SETTING_CALLBACK)PopEsInStandbyAcDcCallback,
+        0LL,
+        0LL);
+      PoRegisterPowerSettingCallback(
+        0LL,
+        &GUID_LOW_POWER_EPOCH,
+        (PPOWER_SETTING_CALLBACK)PopEsInStandbyLowPowerEpochCallback,
+        0LL,
+        0LL);
       ExSubscribeWnfStateChange(
         &PopEsWnfSubscriptionOpportunisticCs,
         (__int64 *)&WNF_PO_OPPORTUNISTIC_CS,
@@ -35,7 +45,7 @@ void __fastcall PopEsInit(int a1)
         0,
         (__int64)PopEsInStandbyLowPowerEpochCallback,
         0LL);
-      PopReleaseRwLock(&PopEsLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopEsLock);
     }
   }
 }

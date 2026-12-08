@@ -16,8 +16,8 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall FrameWrapper::ReconcileFramedView(FrameWrapper *this)
 {
-  __int64 (__fastcall ***v2)(__int64, int *, __int64); // rbx
-  __int64 (__fastcall *v3)(__int64, int *, __int64); // rsi
+  __int64 (__fastcall ***v2)(__int64, GUID *, __int64); // rbx
+  __int64 (__fastcall *v3)(__int64, GUID *, __int64); // rsi
   int v4; // eax
   __int64 v5; // r8
   __int64 (__fastcall *v6)(__int64, __int64, int); // rax
@@ -30,7 +30,7 @@ __int64 __fastcall FrameWrapper::ReconcileFramedView(FrameWrapper *this)
   __int64 v14; // [rsp+30h] [rbp+8h] BYREF
 
   v14 = 0LL;
-  v2 = (__int64 (__fastcall ***)(__int64, int *, __int64))*((_QWORD *)this + 9);
+  v2 = (__int64 (__fastcall ***)(__int64, GUID *, __int64))*((_QWORD *)this + 9);
   if ( !v2 )
   {
     goto LABEL_10;
@@ -40,9 +40,9 @@ __int64 __fastcall FrameWrapper::ReconcileFramedView(FrameWrapper *this)
   v4 = v3 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface
      ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
          (__int64)v2,
-         (int *)&GUID_3b422c7e_2c2b_4e2c_81e3_49920376ed20,
+         &GUID_3b422c7e_2c2b_4e2c_81e3_49920376ed20,
          (__int64)&v14)
-     : v3((__int64)v2, (int *)&GUID_3b422c7e_2c2b_4e2c_81e3_49920376ed20, (__int64)&v14);
+     : v3((__int64)v2, &GUID_3b422c7e_2c2b_4e2c_81e3_49920376ed20, (__int64)&v14);
   if ( v4 < 0 )
   {
     goto LABEL_10;

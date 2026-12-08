@@ -50,7 +50,7 @@ __int64 __fastcall SttExperienceManager::SubscribeToServices(SttExperienceManage
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+38h]
 
   v4 = (char *)this + 168;
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 21, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 21, a2);
   v5 = *(_QWORD *)v4;
   v6 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, char *))(**(_QWORD **)v4 + 24LL);
   v7 = (char *)this + 184;

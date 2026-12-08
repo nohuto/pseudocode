@@ -23,7 +23,7 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
   __int64 v3; // r15
   __int64 v4; // rdi
   unsigned __int64 v5; // rdx
-  BOOL v6; // r14d
+  _BOOL8 v6; // r14
   unsigned __int64 v7; // rax
   __int64 v8; // rcx
   unsigned int v9; // edi
@@ -33,7 +33,7 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
   int Flink; // eax
   unsigned __int64 valid; // r12
   unsigned __int64 v16; // r15
-  struct _LIST_ENTRY **p_Blink; // r13
+  _KPROCESS *v17; // r13
   ULONG_PTR v18; // rdi
   unsigned int v19; // [rsp+20h] [rbp-58h] BYREF
   ULONG_PTR v20; // [rsp+28h] [rbp-50h] BYREF
@@ -55,20 +55,20 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
     Flink = (int)v11[3].Flink;
     if ( (Flink & 0x200000) != 0 && (Flink & 0x14000000) == 0x10000000 )
     {
-      p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
+      v17 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
       v18 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
       while ( 1 )
       {
-        v24 = MiLockWorkingSetShared((__int64)p_Blink);
-        valid = MiLockLowestValidPageTableEx((__int64)p_Blink, v18, &v20, 0);
+        v24 = MiLockWorkingSetShared(v17);
+        valid = MiLockLowestValidPageTableEx((__int64)v17, v18, &v20, 0);
         v21 = valid;
         v16 = MI_READ_PTE_LOCK_FREE(v20);
         if ( valid == ((v18 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL && (v16 & 1) != 0 )
         {
           break;
         }
-        MiUnlockPageTable((__int64)p_Blink, valid);
-        MiUnlockWorkingSetShared((__int64)p_Blink, v24);
+        MiUnlockPageTable((__int64)v17, valid);
+        MiUnlockWorkingSetShared((__int64)v17, v24);
       }
       v3 = (v16 >> 12) & 0xFFFFFFFFFFLL;
       v4 = 48 * v3 - 0x220000000000LL;
@@ -111,8 +111,8 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
       {
         MiReleasePageFileInfo(v8, v7, 1);
       }
-      MiUnlockPageTable((__int64)p_Blink, v21);
-      MiUnlockWorkingSetShared((__int64)p_Blink, v24);
+      MiUnlockPageTable((__int64)v17, v21);
+      MiUnlockWorkingSetShared((__int64)v17, v24);
       v9 = !v6 ? 0xC0000272 : 0;
     }
     else

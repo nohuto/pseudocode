@@ -46,7 +46,7 @@ __int64 __fastcall CFilePickerController::GetPickerOverrideFolder(IBindCtx *this
     AllowedOverrideFolderParsingName = v5;
     if ( v5 >= 0 )
     {
-      v5 = BindCtx_AddObjectParam_0((__int64)pbc, (__int64)L"BindApplicationAsFolder", v6);
+      v5 = BindCtx_AddObjectParam_0(pbc, (__int64)L"BindApplicationAsFolder", v6);
       AllowedOverrideFolderParsingName = v5;
       if ( v5 >= 0 )
       {

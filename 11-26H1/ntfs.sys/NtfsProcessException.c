@@ -125,7 +125,7 @@ __int64 __fastcall NtfsProcessException(__int64 a1, __int64 a2, unsigned int a3)
   __int64 v26; // rcx
   __int64 v27; // rbx
   _IRP *v28; // r12
-  _QWORD *v29; // rsi
+  __int64 v29; // rsi
   _QWORD *v30; // rbx
   __int64 v31; // rcx
   __int64 v32; // rax
@@ -139,7 +139,7 @@ __int64 __fastcall NtfsProcessException(__int64 a1, __int64 a2, unsigned int a3)
   _IO_STACK_LOCATION *CurrentStackLocation; // r9
   char v42; // cl
   ULONG LowPart; // eax
-  LOCK_OPERATION v44; // r8d
+  _BOOL8 v44; // r8
   ULONG Options; // r9d
   char v46; // r9
   char v47; // r8
@@ -660,9 +660,9 @@ LABEL_75:
                   if ( (*(_DWORD *)(a1 + 4) & 0x400) == 0 && (*(_DWORD *)(a1 + 12) & 0x10000) == 0
                     || v11 != -1073741608 && v11 != -1073741432 )
                   {
-                    v29 = (_QWORD *)(a1 + 440);
+                    v29 = a1 + 440;
                     v30 = *(_QWORD **)(a1 + 440);
-                    if ( v30 && v30 != v29 )
+                    if ( v30 && v30 != (_QWORD *)v29 )
                     {
                       do
                       {
@@ -675,7 +675,7 @@ LABEL_75:
                           TxfRemoveTxfFcbCleanupStruct(v31, (__int64 *)&v72, 0);
                         }
                       }
-                      while ( v30 != v29 );
+                      while ( v30 != (_QWORD *)v29 );
                     }
                     v27 = v62;
                   }
@@ -769,7 +769,7 @@ LABEL_88:
         }
         else if ( v42 == 12 && BYTE1(v7[2].Data1) == 1 )
         {
-          v44 = IoWriteAccess;
+          LODWORD(v44) = 1;
         }
         else
         {
@@ -787,14 +787,14 @@ LABEL_88:
             {
               goto LABEL_140;
             }
-            v44 = IoWriteAccess;
+            LODWORD(v44) = 1;
             goto LABEL_139;
           }
-          v44 = IoWriteAccess;
+          LODWORD(v44) = 1;
         }
         Options = CurrentStackLocation->Parameters.Read.Length;
 LABEL_139:
-        NtfsLockUserBuffer((__int64)v7, v39, v44, Options);
+        NtfsLockUserBuffer((__int64)v7, v39, (LOCK_OPERATION)v44, Options);
 LABEL_140:
         v39->Tail.Overlay.CurrentStackLocation->Control |= 1u;
         goto LABEL_141;

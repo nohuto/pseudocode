@@ -19,12 +19,11 @@ void __fastcall MiUnlockFlushMdl(PMDL MemoryDescriptorList, __int64 a2, int *a3)
   unsigned __int64 v8; // rdi
   _QWORD *v9; // rax
   __int64 *v10; // rdx
-  __int64 v11; // rdx
-  __int64 *v12; // r8
+  __int64 *v11; // r8
 
   if ( _bittest16(&MemoryDescriptorList->MdlFlags, 9u) )
   {
-    MiRetardMdl((__int64)MemoryDescriptorList);
+    MiRetardMdl(MemoryDescriptorList);
   }
   if ( (MemoryDescriptorList->MdlFlags & 1) != 0 )
   {
@@ -41,28 +40,27 @@ void __fastcall MiUnlockFlushMdl(PMDL MemoryDescriptorList, __int64 a2, int *a3)
   {
     do
     {
-      v12 = (__int64 *)*v10;
+      v11 = (__int64 *)*v10;
       if ( (v10[1] & 8) != 0 )
       {
         *v10 = (__int64)v7;
         v7 = v10;
-        *v9 = v12;
+        *v9 = v11;
       }
       else
       {
         v9 = v10;
       }
-      v10 = v12;
+      v10 = v11;
     }
-    while ( v12 );
+    while ( v11 );
   }
   if ( (_BYTE)v8 != 17 )
   {
     ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(a2 + 72));
     if ( KiIrqlFlags )
     {
-      LOBYTE(v11) = v8;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
     }
     __writecr8(v8);
   }

@@ -65,7 +65,7 @@ __int64 __fastcall AlpcpWaitForPortReferences(__int64 a1, _DWORD *a2, int a3, _D
     *(_QWORD *)(a1 + 408) = &Event;
     if ( (_InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 352));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 352));
     }
     KeAbPostRelease(a1 + 352);
     while ( 1 )
@@ -86,7 +86,7 @@ __int64 __fastcall AlpcpWaitForPortReferences(__int64 a1, _DWORD *a2, int a3, _D
   }
   if ( (_InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 352));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 352));
   }
   KeAbPostRelease(a1 + 352);
   return v9;

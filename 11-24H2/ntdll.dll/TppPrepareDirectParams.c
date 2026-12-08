@@ -10,7 +10,13 @@
  *     RtlReleaseSRWLockExclusive
  */
 
-__int64 __fastcall TppPrepareDirectParams(__int64 a1, __int64 a2, int a3, unsigned int a4, __int64 a5, char *a6)
+__int64 __fastcall TppPrepareDirectParams(
+        __int64 a1,
+        PFILE_IO_COMPLETION_INFORMATION a2,
+        int a3,
+        unsigned int a4,
+        __int64 a5,
+        char *a6)
 {
   __int64 v6; // r14
   unsigned __int64 v7; // rsi
@@ -18,11 +24,11 @@ __int64 __fastcall TppPrepareDirectParams(__int64 a1, __int64 a2, int a3, unsign
   int v11; // r8d
   int v12; // r15d
   int v13; // eax
-  unsigned __int64 v14; // r12
+  char *v14; // r12
   unsigned int v15; // eax
-  _OWORD *v16; // rcx
+  _FILE_IO_COMPLETION_INFORMATION *v16; // rcx
   __int64 v17; // r9
-  _RTL_SRWLOCK *v18; // rax
+  _RTL_SRWLOCK *KeyContext; // rax
   bool v19; // r11
   bool v20; // bp
   signed __int64 v21; // rax
@@ -33,7 +39,7 @@ __int64 __fastcall TppPrepareDirectParams(__int64 a1, __int64 a2, int a3, unsign
   unsigned int v26; // r10d
   signed __int64 v27; // rtt
   __int64 result; // rax
-  unsigned __int64 *v29; // rdi
+  PVOID *v29; // rdi
   _RTL_SRWLOCK *v30; // rcx
   unsigned __int64 *v31; // rdi
   _QWORD *v32; // rax
@@ -89,7 +95,7 @@ __int64 __fastcall TppPrepareDirectParams(__int64 a1, __int64 a2, int a3, unsign
   v11 = 0;
   v12 = 0;
   v65 = 0LL;
-  if ( a2 == a1 + 312 )
+  if ( a2 == (PFILE_IO_COMPLETION_INFORMATION)(a1 + 312) )
   {
     v19 = *(_QWORD *)v6 != 0LL;
     v20 = *(_QWORD *)v6 == 0LL;
@@ -99,27 +105,27 @@ __int64 __fastcall TppPrepareDirectParams(__int64 a1, __int64 a2, int a3, unsign
   *((_QWORD *)&v65 + 1) = &v65;
   *(_QWORD *)&v65 = &v65;
   v13 = a3;
-  v14 = a2 + 56LL * a4;
-  *(_DWORD *)(v14 + 8) = a3 + *(_DWORD *)(v14 + 8) - 1;
+  v14 = (char *)a2 + 56 * a4;
+  *((_DWORD *)v14 + 2) = a3 + *((_DWORD *)v14 + 2) - 1;
   do
   {
     v15 = v13 - 1;
-    v16 = (_OWORD *)(a2 + 32LL * v15);
+    v16 = &a2[v15];
     LODWORD(v64) = v15;
     v17 = v15;
-    v18 = *(_RTL_SRWLOCK **)v16;
-    v68 = (unsigned __int64 *)v18;
-    if ( v18 )
+    KeyContext = (_RTL_SRWLOCK *)v16->KeyContext;
+    v68 = (unsigned __int64 *)KeyContext;
+    if ( KeyContext )
     {
       if ( v9 )
       {
-        v29 = (unsigned __int64 *)(a2 + 56 * v17);
-        SRWLock = v18 + 4;
+        v29 = &a2->KeyContext + 7 * v17;
+        SRWLock = KeyContext + 4;
         memmove(v29, v16, 0x20uLL);
         v30 = SRWLock;
         v29[6] = v14;
         RtlAcquireSRWLockExclusive(v30);
-        v31 = v29 + 4;
+        v31 = (unsigned __int64 *)(v29 + 4);
         v32 = v68 + 5;
         v70 = v68 + 5;
         v33 = (unsigned __int64 **)v68[6];
@@ -156,8 +162,8 @@ LABEL_32:
       {
         v9 = 1;
         v71 = 1;
-        *(_OWORD *)v6 = *v16;
-        *(_OWORD *)(v6 + 16) = v16[1];
+        *(_OWORD *)v6 = *(_OWORD *)&v16->KeyContext;
+        *(IO_STATUS_BLOCK *)(v6 + 16) = v16->IoStatusBlock;
       }
     }
     else
@@ -167,7 +173,7 @@ LABEL_32:
     v13 = v64;
   }
   while ( (_DWORD)v64 );
-  if ( v11 != a3 - 1 && _InterlockedExchangeAdd((volatile signed __int32 *)(v14 + 8), 0xFFFFFFFF) == 1 )
+  if ( v11 != a3 - 1 && _InterlockedExchangeAdd((volatile signed __int32 *)v14 + 2, 0xFFFFFFFF) == 1 )
   {
     RtlFreeHeap(NtCurrentPeb()->ProcessHeap, TppHeapTag + 3145728, *(PVOID *)v14);
   }

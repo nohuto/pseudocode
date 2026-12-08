@@ -9,19 +9,19 @@
 
 __int64 __fastcall _lambda_94df8e4eb6a44bb980b4bfeb2aef9d84_::operator()(_QWORD **a1)
 {
-  __int64 (__fastcall ***v2)(_QWORD, GUID *, __int64 *); // rdi
-  __int64 (__fastcall *v3)(_QWORD, GUID *, __int64 *); // rbx
+  __int64 (__fastcall ***v2)(_QWORD, GUID *, struct IUnknown *); // rdi
+  __int64 (__fastcall *v3)(_QWORD, GUID *, struct IUnknown *); // rbx
   int v4; // ebx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v6; // [rsp+30h] [rbp+8h] BYREF
 
-  v6 = 0LL;
-  v2 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))(*a1)[5];
+  v6.lpVtbl = 0LL;
+  v2 = (__int64 (__fastcall ***)(_QWORD, GUID *, struct IUnknown *))(*a1)[5];
   v3 = **v2;
   Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v6);
   v4 = v3(v2, &GUID_f0a9a686_2b1f_546a_8339_58c01533ec25, &v6);
   if ( v4 >= 0 )
   {
-    v4 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v6 + 48LL))(v6, *a1[1]);
+    v4 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD))v6.lpVtbl->QueryInterface + 6))(v6.lpVtbl, *a1[1]);
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v6);
   return (unsigned int)v4;

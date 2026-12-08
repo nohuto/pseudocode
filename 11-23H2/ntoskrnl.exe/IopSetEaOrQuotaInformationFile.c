@@ -26,13 +26,13 @@
  *     RtlRaiseStatus
  */
 
-__int64 __fastcall IopSetEaOrQuotaInformationFile(void *a1, unsigned __int64 a2, void *a3, ULONG a4, char a5)
+__int64 __fastcall IopSetEaOrQuotaInformationFile(void *a1, PIO_STATUS_BLOCK a2, void *a3, ULONG a4, char a5)
 {
-  struct _IO_STATUS_BLOCK *v6; // rbx
+  PIO_STATUS_BLOCK v6; // rbx
   _KEVENT *v8; // r15
   KPROCESSOR_MODE PreviousMode; // si
   __int64 v10; // rcx
-  unsigned __int64 v11; // rcx
+  char *v11; // rcx
   __int64 result; // rax
   struct _FILE_OBJECT *v13; // r14
   _DWORD *v14; // r13
@@ -62,7 +62,7 @@ __int64 __fastcall IopSetEaOrQuotaInformationFile(void *a1, unsigned __int64 a2,
   PIRP v38; // [rsp+70h] [rbp-48h]
   unsigned int v39[6]; // [rsp+78h] [rbp-40h] BYREF
 
-  v6 = (struct _IO_STATUS_BLOCK *)a2;
+  v6 = a2;
   Object = 0LL;
   v8 = 0LL;
   P = 0LL;
@@ -73,9 +73,9 @@ __int64 __fastcall IopSetEaOrQuotaInformationFile(void *a1, unsigned __int64 a2,
   if ( PreviousMode )
   {
     v10 = 0x7FFFFFFF0000LL;
-    if ( a2 < 0x7FFFFFFF0000LL )
+    if ( (unsigned __int64)a2 < 0x7FFFFFFF0000LL )
     {
-      v10 = a2;
+      v10 = (__int64)a2;
     }
     *(_DWORD *)v10 = *(_DWORD *)v10;
     if ( a4 )
@@ -84,8 +84,8 @@ __int64 __fastcall IopSetEaOrQuotaInformationFile(void *a1, unsigned __int64 a2,
       {
         ExRaiseDatatypeMisalignment();
       }
-      v11 = (unsigned __int64)a3 + a4;
-      if ( v11 > 0x7FFFFFFF0000LL || v11 < (unsigned __int64)a3 )
+      v11 = (char *)a3 + a4;
+      if ( (unsigned __int64)v11 > 0x7FFFFFFF0000LL || v11 < a3 )
       {
         MEMORY[0x7FFFFFFF0000] = 0;
       }
@@ -122,7 +122,7 @@ __int64 __fastcall IopSetEaOrQuotaInformationFile(void *a1, unsigned __int64 a2,
       if ( !a5 )
       {
         a5 = 1;
-        v6 = (struct _IO_STATUS_BLOCK *)a2;
+        v6 = a2;
         goto LABEL_23;
       }
     }
@@ -165,7 +165,7 @@ LABEL_23:
         else
         {
           v21->Flags = 4;
-          v6 = (struct _IO_STATUS_BLOCK *)v39;
+          v6 = (PIO_STATUS_BLOCK)v39;
           v24 = v8;
         }
         Irp->UserEvent = v24;
@@ -191,8 +191,8 @@ LABEL_23:
             v29 = IoCheckQuotaBufferValidity(v28, a4, &ErrorOffset);
             if ( v29 < 0 )
             {
-              *(_DWORD *)a2 = v29;
-              *(_QWORD *)(a2 + 8) = ErrorOffset;
+              a2->Status = v29;
+              a2->Information = ErrorOffset;
               RtlRaiseStatus(v29);
             }
             Irp->Flags |= 0x30u;
@@ -214,7 +214,7 @@ LABEL_23:
               {
                 RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
               }
-              IopProbeAndLockPages_1((unsigned __int64)Mdl, v32, 0, (__int64)DeviceObject, v25->Header.Type);
+              IopProbeAndLockPages_1((unsigned __int64)Mdl, v32, 0, DeviceObject, v25->Header.Type);
             }
             goto LABEL_44;
           }
@@ -226,7 +226,7 @@ LABEL_44:
         result = IopSynchronousServiceTail(DeviceObject, Irp, v13, 0, v23, a5, 2u);
         if ( !v31 )
         {
-          return IopSynchronousApiServiceTail(result, v8, Irp, v23, v39, (_OWORD *)a2);
+          return IopSynchronousApiServiceTail(result, v8, Irp, v23, v39, a2);
         }
         return result;
       }

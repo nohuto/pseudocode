@@ -78,10 +78,10 @@ void __fastcall lambda_31520e38682400c193ecfa4924368fd9_::operator()(unsigned in
       1LL);
   }
   AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_Ld(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x10u,
       &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids,
       *a1,

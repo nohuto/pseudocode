@@ -9,6 +9,6 @@
 __int64 __fastcall CPreviewMetadataInner::OnNavigateAway(CPreviewMetadataInner *this)
 {
   *((_DWORD *)this + 31) = -1;
-  SafeRelease<IViewSettings>((__int64 *)this + 16);
+  SafeRelease<IViewSettings>((IUnknown *)this + 16);
   return 0LL;
 }

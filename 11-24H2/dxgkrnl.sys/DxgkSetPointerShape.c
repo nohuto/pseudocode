@@ -55,7 +55,7 @@ __int64 __fastcall DxgkSetPointerShape(
   int v27; // eax
   __int64 v28; // r8
   __int64 v29; // r9
-  bool v30; // di
+  _BOOL8 v30; // rdi
   _QWORD *i; // rcx
   _QWORD *v32; // rax
   int v33; // edi

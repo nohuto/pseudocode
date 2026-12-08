@@ -7,25 +7,26 @@
  *     KeSetEvent
  */
 
-_QWORD *__fastcall KiProcessDisconnectList(_QWORD *a1)
+_QWORD *__fastcall KiProcessDisconnectList(struct _LIST_ENTRY *a1)
 {
   _QWORD *result; // rax
-  __int64 v3; // rcx
+  struct _LIST_ENTRY *v3; // rcx
   _KEVENT *v4; // rcx
 
   while ( 1 )
   {
-    result = (_QWORD *)*a1;
-    if ( (_QWORD *)*a1 == a1 )
+    result = &a1->Flink->Flink;
+    if ( a1->Flink == a1 )
     {
       break;
     }
-    if ( (_QWORD *)result[1] != a1 || (v3 = *result, *(_QWORD **)(*result + 8LL) != result) )
+    if ( (struct _LIST_ENTRY *)result[1] != a1
+      || (v3 = (struct _LIST_ENTRY *)*result, *(_QWORD **)(*result + 8LL) != result) )
     {
       __fastfail(3u);
     }
-    *a1 = v3;
-    *(_QWORD *)(v3 + 8) = a1;
+    a1->Flink = v3;
+    v3->Blink = a1;
     v4 = *(_KEVENT **)result[17];
     if ( v4 )
     {

@@ -26,6 +26,7 @@
 
 __int64 __fastcall DxgkQueryVideoMemoryInfo(_OWORD *a1)
 {
+  _OWORD *v1; // r15
   __int64 v2; // rcx
   __int64 v3; // r8
   bool v4; // r13
@@ -63,7 +64,8 @@ __int64 __fastcall DxgkQueryVideoMemoryInfo(_OWORD *a1)
   _BYTE v37[80]; // [rsp+C0h] [rbp-108h] BYREF
   _BYTE v38[144]; // [rsp+110h] [rbp-B8h] BYREF
 
-  v4 = (unsigned __int8)PsGetCurrentThreadPreviousMode() == 1;
+  v1 = a1;
+  v4 = (unsigned __int8)PsGetCurrentThreadPreviousMode(a1) == 1;
   v30 = -1;
   LOBYTE(v5) = 0;
   v31 = 0LL;
@@ -86,8 +88,8 @@ __int64 __fastcall DxgkQueryVideoMemoryInfo(_OWORD *a1)
   if ( v4 )
   {
     v7 = MmUserProbeAddress;
-    v9 = a1;
-    if ( (unsigned __int64)a1 >= MmUserProbeAddress )
+    v9 = v1;
+    if ( (unsigned __int64)v1 >= MmUserProbeAddress )
     {
       v9 = (_OWORD *)MmUserProbeAddress;
     }
@@ -97,7 +99,7 @@ __int64 __fastcall DxgkQueryVideoMemoryInfo(_OWORD *a1)
   }
   else
   {
-    v8 = (_D3DKMT_QUERYVIDEOMEMORYINFO *)a1;
+    v8 = (_D3DKMT_QUERYVIDEOMEMORYINFO *)v1;
   }
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent(v7, v6);
   if ( !Current )
@@ -198,8 +200,8 @@ LABEL_30:
   }
   if ( v4 && *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v22 + 27) + 64LL) + 40LL) + 28LL) >= 0x5018u )
   {
-    v23 = (UINT *)(a1 + 3);
-    if ( (unsigned __int64)(a1 + 3) >= MmUserProbeAddress )
+    v23 = (UINT *)(v1 + 3);
+    if ( (unsigned __int64)(v1 + 3) >= MmUserProbeAddress )
     {
       v23 = (UINT *)MmUserProbeAddress;
     }
@@ -226,13 +228,13 @@ LABEL_30:
   }
   if ( v4 )
   {
-    if ( (unsigned __int64)a1 >= MmUserProbeAddress )
+    if ( (unsigned __int64)v1 >= MmUserProbeAddress )
     {
-      a1 = (_OWORD *)MmUserProbeAddress;
+      v1 = (_OWORD *)MmUserProbeAddress;
     }
-    *a1 = *(_OWORD *)&v8->hProcess;
-    a1[1] = *(_OWORD *)&v8->Budget;
-    a1[2] = *(_OWORD *)&v8->CurrentReservation;
+    *v1 = *(_OWORD *)&v8->hProcess;
+    v1[1] = *(_OWORD *)&v8->Budget;
+    v1[2] = *(_OWORD *)&v8->CurrentReservation;
   }
   COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v38);
   if ( v34 )

@@ -39,7 +39,7 @@ __int64 __fastcall CWinRTAppIconLoader::RuntimeClassInitialize(
   v15 = a2;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v15);
   ppAgileReference = 0LL;
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&ppAgileReference);
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)&ppAgileReference);
   AgileReference = RoGetAgileReference(
                      AGILEREFERENCE_DELAYEDMARSHAL,
                      &GUID_09bd08f6_5805_4a9c_b795_a08c46164aea,

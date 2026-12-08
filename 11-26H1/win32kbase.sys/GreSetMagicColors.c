@@ -62,7 +62,7 @@ __int64 __fastcall GreSetMagicColors(HDC a1, struct tagPALETTEENTRY a2, unsigned
   HSEMAPHORE v37; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v38; // [rsp+58h] [rbp-A8h] BYREF
   _QWORD v39[14]; // [rsp+60h] [rbp-A0h] BYREF
-  _BYTE v40[32]; // [rsp+D0h] [rbp-30h] BYREF
+  char v40[32]; // [rsp+D0h] [rbp-30h] BYREF
   char v41[128]; // [rsp+F0h] [rbp-10h] BYREF
   __int64 v42; // [rsp+1B8h] [rbp+B8h] BYREF
 

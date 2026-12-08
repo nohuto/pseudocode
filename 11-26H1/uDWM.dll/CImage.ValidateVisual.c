@@ -16,7 +16,7 @@ __int64 __fastcall CImage::ValidateVisual(CImage *this)
   int updated; // eax
   unsigned int v6; // edi
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  int v8; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v8; // [rsp+30h] [rbp+8h] BYREF
 
   if ( (*___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v8) & *((_DWORD *)this + 8)) != 0 )
   {

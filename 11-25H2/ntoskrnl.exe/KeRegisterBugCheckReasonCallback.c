@@ -34,8 +34,7 @@ BOOLEAN __stdcall KeRegisterBugCheckReasonCallback(
   __int64 v5; // rbp
   BOOLEAN v8; // si
   unsigned __int8 CurrentIrql; // r14
-  __int64 v10; // rdx
-  struct _LIST_ENTRY *v12; // rdi
+  struct _LIST_ENTRY *v11; // rdi
   struct _LIST_ENTRY *Flink; // rax
   struct _LIST_ENTRY *Blink; // rax
 
@@ -52,11 +51,11 @@ BOOLEAN __stdcall KeRegisterBugCheckReasonCallback(
   {
     goto LABEL_4;
   }
-  if ( (_DWORD)v5 == 4 || (v12 = (struct _LIST_ENTRY *)&KeBugCheckReasonCallbackListHead, (_DWORD)v5 == 6) )
+  if ( (_DWORD)v5 == 4 || (v11 = (struct _LIST_ENTRY *)&KeBugCheckReasonCallbackListHead, (_DWORD)v5 == 6) )
   {
-    v12 = (struct _LIST_ENTRY *)&KeBugCheckAddRemovePagesCallbackListHead;
+    v11 = (struct _LIST_ENTRY *)&KeBugCheckAddRemovePagesCallbackListHead;
   }
-  if ( KiCheckForDuplicateBugCheckCallback(v12, CallbackRecord) )
+  if ( KiCheckForDuplicateBugCheckCallback(v11, CallbackRecord) )
   {
 LABEL_4:
     v8 = 0;
@@ -68,38 +67,37 @@ LABEL_4:
     CallbackRecord->Checksum = (ULONG_PTR)CallbackRoutine + v5 + (_QWORD)Component;
     CallbackRecord->Component = Component;
     CallbackRecord->State = 1;
-    KiRegisterBugcheckRecoveryCallback((__int64)CallbackRecord);
+    KiRegisterBugcheckRecoveryCallback(CallbackRecord);
     if ( (_DWORD)v5 == 7 )
     {
-      Blink = v12->Blink;
-      if ( Blink->Flink != v12 )
+      Blink = v11->Blink;
+      if ( Blink->Flink != v11 )
       {
 LABEL_14:
         __fastfail(3u);
       }
-      CallbackRecord->Entry.Flink = v12;
+      CallbackRecord->Entry.Flink = v11;
       CallbackRecord->Entry.Blink = Blink;
       Blink->Flink = &CallbackRecord->Entry;
-      v12->Blink = &CallbackRecord->Entry;
+      v11->Blink = &CallbackRecord->Entry;
     }
     else
     {
-      Flink = v12->Flink;
-      if ( v12->Flink->Blink != v12 )
+      Flink = v11->Flink;
+      if ( v11->Flink->Blink != v11 )
       {
         goto LABEL_14;
       }
       CallbackRecord->Entry.Flink = Flink;
-      CallbackRecord->Entry.Blink = v12;
+      CallbackRecord->Entry.Blink = v11;
       Flink->Blink = &CallbackRecord->Entry;
-      v12->Flink = &CallbackRecord->Entry;
+      v11->Flink = &CallbackRecord->Entry;
     }
   }
   KxReleaseSpinLock((volatile signed __int64 *)&KeBugCheckCallbackLock);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v10) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   return v8;

@@ -7,7 +7,7 @@
  *     SmpLogFailure
  */
 
-__int64 __fastcall SmpRecordCreatedPageFiles(char a1, __int64 a2)
+__int64 __fastcall SmpRecordCreatedPageFiles(char a1, _UNICODE_STRING *a2)
 {
   __int64 result; // rax
   char v5; // si
@@ -30,8 +30,8 @@ __int64 __fastcall SmpRecordCreatedPageFiles(char a1, __int64 a2)
     v5 = 0;
     if ( a2 )
     {
-      if ( *(_WORD *)a2 != LOWORD(Source2[0])
-        || (v6 = LOWORD(Source2[0]), v6 != RtlCompareMemory(*(const void **)(a2 + 8), Source2[1], LOWORD(Source2[0]))) )
+      if ( a2->Length != LOWORD(Source2[0])
+        || (v6 = LOWORD(Source2[0]), v6 != RtlCompareMemory(a2->Buffer, Source2[1], LOWORD(Source2[0]))) )
       {
         v5 = 1;
       }

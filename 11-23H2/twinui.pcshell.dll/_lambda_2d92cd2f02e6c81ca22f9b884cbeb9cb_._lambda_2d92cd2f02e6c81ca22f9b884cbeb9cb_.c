@@ -13,7 +13,7 @@ __int64 __fastcall lambda_2d92cd2f02e6c81ca22f9b884cbeb9cb_::_lambda_2d92cd2f02e
         __int64 a2)
 {
   *(_QWORD *)a1 = *(_QWORD *)a2;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)a1);
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)a1);
   *(_DWORD *)(a1 + 8) = *(_DWORD *)(a2 + 8);
   return a1;
 }

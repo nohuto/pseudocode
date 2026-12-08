@@ -30,67 +30,66 @@ PVOID __fastcall UmfdLoadFontFile(__int64 a1, _QWORD *a2, __int64 a3, __int64 a4
   __int64 v22; // rcx
   PVOID v23; // rax
   __int64 SessionState; // rax
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // rsi
-  __int64 v28; // rax
-  __int64 v29; // rdx
-  unsigned int v31[2]; // [rsp+20h] [rbp-E0h] BYREF
-  _QWORD v32[2]; // [rsp+30h] [rbp-D0h] BYREF
-  int v33; // [rsp+40h] [rbp-C0h]
-  int v34; // [rsp+44h] [rbp-BCh]
-  __int64 v35; // [rsp+48h] [rbp-B8h]
-  _QWORD v36[5]; // [rsp+50h] [rbp-B0h] BYREF
-  int v37; // [rsp+78h] [rbp-88h]
-  _QWORD *v38; // [rsp+80h] [rbp-80h]
-  __int64 v39; // [rsp+A0h] [rbp-60h]
-  __int64 v40; // [rsp+C0h] [rbp-40h]
-  int v41; // [rsp+D4h] [rbp-2Ch]
-  int v42; // [rsp+D8h] [rbp-28h]
-  __int64 v43; // [rsp+E8h] [rbp-18h]
-  __int64 v44; // [rsp+148h] [rbp+48h]
-  int v45; // [rsp+150h] [rbp+50h]
+  __int64 v25; // rcx
+  __int64 v26; // rsi
+  __int64 v27; // rax
+  __int64 v28; // rdx
+  unsigned int v30[2]; // [rsp+20h] [rbp-E0h] BYREF
+  _QWORD v31[2]; // [rsp+30h] [rbp-D0h] BYREF
+  int v32; // [rsp+40h] [rbp-C0h]
+  int v33; // [rsp+44h] [rbp-BCh]
+  __int64 v34; // [rsp+48h] [rbp-B8h]
+  _QWORD v35[5]; // [rsp+50h] [rbp-B0h] BYREF
+  int v36; // [rsp+78h] [rbp-88h]
+  _QWORD *v37; // [rsp+80h] [rbp-80h]
+  __int64 v38; // [rsp+A0h] [rbp-60h]
+  __int64 v39; // [rsp+C0h] [rbp-40h]
+  int v40; // [rsp+D4h] [rbp-2Ch]
+  int v41; // [rsp+D8h] [rbp-28h]
+  __int64 v42; // [rsp+E8h] [rbp-18h]
+  __int64 v43; // [rsp+148h] [rbp+48h]
+  int v44; // [rsp+150h] [rbp+50h]
   PVOID pv; // [rsp+158h] [rbp+58h]
-  unsigned int v47; // [rsp+160h] [rbp+60h]
+  unsigned int v46; // [rsp+160h] [rbp+60h]
 
   v10 = a1;
   CurrentProcess = PsGetCurrentProcess(a1, a2, a3, a4);
   PsGetProcessImageFileName(CurrentProcess);
-  FontDriverDdiRequest::FontDriverDdiRequest((__int64)v36, 4);
+  FontDriverDdiRequest::FontDriverDdiRequest((__int64)v35, 4);
   v12 = 0LL;
-  v45 = -1;
-  v44 = 0LL;
-  v36[0] = &LoadFontFileRequest::`vftable';
-  v43 = a5;
-  v41 = a6;
-  v42 = a7;
+  v44 = -1;
+  v43 = 0LL;
+  v35[0] = &LoadFontFileRequest::`vftable';
+  v42 = a5;
+  v40 = a6;
+  v41 = a7;
   pv = 0LL;
-  v37 = v10;
-  v38 = a2;
-  v39 = a3;
-  v40 = a4;
+  v36 = v10;
+  v37 = a2;
+  v38 = a3;
+  v39 = a4;
   v13 = *a2;
-  v31[0] = 0;
-  if ( !UmfdReliabilityManager::CPathNameHashTable::HashPath(*(unsigned __int16 *const *)(v13 + 80), v31) )
+  v30[0] = 0;
+  if ( !UmfdReliabilityManager::CPathNameHashTable::HashPath(*(unsigned __int16 *const *)(v13 + 80), v30) )
   {
     MicrosoftTelemetryAssertTriggeredNoArgsKM(v15, v14);
   }
   v16 = 0LL;
-  v47 = v31[0];
-  *(_QWORD *)v31 = 0LL;
+  v46 = v30[0];
+  *(_QWORD *)v30 = 0LL;
   v17 = 0LL;
   v18 = 0LL;
   v19 = 0LL;
   v20 = 0LL;
   v21 = 0LL;
-  if ( (int)UmfdClientSendAndWaitForCompletion(2LL, (__int64)v36) < 0 )
+  if ( (int)UmfdClientSendAndWaitForCompletion(2LL, (__int64)v35) < 0 )
   {
     v23 = 0LL;
   }
   else
   {
     v16 = pv;
-    *(_QWORD *)v31 = pv;
+    *(_QWORD *)v30 = pv;
     v23 = pv;
     v17 = pv;
     v18 = pv;
@@ -101,39 +100,39 @@ PVOID __fastcall UmfdLoadFontFile(__int64 a1, _QWORD *a2, __int64 a3, __int64 a4
   }
   if ( v23 )
   {
-    SessionState = W32GetSessionState(v22, 0LL);
+    SessionState = W32GetSessionState(v22);
     v19 = v17;
-    v27 = *(_QWORD *)(SessionState + 96) + 24232LL;
+    v26 = *(_QWORD *)(SessionState + 96) + 24232LL;
     if ( *(_QWORD *)(SessionState + 96) != -24232LL )
     {
-      GreAcquirePushLockExclusive(v27);
+      GreAcquirePushLockExclusive(v26);
       v19 = v18;
       v21 = v12;
     }
-    v28 = W32GetSessionState(v26, v25);
+    v27 = W32GetSessionState(v25);
     if ( !NSInstrumentation::CSortedVector<unsigned __int64,unsigned __int64>::Insert(
-            *(NSInstrumentation::CPlatformReaderWriterLock **)(*(_QWORD *)(v28 + 96) + 24160LL),
-            (unsigned __int64 *)v31,
-            v31) )
+            *(NSInstrumentation::CPlatformReaderWriterLock **)(*(_QWORD *)(v27 + 96) + 24160LL),
+            (unsigned __int64 *)v30,
+            v30) )
     {
-      UmfdUnloadFontFile(v16, v29);
+      UmfdUnloadFontFile(v16, v28);
       v19 = 0LL;
       v21 = 0LL;
     }
-    if ( v27 )
+    if ( v26 )
     {
-      GreReleasePushLockExclusive(v27);
+      GreReleasePushLockExclusive(v26);
       return v21;
     }
   }
-  else if ( v44 )
+  else if ( v43 )
   {
-    v32[0] = v44;
-    v32[1] = 0LL;
-    v33 = 0;
-    v35 = 0LL;
-    v34 = v45;
-    UmfdUnloadFontFileInternal((unsigned __int64)v32, 0LL);
+    v31[0] = v43;
+    v31[1] = 0LL;
+    v32 = 0;
+    v34 = 0LL;
+    v33 = v44;
+    UmfdUnloadFontFileInternal((unsigned __int64)v31, 0LL);
     return v20;
   }
   return v19;

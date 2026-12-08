@@ -36,7 +36,7 @@ __int64 __fastcall CPeopleBarFlyoutExperienceManager::DebounceDetection::Notific
   {
     v7 = ppv;
     v8 = *(__int64 (__fastcall **)(LPVOID, SID *, GUID *, __int64 *))(*(_QWORD *)ppv + 24LL);
-    v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 6);
+    v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 6);
     v4 = v8(v7, &SID_ImmersiveRawInputProvider, &GUID_c1235996_b084_4af2_8663_28f19352097e, v9);
     v5 = v4;
     if ( v4 >= 0 )

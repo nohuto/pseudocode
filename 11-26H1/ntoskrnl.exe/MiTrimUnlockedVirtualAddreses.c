@@ -66,7 +66,7 @@ __int64 __fastcall MiTrimUnlockedVirtualAddreses(__int64 a1)
   v1 = *(_QWORD *)(a1 + 104);
   v3 = 0;
   v4 = *(_QWORD *)(a1 + 64) & 0xFFFFFFFFFFFFF000uLL;
-  *(_BYTE *)(a1 + 112) = MiLockWorkingSetShared(v1);
+  *(_BYTE *)(a1 + 112) = MiLockWorkingSetShared((_KPROCESS *)v1);
   if ( v4 <= *(_QWORD *)(a1 + 72) )
   {
     v6 = 0LL;
@@ -80,7 +80,7 @@ __int64 __fastcall MiTrimUnlockedVirtualAddreses(__int64 a1)
       {
         if ( (unsigned int)MiLockVirtualMemoryGoodCitizen(a1, 0LL) )
         {
-          MiLockWorkingSetShared(v1);
+          MiLockWorkingSetShared((_KPROCESS *)v1);
         }
         v7 = v38;
         v6 = v39;
@@ -299,7 +299,11 @@ LABEL_8:
             {
               goto LABEL_70;
             }
-            qsort((void *)(v20 + 40), *(unsigned int *)(v20 + 28), 8uLL, MiTbFlushSort);
+            qsort(
+              (void *)(v20 + 40),
+              *(unsigned int *)(v20 + 28),
+              8uLL,
+              (int (__cdecl *)(const void *, const void *))MiTbFlushSort);
             MiCompressTbFlushList(v20);
           }
         }

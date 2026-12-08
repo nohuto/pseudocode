@@ -116,7 +116,7 @@ void __fastcall XamlLauncher::PublishLauncherVisibilityState(XamlLauncher *this,
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x6E1,
-      (unsigned int)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncher.cpp",
+      (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncher.cpp",
       v9);
   }
 }

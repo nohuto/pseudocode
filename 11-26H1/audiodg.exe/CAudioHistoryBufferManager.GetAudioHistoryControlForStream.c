@@ -20,7 +20,7 @@ __int64 __fastcall CAudioHistoryBufferManager::GetAudioHistoryControlForStream(
   __int64 *v8; // rax
   struct ICPAudioHistoryControl *v9; // rax
   struct ICPAudioHistoryControl *v11; // [rsp+30h] [rbp+8h] BYREF
-  _RTL_CRITICAL_SECTION *v12; // [rsp+38h] [rbp+10h] BYREF
+  LPCRITICAL_SECTION v12; // [rsp+38h] [rbp+10h] BYREF
 
   v11 = 0LL;
   EnterCriticalSection(lpCriticalSection);

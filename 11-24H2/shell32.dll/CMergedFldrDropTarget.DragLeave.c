@@ -22,7 +22,7 @@ __int64 __fastcall CMergedFldrDropTarget::DragLeave(CMergedFldrDropTarget *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 40LL))(v3);
     IUnknown_SetSite(*v1, 0LL);
-    SafeRelease<IViewSettings>((__int64 *)v1);
+    SafeRelease<IViewSettings>((IUnknown *)v1);
   }
   if ( *((_QWORD *)this + 6) )
   {
@@ -35,7 +35,7 @@ __int64 __fastcall CMergedFldrDropTarget::DragLeave(CMergedFldrDropTarget *this)
       DataObj_SetBlobWithIndex(*((struct IDataObject **)this + 6), word_180742636, v4, 8u);
       LocalFree(v5);
     }
-    SafeRelease<IViewSettings>((__int64 *)this + 6);
+    SafeRelease<IViewSettings>((IUnknown *)this + 6);
   }
   v6 = (ITEMIDLIST *)*((_QWORD *)this + 9);
   *((_DWORD *)this + 16) = 0;

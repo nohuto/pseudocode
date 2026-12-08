@@ -155,7 +155,7 @@ LABEL_35:
                FILE_SHARE_READ|FILE_SHARE_WRITE,
                FILE_NO_INTERMEDIATE_BUFFERING|FILE_SYNCHRONOUS_IO_NONALERT) >= 0 )
         {
-          SmpTrimPagingFileExtents(FileHandle, (__int64)&FileName_8);
+          SmpTrimPagingFileExtents(FileHandle, &FileName_8);
           NtClose(FileHandle);
         }
         v13 = 0x80000000;

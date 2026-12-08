@@ -132,5 +132,5 @@ LABEL_23:
     ExfTryToWakePushLock((volatile signed __int64 *)&PspAffinityUpdateLock);
   }
   KeAbPostRelease((ULONG_PTR)&PspAffinityUpdateLock);
-  return KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  return KiLeaveCriticalRegionUnsafe(CurrentThread);
 }

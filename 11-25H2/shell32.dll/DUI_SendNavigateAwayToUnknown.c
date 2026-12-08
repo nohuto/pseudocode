@@ -16,10 +16,10 @@ void __fastcall DUI_SendNavigateAwayToUnknown(struct IUnknown *a1)
   HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   int Interface; // eax
   const struct _GUID *v4; // rcx
-  __int64 v5; // r8
+  TRACEHANDLE Logger; // r8
   void (*v6)(void); // rax
   const struct _GUID *v7; // rcx
-  __int64 v8; // r8
+  TRACEHANDLE v8; // r8
   CCommandModuleInner *v9; // [rsp+30h] [rbp+8h] BYREF
 
   lpVtbl = a1->lpVtbl;
@@ -41,10 +41,10 @@ void __fastcall DUI_SendNavigateAwayToUnknown(struct IUnknown *a1)
   }
   if ( Interface >= 0 )
   {
-    v5 = *((_QWORD *)WPP_GLOBAL_Control + 7);
-    if ( v5 )
+    Logger = WPP_GLOBAL_Control[1].Logger;
+    if ( Logger )
     {
-      ShellPrivateTraceEvent(v4, 7, v5, 1);
+      ShellPrivateTraceEvent(v4, 7, Logger, 1);
     }
     v6 = *(void (**)(void))(*(_QWORD *)v9 + 40LL);
     if ( (char *)v6 == (char *)CCommandModuleInner::OnNavigateAway )
@@ -60,7 +60,7 @@ void __fastcall DUI_SendNavigateAwayToUnknown(struct IUnknown *a1)
       v6();
     }
     (*(void (__fastcall **)(CCommandModuleInner *))(*(_QWORD *)v9 + 16LL))(v9);
-    v8 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+    v8 = WPP_GLOBAL_Control[1].Logger;
     if ( v8 )
     {
       ShellPrivateTraceEvent(v7, 7, v8, 2);

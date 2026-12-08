@@ -50,7 +50,7 @@ __int64 __fastcall CDiscImageMountVerb::InvokeCommand(
       v5 = CoMarshalInterThreadInterfaceInStream(&GUID_b63ea76d_1f85_456f_a19c_48159efa858b, pUnk, Ptr);
       if ( v5 >= 0 )
       {
-        if ( SHCreateThread(MountThreadProc, Ptr, 0xCu, 0LL) )
+        if ( SHCreateThread((LPTHREAD_START_ROUTINE)MountThreadProc, Ptr, 0xCu, 0LL) )
         {
           Ptr = 0LL;
         }

@@ -69,7 +69,7 @@ __int64 __fastcall MiQueryPtePrepare(__int64 a1, __int64 a2, int a3)
     PoolMm->ByteOffset = v8 & 0xFFF;
     PoolMm->ByteCount = v5;
     v17[0] = *(_BYTE *)(a1 + 32) & 1 | 2LL;
-    v15 = MiProbeAndLockPages((__int64)PoolMm, v17);
+    v15 = MiProbeAndLockPages(PoolMm, v17);
     if ( v15 >= 0 )
     {
       if ( (v9->MdlFlags & 5) != 0 )

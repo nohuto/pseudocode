@@ -14,7 +14,7 @@ __int64 __fastcall ndisLegacyRequest(struct _NDIS_OPEN_BLOCK *a1, struct _NDIS_R
   char v4; // bp
   struct _NDIS_OID_REQUEST *Pool2; // rax
   struct _NDIS_OID_REQUEST *v6; // rbx
-  struct _NDIS_MINIPORT_BLOCK *MiniportHandle; // rdx
+  _NDIS_MINIPORT_BLOCK *MiniportHandle; // rdx
   _NDIS_REQUEST_TYPE RequestType; // ecx
   unsigned int BytesNeeded; // r10d
   void *InformationBuffer; // rcx
@@ -24,7 +24,7 @@ __int64 __fastcall ndisLegacyRequest(struct _NDIS_OPEN_BLOCK *a1, struct _NDIS_R
 
   if ( a1->ProtocolHandle->MajorNdisVersion < 6u )
   {
-    v4 = ndisReferenceOpenByHandle((__int64)a1, 6u);
+    v4 = ndisReferenceOpenByHandle(a1, 6u);
     if ( v4 )
     {
       Pool2 = (struct _NDIS_OID_REQUEST *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0xF8uLL, 'erDN');

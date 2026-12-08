@@ -12,36 +12,37 @@ int __fastcall ViewManagerInteropTraceLogging::WindowCreated<unsigned int,HWND__
         int *a1,
         __int64 *a2,
         int *a3,
-        int *a4)
+        int *a4,
+        __int64 a5)
 {
-  __int64 *v8; // rax
-  __int64 v9; // r8
-  __int64 v10; // r9
-  _DWORD *v11; // rcx
-  int v13; // [rsp+40h] [rbp-28h] BYREF
-  int v14; // [rsp+44h] [rbp-24h] BYREF
-  int v15; // [rsp+48h] [rbp-20h] BYREF
-  __int64 v16; // [rsp+50h] [rbp-18h] BYREF
+  __int64 *v9; // rax
+  __int64 v10; // r8
+  __int64 v11; // r9
+  _DWORD *v12; // rcx
+  int v14; // [rsp+40h] [rbp-28h] BYREF
+  int v15; // [rsp+44h] [rbp-24h] BYREF
+  int v16; // [rsp+48h] [rbp-20h] BYREF
+  __int64 v17; // [rsp+50h] [rbp-18h] BYREF
 
-  v8 = wil::details::static_lazy<ViewManagerInteropLogging>::get(
+  v9 = wil::details::static_lazy<ViewManagerInteropLogging>::get(
          (__int64)a1,
          _lambda_24753d83db9805a1b3cb729875e7abb0_::_lambda_invoker_cdecl_);
-  v11 = (_DWORD *)v8[1];
-  if ( *v11 > 5u )
+  v12 = (_DWORD *)v9[1];
+  if ( *v12 > 5u )
   {
-    v13 = *a4;
-    v14 = *a3;
-    v16 = *a2;
-    v15 = *a1;
-    LODWORD(v8) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-                    (__int64)v11,
+    v14 = *a4;
+    v15 = *a3;
+    v17 = *a2;
+    v16 = *a1;
+    LODWORD(v9) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+                    (__int64)v12,
                     byte_180859A67,
-                    v9,
                     v10,
-                    (__int64)&v15,
+                    v11,
                     (__int64)&v16,
-                    (__int64)&v14,
-                    (__int64)&v13);
+                    (__int64)&v17,
+                    (__int64)&v15,
+                    (__int64)&v14);
   }
-  return (int)v8;
+  return (int)v9;
 }

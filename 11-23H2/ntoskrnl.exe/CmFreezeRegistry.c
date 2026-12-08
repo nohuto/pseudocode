@@ -78,7 +78,7 @@ __int64 __fastcall CmFreezeRegistry(int a1)
             HvMarkBaseBlockDirty((__int64)v7);
             if ( (_InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)&v7[10]);
+              ExfTryToWakePushLock(v7 + 10);
             }
             KeAbPostRelease((ULONG_PTR)&v7[10]);
           }

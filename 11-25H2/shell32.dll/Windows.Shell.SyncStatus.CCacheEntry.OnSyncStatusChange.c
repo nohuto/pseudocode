@@ -17,7 +17,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall Windows::Shell::SyncStatus::CCacheEntry::OnSyncStatusChange(
         Windows::Shell::SyncStatus::CCacheEntry *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         struct IPropertyStore *a3)
 {
   bool v6; // r15
@@ -57,8 +57,11 @@ __int64 __fastcall Windows::Shell::SyncStatus::CCacheEntry::OnSyncStatusChange(
     EnterCriticalSection(v9);
     LODWORD(ppv[0]) = 0;
     LODWORD(v15) = 0;
-    if ( (int)IPropertyStore_GetUInt32((__int64)a3, (__int64)&PKEY_Sync_ItemState, (ULONG *)ppv) >= 0
-      && (int)IPropertyStore_GetUInt32(*((_QWORD *)this + 2), (__int64)&PKEY_Sync_ItemState, (ULONG *)&v15) >= 0 )
+    if ( (int)IPropertyStore_GetUInt32(a3, (__int64)&PKEY_Sync_ItemState, (ULONG *)ppv) >= 0
+      && (int)IPropertyStore_GetUInt32(
+                *((struct IPropertyStore **)this + 2),
+                (__int64)&PKEY_Sync_ItemState,
+                (ULONG *)&v15) >= 0 )
     {
       v6 = LODWORD(ppv[0]) > (unsigned int)v15;
     }

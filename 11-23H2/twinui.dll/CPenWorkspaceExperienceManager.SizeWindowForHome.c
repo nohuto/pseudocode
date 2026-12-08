@@ -20,7 +20,7 @@
 
 __int64 __fastcall CPenWorkspaceExperienceManager::SizeWindowForHome(POINT *this)
 {
-  unsigned int *v2; // r14
+  POINT *v2; // r14
   HMONITOR v3; // rsi
   int MonitorInformation; // edi
   __int64 v5; // r8
@@ -37,7 +37,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::SizeWindowForHome(POINT *this
   HMONITOR v17; // r8
   int v18; // r13d
   bool IsLockScreenActive; // al
-  __int64 v20; // r8
+  __int64 x; // r8
   struct tagRECT *v21; // rax
   LONG left; // esi
   __int64 v23; // rdx
@@ -53,7 +53,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::SizeWindowForHome(POINT *this
   int v33[4]; // [rsp+70h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
 
-  v2 = (unsigned int *)&this[74];
+  v2 = this + 74;
   v3 = MonitorFromPoint(this[60], 2u);
   MonitorInformation = CPenWorkspaceExperienceManager::GetMonitorInformation(
                          (CPenWorkspaceExperienceManager *)this,
@@ -87,14 +87,14 @@ LABEL_3:
   v16 = ExperienceManagerUtils::ScaleByPerMonitorDPI((ExperienceManagerUtils *)0x44, (__int64)v3, v15);
   v18 = ExperienceManagerUtils::ScaleByPerMonitorDPI((ExperienceManagerUtils *)0xC, (__int64)v3, v17);
   IsLockScreenActive = CPenWorkspaceExperienceManager::IsLockScreenActive();
-  v20 = *v2;
+  x = (unsigned int)v2->x;
   if ( IsLockScreenActive )
   {
     v32 = v31;
     v21 = (struct tagRECT *)CPenWorkspaceExperienceManager::ComputeHomeWindowRect(
                               (CPenWorkspaceExperienceManager *)this,
                               v33,
-                              v20,
+                              x,
                               (int *)v14,
                               v16,
                               &v32,
@@ -107,7 +107,7 @@ LABEL_3:
     v21 = (struct tagRECT *)CPenWorkspaceExperienceManager::ComputeHomeWindowRect(
                               (CPenWorkspaceExperienceManager *)this,
                               v33,
-                              v20,
+                              x,
                               (int *)v14,
                               v16,
                               &v32,
@@ -140,7 +140,7 @@ LABEL_3:
     v28);
   if ( !LOBYTE(this[81].y) )
   {
-    v29 = CPenWorkspaceExperienceManager::SetTaskbarLocationInApp((CPenWorkspaceExperienceManager *)this, *v2);
+    v29 = CPenWorkspaceExperienceManager::SetTaskbarLocationInApp((CPenWorkspaceExperienceManager *)this, v2->x);
     if ( v29 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(

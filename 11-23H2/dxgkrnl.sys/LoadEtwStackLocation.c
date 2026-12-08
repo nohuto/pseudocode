@@ -10,9 +10,9 @@
  *     memset
  */
 
-_BYTE *__fastcall LoadEtwStackLocation(_BYTE *a1, __int64 a2)
+_BYTE *__fastcall LoadEtwStackLocation(_BYTE *a1, _IRP *a2)
 {
-  __int64 *v4; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   __m128i v5; // xmm1
   __int128 v6; // xmm0
   __m128i v7; // xmm2
@@ -24,19 +24,19 @@ _BYTE *__fastcall LoadEtwStackLocation(_BYTE *a1, __int64 a2)
   __int128 v14; // [rsp+30h] [rbp-40h]
 
   memset(a1, 0, 0x48uLL);
-  v4 = *(__int64 **)(a2 + 184);
-  v5 = *(__m128i *)v4;
-  v6 = *((_OWORD *)v4 + 1);
-  v7 = *((__m128i *)v4 + 2);
-  v8 = *((__m128i *)v4 + 3);
-  v9 = *v4;
-  v10 = _mm_cvtsi128_si32(*(__m128i *)v4);
-  v11 = *v4;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v5 = *(__m128i *)&CurrentStackLocation->MajorFunction;
+  v6 = *(_OWORD *)&CurrentStackLocation->Parameters.NotifyDirectoryEx.CompletionFilter;
+  v7 = *(__m128i *)(&CurrentStackLocation->Parameters.SetQuota + 6);
+  v8 = *(__m128i *)&CurrentStackLocation->FileObject;
+  v9 = *(_QWORD *)&CurrentStackLocation->MajorFunction;
+  v10 = _mm_cvtsi128_si32(*(__m128i *)&CurrentStackLocation->MajorFunction);
+  v11 = *(_QWORD *)&CurrentStackLocation->MajorFunction;
   *((_QWORD *)a1 + 6) = v8.m128i_i64[0];
   v12 = v11 >> 8;
   v14 = v6;
   *a1 = v10;
-  *(_QWORD *)&v6 = v4[8];
+  *(_QWORD *)&v6 = CurrentStackLocation->Context;
   a1[2] = BYTE2(v9);
   *((_QWORD *)a1 + 8) = v6;
   a1[1] = v12;

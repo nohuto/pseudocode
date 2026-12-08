@@ -14,15 +14,15 @@
 
 __int64 __fastcall MiUnlockPageTableRange(unsigned __int64 a1, unsigned __int64 a2)
 {
-  unsigned __int64 *v3; // rdi
+  _KPROCESS *v3; // rdi
   unsigned __int64 v4; // rsi
   unsigned __int8 v5; // bp
   unsigned __int64 i; // rbx
   unsigned __int64 v7; // rax
 
-  v3 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+  v3 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
   v4 = ((a2 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL;
-  v5 = MiLockWorkingSetShared((__int64)v3);
+  v5 = MiLockWorkingSetShared(v3);
   for ( i = ((a1 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL; i <= v4; i += 8LL )
   {
     MiLockPageTableInternal((__int64)v3, i, 0);

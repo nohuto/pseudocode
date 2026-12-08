@@ -12,8 +12,7 @@
 
 __int64 __fastcall xxxSendSizeMessage(__int64 a1, __int64 a2)
 {
-  int v2; // edi
-  int v3; // esi
+  HDC v3; // rsi
   __int64 v4; // rcx
   __m128i v5; // xmm0
   int v6; // r8d
@@ -22,8 +21,7 @@ __int64 __fastcall xxxSendSizeMessage(__int64 a1, __int64 a2)
   unsigned int CurrentThreadCompositedDpiContext; // eax
   __m128i v11; // [rsp+30h] [rbp-18h] BYREF
 
-  v2 = a1;
-  v3 = a2;
+  v3 = (HDC)(unsigned int)a2;
   v4 = *(_QWORD *)(a1 + 40);
   if ( (*(_WORD *)(v4 + 42) & 0x2FFF) == 0x29D )
   {
@@ -42,10 +40,9 @@ __int64 __fastcall xxxSendSizeMessage(__int64 a1, __int64 a2)
     v11.m128i_i32[0] = v7 + _mm_cvtsi128_si32(v5);
   }
   return xxxSendTransformableMessage(
-           v2,
-           5,
+           (const struct tagTHREADINFO **)a1,
+           5LL,
            v3,
-           (unsigned __int16)(v11.m128i_i16[4] - v11.m128i_i16[0]) | (unsigned int)((v11.m128i_i32[3] << 16)
-                                                                                  - (v11.m128i_i32[1] << 16)),
+           (ULONG_PTR *)((unsigned __int16)(v11.m128i_i16[4] - v11.m128i_i16[0]) | (unsigned __int64)((v11.m128i_i32[3] << 16) - (v11.m128i_i32[1] << 16))),
            0);
 }

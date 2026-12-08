@@ -29,12 +29,12 @@ void __fastcall CFolderMenu::~CFolderMenu(CFolderMenu *this)
   v3 = (struct _DPA *)*((_QWORD *)this + 19);
   if ( v3 )
   {
-    DPA_DestroyCallback(v3, CFolderMenu::s_FreeMenuItemData, 0LL);
+    DPA_DestroyCallback(v3, (PFNDAENUMCALLBACK)CFolderMenu::s_FreeMenuItemData, 0LL);
     *v2 = 0LL;
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 9);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 8);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 9);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 8);
   v4 = (struct _IMAGELIST *)*((_QWORD *)this + 15);
   if ( v4 )
   {
@@ -54,9 +54,9 @@ void __fastcall CFolderMenu::~CFolderMenu(CFolderMenu *this)
       this,
       0LL);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 17);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 18);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 17);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 18);
   CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>::~CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>(v2);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

@@ -23,7 +23,6 @@ BOOLEAN KeInvalidateAllCaches(void)
 {
   unsigned __int8 CurrentIrql; // bl
   struct _KPRCB *CurrentPrcb; // rdi
-  __int64 v2; // rdx
 
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 12 )
@@ -37,13 +36,12 @@ BOOLEAN KeInvalidateAllCaches(void)
   CurrentPrcb = KeGetCurrentPrcb();
   if ( KxSetTimeStampBusy(&KiCacheFlushTimeStamp) )
   {
-    KiIpiSendRequestEx((__int64)CurrentPrcb, 1, 0LL, 0LL, 6LL, (__int64)KeSweepLocalCaches, 0LL);
+    KiIpiSendRequestEx(CurrentPrcb, 1, 0LL, 0LL, 6LL, (__int64)KeSweepLocalCaches, 0LL);
     _InterlockedIncrement(&KiCacheFlushTimeStamp);
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v2) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   return 1;

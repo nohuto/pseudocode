@@ -18,5 +18,5 @@ void __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::~CSlide
   std::wstring::_Tidy_deallocate((__int64)this + 600);
   std::wstring::_Tidy_deallocate((__int64)this + 568);
   std::wstring::_Tidy_deallocate((__int64)this + 536);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 66);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)this + 66);
 }

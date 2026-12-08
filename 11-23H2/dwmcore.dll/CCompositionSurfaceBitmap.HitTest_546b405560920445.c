@@ -24,7 +24,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::HitTest(
 
   *a4 = 0;
   v11 = 0LL;
-  Bounds = CCompositionSurfaceBitmap::GetBounds((__int64)this, (__int64)a2, (__int64)&v11);
+  Bounds = CCompositionSurfaceBitmap::GetBounds((__int64)this, a2, (__int64)&v11);
   v8 = Bounds;
   if ( Bounds < 0 )
   {

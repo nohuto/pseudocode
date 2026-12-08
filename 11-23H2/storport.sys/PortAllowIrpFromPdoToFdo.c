@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall PortAllowIrpFromPdoToFdo(__int64 a1, __int64 a2)
+__int64 __fastcall PortAllowIrpFromPdoToFdo(__int64 a1, _IRP *a2)
 {
   unsigned int v3; // esi
   GENERIC_MAPPING *GenericMapping; // rax
@@ -29,7 +29,7 @@ __int64 __fastcall PortAllowIrpFromPdoToFdo(__int64 a1, __int64 a2)
                  0,
                  0LL,
                  GenericMapping,
-                 *(_BYTE *)(a2 + 64),
+                 a2->RequestorMode,
                  &GrantedAccess,
                  &AccessStatus);
   SeUnlockSubjectContext(&SubjectContext);

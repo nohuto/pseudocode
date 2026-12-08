@@ -11,7 +11,11 @@
  *     KeLeaveCriticalRegionThread
  */
 
-_QWORD *__fastcall PspSetProcessDefaultHardErrorMode(__int64 a1, __int64 a2, int a3, struct _KLOCK_ENTRIES *a4)
+_QWORD *__fastcall PspSetProcessDefaultHardErrorMode(
+        __int64 a1,
+        struct _KTHREAD *a2,
+        int a3,
+        struct _KLOCK_ENTRIES *a4)
 {
   unsigned __int64 *v7; // rdi
   AutoBoost *v8; // rax
@@ -19,7 +23,7 @@ _QWORD *__fastcall PspSetProcessDefaultHardErrorMode(__int64 a1, __int64 a2, int
   AutoBoost *v10; // rbp
   bool v11; // zf
 
-  --*(_WORD *)(a2 + 484);
+  --a2->KernelApcDisable;
   v7 = (unsigned __int64 *)(a1 + 456);
   v8 = (AutoBoost *)KeAbPreAcquire(a1 + 456, 0LL, 0LL, a4);
   v10 = v8;
@@ -56,5 +60,5 @@ _QWORD *__fastcall PspSetProcessDefaultHardErrorMode(__int64 a1, __int64 a2, int
     ExfTryToWakePushLock((volatile signed __int64 *)v7);
   }
   KeAbPostRelease((ULONG_PTR)v7);
-  return KeLeaveCriticalRegionThread(a2);
+  return KeLeaveCriticalRegionThread((__int64)a2);
 }

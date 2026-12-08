@@ -12,7 +12,7 @@
 
 bool __fastcall CUser::ShouldReportCachedLogon(HKEY *this, unsigned int a2)
 {
-  CUser *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   PHKEY phkResult; // [rsp+20h] [rbp-20h]
   HKEY hKey; // [rsp+30h] [rbp-10h] BYREF
   unsigned int Data; // [rsp+68h] [rbp+28h] BYREF
@@ -45,13 +45,13 @@ bool __fastcall CUser::ShouldReportCachedLogon(HKEY *this, unsigned int a2)
     Data = a2;
   }
   v3 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(phkResult) = (*((_DWORD *)this[29] + 38) >> 14) & 1;
     WPP_SF_dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x6Au,
       (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids,
       (*((_DWORD *)this[29] + 38) >> 2) & 1,
@@ -62,9 +62,9 @@ bool __fastcall CUser::ShouldReportCachedLogon(HKEY *this, unsigned int a2)
   {
     return 0;
   }
-  if ( v3 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v3 + 28) & 0x20) != 0 && *((_BYTE *)v3 + 25) >= 4u )
+  if ( v3 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v3->Flags[0] & 0x20) != 0 && v3->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)v3 + 2), 0x6Bu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+    WPP_SF_(v3->Logger, 0x6Bu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
   }
   return CUser::IsCachedLogon((CUser *)this);
 }

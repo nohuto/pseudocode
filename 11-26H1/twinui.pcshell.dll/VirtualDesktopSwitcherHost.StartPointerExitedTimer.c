@@ -18,19 +18,21 @@
 // Hidden C++ exception states: #wind=3
 void __fastcall VirtualDesktopSwitcherHost::StartPointerExitedTimer(VirtualDesktopSwitcherHost *this)
 {
-  __int64 (__fastcall ***v2)(_QWORD, GUID *, __int64 *); // rcx
+  VirtualDesktopSwitcherHost *v2; // rcx
   _QWORD *v3; // rdx
   __int64 *v4; // rax
   __int64 v5[3]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 (__fastcall ***v6)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp+18h] BYREF
+  VirtualDesktopSwitcherHost *v6; // [rsp+50h] [rbp+18h] BYREF
   _QWORD *v7; // [rsp+58h] [rbp+20h] BYREF
   __int64 v8; // [rsp+60h] [rbp+28h] BYREF
   __int64 v9; // [rsp+68h] [rbp+30h] BYREF
 
   if ( !*((_BYTE *)this + 456) )
   {
-    v6 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this;
-    wil::com_weak_query_failfast<VirtualDesktopSwitcherHost *>(&v8, &v6);
+    v6 = this;
+    wil::com_weak_query_failfast<VirtualDesktopSwitcherHost *>(
+      &v8,
+      (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v6);
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
       (__int64 *)&v6,
       &v8);
@@ -46,7 +48,7 @@ void __fastcall VirtualDesktopSwitcherHost::StartPointerExitedTimer(VirtualDeskt
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v6);
     v9 = 3330000LL;
     v4 = winrt::Windows::System::Threading::ThreadPoolTimer::CreateTimer(v5, &v7, &v9);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 50, v4);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 50, (struct IUnknown *)v4);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v5);
     if ( v7 )
     {

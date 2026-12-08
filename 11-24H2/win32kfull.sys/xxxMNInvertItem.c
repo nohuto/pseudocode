@@ -42,7 +42,7 @@ struct tagITEM *__fastcall xxxMNInvertItem(HDC **a1, __int64 **a2, int a3, _QWOR
   __int64 v10; // rdx
   HDC v11; // rcx
   HWND v12; // rdi
-  __int64 v13; // rcx
+  __int64 *v13; // rcx
   __int64 v14; // rax
   unsigned __int16 v15; // r12
   __int64 v16; // rcx
@@ -59,22 +59,22 @@ struct tagITEM *__fastcall xxxMNInvertItem(HDC **a1, __int64 **a2, int a3, _QWOR
   HDC v27; // rdx
   _QWORD *v28; // rax
   struct tagWND *v29; // rcx
-  __int64 v30; // rcx
+  __int64 *v30; // rcx
   __int64 v31; // rdx
   __int64 v33; // rdx
   __int64 v34; // rcx
   __int64 CurrentProcessWin32Process; // rax
   struct tagMENU *v36; // rcx
   int v37; // eax
-  __int64 v38; // rdx
+  __int64 *v38; // rdx
   __int64 SysMenuPtr; // rax
   _QWORD *v40; // rdx
   signed int v41; // edx
-  __int64 v42; // rcx
+  __int64 *v42; // rcx
   __int64 v43; // r11
   int v44; // r10d
   __int64 v45; // rax
-  __int64 v46; // rcx
+  __int64 *v46; // rcx
   HDC DCEx; // rax
   __int64 v48; // rcx
   int v49; // edx
@@ -90,7 +90,7 @@ struct tagITEM *__fastcall xxxMNInvertItem(HDC **a1, __int64 **a2, int a3, _QWOR
   _DWORD *v59; // rax
   __int64 v60; // rcx
   __int64 v61; // rax
-  __int64 v62; // rcx
+  __int64 *v62; // rcx
   __int64 v63; // rax
   __int64 v64; // rax
   __int64 v65; // [rsp+28h] [rbp-41h]
@@ -165,12 +165,12 @@ LABEL_36:
       v68 = 1;
     }
   }
-  v13 = (__int64)a2[2];
+  v13 = a2[2];
   if ( !v13 )
   {
-    v13 = **a2;
+    v13 = (__int64 *)**a2;
   }
-  v14 = MNGetpItemFromIndex(v13, v8);
+  v14 = MNGetpItemFromIndex((__int64)v13, v8);
   v6 = (struct tagITEM *)v14;
   if ( v14 && ((*(_DWORD *)(*(_QWORD *)(**a2 + 40) + 40LL) & 1) != 0 || (*(_BYTE *)(a4[5] + 31LL) & 0x20) == 0) )
   {
@@ -188,12 +188,12 @@ LABEL_36:
       v41 = a3;
       if ( a3 >= *(_DWORD *)(**a2 + 116) )
       {
-        v42 = (__int64)a2[2];
+        v42 = a2[2];
         if ( !v42 )
         {
-          v42 = **a2;
+          v42 = (__int64 *)**a2;
         }
-        v43 = MNGetpItemFromIndex(v42, *(_DWORD *)(v42 + 116));
+        v43 = MNGetpItemFromIndex((__int64)v42, *((_DWORD *)v42 + 29));
         v41 = *(_DWORD *)(**a2 + 116);
         v44 = *(_DWORD *)(*(_QWORD *)v6 + 68LL)
             + *(_DWORD *)(*(_QWORD *)v6 + 76LL)
@@ -215,12 +215,12 @@ LABEL_36:
       {
         xxxInternalUpdateWindow((struct tagWND *)v12, 1LL);
       }
-      v46 = (__int64)a2[2];
+      v46 = a2[2];
       if ( !v46 )
       {
-        v46 = **a2;
+        v46 = (__int64 *)**a2;
       }
-      if ( MNIspItemValid(v46, (__int64)v6) )
+      if ( MNIspItemValid((__int64)v46, (__int64)v6) )
       {
 LABEL_15:
         v16 = *(_QWORD *)v6;
@@ -329,12 +329,12 @@ LABEL_15:
         }
         if ( (*(_DWORD *)(**a2 + 124) & 3) != 0 )
         {
-          v62 = (__int64)a2[2];
+          v62 = a2[2];
           if ( !v62 )
           {
-            v62 = **a2;
+            v62 = (__int64 *)**a2;
           }
-          v63 = MNGetpItemFromIndex(v62, *(_DWORD *)(v62 + 116));
+          v63 = MNGetpItemFromIndex((__int64)v62, *((_DWORD *)v62 + 29));
           GreSetViewportOrg((__int64)DC, v74, HIDWORD(v74) - *(_DWORD *)(*(_QWORD *)v63 + 68LL));
         }
         if ( *(_QWORD *)(*(_QWORD *)(**a2 + 40) + 24LL) && !(unsigned int)MNDrawHilite((__int64)a2, v6) )
@@ -347,15 +347,15 @@ LABEL_15:
           if ( !(unsigned int)MNIsOwnerDrawItem(v36, v6) )
           {
             v37 = GreSetBkMode(DC, 1);
-            v38 = (__int64)a2[2];
+            v38 = a2[2];
             v72 = v37;
             if ( !v38 )
             {
-              v38 = **a2;
+              v38 = (__int64 *)**a2;
             }
             MNEraseBackground(
               DC,
-              v38,
+              (__int64)v38,
               *(_DWORD *)(*(_QWORD *)v6 + 64LL),
               *(_DWORD *)(*(_QWORD *)v6 + 68LL),
               *(_DWORD *)(*(_QWORD *)v6 + 72LL),
@@ -419,12 +419,12 @@ LABEL_35:
     }
   }
 LABEL_37:
-  v30 = (__int64)a2[2];
+  v30 = a2[2];
   if ( !v30 )
   {
-    v30 = **a2;
+    v30 = (__int64 *)**a2;
   }
-  if ( !MNIspItemValid(v30, (__int64)v6) )
+  if ( !MNIspItemValid((__int64)v30, (__int64)v6) )
   {
     goto LABEL_40;
   }

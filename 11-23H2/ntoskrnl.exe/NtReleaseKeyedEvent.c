@@ -22,7 +22,7 @@ NTSTATUS NtReleaseKeyedEvent(HANDLE KeyedEventHandle, PVOID KeyValue, BOOLEAN Al
   struct _KTHREAD *CurrentThread; // rdi
   KPROCESSOR_MODE PreviousMode; // al
   char *v10; // rcx
-  unsigned __int64 *v11; // rsi
+  _EX_RUNDOWN_REF *v11; // rsi
   struct _LIST_ENTRY *v12; // rbx
   __int64 *v13; // rax
   __int64 *v14; // r15
@@ -85,14 +85,14 @@ NTSTATUS NtReleaseKeyedEvent(HANDLE KeyedEventHandle, PVOID KeyValue, BOOLEAN Al
   }
   *((_DWORD *)&CurrentThread[1].SwapListEntry + 3) |= 0x20u;
   Process = CurrentThread->ApcState.Process;
-  v11 = (unsigned __int64 *)&v10[24 * (((unsigned __int64)KeyValue >> 5) & 0x3F)];
-  v12 = (struct _LIST_ENTRY *)(v11 + 1);
+  v11 = (_EX_RUNDOWN_REF *)&v10[24 * (((unsigned __int64)KeyValue >> 5) & 0x3F)];
+  v12 = (struct _LIST_ENTRY *)&v11[1];
   --CurrentThread->KernelApcDisable;
   v13 = (__int64 *)KeAbPreAcquire((__int64)v11, 0LL);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v11, v13, (__int64)v11);
+    ExfAcquirePushLockExclusiveEx(&v11->Count, v13, (__int64)v11);
   }
   if ( v14 )
   {
@@ -144,7 +144,7 @@ LABEL_21:
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v11);
+    ExfTryToWakePushLock(v11);
   }
   KeAbPostRelease((ULONG_PTR)v11);
   if ( !p_Blink )
@@ -162,7 +162,7 @@ LABEL_43:
     v22 = v21;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(v11, v21, (__int64)v11);
+      ExfAcquirePushLockExclusiveEx(&v11->Count, v21, (__int64)v11);
     }
     if ( v22 )
     {
@@ -175,7 +175,7 @@ LABEL_43:
 LABEL_39:
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v11);
+        ExfTryToWakePushLock(v11);
       }
       KeAbPostRelease((ULONG_PTR)v11);
       KeLeaveCriticalRegionThread((__int64)CurrentThread);

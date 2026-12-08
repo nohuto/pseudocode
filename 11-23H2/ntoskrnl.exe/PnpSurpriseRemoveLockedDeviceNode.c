@@ -30,7 +30,7 @@ void __fastcall PnpSurpriseRemoveLockedDeviceNode(ULONG_PTR MaxDataSize, int a2,
   int v9; // esi
   __int64 v10; // rbx
   int v11; // ebx
-  __int64 v12; // rcx
+  ULONG_PTR v12; // rcx
   int v13; // edx
   __int64 v14; // rax
   __int64 v15; // rcx

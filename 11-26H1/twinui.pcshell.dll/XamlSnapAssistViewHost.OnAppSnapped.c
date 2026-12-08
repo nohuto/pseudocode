@@ -21,13 +21,13 @@ __int64 __fastcall XamlSnapAssistViewHost::OnAppSnapped(__int64 a1, __int64 a2, 
   __int128 *v4; // rsi
   __int64 v5; // rbx
   __int64 *v6; // rdi
-  __int64 *v7; // rax
+  struct IUnknown *v7; // rax
   const char *v8; // r9
   __int64 v9; // rcx
-  __int64 v10; // rsi
-  __int64 v11; // rbx
+  struct IUnknown *v10; // rsi
+  struct IUnknown *v11; // rbx
   __int64 v12; // rsi
-  __int64 v13; // rdi
+  struct IUnknown *v13; // rdi
   __int64 result; // rax
   __int64 v15; // [rsp+30h] [rbp-58h] BYREF
   __int64 (__fastcall *v16)(__int64, __int64); // [rsp+38h] [rbp-50h] BYREF
@@ -53,11 +53,11 @@ __int64 __fastcall XamlSnapAssistViewHost::OnAppSnapped(__int64 a1, __int64 a2, 
         v25 = 0LL;
         v16 =  IMultitaskingViewVisibilityService::`vcall'{40,{flat}};
         v17 = *(_QWORD *)(a1 + 136);
-        v7 = ___capture_UISwitchItem_Multitasking_ComposableShell_Internal_Windows_winrt__PEAUIAppViewDataSourceAdapter__P87_EAAJPEAUHWND____AEBU_GUID__PEAPEAX__EAEBQEAU8__winrt__YA_AUISwitchItem_Multitasking_ComposableShell_Internal_Windows_0___QEAPEAUIAppViewDataSourceAdapter____QEAP86_EAAJPEAUHWND____AEBU_GUID__PEAPEAX__EAEBQEAU7__Z(
-               &v18,
-               &v17,
-               (__int64 (__fastcall **)(__int64, __int64, void *, __int64 *))&v16,
-               &v15);
+        v7 = (struct IUnknown *)___capture_UISwitchItem_Multitasking_ComposableShell_Internal_Windows_winrt__PEAUIAppViewDataSourceAdapter__P87_EAAJPEAUHWND____AEBU_GUID__PEAPEAX__EAEBQEAU8__winrt__YA_AUISwitchItem_Multitasking_ComposableShell_Internal_Windows_0___QEAPEAUIAppViewDataSourceAdapter____QEAP86_EAAJPEAUHWND____AEBU_GUID__PEAPEAX__EAEBQEAU7__Z(
+                                  &v18,
+                                  &v17,
+                                  (__int64 (__fastcall **)(__int64, __int64, void *, __int64 *))&v16,
+                                  &v15);
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v25, v7);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
       }
@@ -76,18 +76,18 @@ __int64 __fastcall XamlSnapAssistViewHost::OnAppSnapped(__int64 a1, __int64 a2, 
       SnapAssistState::ItemSnapped(*v6, &v20, v15, &v25, (float *)&v19);
       if ( (_DWORD)v20 == 1 )
       {
-        v10 = __abi_winrt_cast_to(
-                0,
-                *(__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(v5 + 144),
-                (__int64)&_uuidof__AVSnapAssist_Switcher_Experiences_ComposableShell_WindowsInternal__);
-        v11 = __abi_winrt_ptr_ctor(v10);
+        v10 = (struct IUnknown *)__abi_winrt_cast_to(
+                                   0,
+                                   *(__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(v5 + 144),
+                                   (__int64)&_uuidof__AVSnapAssist_Switcher_Experiences_ComposableShell_WindowsInternal__);
+        v11 = (struct IUnknown *)__abi_winrt_ptr_ctor(v10);
         __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v10);
         if ( v11 )
         {
           v12 = *v6;
-          v13 = WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(v11);
+          v13 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get((__int64)v11);
           *(_QWORD *)&v19 = v13;
-          SnapAssistState::UpdateViewModel(v12, v13, v21);
+          SnapAssistState::UpdateViewModel(v12, (__int64)v13, v21);
           __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v13);
         }
         __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v11);

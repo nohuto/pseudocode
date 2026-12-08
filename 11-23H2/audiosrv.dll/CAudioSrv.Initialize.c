@@ -95,11 +95,11 @@ __int64 __fastcall CAudioSrv::Initialize(CAudioSrv *this, int a2)
     *((_QWORD *)this + 11) = v7;
     if ( !v7 )
     {
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
       }
       a2 = -2147024882;
     }
@@ -142,11 +142,11 @@ __int64 __fastcall CAudioSrv::Initialize(CAudioSrv *this, int a2)
     {
       g_ADGProcess = 0LL;
     }
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
     }
   }
 LABEL_15:
@@ -155,15 +155,11 @@ LABEL_15:
   v14 = Instance;
   if ( Instance < 0 )
   {
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x10u,
-        (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids,
-        Instance);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids, Instance);
     }
   }
   else
@@ -185,11 +181,11 @@ LABEL_15:
       EventAttributes.nLength = 24;
       EventAttributes.lpSecurityDescriptor = 0LL;
       EventAttributes.bInheritHandle = 0;
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
       }
       if ( ConvertStringSecurityDescriptorToSecurityDescriptorW(
              L"D:(A;;0x00100003;;;S-1-5-80-2676549577-1911656217-2625096541-4178041876-1366760775)(A;;0x00100000;;;SY)",
@@ -197,11 +193,11 @@ LABEL_15:
              &EventAttributes.lpSecurityDescriptor,
              0LL) )
       {
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x12u, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
+          WPP_SF_(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
         }
         g_hCanAcceptMMCClientEvent = CreateEventExW(
                                        &EventAttributes,

@@ -22,7 +22,7 @@ __int64 __fastcall CIconicAnimatedVisual::ValidateVisual(CSecondaryWindowReprese
   signed __int32 v6; // eax
   signed __int32 v7; // eax
   signed __int32 v8; // eax
-  int v10; // [rsp+40h] [rbp+8h] BYREF
+  struct tagPOINT v10; // [rsp+40h] [rbp+8h] BYREF
 
   if ( (*___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v10) & (_DWORD)this[4]) != 0 )
   {

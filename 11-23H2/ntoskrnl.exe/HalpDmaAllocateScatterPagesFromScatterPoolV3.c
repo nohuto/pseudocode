@@ -67,7 +67,7 @@ __int64 __fastcall HalpDmaAllocateScatterPagesFromScatterPoolV3(
   if ( !a3 )
   {
 LABEL_3:
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -109,7 +109,7 @@ LABEL_3:
   {
     *(_DWORD *)(v9 + 216) -= a3;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v24 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

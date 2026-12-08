@@ -11,13 +11,13 @@
  *     KeAbPreAcquire
  */
 
-char *__fastcall MI_LOCK_RELOCATIONS_EXCLUSIVE(__int64 a1, __int64 a2)
+char *__fastcall MI_LOCK_RELOCATIONS_EXCLUSIVE(struct _KTHREAD *a1, __int64 a2)
 {
   unsigned __int64 *v2; // rdi
   char *result; // rax
   char *v6; // rbx
 
-  --*(_WORD *)(a1 + 486);
+  --a1->SpecialApcDisable;
   v2 = (unsigned __int64 *)(a2 + 24);
   result = (char *)KeAbPreAcquire(a2 + 24, 0LL);
   v6 = result;

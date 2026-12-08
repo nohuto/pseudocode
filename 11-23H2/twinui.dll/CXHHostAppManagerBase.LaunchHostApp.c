@@ -50,10 +50,10 @@ __int64 __fastcall CXHHostAppManagerBase::LaunchHostApp(wil::details **this, con
         (const char *)(unsigned int)v7);
     }
     wil::details::SetEvent(*(this - 1), v8);
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
       v10 = *((unsigned __int8 *)this - 15);
-      WPP_SF_dd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, &WPP_612d25e22a1136c714eb699486b70e0f_Traceguids, v6, v10);
+      WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0xAu, &WPP_612d25e22a1136c714eb699486b70e0f_Traceguids, v6, v10);
     }
   }
   (*((void (__fastcall **)(char *, _QWORD))*(this - 5) + 4))((char *)this - 40, v6);

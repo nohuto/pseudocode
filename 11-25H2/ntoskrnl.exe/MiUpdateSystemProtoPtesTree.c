@@ -29,14 +29,14 @@ void __fastcall MiUpdateSystemProtoPtesTree(__int64 a1, char a2)
   _QWORD *v2; // rdi
   unsigned __int64 v5; // rsi
   KIRQL v6; // r15
-  __int64 v7; // rdx
+  unsigned __int64 v7; // rdx
   bool v8; // cl
   unsigned __int64 v9; // rax
-  __int64 v10; // rax
+  unsigned __int64 v10; // rax
   unsigned __int64 v11; // rdi
   _BYTE *v12; // r14
   char v13; // si
-  unsigned __int8 v14; // bp
+  char v14; // bp
   __int64 v15; // rax
   char v16; // r9
   _BOOL8 v17; // r9
@@ -84,7 +84,7 @@ void __fastcall MiUpdateSystemProtoPtesTree(__int64 a1, char a2)
   }
   if ( (a2 & 1) == 0 )
   {
-    RtlAvlRemoveNode((unsigned __int64 *)&qword_140E2D888, a1);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E2D888, a1);
     *v2 &= ~8uLL;
     goto LABEL_22;
   }
@@ -225,18 +225,13 @@ LABEL_46:
   *v12 &= 0xFCu;
   v16 = *(_BYTE *)(v11 + 16);
   *(_BYTE *)(v11 + 16) = v16 & 0xFC;
-  v7 = *(unsigned __int8 *)(v15 + 16);
   if ( v14 == (*(_BYTE *)(v15 + 16) & 3) )
   {
     *v12 ^= (v14 ^ *v12 ^ 0xFE) & 3;
   }
-  else
+  else if ( v14 == ((*(_BYTE *)(v15 + 16) ^ 0xFE) & 3) )
   {
-    v7 = ((unsigned __int8)v7 ^ 0xFE) & 3;
-    if ( v14 == (_DWORD)v7 )
-    {
-      *(_BYTE *)(v11 + 16) = v16 ^ (v13 ^ v16) & 3;
-    }
+    *(_BYTE *)(v11 + 16) = v16 ^ (v13 ^ v16) & 3;
   }
   *(_BYTE *)(v15 + 16) &= 0xFCu;
 LABEL_21:
@@ -244,7 +239,7 @@ LABEL_21:
 LABEL_22:
   if ( v6 == 17 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       dword_140E2D890 = 0;
     }
@@ -255,7 +250,7 @@ LABEL_22:
   }
   else
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       dword_140E2D890 = 0;
     }
@@ -265,8 +260,7 @@ LABEL_22:
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(v7) = v6;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v7);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
     }
     __writecr8(v6);
   }

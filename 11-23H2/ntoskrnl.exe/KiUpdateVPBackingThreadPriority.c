@@ -49,7 +49,7 @@ char __fastcall KiUpdateVPBackingThreadPriority(ULONG_PTR BugCheckParameter1, __
     return 0;
   }
   _InterlockedOr(*(volatile signed __int32 **)(BugCheckParameter1 + 968), 0x100000u);
-  v8 = KiReadGuestSchedulerAssistPriority(BugCheckParameter1, &v23);
+  v8 = KiReadGuestSchedulerAssistPriority((struct _KTHREAD *)BugCheckParameter1, &v23);
   v9 = *(_DWORD *)(BugCheckParameter1 + 1024);
   v10 = v8;
   if ( v8 != v9 )
@@ -78,7 +78,7 @@ char __fastcall KiUpdateVPBackingThreadPriority(ULONG_PTR BugCheckParameter1, __
     *(_DWORD *)(BugCheckParameter1 + 1024) = v8;
   }
   v14 = *(char *)(BugCheckParameter1 + 195);
-  v15 = KiComputePriorityFloor(BugCheckParameter1, v8);
+  v15 = KiComputePriorityFloor((struct _KTHREAD *)BugCheckParameter1, v8);
   if ( a4 && (*(_BYTE *)(BugCheckParameter1 + 564) & 0xF0) != 0 )
   {
     if ( v15 <= v14 )
@@ -90,17 +90,17 @@ char __fastcall KiUpdateVPBackingThreadPriority(ULONG_PTR BugCheckParameter1, __
   if ( v15 != v14 )
   {
 LABEL_17:
-    KiSetBasePriorityAndClearDecrement(BugCheckParameter1, 0LL, 0);
+    KiSetBasePriorityAndClearDecrement((PKTHREAD)BugCheckParameter1, 0LL, 0);
     KiUpdateThreadPriority(a2, v16, BugCheckParameter1, v15, a2 != 0);
   }
 LABEL_18:
   LODWORD(v24) = *(unsigned __int8 *)(BugCheckParameter1 + 1122);
-  KiCheckAssistDataForBamQosLevelOverride(BugCheckParameter1, &v24);
+  KiCheckAssistDataForBamQosLevelOverride((struct _KTHREAD *)BugCheckParameter1, &v24);
   if ( (_DWORD)v24 == (unsigned __int8)*(_DWORD *)(BugCheckParameter1 + 512) )
   {
     goto LABEL_28;
   }
-  KiSetThreadQosLevelUnsafe(BugCheckParameter1, v24);
+  KiSetThreadQosLevelUnsafe((struct _KTHREAD *)BugCheckParameter1, v24);
   if ( !a2 )
   {
     goto LABEL_28;

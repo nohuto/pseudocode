@@ -14,7 +14,7 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
         __int64 a1,
         const WCHAR *a2,
         HANDLE a3,
-        __int64 a4,
+        const DEVPROPKEY *a4,
         _DWORD *a5,
         unsigned __int64 a6,
         unsigned int a7,
@@ -23,7 +23,7 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
   void *v10; // r12
   int v12; // ebx
   unsigned int v13; // esi
-  unsigned int v14; // r8d
+  unsigned int pid; // r8d
   int v15; // r10d
   DEVPROPKEY **v16; // rdx
   DEVPROPKEY *v17; // r11
@@ -60,8 +60,8 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
   {
     v13 = 0;
   }
-  v14 = *(_DWORD *)(a4 + 16);
-  if ( v14 < 2 )
+  pid = a4->pid;
+  if ( pid < 2 )
   {
     return (unsigned int)-1073741264;
   }
@@ -71,12 +71,12 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
   {
     v17 = *v16;
     v18 = v16;
-    if ( v14 == (*v16)->pid )
+    if ( pid == (*v16)->pid )
     {
-      v19 = *(_QWORD *)a4 - *(_QWORD *)&v17->fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&v17->fmtid.Data1 )
+      v19 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&v17->fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&v17->fmtid.Data1 )
       {
-        v19 = *(_QWORD *)(a4 + 8) - *(_QWORD *)v17->fmtid.Data4;
+        v19 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)v17->fmtid.Data4;
       }
       if ( !v19 )
       {
@@ -92,12 +92,12 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
   {
     return (unsigned int)-1073741264;
   }
-  if ( v14 == 2 )
+  if ( pid == 2 )
   {
-    v20 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1;
-    if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1 )
+    v20 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1;
+    if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1 )
     {
-      v20 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data4;
+      v20 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data4;
     }
     if ( !v20 )
     {

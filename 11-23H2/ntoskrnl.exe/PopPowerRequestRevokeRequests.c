@@ -51,7 +51,7 @@ LABEL_4:
       PopPowerRequestEvaluatePendingRequestStatus(i, 0LL);
     }
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v10);
+  result = (__int64)KxReleaseQueuedSpinLock(&v10);
   OldIrql = v10.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -68,7 +68,7 @@ LABEL_4:
       SchedulerAssist[5] &= result;
       if ( v9 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

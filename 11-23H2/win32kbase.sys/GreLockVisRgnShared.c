@@ -13,7 +13,7 @@ int __fastcall GreLockVisRgnShared(__int64 a1)
   __int64 v3; // rcx
   __int64 v4; // rcx
 
-  v1 = *(__int64 **)(SGDGetSessionState(a1) + 24);
+  v1 = *(__int64 **)(SGDGetSessionState() + 24);
   v2 = v1[10];
   if ( v2 )
   {

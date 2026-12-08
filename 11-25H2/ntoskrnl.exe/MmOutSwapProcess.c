@@ -24,7 +24,7 @@
 
 __int64 __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
 {
-  __int64 p_Vm; // rsi
+  _MMSUPPORT_FULL *p_Vm; // rsi
   char v3; // al
   volatile unsigned __int64 *p_ActualWslePages; // r12
   void **p_AccessLog; // rbx
@@ -33,13 +33,13 @@ __int64 __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
   KIRQL v8; // al
   char v9; // cl
   unsigned __int8 v10; // dl
-  _QWORD *v11; // rax
-  __int64 v12; // rdx
-  _QWORD *v13; // rcx
+  _LIST_ENTRY *p_WorkingSetExpansionLinks; // rax
+  struct _LIST_ENTRY *Flink; // rdx
+  struct _LIST_ENTRY *Blink; // rcx
   unsigned __int8 v14; // dl
   ULONG *VmAccessLoggingPartition; // rax
   __int64 v16; // r8
-  __int64 v17; // rbx
+  unsigned __int64 v17; // rbx
   ULONG_PTR v18; // r14
   __int64 v19; // r15
   unsigned __int64 v20; // rax
@@ -57,7 +57,7 @@ __int64 __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
   int v32; // [rsp+98h] [rbp+50h] BYREF
   int v33; // [rsp+A0h] [rbp+58h] BYREF
 
-  p_Vm = (__int64)&a1->Vm;
+  p_Vm = &a1->Vm;
   v3 = a1->Vm.Instance.Flags.EntireFlags & 0xF;
   v28 = 0;
   if ( v3 == 1 )
@@ -80,9 +80,9 @@ __int64 __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
   }
   else if ( (HIBYTE(EntireFlags) & 0x30) == 0x20 && *((_QWORD *)*p_CommitReleaseContext + 5) )
   {
-    MiReleaseCommitForResetPages((__int64)a1);
+    MiReleaseCommitForResetPages(a1);
   }
-  result = *(_QWORD *)(p_Vm + 144);
+  result = p_Vm->Instance.WorkingSetSize;
   if ( result == 1 && (EntireFlags & 0x2000000) == 0 )
   {
     v26 = 263;
@@ -94,8 +94,8 @@ __int64 __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
     while ( 1 )
     {
       LOBYTE(EntireFlags) = v8;
-      v9 = (unsigned __int8)BYTE1(*(_DWORD *)(p_Vm + 184)) >> 4;
-      if ( (*(_DWORD *)(p_Vm + 184) & 0x600) == 0 )
+      v9 = (unsigned __int8)BYTE1(p_Vm->Instance.Flags.EntireFlags) >> 4;
+      if ( (p_Vm->Instance.Flags.EntireFlags & 0x600) == 0 )
       {
         break;
       }
@@ -104,29 +104,30 @@ __int64 __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
         return MiReleaseSpinLockExclusive(&SpinLock, EntireFlags);
       }
       v10 = EntireFlags;
-      *(_QWORD *)(p_Vm + 104) = &v26;
+      p_Vm->Instance.ExitOutswapGate = (_KGATE *)&v26;
       MiReleaseSpinLockExclusive(&SpinLock, v10);
       KeWaitForGate((__int64)&v26, 18, 0);
       v8 = ExAcquireSpinLockExclusive(&SpinLock);
-      *(_QWORD *)(p_Vm + 104) = 0LL;
+      p_Vm->Instance.ExitOutswapGate = 0LL;
     }
     if ( !v9 )
     {
       _InterlockedOr((volatile signed __int32 *)&a1->500, 0x80u);
-      v11 = (_QWORD *)(p_Vm + 24);
-      v12 = *(_QWORD *)(p_Vm + 24);
-      if ( *(_QWORD *)(v12 + 8) != p_Vm + 24 || (v13 = *(_QWORD **)(p_Vm + 32), (_QWORD *)*v13 != v11) )
+      p_WorkingSetExpansionLinks = &p_Vm->Instance.WorkingSetExpansionLinks;
+      Flink = p_Vm->Instance.WorkingSetExpansionLinks.Flink;
+      if ( Flink->Blink != &p_Vm->Instance.WorkingSetExpansionLinks
+        || (Blink = p_Vm->Instance.WorkingSetExpansionLinks.Blink, Blink->Flink != p_WorkingSetExpansionLinks) )
       {
         __fastfail(3u);
       }
-      *v13 = v12;
-      *(_QWORD *)(v12 + 8) = v13;
+      Blink->Flink = Flink;
+      Flink->Blink = Blink;
       v14 = EntireFlags;
-      *v11 = 0LL;
+      p_WorkingSetExpansionLinks->Flink = 0LL;
       MiReleaseSpinLockExclusive(&SpinLock, v14);
       if ( *p_AccessLog )
       {
-        VmAccessLoggingPartition = MiGetVmAccessLoggingPartition(p_Vm);
+        VmAccessLoggingPartition = MiGetVmAccessLoggingPartition((__int64)p_Vm);
         MiEmptyPageAccessLog((__int64)VmAccessLoggingPartition, v16);
         *p_AccessLog = 0LL;
       }
@@ -157,7 +158,7 @@ __int64 __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
       MiUnmapPageInHyperSpaceWorker(v24, 0x11u, 0x80000000);
       if ( v19 != -1 )
       {
-        MiOutSwapFreeSoftWslePxe((__int64)a1, v19);
+        MiOutSwapFreeSoftWslePxe(a1, v19);
         MiLockAndDecrementShareCount(v18, 2);
       }
       MiLockAndDecrementShareCount(v18, 2);
@@ -178,10 +179,10 @@ __int64 __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
       }
       *(_QWORD *)(v18 + 8) = &a1->PageDirectoryPte;
       a1->PageDirectoryPte = v25;
-      *(_QWORD *)(p_Vm + 128) = 0LL;
-      *(_QWORD *)(p_Vm + 136) = 0LL;
-      *(_QWORD *)(p_Vm + 144) = 0LL;
-      *(_QWORD *)(p_Vm + 152) = 0LL;
+      p_Vm->Instance.WorkingSetLeafSize = 0LL;
+      p_Vm->Instance.WorkingSetLeafPrivateSize = 0LL;
+      p_Vm->Instance.WorkingSetSize = 0LL;
+      p_Vm->Instance.WorkingSetPrivateSize = 0LL;
       MiDecrementShareCountEx(v18, 0LL);
       _InterlockedAnd64((volatile signed __int64 *)(v18 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }

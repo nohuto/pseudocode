@@ -35,7 +35,7 @@ __int64 __fastcall MiPatchDataPagesCallback(
     if ( !RtlAreBitsSetEx((unsigned __int64 *)(a1 + 64), v8, (unsigned int)v9) )
     {
       MiSetImageProtection(*(_QWORD *)a1, *(_QWORD *)(*(_QWORD *)a1 + 48LL) + (v7 << 12), (_DWORD)v9 << 12, 4u);
-      RtlSetBitsEx(a1 + 64, v8, (unsigned int)v9);
+      RtlSetBitsEx((_RTL_BITMAP_EX *)(a1 + 64), v8, (unsigned int)v9);
     }
     return 0LL;
   }

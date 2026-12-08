@@ -30,7 +30,7 @@ __int64 __fastcall PspNotifyProcessEffectiveIoLimitChanged(__int64 a1, __int64 a
   unsigned int v17; // r9d
 
   CurrentThread = KeGetCurrentThread();
-  PspLockProcessThreadListShared(a1, (__int64)CurrentThread);
+  PspLockProcessThreadListShared(a1, CurrentThread);
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
@@ -40,7 +40,7 @@ __int64 __fastcall PspNotifyProcessEffectiveIoLimitChanged(__int64 a1, __int64 a
   v7 = (_QWORD **)(a1 + 880);
   for ( i = *(_QWORD **)(a1 + 880); i != v7; i = (_QWORD *)*i )
   {
-    if ( !KeAbThreadAreAllEntriesFree((__int64)(i - 175)) )
+    if ( !KeAbThreadAreAllEntriesFree((struct _KTHREAD *)(i - 175)) )
     {
       IoPriorityThread = PsGetIoPriorityThread(v9);
       if ( v12 != IoPriorityThread )

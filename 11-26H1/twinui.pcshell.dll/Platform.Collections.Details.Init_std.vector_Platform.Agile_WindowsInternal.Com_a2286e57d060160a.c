@@ -14,20 +14,20 @@ void __fastcall Platform::Collections::Details::Init<std::vector<Platform::Agile
         _QWORD *a1,
         _QWORD *a2)
 {
-  __int64 *v4; // rax
+  HSTRING_HEADER *v4; // rax
   _DWORD *v5; // rax
   std::_Ref_count_base *v6; // rcx
   __int64 v7; // [rsp+20h] [rbp-28h] BYREF
   __int64 v8; // [rsp+28h] [rbp-20h] BYREF
   __int64 v9; // [rsp+30h] [rbp-18h] BYREF
   std::_Ref_count_base *v10; // [rsp+38h] [rbp-10h]
-  __int64 Exception; // [rsp+60h] [rbp+18h] BYREF
+  struct IUnknown *Exception; // [rsp+60h] [rbp+18h] BYREF
 
   LODWORD(Exception) = 0;
   try
   {
-    v4 = std::make_shared<unsigned int,int>(&v9, &Exception);
-    std::shared_ptr<KBViewInfo>::operator=(a1, v4);
+    v4 = (HSTRING_HEADER *)std::make_shared<unsigned int,int>(&v9, &Exception);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)a1, v4);
     if ( v10 )
     {
       std::_Ref_count_base::_Decref(v10);
@@ -49,15 +49,15 @@ void __fastcall Platform::Collections::Details::Init<std::vector<Platform::Agile
   }
   catch ( std::bad_alloc )
   {
-    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = Platform::OutOfMemoryException::OutOfMemoryException(Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::OutOfMemoryException::OutOfMemoryException((__int64)Exception);
     v7 = __abi_winrt_ptr_ctor(Exception);
     throw (Platform::OutOfMemoryException **)&v7;
   }
   catch ( std::exception )
   {
-    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = Platform::FailureException::FailureException(Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::FailureException::FailureException((__int64)Exception);
     v8 = __abi_winrt_ptr_ctor(Exception);
     throw (Platform::FailureException **)&v8;
   }

@@ -34,7 +34,7 @@ void __fastcall WindowWrapperBase::NotifyGlobalComponentsForWindowStateChange(__
   {
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v14,
-      a1);
+      (struct IInspectable *)a1);
     v4 = lambda_b6e4afa68249b0204a2fcfbf47c2ea5d_::_lambda_b6e4afa68249b0204a2fcfbf47c2ea5d_(
            (__int64)v9,
            a1,

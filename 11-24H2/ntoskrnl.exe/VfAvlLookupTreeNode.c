@@ -54,7 +54,7 @@ PVOID __fastcall VfAvlLookupTreeNode(__int64 *a1, __int64 a2, unsigned __int64 a
   PVOID v4; // r12
   unsigned __int64 v5; // r13
   __int64 v7; // rsi
-  __int64 v9; // r8
+  __int64 *v9; // r8
   unsigned __int64 v10; // rbx
   unsigned __int64 v11; // rdi
   unsigned __int64 v12; // r14
@@ -75,7 +75,7 @@ PVOID __fastcall VfAvlLookupTreeNode(__int64 *a1, __int64 a2, unsigned __int64 a
   v4 = 0LL;
   v5 = 0LL;
   v7 = a4;
-  v9 = (__int64)a1;
+  v9 = a1;
   if ( !a4 )
   {
     v7 = *a1;
@@ -104,7 +104,7 @@ PVOID __fastcall VfAvlLookupTreeNode(__int64 *a1, __int64 a2, unsigned __int64 a
   if ( !v4 )
   {
     ViAvlReleaseTableLockFromDpcLevel(v22, a2);
-    v9 = (__int64)a1;
+    v9 = a1;
     --v11;
     v10 += 4096LL;
 LABEL_4:
@@ -123,7 +123,7 @@ LABEL_4:
         {
           v24 = v12 - v10;
         }
-        v19 = ViAvlTableIndex(v9, v10);
+        v19 = ViAvlTableIndex((__int64)v9, v10);
         v21 = (RTL_AVL_TABLE *)(*(_QWORD *)(v20 + 16) + 192 * v19);
         ViAvlRaiseIrqlSafe(a2);
         ViAvlAcquireTableLockAtDpcLevelSafe((__int64)v21, a2);
@@ -135,7 +135,7 @@ LABEL_4:
           break;
         }
         ViAvlReleaseTableLockFromDpcLevel((__int64)v21, a2);
-        v9 = (__int64)a1;
+        v9 = a1;
         ++v5;
         v10 = v18;
       }

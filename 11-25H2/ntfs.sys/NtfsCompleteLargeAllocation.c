@@ -15,15 +15,15 @@
  *     TxfRestoreIsoSnapshots
  */
 
-__int64 __fastcall NtfsCompleteLargeAllocation(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, char a6)
+__int64 __fastcall NtfsCompleteLargeAllocation(__int64 a1, PIRP a2, __int64 a3, __int64 a4, __int64 a5, char a6)
 {
   _QWORD *v10; // r14
-  __int64 v11; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   unsigned __int32 v12; // eax
   int v13; // edi
   __int64 v14; // r9
-  _FILE_OBJECT *v15; // rbx
-  __int64 FileInformation; // [rsp+50h] [rbp+8h] BYREF
+  PFILE_OBJECT FileObject; // rbx
+  PIO_APC_ROUTINE FileInformation; // [rsp+50h] [rbp+8h] BYREF
 
   NtfsCheckpointCurrentTransaction(a1);
   v10 = *(_QWORD **)(a1 + 416);
@@ -31,9 +31,9 @@ __int64 __fastcall NtfsCompleteLargeAllocation(__int64 a1, __int64 a2, __int64 a
   NtfsReleaseAllResources(a1);
   NtfsPurgeFileRecordCache(a1);
   *(_DWORD *)(a1 + 4) |= 0x200u;
-  v11 = *(_QWORD *)(a2 + 184);
-  FileInformation = *(_QWORD *)(a2 + 88);
-  v12 = IoSetInformation(*(PFILE_OBJECT *)(v11 + 48), FileAllocationInformation, 8u, &FileInformation);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  FileInformation = a2->Overlay.AsynchronousParameters.UserApcRoutine;
+  v12 = IoSetInformation(CurrentStackLocation->FileObject, FileAllocationInformation, 8u, &FileInformation);
   v13 = v12;
   if ( NtfsStatusDebugFlags
     && v12 != 294
@@ -51,10 +51,10 @@ __int64 __fastcall NtfsCompleteLargeAllocation(__int64 a1, __int64 a2, __int64 a
   *(_DWORD *)(a1 + 4) &= ~0x200u;
   if ( v13 < 0 )
   {
-    v15 = *(_FILE_OBJECT **)(*(_QWORD *)(a2 + 184) + 48LL);
+    FileObject = a2->Tail.Overlay.CurrentStackLocation->FileObject;
     NtfsPurgeFileRecordCache(a1);
     *(_DWORD *)(a1 + 4) |= 0x200u;
-    IoCancelFileOpen(v15->Vpb->DeviceObject, v15);
+    IoCancelFileOpen(FileObject->Vpb->DeviceObject, FileObject);
     *(_DWORD *)(a1 + 4) &= ~0x200u;
     TxfRestoreIsoSnapshots(v10);
   }

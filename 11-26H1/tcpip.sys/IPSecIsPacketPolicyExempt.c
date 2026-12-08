@@ -7,13 +7,13 @@
  *     <none>
  */
 
-char __fastcall IPSecIsPacketPolicyExempt(__int64 a1, __int64 a2)
+char __fastcall IPSecIsPacketPolicyExempt(__int64 a1, NET_BUFFER_LIST *a2)
 {
   if ( (**(_DWORD **)(*(_QWORD *)(a1 + 56) + 72LL) & 0x8000) == 0 )
   {
     return 0;
   }
   WfpPacketTagCountIncrement();
-  *(_DWORD *)(a2 + 136) |= 0x4000000u;
+  a2->Flags |= 0x4000000u;
   return 1;
 }

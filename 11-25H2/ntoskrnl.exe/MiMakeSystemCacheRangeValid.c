@@ -37,7 +37,7 @@ void __fastcall MiMakeSystemCacheRangeValid(unsigned __int64 a1, __int64 a2, uns
   __int64 v15; // rdi
   _QWORD *v16; // rbx
   unsigned __int64 v17; // rax
-  __int64 v18; // rdi
+  unsigned __int64 v18; // rdi
   __int64 v19; // r12
   ULONG_PTR v20; // rbx
   char v21; // cl
@@ -55,7 +55,7 @@ void __fastcall MiMakeSystemCacheRangeValid(unsigned __int64 a1, __int64 a2, uns
   __int128 v33; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v34; // [rsp+58h] [rbp-A8h]
   __int64 v35; // [rsp+60h] [rbp-A0h]
-  __int64 v36; // [rsp+68h] [rbp-98h]
+  unsigned __int64 v36; // [rsp+68h] [rbp-98h]
   __int64 ContainingPageTable; // [rsp+70h] [rbp-90h]
   _QWORD v38[16]; // [rsp+80h] [rbp-80h]
   _QWORD v39[16]; // [rsp+100h] [rbp+0h] BYREF

@@ -36,7 +36,7 @@ __int64 __fastcall WindowWrapperBase::get_ExecutionState(
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 208LL))(v3);
     *(_DWORD *)v13 = 0;
     v4 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                       v10,
+                       (struct tagRECT *)v10,
                        (__int64)v2,
                        (__int64)&v13);
     CurrentThreadId = GetCurrentThreadId();

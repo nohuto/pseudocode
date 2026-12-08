@@ -27,7 +27,7 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(VirtualDesktopGestur
   struct IUnknown **v4; // rbx
   int HideWallpaperIconsObject; // eax
   __int64 v6; // rdi
-  __int64 (__fastcall *v7)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v7)(__int64, struct IObjectArray **); // rbx
   int v8; // eax
   unsigned int v9; // ebx
   __int64 v10; // rbx
@@ -59,9 +59,9 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(VirtualDesktopGestur
   __int64 v37; // rbx
   VirtualDesktopGestureWindow *v38; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v39; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v40; // [rsp+50h] [rbp-B0h] BYREF
+  struct IObjectArray *v40; // [rsp+50h] [rbp-B0h] BYREF
   int v41; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v42[2]; // [rsp+60h] [rbp-A0h] BYREF
+  struct tagRECT v42; // [rsp+60h] [rbp-A0h] BYREF
   unsigned int v43; // [rsp+70h] [rbp-90h] BYREF
   __int64 v44[2]; // [rsp+78h] [rbp-88h] BYREF
   HMONITOR v45; // [rsp+88h] [rbp-78h] BYREF
@@ -90,8 +90,8 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(VirtualDesktopGestur
   }
   v40 = 0LL;
   v6 = *((_QWORD *)this + 4);
-  v7 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v6 + 112LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v40);
+  v7 = *(__int64 (__fastcall **)(__int64, struct IObjectArray **))(*(_QWORD *)v6 + 112LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);
   v8 = v7(v6, &v40);
   v9 = v8;
   if ( v8 >= 0 )
@@ -114,13 +114,13 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(VirtualDesktopGestur
     }
     (*(void (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 1) + 184LL))(*((_QWORD *)this + 1), 2LL);
     details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-      (__int64)v42,
+      &v42,
       v40);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::begin(
-      (__int64)v42,
+      (__int64)&v42,
       (__int64)&v43);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::end(
-      (__int64)v42,
+      (__int64)&v42,
       (__int64)&pvParam);
     while ( 1 )
     {
@@ -128,8 +128,8 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(VirtualDesktopGestur
       {
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&pvParam + 1);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v44);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v42);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v40);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v42.left);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);
         return 0LL;
       }
       details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::Iterator::operator*(
@@ -155,7 +155,7 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(VirtualDesktopGestur
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v39);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&pvParam + 1);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v44);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v42);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v42.left);
             v36 = *(_QWORD *)(v10 + 80);
             v37 = v36 + 8LL * *(_QWORD *)(v10 + 88);
             while ( v36 != v37 )
@@ -163,7 +163,7 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(VirtualDesktopGestur
               DestroyWindow(*(HWND *)(*(_QWORD *)v36 + 8LL));
               v36 += 8LL;
             }
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v40);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);
             return v14;
           }
           v54 = 0LL;
@@ -179,7 +179,7 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(VirtualDesktopGestur
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v39);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&pvParam + 1);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v44);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v42);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v42.left);
             v34 = *(_QWORD *)(v10 + 80);
             v35 = v34 + 8LL * *(_QWORD *)(v10 + 88);
             while ( v34 != v35 )
@@ -219,7 +219,7 @@ LABEL_50:
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v39);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&pvParam + 1);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v44);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v42);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v42.left);
             v32 = *(_QWORD *)(v10 + 80);
             v33 = v32 + 8LL * *(_QWORD *)(v10 + 88);
             while ( v32 != v33 )
@@ -247,7 +247,7 @@ LABEL_50:
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v39);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&pvParam + 1);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v44);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v42);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v42.left);
             v29 = *(_QWORD *)(v10 + 80);
             v30 = v29 + 8LL * *(_QWORD *)(v10 + 88);
             while ( v29 != v30 )
@@ -295,7 +295,7 @@ LABEL_50:
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v39);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&pvParam + 1);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v44);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v42);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v42.left);
             v26 = *(_QWORD *)(v10 + 80);
             v27 = v26 + 8LL * *(_QWORD *)(v10 + 88);
             while ( v26 != v27 )
@@ -333,6 +333,6 @@ LABEL_46:
     (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopgesturehandler.cpp",
     (const char *)(unsigned int)v8);
 LABEL_51:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v40);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);
   return v9;
 }

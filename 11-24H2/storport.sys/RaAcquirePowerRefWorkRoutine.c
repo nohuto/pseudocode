@@ -142,7 +142,7 @@ LABEL_28:
       }
       v20 = (__int64 *)*v20;
       v18[1] = (__int64)&v20;
-      RaidUnitSubmitIrpRequest((__int64)DeviceExtension, (__int64)(v17 - 21), 0);
+      RaidUnitSubmitIrpRequest((__int64)DeviceExtension, (_IRP *)(v17 - 21), 0);
     }
     v19 = *((_QWORD *)DeviceExtension + 4);
     if ( (*(_DWORD *)(v19 + 80) & 1) == 0 )

@@ -32,7 +32,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
   int Size; // eax
   unsigned int i; // ebx
   int v8; // eax
-  const WCHAR *v9; // r14
+  __int64 v9; // r14
   _QWORD *v10; // rax
   bool v11; // si
   int v12; // eax
@@ -42,8 +42,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
   unsigned int j; // ebx
   int v17; // eax
   int v18; // [rsp+20h] [rbp-68h] BYREF
-  const WCHAR *v19; // [rsp+28h] [rbp-60h] BYREF
-  const WCHAR *v20; // [rsp+30h] [rbp-58h] BYREF
+  void *v19; // [rsp+28h] [rbp-60h] BYREF
+  RTL_SRWLOCK v20; // [rsp+30h] [rbp-58h] BYREF
   _QWORD v21[4]; // [rsp+38h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
 
@@ -90,7 +90,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
           (const char *)(unsigned int)v8,
           v18);
       }
-      v9 = v19;
+      v9 = (__int64)v19;
       v11 = 0;
       if ( v19 )
       {
@@ -123,15 +123,15 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
         }
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl) )
         {
-          v13 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)v9, v21);
-          v20 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v13);
-          PersonalizeSettingsTelemetry::LockScreenSettingsListWidgetRemoved<unsigned short const *>(&v20);
+          v13 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId(v9, v21);
+          v20.Ptr = (PVOID)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v13);
+          PersonalizeSettingsTelemetry::LockScreenSettingsListWidgetRemoved<unsigned short const *>((const WCHAR **)&v20);
           std::wstring::_Tidy_deallocate((__int64)v21);
         }
         else
         {
-          v20 = winrt::hstring::c_str(a2);
-          PersonalizeSettingsTelemetry::LockScreenSettingsListWidgetRemoved<unsigned short const *>(&v20);
+          v20.Ptr = (PVOID)winrt::hstring::c_str(a2);
+          PersonalizeSettingsTelemetry::LockScreenSettingsListWidgetRemoved<unsigned short const *>((const WCHAR **)&v20);
         }
         if ( v19 )
         {
@@ -175,8 +175,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
             (const char *)(unsigned int)v17,
             v18);
         }
-        v20 = v19;
-        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v20);
+        v20.Ptr = v19;
+        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v20);
         SystemSettings::Personalization::SetPositionPropertyForWidget((__int64 *)&v20, j);
         if ( v19 )
         {

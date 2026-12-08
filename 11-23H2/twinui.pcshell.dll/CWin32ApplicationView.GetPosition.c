@@ -22,13 +22,13 @@ __int64 __fastcall CWin32ApplicationView::GetPosition(CWin32ApplicationView *thi
   __int64 v11; // [rsp+20h] [rbp-68h] BYREF
   IUnknown *v12; // [rsp+28h] [rbp-60h]
   CWin32ApplicationView *v13; // [rsp+30h] [rbp-58h] BYREF
-  __int128 v14; // [rsp+38h] [rbp-50h]
+  struct _GUID v14; // [rsp+38h] [rbp-50h]
   void **v15; // [rsp+48h] [rbp-40h]
 
   v4 = 0;
   *a3 = 0LL;
   v13 = this;
-  v14 = (__int128)*a2;
+  v14 = *a2;
   v15 = a3;
   v5 = 0LL;
   v12 = 0LL;

@@ -28,8 +28,8 @@ __int64 __fastcall CThumbnailVisual::UpdateDestinationRect(CThumbnailVisual *thi
   __m128i v6; // xmm6
   bool v7; // r9
   char v8; // r13
-  int v9; // esi
-  int v10; // r14d
+  FLOAT v9; // esi
+  FLOAT v10; // r14d
   CRectResourceProxy *v11; // rcx
   signed __int32 v12; // eax
   __int64 v13; // rax
@@ -66,14 +66,14 @@ __int64 __fastcall CThumbnailVisual::UpdateDestinationRect(CThumbnailVisual *thi
   CRectResourceProxy *v45; // rcx
   signed __int32 v46; // eax
   signed __int32 RectangleGeometry; // eax
-  int v48; // edx
+  FLOAT v48; // edx
   int v49; // r8d
   int v50; // ecx
-  int v51; // r8d
-  int v52; // ecx
+  FLOAT v51; // r8d
+  FLOAT v52; // ecx
   D2D_SIZE_F v53; // [rsp+38h] [rbp-39h] BYREF
   unsigned int v54[4]; // [rsp+48h] [rbp-29h] BYREF
-  __int128 v55; // [rsp+58h] [rbp-19h] BYREF
+  struct D2D_RECT_F v55; // [rsp+58h] [rbp-19h] BYREF
   __m128i v56; // [rsp+68h] [rbp-9h] BYREF
   struct D2D_RECT_F v57; // [rsp+78h] [rbp+7h] BYREF
 
@@ -129,10 +129,11 @@ __int64 __fastcall CThumbnailVisual::UpdateDestinationRect(CThumbnailVisual *thi
   }
   if ( *((_QWORD *)this + 45) && *((_QWORD *)this + 46) )
   {
-    v9 = *((_DWORD *)this + 18);
-    v10 = *((_DWORD *)this + 19);
-    *((_QWORD *)&v55 + 1) = __PAIR64__(v10, v9);
-    *(_QWORD *)&v55 = 0LL;
+    v9 = *((float *)this + 18);
+    v10 = *((float *)this + 19);
+    v55.right = v9;
+    v55.bottom = v10;
+    *(_QWORD *)&v55.left = 0LL;
     if ( !v8 && v5 && *(_QWORD *)(v5 + 16) && (*(_DWORD *)(v5 + 36) & 0x100000) != 0 && *((_BYTE *)this + 434) )
     {
       CThumbnailVisual::SetDirtyFlags(this, 0x10000);
@@ -146,12 +147,12 @@ __int64 __fastcall CThumbnailVisual::UpdateDestinationRect(CThumbnailVisual *thi
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v36, 0x3FCu, 0LL);
         return v2;
       }
-      v37 = (float)(v9 / 2
+      v37 = (float)(SLODWORD(v9) / 2
                   - (int)CSecondaryWindowRepresentation::GetIconicWidth(*((CSecondaryWindowRepresentation **)this + 42))
                   / 2);
       v57.left = v37;
       IconicHeight = CSecondaryWindowRepresentation::GetIconicHeight(v38);
-      v41 = (float)(v10 / v40 - IconicHeight / v40);
+      v41 = (float)(SLODWORD(v10) / v40 - IconicHeight / v40);
       v57.top = v41;
       v57.right = (float)(int)CSecondaryWindowRepresentation::GetIconicWidth(v42) + v37;
       v44 = CSecondaryWindowRepresentation::GetIconicHeight(v43);
@@ -170,8 +171,8 @@ __int64 __fastcall CThumbnailVisual::UpdateDestinationRect(CThumbnailVisual *thi
       v11 = (CRectResourceProxy *)*((_QWORD *)this + 45);
       v57.left = 0.0;
       v57.top = 0.0;
-      v57.right = (float)v9 + 0.0;
-      v57.bottom = (float)v10 + 0.0;
+      v57.right = (float)SLODWORD(v9) + 0.0;
+      v57.bottom = (float)SLODWORD(v10) + 0.0;
       v12 = CRectResourceProxy::Update(v11, &v57);
       v2 = v12;
       if ( v12 < 0 )
@@ -210,8 +211,8 @@ __int64 __fastcall CThumbnailVisual::UpdateDestinationRect(CThumbnailVisual *thi
         }
         else
         {
-          v15 = v10;
-          v16 = v9;
+          v15 = LODWORD(v10);
+          v16 = LODWORD(v9);
         }
         v17 = (float *)CDesktopManager::ClampToMaxTextureSizeImpl(v14, (float *)v54, v16, v15);
         IconicWidth = *v17;
@@ -237,11 +238,11 @@ __int64 __fastcall CThumbnailVisual::UpdateDestinationRect(CThumbnailVisual *thi
     *(_OWORD *)v54 = 0LL;
     if ( v8 )
     {
-      *(_OWORD *)v54 = v55;
+      *(struct D2D_RECT_F *)v54 = v55;
     }
     else
     {
-      IntersectRectT<D2D_POINTANDSIZE_L>(v54, (int *)&v55, v56.m128i_i32);
+      IntersectRectT<D2D_POINTANDSIZE_L>(v54, &v55, v56.m128i_i32);
     }
     if ( CThumbnailVisual::_HasBorder(this) && *((_QWORD *)this + 48) )
     {
@@ -261,34 +262,35 @@ __int64 __fastcall CThumbnailVisual::UpdateDestinationRect(CThumbnailVisual *thi
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, RectangleGeometry, 0x443u, 0LL);
         return v2;
       }
-      v48 = *((_DWORD *)this + 111);
+      v48 = *((float *)this + 111);
       v49 = *((_DWORD *)this + 18);
       v50 = *((_DWORD *)this + 19);
-      LODWORD(v55) = v48;
-      DWORD1(v55) = v48;
-      v51 = v49 - 2 * v48;
-      v52 = v50 - 2 * v48;
-      *((_QWORD *)&v55 + 1) = __PAIR64__(v52, v51);
-      if ( v51 <= 0 || v52 <= 0 )
+      v55.left = v48;
+      v55.top = v48;
+      LODWORD(v51) = v49 - 2 * LODWORD(v48);
+      LODWORD(v52) = v50 - 2 * LODWORD(v48);
+      v55.right = v51;
+      v55.bottom = v52;
+      if ( SLODWORD(v51) <= 0 || SLODWORD(v52) <= 0 )
       {
         goto LABEL_20;
       }
       if ( v8 )
       {
-        v21 = v48;
-        v22 = v48;
-        v23 = v51;
-        v24 = v52;
+        v21 = LODWORD(v48);
+        v22 = LODWORD(v48);
+        v23 = LODWORD(v51);
+        v24 = LODWORD(v52);
         goto LABEL_20;
       }
-      IntersectRectT<D2D_POINTANDSIZE_L>(v54, (int *)&v55, v56.m128i_i32);
+      IntersectRectT<D2D_POINTANDSIZE_L>(v54, &v55, v56.m128i_i32);
     }
     v21 = v54[0];
     v22 = v54[1];
     v23 = v54[2];
     v24 = v54[3];
 LABEL_20:
-    *((_OWORD *)this + 28) = v55;
+    *((struct D2D_RECT_F *)this + 28) = v55;
     *((__m128i *)this + 30) = v6;
     v25 = (struct CRectangleGeometryProxy **)((char *)this + 376);
     if ( *v25 )

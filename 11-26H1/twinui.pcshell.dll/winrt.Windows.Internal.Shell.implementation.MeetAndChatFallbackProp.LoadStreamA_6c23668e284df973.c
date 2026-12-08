@@ -23,7 +23,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatFall
         __int64 a1)
 {
   __int64 v2; // r14
-  HINSTANCE__ *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
   __int64 v4; // rax
   _QWORD *Async; // rax
   const struct winrt::impl::slim_source_location *v6; // rax
@@ -80,7 +80,7 @@ LABEL_9:
         *(_QWORD *)(a1 + 64) = v8;
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
           (__int64 *)(*(_QWORD *)(v2 + 128) + 48LL),
-          (__int64 *)(a1 + 64));
+          (struct IUnknown *)(a1 + 64));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 64));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 56));
         winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>((winrt::cancellable_promise **)(a1 + 24));

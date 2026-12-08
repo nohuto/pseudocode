@@ -69,7 +69,7 @@ __int64 __fastcall HvlQuerySetBootPagesInfo(_DWORD *a1, unsigned int a2, char a3
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&HvlpBootPagesInfo, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&HvlpBootPagesInfo);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&HvlpBootPagesInfo);
     }
     KeAbPostRelease((ULONG_PTR)&HvlpBootPagesInfo);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

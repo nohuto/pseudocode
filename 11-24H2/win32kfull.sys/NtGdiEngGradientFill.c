@@ -39,7 +39,7 @@ _BOOL8 __fastcall NtGdiEngGradientFill(
   struct _GRETHREAD *CurrentThread; // rax
   SURFOBJ *v12; // r12
   int v13; // ebx
-  unsigned int nMesh; // edi
+  ULONG nMesh; // edi
   bool v15; // cc
   unsigned int v16; // ebx
   TRIVERTEX *v17; // r14

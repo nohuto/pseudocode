@@ -24,7 +24,7 @@ struct REGION_CORE *__fastcall RGNCOREMEMOBJ::AllocateRegionCore(__int64 a1, __i
   __int64 v3; // rbx
   int v4; // eax
   unsigned __int64 Pool2; // rdi
-  unsigned __int64 v6; // rsi
+  struct REGION_CORE *v6; // rsi
   __int64 v7; // rdx
   __int64 v8; // r8
   __int64 v10; // rbx
@@ -35,7 +35,7 @@ struct REGION_CORE *__fastcall RGNCOREMEMOBJ::AllocateRegionCore(__int64 a1, __i
   __m128i BackTrace[10]; // [rsp+30h] [rbp-B8h] BYREF
   char **v16; // [rsp+F8h] [rbp+10h] BYREF
 
-  v3 = W32GetUserSessionState(a1, a2, a3) + 73296;
+  v3 = W32GetUserSessionState(a1, a2) + 73296;
   v4 = *(_DWORD *)v3;
   if ( !*(_DWORD *)v3 )
   {
@@ -80,7 +80,7 @@ LABEL_2:
       {
         if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(v3, Pool2, i, BackTrace) )
         {
-          v6 = Pool2;
+          v6 = (struct REGION_CORE *)Pool2;
           goto LABEL_5;
         }
       }
@@ -118,7 +118,7 @@ LABEL_2:
       0x6E677247uLL);
   }
 LABEL_4:
-  v6 = Pool2;
+  v6 = (struct REGION_CORE *)Pool2;
   if ( !Pool2 )
   {
     return 0LL;
@@ -137,7 +137,7 @@ LABEL_5:
       GreDeleteFastMutex((char *)Pool2);
       return 0LL;
     }
-    return (struct REGION_CORE *)v6;
+    return v6;
   }
   else
   {

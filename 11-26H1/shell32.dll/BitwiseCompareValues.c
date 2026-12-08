@@ -8,23 +8,23 @@
  *     <none>
  */
 
-__int64 __fastcall BitwiseCompareValues(__int64 a1, __int64 a2, int a3, int a4, int *a5)
+__int64 __fastcall BitwiseCompareValues(PROPVARIANT *a1, PROPVARIANT *a2, int a3, int a4, int *a5)
 {
   int v6; // r10d
   int v7; // eax
-  BOOL v8; // ecx
+  _BOOL8 v8; // rcx
   int v9; // eax
 
   v6 = 1;
-  if ( *(_WORD *)a1 != *(_WORD *)a2 )
+  if ( a1->vt != a2->vt )
   {
     goto LABEL_12;
   }
-  if ( *(_WORD *)a1 == 19 )
+  if ( a1->vt == 19 )
   {
-    v7 = *(_DWORD *)(a2 + 8) & *(_DWORD *)(a1 + 8);
+    v7 = a2->lVal & a1->lVal;
     v8 = v7 != 0;
-    if ( v7 == *(_DWORD *)(a1 + 8) )
+    if ( v7 == a1->lVal )
     {
       v9 = 1;
       goto LABEL_7;
@@ -32,13 +32,13 @@ __int64 __fastcall BitwiseCompareValues(__int64 a1, __int64 a2, int a3, int a4, 
   }
   else
   {
-    v8 = 0;
+    LODWORD(v8) = 0;
   }
   v9 = 0;
 LABEL_7:
   if ( a3 != 3 )
   {
-    v8 = v9;
+    LODWORD(v8) = v9;
   }
   if ( v8 )
   {

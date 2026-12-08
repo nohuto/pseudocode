@@ -22,7 +22,7 @@ void __fastcall WmipInitializeRegistration(int a1)
   }
   else
   {
-    ExInitializeNPagedLookasideListInternal((__int64)&WmipRegLookaside, 0LL, 0LL, 512, 64, 1382640983, 0, 0);
+    ExInitializeNPagedLookasideListInternal(&WmipRegLookaside, 0LL, 0LL, 512, 64, 1382640983, 0, 0);
     WmipRegistrationSpinLock = 0LL;
     WmipCancelSpinLock = 0LL;
   }

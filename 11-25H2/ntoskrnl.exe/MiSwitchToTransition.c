@@ -40,11 +40,11 @@
  *     MiWaitForFreePage
  */
 
-__int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, struct _LIST_ENTRY *a2, int a3)
+__int64 __fastcall MiSwitchToTransition(struct _MDL *a1, struct _LIST_ENTRY *a2, int a3)
 {
   char v3; // r15
   __int64 ReadyInPageBlock; // rax
-  unsigned __int64 v7; // rbx
+  unsigned __int64 ByteCount; // rbx
   unsigned __int64 v8; // rdi
   __int64 Blink_high; // rcx
   int v10; // r9d
@@ -56,7 +56,7 @@ __int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, struct _LIST_ENTRY *a2, in
   __int64 Page; // rax
   __int64 v17; // r14
   _QWORD *v18; // rbx
-  __int64 v19; // r14
+  _KPROCESS *v19; // r14
   unsigned __int64 v20; // rbx
   unsigned __int64 v21; // r13
   unsigned __int64 v22; // rsi
@@ -90,55 +90,54 @@ __int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, struct _LIST_ENTRY *a2, in
   int EffectivePagePriorityThread; // [rsp+50h] [rbp-B0h]
   ULONG *v53; // [rsp+58h] [rbp-A8h]
   ULONG_PTR BugCheckParameter3; // [rsp+60h] [rbp-A0h]
-  struct _LIST_ENTRY **p_Blink; // [rsp+68h] [rbp-98h]
-  __int64 v56; // [rsp+70h] [rbp-90h] BYREF
-  __int64 ContainingPageTable; // [rsp+78h] [rbp-88h]
-  __int64 v58; // [rsp+80h] [rbp-80h]
-  unsigned __int64 v59; // [rsp+88h] [rbp-78h]
+  _KPROCESS *v55; // [rsp+68h] [rbp-98h]
+  _SLIST_ENTRY v56; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v57; // [rsp+80h] [rbp-80h]
+  unsigned __int64 v58; // [rsp+88h] [rbp-78h]
   _KPROCESS *Process; // [rsp+90h] [rbp-70h]
-  unsigned __int64 v61; // [rsp+98h] [rbp-68h]
-  __int128 v62; // [rsp+A0h] [rbp-60h] BYREF
-  struct _LIST_ENTRY *v63; // [rsp+B0h] [rbp-50h]
+  unsigned __int64 StartVa; // [rsp+98h] [rbp-68h]
+  __int128 v61; // [rsp+A0h] [rbp-60h] BYREF
+  struct _LIST_ENTRY *v62; // [rsp+B0h] [rbp-50h]
   struct _KTHREAD *CurrentThread; // [rsp+B8h] [rbp-48h]
-  __int64 v65; // [rsp+C0h] [rbp-40h]
-  ULONG_PTR v66; // [rsp+C8h] [rbp-38h]
-  _BYTE v67[208]; // [rsp+E0h] [rbp-20h] BYREF
+  __int64 v64; // [rsp+C0h] [rbp-40h]
+  ULONG_PTR v65; // [rsp+C8h] [rbp-38h]
+  _BYTE v66[208]; // [rsp+E0h] [rbp-20h] BYREF
 
   v3 = a3;
-  v63 = a2;
-  BugCheckParameter3 = a1;
-  v62 = 0LL;
-  memset_0(v67, 0, 0xC8uLL);
-  v56 = 0LL;
+  v62 = a2;
+  BugCheckParameter3 = (ULONG_PTR)a1;
+  v61 = 0LL;
+  memset_0(v66, 0, 0xC8uLL);
+  v56.Next = 0LL;
   CurrentThread = KeGetCurrentThread();
   Process = CurrentThread->ApcState.Process;
   EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)CurrentThread);
   ReadyInPageBlock = MiGetReadyInPageBlock((__int64)a2);
-  v7 = *(unsigned int *)(a1 + 40);
-  v58 = ReadyInPageBlock;
-  v61 = *(_QWORD *)(a1 + 32);
+  ByteCount = a1->ByteCount;
+  v57 = ReadyInPageBlock;
+  StartVa = (unsigned __int64)a1->StartVa;
   v49 = 0;
   v43 = 0;
-  v8 = ((v61 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  p_Blink = &Process[2].ReadyListHead.Blink;
-  MiInitializePageColorBase((__int64)&Process[2].ReadyListHead.Blink, 3, 0, (__int64)&v62);
+  v8 = ((StartVa >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+  v55 = (_KPROCESS *)((char *)Process + 1024);
+  MiInitializePageColorBase((__int64)&Process[2].ReadyListHead.Blink, 3, 0, (__int64)&v61);
   Blink_high = HIWORD(Process[2].ProcessListEntry.Blink);
   v10 = v3 & 3;
   v11 = 0LL;
   v51 = 0x7FFFFFFFFFLL;
-  DWORD2(v62) = DWORD2(v62) & 0xFFF3FFFF | (v10 << 18);
+  DWORD2(v61) = DWORD2(v61) & 0xFFF3FFFF | (v10 << 18);
   v12 = (ULONG *)*((_QWORD *)qword_140E30208 + Blink_high);
   v53 = v12;
   v13 = 0LL;
-  v14 = MiObtainFaultCharges(v12, v7 >> 12, 2);
-  ContainingPageTable = -1LL;
+  v14 = MiObtainFaultCharges(v12, ByteCount >> 12, 2);
+  *((_QWORD *)&v56.Next + 1) = -1LL;
   while ( v13 != v14 )
   {
-    v15 = _InterlockedExchangeAdd((volatile signed __int32 *)v62, 1u);
+    v15 = _InterlockedExchangeAdd((volatile signed __int32 *)v61, 1u);
     Page = MiGetPage(
              (__int64)v12,
-             DWORD2(v62) ^ (unsigned int)(unsigned __int8)(BYTE8(v62) ^ (v15
-                                                                       % dword_140E2DE40[(*((_QWORD *)&v62 + 1) >> 16) & 3LL])),
+             DWORD2(v61) ^ (unsigned int)(unsigned __int8)(BYTE8(v61) ^ (v15
+                                                                       % dword_140E2DE40[(*((_QWORD *)&v61 + 1) >> 16) & 3LL])),
              8);
     v17 = Page;
     if ( Page == -1 )
@@ -167,16 +166,16 @@ __int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, struct _LIST_ENTRY *a2, in
   if ( v51 != 0x7FFFFFFFFFLL )
   {
     MiSetOriginalPtePfnFromFreeList(&v56);
-    MiChangePageAttributeBatch((unsigned __int64 *)&v51, a3, v56, 0);
+    MiChangePageAttributeBatch((unsigned __int64 *)&v51, a3, (__int64)v56.Next, 0);
   }
-  v19 = (__int64)p_Blink;
+  v19 = v55;
   v20 = v8 + 8 * v14;
-  v59 = v20;
+  v58 = v20;
   v21 = 0LL;
   v22 = 0LL;
-  v44 = MiLockWorkingSetShared((__int64)p_Blink);
+  v44 = MiLockWorkingSetShared(v55);
   LODWORD(v23) = 1;
-  v66 = BugCheckParameter3 - ((v61 >> 9) & 0x7FFFFFFFF8LL) + 0x98000000030LL;
+  v65 = BugCheckParameter3 - ((StartVa >> 9) & 0x7FFFFFFFF8LL) + 0x98000000030LL;
   while ( v8 < v20 )
   {
     if ( v21 )
@@ -185,16 +184,16 @@ __int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, struct _LIST_ENTRY *a2, in
       {
         goto LABEL_20;
       }
-      MiUnlockPageTable(v19, v21);
+      MiUnlockPageTable((__int64)v19, v21);
     }
     v21 = ((v8 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    MiLockNestedPageTable(v19, v21);
-    MiUnlockOpportunisticPagesInPageTable(v19, v44, v8, v20 - 8);
-    ContainingPageTable = MiGetContainingPageTable(v8);
-    v24 = MiUnlockOpportunisticPagesInPageTable(v19, 0x11u, v8, v20 - 8);
+    MiLockNestedPageTable((__int64)v19, v21);
+    MiUnlockOpportunisticPagesInPageTable((__int64)v19, v44, v8, v20 - 8);
+    *((_QWORD *)&v56.Next + 1) = MiGetContainingPageTable(v8);
+    v24 = MiUnlockOpportunisticPagesInPageTable((__int64)v19, 0x11u, v8, v20 - 8);
     if ( v24 )
     {
-      v59 = v24;
+      v58 = v24;
       v25 = 1073741849;
       v49 = 1073741849;
       if ( v8 == v24 )
@@ -228,9 +227,9 @@ LABEL_20:
         KeBugCheckEx(0x1Au, 0x6081uLL, v8, v26, BugCheckParameter4);
       }
     }
-    if ( (v26 & 0x42) != 0 && ((__int64)v63[3].Flink & 0x600000) == 0x600000 )
+    if ( (v26 & 0x42) != 0 && ((__int64)v62[3].Flink & 0x600000) == 0x600000 )
     {
-      MiCaptureWriteWatchDirtyBit((__int64)Process, (__int64)(v8 << 25) >> 16, v63);
+      MiCaptureWriteWatchDirtyBit((__int64)Process, (__int64)(v8 << 25) >> 16, v62);
       LODWORD(v23) = 1;
     }
     v30 = (__int64)v11;
@@ -238,20 +237,20 @@ LABEL_20:
     {
       v11 = (_QWORD *)*v11;
     }
-    v65 = 0xAAAAAAAAAAAAAAABuLL * ((v30 + 0x220000000000LL) >> 4);
+    v64 = 0xAAAAAAAAAAAAAAABuLL * ((v30 + 0x220000000000LL) >> 4);
     updated = MiUpdateProtectionMask((unsigned int)v23 + ((v26 & 0x800) != 0 ? 3 : 0), a3);
     *(_QWORD *)(v30 + 16) = MiMakeDemandZeroPte(updated);
     if ( v43 == (_BYTE)v31 )
     {
-      v33 = v58;
+      v33 = v57;
       v43 = v32;
-      *(_QWORD *)(v58 + 152) = CurrentThread;
+      *(_QWORD *)(v57 + 152) = CurrentThread;
       *(_QWORD *)(v33 + 248) = v30;
       *(_DWORD *)(v33 + 80) = v31;
       *(_QWORD *)(v33 + 88) = v31;
       *(_DWORD *)(v33 + 192) |= 0x80u;
     }
-    MiSetPfnContainingFrame(v30, ContainingPageTable);
+    MiSetPfnContainingFrame(v30, *((__int64 *)&v56.Next + 1));
     v34 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v30 + 24), 0x3FuLL) )
     {
@@ -273,10 +272,10 @@ LABEL_20:
     v45 = *(_DWORD *)(v30 + 32);
     BYTE2(v45) |= 0x20u;
     *(_DWORD *)(v30 + 32) = v45;
-    v35 = v58;
-    if ( v58 )
+    v35 = v57;
+    if ( v57 )
     {
-      v35 = v58 + 32;
+      v35 = v57 + 32;
     }
     *(_QWORD *)v30 = v35;
     *(_QWORD *)(v30 + 24) &= 0xC000000000000000uLL;
@@ -294,21 +293,21 @@ LABEL_20:
     }
     _InterlockedAnd64((volatile signed __int64 *)(v30 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     MiReturnResident((__int64)v53, 1uLL);
-    TransitionPte = MiMakeTransitionPte(v65, updated);
-    v19 = (__int64)p_Blink;
+    TransitionPte = MiMakeTransitionPte(v64, updated);
+    v19 = v55;
     v22 += v23;
-    v20 = v59;
+    v20 = v58;
     *(_QWORD *)v8 = TransitionPte;
-    *(_QWORD *)(v66 + v8) = v37;
+    *(_QWORD *)(v65 + v8) = v37;
     v8 += 8LL;
   }
   v25 = v49;
 LABEL_53:
   if ( v21 )
   {
-    MiUnlockPageTable(v19, v21);
+    MiUnlockPageTable((__int64)v19, v21);
   }
-  MiUnlockWorkingSetShared(v19, v44);
+  MiUnlockWorkingSetShared((__int64)v19, v44);
   while ( 1 )
   {
     v38 = (__int64)v11;
@@ -333,9 +332,9 @@ LABEL_53:
   {
     v40 = (__int64)Process;
     _InterlockedAdd64((volatile signed __int64 *)Process[1].Padding, v22);
-    MiInitializeTbFlushList((__int64)v67, (__int64)p_Blink, 20, 8, 1);
-    MiInsertTbFlushEntry((__int64)v67, v61 & 0xFFFFFFFFFFFFF000uLL, v22, 0);
-    MiFlushTbList((__int64)v67);
+    MiInitializeTbFlushList((__int64)v66, (__int64)v55, 20, 8, 1);
+    MiInsertTbFlushEntry((__int64)v66, StartVa & 0xFFFFFFFFFFFFF000uLL, v22, 0);
+    MiFlushTbList((__int64)v66);
     *(_QWORD *)(v39 + 16) = v40;
     *(_WORD *)(v39 + 10) |= 2u;
     LODWORD(v41) = KeGetPcr()->Prcb.Number;

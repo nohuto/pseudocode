@@ -8,7 +8,7 @@
 
 __int64 __fastcall CortanaDesktopExperienceView::ComputeCortanaWindowRect(
         __int64 a1,
-        __int64 a2,
+        struct tagRECT *a2,
         int a3,
         int a4,
         int a5,
@@ -18,14 +18,14 @@ __int64 __fastcall CortanaDesktopExperienceView::ComputeCortanaWindowRect(
   int v9; // r8d
   __m128 v10; // xmm6
   int v11; // eax
-  int v12; // edx
+  LONG v12; // edx
   int v13; // ecx
-  int v14; // ecx
+  LONG v14; // ecx
   _DWORD *v15; // rax
   __m128 v16; // xmm6
   int IsThreadRTL; // eax
 
-  *(_OWORD *)a2 = 0LL;
+  *a2 = 0LL;
   if ( !a3 )
   {
     v15 = a6;
@@ -52,7 +52,7 @@ __int64 __fastcall CortanaDesktopExperienceView::ComputeCortanaWindowRect(
 LABEL_15:
     v14 = v15[1];
 LABEL_16:
-    *(_DWORD *)a2 = v12;
+    a2->left = v12;
     goto LABEL_17;
   }
   v10 = (__m128)_mm_loadu_si128((const __m128i *)(a1 + 196));
@@ -62,7 +62,7 @@ LABEL_16:
   {
     v12 = (int)v10.m128_f32[0];
   }
-  *(_DWORD *)a2 = v12;
+  a2->left = v12;
   if ( a7 )
   {
     v13 = a6[3];
@@ -73,8 +73,8 @@ LABEL_16:
   }
   v14 = v13 - a5;
 LABEL_17:
-  *(_DWORD *)(a2 + 4) = v14;
-  *(_DWORD *)(a2 + 8) = v12 + a4;
-  *(_DWORD *)(a2 + 12) = v14 + a5;
-  return a2;
+  a2->top = v14;
+  a2->right = v12 + a4;
+  a2->bottom = v14 + a5;
+  return (__int64)a2;
 }

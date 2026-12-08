@@ -76,7 +76,7 @@ __int64 __fastcall CExecuteItem::_GetContextMenu(CExecuteItem *this, struct ICon
           if ( v4 < 0 )
           {
 LABEL_12:
-            SafeRelease<IUpdatableItemSet>((__int64 *)a2);
+            SafeRelease<IUpdatableItemSet>((IUnknown *)a2);
           }
           Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalRelease((__int64 *)&ppvOut);
         }

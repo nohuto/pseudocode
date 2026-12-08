@@ -114,7 +114,7 @@ __int64 __fastcall PiDevCfgCopyDeviceKey(
   unsigned int v77; // [rsp+D4h] [rbp-2Ch]
   ULONG v78; // [rsp+D8h] [rbp-28h]
   ULONG Disposition; // [rsp+DCh] [rbp-24h] BYREF
-  wchar_t *v80; // [rsp+E0h] [rbp-20h]
+  unsigned __int16 *v80; // [rsp+E0h] [rbp-20h]
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+E8h] [rbp-18h] BYREF
   PVOID v82; // [rsp+118h] [rbp+18h] BYREF
   __int64 v83; // [rsp+120h] [rbp+20h]

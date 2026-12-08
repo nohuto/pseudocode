@@ -50,7 +50,7 @@ NTSTATUS __stdcall RtlUnicodeStringToCountedOemString(
         if ( v10 >= 0 )
         {
           DestinationString->Length = BytesInOemString;
-          if ( !RtlpDidUnicodeToOemWork((__int64)DestinationString, (__int64)SourceString) )
+          if ( !RtlpDidUnicodeToOemWork((__int64)DestinationString, SourceString) )
           {
             v10 = -1073741470;
           }

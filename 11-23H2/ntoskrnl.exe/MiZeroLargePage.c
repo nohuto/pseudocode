@@ -34,7 +34,7 @@ void __fastcall MiZeroLargePage(__int64 a1, __int64 a2, unsigned int a3, int a4)
   __m128i *UltraMapping; // rbx
   unsigned int v16; // r9d
   __int64 v17; // rax
-  __int128 v18; // [rsp+28h] [rbp-E0h] BYREF
+  LIST_ENTRY v18; // [rsp+28h] [rbp-E0h] BYREF
   _BYTE v19[128]; // [rsp+40h] [rbp-C8h] BYREF
 
   v4 = a3;
@@ -65,7 +65,7 @@ void __fastcall MiZeroLargePage(__int64 a1, __int64 a2, unsigned int a3, int a4)
     v9 = 1;
   }
   v12 = MiSearchNumaNodeTable(v8);
-  MiInitializePageColorBase(0LL, *((_DWORD *)v12 + 2) + 1, (__int64)&v18);
+  MiInitializePageColorBase(0LL, *((_DWORD *)v12 + 2) + 1, &v18);
   if ( (unsigned int)MiCreateUltraThreadContext((__int64)v19, (__int64)&v18, v9, 0) )
   {
     v14 = 32LL * (unsigned int)v4;

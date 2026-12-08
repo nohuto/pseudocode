@@ -34,23 +34,25 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::SetConflictItemThumbnai
     v7 = CMappingData::UnMap((CMappingData *)(a1 + 56LL * a2 + 584), a3, &v15);
     if ( v7 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_DDDd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x23u, v8, v6, a4, v10, v7);
+        WPP_SF_DDDd(WPP_GLOBAL_Control->Logger, 0x23u, v8, v6, a4, v10, v7);
       }
     }
     else
     {
       ConflictTileElement = IndividualConflictsDialogHWNDElement::_GetConflictTileElement(v9, v15);
       v7 = ConflictTileElement == 0LL;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         v13 = "yes";
         if ( !ConflictTileElement )
         {
           v13 = "no";
         }
-        WPP_SF_DDs(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x22u, v12, v15, a4, v13);
+        WPP_SF_DDs(WPP_GLOBAL_Control->Logger, 0x22u, v12, v15, a4, v13);
       }
       if ( ConflictTileElement )
       {
@@ -64,9 +66,9 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::SetConflictItemThumbnai
   else
   {
     v7 = 1;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_DDDd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x24u, a3, a3, a4, *(_DWORD *)(a1 + 512), a2);
+      WPP_SF_DDDd(WPP_GLOBAL_Control->Logger, 0x24u, a3, a3, a4, *(_DWORD *)(a1 + 512), a2);
     }
   }
   return v7;

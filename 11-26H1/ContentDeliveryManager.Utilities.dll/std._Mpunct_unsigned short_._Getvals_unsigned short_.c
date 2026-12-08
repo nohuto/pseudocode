@@ -7,13 +7,13 @@
  *     _Mbrtowc
  */
 
-__int64 __fastcall std::_Mpunct<unsigned short>::_Getvals<unsigned short>(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall std::_Mpunct<unsigned short>::_Getvals<unsigned short>(__int64 a1, __int64 a2, struct lconv *a3)
 {
   const _Cvtvec *v3; // rsi
-  char *v6; // rcx
-  char *v7; // rcx
-  char *v8; // rax
-  char *v9; // rax
+  char *positive_sign; // rcx
+  char *negative_sign; // rcx
+  char *mon_decimal_point; // rax
+  char *mon_thousands_sep; // rax
   __int64 result; // rax
   char v11; // [rsp+60h] [rbp+30h] BYREF
   wchar_t v12; // [rsp+70h] [rbp+40h] BYREF
@@ -21,31 +21,32 @@ __int64 __fastcall std::_Mpunct<unsigned short>::_Getvals<unsigned short>(__int6
 
   v3 = (const _Cvtvec *)(a1 + 72);
   *(_QWORD *)(a1 + 32) = std::_Maklocstr<unsigned short>(
-                           *(char **)((-(__int64)(*(_BYTE *)(a1 + 68) != 0) & 0xFFFFFFFFFFFFFFF8uLL) + a3 + 32),
+                           *(char **)((char *)&a3->currency_symbol
+                                    + (-(__int64)(*(_BYTE *)(a1 + 68) != 0) & 0xFFFFFFFFFFFFFFF8uLL)),
                            0LL,
                            (const _Cvtvec *)(a1 + 72));
-  v6 = (char *)&Str;
-  if ( *(_BYTE *)(a3 + 86) <= 4u )
+  positive_sign = (char *)&Str;
+  if ( a3->p_sign_posn <= 4u )
   {
-    v6 = *(char **)(a3 + 64);
+    positive_sign = a3->positive_sign;
   }
-  *(_QWORD *)(a1 + 40) = std::_Maklocstr<unsigned short>(v6, 0LL, v3);
-  v7 = "-";
-  if ( *(_BYTE *)(a3 + 87) <= 4u )
+  *(_QWORD *)(a1 + 40) = std::_Maklocstr<unsigned short>(positive_sign, 0LL, v3);
+  negative_sign = "-";
+  if ( a3->n_sign_posn <= 4u )
   {
-    v7 = *(char **)(a3 + 72);
+    negative_sign = a3->negative_sign;
   }
-  *(_QWORD *)(a1 + 48) = std::_Maklocstr<unsigned short>(v7, 0LL, v3);
-  v8 = *(char **)(a3 + 40);
+  *(_QWORD *)(a1 + 48) = std::_Maklocstr<unsigned short>(negative_sign, 0LL, v3);
+  mon_decimal_point = a3->mon_decimal_point;
   v12 = 0;
   v13._Wchar = 0;
-  v11 = *v8;
+  v11 = *mon_decimal_point;
   Mbrtowc(&v12, &v11, 1uLL, &v13, v3);
   *(_WORD *)(a1 + 24) = v12;
-  v9 = *(char **)(a3 + 48);
+  mon_thousands_sep = a3->mon_thousands_sep;
   v12 = 0;
   v13._Wchar = 0;
-  v11 = *v9;
+  v11 = *mon_thousands_sep;
   Mbrtowc(&v12, &v11, 1uLL, &v13, v3);
   result = v12;
   *(_WORD *)(a1 + 26) = v12;

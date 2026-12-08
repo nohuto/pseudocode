@@ -9,7 +9,7 @@
 
 _QWORD *__fastcall UwpWindowEventDispatcher::GetEventRegistration(
         __int64 a1,
-        _QWORD *a2,
+        HSTRING_HEADER *a2,
         const WCHAR *a3,
         const WCHAR *a4)
 {
@@ -27,8 +27,8 @@ _QWORD *__fastcall UwpWindowEventDispatcher::GetEventRegistration(
   __int64 v18; // rdx
   std::_Ref_count_base *v19; // rcx
 
-  *a2 = 0LL;
-  a2[1] = 0LL;
+  a2->Reserved.Reserved1 = 0LL;
+  *(_QWORD *)&a2->Reserved.Reserved2[8] = 0LL;
   v6 = *(_QWORD *)(a1 + 440);
   v7 = 0;
   v8 = *(_QWORD *)(a1 + 448);
@@ -87,9 +87,9 @@ _QWORD *__fastcall UwpWindowEventDispatcher::GetEventRegistration(
         _InterlockedIncrement((volatile signed __int32 *)(v17 + 8));
       }
       v18 = *(_QWORD *)(v6 + 8);
-      *a2 = *(_QWORD *)v6;
-      v19 = (std::_Ref_count_base *)a2[1];
-      a2[1] = v18;
+      a2->Reserved.Reserved1 = *(PVOID *)v6;
+      v19 = *(std::_Ref_count_base **)&a2->Reserved.Reserved2[8];
+      *(_QWORD *)&a2->Reserved.Reserved2[8] = v18;
       if ( v19 )
       {
         std::_Ref_count_base::_Decref(v19);
@@ -97,10 +97,10 @@ _QWORD *__fastcall UwpWindowEventDispatcher::GetEventRegistration(
     }
     if ( v7 == 5 )
     {
-      return a2;
+      return &a2->Reserved.Reserved1;
     }
 LABEL_4:
     v6 += 16LL;
   }
-  return a2;
+  return &a2->Reserved.Reserved1;
 }

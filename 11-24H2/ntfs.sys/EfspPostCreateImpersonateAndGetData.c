@@ -43,13 +43,13 @@ __int64 __fastcall EfspPostCreateImpersonateAndGetData(
   void *v29; // [rsp+70h] [rbp-19h] BYREF
   void *v30[10]; // [rsp+78h] [rbp-11h] BYREF
   BOOLEAN EffectiveOnly; // [rsp+D8h] [rbp+4Fh] BYREF
-  __int64 v32; // [rsp+E0h] [rbp+57h]
+  void *v32; // [rsp+E0h] [rbp+57h]
   SECURITY_IMPERSONATION_LEVEL v33; // [rsp+E8h] [rbp+5Fh]
   __int64 v34; // [rsp+F0h] [rbp+67h]
 
   v34 = a4;
   v33 = a3;
-  v32 = (__int64)a2;
+  v32 = a2;
   v11 = *(_DWORD *)a1 & 0xFFFFFFF;
   v26 = 0;
   v25 = 0;
@@ -87,11 +87,11 @@ __int64 __fastcall EfspPostCreateImpersonateAndGetData(
       {
         goto LABEL_11;
       }
-      DirEfs = EfsDecryptFek(v30, v14, v26, *(_DWORD *)(a1 + 24), v32, v34, a5, a7, a8, &v29);
+      DirEfs = EfsDecryptFek(v30, v14, v26, *(_DWORD *)(a1 + 24), (__int64)v32, v34, a5, a7, a8, &v29);
     }
     else
     {
-      DirEfs = GenerateDirEfs(v15, Data1, *(_DWORD *)(a1 + 28), v32, a7, (UUID **)&v29);
+      DirEfs = GenerateDirEfs(v15, Data1, *(_DWORD *)(a1 + 28), (__int64)v32, a7, (UUID **)&v29);
     }
     goto LABEL_10;
   }
@@ -99,7 +99,7 @@ __int64 __fastcall EfspPostCreateImpersonateAndGetData(
   v27 = 0;
   if ( *(_DWORD *)(a1 + 28) == 3 )
   {
-    DirEfs = EfspConstructNewPfileHeader(v15, Data1, v32, (__int64 *)v30, (__int64)&v27, (UUID **)&v29, &v26);
+    DirEfs = EfspConstructNewPfileHeader(v15, Data1, (__int64)v32, (__int64 *)v30, (__int64)&v27, (UUID **)&v29, &v26);
 LABEL_10:
     v17 = DirEfs;
     goto LABEL_11;

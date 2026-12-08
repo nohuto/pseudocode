@@ -16,13 +16,13 @@ __int64 __fastcall KiIsKvaShadowNeededForBranchConfusion(__int64 a1)
 
   v5 = 0LL;
   v4 = 0LL;
-  KiDetectHardwareSpecControlFeatures(a1, 0, (__int64)&v4, 0LL, 0LL);
+  KiDetectHardwareSpecControlFeatures((struct _KPRCB *)a1, 0, (__int64)&v4, 0LL, 0LL);
   if ( (v4 & 0x8000) == 0 )
   {
     return 0LL;
   }
   v3 = 0;
-  if ( !(unsigned int)KiIsBranchConfusionMitigationDesired(a1, &v4) )
+  if ( !(unsigned int)KiIsBranchConfusionMitigationDesired((struct _KPRCB *)a1, &v4) )
   {
     return 0LL;
   }

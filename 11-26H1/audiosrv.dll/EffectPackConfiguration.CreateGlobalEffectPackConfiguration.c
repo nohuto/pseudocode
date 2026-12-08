@@ -234,12 +234,7 @@ LABEL_26:
     std::_Xout_of_range((__int64)"invalid unordered_map<K, T> key");
     return (unsigned int)pDeviceID;
   }
-  Configuration = EffectPackConfiguration::ReadConfiguration(
-                    v18,
-                    (__int64)v26,
-                    v27,
-                    0LL,
-                    *(_DWORD *)(pvar.hVal.QuadPart + 32));
+  Configuration = EffectPackConfiguration::ReadConfiguration(v18, v26, v27, 0LL, *(_DWORD *)(pvar.hVal.QuadPart + 32));
   v22 = Configuration;
   if ( Configuration < 0 )
   {

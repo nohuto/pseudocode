@@ -27,7 +27,7 @@ __int64 __fastcall CSelectIconSizeCommand::GetTitle(
   v4 = *((_DWORD *)this + 7);
   if ( v4 )
   {
-    v5 = ResourceStringFindAndSizeEx(&_ImageBase, v4, (__int64)a3, (unsigned __int64 *)&Src, &v12);
+    v5 = ResourceStringFindAndSizeEx((HMODULE)&_ImageBase, v4, (__int64)a3, (unsigned __int64 *)&Src, &v12);
     if ( v5 >= 0 )
     {
       v6 = 2LL * (unsigned __int16)v12;

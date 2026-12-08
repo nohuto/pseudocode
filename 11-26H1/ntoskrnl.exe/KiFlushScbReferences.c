@@ -17,14 +17,14 @@ void __fastcall KiFlushScbReferences(struct _KPRCB *a1, struct _KSCB *a2)
   char *v7; // [rsp+40h] [rbp-19h]
   _WORD BugCheckParameter2[8]; // [rsp+50h] [rbp-9h] BYREF
   __int64 v9; // [rsp+60h] [rbp+7h]
-  void (*v10)(struct _KDPC *, void *, void *, void *); // [rsp+68h] [rbp+Fh]
+  void (__fastcall *v10)(struct _KDPC *, _KEVENT *, void *, void *); // [rsp+68h] [rbp+Fh]
   __int128 *p_Object; // [rsp+70h] [rbp+17h]
   __int64 v12; // [rsp+88h] [rbp+2Fh]
-  unsigned int v13; // [rsp+C0h] [rbp+67h] BYREF
+  _KSCHEDULING_GROUP_POLICY v13; // [rsp+C0h] [rbp+67h] BYREF
 
   memset_0(BugCheckParameter2, 0, 0x40uLL);
   v7 = 0LL;
-  v13 = 0;
+  v13.Value = 0;
   Object = 0LL;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->PrcbLock, 0LL) )
   {

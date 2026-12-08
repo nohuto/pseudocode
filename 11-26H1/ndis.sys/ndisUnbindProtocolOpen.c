@@ -118,7 +118,7 @@ void __fastcall ndisUnbindProtocolOpen(struct _NDIS_MINIPORT_BLOCK *a1, struct _
     DWORD2(v24) = 0;
     a2->UnsolicitedUnbindEvent = v25;
     a2->PendingLegacyUnbind = 1;
-    NdisCloseAdapter(&v27, (__int64)a2);
+    NdisCloseAdapter(&v27, a2);
 LABEL_20:
     v13 = &a1->ProcessingOpen;
     goto LABEL_21;

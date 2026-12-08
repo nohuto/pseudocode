@@ -47,7 +47,7 @@ void __fastcall ndisOidRequestComplete(struct _NDIS_REQ_TRACKER *a1, __int64 a2,
   _DWORD *v15; // rdx
   _DWORD *v16; // rcx
   void (__fastcall *v17)(struct _NDIS_REQ_TRACKER *); // rax
-  __int64 v18; // rbp
+  ULONG_PTR v18; // rbp
   int v19; // edi
   int v20; // ebp
   ULONG_PTR v21; // rdi
@@ -65,7 +65,7 @@ void __fastcall ndisOidRequestComplete(struct _NDIS_REQ_TRACKER *a1, __int64 a2,
   int v33; // eax
   __int64 v34; // rcx
   __int64 v35; // rax
-  struct _NDIS_MINIPORT_BLOCK **v36; // r14
+  struct _NDIS_REQ_TRACKER *v36; // r14
   KIRQL v37; // al
   struct _NDIS_MINIPORT_BLOCK *v38; // r14
   __int64 v39; // r8
@@ -202,12 +202,12 @@ LABEL_11:
     if ( (*(_DWORD *)(v4 + 88) & 0x100) != 0 )
     {
       v35 = *((_QWORD *)a1 + 2);
-      v36 = (struct _NDIS_MINIPORT_BLOCK **)(v35 + 32);
+      v36 = (struct _NDIS_REQ_TRACKER *)(v35 + 32);
       if ( !v35 )
       {
-        v36 = (struct _NDIS_MINIPORT_BLOCK **)a1;
+        v36 = a1;
       }
-      v38 = *v36;
+      v38 = *(struct _NDIS_MINIPORT_BLOCK **)v36;
       NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(v38, &v45);
       if ( v19 == 1 && (v38->Flags & 0x200000) != 0 )
       {
@@ -350,7 +350,7 @@ LABEL_11:
           *((unsigned int *)a1 + 10));
       }
     }
-    ndisMDereferenceOpenUnlocked(v6, 6u);
+    ndisMDereferenceOpenUnlocked((struct _NDIS_OPEN_BLOCK *)v6, 6u);
   }
   if ( v7 && !v20 )
   {

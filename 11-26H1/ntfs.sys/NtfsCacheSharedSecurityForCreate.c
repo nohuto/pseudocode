@@ -40,7 +40,7 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityForCreate(_QWORD *a1,
   NTSTATUS v27; // eax
   int v28; // edi
   ULONG v29; // eax
-  __int64 v30; // rbx
+  _QWORD *v30; // rbx
   PSECURITY_DESCRIPTOR v31; // rsi
   __int64 v32; // rdi
   void *v33; // rcx
@@ -202,14 +202,14 @@ LABEL_7:
         || (unsigned int)(v27 + 2147483643) <= 1
         || v27 == STATUS_CANT_WAIT )
       {
-        v30 = (__int64)a1;
+        v30 = a1;
       }
       else
       {
-        v30 = (__int64)a1;
+        v30 = a1;
         NtfsStatusTraceAndDebugInternal((__int64)a1, v27, 0x1F1B02u);
       }
-      NtfsRaiseStatusInternal(v30, v28, 0, 0, 2038530LL);
+      NtfsRaiseStatusInternal((__int64)v30, v28, 0, 0, 2038530LL);
     }
     v29 = RtlLengthSecurityDescriptor(NewDescriptor);
     if ( !v29 )

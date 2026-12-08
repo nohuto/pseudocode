@@ -121,7 +121,7 @@ LABEL_12:
   v6 = _InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C327C0, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v6 & 2) != 0 && (v6 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C327C0);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C327C0);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C327C0);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

@@ -33,7 +33,7 @@ void __fastcall OriginateErrorWithResourceString(unsigned int a1, HINSTANCE a2, 
   v4 = a2;
   if ( !a2 )
   {
-    v4 = &_ImageBase;
+    v4 = (HINSTANCE)&_ImageBase;
   }
   StringW = LoadStringW(v4, a3, (LPWSTR)&Buffer, 0);
   if ( StringW )

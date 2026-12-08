@@ -18,9 +18,9 @@ __int64 __fastcall CReadingPaneHostUpdateWorkItem::_Initialize(
         const struct READINGPANEHOST_UPDATE_PARAMS *a2)
 {
   int v5; // eax
-  int (__fastcall ***v6)(_QWORD, GUID *, int *); // rcx
-  int (__fastcall **v7)(_QWORD, GUID *, int *); // rax
-  int v8[2]; // [rsp+20h] [rbp-18h] BYREF
+  int (__fastcall ***v6)(_QWORD, GUID *, _EVENT_DATA_DESCRIPTOR *); // rcx
+  int (__fastcall **v7)(_QWORD, GUID *, _EVENT_DATA_DESCRIPTOR *); // rax
+  _EVENT_DATA_DESCRIPTOR v8; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   *((_DWORD *)this + 21) = *(_DWORD *)a2;
@@ -30,15 +30,15 @@ __int64 __fastcall CReadingPaneHostUpdateWorkItem::_Initialize(
   {
     *((_DWORD *)this + 46) = *((_DWORD *)a2 + 8);
     *((_BYTE *)this + 97) = *((_BYTE *)a2 + 37);
-    v6 = *(int (__fastcall ****)(_QWORD, GUID *, int *))(*((_QWORD *)this + 16) + 328LL);
+    v6 = *(int (__fastcall ****)(_QWORD, GUID *, _EVENT_DATA_DESCRIPTOR *))(*((_QWORD *)this + 16) + 328LL);
     if ( v6 )
     {
-      *(_QWORD *)v8 = 0LL;
+      v8.Ptr = 0LL;
       v7 = *v6;
-      *(_QWORD *)v8 = 0LL;
-      if ( (*v7)(v6, &GUID_8d22f57f_fee8_422f_a057_c2718c08c6b8, v8) >= 0 )
+      v8.Ptr = 0LL;
+      if ( (*v7)(v6, &GUID_8d22f57f_fee8_422f_a057_c2718c08c6b8, &v8) >= 0 )
       {
-        v5 = (*(__int64 (__fastcall **)(_QWORD, char *))(**(_QWORD **)v8 + 24LL))(*(_QWORD *)v8, (char *)this + 104);
+        v5 = (*(__int64 (__fastcall **)(ULONGLONG, char *))(*(_QWORD *)v8.Ptr + 24LL))(v8.Ptr, (char *)this + 104);
         if ( v5 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -48,7 +48,7 @@ __int64 __fastcall CReadingPaneHostUpdateWorkItem::_Initialize(
             (const char *)(unsigned int)v5);
         }
       }
-      wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)v8);
+      wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&v8);
     }
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnableFilePreviewForSafePreviewHandlers_63330572>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnableFilePreviewForSafePreviewHandlers_63330572>::GetImpl'::`2'::impl) )

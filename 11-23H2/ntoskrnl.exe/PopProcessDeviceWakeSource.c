@@ -49,7 +49,7 @@ PVOID *PopProcessDeviceWakeSource()
       break;
     }
     ++*(_DWORD *)(PopCurrentWakeInfo + 84);
-    PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle);
+    PopReleaseWakeSourceSpinLock(&LockHandle);
     v1 = PopProcessWakeSourceWork(v0[2], &v18, &v19);
     ObfDereferenceObjectWithTag(v0[2], 'gDoP');
     PopAcquireWakeSourceSpinLock(&LockHandle);
@@ -101,7 +101,7 @@ LABEL_18:
     ExFreePoolWithTag(v0, ' meM');
   }
   PopWakeSourceWorkState = 2;
-  PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle);
+  PopReleaseWakeSourceSpinLock(&LockHandle);
   while ( 1 )
   {
     v12 = P;

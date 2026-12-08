@@ -99,7 +99,7 @@ __int64 __fastcall CGlobalDrawingContext::DrawMesh2D(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McTemplateU0qq_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_DRAWEVENT_Start,
       7,
       *((_DWORD *)this + 1990));
@@ -166,7 +166,7 @@ LABEL_58:
             MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v18, 0x119u, 0LL);
             goto LABEL_57;
           }
-          if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_DRAWEVENT) )
+          if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_DRAWEVENT) )
           {
             v62 = 0;
             *(_OWORD *)v63 = 0LL;
@@ -175,7 +175,7 @@ LABEL_58:
             if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
             {
               McTemplateU0ffff_EventWriteTransfer(
-                &Microsoft_Windows_Dwm_Core_Provider_Context,
+                Microsoft_Windows_Dwm_Core_Provider_Context,
                 &EVTDESC_ETWGUID_DRAWEVENT,
                 v46,
                 *((float *)v63 + 1),
@@ -394,7 +394,7 @@ LABEL_35:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McTemplateU0qq_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       (const EVENT_DESCRIPTOR *)"3",
       7,
       *((_DWORD *)this + 1990));

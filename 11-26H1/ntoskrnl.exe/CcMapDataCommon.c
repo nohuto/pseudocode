@@ -43,7 +43,7 @@ LABEL_3:
   }
   v8 = (char)a4;
   LOBYTE(a4) = 1;
-  result = CcPinFileData(a1, a2, a3, a4, 0, v8, (__int64 *)&v10, a6, v9);
+  result = CcPinFileData((PFILE_OBJECT)a1, a2, a3, a4, 0, v8, (__int64 *)&v10, a6, v9);
   if ( result )
   {
     goto LABEL_3;

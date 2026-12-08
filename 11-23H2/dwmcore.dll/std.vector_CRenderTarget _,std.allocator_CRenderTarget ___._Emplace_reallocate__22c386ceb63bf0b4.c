@@ -13,7 +13,7 @@
 char *__fastcall std::vector<CRenderTarget *>::_Emplace_reallocate<CRenderTarget * const &>(
         __int64 a1,
         _BYTE *a2,
-        _QWORD *a3)
+        _EVENT_DATA_DESCRIPTOR *a3)
 {
   unsigned __int64 v3; // rsi
   __int64 v5; // r14
@@ -51,7 +51,7 @@ char *__fastcall std::vector<CRenderTarget *>::_Emplace_reallocate<CRenderTarget
   size_of = std::_Get_size_of_n<8>(v3);
   v13 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
   v14 = &v13[8 * v5];
-  *(_QWORD *)v14 = *a3;
+  *(_QWORD *)v14 = a3->Ptr;
   v15 = v13;
   v16 = *(_BYTE **)(a1 + 8);
   v17 = *(_BYTE **)a1;

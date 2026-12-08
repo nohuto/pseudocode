@@ -21,7 +21,7 @@ void __fastcall MiReleaseVadEventBlocks(__int64 a1, int a2)
   unsigned __int64 VadWakeList; // r14
   int v7; // edx
   _DWORD *v8; // rcx
-  _DWORD *v9; // r14
+  __int64 v9; // r14
   unsigned __int64 v10; // r12
   _SLIST_ENTRY *v11; // rcx
   int v12; // eax
@@ -89,7 +89,7 @@ void __fastcall MiReleaseVadEventBlocks(__int64 a1, int a2)
   v8 = (_DWORD *)(a1 + 48);
   if ( (v7 & 0x200000) != 0 )
   {
-    v9 = (_DWORD *)(a1 + 48);
+    v9 = a1 + 48;
     if ( (v7 & 0x180000u) < 0x100000 )
     {
       v8 = (_DWORD *)(a1 + 48);
@@ -97,7 +97,7 @@ void __fastcall MiReleaseVadEventBlocks(__int64 a1, int a2)
       {
         goto LABEL_3;
       }
-      v9 = (_DWORD *)(a1 + 48);
+      v9 = a1 + 48;
     }
     v8 = (_DWORD *)(a1 + 48);
     if ( (v7 & 0x70) == 0 )
@@ -106,7 +106,7 @@ void __fastcall MiReleaseVadEventBlocks(__int64 a1, int a2)
       if ( !v5 )
       {
         MiFreeLargePageView((unsigned __int64)Process, a1, 0LL, a2 != 0);
-        v8 = v9;
+        v8 = (_DWORD *)v9;
       }
     }
   }

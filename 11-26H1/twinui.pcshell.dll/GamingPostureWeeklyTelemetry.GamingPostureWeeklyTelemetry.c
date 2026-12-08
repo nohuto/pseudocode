@@ -33,7 +33,7 @@ GamingPostureWeeklyTelemetry *__fastcall GamingPostureWeeklyTelemetry::GamingPos
   *(_QWORD *)v5 = off_180772820;
   v7 = v5;
   v2 = winrt::Windows::System::Threading::ThreadPoolTimer::CreateTimer(&v9, &v7, &v8);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 2, v2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 2, (struct IUnknown *)v2);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   if ( v7 )
   {
@@ -46,7 +46,7 @@ GamingPostureWeeklyTelemetry *__fastcall GamingPostureWeeklyTelemetry::GamingPos
   *(_QWORD *)v6 = off_180772820;
   v7 = v6;
   v3 = winrt::Windows::System::Threading::ThreadPoolTimer::CreatePeriodicTimer(&v9, &v7, &v8);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 1, v3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 1, (struct IUnknown *)v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   if ( v7 )
   {

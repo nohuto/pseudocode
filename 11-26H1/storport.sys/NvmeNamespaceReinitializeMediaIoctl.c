@@ -205,7 +205,7 @@ LABEL_47:
   {
     IoQueueWorkItemEx(
       *(PIO_WORKITEM *)(Context + 632),
-      NvmeNamespaceReinitializeMediaRecoverWorker,
+      (PIO_WORKITEM_ROUTINE_EX)NvmeNamespaceReinitializeMediaRecoverWorker,
       DelayedWorkQueue,
       (PVOID)Context);
   }

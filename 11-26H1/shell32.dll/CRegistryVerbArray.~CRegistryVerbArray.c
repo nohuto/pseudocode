@@ -11,15 +11,15 @@
 
 void __fastcall CRegistryVerbArray::~CRegistryVerbArray(CRegistryVerbArray *this)
 {
-  char **v2; // rcx
+  struct _DSA *v2; // rcx
 
-  v2 = *(char ***)this;
+  v2 = *(struct _DSA **)this;
   if ( v2 )
   {
-    DSA_DestroyCallback((HDSA)v2, (PFNDAENUMCALLBACK)CRegistryVerbArray::_ReleaseItem, 0LL);
+    DSA_DestroyCallback(v2, (PFNDAENUMCALLBACK)CRegistryVerbArray::_ReleaseItem, 0LL);
     *(_QWORD *)this = 0LL;
   }
   std::vector<std::wstring>::_Tidy((char ***)this + 5);
-  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)this + 2);
+  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)this + 1);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 1);
 }

@@ -50,8 +50,7 @@ __int64 __fastcall CApplication::GetSmtcProcesses(__int64 a1, void **a2, _DWORD 
           return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                                  retaddr,
                                  (void *)0x858,
-                                 (unsigned int)"clientcore\\multimedia\\audiocore\\server\\audiosrv\\windowspolicymanager"
-                                               "\\application.cpp",
+                                 (__int64)"clientcore\\multimedia\\audiocore\\server\\audiosrv\\windowspolicymanager\\application.cpp",
                                  v8);
         }
       }

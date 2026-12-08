@@ -16,100 +16,99 @@ __int64 __fastcall zzzResetSharedDesktops(__int64 a1, __int64 a2, unsigned int a
 {
   __int64 v4; // rbx
   unsigned int v8; // r14d
-  __int128 *PhysicalScreenRect; // rax
-  __int64 v10; // rdx
+  struct tagRECT *PhysicalScreenRect; // rax
+  __int64 bottom; // rdx
   __int64 v11; // rcx
   __int64 v12; // r8
   __int64 v13; // r10
-  int v14; // r9d
-  int v15; // r11d
+  LONG top; // r9d
+  LONG left; // r11d
   __int64 v16; // rcx
-  __int64 v17; // rdx
+  int v17; // edx
   __int64 v18; // rcx
-  __int64 v19; // r8
-  HRGN v20; // rbx
-  __int64 v21; // rdx
-  __int64 v22; // rcx
+  HRGN v19; // rbx
+  __int64 v20; // rdx
+  __int64 v21; // rcx
   __int64 UserSessionState; // rax
-  __int64 v24; // rcx
-  struct tagWND **v25; // rcx
-  __int64 v26; // rdx
-  __int64 v27; // rax
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // rax
-  __int64 v31; // rdx
-  __int64 v32; // rcx
-  __int64 v33; // rbx
-  unsigned int v34; // edi
-  unsigned int v35; // esi
-  _DWORD *v36; // r8
-  __int64 v38; // [rsp+20h] [rbp-38h]
+  __int64 v23; // rcx
+  struct tagWND **v24; // rcx
+  __int64 v25; // rdx
+  __int64 v26; // rax
+  __int64 v27; // rdx
+  __int64 v28; // rcx
+  __int64 v29; // rax
+  __int64 v30; // rdx
+  __int64 v31; // rcx
+  __int64 v32; // rbx
+  unsigned int v33; // edi
+  unsigned int v34; // esi
+  _DWORD *v35; // r8
+  __int64 v37; // [rsp+20h] [rbp-38h]
   HRGN EmptyRgn; // [rsp+28h] [rbp-30h] BYREF
-  __int128 v40; // [rsp+30h] [rbp-28h] BYREF
+  struct tagRECT v39; // [rsp+30h] [rbp-28h] BYREF
 
   v4 = *(_QWORD *)(a1 + 40);
   v8 = a2;
-  PhysicalScreenRect = GetPhysicalScreenRect(&v40, a2);
+  PhysicalScreenRect = (struct tagRECT *)GetPhysicalScreenRect(&v39, a2);
   v13 = *(_QWORD *)(v4 + 16);
-  v40 = *PhysicalScreenRect;
+  v39 = *PhysicalScreenRect;
   if ( v13 )
   {
-    v10 = HIDWORD(v40);
-    v12 = *((_QWORD *)&v40 + 1);
-    v14 = DWORD1(v40);
-    v15 = v40;
+    bottom = (unsigned int)v39.bottom;
+    v12 = *(_QWORD *)&v39.right;
+    top = v39.top;
+    left = v39.left;
     do
     {
       v16 = *(_QWORD *)(*(_QWORD *)(v13 + 8) + 24LL);
-      *(_DWORD *)(*(_QWORD *)(v16 + 40) + 88LL) = v15;
-      *(_DWORD *)(*(_QWORD *)(v16 + 40) + 92LL) = v14;
+      *(_DWORD *)(*(_QWORD *)(v16 + 40) + 88LL) = left;
+      *(_DWORD *)(*(_QWORD *)(v16 + 40) + 92LL) = top;
       *(_DWORD *)(*(_QWORD *)(v16 + 40) + 96LL) = v12;
-      *(_DWORD *)(*(_QWORD *)(v16 + 40) + 100LL) = v10;
+      *(_DWORD *)(*(_QWORD *)(v16 + 40) + 100LL) = bottom;
       v11 = *(_QWORD *)(*(_QWORD *)(v13 + 8) + 24LL);
-      *(_DWORD *)(*(_QWORD *)(v11 + 40) + 104LL) = v15;
-      *(_DWORD *)(*(_QWORD *)(v11 + 40) + 108LL) = v14;
+      *(_DWORD *)(*(_QWORD *)(v11 + 40) + 104LL) = left;
+      *(_DWORD *)(*(_QWORD *)(v11 + 40) + 108LL) = top;
       *(_DWORD *)(*(_QWORD *)(v11 + 40) + 112LL) = v12;
-      *(_DWORD *)(*(_QWORD *)(v11 + 40) + 116LL) = v10;
+      *(_DWORD *)(*(_QWORD *)(v11 + 40) + 116LL) = bottom;
       v13 = *(_QWORD *)(v13 + 32);
     }
     while ( v13 );
   }
-  EmptyRgn = (HRGN)CreateEmptyRgn(v11, v10, v12);
+  EmptyRgn = (HRGN)CreateEmptyRgn(v11, bottom, v12);
   CalcVisRgn(&EmptyRgn, *(_QWORD **)(*(_QWORD *)(a1 + 8) + 24LL), *(struct tagWND **)(*(_QWORD *)(a1 + 8) + 24LL), 1);
-  GreLockVisRgn(v18, v17, v19);
-  v20 = EmptyRgn;
-  UserSessionState = W32GetUserSessionState(v22, v21);
-  GreSelectVisRgn(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 56LL), (__int64)v20, 1LL);
-  GreUnlockVisRgn(v24);
+  GreLockVisRgn(v18, v17);
+  v19 = EmptyRgn;
+  UserSessionState = W32GetUserSessionState(v21, v20);
+  GreSelectVisRgn(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 56LL), (__int64)v19, 1LL);
+  GreUnlockVisRgn(v23);
   zzzUpdateWindowsAfterModeChange(v8, a3);
-  v25 = *(struct tagWND ***)(a1 + 8);
-  v26 = *((unsigned int *)*v25 + 16);
-  if ( (v26 & 1) == 0 )
+  v24 = *(struct tagWND ***)(a1 + 8);
+  v25 = *((unsigned int *)*v24 + 16);
+  if ( (v25 & 1) == 0 )
   {
-    zzzLockDisplayAreaAndInvalidateDCCache(v25[3], 0LL, 0LL);
+    zzzLockDisplayAreaAndInvalidateDCCache(v24[3], 0LL, 0LL);
   }
-  v27 = W32GetUserSessionState(v25, v26);
-  CCursorClip::ClearClip(*(_QWORD *)(v27 + 37408));
+  v26 = W32GetUserSessionState(v24, v25);
+  CCursorClip::ClearClip(*(_QWORD *)(v26 + 37408));
   if ( a4
-    && (v30 = W32GetUserSessionState(v29, v28),
-        MonitorFromPoint(*(_QWORD *)(*(_QWORD *)(v30 + 21040) + 4960LL), 0, 0x12u)) )
+    && (v29 = W32GetUserSessionState(v28, v27),
+        MonitorFromPoint(*(_QWORD *)(*(_QWORD *)(v29 + 21040) + 4960LL), 0, 0x12u)) )
   {
-    v33 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v29, v28) + 21040) + 4960LL);
-    v34 = HIDWORD(v33);
-    v35 = v33;
+    v32 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v28, v27) + 21040) + 4960LL);
+    v33 = HIDWORD(v32);
+    v34 = v32;
   }
   else
   {
-    v32 = *(_QWORD *)(W32GetUserSessionState(v29, v28) + 58104);
-    v36 = *(_DWORD **)(*(_QWORD *)(v32 + 96) + 40LL);
-    LODWORD(v38) = (v36[9] - v36[7]) / 2;
-    v35 = v38;
-    v31 = (unsigned int)((v36[10] - v36[8]) >> 31);
-    HIDWORD(v38) = (v36[10] - v36[8]) / 2;
-    v34 = HIDWORD(v38);
-    v33 = v38;
+    v31 = *(_QWORD *)(W32GetUserSessionState(v28, v27) + 58104);
+    v35 = *(_DWORD **)(*(_QWORD *)(v31 + 96) + 40LL);
+    LODWORD(v37) = (v35[9] - v35[7]) / 2;
+    v34 = v37;
+    v30 = (unsigned int)((v35[10] - v35[8]) >> 31);
+    HIDWORD(v37) = (v35[10] - v35[8]) / 2;
+    v33 = HIDWORD(v37);
+    v32 = v37;
   }
-  *(_QWORD *)(W32GetUserSessionState(v32, v31) + 37392) = v33;
-  return zzzInternalSetCursorPos(v35, v34, 2, 0);
+  *(_QWORD *)(W32GetUserSessionState(v31, v30) + 37392) = v32;
+  return zzzInternalSetCursorPos(v34, v33, 2, 0);
 }

@@ -38,7 +38,7 @@ __int64 __fastcall NtDxgkResetTrackedWorkloadStatistics(struct DXGDEVICE *Source
 
   v13[0] = Source;
   Destination = 0LL;
-  ULongFromUser = RtlReadULongFromUser((unsigned int *)Source);
+  ULongFromUser = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)Source);
   if ( ULongFromUser >= 8 )
   {
     if ( ULongFromUser > 8 )

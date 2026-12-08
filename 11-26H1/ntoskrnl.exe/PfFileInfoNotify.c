@@ -40,14 +40,14 @@ __int64 __fastcall PfFileInfoNotify(__int64 a1)
   __int64 v2; // rdi
   int v3; // eax
   unsigned __int8 CurrentIrql; // r11
-  _QWORD *v5; // rdx
+  struct _KLOCK_ENTRY *v5; // rdx
   _QWORD *j; // r14
   int Next; // r12d
   unsigned int v8; // edi
   __int64 v9; // r15
   volatile __int64 *v10; // r11
   unsigned __int8 v11; // r14
-  _QWORD *v12; // rdx
+  struct _KLOCK_ENTRY *v12; // rdx
   _QWORD *v13; // r14
   _QWORD *v14; // r15
   int v15; // eax
@@ -90,7 +90,7 @@ __int64 __fastcall PfFileInfoNotify(__int64 a1)
   __int64 v53; // rcx
   __int128 *v54; // r8
   BOOL v55; // eax
-  __int64 (__fastcall *v56)(); // rcx
+  __int64 (__fastcall *v56)(__int64, __int64); // rcx
   __int64 v57; // rdx
   __int64 v58; // rcx
   unsigned __int64 v59; // rdx
@@ -240,7 +240,7 @@ __int64 __fastcall PfFileInfoNotify(__int64 a1)
   LOBYTE(v76) = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v5 = (_QWORD *)_InterlockedExchange64(&qword_140E675C8, (__int64)&LockHandle.LockQueue.Lock);
+    v5 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(&qword_140E675C8, (__int64)&LockHandle.LockQueue.Lock);
     if ( v5 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle.LockQueue.Lock, v5);
@@ -303,7 +303,7 @@ __int64 __fastcall PfFileInfoNotify(__int64 a1)
       v78.OldIrql = v11;
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
-        v12 = (_QWORD *)_InterlockedExchange64(v10, (__int64)&v78);
+        v12 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v10, (__int64)&v78);
         if ( v12 )
         {
           KxWaitForLockOwnerShip((__int64)&v78, v12);

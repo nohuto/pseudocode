@@ -14,7 +14,7 @@
 __int64 __fastcall WbFreeMemoryBlockRegion(__int64 a1, __int64 a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int64 *v3; // rdi
+  _EX_RUNDOWN_REF *v3; // rdi
   __int64 *v6; // rax
   __int64 *v7; // rsi
   unsigned __int64 v8; // rbx
@@ -28,13 +28,13 @@ __int64 __fastcall WbFreeMemoryBlockRegion(__int64 a1, __int64 a2)
   bool v16; // zf
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (unsigned __int64 *)(a1 + 1072);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 1072);
   --CurrentThread->SpecialApcDisable;
   v6 = (__int64 *)KeAbPreAcquire(a1 + 1072, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v3, v6, (__int64)v3);
+    ExfAcquirePushLockExclusiveEx(&v3->Count, v6, (__int64)v3);
   }
   if ( v7 )
   {
@@ -73,7 +73,7 @@ __int64 __fastcall WbFreeMemoryBlockRegion(__int64 a1, __int64 a2)
   v14 = _InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v14 & 2) != 0 && (v14 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v3);
+    ExfTryToWakePushLock(v3);
   }
   KeAbPostRelease((ULONG_PTR)v3);
   v15 = KeGetCurrentThread();

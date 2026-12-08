@@ -28,7 +28,7 @@ __int64 __fastcall UwpWindowWrapperBase::SetPositionAndViewData(
   v13 = a3;
   v12 = a2;
   v3 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-         v10,
+         (HSTRING_HEADER *)v10,
          (__int64)&v12,
          (__int64)this,
          (__int64)&v13);

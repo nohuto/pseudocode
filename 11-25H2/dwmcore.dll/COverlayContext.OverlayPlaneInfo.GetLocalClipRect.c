@@ -13,7 +13,10 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall COverlayContext::OverlayPlaneInfo::GetLocalClipRect(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall COverlayContext::OverlayPlaneInfo::GetLocalClipRect(
+        __int64 a1,
+        _EVENT_DATA_DESCRIPTOR *a2,
+        __int64 a3)
 {
   __int64 v4; // rcx
   __int64 v5; // r9
@@ -28,36 +31,36 @@ __int64 __fastcall COverlayContext::OverlayPlaneInfo::GetLocalClipRect(__int64 a
   unsigned __int64 v15[2]; // [rsp+20h] [rbp-48h] BYREF
   struct D2D_POINT_2F v16; // [rsp+30h] [rbp-38h] BYREF
 
-  *(_QWORD *)a2 = 0LL;
-  *(_QWORD *)(a2 + 8) = 0LL;
+  a2->Ptr = 0LL;
+  *(_QWORD *)&a2->Size = 0LL;
   if ( CMILMatrix::IsTranslateIgnoreZ<1>(a3, a2, a3, a3) )
   {
-    *(float *)a2 = *v6 + *(float *)(v5 + 48);
-    *(float *)(a2 + 4) = v6[1] + *(float *)(v5 + 52);
-    *(float *)(a2 + 8) = v6[2] + *(float *)(v5 + 48);
-    *(float *)(a2 + 12) = v6[3] + *(float *)(v5 + 52);
+    *(float *)&a2->Ptr = *v6 + *(float *)(v5 + 48);
+    *((float *)&a2->Ptr + 1) = v6[1] + *(float *)(v5 + 52);
+    *(float *)&a2->Size = v6[2] + *(float *)(v5 + 48);
+    *(float *)&a2->Reserved = v6[3] + *(float *)(v5 + 52);
   }
   else if ( CMILMatrix::IsTranslateAndScaleIgnoreZ<1>(v4) )
   {
     v10 = (float)(v9->left * *v7) + v7[12];
-    *(float *)a2 = v10;
+    *(float *)&a2->Ptr = v10;
     v11 = (float)(v9->top * v7[5]) + v7[13];
-    *(float *)(a2 + 4) = v11;
+    *((float *)&a2->Ptr + 1) = v11;
     v12 = (float)(v9->right * *v7) + v7[12];
-    *(float *)(a2 + 8) = v12;
+    *(float *)&a2->Size = v12;
     v13 = (float)(v9->bottom * v7[5]) + v7[13];
-    *(float *)(a2 + 12) = v13;
+    *(float *)&a2->Reserved = v13;
     if ( *v7 <= 0.0 || *(float *)(v8 + 20) <= 0.0 )
     {
       if ( v10 > v12 )
       {
-        *(float *)a2 = v12;
-        *(float *)(a2 + 8) = v10;
+        *(float *)&a2->Ptr = v12;
+        *(float *)&a2->Size = v10;
       }
       if ( v11 > v13 )
       {
-        *(float *)(a2 + 4) = v13;
-        *(float *)(a2 + 12) = v11;
+        *((float *)&a2->Ptr + 1) = v13;
+        *(float *)&a2->Reserved = v11;
       }
     }
   }
@@ -70,5 +73,5 @@ __int64 __fastcall COverlayContext::OverlayPlaneInfo::GetLocalClipRect(__int64 a
       (float *)a2,
       v15);
   }
-  return a2;
+  return (__int64)a2;
 }

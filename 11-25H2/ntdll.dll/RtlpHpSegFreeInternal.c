@@ -55,7 +55,7 @@ __int64 __fastcall RtlpHpSegFreeInternal(__int64 a1, unsigned __int64 a2, __int6
   if ( (_WORD *)a2 == v10 )
   {
 LABEL_24:
-    RtlpHpSegPageRangeShrink(a1, a3, 0LL);
+    RtlpHpSegPageRangeShrink(a1, a3, 0);
     LODWORD(v14) = 1;
     goto LABEL_17;
   }

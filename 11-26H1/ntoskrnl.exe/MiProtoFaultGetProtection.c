@@ -53,7 +53,7 @@ void __fastcall MiProtoFaultGetProtection(__int64 a1)
   __int64 v35; // rax
   _DWORD *SubsectionFromPte; // rax
   __int64 v37[9]; // [rsp+30h] [rbp-48h] BYREF
-  unsigned int v38; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v38; // [rsp+80h] [rbp+8h] BYREF
   __int64 v39; // [rsp+88h] [rbp+10h]
 
   v1 = *(unsigned __int64 **)a1;
@@ -233,7 +233,7 @@ LABEL_8:
       {
         v29 = (*(_QWORD *)(v4 + 40) >> 43) & 0x3FFLL;
         v30 = 0LL;
-        v38 = 0;
+        v38.Value = 0;
         v31 = *((_QWORD *)qword_140E2EF88 + v29);
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 24), 0x3FuLL) )
         {

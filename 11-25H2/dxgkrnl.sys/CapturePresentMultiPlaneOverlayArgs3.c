@@ -25,120 +25,96 @@ __int64 __fastcall CapturePresentMultiPlaneOverlayArgs3(
         unsigned __int8 **a9,
         struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION **a10)
 {
-  __int64 v11; // rcx
+  int v11; // ecx
   unsigned int v12; // ebx
   __int64 v13; // rdi
   SIZE_T v14; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  PVOID v17; // rsi
-  __int64 v18; // rax
-  void **v19; // rcx
-  SIZE_T v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  struct _D3DKMT_MULTIPLANE_OVERLAY3 *v24; // r13
-  __int64 v25; // rax
-  SIZE_T v26; // rax
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  struct _D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3 *v29; // r14
-  __int64 v30; // rax
+  PVOID v15; // rsi
+  __int64 v16; // rax
+  void **v17; // rcx
+  SIZE_T v19; // rax
+  struct _D3DKMT_MULTIPLANE_OVERLAY3 *v20; // r13
+  __int64 v21; // rax
+  SIZE_T v22; // rax
+  struct _D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3 *v23; // r14
+  __int64 v24; // rax
+  SIZE_T v25; // rax
+  void **v26; // r12
+  __int64 v27; // rax
+  SIZE_T v28; // rax
+  __int64 v29; // rax
+  void **v30; // rbx
   SIZE_T v31; // rax
-  __int64 v32; // rdx
-  __int64 v33; // rcx
-  void **v34; // r12
+  char *v32; // r15
+  __int64 v33; // rax
+  void **v34; // rbx
   __int64 v35; // rax
-  SIZE_T v36; // rax
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // rax
-  void **v40; // rbx
-  SIZE_T v41; // rax
-  __int64 v42; // rdx
-  __int64 v43; // rcx
-  char *v44; // r15
-  __int64 v45; // rax
-  void **v46; // rbx
-  __int64 v47; // rdx
-  __int64 v48; // rcx
-  __int64 v49; // rax
-  void **v50; // rbx
-  __int64 v51; // rdx
-  __int64 v52; // rcx
-  __int64 v53; // rax
-  void **v54; // rbx
-  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION *v55; // rdi
-  size_t v56; // r8
-  const void *v57; // rdx
-  size_t v58; // r8
-  const void *v59; // rdx
-  const void *v60; // rdx
-  size_t v61; // r8
-  char *v62; // rcx
-  _OWORD *v63; // rcx
-  unsigned int v64; // edi
-  _OWORD *v65; // rcx
-  unsigned __int64 v66; // rcx
-  __int64 v67; // r15
-  __int64 v68; // rax
-  SIZE_T v69; // rax
+  void **v36; // rbx
+  __int64 v37; // rax
+  void **v38; // rbx
+  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION *v39; // rdi
+  size_t v40; // r8
+  const void *v41; // rdx
+  size_t v42; // r8
+  const void *v43; // rdx
+  const void *v44; // rdx
+  size_t v45; // r8
+  char *v46; // rcx
+  _OWORD *v47; // rcx
+  unsigned int v48; // edi
+  _OWORD *v49; // rcx
+  unsigned __int64 v50; // rcx
+  __int64 v51; // r15
+  __int64 v52; // rax
+  SIZE_T v53; // rax
   unsigned __int64 DirtyRectCount; // kr00_8
-  PVOID v71; // rax
-  __int64 v72; // rdx
-  __int64 v73; // rcx
-  __int64 v74; // rax
-  size_t v75; // r8
+  PVOID v55; // rax
+  __int64 v56; // rax
+  size_t v57; // r8
   RECT *pDirtyRects; // rdx
-  void *v77; // r9
-  __int64 v78; // rax
-  __int64 v79; // rax
-  __int64 v80; // rdx
-  __int64 v81; // rcx
-  __int64 v82; // rax
-  const void *v83; // rdx
-  char *v84; // r9
-  ULONG64 v85; // rcx
-  char *v86; // rdx
-  __int64 v87; // rax
-  __int64 v88; // rdx
-  __int64 v89; // rcx
+  void *v59; // r9
+  __int64 v60; // rax
+  __int64 v61; // rax
+  __int64 v62; // rax
+  const void *v63; // rdx
+  char *v64; // r9
+  ULONG64 v65; // rcx
+  char *v66; // rdx
+  __int64 v67; // rax
   __int64 CurrentProcess; // rax
-  __int64 v91; // rdx
-  __int64 v92; // rcx
-  __int64 v93; // [rsp+28h] [rbp-140h]
-  __int64 v94; // [rsp+30h] [rbp-138h]
-  PVOID v95; // [rsp+50h] [rbp-118h]
-  PVOID v96; // [rsp+58h] [rbp-110h]
-  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION *v97; // [rsp+60h] [rbp-108h]
+  __int64 v69; // [rsp+28h] [rbp-140h]
+  __int64 v70; // [rsp+30h] [rbp-138h]
+  PVOID v71; // [rsp+50h] [rbp-118h]
+  PVOID v72; // [rsp+58h] [rbp-110h]
+  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION *v73; // [rsp+60h] [rbp-108h]
   __int128 Destination; // [rsp+70h] [rbp-F8h] BYREF
-  __int128 v99; // [rsp+80h] [rbp-E8h]
+  __int128 v75; // [rsp+80h] [rbp-E8h]
   void *Src[2]; // [rsp+90h] [rbp-D8h]
   size_t Size[2]; // [rsp+A0h] [rbp-C8h]
-  void *v102[2]; // [rsp+B0h] [rbp-B8h]
-  int v103; // [rsp+C0h] [rbp-A8h]
-  char *v104; // [rsp+C8h] [rbp-A0h]
-  PVOID v105; // [rsp+D0h] [rbp-98h] BYREF
-  struct _D3DKMT_MULTIPLANE_OVERLAY3 *v106; // [rsp+D8h] [rbp-90h]
-  __int128 v107; // [rsp+E0h] [rbp-88h]
-  __int128 v108; // [rsp+F0h] [rbp-78h]
-  __int128 v109; // [rsp+100h] [rbp-68h]
-  int v110; // [rsp+110h] [rbp-58h]
-  PVOID v111; // [rsp+120h] [rbp-48h]
+  void *v78[2]; // [rsp+B0h] [rbp-B8h]
+  int v79; // [rsp+C0h] [rbp-A8h]
+  char *v80; // [rsp+C8h] [rbp-A0h]
+  PVOID v81; // [rsp+D0h] [rbp-98h] BYREF
+  struct _D3DKMT_MULTIPLANE_OVERLAY3 *v82; // [rsp+D8h] [rbp-90h]
+  __int128 v83; // [rsp+E0h] [rbp-88h]
+  __int128 v84; // [rsp+F0h] [rbp-78h]
+  __int128 v85; // [rsp+100h] [rbp-68h]
+  int v86; // [rsp+110h] [rbp-58h]
+  PVOID v87; // [rsp+120h] [rbp-48h]
 
   Destination = 0LL;
-  v99 = 0LL;
+  v75 = 0LL;
   *(_OWORD *)Src = 0LL;
   *(_OWORD *)Size = 0LL;
-  *(_OWORD *)v102 = 0LL;
-  v11 = (unsigned int)dword_14016B1DC;
+  *(_OWORD *)v78 = 0LL;
+  v11 = dword_14016B1DC;
   v12 = 0;
   if ( dword_14016B1DC < 0 )
   {
     _InterlockedCompareExchange(&dword_14016B1DC, Feature_3355956539__private_IsEnabledDeviceUsageNoInline() != 0, -1);
-    v11 = (unsigned int)dword_14016B1DC;
+    v11 = dword_14016B1DC;
   }
-  if ( (int)v11 <= 0 )
+  if ( v11 <= 0 )
   {
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
@@ -149,65 +125,65 @@ __int64 __fastcall CapturePresentMultiPlaneOverlayArgs3(
   else
   {
     Destination = *(_OWORD *)&a1->hAdapter;
-    v99 = *(_OWORD *)&a1->VidPnSourceId;
+    v75 = *(_OWORD *)&a1->VidPnSourceId;
     *(_OWORD *)Src = *(_OWORD *)&a1->ppPresentPlanes;
     *(_OWORD *)Size = *(_OWORD *)&a1->Duration;
-    *(_OWORD *)v102 = *(_OWORD *)&a1->pHDRMetaData;
+    *(_OWORD *)v78 = *(_OWORD *)&a1->pHDRMetaData;
   }
-  v13 = HIDWORD(v99);
-  if ( (unsigned int)(HIDWORD(v99) - 1) > 9 )
+  v13 = HIDWORD(v75);
+  if ( (unsigned int)(HIDWORD(v75) - 1) > 9 )
   {
-    CurrentProcess = PsGetCurrentProcess(v11, a2);
-    WdLogSingleEntry3(2LL, HIDWORD(v99), -1073741811LL, CurrentProcess);
+    CurrentProcess = PsGetCurrentProcess();
+    WdLogSingleEntry3(2LL, HIDWORD(v75), -1073741811LL, CurrentProcess);
     WdLogGlobalForLineNumber = 2524;
-    v94 = PsGetCurrentProcess(v92, v91);
+    v70 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Presenting multi plane overlay plane count (0x%I64x) is invalid, returing 0x%I64x at 0x%I64x",
-      HIDWORD(v99),
+      HIDWORD(v75),
       -1073741811LL,
-      v94,
+      v70,
       0LL,
       0LL);
     return 3221225485LL;
   }
   if ( (unsigned int)(DWORD1(Destination) - 1) > 0x3F )
   {
-    v87 = PsGetCurrentProcess(v11, a2);
-    WdLogSingleEntry2(2LL, -1073741811LL, v87);
+    v67 = PsGetCurrentProcess();
+    WdLogSingleEntry2(2LL, -1073741811LL, v67);
     WdLogGlobalForLineNumber = 2533;
-    v93 = PsGetCurrentProcess(v89, v88);
+    v69 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Invalid ContextCount, returing 0x%I64x at 0x%I64x",
       -1073741811LL,
-      v93,
+      v69,
       0LL,
       0LL,
       0LL);
     return 3221225485LL;
   }
-  v106 = 0LL;
-  v107 = 0LL;
-  v108 = 0LL;
-  v109 = 0LL;
-  v110 = HIDWORD(v99);
-  v14 = 8LL * HIDWORD(v99);
-  if ( !is_mul_ok(HIDWORD(v99), 8uLL) )
+  v82 = 0LL;
+  v83 = 0LL;
+  v84 = 0LL;
+  v85 = 0LL;
+  v86 = HIDWORD(v75);
+  v14 = 8LL * HIDWORD(v75);
+  if ( !is_mul_ok(HIDWORD(v75), 8uLL) )
   {
     v14 = -1LL;
   }
-  v17 = operator new[](v14, 0x4B677844u, POOL_FLAG_PAGED);
-  v111 = v17;
-  v105 = v17;
-  if ( !v17 )
+  v15 = operator new[](v14, 0x4B677844u, POOL_FLAG_PAGED);
+  v87 = v15;
+  v81 = v15;
+  if ( !v15 )
   {
-    v18 = PsGetCurrentProcess(v16, v15);
-    WdLogSingleEntry2(3LL, -1073741801LL, v18);
+    v16 = PsGetCurrentProcess();
+    WdLogSingleEntry2(3LL, -1073741801LL, v16);
     WdLogGlobalForLineNumber = 2590;
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
 LABEL_14:
@@ -216,365 +192,365 @@ LABEL_15:
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
-    v19 = 0LL;
+    v17 = 0LL;
 LABEL_16:
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v19);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v17);
 LABEL_17:
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
     return 3221225495LL;
   }
-  v21 = 80LL * HIDWORD(v99);
-  if ( !is_mul_ok(HIDWORD(v99), 0x50uLL) )
+  v19 = 80LL * HIDWORD(v75);
+  if ( !is_mul_ok(HIDWORD(v75), 0x50uLL) )
   {
-    v21 = -1LL;
+    v19 = -1LL;
   }
-  v24 = (struct _D3DKMT_MULTIPLANE_OVERLAY3 *)operator new[](v21, 0x4B677844u, POOL_FLAG_PAGED);
-  v106 = v24;
-  if ( !v24 )
+  v20 = (struct _D3DKMT_MULTIPLANE_OVERLAY3 *)operator new[](v19, 0x4B677844u, POOL_FLAG_PAGED);
+  v82 = v20;
+  if ( !v20 )
   {
-    v25 = PsGetCurrentProcess(v23, v22);
-    WdLogSingleEntry2(3LL, -1073741801LL, v25);
+    v21 = PsGetCurrentProcess();
+    WdLogSingleEntry2(3LL, -1073741801LL, v21);
     WdLogGlobalForLineNumber = 2600;
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v17);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v15);
     goto LABEL_14;
   }
-  v26 = 88LL * HIDWORD(v99);
-  if ( !is_mul_ok(HIDWORD(v99), 0x58uLL) )
+  v22 = 88LL * HIDWORD(v75);
+  if ( !is_mul_ok(HIDWORD(v75), 0x58uLL) )
   {
-    v26 = -1LL;
+    v22 = -1LL;
   }
-  v29 = (struct _D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3 *)operator new[](v26, 0x4B677844u, POOL_FLAG_PAGED);
-  *(_QWORD *)&v107 = v29;
-  if ( !v29 )
+  v23 = (struct _D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3 *)operator new[](v22, 0x4B677844u, POOL_FLAG_PAGED);
+  *(_QWORD *)&v83 = v23;
+  if ( !v23 )
   {
-    v30 = PsGetCurrentProcess(v28, v27);
-    WdLogSingleEntry2(3LL, -1073741801LL, v30);
+    v24 = PsGetCurrentProcess();
+    WdLogSingleEntry2(3LL, -1073741801LL, v24);
     WdLogGlobalForLineNumber = 2610;
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v17);
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v24);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v15);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v20);
     goto LABEL_15;
   }
-  v31 = 8LL * HIDWORD(v99);
-  if ( !is_mul_ok(HIDWORD(v99), 8uLL) )
+  v25 = 8LL * HIDWORD(v75);
+  if ( !is_mul_ok(HIDWORD(v75), 8uLL) )
   {
-    v31 = -1LL;
+    v25 = -1LL;
   }
-  v34 = (void **)operator new[](v31, 0x4B677844u, POOL_FLAG_PAGED);
-  *(_QWORD *)&v109 = v34;
-  if ( !v34 )
+  v26 = (void **)operator new[](v25, 0x4B677844u, POOL_FLAG_PAGED);
+  *(_QWORD *)&v85 = v26;
+  if ( !v26 )
   {
-    v35 = PsGetCurrentProcess(v33, v32);
-    WdLogSingleEntry2(3LL, -1073741801LL, v35);
+    v27 = PsGetCurrentProcess();
+    WdLogSingleEntry2(3LL, -1073741801LL, v27);
     WdLogGlobalForLineNumber = 2620;
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v17);
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v24);
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v29);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v15);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v20);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v23);
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
-    v19 = 0LL;
+    v17 = 0LL;
     goto LABEL_16;
   }
-  v36 = 4LL * DWORD1(Destination);
+  v28 = 4LL * DWORD1(Destination);
   if ( !is_mul_ok(DWORD1(Destination), 4uLL) )
   {
-    v36 = -1LL;
+    v28 = -1LL;
   }
-  v95 = operator new[](v36, 0x4B677844u, POOL_FLAG_PAGED);
-  *((_QWORD *)&v107 + 1) = v95;
-  if ( !v95 )
+  v71 = operator new[](v28, 0x4B677844u, POOL_FLAG_PAGED);
+  *((_QWORD *)&v83 + 1) = v71;
+  if ( !v71 )
   {
-    v39 = PsGetCurrentProcess(v38, v37);
-    WdLogSingleEntry2(3LL, -1073741801LL, v39);
+    v29 = PsGetCurrentProcess();
+    WdLogSingleEntry2(3LL, -1073741801LL, v29);
     WdLogGlobalForLineNumber = 2630;
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v17);
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v24);
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v29);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v15);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v20);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v23);
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
     if ( (_DWORD)v13 )
     {
-      v40 = v34;
+      v30 = v26;
       do
       {
-        DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*v40++);
+        DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*v30++);
         --v13;
       }
       while ( v13 );
     }
 LABEL_36:
-    v19 = v34;
+    v17 = v26;
     goto LABEL_16;
   }
-  v41 = 4LL * (unsigned int)(HIDWORD(v99) * DWORD1(Destination));
-  if ( !is_mul_ok((unsigned int)(HIDWORD(v99) * DWORD1(Destination)), 4uLL) )
+  v31 = 4LL * (unsigned int)(HIDWORD(v75) * DWORD1(Destination));
+  if ( !is_mul_ok((unsigned int)(HIDWORD(v75) * DWORD1(Destination)), 4uLL) )
   {
-    v41 = -1LL;
+    v31 = -1LL;
   }
-  v44 = (char *)operator new[](v41, 0x4B677844u, POOL_FLAG_PAGED);
-  v104 = v44;
-  *(_QWORD *)&v108 = v44;
-  if ( !v44 )
+  v32 = (char *)operator new[](v31, 0x4B677844u, POOL_FLAG_PAGED);
+  v80 = v32;
+  *(_QWORD *)&v84 = v32;
+  if ( !v32 )
   {
-    v45 = PsGetCurrentProcess(v43, v42);
-    WdLogSingleEntry2(3LL, -1073741801LL, v45);
+    v33 = PsGetCurrentProcess();
+    WdLogSingleEntry2(3LL, -1073741801LL, v33);
     WdLogGlobalForLineNumber = 2640;
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v17);
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v24);
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v29);
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v95);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v15);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v20);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v23);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v71);
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
     if ( (_DWORD)v13 )
     {
-      v46 = v34;
+      v34 = v26;
       do
       {
-        DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*v46++);
+        DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*v34++);
         --v13;
       }
       while ( v13 );
-      v19 = v34;
+      v17 = v26;
       goto LABEL_16;
     }
     goto LABEL_36;
   }
-  if ( v102[0] && LODWORD(Size[1]) )
+  if ( v78[0] && LODWORD(Size[1]) )
   {
-    v96 = operator new[](LODWORD(Size[1]), 0x4B677844u, POOL_FLAG_PAGED);
-    *((_QWORD *)&v108 + 1) = v96;
-    if ( !v96 )
+    v72 = operator new[](LODWORD(Size[1]), 0x4B677844u, POOL_FLAG_PAGED);
+    *((_QWORD *)&v84 + 1) = v72;
+    if ( !v72 )
     {
-      v49 = PsGetCurrentProcess(v48, v47);
-      WdLogSingleEntry2(3LL, -1073741801LL, v49);
+      v35 = PsGetCurrentProcess();
+      WdLogSingleEntry2(3LL, -1073741801LL, v35);
       WdLogGlobalForLineNumber = 2652;
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v17);
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v24);
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v29);
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v95);
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v44);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v15);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v20);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v23);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v71);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v32);
       if ( (_DWORD)v13 )
       {
-        v50 = v34;
+        v36 = v26;
         do
         {
-          DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*v50++);
+          DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*v36++);
           --v13;
         }
         while ( v13 );
       }
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v34);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v26);
       goto LABEL_17;
     }
   }
   else
   {
-    v96 = (PVOID)*((_QWORD *)&v108 + 1);
+    v72 = (PVOID)*((_QWORD *)&v84 + 1);
   }
   if ( Src[1] )
   {
-    v97 = (struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION *)operator new(0x28uLL, 0x4B677844u, POOL_FLAG_PAGED);
-    *((_QWORD *)&v109 + 1) = v97;
-    if ( !v97 )
+    v73 = (struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION *)operator new(0x28uLL, 0x4B677844u, POOL_FLAG_PAGED);
+    *((_QWORD *)&v85 + 1) = v73;
+    if ( !v73 )
     {
-      v53 = PsGetCurrentProcess(v52, v51);
-      WdLogSingleEntry2(3LL, -1073741801LL, v53);
+      v37 = PsGetCurrentProcess();
+      WdLogSingleEntry2(3LL, -1073741801LL, v37);
       WdLogGlobalForLineNumber = 2665;
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v17);
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v24);
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v29);
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v95);
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v44);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v15);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v20);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v23);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v71);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v32);
       if ( (_DWORD)v13 )
       {
-        v54 = v34;
+        v38 = v26;
         do
         {
-          DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*v54++);
+          DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*v38++);
           --v13;
         }
         while ( v13 );
       }
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v34);
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v96);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v26);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v72);
       DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
       return 3221225495LL;
     }
-    v55 = v97;
+    v39 = v73;
   }
   else
   {
-    v55 = (struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION *)*((_QWORD *)&v109 + 1);
-    v97 = (struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION *)*((_QWORD *)&v109 + 1);
+    v39 = (struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION *)*((_QWORD *)&v85 + 1);
+    v73 = (struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION *)*((_QWORD *)&v85 + 1);
   }
-  v56 = 8LL * HIDWORD(v99);
-  v57 = Src[0];
-  if ( (char *)Src[0] + v56 < Src[0] || (char *)Src[0] + v56 > (void *)MmUserProbeAddress )
+  v40 = 8LL * HIDWORD(v75);
+  v41 = Src[0];
+  if ( (char *)Src[0] + v40 < Src[0] || (char *)Src[0] + v40 > (void *)MmUserProbeAddress )
   {
     *(_BYTE *)MmUserProbeAddress = 0;
   }
-  memmove(v17, v57, v56);
-  v58 = 4LL * DWORD1(Destination);
-  v59 = (const void *)*((_QWORD *)&Destination + 1);
-  if ( v58 + *((_QWORD *)&Destination + 1) < *((_QWORD *)&Destination + 1)
-    || v58 + *((_QWORD *)&Destination + 1) > MmUserProbeAddress )
+  memmove(v15, v41, v40);
+  v42 = 4LL * DWORD1(Destination);
+  v43 = (const void *)*((_QWORD *)&Destination + 1);
+  if ( v42 + *((_QWORD *)&Destination + 1) < *((_QWORD *)&Destination + 1)
+    || v42 + *((_QWORD *)&Destination + 1) > MmUserProbeAddress )
   {
     *(_BYTE *)MmUserProbeAddress = 0;
   }
-  memmove(v95, v59, v58);
-  v60 = v102[0];
-  if ( v102[0] && LODWORD(Size[1]) )
+  memmove(v71, v43, v42);
+  v44 = v78[0];
+  if ( v78[0] && LODWORD(Size[1]) )
   {
-    v61 = LODWORD(Size[1]);
-    v62 = (char *)v102[0] + LODWORD(Size[1]);
-    if ( v62 < v102[0] || (unsigned __int64)v62 > MmUserProbeAddress )
+    v45 = LODWORD(Size[1]);
+    v46 = (char *)v78[0] + LODWORD(Size[1]);
+    if ( v46 < v78[0] || (unsigned __int64)v46 > MmUserProbeAddress )
     {
       *(_BYTE *)MmUserProbeAddress = 0;
     }
-    memmove(v96, v60, v61);
+    memmove(v72, v44, v45);
   }
-  v63 = Src[1];
+  v47 = Src[1];
   if ( Src[1] )
   {
     if ( (char *)Src[1] + 40 < Src[1] || (char *)Src[1] + 40 > (void *)MmUserProbeAddress )
     {
       *(_BYTE *)MmUserProbeAddress = 0;
     }
-    *(_OWORD *)&v55->Flags.0 = *v63;
-    *(_OWORD *)&v55->SrcRect.bottom = v63[1];
-    *(_QWORD *)&v55->DstRect.bottom = *((_QWORD *)v63 + 4);
+    *(_OWORD *)&v39->Flags.0 = *v47;
+    *(_OWORD *)&v39->SrcRect.bottom = v47[1];
+    *(_QWORD *)&v39->DstRect.bottom = *((_QWORD *)v47 + 4);
   }
-  v64 = 0;
-  v103 = 0;
-  while ( v64 < HIDWORD(v99) )
+  v48 = 0;
+  v79 = 0;
+  while ( v48 < HIDWORD(v75) )
   {
-    v65 = (_OWORD *)*((_QWORD *)v17 + v64);
-    if ( v65 + 5 < v65 || (unsigned __int64)(v65 + 5) > MmUserProbeAddress )
+    v49 = (_OWORD *)*((_QWORD *)v15 + v48);
+    if ( v49 + 5 < v49 || (unsigned __int64)(v49 + 5) > MmUserProbeAddress )
     {
       *(_BYTE *)MmUserProbeAddress = 0;
     }
-    *((_OWORD *)&v24->LayerIndex + 5 * v64) = *v65;
-    *((_OWORD *)&v24->AllocationCount + 5 * v64) = v65[1];
-    *((_OWORD *)&v24->DriverPrivateDataSize + 5 * v64) = v65[2];
-    *((_OWORD *)&v24->pPlaneAttributes + 5 * v64) = v65[3];
-    *((_OWORD *)&v24[1].FlipInterval + 5 * v64) = v65[4];
-    v66 = *((_QWORD *)&v24->pPlaneAttributes + 10 * v64);
-    v67 = v64;
-    if ( v66 + 88 < v66 || v66 + 88 > MmUserProbeAddress )
+    *((_OWORD *)&v20->LayerIndex + 5 * v48) = *v49;
+    *((_OWORD *)&v20->AllocationCount + 5 * v48) = v49[1];
+    *((_OWORD *)&v20->DriverPrivateDataSize + 5 * v48) = v49[2];
+    *((_OWORD *)&v20->pPlaneAttributes + 5 * v48) = v49[3];
+    *((_OWORD *)&v20[1].FlipInterval + 5 * v48) = v49[4];
+    v50 = *((_QWORD *)&v20->pPlaneAttributes + 10 * v48);
+    v51 = v48;
+    if ( v50 + 88 < v50 || v50 + 88 > MmUserProbeAddress )
     {
       *(_BYTE *)MmUserProbeAddress = 0;
     }
-    *(_OWORD *)&v29[v67].Flags = *(_OWORD *)v66;
-    *(_OWORD *)&v29[v67].SrcRect.bottom = *(_OWORD *)(v66 + 16);
-    *(_OWORD *)&v29[v67].DstRect.bottom = *(_OWORD *)(v66 + 32);
-    *(_OWORD *)&v29[v67].ClipRect.bottom = *(_OWORD *)(v66 + 48);
-    *(_OWORD *)&v29[v67].pDirtyRects = *(_OWORD *)(v66 + 64);
-    *(_QWORD *)&v29[v67].SDRWhiteLevel = *(_QWORD *)(v66 + 80);
-    v68 = v64;
-    if ( v29[v67].DirtyRectCount > 0xFFF )
+    *(_OWORD *)&v23[v51].Flags = *(_OWORD *)v50;
+    *(_OWORD *)&v23[v51].SrcRect.bottom = *(_OWORD *)(v50 + 16);
+    *(_OWORD *)&v23[v51].DstRect.bottom = *(_OWORD *)(v50 + 32);
+    *(_OWORD *)&v23[v51].ClipRect.bottom = *(_OWORD *)(v50 + 48);
+    *(_OWORD *)&v23[v51].pDirtyRects = *(_OWORD *)(v50 + 64);
+    *(_QWORD *)&v23[v51].SDRWhiteLevel = *(_QWORD *)(v50 + 80);
+    v52 = v48;
+    if ( v23[v51].DirtyRectCount > 0xFFF )
     {
-      WdLogSingleEntry3(2LL, v29[v68].DirtyRectCount, v64, -1073741811LL);
+      WdLogSingleEntry3(2LL, v23[v52].DirtyRectCount, v48, -1073741811LL);
       WdLogGlobalForLineNumber = 2712;
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"Invalid DirtyRectCount:%u on plane %u, returing 0x%I64x",
-        v29[v67].DirtyRectCount,
-        v64,
+        v23[v51].DirtyRectCount,
+        v48,
         -1073741811LL,
         0LL,
         0LL);
-      CapturePresentMultiPlaneOverlayArgs3_::_2_::_AUTO::__AUTO((__int64)&v105);
+      CapturePresentMultiPlaneOverlayArgs3_::_2_::_AUTO::__AUTO((__int64)&v81);
       return 3221225485LL;
     }
-    DirtyRectCount = v29[v68].DirtyRectCount;
-    v69 = 16 * DirtyRectCount;
+    DirtyRectCount = v23[v52].DirtyRectCount;
+    v53 = 16 * DirtyRectCount;
     if ( !is_mul_ok(DirtyRectCount, 0x10uLL) )
     {
-      v69 = -1LL;
+      v53 = -1LL;
     }
-    v71 = operator new[](v69, 0x4B677844u, POOL_FLAG_PAGED);
-    v34[v64] = v71;
-    if ( !v71 )
+    v55 = operator new[](v53, 0x4B677844u, POOL_FLAG_PAGED);
+    v26[v48] = v55;
+    if ( !v55 )
     {
-      v74 = PsGetCurrentProcess(v73, v72);
-      WdLogSingleEntry2(3LL, -1073741801LL, v74);
+      v56 = PsGetCurrentProcess();
+      WdLogSingleEntry2(3LL, -1073741801LL, v56);
       WdLogGlobalForLineNumber = 2722;
-      CapturePresentMultiPlaneOverlayArgs3_::_2_::_AUTO::__AUTO((__int64)&v105);
+      CapturePresentMultiPlaneOverlayArgs3_::_2_::_AUTO::__AUTO((__int64)&v81);
       return 3221225495LL;
     }
-    v75 = v29[v67].DirtyRectCount;
-    pDirtyRects = v29[v67].pDirtyRects;
-    v77 = v34[v64];
-    if ( &pDirtyRects[v75] < pDirtyRects || (unsigned __int64)&pDirtyRects[v75] > MmUserProbeAddress )
+    v57 = v23[v51].DirtyRectCount;
+    pDirtyRects = v23[v51].pDirtyRects;
+    v59 = v26[v48];
+    if ( &pDirtyRects[v57] < pDirtyRects || (unsigned __int64)&pDirtyRects[v57] > MmUserProbeAddress )
     {
       *(_BYTE *)MmUserProbeAddress = 0;
     }
-    memmove(v77, pDirtyRects, v75 * 16);
-    v29[v64].pDirtyRects = (RECT *)v34[v64];
-    v78 = *(&v24->AllocationCount + 20 * v64);
-    if ( (unsigned int)v78 > DWORD1(Destination) )
+    memmove(v59, pDirtyRects, v57 * 16);
+    v23[v48].pDirtyRects = (RECT *)v26[v48];
+    v60 = *(&v20->AllocationCount + 20 * v48);
+    if ( (unsigned int)v60 > DWORD1(Destination) )
     {
-      v79 = PsGetCurrentProcess(DWORD1(Destination), 10LL * v64);
-      WdLogSingleEntry2(2LL, -1073741811LL, v79);
+      v61 = PsGetCurrentProcess();
+      WdLogSingleEntry2(2LL, -1073741811LL, v61);
       WdLogGlobalForLineNumber = 2732;
-      v82 = PsGetCurrentProcess(v81, v80);
+      v62 = PsGetCurrentProcess();
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"Invalid AllocationCount, returing 0x%I64x at 0x%I64x",
         -1073741811LL,
-        v82,
+        v62,
         0LL,
         0LL,
         0LL);
-      CapturePresentMultiPlaneOverlayArgs3_::_2_::_AUTO::__AUTO((__int64)&v105);
+      CapturePresentMultiPlaneOverlayArgs3_::_2_::_AUTO::__AUTO((__int64)&v81);
       return 3221225485LL;
     }
-    v44 = v104;
-    if ( (_DWORD)v78 )
+    v32 = v80;
+    if ( (_DWORD)v60 )
     {
-      v83 = (const void *)*((_QWORD *)&v24->pAllocationList + 10 * v64);
-      v84 = &v104[4 * DWORD1(Destination) * v64];
-      v85 = (ULONG64)v83 + 4 * v78;
-      if ( v85 < (unsigned __int64)v83 || v85 > MmUserProbeAddress )
+      v63 = (const void *)*((_QWORD *)&v20->pAllocationList + 10 * v48);
+      v64 = &v80[4 * DWORD1(Destination) * v48];
+      v65 = (ULONG64)v63 + 4 * v60;
+      if ( v65 < (unsigned __int64)v63 || v65 > MmUserProbeAddress )
       {
         *(_BYTE *)MmUserProbeAddress = 0;
       }
-      memmove(v84, v83, 4 * v78);
+      memmove(v64, v63, 4 * v60);
     }
-    v103 = ++v64;
-    v17 = v111;
+    v79 = ++v48;
+    v15 = v87;
   }
-  Src[0] = v17;
-  *((_QWORD *)&Destination + 1) = v95;
-  v102[0] = v96;
-  Src[1] = v97;
-  if ( HIDWORD(v99) )
+  Src[0] = v15;
+  *((_QWORD *)&Destination + 1) = v71;
+  v78[0] = v72;
+  Src[1] = v73;
+  if ( HIDWORD(v75) )
   {
     do
     {
-      v86 = (char *)v24 + 80 * v12;
-      *((_QWORD *)v17 + v12) = v86;
-      *((_QWORD *)v86 + 6) = &v29[v12];
-      *((_QWORD *)v86 + 3) = &v44[4 * DWORD1(Destination) * v12++];
+      v66 = (char *)v20 + 80 * v12;
+      *((_QWORD *)v15 + v12) = v66;
+      *((_QWORD *)v66 + 6) = &v23[v12];
+      *((_QWORD *)v66 + 3) = &v32[4 * DWORD1(Destination) * v12++];
     }
-    while ( v12 < HIDWORD(v99) );
+    while ( v12 < HIDWORD(v75) );
   }
   *(_OWORD *)&a2->hAdapter = Destination;
-  *(_OWORD *)&a2->VidPnSourceId = v99;
+  *(_OWORD *)&a2->VidPnSourceId = v75;
   *(_OWORD *)&a2->ppPresentPlanes = *(_OWORD *)Src;
   *(_OWORD *)&a2->Duration = *(_OWORD *)Size;
-  *(_OWORD *)&a2->pHDRMetaData = *(_OWORD *)v102;
-  *a3 = (struct _D3DKMT_MULTIPLANE_OVERLAY3 **)v17;
-  *a4 = v24;
-  *a5 = v29;
-  *a6 = (struct tagRECT **)v34;
-  *a7 = (unsigned int *)v95;
-  *a8 = (unsigned int *)v44;
-  *a9 = (unsigned __int8 *)v96;
-  *a10 = v97;
+  *(_OWORD *)&a2->pHDRMetaData = *(_OWORD *)v78;
+  *a3 = (struct _D3DKMT_MULTIPLANE_OVERLAY3 **)v15;
+  *a4 = v20;
+  *a5 = v23;
+  *a6 = (struct tagRECT **)v26;
+  *a7 = (unsigned int *)v71;
+  *a8 = (unsigned int *)v32;
+  *a9 = (unsigned __int8 *)v72;
+  *a10 = v73;
   DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
   DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
   DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);

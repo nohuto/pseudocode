@@ -69,7 +69,7 @@ __int64 __fastcall CProperTreeHost::_ConnectToView(CProperTreeHost *this, BOOL f
                 *((IUnknown **)this + 58),
                 (DWORD *)this + 110,
                 0LL);
-    SafeRelease<IViewSettings>((__int64 *)this + 58);
+    SafeRelease<IViewSettings>((IUnknown *)this + 58);
   }
   ppvOut = 0LL;
   if ( *((_QWORD *)this + 52) )

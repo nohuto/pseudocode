@@ -27,7 +27,7 @@ char __fastcall KiDetermineRetpolineEnablement(__int64 a1)
       if ( !(_BYTE)v2 )
       {
         LOBYTE(v2) = (unsigned __int8)KiDetectHardwareSpecControlFeatures(
-                                        (__int64)KeGetCurrentPrcb(),
+                                        KeGetCurrentPrcb(),
                                         0LL,
                                         (__int64)&v4,
                                         0LL,

@@ -30,7 +30,7 @@ __int64 __fastcall KeyboardHosting::TextUIController::OnCommand(
         const struct _GUID *a3)
 {
   int FrameWrapper; // ebx
-  GUID v7; // xmm6
+  struct _GUID v7; // xmm6
   __int64 *v8; // rax
   int v9; // eax
   __int64 *v10; // rax
@@ -39,8 +39,8 @@ __int64 __fastcall KeyboardHosting::TextUIController::OnCommand(
   __int64 v14; // [rsp+38h] [rbp-D0h] BYREF
   __int64 *v15; // [rsp+40h] [rbp-C8h] BYREF
   __int64 v16; // [rsp+48h] [rbp-C0h] BYREF
-  GUID Buf1_8; // [rsp+58h] [rbp-B0h] BYREF
-  GUID v18; // [rsp+68h] [rbp-A0h] BYREF
+  struct _GUID Buf1_8; // [rsp+58h] [rbp-B0h] BYREF
+  struct _GUID v18; // [rsp+68h] [rbp-A0h] BYREF
   volatile signed __int32 *v19[42]; // [rsp+78h] [rbp-90h] BYREF
   __int64 v20[48]; // [rsp+1C8h] [rbp+C0h] BYREF
   OLECHAR sz[40]; // [rsp+348h] [rbp+240h] BYREF

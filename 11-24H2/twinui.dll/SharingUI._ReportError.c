@@ -86,7 +86,7 @@ void __fastcall SharingUI::_ReportError(__int64 a1, char a2, UINT a3, WCHAR *a4)
     }
     else
     {
-      if ( (unsigned int)(LoadStringW(&_ImageBase, a3, Buffer, 255) - 1) > 0xFE )
+      if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, a3, Buffer, 255) - 1) > 0xFE )
       {
         goto LABEL_19;
       }

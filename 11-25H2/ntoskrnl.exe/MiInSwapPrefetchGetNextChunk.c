@@ -21,10 +21,7 @@ __int64 __fastcall MiInSwapPrefetchGetNextChunk(unsigned __int64 *BugCheckParame
   unsigned __int64 v10; // rax
   unsigned __int64 v11; // r8
   __int64 v12; // r9
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  $782CF2A81CAEA01CE164638178FA3227 *v17; // rcx
+  bool v13; // zf
 
   CurrentThread = KeGetCurrentThread();
   v5 = 0LL;
@@ -74,13 +71,10 @@ LABEL_11:
     ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
   }
   KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
-  if ( CurrentThread->SpecialApcDisable++ == -1 )
+  v13 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v13 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    v17 = &CurrentThread->152;
-    if ( ($782CF2A81CAEA01CE164638178FA3227 *)v17->ApcState.ApcListHead[0].Flink != v17 )
-    {
-      KiCheckForKernelApcDelivery(v17, v13, v14, v15);
-    }
+    KiCheckForKernelApcDelivery();
   }
   return v5;
 }

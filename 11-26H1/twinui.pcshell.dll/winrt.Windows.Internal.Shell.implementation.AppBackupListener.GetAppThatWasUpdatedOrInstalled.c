@@ -89,7 +89,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupLis
   const WCHAR *v50; // [rsp+90h] [rbp-70h] BYREF
   _FILETIME ftLastWriteTime; // [rsp+98h] [rbp-68h] BYREF
   __int64 v52; // [rsp+A0h] [rbp-60h]
-  WCHAR *v53; // [rsp+A8h] [rbp-58h] BYREF
+  const WCHAR *v53; // [rsp+A8h] [rbp-58h] BYREF
   volatile signed __int32 *v54; // [rsp+B0h] [rbp-50h] BYREF
   __int64 v55; // [rsp+B8h] [rbp-48h]
   char v56; // [rsp+C0h] [rbp-40h]
@@ -118,7 +118,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupLis
 
   v7 = a1;
   v52 = a1;
-  v53 = (WCHAR *)a2;
+  v53 = (const WCHAR *)a2;
   v50 = a4;
   hKey = 0LL;
   v8 = L"HKLM";
@@ -193,7 +193,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupLis
     {
       CAppBackupListenerTelemetry::AccessRegKey_Error<unsigned short const (&)[55],unsigned short const * &,long &>(
         L"Unable to get win32 app display version for key map at",
-        (const WCHAR **)&v53,
+        &v53,
         (int *)&v45);
     }
     v68 = 0LL;
@@ -216,7 +216,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupLis
     v25 = (*(_QWORD *)&ftLastWriteTime - 116444736000000000LL) / 10000000;
     v56 = 0;
     v26 = (struct _Mtx_internal_imp_t *)(v7 + 328);
-    v53 = (WCHAR *)(v7 + 328);
+    v53 = (const WCHAR *)(v7 + 328);
     std::_Mutex_base::lock((std::_Mutex_base *)(v7 + 328));
     v27 = (__int64 *)(v7 + 264);
     v28 = (_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,std::unordered_map<winrt::hstring,std::wstring>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::unordered_map<winrt::hstring,std::wstring>>>,0>>::_Try_emplace<std::wstring const &,>(

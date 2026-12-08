@@ -22,11 +22,11 @@ __int64 __fastcall ConfirmationInterruptElement::_SetItemDetails(
   LPVOID v11; // [rsp+30h] [rbp-30h] BYREF
   __int64 v12; // [rsp+38h] [rbp-28h] BYREF
   LPVOID pv; // [rsp+40h] [rbp-20h] BYREF
-  __int64 v14; // [rsp+48h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v14; // [rsp+48h] [rbp-18h] BYREF
 
   v12 = 0LL;
   v11 = 0LL;
-  v14 = 0LL;
+  v14.Ptr = 0LL;
   ParentAndChildIDListFromItem = GetParentAndChildIDListFromItem(
                                    a2,
                                    (__int64)&GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1,
@@ -35,7 +35,7 @@ __int64 __fastcall ConfirmationInterruptElement::_SetItemDetails(
   if ( ParentAndChildIDListFromItem >= 0 )
   {
     if ( (int)CreateInfoTipFromItem2(
-                v14,
+                v14.Ptr,
                 (__int64)v11,
                 (__int64)&PKEY_PropList_FileOperationPrompt,
                 0LL,
@@ -69,9 +69,9 @@ __int64 __fastcall ConfirmationInterruptElement::_SetItemDetails(
       ParentAndChildIDListFromItem = 0;
     }
   }
-  if ( v14 )
+  if ( v14.Ptr )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v14.Ptr + 16LL))(v14.Ptr);
   }
   v9 = v11;
   v11 = 0LL;

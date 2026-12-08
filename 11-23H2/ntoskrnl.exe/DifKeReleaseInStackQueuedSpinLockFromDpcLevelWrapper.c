@@ -64,7 +64,7 @@ LABEL_10:
     }
   }
 LABEL_17:
-  result = (__int64 (__fastcall **)(_OWORD *))KxReleaseQueuedSpinLock(a1);
+  result = (__int64 (__fastcall **)(_OWORD *))KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)a1);
   if ( v3 )
   {
     v8 = v3 + 6;

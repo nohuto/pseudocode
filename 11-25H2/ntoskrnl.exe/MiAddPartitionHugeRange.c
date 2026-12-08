@@ -37,7 +37,7 @@ __int64 __fastcall MiAddPartitionHugeRange(_WORD *a1, __int64 a2, int a3, int a4
   v7 = v4 + *(_QWORD *)(a2 + 40);
   if ( !a4 )
   {
-    MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+    MiLockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
   }
   if ( (unsigned int)MiMemoryRangeAlreadyExists(v4, v7) )
   {
@@ -82,7 +82,7 @@ LABEL_8:
 LABEL_9:
     if ( !a4 )
     {
-      MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+      MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
     }
     return 3221225496LL;
   }
@@ -104,7 +104,7 @@ LABEL_21:
   do
   {
     MiLockHugePfnInternal((__int64)v20);
-    RtlSetBitsEx((__int64)&stru_140E30230, v11 & 0x3FFFFF, 1uLL);
+    RtlSetBitsEx(&stru_140E30230, v11 & 0x3FFFFF, 1uLL);
     *v20 = v21;
     if ( a3 == 3 )
     {
@@ -125,7 +125,7 @@ LABEL_21:
   MiReleaseSpinLockExclusive(&dword_140E30280, v23);
   if ( !a4 )
   {
-    MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
   }
   return 0LL;
 }

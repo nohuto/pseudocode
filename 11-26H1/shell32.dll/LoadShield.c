@@ -13,22 +13,21 @@
 
 __int64 __fastcall LoadShield(HBITMAP *a1)
 {
-  int v2; // ebx
+  LONG cx; // ebx
   int v3; // ebx
   __int64 v4; // r8
   HICON hIcon; // [rsp+40h] [rbp+8h] BYREF
-  LONG SystemMetrics; // [rsp+48h] [rbp+10h] BYREF
-  int v8; // [rsp+4Ch] [rbp+14h]
+  struct tagSIZE v7; // [rsp+48h] [rbp+10h] BYREF
 
   *a1 = 0LL;
   hIcon = 0LL;
-  SystemMetrics = GetSystemMetrics(49);
-  v2 = SystemMetrics;
-  v8 = GetSystemMetrics(50);
-  v3 = LoadIconWithScaleDown(0LL, (PCWSTR)0x4E, v2, v8, &hIcon);
+  v7.cx = GetSystemMetrics(49);
+  cx = v7.cx;
+  v7.cy = GetSystemMetrics(50);
+  v3 = LoadIconWithScaleDown(0LL, (PCWSTR)0x4E, cx, v7.cy, &hIcon);
   if ( v3 >= 0 )
   {
-    v3 = CreateBitmapFromIcon(hIcon, 0, v4, &SystemMetrics, a1);
+    v3 = CreateBitmapFromIcon(hIcon, 0, v4, &v7, a1);
     DestroyIcon(hIcon);
   }
   return (unsigned int)v3;

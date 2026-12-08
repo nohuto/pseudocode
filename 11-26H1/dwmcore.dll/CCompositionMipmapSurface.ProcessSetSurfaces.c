@@ -36,7 +36,7 @@ __int64 __fastcall CCompositionMipmapSurface::ProcessSetSurfaces(
   _DWORD v25[18]; // [rsp+30h] [rbp-48h] BYREF
   int v26; // [rsp+80h] [rbp+8h]
   int v28; // [rsp+90h] [rbp+18h]
-  unsigned int v30; // [rsp+A0h] [rbp+28h]
+  unsigned int v29; // [rsp+A0h] [rbp+28h]
 
   v6 = a2;
   if ( *((unsigned int *)a3 + 2) <= (unsigned __int64)((__int64)(*((_QWORD *)this + 13) - *((_QWORD *)this + 12)) >> 5) )
@@ -77,8 +77,8 @@ LABEL_15:
       v15 = CResourceTable::GetResourceWithoutType(v6, a4[6 * j + 1]);
       v17 = a4[2 * v16 + 2];
       v18 = (unsigned int)a4[2 * v16];
-      v30 = a4[2 * v16 + 3];
-      v25[1] = v30;
+      v29 = a4[2 * v16 + 3];
+      v25[1] = v29;
       v26 = a4[2 * v16 + 4];
       v25[2] = v26;
       v28 = a4[2 * v16 + 5];
@@ -91,7 +91,7 @@ LABEL_15:
         v14 = (__int64)v15;
         if ( *(struct CResource **)(v20 + v19) != v15
           || !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEquivalentTo(
-                (unsigned int *)(v20 + v19 + 8),
+                (RECT *)(v20 + v19 + 8),
                 v25) )
         {
           *(_BYTE *)(v20 + v19 + 24) = 1;
@@ -105,7 +105,7 @@ LABEL_15:
       v22 = *((_QWORD *)this + 12);
       j = (unsigned int)(j + 1);
       *(_DWORD *)(v21 + v22 + 8) = v17;
-      *(_DWORD *)(v21 + v22 + 12) = v30;
+      *(_DWORD *)(v21 + v22 + 12) = v29;
       *(_DWORD *)(v21 + v22 + 16) = v26;
       *(_DWORD *)(v21 + v22 + 20) = v28;
     }

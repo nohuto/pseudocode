@@ -17,15 +17,15 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::RemoveC
   _RTL_GENERIC_TABLE *v3; // rbp
   _QWORD *Element; // rsi
   __int64 v5; // rdi
-  __int64 (__fastcall *v6)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v6)(__int64, RTL_SRWLOCK *); // rbx
   int v7; // eax
   unsigned int v8; // ebx
-  __int64 v9; // rcx
+  PVOID Ptr; // rcx
   int v11; // eax
   __int64 v12; // rcx
-  __int64 v13; // rcx
+  PVOID v13; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v15; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v15; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = (_RTL_GENERIC_TABLE *)((char *)this + 16);
   Element = CGenericTableMap<CVisual *,CProjectedShadowScene::CProjectedShadowSceneInstance::VISUAL_RESOURCE_MAP_ENTRY_CASTER>::FindElement(
@@ -33,9 +33,9 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::RemoveC
               (__int64)a2);
   if ( Element )
   {
-    v15 = 0LL;
+    v15.Ptr = 0LL;
     v5 = *((_QWORD *)this + 12);
-    v6 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v5 + 64LL);
+    v6 = *(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v5 + 64LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v15);
     v7 = v6(v5, &v15);
     v8 = v7;
@@ -46,15 +46,15 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::RemoveC
         244LL,
         (__int64)"clientcore\\windows\\dwm\\udwm\\projectedshadowscene.cpp",
         (const char *)(unsigned int)v7);
-      v9 = v15;
-      if ( v15 )
+      Ptr = v15.Ptr;
+      if ( v15.Ptr )
       {
-        v15 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+        v15.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 16LL))(Ptr);
       }
       return v8;
     }
-    v11 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v15 + 88LL))(v15, Element[1]);
+    v11 = (*(__int64 (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v15.Ptr + 88LL))(v15.Ptr, Element[1]);
     v8 = v11;
     if ( v11 < 0 )
     {
@@ -72,11 +72,11 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::RemoveC
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
     }
     RtlDeleteElementGenericTable(v3, Element);
-    v13 = v15;
-    if ( v15 )
+    v13 = v15.Ptr;
+    if ( v15.Ptr )
     {
-      v15 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+      v15.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v13 + 16LL))(v13);
     }
   }
   return 0LL;

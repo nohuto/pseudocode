@@ -26,12 +26,12 @@ void __fastcall _Append__Q__IVector_PE_AAUISwitchItemContextMenuMetadata_Switche
   __int64 v7; // rax
   __int64 v8; // [rsp+20h] [rbp-18h] BYREF
   __int64 v9; // [rsp+28h] [rbp-10h] BYREF
-  __int64 v10; // [rsp+40h] [rbp+8h]
-  __int64 v11; // [rsp+40h] [rbp+8h]
+  struct IUnknown *v10; // [rsp+40h] [rbp+8h]
+  struct IUnknown *v11; // [rsp+40h] [rbp+8h]
   CWin32ApplicationView *v12; // [rsp+48h] [rbp+10h] BYREF
 
   v12 = a2;
-  v12 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)a2);
+  v12 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((struct IUnknown *)a2);
   try
   {
     Platform::Collections::Details::IncrementCounter((_QWORD *)(a1 + 80));
@@ -60,14 +60,14 @@ void __fastcall _Append__Q__IVector_PE_AAUISwitchItemContextMenuMetadata_Switche
   catch ( std::bad_alloc )
   {
     Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    v10 = Platform::OutOfMemoryException::OutOfMemoryException(Exception);
+    v10 = (struct IUnknown *)Platform::OutOfMemoryException::OutOfMemoryException(Exception);
     v8 = __abi_winrt_ptr_ctor(v10);
     throw (Platform::OutOfMemoryException **)&v8;
   }
   catch ( std::exception )
   {
     v7 = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    v11 = Platform::FailureException::FailureException(v7);
+    v11 = (struct IUnknown *)Platform::FailureException::FailureException(v7);
     v9 = __abi_winrt_ptr_ctor(v11);
     throw (Platform::FailureException **)&v9;
   }

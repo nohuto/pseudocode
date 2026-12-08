@@ -11,7 +11,7 @@
 RTL_SRWLOCK *__fastcall SystemSettings::DataModel::CHighContrastTheme::CHighContrastTheme(RTL_SRWLOCK *this)
 {
   int *v2; // rsi
-  DWORD *v3; // rbx
+  RTL_SRWLOCK *v3; // rbx
   __int64 v4; // rbp
   DWORD SysColor; // eax
 
@@ -35,15 +35,15 @@ RTL_SRWLOCK *__fastcall SystemSettings::DataModel::CHighContrastTheme::CHighCont
   this[47].Ptr = 0LL;
   this[11].Ptr = &this[45];
   v2 = (int *)&unk_1802C0248;
-  v3 = (DWORD *)&this[35];
+  v3 = this + 35;
   v4 = 8LL;
   do
   {
     SysColor = GetSysColor(*v2);
-    v3[1] = SysColor;
-    *v3 = SysColor;
+    HIDWORD(v3->Ptr) = SysColor;
+    LODWORD(v3->Ptr) = SysColor;
     v2 += 4;
-    v3 += 2;
+    ++v3;
     --v4;
   }
   while ( v4 );

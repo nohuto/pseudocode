@@ -15,5 +15,5 @@ __int64 PopSetUserShutdownMarkerWorker()
   BYTE8(PopBsdPowerTransition) |= 4u;
   PopBsdHandleRequest(9);
   PopOkayToQueueNextWorkItem((__int64)&PopSetUserShutdownMarkerWorkItem);
-  return PopReleaseRwLock(&PopBsdUpdateLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
 }

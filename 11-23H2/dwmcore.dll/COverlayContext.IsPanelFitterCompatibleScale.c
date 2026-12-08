@@ -17,7 +17,7 @@ char __fastcall COverlayContext::IsPanelFitterCompatibleScale(
   __int64 v7; // r10
   const struct tagRECT *v8; // r11
 
-  if ( TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEquivalentTo(a3, a4) )
+  if ( TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEquivalentTo(a3, (struct tagRECT *)a4) )
   {
     return 1;
   }

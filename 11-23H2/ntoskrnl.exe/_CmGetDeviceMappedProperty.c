@@ -77,7 +77,7 @@ __int64 __fastcall CmGetDeviceMappedProperty(
   v15 = a8;
   v16 = a7;
   v17 = (int *)a6;
-  result = CmGetDeviceMappedPropertyFromRegProp(a1, a2, a3, a5, a6, a7, a8, a9, a10);
+  result = CmGetDeviceMappedPropertyFromRegProp(a1, a2, a3, (const DEVPROPKEY *)a5, a6, a7, a8, a9, a10);
   if ( (_DWORD)result != -1073741802 )
   {
     return result;

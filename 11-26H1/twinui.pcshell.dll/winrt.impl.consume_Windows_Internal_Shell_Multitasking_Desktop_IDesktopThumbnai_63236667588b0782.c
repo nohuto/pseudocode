@@ -13,7 +13,7 @@
 _QWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_Multitasking_Desktop_IDesktopThumbnailDevice2<winrt::Windows::Internal::Shell::Multitasking::Desktop::DesktopThumbnailDevice>::CreateThumbnailFactoryForSnappedWindows(
         __int64 (__fastcall ****a1)(_QWORD, void *, _QWORD **),
         _QWORD *a2,
-        __int128 *a3,
+        struct _GUID *a3,
         _OWORD *a4)
 {
   __int64 (__fastcall ***v7)(_QWORD, void *, _QWORD **); // rcx
@@ -21,7 +21,7 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_Multitasking_Desk
   _QWORD *v9; // rbx
   __int64 v10; // rax
   signed int v11; // eax
-  __int128 v13; // [rsp+40h] [rbp-19h] BYREF
+  struct _GUID v13; // [rsp+40h] [rbp-19h] BYREF
   unsigned int v14[8]; // [rsp+50h] [rbp-9h] BYREF
   unsigned int v15; // [rsp+70h] [rbp+17h] BYREF
   __int128 v16; // [rsp+78h] [rbp+1Fh]
@@ -58,7 +58,7 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_Multitasking_Desk
   v10 = winrt::get_abi<unsigned int const>(&v13);
   v11 = (*(__int64 (__fastcall **)(_QWORD *, _QWORD, __int64, unsigned int *, __int64 *))(*v9 + 48LL))(
           v9,
-          *((unsigned int *)a3 + 2),
+          *(unsigned int *)a3->Data4,
           v10,
           v14,
           &v19);

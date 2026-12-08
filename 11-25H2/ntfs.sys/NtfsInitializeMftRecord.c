@@ -10,9 +10,11 @@
  *     NtfsWriteLog
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall NtfsInitializeMftRecord(int a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, char a6)
 {
-  _DWORD *v7; // rsi
+  int *v7; // rsi
+  _LIST_ENTRY *v9; // r11
   int v10; // ecx
   int v11; // r10d
   __int16 v12; // ax
@@ -20,7 +22,8 @@ __int64 __fastcall NtfsInitializeMftRecord(int a1, __int64 a2, __int64 a3, __int
   __int64 v14; // rdx
   __int64 result; // rax
 
-  v7 = (_DWORD *)(a2 + 360);
+  v7 = (int *)(a2 + 360);
+  v9 = *(_LIST_ENTRY **)&a1;
   if ( a5 )
   {
     if ( (unsigned int)*(_QWORD *)a3 == 15 )
@@ -33,20 +36,20 @@ __int64 __fastcall NtfsInitializeMftRecord(int a1, __int64 a2, __int64 a3, __int
       v10 = 3;
       v11 = 8;
     }
-    *(_QWORD *)(a4 + 8) = NtfsWriteLog(
-                            a1,
-                            *(_QWORD *)(a2 + 48),
-                            a5,
-                            0,
-                            0LL,
-                            0,
-                            v10,
-                            a4,
-                            v11,
-                            (*(_QWORD *)a3 & 0xFFFFFFFFFFFFLL) << *(_BYTE *)(a2 + 492),
-                            0,
-                            0,
-                            *v7);
+    *(LARGE_INTEGER *)(a4 + 8) = NtfsWriteLog(
+                                   v9,
+                                   *(_CC_FILE_SIZES **)(a2 + 48),
+                                   (void *)a5,
+                                   0,
+                                   0LL,
+                                   0,
+                                   v10,
+                                   (unsigned __int64 *)a4,
+                                   v11,
+                                   (*(_QWORD *)a3 & 0xFFFFFFFFFFFFLL) << *(_BYTE *)(a2 + 492),
+                                   0,
+                                   0,
+                                   *v7);
     memset((void *)(a4 + 18), 0, (unsigned int)(*v7 - 18));
   }
   v12 = *(_WORD *)(a4 + 16);
@@ -57,7 +60,7 @@ __int64 __fastcall NtfsInitializeMftRecord(int a1, __int64 a2, __int64 a3, __int
   }
   *(_WORD *)(a3 + 6) = v12;
   strcpy((char *)a4, "FILE0");
-  v13 = (*v7 >> 9) + 1;
+  v13 = ((unsigned int)*v7 >> 9) + 1;
   *(_WORD *)(a4 + 6) = v13;
   *(_WORD *)(a4 + 48) = 1;
   v14 = (unsigned __int16)(2 * v13 + 55) & 0xFFF8;

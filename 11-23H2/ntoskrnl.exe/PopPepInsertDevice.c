@@ -34,7 +34,7 @@ _QWORD *__fastcall PopPepInsertDevice(__int64 a1, __int64 *a2)
   v5 = _InterlockedExchangeAdd64((volatile signed __int64 *)&PopPepDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v5 & 2) != 0 && (v5 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PopPepDeviceListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopPepDeviceListLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopPepDeviceListLock);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

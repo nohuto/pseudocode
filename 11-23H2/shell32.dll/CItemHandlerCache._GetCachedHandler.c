@@ -30,7 +30,7 @@ __int64 __fastcall CItemHandlerCache::_GetCachedHandler(
   int i; // [rsp+40h] [rbp-39h] BYREF
   IUnknown *punk; // [rsp+48h] [rbp-31h] BYREF
   LPITEMIDLIST ppidl[2]; // [rsp+50h] [rbp-29h] BYREF
-  __int128 v18; // [rsp+60h] [rbp-19h]
+  struct _GUID v18; // [rsp+60h] [rbp-19h]
   __int128 v19; // [rsp+70h] [rbp-9h]
   struct _DPA *v20; // [rsp+80h] [rbp+7h] BYREF
   __int64 v21; // [rsp+88h] [rbp+Fh]
@@ -54,7 +54,7 @@ __int64 __fastcall CItemHandlerCache::_GetCachedHandler(
       v19 = 0LL;
       v20 = 0LL;
       v21 = 0LL;
-      v18 = (__int128)*a3;
+      v18 = *a3;
       HIDWORD(v21) = SHGlobalCounterGetValue(GLOBALCOUNTER_SYSTEMPIDLCHANGE);
       ((void (__fastcall *)(IUnknown *, __int64, LPITEMIDLIST *))punk->lpVtbl[1].Release)(punk, 2147844096LL, ppidl);
       Related = SHGetIDListFromObject(punk, &ppidl[1]);

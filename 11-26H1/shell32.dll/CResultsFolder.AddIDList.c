@@ -71,7 +71,7 @@ __int64 __fastcall CResultsFolder::AddIDList(CResultsFolder *this, LPCITEMIDLIST
   }
   ILFree(*v8);
   *v8 = 0LL;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 28);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 28);
   Size = 0LL;
   ppidlLast = 0LL;
   v14 = SHBindToParent(pidl, &GUID_000214e6_0000_0000_c000_000000000046, (void **)&Size, &ppidlLast);

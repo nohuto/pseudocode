@@ -130,7 +130,7 @@ LABEL_7:
                   (__int64)&v25,
                   (unsigned __int64)ReceiveMessage,
                   BufferLength,
-                  (int *)ReceiveMessageAttributes,
+                  ReceiveMessageAttributes,
                   Timeout);
         }
         v19 = _bittestandreset((signed __int32 *)&v28, 2u);

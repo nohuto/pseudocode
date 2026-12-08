@@ -94,8 +94,8 @@ __int64 __fastcall MiInitNucleus(_RTL_RB_TREE *BugCheckParameter2)
   char *AnyMultiplexedVm; // rax
   _QWORD *v31; // rcx
   _RTL_BALANCED_NODE *Min; // rax
-  ULONG_PTR v33; // rcx
-  ULONG_PTR v34; // rdx
+  unsigned __int64 v33; // rcx
+  unsigned __int64 v34; // rdx
   _QWORD *v35; // rax
   unsigned int v36; // edi
   PVOID Pool; // rax
@@ -313,7 +313,7 @@ LABEL_68:
   {
     MxInstallMoreMemory(14);
   }
-  if ( !(unsigned int)MmInitializeProcessor((__int64)KeGetCurrentPrcb()) )
+  if ( !(unsigned int)MmInitializeProcessor(KeGetCurrentPrcb()) )
   {
     MxInstallMoreMemory(15);
   }
@@ -345,7 +345,7 @@ LABEL_68:
   }
   else
   {
-    v33 = (ULONG_PTR)BugCheckParameter2[22].Min;
+    v33 = (unsigned __int64)BugCheckParameter2[22].Min;
   }
   while ( v33 )
   {
@@ -356,7 +356,7 @@ LABEL_68:
     {
       do
       {
-        v33 = (ULONG_PTR)v35;
+        v33 = (unsigned __int64)v35;
         v35 = (_QWORD *)*v35;
       }
       while ( v35 );
@@ -399,7 +399,7 @@ LABEL_61:
       qword_140E2DDA8 = v41;
     }
   }
-  ExInitializeNPagedLookasideListInternal((__int64)&Lookaside, 0LL, 0LL, 512, 192, 1800170829, 0, 0);
+  ExInitializeNPagedLookasideListInternal(&Lookaside, 0LL, 0LL, 512, 192, 1800170829, 0, 0);
   MiMeasureDemandCoalesceTimeBounds();
   MiFlags |= 0x400000000uLL;
   return MiEnumerateSlabAllocatorsEx((__int64)&MiSystemPartition, (__int64)MiInitialSlabPopulate, 0LL, 0xFFFFFFFF, 9u);

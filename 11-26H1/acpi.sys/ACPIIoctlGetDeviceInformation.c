@@ -8,9 +8,9 @@
  *     memset
  */
 
-__int64 __fastcall ACPIIoctlGetDeviceInformation(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlGetDeviceInformation(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
-  size_t v3; // r14
+  size_t Length; // r14
   __int64 DeviceExtension; // rax
   __int64 v6; // rbx
   unsigned int v7; // r14d
@@ -24,12 +24,12 @@ __int64 __fastcall ACPIIoctlGetDeviceInformation(ULONG_PTR a1, _IRP *a2, __int64
   __int64 v15; // rax
   __int64 v16; // rax
   _IRP *MasterIrp; // rdi
-  __int64 v18; // rax
+  unsigned __int64 v18; // rax
   __int64 v19; // rax
   unsigned __int16 v20; // ax
   __int64 v21; // rax
 
-  v3 = *(unsigned int *)(a3 + 8);
+  Length = a3->Parameters.Read.Length;
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
   v6 = DeviceExtension;
   if ( DeviceExtension )
@@ -75,7 +75,7 @@ __int64 __fastcall ACPIIoctlGetDeviceInformation(ULONG_PTR a1, _IRP *a2, __int64
       v13 += v16 + 1;
     }
     MasterIrp = a2->AssociatedIrp.MasterIrp;
-    if ( v3 >= v13 )
+    if ( Length >= v13 )
     {
       v7 = 0;
       memset(a2->AssociatedIrp.MasterIrp, 0, v13);
@@ -141,7 +141,7 @@ __int64 __fastcall ACPIIoctlGetDeviceInformation(ULONG_PTR a1, _IRP *a2, __int64
     else
     {
       v18 = 6LL;
-      if ( (unsigned int)v3 < 6 )
+      if ( (unsigned int)Length < 6 )
       {
         v18 = 0LL;
       }

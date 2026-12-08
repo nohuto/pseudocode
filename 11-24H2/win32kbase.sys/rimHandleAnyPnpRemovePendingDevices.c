@@ -19,16 +19,15 @@ void __fastcall rimHandleAnyPnpRemovePendingDevices(struct RawInputManagerObject
   unsigned int v3; // r14d
   int v4; // r12d
   __int64 v5; // rdx
-  __int64 v6; // r8
   __int64 i; // rbx
+  int v7; // eax
   int v8; // eax
-  int v9; // eax
-  char v10; // si
-  char v11; // bp
+  char v9; // si
+  char v10; // bp
   __int64 UserSessionState; // rax
-  char v13; // si
-  char v14; // bp
-  __int64 v15; // rax
+  char v12; // si
+  char v13; // bp
+  __int64 v14; // rax
 
   v2 = (unsigned __int64 *)((char *)a1 + 760);
   v3 = 0;
@@ -42,21 +41,21 @@ void __fastcall rimHandleAnyPnpRemovePendingDevices(struct RawInputManagerObject
     {
       if ( (*(_DWORD *)(i + 168) & 0x40) == 0 )
       {
-        v8 = *(_DWORD *)(i + 172);
-        if ( (v8 & 8) != 0 )
+        v7 = *(_DWORD *)(i + 172);
+        if ( (v7 & 8) != 0 )
         {
-          *(_DWORD *)(i + 172) = v8 & 0xFFFFFFF7;
-          v10 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-             && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
-             && WPP_GLOBAL_Control->Level >= 4u;
-          v11 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-          if ( v10 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          *(_DWORD *)(i + 172) = v7 & 0xFFFFFFF7;
+          v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control->Level >= 4u;
+          v10 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+          if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v5, v6);
+            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v5);
             WPP_RECORDER_AND_TRACE_SF_q(
               WPP_GLOBAL_Control->Logger,
+              v9,
               v10,
-              v11,
               *(void **)(UserSessionState + 20520),
               4u,
               1u,
@@ -65,26 +64,26 @@ void __fastcall rimHandleAnyPnpRemovePendingDevices(struct RawInputManagerObject
               i);
           }
         }
-        v9 = *(_DWORD *)(i + 184);
-        if ( ((v9 & 1) != 0 || (v9 & 2) != 0) && (*(_DWORD *)(i + 172) & 0x10) == 0 && !*(_QWORD *)(i + 176) )
+        v8 = *(_DWORD *)(i + 184);
+        if ( ((v8 & 1) != 0 || (v8 & 2) != 0) && (*(_DWORD *)(i + 172) & 0x10) == 0 && !*(_QWORD *)(i + 176) )
         {
           if ( !IS_USERCRIT_NOTOWNED_AT_ALL() )
           {
             v4 = 1;
             v3 = (*(_DWORD *)(i + 184) & 2u) >> 1;
             *(_DWORD *)(i + 184) &= 0xFFFFFFFC;
-            v13 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            v12 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
                && WPP_GLOBAL_Control->Level >= 4u;
-            v14 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-            if ( v13 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+            v13 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+            if ( v12 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
             {
-              v15 = W32GetUserSessionState(WPP_GLOBAL_Control, v5, v6);
+              v14 = W32GetUserSessionState(WPP_GLOBAL_Control, v5);
               WPP_RECORDER_AND_TRACE_SF_q(
                 WPP_GLOBAL_Control->Logger,
+                v12,
                 v13,
-                v14,
-                *(void **)(v15 + 20520),
+                *(void **)(v14 + 20520),
                 4u,
                 1u,
                 0x26u,

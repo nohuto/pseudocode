@@ -13,7 +13,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CAudioSessionStore::RuntimeClassInitialize(CAudioSessionStore *this, struct IAudioSessionInfo *a2)
 {
-  _QWORD *v4; // rdi
+  IMMDevice *v4; // rdi
   void *v5; // rbx
   const wchar_t *v6; // rax
   __int64 v7; // rdx
@@ -26,7 +26,7 @@ __int64 __fastcall CAudioSessionStore::RuntimeClassInitialize(CAudioSessionStore
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   char v15; // [rsp+30h] [rbp+8h] BYREF
 
-  v4 = (_QWORD *)((char *)this + 48);
+  v4 = (IMMDevice *)((char *)this + 48);
   v5 = (void *)*((_QWORD *)this + 6);
   if ( v5 )
   {
@@ -34,7 +34,7 @@ __int64 __fastcall CAudioSessionStore::RuntimeClassInitialize(CAudioSessionStore
     CoTaskMemFree(v5);
     wil::last_error_context::~last_error_context((wil::last_error_context *)&v15);
   }
-  *v4 = 0LL;
+  v4->lpVtbl = 0LL;
   v6 = (const wchar_t *)(*(__int64 (__fastcall **)(struct IAudioSessionInfo *))(*(_QWORD *)a2 + 64LL))(a2);
   v9 = _AllocString<CTCoAllocPolicy>(v8, v7, v6, v4);
   if ( v9 < 0 )

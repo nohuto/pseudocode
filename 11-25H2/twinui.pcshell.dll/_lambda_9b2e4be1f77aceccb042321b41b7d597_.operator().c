@@ -111,7 +111,7 @@ void __fastcall lambda_9b2e4be1f77aceccb042321b41b7d597_::operator()(__int64 a1,
         (__int64)v28,
         &v34);
       v8 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-             (__int64 *)(a1 + 64),
+             (RTL_SRWLOCK *)(a1 + 64),
              v32);
       v9 = winrt::impl::consume_WindowsUdk_UI_Shell_IShowShellViewOptions2<winrt::WindowsUdk::UI::Shell::ShowShellViewOptions>::AnimationProperties(
              (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v8,
@@ -120,7 +120,7 @@ void __fastcall lambda_9b2e4be1f77aceccb042321b41b7d597_::operator()(__int64 a1,
                           v9,
                           &v33);
       v11 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-              (__int64 *)(a1 + 64),
+              (RTL_SRWLOCK *)(a1 + 64),
               &v30);
       v12 = winrt::impl::consume_WindowsUdk_UI_Shell_IShowShellViewOptions2<winrt::WindowsUdk::UI::Shell::ShowShellViewOptions>::AnimationProperties(
               (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v11,

@@ -33,7 +33,7 @@ void __fastcall NtOfsUpdateRecord(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4
   __int64 v12; // rdx
   unsigned __int16 *v13; // r15
   unsigned int v14; // eax
-  __int64 v15; // rbx
+  unsigned __int64 *v15; // rbx
   unsigned __int16 *v16; // r15
   unsigned int v17; // eax
   __int64 v18; // r12
@@ -43,7 +43,7 @@ void __fastcall NtOfsUpdateRecord(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4
   __int64 v22; // r9
   const void **v23; // rbx
   __int64 v24; // [rsp+70h] [rbp-218h]
-  __int64 v25; // [rsp+70h] [rbp-218h]
+  unsigned __int64 *v25; // [rsp+70h] [rbp-218h]
   int v26; // [rsp+78h] [rbp-210h]
   __int64 v27; // [rsp+80h] [rbp-208h]
   __int64 v28; // [rsp+B0h] [rbp-1D8h]
@@ -97,7 +97,7 @@ void __fastcall NtOfsUpdateRecord(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4
           NtfsRaiseStatusInternal((__int64)a1, -1073741566, 0, 0, 2950572LL);
         }
       }
-      v15 = (__int64)v13 + *v13;
+      v15 = (unsigned __int64 *)((char *)v13 + *v13);
       NtfsPinMappedData(
         (__int64)a1,
         a2,
@@ -105,11 +105,11 @@ void __fastcall NtOfsUpdateRecord(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4
         *(unsigned int *)(a2 + 736),
         (PVOID *)&v29[14]);
       NtfsWriteLog(
-        (_DWORD)a1,
-        a2,
-        v29[14],
+        (__int64)a1,
+        (_CC_FILE_SIZES *)a2,
+        (void *)v29[14],
         34,
-        *(_QWORD *)(a4 + 24),
+        *(unsigned __int64 **)(a4 + 24),
         *(_DWORD *)(a4 + 16),
         34,
         v15,
@@ -134,7 +134,7 @@ void __fastcall NtOfsUpdateRecord(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4
   }
   do
   {
-    FindFirstIndexEntry((int)a1, a2, a4, (__int64)v29);
+    FindFirstIndexEntry((__int64)a1, a2, a4, (__int64)v29);
     if ( (int)FindNextIndexEntry2(a1, a2, a4, (__int64)v29, 0, 0LL) < 0 )
     {
       if ( NtfsStatusDebugFlags )
@@ -164,7 +164,7 @@ void __fastcall NtOfsUpdateRecord(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4
         NtfsRaiseStatusInternal((__int64)a1, -1073741566, 0, 0, 2950719LL);
       }
     }
-    v25 = (__int64)v16 + *v16;
+    v25 = (unsigned __int64 *)((char *)v16 + *v16);
     v18 = v29[38];
     if ( v29[38] == v29[12] )
     {
@@ -194,11 +194,11 @@ void __fastcall NtOfsUpdateRecord(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4
       }
       v23 = (const void **)(a4 + 24);
       NtfsWriteLog(
-        (_DWORD)a1,
-        *(_QWORD *)(v28 + 48),
-        v29[2],
+        (__int64)a1,
+        *(_CC_FILE_SIZES **)(v28 + 48),
+        (void *)v29[2],
         33,
-        *(_QWORD *)(a4 + 24),
+        *(unsigned __int64 **)(a4 + 24),
         *(_DWORD *)(a4 + 16),
         33,
         v25,
@@ -223,11 +223,11 @@ void __fastcall NtOfsUpdateRecord(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4
         (PVOID *)v29[38]);
       v23 = (const void **)(a4 + 24);
       NtfsWriteLog(
-        (_DWORD)a1,
-        a2,
-        *(_QWORD *)v18,
+        (__int64)a1,
+        (_CC_FILE_SIZES *)a2,
+        *(void **)v18,
         34,
-        *(_QWORD *)(a4 + 24),
+        *(unsigned __int64 **)(a4 + 24),
         *(_DWORD *)(a4 + 16),
         34,
         v25,

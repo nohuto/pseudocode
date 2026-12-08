@@ -28,7 +28,7 @@ void __fastcall CListViewHost::_OnGetInfoTip(CListViewHost *this, struct tagNMLV
   unsigned __int16 *v12; // [rsp+28h] [rbp-40h] BYREF
 
   v4 = (struct IItem **)((char *)this + 1072);
-  SafeRelease<IViewSettings>((__int64 *)this + 134);
+  SafeRelease<IViewSettings>((IUnknown *)this + 134);
   v5 = (LPWSTR *)((char *)this + 1080);
   CoTaskMemFree(*((LPVOID *)this + 135));
   *((_QWORD *)this + 135) = 0LL;

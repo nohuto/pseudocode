@@ -53,7 +53,7 @@ PVOID __stdcall ExEnterCriticalRegionAndAcquireResourceShared(PERESOURCE Resourc
   }
   else
   {
-    ExpAcquireResourceSharedLite((__int64)Resource, 1);
+    ExpAcquireResourceSharedLite(Resource, 1);
   }
   return KeGetCurrentThread()->WaitBlock[2].SparePtr;
 }

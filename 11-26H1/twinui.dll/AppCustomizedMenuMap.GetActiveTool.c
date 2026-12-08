@@ -50,7 +50,7 @@ __int64 __fastcall AppCustomizedMenuMap::GetActiveTool(
     (_DWORD)a2);
   SRWSharedLock::SRWSharedLock((SRWSharedLock *)v20, (RTL_SRWLOCK *)this);
   std::_Tree<std::_Tmap_traits<HWND__ *,InputDialCustomizedAppToolsInfo,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,InputDialCustomizedAppToolsInfo>>,0>>::find(
-    (__int64 *)this + 1,
+    (RTL_SRWLOCK *)this + 1,
     (__int64)&v24,
     &v25);
   if ( v24 != *((_QWORD *)this + 1) )

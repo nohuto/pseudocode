@@ -64,6 +64,6 @@ __int64 __fastcall CDefView::_AddTryHarderInternetSearch(
       CoTaskMemFree(v12);
     }
   }
-  SafeRelease<IViewSettings>((__int64 *)&ppvOut);
+  SafeRelease<IViewSettings>((IUnknown *)&ppvOut);
   return (unsigned int)v4;
 }

@@ -10,11 +10,11 @@
  *     StorSendMFNDCommand
  */
 
-__int64 __fastcall StorQueryMFNDChildPFCommandPermission(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall StorQueryMFNDChildPFCommandPermission(__int64 a1, _IRP *a2, _QWORD *a3)
 {
-  __int64 v3; // rbx
-  _DWORD *v5; // rsi
-  size_t v7; // r12
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
+  _IRP *MasterIrp; // rsi
+  size_t Length; // r12
   __int64 v8; // rdi
   unsigned __int16 v9; // r15
   _WORD *Pool; // rax
@@ -25,7 +25,7 @@ __int64 __fastcall StorQueryMFNDChildPFCommandPermission(__int64 a1, __int64 a2,
   unsigned int v15; // eax
   unsigned int v16; // r8d
   __int64 v17; // rcx
-  _DWORD *v18; // rdx
+  char *v18; // rdx
   _QWORD *v19; // rcx
   __int64 v20; // rax
   char v22; // [rsp+28h] [rbp-51h]
@@ -37,9 +37,9 @@ __int64 __fastcall StorQueryMFNDChildPFCommandPermission(__int64 a1, __int64 a2,
   _QWORD *v28; // [rsp+F0h] [rbp+77h]
 
   v28 = a3;
-  v3 = *(_QWORD *)(a2 + 184);
-  v5 = *(_DWORD **)(a2 + 24);
-  v7 = *(unsigned int *)(v3 + 8);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  Length = CurrentStackLocation->Parameters.Read.Length;
   memset_0(v23, 0, 0x40uLL);
   v8 = 0LL;
   v9 = 0;
@@ -55,14 +55,14 @@ __int64 __fastcall StorQueryMFNDChildPFCommandPermission(__int64 a1, __int64 a2,
     v26 = -1073741436;
     goto LABEL_27;
   }
-  if ( *(_DWORD *)(v3 + 16) < 0x18u )
+  if ( CurrentStackLocation->Parameters.Create.Options < 0x18 )
   {
     v26 = -1073741585;
     goto LABEL_27;
   }
-  if ( *((_WORD *)v5 + 4) == 1 && v5[3] >= 0x10u )
+  if ( LOWORD(MasterIrp->MdlAddress) == 1 && HIDWORD(MasterIrp->MdlAddress) >= 0x10 )
   {
-    if ( !v5 || v7 < 8 )
+    if ( !MasterIrp || Length < 8 )
     {
       v26 = -1073741820;
       goto LABEL_27;
@@ -82,9 +82,9 @@ __int64 __fastcall StorQueryMFNDChildPFCommandPermission(__int64 a1, __int64 a2,
     if ( v26 >= 0 )
     {
       v13 = 16 * (unsigned __int16)*v11 + 12;
-      memset_0(v5, 0, v7);
-      *(_WORD *)v5 = 1;
-      if ( v7 >= v13 )
+      memset_0(MasterIrp, 0, Length);
+      MasterIrp->Type = 1;
+      if ( Length >= v13 )
       {
         LOWORD(v15) = *v11;
         v16 = 0;
@@ -93,16 +93,16 @@ __int64 __fastcall StorQueryMFNDChildPFCommandPermission(__int64 a1, __int64 a2,
           do
           {
             v17 = 2LL * v16;
-            v5[2 * v17 + 3] = 1048577;
-            v18 = &v5[4 * v16];
-            LOBYTE(v5[2 * v17 + 5]) = v11[2 * v16 + 2];
+            *((_DWORD *)&MasterIrp->MdlAddress + 2 * v17 + 1) = 1048577;
+            v18 = (char *)MasterIrp + 16 * v16;
+            *((_BYTE *)&MasterIrp->Flags + 8 * v17 + 4) = v11[2 * v16 + 2];
             if ( (*(_DWORD *)&v11[2 * v16 + 2] & 0x100) != 0 )
             {
-              v18[4] |= 1u;
+              *((_DWORD *)v18 + 4) |= 1u;
             }
             if ( (*(_DWORD *)&v11[2 * v16 + 2] & 0x200) != 0 )
             {
-              v18[4] |= 2u;
+              *((_DWORD *)v18 + 4) |= 2u;
             }
             v15 = (unsigned __int16)*v11;
             ++v16;
@@ -110,16 +110,16 @@ __int64 __fastcall StorQueryMFNDChildPFCommandPermission(__int64 a1, __int64 a2,
           while ( v16 < v15 );
         }
         v19 = v28;
-        v5[2] = (unsigned __int16)v15;
+        LODWORD(MasterIrp->MdlAddress) = (unsigned __int16)v15;
         v20 = 16 * (unsigned int)(unsigned __int16)*v11 + 12;
-        v5[1] = v20;
+        *(_DWORD *)(&MasterIrp->Size + 1) = v20;
         *v19 = v20;
       }
       else
       {
         v14 = v28;
         v12 = -2147483643;
-        v5[1] = v13;
+        *(_DWORD *)(&MasterIrp->Size + 1) = v13;
         v26 = -2147483643;
         *v14 = 8LL;
       }
@@ -135,7 +135,7 @@ __int64 __fastcall StorQueryMFNDChildPFCommandPermission(__int64 a1, __int64 a2,
   if ( v12 >= 0 )
   {
 LABEL_28:
-    v8 = (__int64)v5;
+    v8 = (__int64)MasterIrp;
     goto LABEL_29;
   }
 LABEL_27:

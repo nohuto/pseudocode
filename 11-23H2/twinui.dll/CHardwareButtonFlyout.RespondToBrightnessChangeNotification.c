@@ -30,7 +30,7 @@ void __fastcall CHardwareButtonFlyout::RespondToBrightnessChangeNotification(CHa
     LOBYTE(v6) = 1;
     DirectUI::TouchSlider::SetThumbValue(*((_QWORD *)this + 36), v3, v6);
     DirectUI::Element::SetAccValue(*((_QWORD *)this + 36), (__int64)v8);
-    LoadStringW(&_ImageBase, 0x2264u, Buffer, 128);
+    LoadStringW((HINSTANCE)&_ImageBase, 0x2264u, Buffer, 128);
     StringCchPrintfW(v8, 128LL, Buffer, v3);
     DirectUI::Element::SetAccValue((__int64)Descendent, (__int64)v8);
     CHardwareButtonFlyout::RaiseUIAutomationNotificationEvent(v7, Descendent, v8, *((unsigned __int16 **)this + 8));

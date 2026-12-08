@@ -28,9 +28,9 @@ __int64 __fastcall CShellExperienceDispatcher::RegisterForShellExperienceViewEve
         _QWORD *a7)
 {
   HSTRING *v10; // rsi
-  char *Ptr; // rbx
-  char *v12; // r14
-  __int64 v13; // rax
+  HSTRING *Ptr; // rbx
+  HSTRING *v12; // r14
+  HSTRING v13; // rax
   HRESULT v14; // eax
   HRESULT v15; // eax
   HSTRING *v16; // rdi
@@ -53,7 +53,7 @@ __int64 __fastcall CShellExperienceDispatcher::RegisterForShellExperienceViewEve
   HRESULT v34; // eax
   HSTRING **v35; // rax
   __int64 v36; // rcx
-  __int64 v37; // rdx
+  RTL_SRWLOCK *v37; // rdx
   int v38; // eax
   RTL_SRWLOCK *v39; // rcx
   unsigned __int64 v40; // r9
@@ -121,8 +121,8 @@ __int64 __fastcall CShellExperienceDispatcher::RegisterForShellExperienceViewEve
   }
   v10 = 0LL;
   v43 = 0LL;
-  Ptr = (char *)a1[7].Ptr;
-  v12 = (char *)a1[8].Ptr;
+  Ptr = (HSTRING *)a1[7].Ptr;
+  v12 = (HSTRING *)a1[8].Ptr;
   while ( 1 )
   {
     if ( Ptr == v12 )
@@ -173,11 +173,11 @@ LABEL_69:
           }
           else
           {
-            v37 = (__int64)&a1[-1];
+            v37 = a1 - 1;
           }
           v38 = ShellExperienceAppidRegistration::Initialize(
                   v10 + 1,
-                  v37,
+                  (__int64)v37,
                   a2,
                   (__int64)v33,
                   a5,
@@ -266,7 +266,7 @@ LABEL_18:
                 hstringHeader.Reserved.Reserved1 = v17;
                 *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] = &newString;
                 *(_QWORD *)&hstringHeader.Reserved.Reserved2[16] = v52;
-                v26 = wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf39856c2___((__int64)&hstringHeader);
+                v26 = wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf39856c2___(&hstringHeader);
                 v27 = v26;
                 if ( v26 < 0 )
                 {
@@ -344,9 +344,9 @@ LABEL_35:
       }
       goto LABEL_64;
     }
-    v13 = *((_QWORD *)Ptr + 1);
+    v13 = Ptr[1];
     result = 0;
-    v14 = WindowsCompareStringOrdinal(*(HSTRING *)(v13 + 8), a2, &result);
+    v14 = WindowsCompareStringOrdinal(*((HSTRING *)v13 + 1), a2, &result);
     if ( v14 < 0 )
     {
       Microsoft::WRL::Details::RaiseException((Microsoft::WRL::Details *)(unsigned int)v14);
@@ -357,10 +357,10 @@ LABEL_35:
       break;
     }
 LABEL_10:
-    Ptr += 40;
+    Ptr += 5;
   }
   v42[0] = 0;
-  v15 = WindowsCompareStringOrdinal(*(HSTRING *)Ptr, a4, v42);
+  v15 = WindowsCompareStringOrdinal(*Ptr, a4, v42);
   if ( v15 < 0 )
   {
     Microsoft::WRL::Details::RaiseException((Microsoft::WRL::Details *)(unsigned int)v15);
@@ -383,14 +383,14 @@ LABEL_59:
     }
     return v27;
   }
-  v16 = (HSTRING *)*((_QWORD *)Ptr + 1);
+  v16 = (HSTRING *)Ptr[1];
   if ( *((_DWORD *)v16 + 4) == ((a5 & 1) != 0) )
   {
     if ( v10 != v16 )
     {
       if ( v16 )
       {
-        (*((void (__fastcall **)(_QWORD))*v16 + 1))(*((_QWORD *)Ptr + 1));
+        (*((void (__fastcall **)(HSTRING))*v16 + 1))(Ptr[1]);
       }
       v32 = v10;
       v10 = v16;

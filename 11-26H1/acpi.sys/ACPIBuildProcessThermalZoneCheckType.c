@@ -58,7 +58,7 @@ LABEL_12:
   }
   v5 = ACPIVerifyAndCopyFirmwareDependencies(*(__int64 **)(v1 + 760), a1 + 80, (_QWORD *)(v1 + 648));
   dword_14008BD48 = 0;
-  pszDest = 0;
+  pszDest[0] = 0;
   v6 = v5;
   FreeDataBuffs(a1 + 80, 1uLL);
   if ( v6 >= 0 )

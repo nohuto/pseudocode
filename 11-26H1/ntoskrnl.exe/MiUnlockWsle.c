@@ -31,7 +31,7 @@ __int64 __fastcall MiUnlockWsle(__int64 a1, unsigned __int64 a2, __int64 a3, uns
   unsigned __int64 v18; // rcx
   int v19; // ecx
   char v20; // r10
-  unsigned int v21; // [rsp+68h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v21; // [rsp+68h] [rbp+20h] BYREF
 
   if ( (*(_DWORD *)(a1 + 184) & 0xF) == 0 )
   {
@@ -53,7 +53,7 @@ __int64 __fastcall MiUnlockWsle(__int64 a1, unsigned __int64 a2, __int64 a3, uns
   if ( *(__int64 *)(a3 + 40) >= 0 )
   {
     v14 = 1;
-    v21 = 0;
+    v21.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(a3 + 24), 0x3FuLL) )
     {
       do

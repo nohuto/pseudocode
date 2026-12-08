@@ -24,7 +24,7 @@ void __fastcall CConstraintModelResourceManager::ReleaseAllResources(_RTL_CRITIC
 
   v1 = this + 3;
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-    (__int64)v6,
+    (struct _GUID *)v6,
     this + 2);
   p_Type = &v1->DebugInfo->Type;
   v7 = &v1->DebugInfo->Type;
@@ -41,6 +41,6 @@ void __fastcall CConstraintModelResourceManager::ReleaseAllResources(_RTL_CRITIC
       &v7);
     p_Type = v7;
   }
-  ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll((__int64)v1);
+  ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll(v1);
   ATL::CCritSecLock::~CCritSecLock(v6);
 }

@@ -73,10 +73,10 @@ LPVOID *__fastcall SystemSettings::Personalization::TextInput_PreviewControl::Te
     v9 = !SystemSettings::Personalization::IsAppLightTheme(v4, v3, v5, v6);
   }
   IsAppLightTheme = SystemSettings::Personalization::IsAppLightTheme(v8, v7, v10, v11);
-  v13 = (char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight;
+  v13 = SystemSettings::Personalization::preBakedTextInputThemeListLight;
   if ( !IsAppLightTheme )
   {
-    v13 = (char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark;
+    v13 = SystemSettings::Personalization::preBakedTextInputThemeListDark;
   }
   v14 = &v13[144 * v9];
   *((_OWORD *)this + 19) = *(_OWORD *)v14;

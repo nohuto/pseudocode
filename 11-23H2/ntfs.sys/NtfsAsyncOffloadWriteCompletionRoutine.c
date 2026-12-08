@@ -14,7 +14,7 @@ __int64 __fastcall NtfsAsyncOffloadWriteCompletionRoutine(__int64 a1, _IRP *a2, 
 {
   __int64 v5; // rdx
   __int64 v6; // r8
-  int Status; // eax
+  NTSTATUS Status; // eax
   PMDL MdlAddress; // rcx
   __int64 v9; // rcx
   int v10; // eax

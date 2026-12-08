@@ -21,17 +21,17 @@ void __fastcall WPP_IFR_SF_qqqqd(
         const void *_a5,
         int globals_0)
 {
-  int v13; // eax
+  unsigned int v13; // eax
   unsigned __int64 v14; // r11
 
-  v13 = *(&WPP_GLOBAL_WDF_Control.Characteristics + 16 * ((unsigned __int64)id >> 16) + (((id - 1) >> 5) & 0x7FF));
-  if ( _bittest(&v13, ((_BYTE)id - 1) & 0x1F) )
+  v13 = WPP_GLOBAL_WDF_Control[(unsigned __int64)id >> 16].Control.Flags[((id - 1) >> 5) & 0x7FF];
+  if ( _bittest((const int *)&v13, ((_BYTE)id - 1) & 0x1F) )
   {
     v14 = (unsigned __int64)id >> 16 << 6;
-    if ( *((_BYTE *)&WPP_GLOBAL_WDF_Control.Flags + v14 + 1) >= 2u )
+    if ( *(&WPP_GLOBAL_WDF_Control[0].Control.Level + v14) >= 2u )
     {
       FxWmiTraceMessage(
-        *(unsigned __int64 *)((char *)&WPP_GLOBAL_WDF_Control.CurrentIrp + v14),
+        *(unsigned __int64 *)((char *)&WPP_GLOBAL_WDF_Control[0].Control.Logger + v14),
         43LL,
         _a1,
         traceGuid,

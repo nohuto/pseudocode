@@ -7,14 +7,14 @@
  *     <none>
  */
 
-bool __fastcall WheapIsErrorSourceTypeAddable(__int64 a1)
+bool __fastcall WheapIsErrorSourceTypeAddable(PWHEA_ERROR_SOURCE_DESCRIPTOR a1)
 {
-  unsigned int v1; // eax
+  _WHEA_ERROR_SOURCE_TYPE Type; // eax
   int v2; // ecx
   bool result; // al
 
-  result = (*(_DWORD *)(a1 + 36) & 0x40000000) != 0
-        || (v1 = *(_DWORD *)(a1 + 8), v1 <= 0xD) && (v2 = 12592, _bittest(&v2, v1))
-        || (int)v1 >= 14;
+  result = (a1->Flags & 0x40000000) != 0
+        || (Type = a1->Type, (unsigned int)Type <= WheaErrSrcTypeSCIGenericV2) && (v2 = 12592, _bittest(&v2, Type))
+        || Type >= WheaErrSrcTypeBMC;
   return result;
 }

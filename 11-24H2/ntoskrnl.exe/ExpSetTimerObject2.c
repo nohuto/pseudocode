@@ -28,7 +28,7 @@ __int64 __fastcall ExpSetTimerObject2(ULONG_PTR BugCheckParameter2, __int64 *a2,
   signed __int64 BugCheckParameter4; // rax
   unsigned int v12; // ebx
   BOOLEAN v13; // al
-  signed __int64 v14; // rcx
+  LIST_ENTRY *v14; // rcx
   __int64 v15; // rax
 
   if ( a3 && (*(_BYTE *)(BugCheckParameter2 + 129) & 2) != 0 )
@@ -91,14 +91,14 @@ LABEL_20:
       KeBugCheckEx(0x18u, 0LL, BugCheckParameter2, 2uLL, BugCheckParameter4);
     }
     v13 = KeAreAllApcsDisabled();
-    v14 = BugCheckParameter2 - 48;
+    v14 = (LIST_ENTRY *)(BugCheckParameter2 - 48);
     if ( v13 )
     {
       ObpDeferObjectDeletion(v14);
     }
     else
     {
-      v15 = OBJECT_HEADER_TO_HANDLE_REVOCATION_INFO(v14);
+      v15 = OBJECT_HEADER_TO_HANDLE_REVOCATION_INFO((__int64)v14);
       if ( v15 )
       {
         ObpHandleRevocationBlockRemoveObject(v15);

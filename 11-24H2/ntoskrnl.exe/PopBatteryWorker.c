@@ -1012,7 +1012,7 @@ LABEL_195:
       PopAcquireRwLockExclusive((unsigned __int64 *)&PopWeakChargerLock);
       LODWORD(qword_140F0C71C) = v84;
       PopWeakChargerNotificationBatteryMiniport = v84;
-      PopReleaseRwLock(&PopWeakChargerLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopWeakChargerLock);
       v85 = 1;
       LODWORD(i) = v181 | 2;
     }
@@ -1384,6 +1384,6 @@ LABEL_311:
       }
     }
   }
-  PopReleaseRwLock((signed __int64 *)&PopCB);
-  return PopReleaseRwLock(&PopPolicyDeviceLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopCB);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
 }

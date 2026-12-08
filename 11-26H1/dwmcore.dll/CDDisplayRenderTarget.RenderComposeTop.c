@@ -35,10 +35,10 @@ __int64 __fastcall CDDisplayRenderTarget::RenderComposeTop(
   __m128 *v11; // rax
   signed __int32 v12; // eax
   char v13; // al
-  float v14; // xmm7_4
-  float v15; // xmm8_4
-  float v16; // xmm6_4
-  float v17; // xmm9_4
+  float top_low; // xmm7_4
+  float right_low; // xmm8_4
+  float left_low; // xmm6_4
+  float bottom_low; // xmm9_4
   signed __int32 v18; // eax
   __m128 *DeviceTransform; // rax
   signed __int32 v20; // eax
@@ -51,12 +51,9 @@ __int64 __fastcall CDDisplayRenderTarget::RenderComposeTop(
   signed __int32 v27; // eax
   struct D2D_RECT_F v29; // [rsp+38h] [rbp-99h] BYREF
   __m128 v30; // [rsp+48h] [rbp-89h] BYREF
-  int v31; // [rsp+58h] [rbp-79h] BYREF
-  int v32; // [rsp+5Ch] [rbp-75h]
-  int v33; // [rsp+60h] [rbp-71h]
-  int v34; // [rsp+64h] [rbp-6Dh]
-  _OWORD v35[4]; // [rsp+68h] [rbp-69h] BYREF
-  int v36; // [rsp+A8h] [rbp-29h]
+  struct D2D_RECT_F v31; // [rsp+58h] [rbp-79h] BYREF
+  _OWORD v32[4]; // [rsp+68h] [rbp-69h] BYREF
+  int v33; // [rsp+A8h] [rbp-29h]
 
   v5 = 0;
   v6 = 0;
@@ -68,16 +65,16 @@ __int64 __fastcall CDDisplayRenderTarget::RenderComposeTop(
     }
     v29 = 0LL;
     v13 = COverlayContext::AnyDesktopPlaneScaling((CDDisplayRenderTarget *)((char *)this + 232));
-    CMonitorTransform::GetClipBox((__int64)this + 30056, (__int64)&v31, v13);
-    v14 = (float)v32;
+    CMonitorTransform::GetClipBox((__int64)this + 30056, &v31, v13);
+    top_low = (float)SLODWORD(v31.top);
     v6 = 1;
-    v15 = (float)v33;
-    v16 = (float)v31;
-    v17 = (float)v34;
-    v30.m128_f32[0] = (float)v31;
-    v30.m128_f32[1] = (float)v32;
-    v30.m128_f32[3] = (float)v34;
-    v30.m128_f32[2] = (float)v33;
+    right_low = (float)SLODWORD(v31.right);
+    left_low = (float)SLODWORD(v31.left);
+    bottom_low = (float)SLODWORD(v31.bottom);
+    v30.m128_f32[0] = (float)SLODWORD(v31.left);
+    v30.m128_f32[1] = (float)SLODWORD(v31.top);
+    v30.m128_f32[3] = (float)SLODWORD(v31.bottom);
+    v30.m128_f32[2] = (float)SLODWORD(v31.right);
     v18 = CDrawingContext::PushGpuClipRectInternal((__int64)a2, 0LL, &v30, 1LL, 0);
     v5 = v18;
     if ( v18 < 0 )
@@ -94,21 +91,21 @@ __int64 __fastcall CDDisplayRenderTarget::RenderComposeTop(
     }
     else
     {
-      if ( v16 > v29.left )
+      if ( left_low > v29.left )
       {
-        v29.left = v16;
+        v29.left = left_low;
       }
-      if ( v14 > v29.top )
+      if ( top_low > v29.top )
       {
-        v29.top = v14;
+        v29.top = top_low;
       }
-      if ( v29.right > v15 )
+      if ( v29.right > right_low )
       {
-        v29.right = v15;
+        v29.right = right_low;
       }
-      if ( v29.bottom > v17 )
+      if ( v29.bottom > bottom_low )
       {
-        v29.bottom = v17;
+        v29.bottom = bottom_low;
       }
       if ( IsEmpty(&v29) )
       {
@@ -123,17 +120,17 @@ __int64 __fastcall CDDisplayRenderTarget::RenderComposeTop(
       CTargetDirtyBase<8>::AddTightDeviceDirtyRect((__int64)this + 30456, (unsigned int *)&v29, v4);
       v21 = CDDisplayRenderTarget::GetDeviceTransform((CDDisplayRenderTarget *)((char *)this + 88));
       v22 = *((_OWORD *)v21 + 1);
-      v35[0] = *(_OWORD *)v21;
+      v32[0] = *(_OWORD *)v21;
       v23 = *((_OWORD *)v21 + 2);
-      v35[1] = v22;
+      v32[1] = v22;
       v24 = *((_OWORD *)v21 + 3);
       LODWORD(v21) = *((_DWORD *)v21 + 16);
-      v35[2] = v23;
-      v35[3] = v24;
-      v36 = (int)v21;
-      CMILMatrix::Invert((CMILMatrix *)v35, v25, v26);
+      v32[2] = v23;
+      v32[3] = v24;
+      v33 = (int)v21;
+      CMILMatrix::Invert((CMILMatrix *)v32, v25, v26);
       v30 = 0LL;
-      CMILMatrix::Transform2DBoundsHelper<0>((__int64)v35, &v29, v30.m128_f32);
+      CMILMatrix::Transform2DBoundsHelper<0>((__int64)v32, &v29, v30.m128_f32);
       v27 = CComposeTop::NewContentRendered(a3, (__int64)&v30);
       v5 = v27;
       if ( v27 >= 0 )

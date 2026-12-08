@@ -17,19 +17,20 @@ __int64 __fastcall GreAcquireSemaphoreCommon<3,void (*)(HSEMAPHORE__ *)>(void (_
 {
   struct _KTHREAD *CurrentThread; // rsi
   __int64 v3; // rdi
+  __int64 v4; // rcx
   __int64 *ThreadWin32Thread; // rax
   unsigned __int64 i; // rcx
   __int64 result; // rax
-  _QWORD *v7; // rbx
-  int v8; // edx
-  int v9; // eax
+  _QWORD *v8; // rbx
+  int v9; // edx
+  int v10; // eax
   int CurrentWin32kSessionId; // ebx
   __int64 CurrentThreadProcess; // rax
 
   a1(a2);
   CurrentThread = KeGetCurrentThread();
   v3 = 0LL;
-  if ( !(unsigned __int8)KeIsAttachedProcess()
+  if ( !(unsigned __int8)KeIsAttachedProcess(v4)
     || (CurrentWin32kSessionId = W32GetCurrentWin32kSessionId(),
         CurrentThreadProcess = PsGetCurrentThreadProcess(),
         CurrentWin32kSessionId == (unsigned int)PsGetProcessSessionIdEx(CurrentThreadProcess)) )
@@ -41,24 +42,24 @@ __int64 __fastcall GreAcquireSemaphoreCommon<3,void (*)(HSEMAPHORE__ *)>(void (_
     }
   }
   result = v3 + 8;
-  v7 = (_QWORD *)((v3 + 8) & -(__int64)(v3 != 0));
-  if ( v7 )
+  v8 = (_QWORD *)((v3 + 8) & -(__int64)(v3 != 0));
+  if ( v8 )
   {
-    if ( (*v7 & 0xFFFFFFDFFFFFFFF8uLL) != 0 && (*v7 & 8) == 0 )
+    if ( (*v8 & 0xFFFFFFDFFFFFFFF8uLL) != 0 && (*v8 & 8) == 0 )
     {
-      v8 = 38;
+      v9 = 38;
       for ( i = 0LL; i < 0x40; ++i )
       {
-        v9 = i;
-        if ( ((1LL << i) & 0xFFFFFFDFFFFFFFFFuLL & *v7) == 0 )
+        v10 = i;
+        if ( ((1LL << i) & 0xFFFFFFDFFFFFFFFFuLL & *v8) == 0 )
         {
-          v9 = v8;
+          v10 = v9;
         }
-        v8 = v9;
+        v9 = v10;
       }
-      if ( v9 > 3 && v9 != 38 )
+      if ( v10 > 3 && v10 != 38 )
       {
-        MicrosoftTelemetryAssertTriggeredNoArgsKM(i, (unsigned int)v9);
+        MicrosoftTelemetryAssertTriggeredNoArgsKM(i, (unsigned int)v10);
       }
     }
     LOBYTE(i) = *(_BYTE *)(((v3 + 8) & -(__int64)(v3 != 0)) + 0xB);
@@ -66,7 +67,7 @@ __int64 __fastcall GreAcquireSemaphoreCommon<3,void (*)(HSEMAPHORE__ *)>(void (_
     *(_BYTE *)(((v3 + 8) & -(__int64)(v3 != 0)) + 0xB) = i + 1;
     if ( !(_BYTE)i )
     {
-      *v7 |= 8uLL;
+      *v8 |= 8uLL;
     }
   }
   return result;

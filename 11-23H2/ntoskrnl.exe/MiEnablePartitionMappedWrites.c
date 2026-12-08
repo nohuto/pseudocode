@@ -20,7 +20,7 @@ __int64 __fastcall MiEnablePartitionMappedWrites(__int64 a1)
   __int64 v6; // rax
   int MappedWriterMdls; // edi
   unsigned int v8; // ebp
-  _QWORD *v9; // r15
+  __int64 *v9; // r15
   int *v10; // r14
   __int64 v11; // rsi
   _QWORD v12[9]; // [rsp+50h] [rbp-48h] BYREF
@@ -53,7 +53,7 @@ __int64 __fastcall MiEnablePartitionMappedWrites(__int64 a1)
   v15 = 0LL;
   MappedWriterMdls = 0;
   v16 = *(_QWORD *)(v6 + 120);
-  MiLockPartitionSystemThreads(a1, (__int64)CurrentThread);
+  MiLockPartitionSystemThreads(a1, CurrentThread);
   v8 = 0;
   v9 = v12;
   v10 = &v13;
@@ -76,7 +76,7 @@ __int64 __fastcall MiEnablePartitionMappedWrites(__int64 a1)
     {
       break;
     }
-    MappedWriterMdls = PsCreateSystemThreadEx(&v15, 0x1FFFFFLL, 0LL, v16, 0LL, *v9, a1, 0LL, 0LL);
+    MappedWriterMdls = PsCreateSystemThreadEx((__int64)&v15, 0x1FFFFF, 0LL, v16, 0LL, *v9, a1, 0LL, 0LL);
     if ( MappedWriterMdls < 0 )
     {
       goto LABEL_16;
@@ -98,6 +98,6 @@ LABEL_16:
     MiDeleteMappedMdls(a1);
   }
 LABEL_14:
-  MiUnlockPartitionSystemThreads(a1, (__int64)CurrentThread);
+  MiUnlockPartitionSystemThreads(a1, CurrentThread);
   return (unsigned int)MappedWriterMdls;
 }

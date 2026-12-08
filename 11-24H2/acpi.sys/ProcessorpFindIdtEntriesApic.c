@@ -26,7 +26,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
         int a8)
 {
   __int64 v8; // rdi
-  int DeviceIdtAssignment; // ebx
+  NTSTATUS DeviceIdtAssignment; // ebx
   __int128 v12; // xmm0
   NTSTATUS result; // eax
   unsigned __int16 v14; // r14
@@ -34,7 +34,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
   __int64 v16; // r12
   __int64 v17; // rdx
   __int64 v18; // rcx
-  int SecondaryInterruptAffinity; // esi
+  NTSTATUS SecondaryInterruptAffinity; // esi
   __int64 v20; // r8
   __int128 v21; // xmm0
   __int64 v22; // r8
@@ -51,7 +51,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
   __int128 v33; // [rsp+80h] [rbp-21h] BYREF
   __int128 v34; // [rsp+90h] [rbp-11h]
   void *v35; // [rsp+A0h] [rbp-1h]
-  char v38[8]; // [rsp+118h] [rbp+77h]
+  char v38; // [rsp+118h] [rbp+77h]
 
   LODWORD(v32) = 0;
   v8 = a3;
@@ -93,7 +93,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
     v15 = v28[0];
   }
   v16 = 16LL;
-  v38[0] = a7 & 1;
+  v38 = a7 & 1;
   v32 = 16LL;
   v29[0] = v14;
   if ( IcIsInterruptTypeSecondary(a5) )
@@ -108,7 +108,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
                                    (__int64)a1,
                                    (__int64 *)&v31,
                                    v20,
-                                   v38[0],
+                                   v38,
                                    a4,
                                    a5,
                                    a6,
@@ -128,7 +128,7 @@ LABEL_12:
   }
   if ( ProcessorpValidateTargetSet((__int64)&v31) )
   {
-    result = ProcessorpFindAffinitizedIdtEntries((__int64)a1, (__int64 *)&v31, v22, v38[0], a4, a5, a6, a8, &v30, 0LL);
+    result = ProcessorpFindAffinitizedIdtEntries((__int64)a1, (__int64 *)&v31, v22, v38, a4, a5, a6, a8, &v30, 0LL);
     v17 = (unsigned int)result;
     if ( result >= 0 )
     {
@@ -152,7 +152,7 @@ LABEL_25:
     {
       goto LABEL_36;
     }
-    SecondaryInterruptAffinity = -1073741275;
+    SecondaryInterruptAffinity = STATUS_NOT_FOUND;
     if ( !IrqPolicyQuerySteeringEnabledForInterrupt(a5, v17, a6 & 1) || v14 != 6 )
     {
       goto LABEL_36;
@@ -178,7 +178,7 @@ LABEL_25:
                                      (__int64)a1,
                                      (__int64 *)&v31,
                                      v25,
-                                     v38[0],
+                                     v38,
                                      a4,
                                      a5,
                                      a6,
@@ -203,7 +203,7 @@ LABEL_25:
 LABEL_36:
       v26 = 0;
       v30 = 0;
-      SecondaryInterruptAffinity = -1073741275;
+      SecondaryInterruptAffinity = STATUS_NOT_FOUND;
       v33 = 0LL;
       v35 = 0LL;
       v34 = 0LL;
@@ -223,7 +223,7 @@ LABEL_36:
                                        (__int64)a1,
                                        (__int64 *)&v31,
                                        v27,
-                                       v38[0],
+                                       v38,
                                        a4,
                                        a5,
                                        a6,

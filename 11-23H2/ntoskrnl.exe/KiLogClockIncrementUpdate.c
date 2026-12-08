@@ -7,18 +7,18 @@
  *     KeQueryPerformanceCounter
  */
 
-char __fastcall KiLogClockIncrementUpdate(__int64 a1, __int64 a2, int a3, int a4, char a5)
+char __fastcall KiLogClockIncrementUpdate(struct _KPRCB *a1, __int64 a2, int a3, int a4, char a5)
 {
-  __int64 v6; // rbx
+  __int64 ClockIncrementTraceIndex; // rbx
   char result; // al
 
-  v6 = 32LL * *(unsigned int *)(a1 + 36496);
-  *(_DWORD *)(a1 + 36496) = ((unsigned __int8)*(_DWORD *)(a1 + 36496) + 1) & 0xF;
-  *(_DWORD *)(v6 + a1 + 37144) = a4;
-  *(_DWORD *)(v6 + a1 + 37148) = a3;
-  *(_QWORD *)(v6 + a1 + 37152) = a2;
-  *(LARGE_INTEGER *)(v6 + a1 + 37160) = KeQueryPerformanceCounter(0LL);
+  ClockIncrementTraceIndex = a1->ClockTimerState.ClockIncrementTraceIndex;
+  a1->ClockTimerState.ClockIncrementTraceIndex = ((unsigned __int8)a1->ClockTimerState.ClockIncrementTraceIndex + 1) & 0xF;
+  a1->ClockTimerState.ClockIncrementTraces[ClockIncrementTraceIndex].ActualIncrement = a4;
+  a1->ClockTimerState.ClockIncrementTraces[ClockIncrementTraceIndex].RequestedIncrement = a3;
+  a1->ClockTimerState.ClockIncrementTraces[ClockIncrementTraceIndex].InterruptTime = a2;
+  a1->ClockTimerState.ClockIncrementTraces[ClockIncrementTraceIndex].PerformanceCounter = KeQueryPerformanceCounter(0LL).QuadPart;
   result = a5;
-  *(_BYTE *)(v6 + a1 + 37168) = a5;
+  a1->ClockTimerState.ClockIncrementTraces[ClockIncrementTraceIndex].OneShot = a5;
   return result;
 }

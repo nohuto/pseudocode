@@ -82,7 +82,7 @@ __int64 __fastcall AlpcpImpersonateMessage(
       KeAbPostRelease(v9 - 16);
       p_ImpersonationLevel = (SECURITY_IMPERSONATION_LEVEL *)(v9 + 36);
       p_ClientContext = (_SECURITY_CLIENT_CONTEXT *)(v9 + 32);
-LABEL_32:
+LABEL_31:
       v22 = *(_OWORD *)&p_ClientContext->ClientToken;
       v28 = *(_OWORD *)&p_ClientContext->SecurityQos.Length;
       *(_OWORD *)Token = v22;
@@ -91,7 +91,7 @@ LABEL_32:
         if ( a5 > *p_ImpersonationLevel )
         {
           v18 = -1073741790;
-          goto LABEL_39;
+          goto LABEL_38;
         }
       }
       else
@@ -105,16 +105,16 @@ LABEL_32:
         v24 = (unsigned __int64)Token[1] >> 8;
       }
       v18 = PsImpersonateClient(CurrentThread, Token[0], 1u, v24, ImpersonationLevel);
-LABEL_39:
+LABEL_38:
       if ( v13 )
       {
         AlpcpDereferenceBlobEx(v9, 1);
       }
       if ( !v12 )
       {
-        goto LABEL_43;
+        goto LABEL_42;
       }
-      goto LABEL_42;
+      goto LABEL_41;
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v9 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
@@ -137,7 +137,7 @@ LABEL_39:
     {
       p_ClientContext = (_SECURITY_CLIENT_CONTEXT *)(v17 + 16);
       p_ImpersonationLevel = (SECURITY_IMPERSONATION_LEVEL *)(v17 + 17);
-      goto LABEL_32;
+      goto LABEL_31;
     }
     v19 = *(struct _KTHREAD **)(a2 + 32);
     if ( v19 )
@@ -163,7 +163,7 @@ LABEL_39:
           p_ClientContext = &ClientContext;
           v11 = 1;
           p_ImpersonationLevel = &ClientContext.SecurityQos.ImpersonationLevel;
-          goto LABEL_32;
+          goto LABEL_31;
         }
       }
     }
@@ -176,9 +176,9 @@ LABEL_39:
   {
     v18 = -1073741790;
   }
-LABEL_42:
+LABEL_41:
   ObfDereferenceObject(v12);
-LABEL_43:
+LABEL_42:
   if ( v11 )
   {
     ClientToken = p_ClientContext->ClientToken;

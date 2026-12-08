@@ -8,6 +8,6 @@
 
 __int64 __fastcall std::filesystem::path::wstring(__int64 a1, __int64 a2)
 {
-  std::wstring::wstring(a2, a1);
+  std::wstring::wstring(a2, (_RTL_CRITICAL_SECTION *)a1);
   return a2;
 }

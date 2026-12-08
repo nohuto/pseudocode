@@ -42,7 +42,7 @@
 __int64 CmpCreateKeyControlBlock(__int64 a1, int a2, __int64 a3, ULONG_PTR a4, char a5, __m128i *a6, ...)
 {
   int v9; // ebx
-  __m128i *v10; // r14
+  UNICODE_STRING *v10; // r14
   __int64 v11; // rdi
   ULONG_PTR v12; // r13
   __int64 v13; // rax
@@ -78,20 +78,20 @@ __int64 CmpCreateKeyControlBlock(__int64 a1, int a2, __int64 a3, ULONG_PTR a4, c
   _WORD *v43; // rcx
   void *v44; // rcx
   unsigned int v45[4]; // [rsp+20h] [rbp-58h] BYREF
-  __int128 v46; // [rsp+30h] [rbp-48h] BYREF
+  UNICODE_STRING v46; // [rsp+30h] [rbp-48h] BYREF
   unsigned int v47; // [rsp+80h] [rbp+8h] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+98h] [rbp+20h]
   __int64 v49; // [rsp+B0h] [rbp+38h] BYREF
-  va_list va; // [rsp+B0h] [rbp+38h]
-  __int64 v51; // [rsp+B8h] [rbp+40h]
-  ULONG_PTR *v52; // [rsp+C0h] [rbp+48h]
+  __int64 v50; // [rsp+B8h] [rbp+40h]
+  ULONG_PTR *v51; // [rsp+C0h] [rbp+48h]
   va_list va1; // [rsp+C8h] [rbp+50h] BYREF
+  va_list va; // [rsp+B0h] [rbp+38h]
 
   va_start(va1, a6);
   va_start(va, a6);
   v49 = va_arg(va1, _QWORD);
-  v51 = va_arg(va1, _QWORD);
-  v52 = va_arg(va1, ULONG_PTR *);
+  v50 = va_arg(va1, _QWORD);
+  v51 = va_arg(va1, ULONG_PTR *);
   BugCheckParameter2 = a4;
   *(_QWORD *)v45 = 0LL;
   HvpGetCellContextReinitialize((__int64)v45);
@@ -99,13 +99,13 @@ __int64 CmpCreateKeyControlBlock(__int64 a1, int a2, __int64 a3, ULONG_PTR a4, c
   {
     return 3221225524LL;
   }
-  v9 = v51;
-  v10 = a6;
+  v9 = v50;
+  v10 = (UNICODE_STRING *)a6;
   v46 = 0LL;
   v11 = *(_QWORD *)(*(_QWORD *)(a1 + 1648)
                   + 24
                   * ((unsigned int)(*(_DWORD *)(a1 + 1656) - 1) & ((101027
-                                                                  * ((unsigned int)v51 ^ ((unsigned int)v51 >> 9))) ^ ((unsigned __int64)(101027 * ((unsigned int)v51 ^ ((unsigned int)v51 >> 9))) >> 9)))
+                                                                  * ((unsigned int)v50 ^ ((unsigned int)v50 >> 9))) ^ ((unsigned __int64)(101027 * ((unsigned int)v50 ^ ((unsigned int)v50 >> 9))) >> 9)))
                   + 16);
   if ( !v11 )
   {
@@ -128,7 +128,7 @@ __int64 CmpCreateKeyControlBlock(__int64 a1, int a2, __int64 a3, ULONG_PTR a4, c
     {
       break;
     }
-    if ( !(unsigned int)CmpCompareCompressedName((__int64)v10, (unsigned __int8 *)(v13 + 26), v14, 2) )
+    if ( !(unsigned int)CmpCompareCompressedName(v10, (unsigned __int8 *)(v13 + 26), v14, 2) )
     {
       goto LABEL_9;
     }
@@ -139,10 +139,10 @@ LABEL_4:
       goto LABEL_10;
     }
   }
-  *((_QWORD *)&v46 + 1) = v13 + 26;
-  LOWORD(v46) = v14;
-  WORD1(v46) = v14;
-  if ( (unsigned int)CmpCompareUnicodeString((__int64)v10, (__int64)&v46, 2) )
+  v46.Buffer = (wchar_t *)(v13 + 26);
+  v46.Length = v14;
+  v46.MaximumLength = v14;
+  if ( (unsigned int)CmpCompareUnicodeString(v10, &v46, 2) )
   {
     goto LABEL_4;
   }
@@ -150,7 +150,7 @@ LABEL_9:
   if ( v11 == 16 )
   {
 LABEL_10:
-    if ( v10->m128i_u16[0] + 2 + (unsigned int)CmpKeyFullNameLength(a3) > 0xFFFF )
+    if ( v10->Length + 2 + (unsigned int)CmpKeyFullNameLength(a3) > 0xFFFF )
     {
       return 3221225485LL;
     }
@@ -187,7 +187,7 @@ LABEL_10:
         *(_DWORD *)(v16 + 280) = 0;
         *(_DWORD *)(v16 + 284) = -1;
         *(_QWORD *)(v16 + 288) = 0LL;
-        NameControlBlock = CmpGetNameControlBlock(v10, (unsigned int *)va);
+        NameControlBlock = CmpGetNameControlBlock((__m128i *)v10, (unsigned int *)va);
         *(_QWORD *)(v16 + 80) = NameControlBlock;
         if ( !NameControlBlock )
         {
@@ -394,7 +394,7 @@ LABEL_63:
           {
             CmpEtwDumpKcb(v16, 22);
           }
-          *v52 = v16;
+          *v51 = v16;
           return 0LL;
         }
       }
@@ -408,7 +408,7 @@ LABEL_63:
   {
     CmpReferenceKeyControlBlockLockNotHeld((volatile signed __int64 *)(v11 - 16));
     result = 0LL;
-    *v52 = v12;
+    *v51 = v12;
   }
   return result;
 }

@@ -30,7 +30,7 @@ void __fastcall NtfsRemoveReparsePoint(_QWORD *a1, LARGE_INTEGER *a2)
   char v5; // r15
   __int64 v6; // r9
   __int64 v7; // r8
-  int HighPart; // esi
+  LONG HighPart; // esi
   __int64 v9; // r8
   __int64 v10; // r9
   __int64 v11; // rax

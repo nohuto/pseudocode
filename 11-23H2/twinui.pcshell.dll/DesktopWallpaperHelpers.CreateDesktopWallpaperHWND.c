@@ -34,7 +34,7 @@ __int64 __fastcall DesktopWallpaperHelpers::CreateDesktopWallpaperHWND(
   v15.cbSize = 80;
   v15.style = 0x4000;
   v15.lpfnWndProc = (WNDPROC)DefWindowProcW;
-  v15.hInstance = &_ImageBase;
+  v15.hInstance = (HINSTANCE)&_ImageBase;
   v15.lpszClassName = L"DesktopWallpaperManager";
   if ( RegisterClassExW(&v15) )
   {
@@ -82,7 +82,7 @@ LABEL_9:
              *((_DWORD *)this + 3) - *((_DWORD *)this + 1),
              0LL,
              0LL,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              0LL);
   if ( !Window )
   {

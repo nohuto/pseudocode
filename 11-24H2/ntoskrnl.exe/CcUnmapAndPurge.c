@@ -37,6 +37,6 @@ void __fastcall CcUnmapAndPurge(__int64 a1, char a2)
   while ( v6 != v5 );
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(v4 - 48);
+    ObpPushStackInfo((LIST_ENTRY *)(v4 - 48), 0, 1u, 0x63536343u);
   }
 }

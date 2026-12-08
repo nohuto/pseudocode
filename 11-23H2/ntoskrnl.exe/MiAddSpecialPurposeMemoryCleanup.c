@@ -12,14 +12,14 @@
 
 void __fastcall MiAddSpecialPurposeMemoryCleanup(__int64 a1, volatile signed __int64 **a2)
 {
-  volatile signed __int64 *v2; // rbx
+  _EX_RUNDOWN_REF *v2; // rbx
   struct _KTHREAD *CurrentThread; // rax
   bool v5; // zf
 
-  v2 = *a2;
+  v2 = (_EX_RUNDOWN_REF *)*a2;
   if ( *a2 )
   {
-    if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v2);
     }

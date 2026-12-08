@@ -8,44 +8,44 @@
  *     wcslen_0
  */
 
-_WORD *__fastcall std::_Mpunct<wchar_t>::_Getvals<wchar_t>(__int64 a1, __int64 a2, __int64 a3)
+_WORD *__fastcall std::_Mpunct<wchar_t>::_Getvals<wchar_t>(__int64 a1, __int64 a2, struct lconv *a3)
 {
   const wchar_t *v5; // rsi
   unsigned __int64 v6; // rdi
   void *v7; // rbx
-  const wchar_t *v8; // rsi
+  wchar_t *W_positive_sign; // rsi
   unsigned __int64 v9; // rdi
   void *v10; // rbx
-  const wchar_t *v11; // rsi
+  wchar_t *W_negative_sign; // rsi
   unsigned __int64 v12; // rdi
   void *v13; // rbx
   _WORD *result; // rax
 
-  v5 = *(const wchar_t **)((-(__int64)(*(_BYTE *)(a1 + 68) != 0) & 0xFFFFFFFFFFFFFFF8uLL) + a3 + 112);
+  v5 = *(wchar_t **)((char *)&a3->_W_currency_symbol + (-(__int64)(*(_BYTE *)(a1 + 68) != 0) & 0xFFFFFFFFFFFFFFF8uLL));
   v6 = wcslen_0(v5) + 1;
   v7 = operator new[](saturated_mul(v6, 2uLL));
   memcpy_0(v7, v5, 2 * v6);
   *(_QWORD *)(a1 + 32) = v7;
-  v8 = &Src;
-  if ( *(_BYTE *)(a3 + 86) <= 4u )
+  W_positive_sign = (wchar_t *)&Src;
+  if ( a3->p_sign_posn <= 4u )
   {
-    v8 = *(const wchar_t **)(a3 + 136);
+    W_positive_sign = a3->_W_positive_sign;
   }
-  v9 = wcslen_0(v8) + 1;
+  v9 = wcslen_0(W_positive_sign) + 1;
   v10 = operator new[](saturated_mul(v9, 2uLL));
-  memcpy_0(v10, v8, 2 * v9);
+  memcpy_0(v10, W_positive_sign, 2 * v9);
   *(_QWORD *)(a1 + 40) = v10;
-  v11 = L"-";
-  if ( *(_BYTE *)(a3 + 87) <= 4u )
+  W_negative_sign = (wchar_t *)L"-";
+  if ( a3->n_sign_posn <= 4u )
   {
-    v11 = *(const wchar_t **)(a3 + 144);
+    W_negative_sign = a3->_W_negative_sign;
   }
-  v12 = wcslen_0(v11) + 1;
+  v12 = wcslen_0(W_negative_sign) + 1;
   v13 = operator new[](saturated_mul(v12, 2uLL));
-  memcpy_0(v13, v11, 2 * v12);
+  memcpy_0(v13, W_negative_sign, 2 * v12);
   *(_QWORD *)(a1 + 48) = v13;
-  *(_WORD *)(a1 + 24) = **(_WORD **)(a3 + 120);
-  result = *(_WORD **)(a3 + 128);
+  *(_WORD *)(a1 + 24) = *a3->_W_mon_decimal_point;
+  result = a3->_W_mon_thousands_sep;
   *(_WORD *)(a1 + 26) = *result;
   return result;
 }

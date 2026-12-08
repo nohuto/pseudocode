@@ -20,7 +20,7 @@ void __fastcall IoUnregisterIoTracking(_QWORD *P)
   signed __int8 v4; // cf
   __int64 *v5; // rsi
   _QWORD *v6; // rdx
-  PVOID *v7; // rax
+  _QWORD **v7; // rax
   struct _KTHREAD *v8; // rax
   bool v9; // zf
 
@@ -40,7 +40,7 @@ void __fastcall IoUnregisterIoTracking(_QWORD *P)
     *((_BYTE *)v5 + 10) = 1;
   }
   v6 = (_QWORD *)*P;
-  if ( *(_QWORD **)(*P + 8LL) != P || (v7 = (PVOID *)P[1], *v7 != P) )
+  if ( *(_QWORD **)(*P + 8LL) != P || (v7 = (_QWORD **)P[1], *v7 != P) )
   {
     __fastfail(3u);
   }

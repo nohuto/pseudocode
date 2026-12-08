@@ -101,7 +101,7 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
   __m128i *v50; // [rsp+E0h] [rbp-20h] BYREF
   __m128i *v51; // [rsp+E8h] [rbp-18h] BYREF
   __int128 *v52; // [rsp+F0h] [rbp-10h] BYREF
-  __int64 v53; // [rsp+F8h] [rbp-8h] BYREF
+  RTL_SRWLOCK v53; // [rsp+F8h] [rbp-8h] BYREF
   LPVOID pv; // [rsp+100h] [rbp+0h] BYREF
   unsigned int v55; // [rsp+108h] [rbp+8h]
   HWND v56; // [rsp+110h] [rbp+10h] BYREF
@@ -178,7 +178,7 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
   v42 = 0LL;
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
     &v53,
-    &v40);
+    (RECT *)&v40);
   v57 = &v40;
   v9 = 0;
   v58 = 0;

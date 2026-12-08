@@ -28,5 +28,5 @@ __int64 __fastcall PopFanUpdateCsState(char a1)
     byte_140F0C265 = 1;
     qword_140F0C278 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
   }
-  return PopReleaseRwLock(&PopFanLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopFanLock);
 }

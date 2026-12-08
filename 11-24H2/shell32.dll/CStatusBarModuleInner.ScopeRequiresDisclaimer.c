@@ -62,7 +62,9 @@ __int64 __fastcall CStatusBarModuleInner::ScopeRequiresDisclaimer(
     {
       v16 = 4;
       v15[0] = 1;
-      StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(v15, &v16);
+      StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
+        v15,
+        (_EVENT_DATA_DESCRIPTOR *)&v16);
       *a2 = 1;
       wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
         (void **)&pidl1,
@@ -77,7 +79,9 @@ LABEL_6:
   {
     v16 = 4;
     v15[0] = 1;
-    StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(v15, &v16);
+    StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
+      v15,
+      (_EVENT_DATA_DESCRIPTOR *)&v16);
     *a2 = 1;
   }
   else if ( ((int (__fastcall *)(IUnknown *, __int64, unsigned __int16 **))punk->lpVtbl[1].Release)(

@@ -16,22 +16,22 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBrokerDevice::a
 {
   int v6; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  struct IUnknown *v9; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+30h] [rbp+8h] BYREF
 
   if ( a2 )
   {
-    v9 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v9);
+    v9.lpVtbl = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v9);
     v6 = Windows::Internal::Details::CreateGitHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,Windows::Internal::GitPtrSupportsAgile<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>>>(
            a2,
            &v9);
     if ( v6 >= 0 )
     {
-      if ( v9 )
+      if ( v9.lpVtbl )
       {
         v6 = Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBroker *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,Microsoft::WRL::InvokeModeOptions<-2>>::AddInternal(
                a1 + 152,
-               v9,
+               (struct IUnknown *)v9.lpVtbl,
                a2->lpVtbl[1].QueryInterface,
                a3);
       }
@@ -40,7 +40,7 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBrokerDevice::a
         v6 = -2147024809;
       }
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v9);
+    Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v9);
     if ( v6 >= 0 )
     {
       return 0LL;

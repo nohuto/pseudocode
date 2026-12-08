@@ -7,14 +7,21 @@
  *     SegLibPvtGetTcpDataOffset
  */
 
-__int64 __fastcall SegLibPvtLsoInitialize(__int64 a1, __int64 a2, char a3, __int64 a4, __int64 a5, __int16 a6, char a7)
+__int64 __fastcall SegLibPvtLsoInitialize(
+        __int64 a1,
+        PNET_BUFFER_LIST a2,
+        char a3,
+        __int64 a4,
+        __int64 a5,
+        __int16 a6,
+        char a7)
 {
-  __int64 v7; // rbx
+  PVOID v7; // rbx
   unsigned int v8; // esi
   char v12; // r14
   int IsEnabledDeviceUsageNoInline; // eax
   NTSTATUS TcpDataOffset; // ebp
-  unsigned __int16 v15; // dx
+  __int64 v15; // rdx
   int v16; // eax
   unsigned __int64 v17; // rcx
   char v18; // r8
@@ -26,7 +33,7 @@ __int64 __fastcall SegLibPvtLsoInitialize(__int64 a1, __int64 a2, char a3, __int
   v8 = 0;
   if ( !a5 )
   {
-    v7 = *(_QWORD *)(a2 + 160);
+    v7 = a2->NetBufferListInfo[2];
   }
   v12 = 1;
   if ( (Feature_NVBugFixes2611__private_featureState & 0x10) != 0 )
@@ -39,8 +46,8 @@ __int64 __fastcall SegLibPvtLsoInitialize(__int64 a1, __int64 a2, char a3, __int
   }
   if ( IsEnabledDeviceUsageNoInline )
   {
-    v8 = v7 & 0xFFFFF;
-    if ( (v7 & 0xFFFFF) == 0 )
+    v8 = (unsigned int)v7 & 0xFFFFF;
+    if ( ((unsigned int)v7 & 0xFFFFF) == 0 )
     {
       return (unsigned int)-1071448043;
     }
@@ -48,7 +55,7 @@ __int64 __fastcall SegLibPvtLsoInitialize(__int64 a1, __int64 a2, char a3, __int
   *(_BYTE *)(a1 + 26) = a3;
   v15 = ((unsigned int)v7 >> 20) & 0x3FF;
   *(_WORD *)(a1 + 22) = v15;
-  TcpDataOffset = SegLibPvtGetTcpDataOffset(*(PNET_BUFFER *)(a2 + 8), v15, (USHORT *)(a1 + 24));
+  TcpDataOffset = SegLibPvtGetTcpDataOffset(a2->FirstNetBuffer, v15, (USHORT *)(a1 + 24));
   if ( TcpDataOffset < 0 )
   {
     return (unsigned int)TcpDataOffset;
@@ -63,7 +70,7 @@ __int64 __fastcall SegLibPvtLsoInitialize(__int64 a1, __int64 a2, char a3, __int
   }
   if ( !v16 )
   {
-    v8 = v7 & 0xFFFFF;
+    v8 = (unsigned int)v7 & 0xFFFFF;
   }
   v17 = *(unsigned __int8 *)(a1 + 26) + 20LL;
   v18 = *(_BYTE *)(a1 + 27) & 0xDF ^ (32 * (a7 & 1));
@@ -77,13 +84,13 @@ __int64 __fastcall SegLibPvtLsoInitialize(__int64 a1, __int64 a2, char a3, __int
   }
   else
   {
-    v21 = *(_DWORD *)(*(_QWORD *)(a2 + 8) + 24LL) - *(unsigned __int16 *)(a1 + 24);
+    v21 = *(_DWORD *)(a2->Link.Region + 24) - *(unsigned __int16 *)(a1 + 24);
     *(_QWORD *)(a1 + 4) = v21;
     if ( v21 )
     {
       *(_DWORD *)(a1 + 8) = (v21 - 1) / v8;
     }
-    if ( (v7 & 0x40000000) == 0 || (int)v7 >= 0 )
+    if ( ((unsigned int)v7 & 0x40000000) == 0 || (int)v7 >= 0 )
     {
       v12 = 0;
     }

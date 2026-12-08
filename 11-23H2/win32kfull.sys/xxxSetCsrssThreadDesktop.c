@@ -16,7 +16,7 @@ NTSTATUS __fastcall xxxSetCsrssThreadDesktop(_DWORD *Object, PVOID *a2)
 {
   void *v4; // rcx
   int v5; // eax
-  int v6; // ebx
+  NTSTATUS v6; // ebx
   _DWORD *v7; // rax
   NTSTATUS result; // eax
   ULONG v9; // eax

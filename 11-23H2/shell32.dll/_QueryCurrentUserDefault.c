@@ -15,8 +15,8 @@
 __int64 __fastcall _QueryCurrentUserDefault(const unsigned __int16 *a1, enum ASSOCIATIONTYPE a2, unsigned __int16 **a3)
 {
   int v5; // ebx
-  int v6; // edx
-  int v7; // edx
+  __int32 v6; // edx
+  __int32 v7; // edx
   int v8; // ecx
   void **v11; // rax
   void **v12; // r14

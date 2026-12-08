@@ -33,7 +33,7 @@ __int64 __fastcall PiAuditDeviceStart(__int64 a1)
              0);
   if ( (int)result >= 0 && v5 == 17 && v6 == 1 && (_BYTE)v4 != 0xFF )
   {
-    return PiAuditDeviceOperation(a1, 0, 1);
+    return PiAuditDeviceOperation((UNICODE_STRING *)a1, 0, 1);
   }
   return result;
 }

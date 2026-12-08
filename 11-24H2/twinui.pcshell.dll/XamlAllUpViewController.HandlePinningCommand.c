@@ -59,8 +59,8 @@ void __fastcall XamlAllUpViewController::HandlePinningCommand(__int64 a1, struct
   void **v24; // [rsp+60h] [rbp-19h] BYREF
   _BYTE v25[48]; // [rsp+68h] [rbp-11h] BYREF
   volatile signed __int32 *v26; // [rsp+98h] [rbp+1Fh]
-  __int128 v27; // [rsp+A0h] [rbp+27h] BYREF
-  __int128 v28; // [rsp+B0h] [rbp+37h] BYREF
+  struct tagRECT v27; // [rsp+A0h] [rbp+27h] BYREF
+  struct tagRECT v28; // [rsp+B0h] [rbp+37h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
 
   v4 = a3 - 1505;

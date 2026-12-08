@@ -26,8 +26,7 @@ __int64 __fastcall MiLockDynamicMemoryNestedExclusive(__int64 a1)
   v2 = 0LL;
   _disable();
   LODWORD(result) = CurrentThread->AbEntrySummary;
-  if ( CurrentThread->AbEntrySummary
-    || (result = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread), (_DWORD)result) )
+  if ( CurrentThread->AbEntrySummary || (result = KiAbTryReclaimOrphanedEntries(a1, CurrentThread), (_DWORD)result) )
   {
     _BitScanForward(&v4, result);
     v10 = v4;
@@ -46,7 +45,7 @@ __int64 __fastcall MiLockDynamicMemoryNestedExclusive(__int64 a1)
       while ( v8 != v7 );
       if ( (v7 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -65,7 +64,7 @@ __int64 __fastcall MiLockDynamicMemoryNestedExclusive(__int64 a1)
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140C6B5D8, 0LL) )
   {
-    result = ExfAcquirePushLockExclusiveEx(&qword_140C6B5D8, v2, &qword_140C6B5D8);
+    result = ExfAcquirePushLockExclusiveEx(&qword_140C6B5D8, (__int64 *)v2, (__int64)&qword_140C6B5D8);
   }
   if ( v2 )
   {

@@ -12,7 +12,7 @@ __int64 __fastcall utl::_HashTable<unsigned long,utl::pair<unsigned long const,C
         __int64 a2,
         unsigned int *a3)
 {
-  int v3; // r10d
+  unsigned int v3; // r10d
   unsigned __int64 v5; // r9
   __int64 v7; // rdx
   unsigned __int64 v8; // r8

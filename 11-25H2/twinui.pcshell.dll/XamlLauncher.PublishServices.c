@@ -97,7 +97,7 @@ __int64 __fastcall XamlLauncher::PublishServices(
       v11 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
                          (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v45,
                          (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v52);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 41, v11);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 41, v11);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v45);
       v35 = v4;
       v36 = v10;
@@ -162,7 +162,7 @@ __int64 __fastcall XamlLauncher::PublishServices(
       v22 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
                          (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v46,
                          (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v53);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 46, v22);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 46, v22);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v46);
       v39 = v4;
       v40 = v54;
@@ -226,7 +226,7 @@ __int64 __fastcall XamlLauncher::PublishServices(
       v33 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
                          (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v45,
                          (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v52);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 51, v33);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 51, v33);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v45);
       if ( v54 )
       {

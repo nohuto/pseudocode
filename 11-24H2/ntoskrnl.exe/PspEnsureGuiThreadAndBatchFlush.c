@@ -7,25 +7,25 @@
  *     PsInvokeWin32Callout
  */
 
-__int64 __fastcall PspEnsureGuiThreadAndBatchFlush(__int64 a1)
+__int64 __fastcall PspEnsureGuiThreadAndBatchFlush(struct _KTHREAD *a1)
 {
-  __int64 v2; // rbx
+  _KTRAP_FRAME *TrapFrame; // rbx
   int v3; // eax
   int v5; // [rsp+20h] [rbp-18h]
 
-  if ( (*(_DWORD *)(a1 + 120) & 0x200080) == 0 )
+  if ( (*((_DWORD *)&a1->0 + 1) & 0x200080) == 0 )
   {
-    v2 = *(_QWORD *)(a1 + 144);
+    TrapFrame = a1->TrapFrame;
     v3 = PsConvertToGuiThread();
-    *(_QWORD *)(a1 + 144) = v2;
+    a1->TrapFrame = TrapFrame;
     if ( v3 < 0 )
     {
       return 3221225473LL;
     }
   }
-  if ( *(_DWORD *)(*(_QWORD *)(a1 + 240) + 5952LL) )
+  if ( *((_DWORD *)a1->Teb + 1488) )
   {
-    v5 = *(_DWORD *)(*(_QWORD *)(a1 + 240) + 5952LL);
+    v5 = *((_DWORD *)a1->Teb + 1488);
     PsInvokeWin32Callout(7, 0LL, 0, 0LL, v5);
   }
   return 0LL;

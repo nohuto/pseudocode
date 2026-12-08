@@ -52,11 +52,11 @@ __int64 __fastcall DeriveAudioProcessingModeConfiguration(
         struct _GUID *a13,
         struct _GUID *a14,
         struct _GUID *a15,
-        _OWORD *a16)
+        GUID *a16)
 {
   __int64 v18; // r13
   struct _GUID *v19; // r14
-  _OWORD *v20; // rsi
+  _OWORD *p_Data1; // rsi
   GUID v21; // xmm9
   EffectPack *v22; // rcx
   const char *v23; // r9
@@ -64,7 +64,7 @@ __int64 __fastcall DeriveAudioProcessingModeConfiguration(
   struct _GUID *v25; // r14
   int v26; // ebx
   unsigned int v27; // ebx
-  int v28; // esi
+  enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 v28; // esi
   __int64 v29; // r12
   __int64 v30; // rax
   char v31; // r13
@@ -116,7 +116,7 @@ __int64 __fastcall DeriveAudioProcessingModeConfiguration(
   v65 = a14;
   v19 = a15;
   v63 = a15;
-  v20 = a16;
+  p_Data1 = &a16->Data1;
   v54 = a16;
   v21 = GUID_00000000_0000_0000_0000_000000000000;
   v69 = GUID_00000000_0000_0000_0000_000000000000;
@@ -195,7 +195,7 @@ __int64 __fastcall DeriveAudioProcessingModeConfiguration(
     }
     v21 = v33;
 LABEL_52:
-    v20 = v54;
+    p_Data1 = v54;
 LABEL_24:
     if ( v66 )
     {
@@ -213,9 +213,9 @@ LABEL_24:
     {
       *v19 = v34;
     }
-    if ( v20 )
+    if ( p_Data1 )
     {
-      *v20 = v21;
+      *p_Data1 = v21;
     }
     return 0LL;
   }
@@ -241,7 +241,7 @@ LABEL_24:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x3AE,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\vadserver.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\vadserver.cpp",
                            v23);
   }
   if ( a5 > 1 || (unsigned int)v18 >= 0x18 )
@@ -319,7 +319,7 @@ LABEL_15:
     {
       v32 = v69;
       v33 = v61;
-      v20 = v54;
+      p_Data1 = v54;
       v19 = v63;
 LABEL_102:
       v34 = v62;
@@ -366,7 +366,7 @@ LABEL_19:
         v33 = *(struct _GUID *)(*(_QWORD *)v25->Data4 + 8 * v29);
         v34 = v33;
 LABEL_23:
-        v20 = v54;
+        p_Data1 = v54;
         v19 = v63;
         goto LABEL_24;
       }
@@ -478,7 +478,7 @@ LABEL_71:
       v31 = 0;
     }
 LABEL_94:
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v46);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v46);
 LABEL_95:
     v27 = v56;
     goto LABEL_19;
@@ -493,7 +493,7 @@ LABEL_95:
     718LL,
     (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\vadserver.cpp",
     (const char *)0x8889000ALL);
-  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v46);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v46);
 LABEL_92:
   wil::details::in1diag3::Return_Hr(
     retaddr,

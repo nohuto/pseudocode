@@ -28,13 +28,13 @@ __int64 __fastcall MiReadWriteVirtualMemory(
   __int64 v14; // rax
   __int64 v15; // rax
   _QWORD *v16; // rdi
-  __int64 v17; // rcx
+  unsigned __int64 v17; // rcx
   int v18; // ebx
   _KPROCESS *Process; // r15
   _KPROCESS *v20; // rsi
   char *v21; // r14
   int v22; // eax
-  ULONG Tag[2]; // [rsp+20h] [rbp-68h]
+  size_t Tag; // [rsp+20h] [rbp-68h]
   KPROCESSOR_MODE v25; // [rsp+40h] [rbp-48h]
   __int64 v26; // [rsp+48h] [rbp-40h] BYREF
   PVOID Object[2]; // [rsp+50h] [rbp-38h] BYREF
@@ -116,31 +116,15 @@ __int64 __fastcall MiReadWriteVirtualMemory(
       v20 = (_KPROCESS *)Object[0];
       if ( (*((_BYTE *)Object[0] + 992) & 1) == 0 || Process == Object[0] || *((_QWORD *)Object[0] + 175) )
       {
-        *(_QWORD *)Tag = a4;
+        Tag = a4;
         v21 = a2;
         if ( a6 == 16 )
         {
-          v22 = MiCopyVirtualMemory(
-                  (__int64)Object[0],
-                  a2,
-                  (ULONG_PTR)Process,
-                  a3,
-                  *(size_t *)Tag,
-                  v25,
-                  (size_t *)&v26,
-                  a7);
+          v22 = MiCopyVirtualMemory((__int64)Object[0], a2, (ULONG_PTR)Process, a3, Tag, v25, (size_t *)&v26, a7);
         }
         else
         {
-          v22 = MiCopyVirtualMemory(
-                  (__int64)Process,
-                  a3,
-                  (ULONG_PTR)Object[0],
-                  a2,
-                  *(size_t *)Tag,
-                  v25,
-                  (size_t *)&v26,
-                  0);
+          v22 = MiCopyVirtualMemory((__int64)Process, a3, (ULONG_PTR)Object[0], a2, Tag, v25, (size_t *)&v26, 0);
         }
         v18 = v22;
       }

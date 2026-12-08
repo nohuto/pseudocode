@@ -33,7 +33,7 @@ LABEL_9:
     {
       v9 = 1;
       std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>::emplace_back<ATL::CComPtr<ISessionInternalEvents> &,int>(
-        (__int64)&lpCriticalSection[1],
+        lpCriticalSection + 1,
         a2,
         (int *)&v9);
     }
@@ -42,7 +42,7 @@ LABEL_9:
       v9 = wil::details::in1diag3::Return_CaughtException(
              retaddr,
              (void *)0x85,
-             (unsigned int)"avcore\\audiocore\\Include\\LockedList.h",
+             (__int64)"avcore\\audiocore\\Include\\LockedList.h",
              v6);
       wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(v10);
       return v9;

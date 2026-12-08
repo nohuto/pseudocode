@@ -93,7 +93,7 @@ void KiUpdateProcessConcurrencyCounts(void)
         ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)i + 16);
         if ( (v16[3] & 1) != 0 )
         {
-          KiReleaseProcessLockExclusive((__int64)i, CurrentIrql);
+          KiReleaseProcessLockExclusive((struct _KPROCESS *)i, CurrentIrql);
         }
         else
         {

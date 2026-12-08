@@ -28,9 +28,9 @@ __int64 __fastcall PiQueryDeviceRelations(__int64 a1, int a2, unsigned int *a3, 
   __int64 v10; // rbx
   struct _KTHREAD *CurrentThread; // rax
   unsigned int v12; // esi
-  _QWORD *v13; // rax
-  _QWORD *v14; // r13
-  __int64 v15; // r14
+  struct _DEVICE_OBJECT *v13; // rax
+  struct _DEVICE_OBJECT *v14; // r13
+  _DWORD *DeviceNode; // r14
   _QWORD *v16; // rax
   _DWORD *Pool2; // rax
   _DWORD *v18; // r8
@@ -47,7 +47,7 @@ __int64 __fastcall PiQueryDeviceRelations(__int64 a1, int a2, unsigned int *a3, 
   PVOID P; // [rsp+30h] [rbp-59h] BYREF
   int v31; // [rsp+38h] [rbp-51h]
   unsigned int *v32; // [rsp+40h] [rbp-49h]
-  _QWORD *v33; // [rsp+48h] [rbp-41h]
+  struct _DEVICE_OBJECT *v33; // [rsp+48h] [rbp-41h]
   __int16 v34; // [rsp+50h] [rbp-39h] BYREF
   int v35; // [rsp+58h] [rbp-31h]
   _GROUP_AFFINITY PreviousAffinity; // [rsp+98h] [rbp+Fh] BYREF
@@ -95,13 +95,13 @@ __int64 __fastcall PiQueryDeviceRelations(__int64 a1, int a2, unsigned int *a3, 
   v12 = 0;
   --CurrentThread->KernelApcDisable;
   ExAcquireResourceSharedLite(&IopDeviceTreeLock, 1u);
-  v13 = PnpDeviceObjectFromDeviceInstanceWithTag(a1, 0x43706E50u);
+  v13 = (struct _DEVICE_OBJECT *)PnpDeviceObjectFromDeviceInstanceWithTag(a1, 0x43706E50u);
   v33 = v13;
   v14 = v13;
   if ( v13 )
   {
-    v15 = *(_QWORD *)(v13[39] + 40LL);
-    if ( (unsigned int)(*(_DWORD *)(v15 + 300) - 789) <= 1 )
+    DeviceNode = v13->DeviceObjectExtension->DeviceNode;
+    if ( (unsigned int)(DeviceNode[75] - 789) <= 1 )
     {
       v19 = -1073741810;
 LABEL_19:
@@ -114,7 +114,7 @@ LABEL_19:
       v34 = 1819;
       v35 = v10;
       PreviousAffinity = 0LL;
-      v29 = PnpSetDeviceAffinityThread((__int64)v14, &PreviousAffinity);
+      v29 = PnpSetDeviceAffinityThread(v14, &PreviousAffinity);
       v31 = IopSynchronousCall(v14, (__int64)&v34, STATUS_NOT_SUPPORTED, 0LL, &P);
       v19 = v31;
       if ( v29 )
@@ -130,7 +130,7 @@ LABEL_19:
     }
     else
     {
-      v16 = *(_QWORD **)(v15 + 8);
+      v16 = (_QWORD *)*((_QWORD *)DeviceNode + 1);
       while ( v16 )
       {
         v16 = (_QWORD *)*v16;
@@ -147,7 +147,7 @@ LABEL_19:
       }
       v19 = 0;
       *Pool2 = v10;
-      v20 = *(__int64 ***)(v15 + 8);
+      v20 = (__int64 **)*((_QWORD *)DeviceNode + 1);
       v21 = 0LL;
       v31 = 0;
       while ( v20 && (unsigned int)v21 < (unsigned int)v10 )

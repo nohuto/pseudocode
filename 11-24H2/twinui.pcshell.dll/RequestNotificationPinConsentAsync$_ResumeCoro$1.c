@@ -261,8 +261,8 @@ LABEL_22:
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)(a1 + 568));
       }
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
-        (__int64 *)(*(_QWORD *)(a1 + 528) + 104LL),
-        (__int64 *)(a1 + 504));
+        (RTL_SRWLOCK *)(*(_QWORD *)(a1 + 528) + 104LL),
+        (struct IUnknown *)(a1 + 504));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 504));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 400));
       __1__event_revoker_UIToastNotification_Notifications_UI_Windows_winrt___MP8type___abi_UIToastNotification_Notifications_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BHA_AA_impl_winrt__QEAA_XZ((__int64 *)(a1 + 352));

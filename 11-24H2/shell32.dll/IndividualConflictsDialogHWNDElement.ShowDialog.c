@@ -25,7 +25,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::ShowDialog(
         __int64 a6,
         const DLGTEMPLATE *a7)
 {
-  _UNKNOWN **v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   unsigned int v12; // edi
   int v13; // ebx
   DPI_AWARENESS_CONTEXT v14; // r14
@@ -37,20 +37,20 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::ShowDialog(
 
   v19 = a6;
   hDialogTemplate = a7;
-  v11 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v11 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
-    v11 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
+    v11 = WPP_GLOBAL_Control;
   }
   v12 = 0;
   if ( (unsigned int)(a2 - 1) > 1 && (unsigned int)(a2 - 7) > 1 )
   {
     v13 = -2147024809;
 LABEL_17:
-    if ( v11 != &WPP_GLOBAL_Control && (*((_BYTE *)v11 + 28) & 2) != 0 )
+    if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d((__int64)v11[2], 0x1Bu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v13);
+      WPP_SF_d(v11->Logger, 0x1Bu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v13);
     }
     return v12;
   }
@@ -95,7 +95,7 @@ LABEL_17:
   if ( v13 < 0 )
   {
 LABEL_16:
-    v11 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v11 = WPP_GLOBAL_Control;
     goto LABEL_17;
   }
   return v12;

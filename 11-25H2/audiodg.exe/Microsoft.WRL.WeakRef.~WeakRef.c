@@ -19,5 +19,5 @@
 // attributes: thunk
 void __fastcall Microsoft::WRL::WeakRef::~WeakRef(__int64 *this)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(this);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)this);
 }

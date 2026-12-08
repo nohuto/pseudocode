@@ -101,7 +101,7 @@ LABEL_6:
   }
   if ( v9 )
   {
-    TppCleanupGroupMemberCallbackProlog(a1, a2 - 200);
+    TppCleanupGroupMemberCallbackProlog((_TP_CALLBACK_INSTANCE *)a1, a2 - 200);
     SharedData = NtCurrentPeb()->SharedData;
     if ( SharedData && *SharedData )
     {

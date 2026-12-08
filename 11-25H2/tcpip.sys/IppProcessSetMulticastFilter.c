@@ -50,6 +50,6 @@ __int64 __fastcall IppProcessSetMulticastFilter(
       v14 = 0;
     }
   }
-  IppTraceSessionMulticastOp(7, v13, *(int **)(a1 + 40), (unsigned __int64)a5, 0LL, v14);
+  IppTraceSessionMulticastOp(7, v13, *(int **)(a1 + 40), a5, 0LL, v14);
   return (unsigned int)v14;
 }

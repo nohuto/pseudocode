@@ -134,7 +134,7 @@ LABEL_28:
   }
   if ( *v11 && tip::details::test_common_data<0>::has_ever_started(*v11 + 8LL) )
   {
-    std::shared_ptr<PeoplePaneViewInfo>::reset((_QWORD *)this + 247);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)((char *)this + 1976));
   }
   v16 = tip::tip_test<KeyboardHostingTipTests::_tip_InputAppActivationTest>::ensure_data((_QWORD *)this + 247);
   tip::details::test_common_data<0>::start(*v16 + 8LL, &v31);

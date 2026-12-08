@@ -118,7 +118,7 @@ void __fastcall MiRestoreTransitionPte(ULONG_PTR BugCheckParameter2, char a2)
   else
   {
     v12 = 48 * (v9 & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-    v4 = (_QWORD *)(MiMapPageInHyperSpaceWorker(v9 & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL)
+    v4 = (_QWORD *)(MiMapPageInHyperSpaceWorker(v9 & 0xFFFFFFFFFFLL, 0LL, 0x80000000)
                   + 8LL * ((*(_DWORD *)(BugCheckParameter2 + 8) >> 3) & 0x1FF));
   }
   v13 = 0;
@@ -219,7 +219,7 @@ LABEL_8:
 LABEL_53:
           v21 = (unsigned int)dword_140C680A8;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
       }
       else
       {

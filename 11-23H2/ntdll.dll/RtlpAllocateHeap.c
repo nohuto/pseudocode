@@ -86,7 +86,7 @@ PVOID __fastcall RtlpAllocateHeap(__int64 a1, ULONG a2, SIZE_T a3, unsigned __in
   __int64 v50; // rcx
   char v51; // r12
   __int64 v52; // rax
-  __int64 v53; // r9
+  unsigned __int64 v53; // r9
   unsigned __int64 v54; // r14
   __int64 v55; // rdx
   unsigned __int64 v56; // r15
@@ -128,7 +128,7 @@ PVOID __fastcall RtlpAllocateHeap(__int64 a1, ULONG a2, SIZE_T a3, unsigned __in
   unsigned __int64 v92; // rcx
   unsigned __int64 v93; // rdi
   unsigned __int64 v94; // rax
-  unsigned __int64 v95; // rdx
+  SIZE_T v95; // rdx
   __int64 *v96; // rcx
   unsigned __int16 LFHContext; // ax
   SIZE_T v98; // rdi
@@ -195,7 +195,7 @@ PVOID __fastcall RtlpAllocateHeap(__int64 a1, ULONG a2, SIZE_T a3, unsigned __in
   _DWORD *SharedData; // rcx
   _BYTE *v160; // rcx
   void *v161; // rdi
-  __int64 v163; // rax
+  SIZE_T v163; // rax
   unsigned __int64 v164; // r15
   _RTL_CRITICAL_SECTION *v165; // rdi
   signed __int32 v167; // esi
@@ -228,7 +228,7 @@ PVOID __fastcall RtlpAllocateHeap(__int64 a1, ULONG a2, SIZE_T a3, unsigned __in
   unsigned __int64 v194; // [rsp+C8h] [rbp-190h]
   unsigned int NtGlobalFlag; // [rsp+D0h] [rbp-188h]
   unsigned int *v196; // [rsp+D8h] [rbp-180h]
-  __int64 *v197; // [rsp+E0h] [rbp-178h]
+  __int64 v197; // [rsp+E0h] [rbp-178h]
   unsigned __int64 v198; // [rsp+E8h] [rbp-170h]
   SIZE_T v199; // [rsp+F0h] [rbp-168h]
   __int64 v200; // [rsp+F8h] [rbp-160h]
@@ -1256,7 +1256,7 @@ LABEL_97:
                   }
                   if ( (LockCount & 2) != 0 )
                   {
-                    RtlpUnWaitCriticalSectionEx((__int64)v72, LockSemaphore);
+                    RtlpUnWaitCriticalSectionEx(v72, LockSemaphore);
                   }
                 }
                 v67 = v186;
@@ -1372,7 +1372,7 @@ LABEL_197:
       goto LABEL_402;
     }
   }
-  v197 = (__int64 *)(a1 + 336);
+  v197 = a1 + 336;
   for ( i = *(__int64 **)(a1 + 312); ; i = (__int64 *)*i )
   {
     v18 = *((unsigned int *)i + 2);
@@ -1523,7 +1523,7 @@ LABEL_46:
     v182 = v19;
     v193 = v19;
   }
-  if ( v197 == v21 )
+  if ( (__int64 *)v197 == v21 )
   {
     v11 = v172;
   }
@@ -1671,7 +1671,7 @@ LABEL_402:
         }
         if ( (v167 & 2) != 0 )
         {
-          RtlpUnWaitCriticalSectionEx((__int64)v165, DeferredCriticalSectionEvent);
+          RtlpUnWaitCriticalSectionEx(v165, DeferredCriticalSectionEvent);
         }
       }
     }

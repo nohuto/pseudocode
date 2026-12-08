@@ -35,7 +35,7 @@ __int64 __fastcall PopRequestRead(ULONG_PTR BugCheckParameter3, __int64 a2, int 
   unsigned __int64 v17; // rax
   unsigned __int64 IoLocation; // rax
   unsigned __int64 v19; // rdi
-  unsigned __int64 v20; // rdi
+  ULONG_PTR v20; // rdi
   unsigned int v21; // r8d
   __int64 v22; // r12
   unsigned __int64 v23; // r15
@@ -44,7 +44,7 @@ __int64 __fastcall PopRequestRead(ULONG_PTR BugCheckParameter3, __int64 a2, int 
   int v26; // ebp
   unsigned __int64 v27; // rax
   _UNKNOWN *retaddr; // [rsp+68h] [rbp+0h] BYREF
-  unsigned __int64 v29; // [rsp+70h] [rbp+8h] BYREF
+  ULONG_PTR v29; // [rsp+70h] [rbp+8h] BYREF
   __int64 v30; // [rsp+78h] [rbp+10h]
   int v31; // [rsp+80h] [rbp+18h]
 

@@ -67,7 +67,7 @@ __int64 __fastcall GetAppIdForExtensionListItem(struct IExtensionListItem *a1, u
           if ( v6 >= 0 )
           {
             StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-            v6 = _AllocString<CTCoAllocPolicy>(v13, v12, StringRawBuffer, a2);
+            v6 = _AllocString<CTCoAllocPolicy>(v13, v12, StringRawBuffer, (HSTRING_HEADER *)a2);
           }
           Windows::Internal::String::~String(&string);
         }

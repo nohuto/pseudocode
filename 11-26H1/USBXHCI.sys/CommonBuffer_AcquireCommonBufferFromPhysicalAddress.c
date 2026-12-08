@@ -74,7 +74,7 @@ LABEL_16:
     v11 = NewMdl;
     goto LABEL_17;
   }
-  v13 = MmMapLockedPagesSpecifyCache(NewMdl, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010u);
+  v13 = MmMapLockedPagesSpecifyCache(NewMdl, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010);
   if ( !v13 )
   {
     v14 = 0LL;

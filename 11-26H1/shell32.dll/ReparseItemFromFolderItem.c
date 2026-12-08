@@ -39,7 +39,7 @@ __int64 __fastcall ReparseItemFromFolderItem(
            &pidl);
     if ( v6 >= 0 )
     {
-      v6 = ReparseRelativeIDListFromFolder(v10, pidl, (__int64)a2, 1, v8, a5);
+      v6 = ReparseRelativeIDListFromFolder(v10, pidl, a2, 1, v8, a5);
       ILFree(pidl);
       ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, IShellFolder **)))(*v10)[2])(v10);
     }

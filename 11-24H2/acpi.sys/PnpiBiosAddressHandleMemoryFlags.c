@@ -8,10 +8,10 @@
  *     WPP_RECORDER_SF_D
  */
 
-__int16 __fastcall PnpiBiosAddressHandleMemoryFlags(__int64 a1, __int64 a2)
+__int16 __fastcall PnpiBiosAddressHandleMemoryFlags(__int64 a1, _IO_RESOURCE_DESCRIPTOR *a2)
 {
   int v4; // eax
-  __int16 v5; // dx
+  unsigned __int16 Flags; // dx
   __int16 result; // ax
 
   v4 = *(_BYTE *)(a1 + 5) & 0x1E;
@@ -20,13 +20,13 @@ __int16 __fastcall PnpiBiosAddressHandleMemoryFlags(__int64 a1, __int64 a2)
     switch ( v4 )
     {
       case 2:
-        *(_WORD *)(a2 + 4) |= 0x20u;
+        a2->Flags |= 0x20u;
         break;
       case 4:
-        *(_WORD *)(a2 + 4) |= 8u;
+        a2->Flags |= 8u;
         break;
       case 6:
-        *(_WORD *)(a2 + 4) |= 4u;
+        a2->Flags |= 4u;
         break;
       default:
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -42,12 +42,12 @@ __int16 __fastcall PnpiBiosAddressHandleMemoryFlags(__int64 a1, __int64 a2)
         break;
     }
   }
-  v5 = *(_WORD *)(a2 + 4);
-  result = v5 | 1;
+  Flags = a2->Flags;
+  result = Flags | 1;
   if ( (*(_BYTE *)(a1 + 5) & 1) == 0 )
   {
-    v5 |= 1u;
+    Flags |= 1u;
   }
-  *(_WORD *)(a2 + 4) = v5;
+  a2->Flags = Flags;
   return result;
 }

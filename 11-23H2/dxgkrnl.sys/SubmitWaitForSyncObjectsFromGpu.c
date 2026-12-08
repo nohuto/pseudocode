@@ -94,7 +94,7 @@ __int64 __fastcall SubmitWaitForSyncObjectsFromGpu(
   _BYTE *v60; // [rsp+C0h] [rbp-188h]
   struct DXGPROCESS *i; // [rsp+C8h] [rbp-180h]
   unsigned int v62; // [rsp+D0h] [rbp-178h]
-  const unsigned __int64 *v63; // [rsp+D8h] [rbp-170h]
+  char *v63; // [rsp+D8h] [rbp-170h]
   const unsigned int *v64; // [rsp+E0h] [rbp-168h]
   _BYTE v65[16]; // [rsp+E8h] [rbp-160h] BYREF
   _QWORD v66[3]; // [rsp+F8h] [rbp-150h] BYREF
@@ -110,7 +110,7 @@ __int64 __fastcall SubmitWaitForSyncObjectsFromGpu(
   Src = (__int64)a3;
   v64 = a2;
   v62 = a1;
-  v63 = a3;
+  v63 = (char *)a3;
   i = a5;
   v10 = 0LL;
   VidSchSyncObject = 0LL;
@@ -171,7 +171,7 @@ __int64 __fastcall SubmitWaitForSyncObjectsFromGpu(
     }
     memmove(v17, (const void *)Src, v18);
     Src = (__int64)P;
-    v63 = (const unsigned __int64 *)P;
+    v63 = (char *)P;
   }
   v56 = 0LL;
   v58 = 0;

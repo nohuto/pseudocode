@@ -85,7 +85,7 @@ _QWORD *__fastcall xxxMNCancel(__int64 a1, unsigned int a2, unsigned int a3, __i
       v13 = *v22[0];
       if ( *(_QWORD *)(*v22[0] + 16) )
       {
-        xxxDestroyWindow(*(_QWORD *)(*v22[0] + 16));
+        xxxDestroyWindow(*(__int64 **)(*v22[0] + 16));
       }
     }
     if ( v11 )
@@ -106,7 +106,7 @@ _QWORD *__fastcall xxxMNCancel(__int64 a1, unsigned int a2, unsigned int a3, __i
         {
           v16 = 0LL;
         }
-        xxxSendMessage(v11, 530LL, v16);
+        xxxSendMessage((unsigned __int64 *)v11, 0x212u, v16, 0LL);
       }
       if ( a2 )
       {
@@ -122,7 +122,7 @@ _QWORD *__fastcall xxxMNCancel(__int64 a1, unsigned int a2, unsigned int a3, __i
           else if ( a2 == 273 || a2 == 274 || a2 == 294 )
           {
             _InterlockedIncrement(&glSendMessage);
-            xxxSendTransformableMessageTimeout((ULONG_PTR)v11, 0, 0, 0LL, 1, 1);
+            xxxSendTransformableMessageTimeout((unsigned __int64 *)v11, a2, v5, (__int128 *)a4, 0, 0, 0LL, 1, 1);
           }
         }
       }

@@ -38,7 +38,7 @@ __int64 __fastcall ExDupHandleTable(struct _KPROCESS *a1, unsigned int *a2, unsi
   __int64 v21; // rax
   unsigned int *v22; // rcx
   unsigned int v23; // r9d
-  __int64 v24; // r10
+  unsigned int *v24; // r10
   __int64 v25; // r11
   __int64 v26; // rax
   _DWORD *v27; // rdx
@@ -64,11 +64,11 @@ __int64 __fastcall ExDupHandleTable(struct _KPROCESS *a1, unsigned int *a2, unsi
   __int64 v48; // [rsp+68h] [rbp-60h]
   __int64 v49; // [rsp+70h] [rbp-58h]
   struct _KTHREAD *CurrentThread; // [rsp+78h] [rbp-50h]
-  __int64 v51; // [rsp+D0h] [rbp+8h]
+  struct _KPROCESS *v51; // [rsp+D0h] [rbp+8h]
   unsigned int v53; // [rsp+E0h] [rbp+18h]
   unsigned int v55; // [rsp+F0h] [rbp+28h]
 
-  v51 = (__int64)a1;
+  v51 = a1;
   v5 = a5;
   v6 = *a2;
   v8 = *a2;
@@ -86,7 +86,7 @@ LABEL_46:
         {
           v8 = v40 + 4;
 LABEL_8:
-          a1 = (struct _KPROCESS *)v51;
+          a1 = v51;
           goto LABEL_9;
         }
       }
@@ -187,7 +187,7 @@ LABEL_9:
           goto LABEL_20;
         }
         v47 = 16LL * v53;
-        if ( !ExLockHandleTableEntry(v24, (signed __int64 *)(v25 + v47)) )
+        if ( !ExLockHandleTableEntry((__int64)v24, (signed __int64 *)(v25 + v47)) )
         {
           v27 = v43;
 LABEL_20:
@@ -200,7 +200,7 @@ LABEL_20:
         if ( (*v43 & 0x40000) != 0 )
         {
           v36 = ExpDuplicateSingleHandle(
-                  v51,
+                  (__int64)v51,
                   v28,
                   (__int64)a2,
                   (volatile signed __int64 *)(v47 + v45),
@@ -256,7 +256,7 @@ LABEL_23:
       v27 += 4;
       v23 = v55;
       v26 = v53 + 1;
-      v24 = (__int64)a2;
+      v24 = a2;
       v25 = v45;
       v53 = v26;
       v43 = v27;
@@ -296,7 +296,7 @@ LABEL_24:
     v34 = _InterlockedExchangeAdd64((volatile signed __int64 *)&HandleTableListLock, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v34 & 2) != 0 && (v34 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&HandleTableListLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&HandleTableListLock);
     }
     KeAbPostRelease((ULONG_PTR)&HandleTableListLock);
     v18 = 0;

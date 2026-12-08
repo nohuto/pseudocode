@@ -74,7 +74,7 @@ __int64 __fastcall VfAllocateAdapterChannelEx(
       AdapterInformationInternal + 10,
       (PLIST_ENTRY)(v12 + 72),
       (PKSPIN_LOCK)&AdapterInformationInternal[11]);
-    v17 = &ViAdapterCallback;
+    v17 = ViAdapterCallback;
     if ( !a6 )
     {
       v17 = 0LL;

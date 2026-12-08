@@ -24,12 +24,12 @@ NTSTATUS __fastcall DpiFdoHandleSystemPower(PDEVICE_OBJECT DeviceObject, _IRP *C
   _IO_STACK_LOCATION *CurrentStackLocation; // r12
   bool v4; // al
   int v7; // ebx
-  int v9; // ebx
+  NTSTATUS v9; // ebx
   _IO_STACK_LOCATION *v10; // rax
   _IO_STACK_LOCATION *v11; // rax
   NTSTATUS v12; // eax
   int Status; // r15d
-  int *v14; // rbx
+  IO_STATUS_BLOCK *p_IoStatus; // rbx
   NTSTATUS v15; // eax
   NTSTATUS v16; // eax
   unsigned int LowPart; // eax
@@ -60,7 +60,7 @@ NTSTATUS __fastcall DpiFdoHandleSystemPower(PDEVICE_OBJECT DeviceObject, _IRP *C
       if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart != 1 )
       {
         v24[0].QuadPart = -300000000LL;
-        DpiFdoStopMiracastSession((__int64)DeviceObject, 1, v24, 0x83u);
+        DpiFdoStopMiracastSession(DeviceObject, 1, v24, 0x83u);
       }
     }
     else
@@ -105,7 +105,7 @@ LABEL_4:
     }
     else
     {
-      v14 = (int *)&Context->IoStatus.0;
+      p_IoStatus = &Context->IoStatus;
       Status = Context->IoStatus.Status;
       if ( Status < 0 )
       {
@@ -255,7 +255,7 @@ LABEL_4:
             {
               LOBYTE(v24[0].LowPart) = 0;
               CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)v24, 0LL, 0xBu, 0);
-              DpiFdoInvalidateChildRelations((__int64)DeviceObject, 6u, (__int128 *)v24[1].QuadPart);
+              DpiFdoInvalidateChildRelations(DeviceObject, 6u, (__int128 *)v24[1].QuadPart);
               CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v24);
             }
           }
@@ -287,14 +287,14 @@ LABEL_4:
       ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
       KeLeaveCriticalRegion();
     }
-    v14 = (int *)&Context->IoStatus.0;
+    p_IoStatus = &Context->IoStatus;
     if ( Status == 259 )
     {
       return Status;
     }
 LABEL_71:
     PoStartNextPowerIrp(Context);
-    *v14 = Status;
+    p_IoStatus->Status = Status;
     IofCompleteRequest(Context, 0);
     IoReleaseRemoveLockEx(RemoveLock, Context, 0x20u);
     if ( v30 )
@@ -304,7 +304,7 @@ LABEL_71:
     return Status;
   }
   v9 = DpiKsrStopAdapter(DeviceObject, Context);
-  if ( v9 == -1073741637 )
+  if ( v9 == STATUS_NOT_SUPPORTED )
   {
     v7 = 0;
     goto LABEL_4;

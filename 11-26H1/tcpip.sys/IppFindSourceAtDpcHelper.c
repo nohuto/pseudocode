@@ -43,7 +43,7 @@ __int64 __fastcall IppFindSourceAtDpcHelper(int *addr, __int64 a2, __int64 a3, _
       _InterlockedAdd64((volatile signed __int64 *)(v12 + 24), 2uLL);
     }
 LABEL_7:
-    BestSourceAddressOnHost = IppFindBestSourceAddressOnHost((__int64 *)v10, addr, (int *)a2, 1);
+    BestSourceAddressOnHost = IppFindBestSourceAddressOnHost((__int64 *)v10, (IN6_ADDR *)addr, (int *)a2, 1);
     if ( BestSourceAddressOnHost == v6 )
     {
       if ( (_DWORD **)a3 != v10 )
@@ -86,7 +86,7 @@ LABEL_7:
   }
   if ( !a3 )
   {
-    v11 = IppFindBestSourceAddressOnHost((__int64 *)v10, addr, (int *)a2, 0);
+    v11 = IppFindBestSourceAddressOnHost((__int64 *)v10, (IN6_ADDR *)addr, (int *)a2, 0);
     goto LABEL_17;
   }
   v11 = 0LL;

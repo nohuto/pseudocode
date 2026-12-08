@@ -36,7 +36,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::ProcessUpdate(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &PROCESS_COMPOSITION_SURFACE_UPDATE_EVENT_Start,
       (__int64)a3,
       1u,
@@ -69,7 +69,7 @@ LABEL_9:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &PROCESS_COMPOSITION_SURFACE_UPDATE_EVENT_Stop,
       v11,
       1u,

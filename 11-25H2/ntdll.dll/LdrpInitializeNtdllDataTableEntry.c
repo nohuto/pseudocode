@@ -53,7 +53,7 @@ __int64 __fastcall LdrpInitializeNtdllDataTableEntry(PVOID BaseOfImage, __int64 
   *((_DWORD *)ModuleEntry + 26) |= 0x204u;
   if ( !a3 )
   {
-    *((_QWORD *)ModuleEntry + 31) -= qword_1801F0460;
+    *((_QWORD *)ModuleEntry + 31) -= LdrSystemDllInitBlock.SystemDllNativeRelocation;
   }
   if ( a4 )
   {

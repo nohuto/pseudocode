@@ -242,9 +242,9 @@ __int64 __fastcall MiInPagePageTable(__int64 a1, int a2)
             v37 = v50;
             *(_QWORD *)v7 = ZeroPte;
             MiReleaseFaultState(v37, 0x11u, 0LL);
-            MmAccessFault(0LL, v35);
+            MmAccessFault(0LL, v35, 0, 0LL);
             *(_BYTE *)(v36 + 13) &= ~1u;
-            *(_BYTE *)(v36 + 12) = MiLockWorkingSetShared((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+            *(_BYTE *)(v36 + 12) = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1664));
             return 3221226548LL;
           }
           return result;

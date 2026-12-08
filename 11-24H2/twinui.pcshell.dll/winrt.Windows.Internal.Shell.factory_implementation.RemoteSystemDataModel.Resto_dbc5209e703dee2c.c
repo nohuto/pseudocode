@@ -123,7 +123,7 @@ char __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(
       (__int64 *)&v35,
       &v32);
-    winrt::hstring::operator std::basic_string_view<unsigned short>((__int64 *)a2, Src);
+    winrt::hstring::operator std::basic_string_view<unsigned short>((RTL_SRWLOCK *)a2, (HSTRING_HEADER *)Src);
     std::wstring::assign((void **)(v15 + 272), Src[0], (unsigned __int64)Src[1]);
     tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(&v35);
     tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(

@@ -50,7 +50,7 @@ NTSTATUS IoSetIoCompletionEx(
   __int64 v33; // rbx
   __int64 v34; // rax
   __int64 v35; // [rsp+30h] [rbp-58h]
-  char v36; // [rsp+38h] [rbp-50h]
+  unsigned __int8 v36; // [rsp+38h] [rbp-50h]
 
   p_Flink = &MiniPacket->ListEntry.Flink;
   v10 = KeyContext;
@@ -81,7 +81,7 @@ NTSTATUS IoSetIoCompletionEx(
   CurrentPrcb = KeGetCurrentPrcb();
   v35 = (__int64)CurrentPrcb;
   CurrentThread = CurrentPrcb->CurrentThread;
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
     v16 = CurrentThread->WaitBlockFill6[68] == 2 && CurrentThread->NextProcessor == KeGetPcr()->Prcb.Number;
     EtwTraceEnqueueWork((__int64)CurrentPrcb->CurrentThread, (__int64)p_Flink, v16);
@@ -94,7 +94,7 @@ NTSTATUS IoSetIoCompletionEx(
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&MiniPacket);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&MiniPacket);
       }
       while ( (*(_DWORD *)IoCompletion & 0x80u) != 0 );
     }
@@ -134,7 +134,7 @@ LABEL_32:
           *v29 = v34;
           *(_QWORD *)(v34 + 8) = v29;
           *(_BYTE *)(v27 + 17) = 5;
-          KiInsertQueueInternal(*(_QWORD *)(v27 + 24), (_QWORD *)v27);
+          KiInsertQueueInternal(*(_QWORD *)(v27 + 24), (LIST_ENTRY *)v27);
         }
         else
         {
@@ -240,10 +240,10 @@ LABEL_30:
         goto LABEL_30;
       }
     }
-    LODWORD(CurrentPrcb) = v35;
+    CurrentPrcb = (struct _KPRCB *)v35;
     *p_Flink = 0LL;
   }
   _InterlockedAnd((volatile signed __int32 *)IoCompletion, 0xFFFFFF7F);
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, v36);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, v36);
   return 0;
 }

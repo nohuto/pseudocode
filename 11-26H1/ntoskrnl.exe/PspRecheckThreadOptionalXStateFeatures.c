@@ -11,10 +11,10 @@
  *     MmCreateKernelStack
  */
 
-__int64 __fastcall PspRecheckThreadOptionalXStateFeatures(__int64 a1, __int64 a2)
+__int64 __fastcall PspRecheckThreadOptionalXStateFeatures(PEPROCESS a1, __int64 a2)
 {
-  __int64 v2; // rbp
-  __int64 v4; // rbp
+  unsigned __int64 v2; // rbp
+  unsigned __int64 v4; // rbp
   _QWORD *Pool2; // rdi
   int KernelStack; // ebx
   __int64 v8; // rcx
@@ -23,7 +23,7 @@ __int64 __fastcall PspRecheckThreadOptionalXStateFeatures(__int64 a1, __int64 a2
   __int128 v11; // [rsp+58h] [rbp-40h]
   __int64 v12; // [rsp+68h] [rbp-30h]
 
-  v2 = ~*(_QWORD *)(a1 + 408);
+  v2 = ~a1->ExtendedFeatureDisableMask;
   v9[3] = 0;
   v12 = 0LL;
   v11 = 0LL;
@@ -39,7 +39,7 @@ __int64 __fastcall PspRecheckThreadOptionalXStateFeatures(__int64 a1, __int64 a2
     {
       v9[0] = 32;
       v9[1] = 5;
-      v9[2] = (unsigned __int16)KeGetIdealNodeNumberThread(a2);
+      v9[2] = (unsigned __int16)KeGetIdealNodeNumberThread((struct _KTHREAD *)a2);
       v10 = a2;
       KernelStack = MmCreateKernelStack((__int64)v9);
       if ( KernelStack < 0 )

@@ -28,7 +28,7 @@ __int64 __fastcall VmCreateMemoryRange(
   int inserted; // edi
   __int64 v13; // rax
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v15; // rbp
+  _EX_RUNDOWN_REF *v15; // rbp
   __int64 v16; // rdx
   unsigned __int64 v17; // r15
   unsigned __int64 v18; // r12
@@ -71,7 +71,7 @@ __int64 __fastcall VmCreateMemoryRange(
         }
       }
       CurrentThread = KeGetCurrentThread();
-      v15 = (volatile signed __int64 *)(v11 + 88);
+      v15 = (_EX_RUNDOWN_REF *)(v11 + 88);
       --CurrentThread->KernelApcDisable;
       ExAcquirePushLockExclusiveEx((PULONG_PTR)(v11 + 88), 0);
       v16 = *((_QWORD *)MemoryRanges + 5);
@@ -87,7 +87,7 @@ __int64 __fastcall VmCreateMemoryRange(
         MemoryRanges = 0LL;
         inserted = 0;
       }
-      if ( (_InterlockedExchangeAdd64(v15, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v15, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock(v15);
       }

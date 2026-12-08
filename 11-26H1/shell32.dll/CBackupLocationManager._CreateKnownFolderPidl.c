@@ -57,7 +57,7 @@ __int64 __fastcall CBackupLocationManager::_CreateKnownFolderPidl(
             }
             else
             {
-              SafeRelease<IUpdatableItemSet>((__int64 *)&ppbc);
+              SafeRelease<IUpdatableItemSet>((IUnknown *)&ppbc);
             }
           }
         }

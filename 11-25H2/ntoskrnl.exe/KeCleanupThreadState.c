@@ -19,7 +19,7 @@ void __fastcall KeCleanupThreadState(ULONG_PTR BugCheckParameter1)
   unsigned __int8 v6; // [rsp+40h] [rbp+8h] BYREF
 
   v6 = 0;
-  KiAcquireThreadLockRaiseToDpc(BugCheckParameter1, &v6);
+  KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)BugCheckParameter1, &v6);
   if ( *(_DWORD *)(BugCheckParameter1 + 1028) != 32 )
   {
     v2 = *(char *)(BugCheckParameter1 + 1028);

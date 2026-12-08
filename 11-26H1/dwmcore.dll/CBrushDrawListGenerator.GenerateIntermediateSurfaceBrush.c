@@ -67,7 +67,7 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateIntermediateSurfaceBrush(
   __m128 v18; // xmm1
   float v19; // xmm8_4
   float v20; // xmm6_4
-  __int64 v21; // rbx
+  CDrawingContext *v21; // rbx
   float v22; // xmm8_4
   float v23; // xmm6_4
   __int64 v24; // rax
@@ -95,7 +95,7 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateIntermediateSurfaceBrush(
   int v47; // xmm1_4
   signed __int32 v48; // eax
   signed __int32 v49; // eax
-  float v50[4]; // [rsp+30h] [rbp-D0h] BYREF
+  struct D2D_VECTOR_2F v50; // [rsp+30h] [rbp-D0h] BYREF
   struct D2D_RECT_F v51; // [rsp+40h] [rbp-C0h] BYREF
   struct D2D_RECT_F v52; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v53; // [rsp+60h] [rbp-A0h]
@@ -231,9 +231,9 @@ LABEL_6:
         *a3 = 0LL;
         return v6;
       }
-      v50[0] = 0.0;
+      v50.x = 0.0;
       LODWORD(v62[0]) = 0;
-      CMILMatrix::Get2DScaleDimensionsWithPerspective((__int64)v59, v50, (float *)v62, &v51.left);
+      CMILMatrix::Get2DScaleDimensionsWithPerspective((__int64)v59, &v50, (float *)v62, &v51.left);
       v15 = FLOAT_1_0;
       v16 = FLOAT_1_0;
       if ( *((_DWORD *)this + 10) == 1 )
@@ -246,7 +246,7 @@ LABEL_6:
         }
       }
       v17 = (__m128)LODWORD(FLOAT_1_0);
-      v18.m128_f32[0] = (float)(v50[0] / fmaxf(1.0, v15 * v50[0])) * (float)(v61.right - v61.left);
+      v18.m128_f32[0] = (float)(v50.x / fmaxf(1.0, v15 * v50.x)) * (float)(v61.right - v61.left);
       v17.m128_f32[0] = (float)(int)v18.m128_f32[0];
       v19 = (float)((int)v18.m128_f32[0] - _mm_cvtsi128_si32((__m128i)_mm_cmplt_ss(v17, v18)));
       *(float *)v63 = v19;
@@ -264,15 +264,15 @@ LABEL_6:
         v20 = v11;
         *((float *)v63 + 1) = v11;
       }
-      v21 = *(_QWORD *)this;
+      v21 = *(CDrawingContext **)this;
       v22 = v19 / (float)(v61.right - v61.left);
       v62[0] = 0LL;
       v23 = v20 / (float)(v61.bottom - v61.top);
-      v24 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)(v21 + 16) + 16LL))(v21 + 16);
+      v24 = (*(__int64 (__fastcall **)(__int64))(*((_QWORD *)v21 + 2) + 16LL))((__int64)v21 + 16);
       LODWORD(v51.right) = 31;
       *(_QWORD *)&v51.left = "DWM Drawlist Brush intermediate";
       v25 = CDrawingContext::PushOffScreenRenderingLayer(
-              v21,
+              (__int64)v21,
               (struct CResourceTag *)&v51,
               (unsigned int *)v63,
               *(_DWORD *)(v24 + 8),
@@ -362,15 +362,15 @@ LABEL_6:
                   }
                   *(_QWORD *)&v51.left = 0LL;
                   *(_QWORD *)&v52.left = v62;
-                  LOWORD(v50[0]) = SamplerMode::k_ClampClampLinear;
+                  LOWORD(v50.x) = SamplerMode::k_ClampClampLinear;
                   *(_QWORD *)&v52.right = 0LL;
                   LOBYTE(v53) = 1;
-                  BYTE2(v50[0]) = 1;
+                  BYTE2(v50.x) = 1;
                   v51.right = (float)(int)v32;
                   v51.bottom = (float)v33;
                   v6 = CSurfaceDrawListBrush::CreateWithContentRect(
                          (__int64 *)v63,
-                         (__int16 *)v50,
+                         (__int16 *)&v50,
                          &v51.left,
                          (__int64)&v52.right);
                   if ( (_BYTE)v53 )

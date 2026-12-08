@@ -32,21 +32,19 @@ struct _KTHREAD *__fastcall ObpPushRefDerefInfo(
   __int64 v16; // rdx
   __int64 v17; // rsi
   _SLIST_ENTRY *Pool2; // rax
-  __int64 v19; // rdx
-  __int64 v20; // rcx
   struct _KTHREAD *result; // rax
-  unsigned __int16 *v23; // [rsp+20h] [rbp-38h] BYREF
+  unsigned __int16 *v21; // [rsp+20h] [rbp-38h] BYREF
 
-  v23 = 0LL;
+  v21 = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
   ExAcquirePushLockExclusiveEx(&ObpStackTraceLock, 0);
   if ( (ObpTraceFlags & 0x73) != 0 )
   {
-    if ( (int)ObpGetObjectRefInfo(a1, &v23) >= 0 )
+    if ( (int)ObpGetObjectRefInfo(a1, &v21) >= 0 )
     {
-      v11 = v23;
-      if ( v23 )
+      v11 = v21;
+      if ( v21 )
       {
         TraceIndex = ObpGetTraceIndex(Source2);
         if ( TraceIndex >= 0x3FFDu )
@@ -90,7 +88,7 @@ struct _KTHREAD *__fastcall ObpPushRefDerefInfo(
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ObpStackTraceLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ObpStackTraceLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ObpStackTraceLock);
     }
     KeAbPostRelease((ULONG_PTR)&ObpStackTraceLock);
   }
@@ -98,7 +96,7 @@ struct _KTHREAD *__fastcall ObpPushRefDerefInfo(
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ObpStackTraceLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ObpStackTraceLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ObpStackTraceLock);
     }
     KeAbPostRelease((ULONG_PTR)&ObpStackTraceLock);
   }
@@ -108,7 +106,7 @@ struct _KTHREAD *__fastcall ObpPushRefDerefInfo(
     result = (struct _KTHREAD *)((char *)result + 152);
     if ( *(struct _KTHREAD **)&result->Header.Lock != result )
     {
-      return (struct _KTHREAD *)KiCheckForKernelApcDelivery(v20, v19);
+      KiCheckForKernelApcDelivery();
     }
   }
   return result;

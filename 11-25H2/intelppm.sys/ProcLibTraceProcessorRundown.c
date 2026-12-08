@@ -29,7 +29,7 @@ char __fastcall ProcLibTraceProcessorRundown(__int64 a1)
   int *v20; // [rsp+88h] [rbp+27h]
   int v21; // [rsp+90h] [rbp+2Fh]
   int v22; // [rsp+94h] [rbp+33h]
-  _BYTE v23[16]; // [rsp+98h] [rbp+37h] BYREF
+  _EVENT_DATA_DESCRIPTOR v23; // [rsp+98h] [rbp+37h] BYREF
 
   v15 = 0;
   RequiredSize = 0;
@@ -40,7 +40,7 @@ char __fastcall ProcLibTraceProcessorRundown(__int64 a1)
                                                               (__int64)&PPM_ETW_PROCESSOR_FIRMWARE_RUNDOWN,
                                                               (__int64)&PPM_ETW_PROCESSOR_FIRMWARE_RUNDOWN_HV,
                                                               (__int64)&v15,
-                                                              (__int64)v23);
+                                                              &v23);
   v3 = EventDescriptorAndProcessorId;
   if ( EventDescriptorAndProcessorId )
   {

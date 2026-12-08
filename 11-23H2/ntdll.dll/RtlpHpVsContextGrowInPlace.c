@@ -19,7 +19,7 @@ __int64 __fastcall RtlpHpVsContextGrowInPlace(
         char a5)
 {
   unsigned __int64 v5; // rsi
-  __int64 v6; // rdi
+  unsigned __int64 v6; // rdi
   __int64 v9; // rbx
   int v10; // ecx
   int v11; // ecx
@@ -32,7 +32,7 @@ __int64 __fastcall RtlpHpVsContextGrowInPlace(
   unsigned __int64 v18; // rax
   int v19; // eax
   unsigned int v20; // edx
-  unsigned int *v21; // r8
+  unsigned __int64 v21; // r8
   __int64 v22; // rcx
   unsigned int v23; // edx
   int v25; // r8d
@@ -89,13 +89,11 @@ __int64 __fastcall RtlpHpVsContextGrowInPlace(
     {
       *(_WORD *)(v5 + 2) = WORD1(RtlpHpHeapGlobals) ^ WORD1(v5) ^ (((v19 << 16) + ((unsigned int)v9 & 0xFFFF0000)) >> 16);
       v20 = WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v5 ^ *(_DWORD *)v5) >> 16);
-      v21 = (unsigned int *)(v5
-                           + 16
-                           * (WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v5 ^ (unsigned __int64)*(unsigned int *)v5) >> 16)));
-      if ( (unsigned __int64)v21 < a2 + 16 * (*(unsigned __int16 *)(a2 + 32) + 3LL) )
+      v21 = v5 + 16 * (WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v5 ^ (unsigned __int64)*(unsigned int *)v5) >> 16));
+      if ( v21 < a2 + 16 * (*(unsigned __int16 *)(a2 + 32) + 3LL) )
       {
         v30 = v20 | v30 & 0xFFFF0000;
-        *((_WORD *)v21 + 2) = WORD2(v21) ^ WORD2(RtlpHpHeapGlobals) ^ v30;
+        *(_WORD *)(v21 + 4) = WORD2(v21) ^ WORD2(RtlpHpHeapGlobals) ^ v30;
       }
       v22 = v31;
       v23 = 16 * v20 - 16;

@@ -36,7 +36,7 @@ ULONG __fastcall McTemplateU0xqqq_EventWriteTransfer(__int64 a1, __int64 a2, __i
   v13 = 4LL;
   v15 = 4LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_SCHEDULE_RENDERTIME,
            a3,
            5u,

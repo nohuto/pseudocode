@@ -13,7 +13,7 @@ __int64 __fastcall ExpressApplyHPXSettings(__int64 a1, __int64 a2)
 {
   __int64 *v4; // rbx
   __int64 v5; // rcx
-  __int64 *v6; // rdx
+  __int64 v6; // rdx
   __int64 v7; // rax
   __int64 v8; // rcx
   int v9; // edx
@@ -50,17 +50,17 @@ __int64 __fastcall ExpressApplyHPXSettings(__int64 a1, __int64 a2)
   {
     return 3221225659LL;
   }
-  v6 = v4;
+  v6 = (__int64)v4;
   if ( (*(_BYTE *)(*(_QWORD *)(v5 + 136) + 72LL) & 8) == 0 && (PciSystemWideHackFlags & 0x80u) == 0LL )
   {
-    if ( (TestOscOverride & 8) == 0 )
+    if ( (TestOscOverride[0] & 8) == 0 )
     {
       goto LABEL_12;
     }
-    v6 = (__int64 *)(a1 + 8);
+    v6 = a1 + 8;
   }
   v7 = *v4;
-  v4 = v6;
+  v4 = (__int64 *)v6;
   v8 = *(_QWORD *)(v7 + 216);
   if ( v8 )
   {

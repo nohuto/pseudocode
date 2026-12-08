@@ -37,12 +37,12 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
   volatile signed __int32 *v6; // rcx
   __int64 *v7; // rax
   int CheckedCount; // ebx
-  volatile signed __int32 *v9; // rcx
+  _BYTE *Ptr; // rcx
   char v10; // al
   int v11; // r14d
   __int64 v12; // rcx
   int v13; // ebx
-  volatile signed __int32 *v14; // rcx
+  __int64 v14; // rcx
   __int64 v15; // rcx
   __int64 v16; // r8
   volatile signed __int32 *v18; // [rsp+38h] [rbp-89h] BYREF
@@ -50,15 +50,14 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
   _BYTE v20[24]; // [rsp+48h] [rbp-79h] BYREF
   int v21; // [rsp+60h] [rbp-61h]
   volatile signed __int32 *v22; // [rsp+78h] [rbp-49h]
-  volatile signed __int32 *v23; // [rsp+80h] [rbp-41h] BYREF
-  volatile signed __int32 *v24[2]; // [rsp+88h] [rbp-39h] BYREF
-  void **v25; // [rsp+98h] [rbp-29h] BYREF
-  _QWORD v26[3]; // [rsp+A0h] [rbp-21h] BYREF
-  int v27; // [rsp+B8h] [rbp-9h]
-  __int64 v28; // [rsp+C0h] [rbp-1h]
-  char v29; // [rsp+C8h] [rbp+7h]
+  _EVENT_DATA_DESCRIPTOR v23; // [rsp+80h] [rbp-41h] BYREF
+  void **v24; // [rsp+98h] [rbp-29h] BYREF
+  _QWORD v25[3]; // [rsp+A0h] [rbp-21h] BYREF
+  int v26; // [rsp+B8h] [rbp-9h]
+  __int64 v27; // [rsp+C0h] [rbp-1h]
+  char v28; // [rsp+C8h] [rbp+7h]
   LPVOID pv; // [rsp+D0h] [rbp+Fh] BYREF
-  _EVENT_DATA_DESCRIPTOR v31; // [rsp+D8h] [rbp+17h] BYREF
+  _EVENT_DATA_DESCRIPTOR v30; // [rsp+D8h] [rbp+17h] BYREF
 
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61613503>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61613503>::GetImpl'::`2'::impl) )
   {
@@ -67,13 +66,13 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
       FileExplorerColumnFilterUsageTelemetry::RecordLoadingStopped((CFilterControl *)((char *)this + 200), 1);
     }
     ShouldRenderFilterSelection = CFilterControl::ShouldRenderFilterSelection((CFilterControl *)((char *)this - 8));
-    v25 = &tip2::test_watcher<tip2::details::merged_data<_tip_FolderOptionsGeneralTabDarkModeAppliedTest,_tip_FolderOptionsGeneralTabDarkModeAppliedTest>>::`vftable';
-    v26[0] = 0LL;
-    v26[1] = &v25;
-    v26[2] = 0LL;
-    v27 = 0;
-    v28 = 0LL;
-    v29 = 0;
+    v24 = &tip2::test_watcher<tip2::details::merged_data<_tip_FolderOptionsGeneralTabDarkModeAppliedTest,_tip_FolderOptionsGeneralTabDarkModeAppliedTest>>::`vftable';
+    v25[0] = 0LL;
+    v25[1] = &v24;
+    v25[2] = 0LL;
+    v26 = 0;
+    v27 = 0LL;
+    v28 = 0;
     tip2::details::tip_make_shared_nothrow<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>,>((__int64 *)&pv);
     if ( tip2::tip_test<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::operator bool((__int64 *)this + 22) )
     {
@@ -101,7 +100,7 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
       {
         tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>::Release(v6);
       }
-      wil::details::ThreadFailureCallbackHolder::SetWatching((wil::details::ThreadFailureCallbackHolder *)v26, v21 != 0);
+      wil::details::ThreadFailureCallbackHolder::SetWatching((wil::details::ThreadFailureCallbackHolder *)v25, v21 != 0);
       tip2::test_watcher<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::~test_watcher<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>((__int64)&v19);
       v7 = tip2::tip_test<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::operator->(
              (volatile signed __int32 **)this + 22,
@@ -114,20 +113,20 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
       tip2::tip_test<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::operator->(
         (volatile signed __int32 **)this + 22,
         (__int64 *)&v23);
-      v9 = v23;
-      *((_DWORD *)v23 + 71) = CheckedCount;
-      *((_BYTE *)v9 + 293) = CheckedCount != *((_DWORD *)this + 47);
-      *((_BYTE *)v9 + 295) = ShouldRenderFilterSelection;
-      *((_BYTE *)v9 + 296) = 1;
+      Ptr = (_BYTE *)v23.Ptr;
+      *(_DWORD *)(v23.Ptr + 284) = CheckedCount;
+      Ptr[293] = CheckedCount != *((_DWORD *)this + 47);
+      Ptr[295] = ShouldRenderFilterSelection;
+      Ptr[296] = 1;
       if ( !ShouldRenderFilterSelection || (v10 = 1, !*((_QWORD *)this + 6)) )
       {
         v10 = 0;
       }
-      *((_BYTE *)v9 + 297) = v10;
-      tip2::test_data_control<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::~test_data_control<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>(&v23);
+      Ptr[297] = v10;
+      tip2::test_data_control<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::~test_data_control<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>((volatile signed __int32 **)&v23);
     }
     v11 = 0;
-    v23 = 0LL;
+    v23.Ptr = 0LL;
     v12 = *((_QWORD *)this + 6);
     if ( v12 )
     {
@@ -135,7 +134,7 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
       {
         if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
         {
-          McGenEventWrite_EtwEventWriteTransfer(v12, &FilterControl_ApplyingFilter_Info, v3, 1u, &v31);
+          McGenEventWrite_EtwEventWriteTransfer(v12, &FilterControl_ApplyingFilter_Info, v3, 1u, &v30);
         }
         v11 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, char *, _QWORD))(**((_QWORD **)this + 6) + 32LL))(
                 *((_QWORD *)this + 6),
@@ -150,7 +149,7 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
       (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 6) + 56LL))(
         *((_QWORD *)this + 6),
         *((unsigned int *)this + 9));
-      v23 = (volatile signed __int32 *)*((_QWORD *)this + 6);
+      v23.Ptr = *((_QWORD *)this + 6);
       *((_QWORD *)this + 6) = 0LL;
     }
     v13 = CFilterControl::_GetCheckedCount((CFilterControl *)((char *)this - 8));
@@ -158,13 +157,13 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
     {
       tip2::tip_test<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::operator->(
         (volatile signed __int32 **)this + 22,
-        (__int64 *)v24);
-      v14 = v24[0];
-      *((_DWORD *)v24[0] + 71) = v13;
-      *((_BYTE *)v14 + 293) = v13 != *((_DWORD *)this + 47);
-      *((_BYTE *)v14 + 290) = 1;
-      *((_DWORD *)v14 + 76) = v11;
-      tip2::test_data_control<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::~test_data_control<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>(v24);
+        (__int64 *)&v23.Size);
+      v14 = *(_QWORD *)&v23.Size;
+      *(_DWORD *)(*(_QWORD *)&v23.Size + 284LL) = v13;
+      *(_BYTE *)(v14 + 293) = v13 != *((_DWORD *)this + 47);
+      *(_BYTE *)(v14 + 290) = 1;
+      *(_DWORD *)(v14 + 304) = v11;
+      tip2::test_data_control<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::~test_data_control<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>((volatile signed __int32 **)&v23.Size);
       tip2::tip_test<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::complete((__int64 *)this + 22);
     }
     if ( *((_BYTE *)this + 264) )
@@ -174,8 +173,8 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
         v13,
         ShouldRenderFilterSelection);
     }
-    wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&v23);
-    tip2::test_watcher<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::~test_watcher<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>((__int64)&v25);
+    wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&v23);
+    tip2::test_watcher<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>::~test_watcher<tip2::details::merged_data<_tip_FileExplorerColumnFilterPopupTest,_tip_FileExplorerColumnFilterPopupTest>>((__int64)&v24);
   }
   else if ( *((_QWORD *)this + 6) )
   {
@@ -186,7 +185,7 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
     {
       if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
       {
-        McGenEventWrite_EtwEventWriteTransfer(v15, &FilterControl_ApplyingFilter_Info, v16, 1u, &v31);
+        McGenEventWrite_EtwEventWriteTransfer(v15, &FilterControl_ApplyingFilter_Info, v16, 1u, &v30);
       }
       (*(void (__fastcall **)(_QWORD, _QWORD, char *, _QWORD))(**((_QWORD **)this + 6) + 32LL))(
         *((_QWORD *)this + 6),
@@ -203,7 +202,7 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
     (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 6) + 56LL))(
       *((_QWORD *)this + 6),
       *((unsigned int *)this + 9));
-    SafeRelease<IViewSettings>((__int64 *)this + 6);
+    SafeRelease<IViewSettings>((IUnknown *)this + 6);
   }
   return 0LL;
 }

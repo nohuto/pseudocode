@@ -9,7 +9,7 @@
 
 _QWORD *__fastcall winrt::impl::consume_Windows_UI_WindowManagement_IDisplayRegion<winrt::Windows::UI::WindowManagement::IDisplayRegion>::WorkAreaSize(
         __int64 *a1,
-        _QWORD *a2)
+        GUID *a2)
 {
   __int64 v3; // rcx
   signed int v4; // eax
@@ -17,11 +17,11 @@ _QWORD *__fastcall winrt::impl::consume_Windows_UI_WindowManagement_IDisplayRegi
   __int128 v7; // [rsp+28h] [rbp-20h]
   signed int v8; // [rsp+50h] [rbp+8h] BYREF
 
-  *a2 = 0LL;
+  *(_QWORD *)&a2->Data1 = 0LL;
   v3 = *a1;
   v6 = 0;
   v7 = 0LL;
   v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 72LL))(v3);
   winrt::check_hresult(&v8, v4, &v6);
-  return a2;
+  return &a2->Data1;
 }

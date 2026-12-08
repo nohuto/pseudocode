@@ -29,7 +29,7 @@ __int64 __fastcall MiPreInitializeSystemImagePage(__int64 a1)
   *(_BYTE *)(a1 + 34) = v3;
   *(_BYTE *)(a1 + 35) &= ~0x20u;
   *(_QWORD *)(a1 + 16) = 0LL;
-  result = MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(a1 + 16));
+  result = MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(a1 + 16));
   if ( (_BYTE)v2 != 17 )
   {
     _InterlockedAnd64((volatile signed __int64 *)(a1 + 24), v5);
@@ -48,7 +48,7 @@ __int64 __fastcall MiPreInitializeSystemImagePage(__int64 a1)
         SchedulerAssist[5] &= result;
         if ( v8 )
         {
-          result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

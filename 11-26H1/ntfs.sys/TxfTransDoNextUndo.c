@@ -502,7 +502,7 @@ LABEL_15:
     {
       break;
     }
-    NtfsPreRequestProcessingExtend(a1, 3221225688LL);
+    NtfsPreRequestProcessingExtend(a1, -1073741608);
     appended = 0;
     v52 = 0;
     v16 = *((_DWORD *)ppvBuffer + 1);

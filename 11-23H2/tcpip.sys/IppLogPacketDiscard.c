@@ -29,7 +29,7 @@ void __fastcall IppLogPacketDiscard(
         int a5,
         int a6,
         int a7,
-        __int64 a8,
+        NET_BUFFER_LIST *a8,
         _DWORD *a9,
         int a10,
         int a11)
@@ -153,9 +153,9 @@ LABEL_24:
     (__int64)v33,
     v15,
     a7,
-    a8);
+    (char)a8);
 LABEL_26:
-  if ( *(_QWORD *)(a8 + 24) && (unk_1C0222703 & 8) != 0 )
+  if ( a8->ParentNetBufferList && (unk_1C0222703 & 8) != 0 )
   {
     McTemplateK0ppq_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &TCPIP_CLONE_DROPPED, &MICROSOFT_TCPIP_PROVIDER);
   }
@@ -167,7 +167,7 @@ LABEL_26:
       {
         LOBYTE(v11) = v21 != 1;
         v26 = IppDiscardToPktMonDropReason(a5);
-        PktMonClientNblDrop((__int64)(a9 + 260), a8, v22, 0LL, a6 == 1, v11 + 1, v26, a11);
+        PktMonClientNblDrop((__int64)(a9 + 260), (__int64)a8, v22, 0LL, a6 == 1, v11 + 1, v26, a11);
       }
     }
     else
@@ -199,7 +199,7 @@ LABEL_26:
       {
         v25 = IppDiscardToPktMonDropReason(a5);
         LOBYTE(v11) = v21 != 1;
-        PktMonClientNblDrop((__int64)(a9 + 260), a8, a10, (__int64)&v30, a6 == 1, v11 + 1, v25, a11);
+        PktMonClientNblDrop((__int64)(a9 + 260), (__int64)a8, a10, (__int64)&v30, a6 == 1, v11 + 1, v25, a11);
       }
     }
   }

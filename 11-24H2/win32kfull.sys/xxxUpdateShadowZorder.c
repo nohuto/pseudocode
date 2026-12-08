@@ -48,7 +48,7 @@ LABEL_7:
     SetWindowGroupBand(v3, v6, 0);
   }
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)v3);
-  xxxSetWindowPos(v3, 0, 0, 19);
+  xxxSetWindowPos(v3, (__int64)a1, 0, 0, 0, 0, 19);
   return (struct tagSHADOW *)Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>(
                                (__int64 *)BugCheckParameter3,
                                v7);

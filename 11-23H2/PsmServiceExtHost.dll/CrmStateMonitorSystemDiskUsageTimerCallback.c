@@ -67,7 +67,7 @@ void __fastcall CrmStateMonitorSystemDiskUsageTimerCallback(
   }
   LODWORD(Context[2].Ptr) = 0;
   RtlReleaseSRWLockExclusive(Context + 1);
-  CrmLogStateMonitorStateSet((int *)Context, (__int64)v14);
+  CrmLogStateMonitorStateSet(Context, (__int64)v14);
   Context[13].Ptr = (PVOID)InterruptTime;
   Context[14].Ptr = (PVOID)v5;
 }

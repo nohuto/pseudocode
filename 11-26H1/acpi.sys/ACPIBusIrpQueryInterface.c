@@ -86,12 +86,12 @@ __int64 __fastcall ACPIBusIrpQueryInterface(_NAMED_PIPE_CREATE_PARAMETERS *BugCh
       {
         goto LABEL_75;
       }
-      v10 = TranslateEjectInterface((ULONG_PTR)BugCheckParameter3, (__int64)Irp);
+      v10 = TranslateEjectInterface((ULONG_PTR)BugCheckParameter3, Irp);
       goto LABEL_74;
     }
     if ( EaLength == 6 && IsPciBus((ULONG_PTR)BugCheckParameter3) && (AcpiOverrideAttributes & 0x1000) == 0 )
     {
-      v10 = AcpiEjectBusNumberTranslator((ULONG_PTR)BugCheckParameter3, (__int64)Irp);
+      v10 = AcpiEjectBusNumberTranslator((ULONG_PTR)BugCheckParameter3, Irp);
       goto LABEL_74;
     }
     goto LABEL_75;
@@ -105,7 +105,7 @@ __int64 __fastcall ACPIBusIrpQueryInterface(_NAMED_PIPE_CREATE_PARAMETERS *BugCh
     {
       goto LABEL_75;
     }
-    v10 = PciBusEjectInterface((ULONG_PTR)BugCheckParameter3, (__int64)Irp);
+    v10 = PciBusEjectInterface((ULONG_PTR)BugCheckParameter3, Irp);
     goto LABEL_74;
   }
   if ( SecurityContext == &GUID_BUS_INTERFACE_STANDARD
@@ -135,7 +135,7 @@ __int64 __fastcall ACPIBusIrpQueryInterface(_NAMED_PIPE_CREATE_PARAMETERS *BugCh
     {
       goto LABEL_75;
     }
-    v10 = AcpiArblibEjectInterface((ULONG_PTR)BugCheckParameter3, (__int64)Irp);
+    v10 = AcpiArblibEjectInterface((ULONG_PTR)BugCheckParameter3, Irp);
 LABEL_37:
     Irp->IoStatus.Status = v10;
 LABEL_74:
@@ -149,7 +149,7 @@ LABEL_74:
     {
       goto LABEL_75;
     }
-    v10 = ACPIEjectPartitionUnitInterface((ULONG_PTR)BugCheckParameter3, (__int64)Irp);
+    v10 = ACPIEjectPartitionUnitInterface((ULONG_PTR)BugCheckParameter3, Irp);
     goto LABEL_37;
   }
   if ( SecurityContext == &GUID_PCC_INTERFACE_STANDARD
@@ -184,22 +184,22 @@ LABEL_84:
     if ( SecurityContext == &GUID_PNP_LOCATION_INTERFACE
       || RtlCompareMemory(SecurityContext, &GUID_PNP_LOCATION_INTERFACE, 0x10uLL) == 16 )
     {
-      v10 = ACPIEjectPnpLocationInterface((ULONG_PTR)BugCheckParameter3, (__int64)Irp);
+      v10 = ACPIEjectPnpLocationInterface((ULONG_PTR)BugCheckParameter3, Irp);
     }
     else if ( SecurityContext == &GUID_DMA_CACHE_COHERENCY_INTERFACE
            || RtlCompareMemory(SecurityContext, &GUID_DMA_CACHE_COHERENCY_INTERFACE, 0x10uLL) == 16 )
     {
-      v10 = ACPICacheCoherencyInterface(v7, (__int64)CurrentStackLocation);
+      v10 = ACPICacheCoherencyInterface(v7, CurrentStackLocation);
     }
     else if ( SecurityContext == &GUID_DEVICE_RESET_INTERFACE_STANDARD
            || RtlCompareMemory(SecurityContext, &GUID_DEVICE_RESET_INTERFACE_STANDARD, 0x10uLL) == 16 )
     {
-      v10 = AcpiDeviceResetInterface((__int64)BugCheckParameter3, (__int64)Irp);
+      v10 = AcpiDeviceResetInterface((__int64)BugCheckParameter3, Irp);
     }
     else if ( SecurityContext == &GUID_REENUMERATE_SELF_INTERFACE_STANDARD
            || RtlCompareMemory(SecurityContext, &GUID_REENUMERATE_SELF_INTERFACE_STANDARD, 0x10uLL) == 16 )
     {
-      v10 = ACPIBusReenumerateSelfInterface(v7, (__int64)CurrentStackLocation);
+      v10 = ACPIBusReenumerateSelfInterface(v7, CurrentStackLocation);
     }
     else
     {
@@ -211,10 +211,10 @@ LABEL_84:
         {
           goto LABEL_76;
         }
-        v10 = AcpiSdevIdentifierInterface((ULONG_PTR)BugCheckParameter3, (__int64)CurrentStackLocation);
+        v10 = AcpiSdevIdentifierInterface((ULONG_PTR)BugCheckParameter3, CurrentStackLocation);
         goto LABEL_74;
       }
-      v10 = ACPIBusIommuBusInterface((ULONG_PTR)BugCheckParameter3, (__int64)Irp);
+      v10 = ACPIBusIommuBusInterface((ULONG_PTR)BugCheckParameter3, Irp);
     }
     goto LABEL_37;
   }

@@ -45,7 +45,7 @@ void __fastcall lambda_202d7a74e62ac920877a732861f560d9_::operator()(__int64 *a1
     v3 = *a1;
     v12 = *a1;
     wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-      &v13,
+      (HSTRING_HEADER *)&v13,
       v2);
     try
     {
@@ -68,7 +68,7 @@ void __fastcall lambda_202d7a74e62ac920877a732861f560d9_::operator()(__int64 *a1
       v6 = *a1;
       v12 = *a1;
       wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-        &v13,
+        (HSTRING_HEADER *)&v13,
         v2);
     }
     catch ( ... )

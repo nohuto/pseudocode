@@ -38,7 +38,7 @@ void __fastcall IdpQosVerifyPerIPIdleCallback(__int64 a1, __int64 a2)
   else
   {
     if ( WfpStartTimer(
-           (__int64)&IdpQosVerifyPerIPIdleCallback,
+           (__int64)IdpQosVerifyPerIPIdleCallback,
            v8 - (unsigned int)v9,
            (_LIST_ENTRY *)a2,
            gIdpTimerManager,

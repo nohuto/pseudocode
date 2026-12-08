@@ -65,7 +65,7 @@ char __fastcall ExAcquireFastResourceExclusive2(ULONG_PTR BugCheckParameter2, __
   {
     KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
   }
-  v12 = KeAbPreAcquire(BugCheckParameter2, 0LL, (v6 & 8) == 0);
+  v12 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   v13 = _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 1LL, 0LL);
   if ( v13 )
   {
@@ -116,7 +116,7 @@ char __fastcall ExAcquireFastResourceExclusive2(ULONG_PTR BugCheckParameter2, __
       while ( v18 != v17 );
       if ( (v17 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();

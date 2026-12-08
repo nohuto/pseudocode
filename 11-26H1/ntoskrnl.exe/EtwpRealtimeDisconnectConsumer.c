@@ -69,7 +69,7 @@ __int64 __fastcall EtwpRealtimeDisconnectConsumer(__int64 a1)
         || (v13 = *((_QWORD *)v6 + 86),
             v13 != _InterlockedCompareExchange64((volatile signed __int64 *)v6 + 86, v12, v11)) )
       {
-        ExfReleasePushLock((_QWORD *)v6 + 86);
+        ExfReleasePushLock((struct _LIST_ENTRY *)v6 + 43);
       }
       KeAbPostRelease((ULONG_PTR)(v6 + 172));
       v2 = EtwpSynchronizeWithLogger((__int64)v6, 0x10u);

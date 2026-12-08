@@ -39,7 +39,7 @@ void __fastcall _CloseSwitchItem__QIXamlMultitaskingViewController__XamlAltTabVi
   __int64 v15; // [rsp+30h] [rbp-30h] BYREF
   ApplicationViewHelpers *v16; // [rsp+38h] [rbp-28h] BYREF
   _BYTE v17[8]; // [rsp+40h] [rbp-20h] BYREF
-  __int128 v18; // [rsp+48h] [rbp-18h] BYREF
+  struct tagRECT v18; // [rsp+48h] [rbp-18h] BYREF
 
   AppViewDataSourceHelpers::TryGetApplicationViewForItem(&v16, (__int64)a2);
   if ( v16 )

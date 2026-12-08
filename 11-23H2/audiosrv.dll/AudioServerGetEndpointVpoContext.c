@@ -32,7 +32,7 @@ __int64 __fastcall AudioServerGetEndpointVpoContext(
   unsigned int v12; // ebx
   const char *v13; // r9
   __int64 result; // rax
-  struct CEndpointStore *v15; // rbx
+  _RTL_CRITICAL_SECTION *v15; // rbx
   __int64 v16; // rsi
   __int64 (__fastcall *v17)(__int64, struct ISaDeviceProxy **); // rdi
   int v18; // eax
@@ -72,7 +72,7 @@ __int64 __fastcall AudioServerGetEndpointVpoContext(
     if ( EndpointStore >= 0 )
     {
       v26 = 0LL;
-      v15 = v28;
+      v15 = (_RTL_CRITICAL_SECTION *)v28;
       v16 = *((_QWORD *)v28 + 13);
       v17 = *(__int64 (__fastcall **)(__int64, struct ISaDeviceProxy **))(*(_QWORD *)v16 + 128LL);
       wil::com_ptr_t<IVolumeStrip,wil::err_returncode_policy>::reset((__int64 *)&v26);
@@ -101,7 +101,7 @@ __int64 __fastcall AudioServerGetEndpointVpoContext(
               *a4 = v23;
               wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v27);
               wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v26);
-              Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v15);
+              Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v15);
               CWatchdogTimer<1>::~CWatchdogTimer<1>((__int64)pv);
               result = 0LL;
             }
@@ -116,7 +116,7 @@ __int64 __fastcall AudioServerGetEndpointVpoContext(
               operator delete(v23);
               wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v27);
               wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v26);
-              Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v15);
+              Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v15);
               CWatchdogTimer<1>::~CWatchdogTimer<1>((__int64)pv);
               result = v25;
             }
@@ -130,7 +130,7 @@ __int64 __fastcall AudioServerGetEndpointVpoContext(
               (const char *)0x8007000ELL);
             wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v27);
             wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v26);
-            Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v15);
+            Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v15);
             CWatchdogTimer<1>::~CWatchdogTimer<1>((__int64)pv);
             result = 2147942414LL;
           }
@@ -144,7 +144,7 @@ __int64 __fastcall AudioServerGetEndpointVpoContext(
             (const char *)(unsigned int)v21);
           wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v27);
           wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v26);
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v15);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v15);
           CWatchdogTimer<1>::~CWatchdogTimer<1>((__int64)pv);
           result = v22;
         }
@@ -157,7 +157,7 @@ __int64 __fastcall AudioServerGetEndpointVpoContext(
           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\vadserver.cpp",
           (const char *)(unsigned int)v18);
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v26);
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v15);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v15);
         CWatchdogTimer<1>::~CWatchdogTimer<1>((__int64)pv);
         result = v19;
       }
@@ -171,7 +171,7 @@ __int64 __fastcall AudioServerGetEndpointVpoContext(
         (const char *)(unsigned int)EndpointStore);
       if ( v28 )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v28);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v28);
       }
       CWatchdogTimer<1>::~CWatchdogTimer<1>((__int64)pv);
       result = v12;

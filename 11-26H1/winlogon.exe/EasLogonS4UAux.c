@@ -16,7 +16,7 @@ __int64 __fastcall EasLogonS4UAux(void *a1, ULONG a2, _WORD *a3, _WORD *a4, HAND
   ULONG AuthenticationInformationLength; // r15d
   HANDLE ProcessHeap; // rax
   _QWORD *AuthenticationInformation; // rbx
-  CMachine *v13; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v13; // rcx
   ULONG v14; // edi
   unsigned __int16 v15; // dx
   __int16 v16; // di
@@ -74,9 +74,9 @@ __int64 __fastcall EasLogonS4UAux(void *a1, ULONG a2, _WORD *a3, _WORD *a4, HAND
   {
     v13 = WPP_GLOBAL_Control;
     v14 = 14;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_34;
     }
@@ -131,15 +131,11 @@ __int64 __fastcall EasLogonS4UAux(void *a1, ULONG a2, _WORD *a3, _WORD *a4, HAND
         v18 = -1073741730;
       }
       v14 = RtlNtStatusToDosError(v18);
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x17u,
-          (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
-          v14);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x17u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v14);
       }
     }
     if ( Buffer )
@@ -154,13 +150,13 @@ __int64 __fastcall EasLogonS4UAux(void *a1, ULONG a2, _WORD *a3, _WORD *a4, HAND
   }
   v14 = RtlNtStatusToDosError(LocallyUniqueId);
   v13 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     v15 = 22;
 LABEL_21:
-    WPP_SF_d(*((_QWORD *)v13 + 2), v15, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v14);
+    WPP_SF_d(v13->Logger, v15, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v14);
   }
 LABEL_34:
   CAutoPtr<unsigned short *,&void FreeHeap<unsigned short *>(unsigned short *)>::Free(&v23);

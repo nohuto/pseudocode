@@ -12,7 +12,10 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CPropertyChangeResource::NotifyVector3PropertyChanged(__int64 a1, unsigned int a2, __int64 *a3)
+__int64 __fastcall CPropertyChangeResource::NotifyVector3PropertyChanged(
+        __int64 a1,
+        unsigned int a2,
+        struct D2D_VECTOR_3F *a3)
 {
   __int64 v3; // rax
   signed __int32 v4; // esi
@@ -25,7 +28,7 @@ __int64 __fastcall CPropertyChangeResource::NotifyVector3PropertyChanged(__int64
   __int64 v15; // [rsp+20h] [rbp-48h]
   __int64 v16; // [rsp+30h] [rbp-38h]
   __int64 v17; // [rsp+40h] [rbp-28h] BYREF
-  int v18; // [rsp+48h] [rbp-20h]
+  FLOAT z; // [rsp+48h] [rbp-20h]
   _QWORD v19[2]; // [rsp+50h] [rbp-18h] BYREF
 
   v3 = *(_QWORD *)(a1 + 56);
@@ -53,8 +56,8 @@ __int64 __fastcall CPropertyChangeResource::NotifyVector3PropertyChanged(__int64
             {
               v12 = 0;
             }
-            v13 = *a3;
-            v18 = *((_DWORD *)a3 + 2);
+            v13 = *(_QWORD *)&a3->x;
+            z = a3->z;
             v19[0] = v12;
             v19[1] = *(unsigned int *)(a1 + 72);
             LODWORD(v16) = a2;

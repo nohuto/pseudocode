@@ -205,7 +205,7 @@ LABEL_15:
       v21 = v33;
       wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
         this[22]++,
-        (__int64)v33);
+        (struct ID3D11Texture2D *)v33);
     }
     v1 = 2;
     if ( v21 )

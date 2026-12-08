@@ -276,7 +276,7 @@ LABEL_30:
       {
         LODWORD(pv[0]) = a3;
         DWORD1(pv[0]) = a3;
-        v45 = CreateBitmapFromIcon(a4, 0, v35, (LONG *)pv, &v54);
+        v45 = CreateBitmapFromIcon(a4, 0, v35, (struct tagSIZE *)pv, &v54);
       }
       v34 = v54;
       ThreadIconCache = v45;

@@ -16,7 +16,7 @@ int __fastcall CmBuildDevicePanelId(int *a1, int a2, int a3, wchar_t *a4)
   int v9; // [rsp+40h] [rbp-88h]
   wchar_t v10[40]; // [rsp+50h] [rbp-78h] BYREF
 
-  result = PnpStringFromGuid(a1, v10);
+  result = PnpStringFromGuid((GUID *)a1, v10);
   if ( result >= 0 )
   {
     v9 = a3;

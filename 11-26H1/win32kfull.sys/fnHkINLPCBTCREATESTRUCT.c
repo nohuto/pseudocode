@@ -83,7 +83,7 @@ __int64 __fastcall fnHkINLPCBTCREATESTRUCT(int a1, __int64 a2, __int64 *a3, ULON
   _OWORD v66[5]; // [rsp+180h] [rbp-348h] BYREF
   __int64 v67; // [rsp+1D0h] [rbp-2F8h]
   int v68; // [rsp+1E0h] [rbp-2E8h] BYREF
-  _BYTE v69[172]; // [rsp+1E4h] [rbp-2E4h] BYREF
+  unsigned __int8 v69[172]; // [rsp+1E4h] [rbp-2E4h] BYREF
   unsigned __int8 v70[512]; // [rsp+290h] [rbp-238h] BYREF
 
   BugCheckParameter3[0] = a4;

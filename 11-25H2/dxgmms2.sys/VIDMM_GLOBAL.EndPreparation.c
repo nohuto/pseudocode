@@ -67,7 +67,7 @@ void __fastcall VIDMM_GLOBAL::EndPreparation(
   _KEVENT *v29; // rsi
   unsigned int v30; // ebx
   unsigned int v31; // ebx
-  unsigned __int64 v32; // r12
+  UINT64 v32; // r12
   struct _VIDSCH_SYNC_OBJECT *v33; // r13
   __int64 v34; // rsi
   char v35; // r15
@@ -118,7 +118,7 @@ void __fastcall VIDMM_GLOBAL::EndPreparation(
         if ( *((_DWORD *)this + v6 + 414) != *((_DWORD *)this + v6 + 478)
           || *((_DWORD *)this + v6 + 542) != *((_DWORD *)this + v6 + 606) )
         {
-          VIDMM_GLOBAL::FlushPagingBufferInternal(this, v6, 0, 0LL, 0LL, 0, 0);
+          VIDMM_GLOBAL::FlushPagingBufferInternal(this, v6, 0LL, 0LL, 0LL, 0, 0);
         }
         ++v6;
       }

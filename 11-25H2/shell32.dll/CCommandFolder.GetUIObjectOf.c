@@ -29,7 +29,7 @@ __int64 __fastcall CCommandFolder::GetUIObjectOf(
   UINT v15; // r11d
   _QWORD *v16; // rcx
   struct IUnknown **v17; // r10
-  LPCITEMIDLIST v18; // rdx
+  const struct _ITEMID_CHILD *v18; // rdx
   int v19; // eax
   unsigned int v20; // edi
   __int64 (__fastcall *v21)(void *, LPWSTR, _QWORD); // rbx
@@ -67,11 +67,11 @@ __int64 __fastcall CCommandFolder::GetUIObjectOf(
   }
   if ( v15 == 1 && (_(riid, &IID_IExtractIconA) || _(v16, &IID_IExtractIconW)) )
   {
-    v18 = *a4;
+    v18 = (const struct _ITEMID_CHILD *)*a4;
     v27 = 0LL;
     CommandFromItemID = CCommandFolder::_GetCommandFromItemID(
                           v17,
-                          (const struct _ITEMID_CHILD *)v18,
+                          v18,
                           &GUID_a08ce4d0_fa25_44ab_b57c_c7b1c323e0b9,
                           &v27);
     if ( CommandFromItemID >= 0 )
@@ -109,7 +109,7 @@ __int64 __fastcall CCommandFolder::GetUIObjectOf(
               }
             }
           }
-          SafeRelease<IViewSettings>((__int64 *)&v25);
+          SafeRelease<IViewSettings>((IUnknown *)&v25);
         }
         CoTaskMemFree(pszIconFile);
       }

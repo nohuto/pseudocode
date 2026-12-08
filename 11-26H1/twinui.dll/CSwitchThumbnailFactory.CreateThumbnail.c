@@ -26,8 +26,8 @@ __int64 __fastcall CSwitchThumbnailFactory::CreateThumbnail(
 {
   void **v11; // r14
   void **v12; // rdi
-  int v13; // edx
-  int v14; // rax^4
+  int cx; // edx
+  int cy; // rax^4
   struct ISwitchThumbnailDeviceManager *v15; // r12
   char v16; // al
   struct tagSIZE *v17; // r15
@@ -39,7 +39,7 @@ __int64 __fastcall CSwitchThumbnailFactory::CreateThumbnail(
   int v24; // eax
   unsigned int v25; // ebx
   void **v26; // rcx
-  __int64 v27; // [rsp+40h] [rbp-59h] BYREF
+  struct tagSIZE v27; // [rsp+40h] [rbp-59h] BYREF
   CDCompWindowThumbnail *v28; // [rsp+48h] [rbp-51h] BYREF
   void *v29; // [rsp+50h] [rbp-49h] BYREF
   __int128 v30; // [rsp+60h] [rbp-39h]
@@ -47,7 +47,7 @@ __int64 __fastcall CSwitchThumbnailFactory::CreateThumbnail(
   __int128 v32; // [rsp+80h] [rbp-19h] BYREF
   __int64 v33; // [rsp+90h] [rbp-9h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+3Fh]
-  CDCompWindowThumbnail *v35; // [rsp+E8h] [rbp+4Fh] BYREF
+  struct tagSIZE v35; // [rsp+E8h] [rbp+4Fh] BYREF
   unsigned int v36; // [rsp+F8h] [rbp+5Fh]
 
   v36 = a4;
@@ -61,25 +61,25 @@ __int64 __fastcall CSwitchThumbnailFactory::CreateThumbnail(
     v12 = (void **)*((_QWORD *)this + 2);
     a8 = v12;
 LABEL_3:
-    v13 = 0;
+    cx = 0;
     v27 = 0LL;
     if ( a5 )
     {
-      v35 = (CDCompWindowThumbnail *)*a5;
-      v14 = HIDWORD(v35);
-      v27 = (__int64)v35;
-      v13 = (int)v35;
+      v35 = *a5;
+      cy = v35.cy;
+      v27 = v35;
+      cx = v35.cx;
     }
     else
     {
-      v14 = HIDWORD(v27);
+      cy = v27.cy;
     }
     v15 = (struct ISwitchThumbnailDeviceManager *)*((_QWORD *)this + 4);
-    if ( v13 <= 0 || (v16 = 0, v14 <= 0) )
+    if ( cx <= 0 || (v16 = 0, cy <= 0) )
     {
       v16 = 1;
     }
-    v17 = (struct tagSIZE *)&v27;
+    v17 = &v27;
     if ( v16 )
     {
       v17 = 0LL;
@@ -118,11 +118,11 @@ LABEL_3:
         {
           (*(void (__fastcall **)(CDCompWindowThumbnail *))(*(_QWORD *)v23 + 8LL))(v23);
         }
-        v35 = v23;
+        v35 = (struct tagSIZE)v23;
         if ( v23 )
         {
           (*(void (__fastcall **)(CDCompWindowThumbnail *))(*(_QWORD *)v23 + 16LL))(v23);
-          v23 = v35;
+          v23 = (CDCompWindowThumbnail *)v35;
         }
         v19 = (**(__int64 (__fastcall ***)(CDCompWindowThumbnail *, const struct _GUID *, void **))v23)(v23, a7, v11);
       }

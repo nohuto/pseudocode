@@ -47,37 +47,39 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(__int64 a1, CSecondaryD2DB
   signed __int32 v27; // edi
   signed __int32 v28; // eax
   __int64 v29; // rcx
-  _DWORD *v30; // rcx
-  signed __int32 v31; // eax
-  __int64 v32; // rcx
-  volatile signed __int32 *v33; // rcx
-  int v34; // eax
-  int v35; // r12d
-  BOOL v36; // eax
-  CHAR v37; // cl
+  signed __int32 v30; // eax
+  __int64 v31; // rcx
+  _DWORD *v32; // rcx
+  signed __int32 v33; // eax
+  __int64 v34; // rcx
+  signed __int32 v35; // eax
+  volatile signed __int32 *v36; // rcx
+  int v37; // eax
+  int v38; // r12d
+  BOOL v39; // eax
+  CHAR v40; // cl
   HANDLE CurrentProcess; // rax
   HANDLE CurrentThread; // rax
-  __int64 v40; // rcx
-  unsigned int v41; // [rsp+20h] [rbp-E0h]
+  __int64 v43; // rcx
   CHAR Response[8]; // [rsp+60h] [rbp-A0h] BYREF
-  CSecondaryD2DBitmap *v43; // [rsp+68h] [rbp-98h] BYREF
-  __int64 v44; // [rsp+70h] [rbp-90h] BYREF
-  char v45[8]; // [rsp+78h] [rbp-88h] BYREF
-  struct tagRECT v46; // [rsp+80h] [rbp-80h] BYREF
-  struct tagRECT v47; // [rsp+90h] [rbp-70h] BYREF
+  CSecondaryD2DBitmap *v45; // [rsp+68h] [rbp-98h] BYREF
+  __int64 v46; // [rsp+70h] [rbp-90h] BYREF
+  char v47[8]; // [rsp+78h] [rbp-88h] BYREF
+  struct tagRECT v48; // [rsp+80h] [rbp-80h] BYREF
+  struct tagRECT v49; // [rsp+90h] [rbp-70h] BYREF
   void *lpMem; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v49; // [rsp+A8h] [rbp-58h] BYREF
-  int v50; // [rsp+B0h] [rbp-50h]
-  _DWORD v51[2]; // [rsp+B4h] [rbp-4Ch] BYREF
-  _DWORD v52[13]; // [rsp+BCh] [rbp-44h] BYREF
-  _QWORD v53[2]; // [rsp+F0h] [rbp-10h] BYREF
-  _QWORD v54[8]; // [rsp+100h] [rbp+0h] BYREF
+  __int64 v51; // [rsp+A8h] [rbp-58h] BYREF
+  int v52; // [rsp+B0h] [rbp-50h]
+  _DWORD v53[2]; // [rsp+B4h] [rbp-4Ch] BYREF
+  _DWORD v54[13]; // [rsp+BCh] [rbp-44h] BYREF
+  _QWORD v55[2]; // [rsp+F0h] [rbp-10h] BYREF
+  _QWORD v56[8]; // [rsp+100h] [rbp+0h] BYREF
   void *retaddr; // [rsp+148h] [rbp+48h]
 
   v5 = 0LL;
   Response[0] = a4;
   v9 = 0;
-  v43 = a2;
+  v45 = a2;
   if ( !*(_QWORD *)(a1 + 24) )
   {
     v9 = -2003292412;
@@ -87,14 +89,14 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(__int64 a1, CSecondaryD2DB
   v10 = *(_QWORD *)(a1 + 32);
   if ( v10
     && (v11 = v10 + 8 + *(int *)(*(_QWORD *)(v10 + 8) + 8LL),
-        v12 = (_DWORD *)(*(__int64 (__fastcall **)(__int64, struct tagRECT *))(*(_QWORD *)v11 + 32LL))(v11, &v46),
+        v12 = (_DWORD *)(*(__int64 (__fastcall **)(__int64, struct tagRECT *))(*(_QWORD *)v11 + 32LL))(v11, &v48),
         *v12 == (_DWORD)a2) )
   {
-    v13 = HIDWORD(v43);
-    if ( v12[1] == HIDWORD(v43) )
+    v13 = HIDWORD(v45);
+    if ( v12[1] == HIDWORD(v45) )
     {
       v14 = *(_QWORD *)(a1 + 32) + 8LL + *(int *)(*(_QWORD *)(*(_QWORD *)(a1 + 32) + 8LL) + 16LL);
-      v15 = *(_DWORD *)(*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v14 + 8LL))(v14, v45);
+      v15 = *(_DWORD *)(*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v14 + 8LL))(v14, v47);
       if ( v15 == DisplayId::None || v15 == a3 || a3 == DisplayId::All )
       {
         v16 = *(_QWORD *)(a1 + 32) + 8LL + *(int *)(*(_QWORD *)(*(_QWORD *)(a1 + 32) + 8LL) + 8LL);
@@ -113,12 +115,12 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(__int64 a1, CSecondaryD2DB
   }
   else
   {
-    v13 = HIDWORD(v43);
+    v13 = HIDWORD(v45);
   }
   v19 = 0LL;
   v20 = *(CSecondaryD2DBitmap **)(a1 + 48);
-  v43 = *(CSecondaryD2DBitmap **)(a1 + 56);
-  if ( v20 == v43 )
+  v45 = *(CSecondaryD2DBitmap **)(a1 + 56);
+  if ( v20 == v45 )
   {
 LABEL_30:
     v22 = 2;
@@ -137,32 +139,32 @@ LABEL_30:
         break;
       }
       v20 = (CSecondaryD2DBitmap *)((char *)v20 + 8);
-      if ( v20 == v43 )
+      if ( v20 == v45 )
       {
         goto LABEL_30;
       }
     }
     v22 = 2;
     v19 = *(CSecondaryD2DBitmap **)(*(_QWORD *)v20 + 8LL);
-    v43 = v19;
+    v45 = v19;
     if ( v19 )
     {
       if ( *((int *)v19 + 2) < 0 && (IsDebuggerPresent() || (unsigned int)IsKernelDebuggerPresent()) )
       {
         while ( 1 )
         {
-          v34 = IsKernelDebuggerPresent();
+          v37 = IsKernelDebuggerPresent();
           strcpy(Response, "?");
-          v35 = v34;
-          if ( !v34 )
+          v38 = v37;
+          if ( !v37 )
           {
-            v36 = IsDebuggerPresent();
-            v37 = Response[0];
-            if ( v36 )
+            v39 = IsDebuggerPresent();
+            v40 = Response[0];
+            if ( v39 )
             {
-              v37 = 103;
+              v40 = 103;
             }
-            Response[0] = v37;
+            Response[0] = v40;
           }
           DbgPrintEx(
             0x65u,
@@ -176,7 +178,7 @@ LABEL_30:
             ", ",
             L"onecoreuap\\windows\\dwm\\common\\shared\\refcountbase.cpp",
             23);
-          if ( v35 )
+          if ( v38 )
           {
             DbgPrompt("Break, Go (continue), terminate Process, or terminate Thread (bgpt)? ", Response, 2u);
           }
@@ -226,32 +228,32 @@ LABEL_65:
       }
 LABEL_15:
       _InterlockedIncrement((volatile signed __int32 *)v19 + 2);
-      v19 = v43;
-      if ( v43 )
+      v19 = v45;
+      if ( v45 )
       {
 LABEL_16:
-        (***(void (__fastcall ****)(_QWORD, __int64 *))(a1 + 24))(*(_QWORD *)(a1 + 24), &v44);
+        (***(void (__fastcall ****)(_QWORD, __int64 *))(a1 + 24))(*(_QWORD *)(a1 + 24), &v46);
         v9 = 0;
-        v53[0] = 0LL;
-        v53[1] = v44;
-        *(_QWORD *)&v46.left = 0LL;
-        *(_QWORD *)&v46.right = 0LL;
-        lpMem = &v49;
-        if ( (int)v44 <= 0 || SHIDWORD(v44) <= 0 )
+        v55[0] = 0LL;
+        v55[1] = v46;
+        *(_QWORD *)&v48.left = 0LL;
+        *(_QWORD *)&v48.right = 0LL;
+        lpMem = &v51;
+        if ( (int)v46 <= 0 || SHIDWORD(v46) <= 0 )
         {
           v22 = 0;
-          LODWORD(v49) = 0;
+          LODWORD(v51) = 0;
         }
         else
         {
-          v50 = v44;
-          v52[3] = v44;
-          v49 = 2LL;
-          v51[0] = 0;
-          v51[1] = (unsigned int)v54 - 60 - (unsigned int)v51;
-          v52[2] = 0;
-          v52[0] = HIDWORD(v44);
-          v52[1] = (unsigned int)v54 - 60 - (unsigned int)v52 + 8;
+          v52 = v46;
+          v54[3] = v46;
+          v51 = 2LL;
+          v53[0] = 0;
+          v53[1] = (unsigned int)v56 - 60 - (unsigned int)v53;
+          v54[2] = 0;
+          v54[0] = HIDWORD(v46);
+          v54[1] = (unsigned int)v56 - 60 - (unsigned int)v54 + 8;
         }
         if ( !v22 )
         {
@@ -259,7 +261,7 @@ LABEL_16:
         }
         v23 = (const struct FastRegion::Internal::CRgnData *)*((_QWORD *)v19 + 33);
         if ( !*(_DWORD *)v23
-          || !FastRegion::Internal::CRgnData::Intersects((const struct FastRegion::Internal::CRgnData *)&v49, v23) )
+          || !FastRegion::Internal::CRgnData::Intersects((const struct FastRegion::Internal::CRgnData *)&v51, v23) )
         {
           goto LABEL_28;
         }
@@ -270,65 +272,54 @@ LABEL_16:
         {
           ModuleFailFastForHRESULT(v24, retaddr);
         }
-        CRegion::GetBoundingRect((LONG **)&lpMem, (struct MilRectU *)&v46);
-        if ( &v49 != lpMem )
+        CRegion::GetBoundingRect((LONG **)&lpMem, (struct MilRectU *)&v48);
+        if ( &v51 != lpMem )
         {
           operator delete(lpMem);
-          LODWORD(v49) = 0;
-          lpMem = &v49;
+          LODWORD(v51) = 0;
+          lpMem = &v51;
         }
         if ( (*(unsigned __int8 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 24) + 40LL))(*(_QWORD *)(a1 + 24)) )
         {
-          v25 = CSecondaryD2DBitmap::Update(v19, &v46, *(void (__fastcall ****)(_QWORD, _DWORD *))(a1 + 24));
+          v25 = CSecondaryD2DBitmap::Update(v19, &v48, *(void (__fastcall ****)(_QWORD, _DWORD *))(a1 + 24));
           v27 = v25;
           v9 = v25;
           if ( v25 >= 0 )
           {
             goto LABEL_27;
           }
-          v41 = 263;
+          MilInstrumentationCheckHR_MaybeFailFast(v26, 0LL, 0, v25, 0x107u, 0LL);
         }
         else
         {
-          v25 = CD2DBitmapCache::EnsureSysmemBitmap((CD2DBitmapCache *)a1);
-          v27 = v25;
-          v9 = v25;
-          if ( v25 < 0 )
+          v30 = CD2DBitmapCache::EnsureSysmemBitmap((CD2DBitmapCache *)a1);
+          v27 = v30;
+          v9 = v30;
+          if ( v30 < 0 )
           {
-            v41 = 267;
+            MilInstrumentationCheckHR_MaybeFailFast(v31, 0LL, 0, v30, 0x10Bu, 0LL);
           }
-          else
+          else if ( CSecondaryBitmap::IsRegionValid((_DWORD *)(*(_QWORD *)(a1 + 40) + 32LL), (int *)v55, 0LL)
+                 || (v32 = (_DWORD *)(*(_QWORD *)(a1 + 40) + 32LL),
+                     *(_QWORD *)&v49.left = 0LL,
+                     *(_QWORD *)&v49.right = 0LL,
+                     CSecondaryBitmap::IsRegionValid(v32, 0LL, &v49))
+                 || (v33 = CSecondarySysmemBitmap::Update(*(_QWORD *)(a1 + 40), &v49, *(_QWORD **)(a1 + 24)),
+                     v9 = v33,
+                     v33 >= 0) )
           {
-            if ( !CSecondaryBitmap::IsRegionValid((_DWORD *)(*(_QWORD *)(a1 + 40) + 32LL), (int *)v53, 0LL) )
-            {
-              v30 = (_DWORD *)(*(_QWORD *)(a1 + 40) + 32LL);
-              *(_QWORD *)&v47.left = 0LL;
-              *(_QWORD *)&v47.right = 0LL;
-              if ( !CSecondaryBitmap::IsRegionValid(v30, 0LL, (__int64)&v47) )
-              {
-                v31 = CSecondarySysmemBitmap::Update(*(_QWORD *)(a1 + 40), &v47, *(_QWORD **)(a1 + 24));
-                v9 = v31;
-                if ( v31 < 0 )
-                {
-                  MilInstrumentationCheckHR_MaybeFailFast(v32, 0LL, 0, v31, 0x13Cu, 0LL);
-                  v27 = v9;
-                  MilInstrumentationCheckHR_MaybeFailFast(v40, 0LL, 0, v9, 0x10Fu, 0LL);
-                  goto LABEL_76;
-                }
-              }
-            }
-            v25 = CSecondaryD2DBitmap::Update(v19, &v46, *(void (__fastcall ****)(_QWORD, _DWORD *))(a1 + 40));
-            v27 = v25;
-            v9 = v25;
-            if ( v25 >= 0 )
+            v35 = CSecondaryD2DBitmap::Update(v19, &v48, *(void (__fastcall ****)(_QWORD, _DWORD *))(a1 + 40));
+            v27 = v35;
+            v9 = v35;
+            if ( v35 >= 0 )
             {
               if ( *(_BYTE *)(a1 + 72) )
               {
-                v33 = *(volatile signed __int32 **)(a1 + 40);
+                v36 = *(volatile signed __int32 **)(a1 + 40);
                 *(_QWORD *)(a1 + 40) = 0LL;
-                if ( v33 )
+                if ( v36 )
                 {
-                  CMILRefCountBaseT<ID2DBitmapCacheSource>::InternalRelease(v33);
+                  CMILRefCountBaseT<ID2DBitmapCacheSource>::InternalRelease(v36);
                 }
                 goto LABEL_28;
               }
@@ -343,13 +334,18 @@ LABEL_28:
                 }
                 goto LABEL_9;
               }
-              goto LABEL_76;
+              goto LABEL_75;
             }
-            v41 = 275;
+            MilInstrumentationCheckHR_MaybeFailFast(v26, 0LL, 0, v35, 0x113u, 0LL);
+          }
+          else
+          {
+            MilInstrumentationCheckHR_MaybeFailFast(v34, 0LL, 0, v33, 0x13Cu, 0LL);
+            v27 = v9;
+            MilInstrumentationCheckHR_MaybeFailFast(v43, 0LL, 0, v9, 0x10Fu, 0LL);
           }
         }
-        MilInstrumentationCheckHR_MaybeFailFast(v26, 0LL, 0, v25, v41, 0LL);
-LABEL_76:
+LABEL_75:
         MilInstrumentationCheckHR_MaybeFailFast(v26, 0LL, 0, v27, 0xACu, 0LL);
         if ( v19 )
         {
@@ -359,22 +355,22 @@ LABEL_76:
       }
     }
   }
-  v43 = 0LL;
+  v45 = 0LL;
   if ( v19 )
   {
     CMILRefCountBaseT<IUnknown>::InternalRelease((volatile signed __int32 *)v19);
   }
-  v28 = CD2DBitmapCache::CreateAndCacheBitmap((CD2DBitmapCache *)a1, (struct _LUID)a2, &v43);
+  v28 = CD2DBitmapCache::CreateAndCacheBitmap((CD2DBitmapCache *)a1, (struct _LUID)a2, &v45);
   v9 = v28;
   if ( v28 >= 0 )
   {
-    v19 = v43;
+    v19 = v45;
     goto LABEL_16;
   }
   MilInstrumentationCheckHR_MaybeFailFast(v29, 0LL, 0, v28, 0xA5u, 0LL);
-  if ( v43 )
+  if ( v45 )
   {
-    CMILRefCountBaseT<IUnknown>::InternalRelease((volatile signed __int32 *)v43);
+    CMILRefCountBaseT<IUnknown>::InternalRelease((volatile signed __int32 *)v45);
   }
 LABEL_9:
   *a5 = v5;

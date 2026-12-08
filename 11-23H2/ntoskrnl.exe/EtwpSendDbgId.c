@@ -20,7 +20,7 @@ void __fastcall EtwpSendDbgId(__int64 a1)
 {
   signed __int32 v2; // eax
   signed __int32 v3; // ett
-  volatile signed __int64 *v4; // rsi
+  _EX_RUNDOWN_REF *v4; // rsi
   unsigned int MaxTrackingEventBufferSize; // eax
   int v6; // ebp
   __int128 *v7; // rdi
@@ -38,7 +38,7 @@ void __fastcall EtwpSendDbgId(__int64 a1)
     while ( v3 != v2 );
     if ( (v2 & 0x800) != 0 )
     {
-      v4 = (volatile signed __int64 *)(a1 + 688);
+      v4 = (_EX_RUNDOWN_REF *)(a1 + 688);
       ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 688), 0);
       MaxTrackingEventBufferSize = EtwpGetMaxTrackingEventBufferSize(a1);
       v6 = MaxTrackingEventBufferSize;
@@ -56,7 +56,7 @@ void __fastcall EtwpSendDbgId(__int64 a1)
       {
         v7 = 0LL;
       }
-      if ( (_InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock(v4);
       }

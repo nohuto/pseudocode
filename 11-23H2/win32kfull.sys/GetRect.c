@@ -24,11 +24,11 @@
  *     PhysicalToLogicalInPlaceRectWithSubpixel
  */
 
-__int64 __fastcall GetRect(const struct tagWND *a1, __int64 a2, char a3)
+__int64 __fastcall GetRect(const struct tagWND *a1, RECT *a2, char a3)
 {
   __int64 v3; // rax
   int v6; // esi
-  __int128 *v7; // rax
+  RECT *v7; // rax
   __int64 v8; // r9
   __int64 result; // rax
   int v10; // r8d
@@ -52,12 +52,12 @@ __int64 __fastcall GetRect(const struct tagWND *a1, __int64 a2, char a3)
   {
     v18 = *(_OWORD *)(v3 + 104);
   }
-  v7 = &v18;
+  v7 = (RECT *)&v18;
   if ( (a3 & 2) != 0 )
   {
-    v7 = &v19;
+    v7 = (RECT *)&v19;
   }
-  *(_OWORD *)a2 = *v7;
+  *a2 = *v7;
   v8 = *((_QWORD *)a1 + 5);
   result = *(_WORD *)(v8 + 42) & 0x2FFF;
   if ( (_DWORD)result == 669 )
@@ -72,10 +72,10 @@ __int64 __fastcall GetRect(const struct tagWND *a1, __int64 a2, char a3)
 LABEL_13:
       v14 = v13[1];
       result = *v13;
-      *(_DWORD *)a2 -= result;
-      *(_DWORD *)(a2 + 8) -= result;
-      *(_DWORD *)(a2 + 12) -= v14;
-      *(_DWORD *)(a2 + 4) -= v14;
+      a2->left -= result;
+      a2->right -= result;
+      a2->bottom -= v14;
+      a2->top -= v14;
       return result;
     case 16:
       v13 = (unsigned int *)(v8 + 104);
@@ -101,11 +101,11 @@ LABEL_13:
         {
           v16 = v13[1];
           v17 = v13[2];
-          *(_DWORD *)(a2 + 12) -= v16;
-          *(_DWORD *)(a2 + 4) -= v16;
-          result = v17 - *(_DWORD *)(a2 + 8);
-          *(_DWORD *)(a2 + 8) = v17 - *(_DWORD *)a2;
-          *(_DWORD *)a2 = result;
+          a2->bottom -= v16;
+          a2->top -= v16;
+          result = v17 - a2->right;
+          a2->right = v17 - a2->left;
+          a2->left = result;
           return result;
         }
         goto LABEL_13;

@@ -18,7 +18,7 @@ void __fastcall PpmEventTraceProcessorPerformanceDomainRundown(__int64 a1)
   unsigned __int16 v3; // r8
   USHORT i; // di
   __int64 v5; // rax
-  char *v6; // rbx
+  _GROUP_AFFINITY *v6; // rbx
   BOOL v7; // eax
   unsigned __int16 v8; // r9
   unsigned int j; // ebx
@@ -54,11 +54,11 @@ void __fastcall PpmEventTraceProcessorPerformanceDomainRundown(__int64 a1)
     for ( i = 0; i < 0x20u; ++i )
     {
       v5 = 16LL * v3;
-      v6 = &v30[v5];
+      v6 = (_GROUP_AFFINITY *)&v30[v5];
       *(_QWORD *)&v30[v5 + 8] = 0LL;
       *(_WORD *)&v30[v5 + 8] = i;
-      *(_QWORD *)v6 = KeQueryGroupAffinity(i);
-      v7 = KeAndGroupAffinityEx((_WORD *)(a1 + 24), (__int64)v6, v6);
+      v6->Mask = KeQueryGroupAffinity(i);
+      v7 = KeAndGroupAffinityEx((struct _KAFFINITY_EX *)(a1 + 24), v6, v6);
       v3 = v27;
       if ( v7 )
       {

@@ -10,7 +10,7 @@
 void __fastcall CreativeFramework::Actions::LaunchUriService::~LaunchUriService(
         CreativeFramework::Actions::LaunchUriService *this)
 {
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)this + 13);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)((char *)this + 104));
   std::wstring::_Tidy((const void **)this + 9, 1, 0LL);
   std::wstring::_Tidy((const void **)this + 5, 1, 0LL);
   std::wstring::_Tidy((const void **)this + 1, 1, 0LL);

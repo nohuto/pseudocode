@@ -25,15 +25,15 @@ unsigned __int64 __fastcall RtlpFindAndCommitPages(__int64 a1, PSIZE_T RegionSiz
   __int64 *v5; // rbp
   unsigned __int64 v6; // rdi
   __int64 v7; // rax
-  __int64 v8; // rsi
-  unsigned __int64 v9; // rdx
+  unsigned __int64 v8; // rsi
+  ULONG_PTR v9; // rdx
   ULONG PageProtection; // r15d
   NTSTATUS v11; // eax
   unsigned __int8 *v12; // r15
   _BYTE *v13; // rcx
   unsigned __int64 v14; // rax
   ULONG_PTR v15; // r9
-  unsigned __int64 v16; // rdx
+  ULONG_PTR v16; // rdx
   __int64 v17; // rdx
   unsigned __int64 v18; // rbp
   _BYTE *v19; // rcx

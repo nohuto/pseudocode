@@ -32,7 +32,7 @@ signed __int32 __fastcall IommupHvDetachPasidDeviceDomain(__int64 a1, int a2)
       }
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v2 + 104), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v2 + 104));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v2 + 104));
       }
       return KeAbPostRelease(v2 + 104);
     }

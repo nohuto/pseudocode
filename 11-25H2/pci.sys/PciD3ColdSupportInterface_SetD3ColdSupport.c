@@ -70,7 +70,7 @@ void __fastcall PciD3ColdSupportInterface_SetD3ColdSupport(__int64 a1, char a2)
         }
         else
         {
-          IoQueueWorkItem(v8, PciD3ColdPropertyUpdateWorker, DelayedWorkQueue, 0LL);
+          IoQueueWorkItem(v8, (PIO_WORKITEM_ROUTINE)PciD3ColdPropertyUpdateWorker, DelayedWorkQueue, 0LL);
         }
       }
     }

@@ -18,13 +18,13 @@ void __fastcall ndisReturnNblWithPowerQueue(
   int v4; // r14d
   struct _NET_BUFFER_LIST *i; // rax
   KIRQL v9; // bp
-  KSPIN_LOCK *p_PowerStateLock; // rcx
+  unsigned __int64 *p_PowerStateLock; // rcx
   char v11; // r15
   struct _NET_BUFFER_LIST *Alignment; // rax
   struct _NET_BUFFER_LIST *v13; // rcx
-  KSPIN_LOCK *v14; // rcx
-  KSPIN_LOCK *v15; // rcx
-  KSPIN_LOCK *v16; // rcx
+  unsigned __int64 *v14; // rcx
+  unsigned __int64 *v15; // rcx
+  unsigned __int64 *v16; // rcx
 
   v3 = 0;
   v4 = 0;
@@ -36,7 +36,7 @@ void __fastcall ndisReturnNblWithPowerQueue(
   {
     i = (struct _NET_BUFFER_LIST *)i->Link.Alignment;
   }
-  if ( ndisSetBusyAsync((__int64)a1, v4, 0x36u, (__int64)a2, 0) )
+  if ( ndisSetBusyAsync(a1, v4, 0x36u, (__int64)a2, 0) )
   {
     v3 = 1;
 LABEL_6:

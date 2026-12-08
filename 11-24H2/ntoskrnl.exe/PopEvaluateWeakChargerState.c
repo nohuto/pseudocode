@@ -150,5 +150,5 @@ LABEL_19:
       0xBu,
       &v22);
   }
-  return PopReleaseRwLock(&PopWeakChargerLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopWeakChargerLock);
 }

@@ -101,7 +101,7 @@ __int64 __fastcall DifExInitializeResourceLiteWrapper(_QWORD *a1)
   }
   a1[11] = v7;
   *((_DWORD *)a1 + 21) = -1;
-  ExpAddResourceToSystemResourceList(a1);
+  ExpAddResourceToSystemResourceList((_ERESOURCE *)a1);
   __incgsdword(0x9118u);
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {

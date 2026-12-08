@@ -107,8 +107,8 @@
 
 __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
 {
-  __int64 CurrentStackLocation; // rcx
-  unsigned int v5; // ebx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
+  unsigned int LowPart; // ebx
   unsigned int v6; // ebx
   unsigned int v7; // ebx
   unsigned int v8; // ebx
@@ -213,27 +213,27 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
   unsigned int v109; // ebx
   unsigned int v110; // ebx
 
-  CurrentStackLocation = (__int64)a2->Tail.Overlay.CurrentStackLocation;
-  v5 = *(_DWORD *)(CurrentStackLocation + 24);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
   if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
     && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x4000000) != 0 )
   {
     McTemplateU0pppdd_EtwWriteTransfer(
-      CurrentStackLocation,
+      (__int64)CurrentStackLocation,
       &fsctrl_c1656,
       a2,
       a1,
       *(_QWORD *)(a1 + 96),
-      *(unsigned __int8 *)(CurrentStackLocation + 1),
-      *(_DWORD *)(CurrentStackLocation + 24));
+      CurrentStackLocation->MinorFunction,
+      CurrentStackLocation->Parameters.Read.ByteOffset.LowPart);
   }
   if ( !*(_QWORD *)(a1 + 96) )
   {
-    if ( v5 == 590432 )
+    if ( LowPart == 590432 )
     {
       return (unsigned int)NtfsGlobalCorruptionHandling(a1, a2);
     }
-    if ( v5 == 590852 )
+    if ( LowPart == 590852 )
     {
       return (unsigned int)NtfsEncryptionKeyCtl(a1, a2);
     }
@@ -249,23 +249,23 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
     v56 = 1181936;
     goto LABEL_100;
   }
-  if ( v5 > 0x90230 )
+  if ( LowPart > 0x90230 )
   {
-    if ( v5 > 0x90447 )
+    if ( LowPart > 0x90447 )
     {
-      if ( v5 <= 0x98144 )
+      if ( LowPart <= 0x98144 )
       {
-        if ( v5 == 622916 )
+        if ( LowPart == 622916 )
         {
           return (unsigned int)TxfFsctl(a1, a2);
         }
-        if ( v5 <= 0x94160 )
+        if ( LowPart <= 0x94160 )
         {
-          if ( v5 == 606560 )
+          if ( LowPart == 606560 )
           {
             return (unsigned int)TxfFsctl(a1, a2);
           }
-          v45 = v5 - 590920;
+          v45 = LowPart - 590920;
           if ( !v45 )
           {
             return (unsigned int)NtfsManageBypassIo((_LIST_ENTRY *)a1, a2);
@@ -279,7 +279,7 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
               v48 = v47 - 8;
               if ( !v48 )
               {
-                return (unsigned int)NtfsToggleTraceVolume(a1, (__int64)a2);
+                return (unsigned int)NtfsToggleTraceVolume(a1, a2);
               }
               v49 = v48 - 8395;
               if ( !v49 )
@@ -305,7 +305,7 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
           }
           return (unsigned int)NtfsSetBreakOnCorrupt((_LIST_ENTRY *)a1, a2, v102);
         }
-        v60 = v5 - 606572;
+        v60 = LowPart - 606572;
         if ( v60 )
         {
           v61 = v60 - 4;
@@ -338,9 +338,9 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
       }
       else
       {
-        if ( v5 > 0x9817C )
+        if ( LowPart > 0x9817C )
         {
-          v38 = v5 - 623112;
+          v38 = LowPart - 623112;
           if ( !v38 )
           {
             return (unsigned int)NtfsFileLevelTrim(a1, a2);
@@ -371,7 +371,7 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
             v42 = (char *)a1;
             if ( (*(_DWORD *)(a1 + 12) & 1) != 0 )
             {
-              return (unsigned int)NtfsRepairCopies(a1, (__int64)a2);
+              return (unsigned int)NtfsRepairCopies(a1, a2);
             }
           }
           else
@@ -385,9 +385,9 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
           }
           return (unsigned int)NtfsPostRequest(v42, v41, 1, 0);
         }
-        if ( v5 != 622972 )
+        if ( LowPart != 622972 )
         {
-          v103 = v5 - 622928;
+          v103 = LowPart - 622928;
           if ( v103 )
           {
             v104 = v103 - 4;
@@ -432,13 +432,13 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
       }
       return (unsigned int)TxfFsctl(a1, a2);
     }
-    if ( v5 == 590919 )
+    if ( LowPart == 590919 )
     {
       return (unsigned int)NtfsQueryCachedRuns(a1, a2);
     }
-    if ( v5 <= 0x9035C )
+    if ( LowPart <= 0x9035C )
     {
-      if ( v5 == 590684 )
+      if ( LowPart == 590684 )
       {
         v41 = a2;
         v42 = (char *)a1;
@@ -448,13 +448,13 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
         }
         return (unsigned int)NtfsPostRequest(v42, v41, 1, 0);
       }
-      if ( v5 == 590468 )
+      if ( LowPart == 590468 )
       {
         return (unsigned int)NtfsQueryFileRegions((_LIST_ENTRY *)a1, a2);
       }
-      if ( v5 > 0x90284 )
+      if ( LowPart > 0x90284 )
       {
-        v73 = v5 - 590512;
+        v73 = LowPart - 590512;
         if ( v73 )
         {
           v74 = v73 - 32;
@@ -496,7 +496,7 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
         }
         return (unsigned int)NtfsPostRequest(v42, v41, 1, 0);
       }
-      v10 = v5 - 590388;
+      v10 = LowPart - 590388;
       if ( !v10 )
       {
         return (unsigned int)NtfsGetRetrievalPointerBase(a1, a2);
@@ -532,19 +532,19 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
       }
       return (unsigned int)NtfsOplockRequest(a1, a2);
     }
-    if ( v5 <= 0x903F0 )
+    if ( LowPart <= 0x903F0 )
     {
-      if ( v5 == 590832 )
+      if ( LowPart == 590832 )
       {
         return (unsigned int)NtfsSetDaxAllocAlignmentHint(a1, a2);
       }
-      v50 = v5 - 590688;
+      v50 = LowPart - 590688;
       if ( v50 )
       {
         v51 = v50 - 28;
         if ( !v51 )
         {
-          return (unsigned int)NtfsCleanVolumeMetadata((_LIST_ENTRY *)a1, (__int64)a2);
+          return (unsigned int)NtfsCleanVolumeMetadata((_LIST_ENTRY *)a1, a2);
         }
         v52 = v51 - 16;
         if ( !v52 )
@@ -560,12 +560,12 @@ __int64 __fastcall NtfsUserFsRequest(__int64 a1, _IRP *a2)
         if ( !v54 )
         {
           v31 = 1;
-          return (unsigned int)NtfsReadUsnJournal(a1, (__int64)a2, 1, v31);
+          return (unsigned int)NtfsReadUsnJournal(a1, a2, 1, v31);
         }
         v55 = v54 - 41;
         if ( !v55 )
         {
-          return (unsigned int)NtfsQueryVolumeNumaInfo((_LIST_ENTRY *)a1, (__int64)a2);
+          return (unsigned int)NtfsQueryVolumeNumaInfo((_LIST_ENTRY *)a1, a2);
         }
         if ( v55 == 24 )
         {
@@ -598,7 +598,7 @@ LABEL_102:
       }
       return (unsigned int)NtfsPostRequest(v42, v41, 1, 0);
     }
-    v96 = v5 - 590860;
+    v96 = LowPart - 590860;
     if ( !v96 )
     {
       return (unsigned int)NtfsSetReparsePointEx(a1, a2);
@@ -638,21 +638,21 @@ LABEL_242:
     NtfsExtendedCompleteRequestInternal(a1, a2, 0, a2 != 0LL, 1);
     return v14;
   }
-  if ( v5 == 590384 )
+  if ( LowPart == 590384 )
   {
     return (unsigned int)NtfsGetBootAreaInfo(a1, a2);
   }
-  if ( v5 <= 0x900AC )
+  if ( LowPart <= 0x900AC )
   {
-    if ( v5 == 589996 )
+    if ( LowPart == 589996 )
     {
       return (unsigned int)NtfsDeleteReparsePoint(a1, a2);
     }
-    if ( v5 > 0x90050 )
+    if ( LowPart > 0x90050 )
     {
-      if ( v5 > 0x90078 )
+      if ( LowPart > 0x90078 )
       {
-        v23 = v5 - 589955;
+        v23 = LowPart - 589955;
         if ( !v23 )
         {
           return (unsigned int)NtfsSetExtendedDasdIo(a1, a2);
@@ -680,7 +680,7 @@ LABEL_242:
         v28 = v27 - 4;
         if ( !v28 )
         {
-          return (unsigned int)NtfsSetReparsePoint(a1, (__int64)a2);
+          return (unsigned int)NtfsSetReparsePoint(a1, a2);
         }
         if ( v28 == 4 )
         {
@@ -688,11 +688,11 @@ LABEL_242:
         }
         goto LABEL_96;
       }
-      if ( v5 == 589944 )
+      if ( LowPart == 589944 )
       {
         return (unsigned int)NtfsIsVolumeDirty((_LIST_ENTRY *)a1, a2);
       }
-      v16 = v5 - 589916;
+      v16 = LowPart - 589916;
       if ( v16 )
       {
         v17 = v16 - 4;
@@ -729,17 +729,17 @@ LABEL_242:
       }
       return (unsigned int)NtfsOplockRequest(a1, a2);
     }
-    if ( v5 == 589904 )
+    if ( LowPart == 589904 )
     {
       return (unsigned int)NtfsOplockRequest(a1, a2);
     }
-    if ( v5 <= 0x9001C )
+    if ( LowPart <= 0x9001C )
     {
-      if ( v5 == 589852 )
+      if ( LowPart == 589852 )
       {
         return (unsigned int)NtfsUnlockVolume(a1, a2);
       }
-      v83 = v5 - 589824;
+      v83 = LowPart - 589824;
       if ( v83 )
       {
         v84 = v83 - 4;
@@ -770,7 +770,7 @@ LABEL_242:
       }
       return (unsigned int)NtfsOplockRequest(a1, a2);
     }
-    v58 = v5 - 589856;
+    v58 = LowPart - 589856;
     if ( !v58 )
     {
       v41 = a2;
@@ -812,15 +812,15 @@ LABEL_242:
     }
     goto LABEL_242;
   }
-  if ( v5 > 0x900FC )
+  if ( LowPart > 0x900FC )
   {
-    if ( v5 <= 0x901B4 )
+    if ( LowPart <= 0x901B4 )
     {
-      if ( v5 == 590260 )
+      if ( LowPart == 590260 )
       {
-        return (unsigned int)NtfsSetShortNameBehavior(a1, (__int64)a2);
+        return (unsigned int)NtfsSetShortNameBehavior(a1, a2);
       }
-      v35 = v5 - 590112;
+      v35 = LowPart - 590112;
       if ( !v35 )
       {
         return (unsigned int)NtfsPrefetchFile(a1, a2);
@@ -848,7 +848,7 @@ LABEL_242:
       v95 = v94 - 8;
       if ( !v95 )
       {
-        return (unsigned int)NtfsInitiateRepair(a1, (__int64)a2);
+        return (unsigned int)NtfsInitiateRepair(a1, a2);
       }
       if ( v95 == 8 )
       {
@@ -857,7 +857,7 @@ LABEL_242:
       }
       goto LABEL_96;
     }
-    v67 = v5 - 590316;
+    v67 = LowPart - 590316;
     if ( !v67 )
     {
       return (unsigned int)NtfsResetVolsnapBehaviorForVolume(a1, a2);
@@ -894,17 +894,17 @@ LABEL_242:
     }
     return (unsigned int)TxfFsctl(a1, a2);
   }
-  if ( v5 == 590076 )
+  if ( LowPart == 590076 )
   {
     return (unsigned int)NtfsMarkHandle((_LIST_ENTRY *)a1, a2);
   }
-  if ( v5 <= 0x900DF )
+  if ( LowPart <= 0x900DF )
   {
-    if ( v5 == 590047 )
+    if ( LowPart == 590047 )
     {
       return (unsigned int)NtfsWriteRawEncrypted(a1, a2);
     }
-    v29 = v5 - 590003;
+    v29 = LowPart - 590003;
     if ( !v29 )
     {
       return (unsigned int)NtfsEnumerateUsnData(a1, a2);
@@ -913,12 +913,12 @@ LABEL_242:
     if ( !v30 )
     {
       v31 = 0;
-      return (unsigned int)NtfsReadUsnJournal(a1, (__int64)a2, 1, v31);
+      return (unsigned int)NtfsReadUsnJournal(a1, a2, 1, v31);
     }
     v43 = v30 - 1;
     if ( !v43 )
     {
-      return (unsigned int)NtfsSetObjectIdExtendedInfo(a1, (__int64)a2);
+      return (unsigned int)NtfsSetObjectIdExtendedInfo(a1, a2);
     }
     v44 = v43 - 4;
     if ( !v44 )
@@ -941,7 +941,7 @@ LABEL_242:
     }
     goto LABEL_96;
   }
-  v6 = v5 - 590051;
+  v6 = LowPart - 590051;
   if ( !v6 )
   {
     return (unsigned int)NtfsReadRawEncrypted(a1, a2);

@@ -55,10 +55,10 @@ __int64 __fastcall SystemSettings::Speech::AddVoicesAction::SetProperty(
   int v29; // eax
   unsigned int v30; // ebx
   _BYTE v31[16]; // [rsp+20h] [rbp-98h] BYREF
-  _QWORD v32[3]; // [rsp+30h] [rbp-88h] BYREF
+  HSTRING v32[3]; // [rsp+30h] [rbp-88h] BYREF
   HSTRING string; // [rsp+48h] [rbp-70h] BYREF
   __int64 v34; // [rsp+50h] [rbp-68h] BYREF
-  _QWORD v35[4]; // [rsp+58h] [rbp-60h] BYREF
+  __int64 v35[4]; // [rsp+58h] [rbp-60h] BYREF
   __int64 v36[3]; // [rsp+78h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
 

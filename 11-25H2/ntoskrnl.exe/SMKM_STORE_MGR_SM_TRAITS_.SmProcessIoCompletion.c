@@ -45,40 +45,36 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmProcessIoCompletion(
   __int64 v24; // rax
   unsigned __int64 v25; // rdx
   __int64 v26; // rax
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  __int64 v29; // r8
-  __int64 v30; // r9
-  struct _KTHREAD *v31; // rax
-  bool v32; // zf
-  char *v33; // rcx
-  __int64 v34; // rax
-  _OWORD *v35; // rcx
-  char *v36; // rax
-  __int128 v37; // [rsp+28h] [rbp-E0h] BYREF
-  unsigned int v38; // [rsp+38h] [rbp-D0h] BYREF
-  char *v39; // [rsp+48h] [rbp-C0h] BYREF
-  _QWORD v40[2]; // [rsp+50h] [rbp-B8h] BYREF
-  _QWORD v41[2]; // [rsp+60h] [rbp-A8h] BYREF
-  _BYTE v42[136]; // [rsp+70h] [rbp-98h] BYREF
+  struct _KTHREAD *v27; // rax
+  bool v28; // zf
+  char *v29; // rcx
+  __int64 v30; // rax
+  _OWORD *v31; // rcx
+  char *v32; // rax
+  __int128 v33; // [rsp+28h] [rbp-E0h] BYREF
+  unsigned int v34; // [rsp+38h] [rbp-D0h] BYREF
+  char *v35; // [rsp+48h] [rbp-C0h] BYREF
+  _QWORD v36[2]; // [rsp+50h] [rbp-B8h] BYREF
+  _QWORD v37[2]; // [rsp+60h] [rbp-A8h] BYREF
+  _BYTE v38[136]; // [rsp+70h] [rbp-98h] BYREF
 
   v7 = *a2;
-  v38 = *a2;
+  v34 = *a2;
   if ( !a6 )
   {
-    SMKM_STORE_MGR<SM_TRAITS>::SmFeStoreEvictKeys(a1, &v38, a3);
+    SMKM_STORE_MGR<SM_TRAITS>::SmFeStoreEvictKeys(a1, &v34, a3);
     return;
   }
-  memset_0(v42, 0, 0x80uLL);
-  v40[0] = 0LL;
-  v40[1] = 0LL;
-  v41[1] = 0LL;
+  memset_0(v38, 0, 0x80uLL);
+  v36[0] = 0LL;
+  v36[1] = 0LL;
+  v37[1] = 0LL;
   v9 = 0;
-  v41[0] = 0x800000000LL;
+  v37[0] = 0x800000000LL;
   v10 = 1;
-  v39 = v42;
+  v35 = v38;
   CurrentThread = KeGetCurrentThread();
-  v37 = 0LL;
+  v33 = 0LL;
   --CurrentThread->SpecialApcDisable;
   v12 = KeAbPreAcquire(a1 + 440, 0LL);
   v14 = v12;
@@ -90,8 +86,8 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmProcessIoCompletion(
   {
     *((_BYTE *)v14 + 10) = 1;
   }
-  v15 = *((_QWORD *)&v37 + 1);
-  v16 = v37;
+  v15 = *((_QWORD *)&v33 + 1);
+  v16 = v33;
   while ( 1 )
   {
     if ( !v10 )
@@ -100,11 +96,11 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmProcessIoCompletion(
     }
     B_TREE<_SM_PAGE_KEY,SMKM_STORE_MGR<SM_TRAITS>::SMKM_FRONTEND_ENTRY,4096,B_TREE_DUMMY_NODE_POOL,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeSearchResultDeref(
       v13,
-      (__int64)&v39);
-    if ( LODWORD(v41[0]) == -1 )
+      (__int64)&v35);
+    if ( LODWORD(v37[0]) == -1 )
     {
       v20 = 0;
-      v21 = (char *)v40;
+      v21 = (char *)v36;
 LABEL_12:
       v22 = *(_QWORD *)(a1 + 448);
       if ( v22 )
@@ -168,7 +164,7 @@ LABEL_12:
         *((_QWORD *)v21 + 1) = v22 + 8 * (v24 + 2);
         if ( v20 )
         {
-          LODWORD(v41[0]) = ((v21 - v39) >> 4) + 1;
+          LODWORD(v37[0]) = ((v21 - v35) >> 4) + 1;
         }
       }
       else if ( !v20 )
@@ -181,42 +177,42 @@ LABEL_12:
     v19 = *(_QWORD *)(a1 + 448);
     v20 = 1;
     if ( !v19
-      || (v18 = *(unsigned __int8 *)(v19 + 2), HIDWORD(v41[0]) >= (unsigned int)v18)
-      || (unsigned int)SmArrayGrow(v18, v17, (unsigned int *)v41 + 1, (const void **)&v39) )
+      || (v18 = *(unsigned __int8 *)(v19 + 2), HIDWORD(v37[0]) >= (unsigned int)v18)
+      || (unsigned int)SmArrayGrow(v18, v17, (unsigned int *)v37 + 1, (const void **)&v35) )
     {
-      v21 = v39;
+      v21 = v35;
       goto LABEL_12;
     }
 LABEL_29:
     B_TREE<_SM_PAGE_KEY,SMKM_STORE_MGR<SM_TRAITS>::SMKM_FRONTEND_ENTRY,4096,B_TREE_DUMMY_NODE_POOL,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeIteratorFromSearchResult(
       v18,
-      (__int64)&v37,
-      (__int64)&v39);
-    v15 = *((_QWORD *)&v37 + 1);
+      (__int64)&v33,
+      (__int64)&v35);
+    v15 = *((_QWORD *)&v33 + 1);
     v10 = 0;
-    v16 = v37;
+    v16 = v33;
 LABEL_30:
     if ( v16 )
     {
       v15 += 8LL;
       v25 = v15;
       v26 = (unsigned __int16)*(_DWORD *)v16 + 2LL;
-      *((_QWORD *)&v37 + 1) = v15;
+      *((_QWORD *)&v33 + 1) = v15;
       if ( v15 >= v16 + 8 * v26 )
       {
-        v34 = *(_QWORD *)(v16 + 8);
-        v13 = v34 + 16;
-        if ( v34 )
+        v30 = *(_QWORD *)(v16 + 8);
+        v13 = v30 + 16;
+        if ( v30 )
         {
           v16 = *(_QWORD *)(v16 + 8);
-          *(_QWORD *)&v37 = v34;
-          v15 = v34 + 16;
-          *((_QWORD *)&v37 + 1) = v34 + 16;
+          *(_QWORD *)&v33 = v30;
+          v15 = v30 + 16;
+          *((_QWORD *)&v33 + 1) = v30 + 16;
         }
         v25 = 0LL;
-        if ( v34 )
+        if ( v30 )
         {
-          v25 = v34 + 16;
+          v25 = v30 + 16;
         }
       }
     }
@@ -244,47 +240,47 @@ LABEL_30:
       }
     }
     *(_BYTE *)(v25 + 6) = 0;
-    if ( LODWORD(v41[0]) == -1 || !LODWORD(v41[0]) )
+    if ( LODWORD(v37[0]) == -1 || !LODWORD(v37[0]) )
     {
-      v33 = (char *)v40;
+      v29 = (char *)v36;
     }
     else
     {
-      v33 = &v39[16 * (LODWORD(v41[0]) - 1)];
+      v29 = &v35[16 * (LODWORD(v37[0]) - 1)];
     }
-    if ( *(_QWORD *)v33 == v16 )
+    if ( *(_QWORD *)v29 == v16 )
     {
-      *((_QWORD *)v33 + 1) = v15;
+      *((_QWORD *)v29 + 1) = v15;
     }
     else
     {
       B_TREE<_SM_PAGE_KEY,SMKM_STORE_MGR<SM_TRAITS>::SMKM_FRONTEND_ENTRY,4096,B_TREE_DUMMY_NODE_POOL,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeSearchResultDeref(
-        (__int64)v33,
-        (__int64)&v39);
-      if ( LODWORD(v41[0]) == -1 )
+        (__int64)v29,
+        (__int64)&v35);
+      if ( LODWORD(v37[0]) == -1 )
       {
-        *v35 = v37;
+        *v31 = v33;
       }
       else
       {
         B_TREE<_SM_PAGE_KEY,SMKM_STORE_MGR<SM_TRAITS>::SMKM_FRONTEND_ENTRY,4096,B_TREE_DUMMY_NODE_POOL,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeSearchKey(
           (__int64 *)(a1 + 448),
           *(unsigned int *)(v16 + 16),
-          (__int64)&v39);
-        if ( LODWORD(v41[0]) == -1 || !LODWORD(v41[0]) )
+          (__int64)&v35);
+        if ( LODWORD(v37[0]) == -1 || !LODWORD(v37[0]) )
         {
-          v36 = (char *)v40;
+          v32 = (char *)v36;
         }
         else
         {
-          v36 = &v39[16 * (LODWORD(v41[0]) - 1)];
+          v32 = &v35[16 * (LODWORD(v37[0]) - 1)];
         }
-        *((_QWORD *)v36 + 1) = v15;
+        *((_QWORD *)v32 + 1) = v15;
       }
     }
     B_TREE<_SM_PAGE_KEY,SMKM_STORE_MGR<SM_TRAITS>::SMKM_FRONTEND_ENTRY,4096,B_TREE_DUMMY_NODE_POOL,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeDeleteEx(
       (unsigned int **)(a1 + 448),
-      (__int64)&v39);
+      (__int64)&v35);
     v10 = 1;
 LABEL_36:
     if ( ++v9 == a3 )
@@ -298,10 +294,10 @@ LABEL_36:
     ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 440));
   }
   KeAbPostRelease(a1 + 440);
-  v31 = KeGetCurrentThread();
-  v32 = v31->SpecialApcDisable++ == -1;
-  if ( v32 && ($782CF2A81CAEA01CE164638178FA3227 *)v31->ApcState.ApcListHead[0].Flink != &v31->152 )
+  v27 = KeGetCurrentThread();
+  v28 = v27->SpecialApcDisable++ == -1;
+  if ( v28 && ($782CF2A81CAEA01CE164638178FA3227 *)v27->ApcState.ApcListHead[0].Flink != &v27->152 )
   {
-    KiCheckForKernelApcDelivery(v28, v27, v29, v30);
+    KiCheckForKernelApcDelivery();
   }
 }

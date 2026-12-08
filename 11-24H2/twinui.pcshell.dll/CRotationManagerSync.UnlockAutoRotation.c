@@ -48,15 +48,9 @@ __int64 __fastcall CRotationManagerSync::UnlockAutoRotation(CRotationManagerSync
           v6 = (int *)((char *)this + 32);
           *v8 = v9;
         }
-        if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-          && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+        if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_Ld(
-            *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-            0xBu,
-            &WPP_5fb75948c05b34306fc66a79fd5d315e_Traceguids,
-            *v6,
-            v9);
+          WPP_SF_Ld(WPP_GLOBAL_Control->Logger, 0xBu, &WPP_5fb75948c05b34306fc66a79fd5d315e_Traceguids, *v6, v9);
         }
         v2 = 0;
       }

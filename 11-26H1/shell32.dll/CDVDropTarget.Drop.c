@@ -89,7 +89,7 @@ __int64 __fastcall CDVDropTarget::Drop(CDVDropTarget *this, IUnknown *a2, int a3
     }
     SetForegroundWindow(*((HWND *)this + 21));
     *a5 = 0;
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v20);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v20);
   }
   else
   {
@@ -126,7 +126,7 @@ __int64 __fastcall CDVDropTarget::Drop(CDVDropTarget *this, IUnknown *a2, int a3
           a4,
           v17,
           a5);
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v20);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&v20);
       }
       else
       {
@@ -145,7 +145,7 @@ __int64 __fastcall CDVDropTarget::Drop(CDVDropTarget *this, IUnknown *a2, int a3
     (int *)&v19,
     (int *)a5,
     &v22,
-    (int *)&v23,
+    &v23,
     (unsigned int *)&v23.y,
     (__int64 *)this + 1);
   CDVDropTarget::DragLeave(this);

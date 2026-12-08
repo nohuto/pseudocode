@@ -40,7 +40,7 @@ __int64 __fastcall HvlpFastFlushListTbEx(
       {
         v16 = v11 | 8;
       }
-      v12 = HvlpAffinityToHvProcessorSet(a2, v17, 0x50u);
+      v12 = HvlpAffinityToHvProcessorSet((struct _KAFFINITY_EX *)a2, v17, 0x50u);
       LODWORD(v14) = ((v12 << 14) + 114688) & 0x3FE0000 | 0x14;
       HIDWORD(v14) = a7 & 0xFFF;
       HvlpCopyFlushVaList(a5, (__int64)a6, (HvlpFlags & 0x2000) != 0, (__int64)&v15 + (unsigned int)(v12 + 32));

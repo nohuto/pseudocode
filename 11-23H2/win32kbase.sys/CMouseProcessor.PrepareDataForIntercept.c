@@ -22,7 +22,7 @@ void __fastcall CMouseProcessor::PrepareDataForIntercept(
   char v11; // cl
   int v12; // edx
   int v13; // r8d
-  __int64 v14; // [rsp+88h] [rbp+10h] BYREF
+  struct tagPOINT v14; // [rsp+88h] [rbp+10h] BYREF
   __int64 v15; // [rsp+98h] [rbp+20h] BYREF
 
   *((_WORD *)a4 + 12) = *((_WORD *)a2 + 1);
@@ -32,7 +32,7 @@ void __fastcall CMouseProcessor::PrepareDataForIntercept(
   *(_QWORD *)a4 = v8;
   if ( !v8 )
   {
-    LODWORD(v14) = 0x20000;
+    v14.x = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 5791);
   }
   *((_DWORD *)a4 + 2) = *((_DWORD *)a2 + 12);
@@ -58,7 +58,7 @@ void __fastcall CMouseProcessor::PrepareDataForIntercept(
       *((_QWORD *)a2 + 6),
       *((unsigned int *)a2 + 5),
       v11 | 4);
-    *((_QWORD *)a4 + 4) = v14;
+    *((struct tagPOINT *)a4 + 4) = v14;
   }
   else
   {

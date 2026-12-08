@@ -28,20 +28,20 @@ __int64 __fastcall detail::vector_facade<tagCOMPOSITION_TARGET_ID_AND_STATS,deta
   __int64 v9; // r8
   __int64 v10; // rax
   __int64 v11; // r13
-  _QWORD *v12; // r13
+  __int64 *v12; // r13
   __int64 result; // rax
   signed __int64 v14; // rbx
   unsigned __int64 v15; // rdi
   LPVOID v16; // rbx
   __int64 v17; // r8
-  _QWORD *v18; // rdx
+  void *v18; // rdx
   __int64 *v19; // rcx
   __int64 v20; // rax
   __int128 v21; // [rsp+20h] [rbp-40h] BYREF
   __int64 v22; // [rsp+30h] [rbp-30h]
   __int128 v23; // [rsp+40h] [rbp-20h] BYREF
   __int64 v24; // [rsp+50h] [rbp-10h]
-  _QWORD *v25; // [rsp+A0h] [rbp+40h] BYREF
+  __int64 *v25; // [rsp+A0h] [rbp+40h] BYREF
   unsigned __int64 v26; // [rsp+B0h] [rbp+50h]
   __int64 v27; // [rsp+B8h] [rbp+58h]
 
@@ -66,7 +66,7 @@ __int64 __fastcall detail::vector_facade<tagCOMPOSITION_TARGET_ID_AND_STATS,deta
     v16 = operator new[](saturated_mul(v15, 0x78uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v23, (__int64)v16, v5);
     v17 = *v2;
-    v18 = (_QWORD *)*a1;
+    v18 = (void *)*a1;
     v21 = v23;
     v22 = v24;
     std::uninitialized_move<std::move_iterator<tagCOMPOSITION_TARGET_ID_AND_STATS *>,stdext::checked_array_iterator<tagCOMPOSITION_TARGET_ID_AND_STATS *>>(

@@ -29,7 +29,7 @@ void __fastcall lambda_95528747bebe02d956eab525d53e8eb3_::operator()(
   int v10; // [rsp+30h] [rbp-28h]
   unsigned int v11; // [rsp+38h] [rbp-20h] BYREF
   __int128 v12; // [rsp+40h] [rbp-18h]
-  __int64 v13; // [rsp+80h] [rbp+28h] BYREF
+  struct IUnknown v13; // [rsp+80h] [rbp+28h] BYREF
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v14; // [rsp+88h] [rbp+30h]
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v15; // [rsp+90h] [rbp+38h]
   signed int v16; // [rsp+98h] [rbp+40h] BYREF
@@ -44,19 +44,19 @@ void __fastcall lambda_95528747bebe02d956eab525d53e8eb3_::operator()(
     v10 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(v9, 1);
     *(_BYTE *)(v5 + 456) = 0;
     *(_BYTE *)(v5 + 458) = 0;
-    v13 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v5 + 296), &v13);
-    if ( v13 )
+    v13.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v5 + 296), &v13);
+    if ( v13.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v13);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v13);
     }
-    LODWORD(v13) = 0;
+    LODWORD(v13.lpVtbl) = 0;
     v6 = *(_QWORD *)a3;
     v11 = 0;
     v12 = 0LL;
-    v7 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v6 + 56LL))(v6, &v13);
+    v7 = (*(__int64 (__fastcall **)(__int64, struct IUnknown *))(*(_QWORD *)v6 + 56LL))(v6, &v13);
     winrt::check_hresult(&v16, v7, &v11);
-    if ( !(_DWORD)v13 )
+    if ( !LODWORD(v13.lpVtbl) )
     {
       VirtualDesktopSwitcherHost::StartPointerExitedTimer((VirtualDesktopSwitcherHost *)v5);
     }

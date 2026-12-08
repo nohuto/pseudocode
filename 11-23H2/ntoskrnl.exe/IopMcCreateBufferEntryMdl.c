@@ -27,7 +27,7 @@ void __fastcall IopMcCreateBufferEntryMdl(__int64 a1, __int64 a2, __int64 a3, __
   Mdl = 0LL;
   if ( (int)IopAllocateAndLockMdl(v8, v7, v5, a4, &Mdl, 0LL) >= 0 )
   {
-    IopMcAddMdlPagesToTable(a1, (__int64)Mdl);
+    IopMcAddMdlPagesToTable(a1, Mdl);
     _InterlockedOr(v9, 0);
     if ( v4 == dword_140C5D740 )
     {
@@ -35,7 +35,7 @@ void __fastcall IopMcCreateBufferEntryMdl(__int64 a1, __int64 a2, __int64 a3, __
     }
     else
     {
-      IopMcRemoveMdlPagesFromTable(a1, (__int64)Mdl);
+      IopMcRemoveMdlPagesFromTable(a1, Mdl);
       IopUnlockAndFreeMdl(Mdl);
     }
   }

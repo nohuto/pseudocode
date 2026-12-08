@@ -71,7 +71,7 @@ __int64 __fastcall RaidAdapterScsiMiniportIoctlWithAddress(__int64 a1, _IRP *a2,
   v10 = 0LL;
   Srb = 0LL;
   v12 = 0LL;
-  SrbIoctlFromIrp = RaidGetSrbIoctlFromIrp((__int64)a2, &v40, &v38, &v39, 2);
+  SrbIoctlFromIrp = RaidGetSrbIoctlFromIrp(a2, &v40, &v38, &v39, 2);
   v14 = SrbIoctlFromIrp;
   if ( SrbIoctlFromIrp < 0 )
   {

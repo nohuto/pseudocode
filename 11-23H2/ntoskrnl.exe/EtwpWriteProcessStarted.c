@@ -35,7 +35,7 @@ char __fastcall EtwpWriteProcessStarted(
   unsigned __int64 v23; // [rsp+60h] [rbp-A8h] BYREF
   unsigned __int64 v24; // [rsp+68h] [rbp-A0h] BYREF
   __int64 Time; // [rsp+70h] [rbp-98h] BYREF
-  _BYTE v26[32]; // [rsp+78h] [rbp-90h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v26[2]; // [rsp+78h] [rbp-90h] BYREF
   struct _LIST_ENTRY **p_Flink; // [rsp+98h] [rbp-70h]
   __int64 v28; // [rsp+A0h] [rbp-68h]
   int *v29; // [rsp+A8h] [rbp-60h]
@@ -135,7 +135,13 @@ char __fastcall EtwpWriteProcessStarted(
       v56 = v59;
       v58 = *((_QWORD *)a4 + 1);
       v59[0] = *a4;
-      LOBYTE(v5) = tlgWriteTransfer_EtwWriteTransfer(&dword_140C042E8, &byte_1400354BF, 0LL, 0LL, 19, v26);
+      LOBYTE(v5) = tlgWriteTransfer_EtwWriteTransfer(
+                     (__int64)&dword_140C042E8,
+                     (unsigned __int8 *)byte_1400354BF,
+                     0LL,
+                     0LL,
+                     0x13u,
+                     v26);
     }
   }
   return v5;

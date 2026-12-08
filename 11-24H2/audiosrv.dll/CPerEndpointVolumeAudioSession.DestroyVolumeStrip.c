@@ -18,12 +18,12 @@ void __fastcall CPerEndpointVolumeAudioSession::DestroyVolumeStrip(CPerEndpointV
 
   v2 = (_RTL_CRITICAL_SECTION *)((char *)this + 992);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 992));
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     WPP_SF_qq(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x23u,
       (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids,
       this,

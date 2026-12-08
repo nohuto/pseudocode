@@ -24,7 +24,7 @@ __int64 __fastcall CSnapAssistControllerBase::StartGuidedSnapAssist(
   __int128 *Ptr; // rdx
   ULONGLONG v10; // r8
   float *v11; // rdi
-  float v12; // xmm0_4
+  int v12; // r11d
   int v13; // r10d
   int v14; // ecx
   char *v15; // r9
@@ -78,14 +78,14 @@ __int64 __fastcall CSnapAssistControllerBase::StartGuidedSnapAssist(
     v11 = (float *)((char *)a3 + 4);
     do
     {
-      v12 = *v11 + v11[2];
+      v12 = (int)(float)(*v11 + v11[2]);
       v13 = (int)(float)(*(v11 - 1) + v11[1]);
       v14 = (int)*v11;
       v15 = (char *)v11 - 4LL - (_QWORD)a3;
       *(_DWORD *)((char *)Ptr + (_QWORD)v15) = (int)*(v11 - 1);
       *(_DWORD *)((char *)Ptr + (_QWORD)v15 + 4) = v14;
       *(_DWORD *)((char *)Ptr + (_QWORD)v15 + 8) = v13;
-      *(_DWORD *)((char *)Ptr + (_QWORD)v15 + 12) = (int)v12;
+      *(_DWORD *)((char *)Ptr + (_QWORD)v15 + 12) = v12;
       v11 += 4;
       --v7;
     }

@@ -15,13 +15,13 @@
  *     memset_0
  */
 
-__int64 __fastcall _BuildDisplayIndex(__int64 a1, __int64 a2, int a3, struct _DSA **a4)
+__int64 __fastcall _BuildDisplayIndex(DISPLAYCONFIG_PATH_INFO *a1, __int64 a2, int a3, struct _DSA **a4)
 {
-  HDSA *v5; // r15
+  struct _DSA **v5; // r15
   int v6; // r12d
   int v7; // ebx
   int v8; // r13d
-  __int64 v9; // rsi
+  DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY *p_outputTechnology; // rsi
   HDSA v10; // r14
   int v11; // r14d
   int v12; // edi
@@ -42,10 +42,10 @@ __int64 __fastcall _BuildDisplayIndex(__int64 a1, __int64 a2, int a3, struct _DS
   bool v27; // zf
   bool v28; // cl
   bool v29; // al
-  __int64 v30; // r10
+  DISPLAYCONFIG_PATH_INFO *v30; // r10
   __int64 v31; // r8
-  _DWORD *v32; // rcx
-  _QWORD *v33; // rdx
+  BOOL *p_targetAvailable; // rcx
+  DISPLAYCONFIG_PATH_TARGET_INFO *p_targetInfo; // rdx
   _BYTE *v34; // rax
   _BYTE *v35; // rcx
   int v36; // eax
@@ -68,7 +68,7 @@ __int64 __fastcall _BuildDisplayIndex(__int64 a1, __int64 a2, int a3, struct _DS
   struct _LUID pitem; // [rsp+40h] [rbp-99h] BYREF
   __int128 v57; // [rsp+48h] [rbp-91h]
   __int64 v58; // [rsp+58h] [rbp-81h]
-  __int64 v59; // [rsp+60h] [rbp-79h]
+  DISPLAYCONFIG_PATH_INFO *v59; // [rsp+60h] [rbp-79h]
   __int128 v60; // [rsp+68h] [rbp-71h] BYREF
   __int64 v61; // [rsp+78h] [rbp-61h]
   _DWORD v62[20]; // [rsp+80h] [rbp-59h] BYREF
@@ -79,12 +79,12 @@ __int64 __fastcall _BuildDisplayIndex(__int64 a1, __int64 a2, int a3, struct _DS
   v7 = 0;
   ClearAdapterInfo(a4);
   v8 = 0;
-  v9 = a1 + 36;
+  p_outputTechnology = &a1->targetInfo.outputTechnology;
   while ( v8 < v6 )
   {
     v10 = *v5;
     v58 = 0LL;
-    pitem = *(struct _LUID *)(v9 - 36);
+    pitem = *(struct _LUID *)(p_outputTechnology - 9);
     v57 = 0LL;
     if ( v10 )
     {
@@ -107,7 +107,7 @@ __int64 __fastcall _BuildDisplayIndex(__int64 a1, __int64 a2, int a3, struct _DS
 LABEL_11:
         v14 = (char *)g_pfn_DSA_GetItemPtr(*v5, v12);
         memset_0(v62, 0, 0x48uLL);
-        v62[0] = *(_DWORD *)(v9 - 28);
+        v62[0] = *(p_outputTechnology - 7);
         v15 = v62[0];
         v16 = (int *)*((_QWORD *)v14 + 1);
         if ( v16 )
@@ -149,24 +149,24 @@ LABEL_15:
         v7 = 0;
 LABEL_19:
         v20 = g_pfn_DSA_GetItemPtr(*((HDSA *)v14 + 1), inserted);
-        if ( (*(_BYTE *)(v9 + 32) & 1) != 0 )
+        if ( (p_outputTechnology[8] & 1) != 0 )
         {
           v20[v20[1]++ + 2] = v8;
         }
         v24 = (HDSA *)(v14 + 16);
         v61 = 0LL;
-        v25 = *(unsigned int *)(v9 - 8);
+        v25 = *((unsigned int *)p_outputTechnology - 2);
         v60 = 0LL;
         LODWORD(v60) = v25;
         v26 = CDSA_Base<_TargetInfo>::Search((HDSA *)v14 + 2, v21, v22, v23, v25);
         if ( v26 < 0 )
         {
-          v27 = *(_DWORD *)(v9 + 24) == 0;
-          HIDWORD(v61) = *(_DWORD *)v9;
+          v27 = *((_DWORD *)p_outputTechnology + 6) == 0;
+          SHIDWORD(v61) = *p_outputTechnology;
           v28 = !v27;
-          v29 = (*(_BYTE *)(v9 + 28) & 2) != 0;
+          v29 = (p_outputTechnology[7] & 2) != 0;
           LOBYTE(v61) = !v27;
-          v27 = (*(_BYTE *)(v9 + 32) & 1) == 0;
+          v27 = (p_outputTechnology[8] & 1) == 0;
           BYTE1(v61) = v29;
           if ( v27 || v28 )
           {
@@ -179,16 +179,17 @@ LABEL_19:
             {
               v30 = v59;
               v31 = (unsigned int)a3;
-              v32 = (_DWORD *)(v59 + 60);
-              v33 = (_QWORD *)(v59 + 20);
+              p_targetAvailable = &v59->targetInfo.targetAvailable;
+              p_targetInfo = &v59->targetInfo;
               do
               {
-                if ( *v33 == *(_QWORD *)(v30 + 72LL * v8 + 20) && *(v32 - 8) == *(_DWORD *)(v9 - 8) )
+                if ( *(_QWORD *)&p_targetInfo->adapterId == *(_QWORD *)&v30[v8].targetInfo.adapterId
+                  && *(p_targetAvailable - 8) == *((_DWORD *)p_outputTechnology - 2) )
                 {
-                  *v32 = 1;
+                  *p_targetAvailable = 1;
                 }
-                v33 += 9;
-                v32 += 18;
+                p_targetInfo = (DISPLAYCONFIG_PATH_TARGET_INFO *)((char *)p_targetInfo + 72);
+                p_targetAvailable += 18;
                 --v31;
               }
               while ( v31 );
@@ -202,14 +203,14 @@ LABEL_19:
             goto LABEL_46;
           }
           v7 = 0;
-          if ( *(_DWORD *)(v9 + 24) )
+          if ( *((_DWORD *)p_outputTechnology + 6) )
           {
             ++*((_DWORD *)v14 + 6);
           }
         }
         v34 = g_pfn_DSA_GetItemPtr(*v24, v26);
         v35 = v34;
-        if ( !v34[8] && (*(_BYTE *)(v9 + 32) & 1) != 0 )
+        if ( !v34[8] && (p_outputTechnology[8] & 1) != 0 )
         {
           v34[8] = 1;
           *((_DWORD *)v34 + 3) = v8;
@@ -220,7 +221,7 @@ LABEL_19:
           v14[28] = 1;
         }
         v6 = a3;
-        if ( (*(_BYTE *)(v9 + 32) & 8) != 0 )
+        if ( (p_outputTechnology[8] & 8) != 0 )
         {
           v35[18] = 1;
         }
@@ -246,7 +247,7 @@ LABEL_7:
     v7 = -2147024882;
 LABEL_47:
     ++v8;
-    v9 += 72LL;
+    p_outputTechnology += 18;
     if ( v7 < 0 )
     {
       return (unsigned int)v7;
@@ -266,13 +267,13 @@ LABEL_47:
       v42 = (struct _DSA *)*((_QWORD *)v41 + 2);
       if ( v42 )
       {
-        g_pfn_DSA_Sort(v42, TargetInfoSort, 0LL);
+        g_pfn_DSA_Sort(v42, (PFNDACOMPARE)TargetInfoSort, 0LL);
       }
     }
   }
   if ( v39 )
   {
-    g_pfn_DSA_Sort(v39, AdapterInfoSort, 0LL);
+    g_pfn_DSA_Sort(v39, (PFNDACOMPARE)AdapterInfoSort, 0LL);
   }
   v43 = 0;
   for ( j = 0; ; ++j )

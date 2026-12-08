@@ -52,7 +52,7 @@ __int64 __fastcall MmAllocateIndependentPagesEx(unsigned __int64 a1, int a2, _QW
   int v23; // [rsp+30h] [rbp-98h]
   __int64 v24; // [rsp+38h] [rbp-90h]
   __int64 v25; // [rsp+40h] [rbp-88h]
-  __int128 v26; // [rsp+48h] [rbp-80h] BYREF
+  LIST_ENTRY v26; // [rsp+48h] [rbp-80h] BYREF
   _OWORD v27[2]; // [rsp+58h] [rbp-70h] BYREF
   __int128 v28; // [rsp+78h] [rbp-50h]
   __int64 v29; // [rsp+88h] [rbp-40h]
@@ -70,7 +70,7 @@ __int64 __fastcall MmAllocateIndependentPagesEx(unsigned __int64 a1, int a2, _QW
   }
   if ( !(unsigned int)MiObtainPoolCharges(v6, 1) )
   {
-    MiReleasePtes(&qword_140C69A00, v7, (unsigned int)v6);
+    MiReleasePtes((__int64)&qword_140C69A00, v7, v6);
     return 0LL;
   }
   v30 = a3 && (dword_140C6B504 & 8) != 0 && ((MiFlags & 0x100000000LL) == 0 || (MiFlags & 0x200000000LL) != 0);
@@ -83,7 +83,7 @@ __int64 __fastcall MmAllocateIndependentPagesEx(unsigned __int64 a1, int a2, _QW
     v9 = a2 + 1;
   }
   v23 = v9;
-  MiInitializePageColorBase(0LL, v9, (__int64)&v26);
+  MiInitializePageColorBase(0LL, v9, &v26);
   v11 = 0LL;
   v24 = 0LL;
   do
@@ -117,19 +117,25 @@ LABEL_9:
     {
       if ( v12 )
       {
-        SlabPage = MiGetSlabPage((unsigned int)&MiSystemPartition, 1, NextPageColor, v14 == 0 ? 2 : 0, -1LL, 0);
+        SlabPage = MiGetSlabPage(
+                     (__int64)MiSystemPartition,
+                     1u,
+                     NextPageColor,
+                     v14 == 0 ? 2 : 0,
+                     (__int64 *)0xFFFFFFFFFFFFFFFFLL,
+                     0);
         Page = SlabPage;
         if ( SlabPage != -1 )
         {
           break;
         }
       }
-      Page = MiGetPage((__int64)&MiSystemPartition, NextPageColor, 8);
+      Page = MiGetPage((__int64)MiSystemPartition, NextPageColor, 8);
       if ( Page != -1 )
       {
         goto LABEL_11;
       }
-      MiWaitForFreePage(&MiSystemPartition);
+      MiWaitForFreePage(MiSystemPartition);
       v14 = v23;
     }
     if ( (unsigned int)MiCheckSlabPfnBitmap(48 * SlabPage - 0x220000000000LL, 1LL, 1) )

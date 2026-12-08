@@ -33,7 +33,7 @@ __int64 __fastcall CPipeInstance::CreateSubmixPipeInstance(
         struct CPipeInstance **a3)
 {
   int v5; // esi
-  BOOL v6; // r12d
+  _BOOL8 v6; // r12
   int FxPropertyStore; // eax
   int EndpointPropertyStore; // eax
   int v9; // eax
@@ -91,11 +91,11 @@ __int64 __fastcall CPipeInstance::CreateSubmixPipeInstance(
   v49 = 0LL;
   v50 = 10;
   v6 = *(_DWORD *)a2 != 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids);
   }
   try
   {
@@ -134,11 +134,11 @@ __int64 __fastcall CPipeInstance::CreateSubmixPipeInstance(
         v13 = 2;
         wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
           &v43,
-          (__int64)v40);
+          v40);
         v14 = v43;
         wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
           &v42,
-          (__int64)v41);
+          v41);
         v5 |= 5u;
         v15 = v42;
       }
@@ -261,7 +261,7 @@ __int64 __fastcall CPipeInstance::CreateSubmixPipeInstance(
     {
       ATL::AtlComPtrAssign((struct IUnknown **)v25 + 19, 0LL);
     }
-    ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v25 + 30, (__int64)a1);
+    ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v25 + 30, (struct IAudioMediaType *)a1);
     *(_QWORD *)v25 = 0LL;
     *((_DWORD *)v25 + 2) = 1;
     ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::AddHeadList(
@@ -300,15 +300,11 @@ LABEL_38:
     v27 = (unsigned int)v55;
     if ( (int)v55 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xFu,
-          (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids,
-          (int)v55);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids, (int)v55);
       }
       AudDGTraceLoggingErrorHelper("CPipeInstance::CreateSubmixPipeInstance", 507, v27);
     }

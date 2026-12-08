@@ -36,7 +36,7 @@ LABEL_11:
   {
     while ( v3 != v7 )
     {
-      winrt::Windows::Foundation::IUnknown::operator=(v3, a2);
+      winrt::Windows::Foundation::IUnknown::operator=(v3, (struct MenuItem *)a2);
       v7 = *(__int64 **)(a1 + 8);
       ++v3;
       ++a2;
@@ -46,7 +46,7 @@ LABEL_11:
   }
   for ( i = &v3[v4]; v4; --v4 )
   {
-    winrt::Windows::Foundation::IUnknown::operator=(v3++, a2++);
+    winrt::Windows::Foundation::IUnknown::operator=(v3++, (struct MenuItem *)a2++);
   }
   std::_Destroy_range<winrt::delegate<bool> *,winrt::delegate<bool> *>(
     (winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)i,

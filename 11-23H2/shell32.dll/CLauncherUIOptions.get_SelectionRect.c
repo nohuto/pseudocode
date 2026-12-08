@@ -15,7 +15,7 @@ __int64 __fastcall CLauncherUIOptions::get_SelectionRect(__int64 a1, _QWORD *a2)
   AcquireSRWLockShared((PSRWLOCK)(a1 + 144));
   if ( *(_QWORD *)(a1 + 88) )
   {
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 88));
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a1 + 88));
     *a2 = *(_QWORD *)(a1 + 88);
   }
   if ( v4 )

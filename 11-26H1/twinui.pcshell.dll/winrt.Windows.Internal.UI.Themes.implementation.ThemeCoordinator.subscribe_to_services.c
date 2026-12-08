@@ -35,17 +35,16 @@ void __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCoord
   wil::details **wnf_subscription; // rax
   struct wil::details::wnf_subscription_state_base *v6; // rdx
   EduThemeHelpers *v7; // rcx
-  __int64 *v8; // rax
+  struct IUnknown *v8; // rax
   __int64 *v9; // rax
   char v10; // r8
   __int64 *v11; // rax
   wil::details *v12; // [rsp+20h] [rbp-69h] BYREF
   __int64 v13; // [rsp+28h] [rbp-61h] BYREF
-  _QWORD v14[2]; // [rsp+30h] [rbp-59h] BYREF
-  __int64 v15[2]; // [rsp+40h] [rbp-49h] BYREF
-  _QWORD v16[15]; // [rsp+50h] [rbp-39h] BYREF
+  HSTRING_HEADER v14; // [rsp+30h] [rbp-59h] BYREF
+  _QWORD v15[15]; // [rsp+50h] [rbp-39h] BYREF
 
-  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 11, (__int64)a2);
+  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 11, a2);
   v13 = 0LL;
   v3 = (int (__fastcall **)(char *, GUID *, wil::details **))*((_QWORD *)this - 4);
   v12 = 0LL;
@@ -55,16 +54,16 @@ void __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCoord
   }
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v12);
   v4 = lambda_bf3a05332e284c078092dab55d26056a_::_lambda_bf3a05332e284c078092dab55d26056a_(
-         v14,
+         &v14,
          (__int64)this - 32,
          &v13);
   wistd::function_void___cdecl_unsigned_long_const____::function_void___cdecl_unsigned_long_const______lambda_bf3a05332e284c078092dab55d26056a__void_(
-    v16,
+    v15,
     v4);
   wnf_subscription = (wil::details **)wil::make_wnf_subscription_nothrow<unsigned long>(
                                         &v12,
                                         &WNF_SHEL_PACKAGE_SERVICING_STATUS,
-                                        (__int64)v16);
+                                        (__int64)v15);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>>::operator=(
     (wil::details **)this + 12,
     wnf_subscription);
@@ -72,27 +71,27 @@ void __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCoord
   {
     wil::details::delete_wnf_subscription_state(v12, v6);
   }
-  wistd::function<bool (long)>::~function<bool (long)>((__int64)v16);
+  wistd::function<bool (long)>::~function<bool (long)>((__int64)v15);
   if ( EduThemeHelpers::ShouldEnableEduThemes(v7) )
   {
-    v8 = winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v12);
+    v8 = (struct IUnknown *)winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v12);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 29, v8);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
     v9 = winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
-           v14,
+           &v14,
            (__int64)this - 32);
     winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::ApplicationModel::PackageCatalog_winrt::Windows::ApplicationModel::PackageInstallingEventArgs_::TypedEventHandler_winrt::Windows::ApplicationModel::PackageCatalog_winrt::Windows::ApplicationModel::PackageInstallingEventArgs___lambda_923aa8ecc56be0e8a63daaa295f97817___(
       &v12,
       *v9);
     v11 = winrt::impl::consume_WindowsUdk_UI_StartScreen_ITileCollection<winrt::WindowsUdk::UI::StartScreen::ITileCollection>::TileAdded(
             (void (__fastcall ****)(_QWORD, const char *, __int64 *))this + 29,
-            v15,
+            (__int64 *)&v14.Reserved.Reserved2[16],
             v10,
             (__int64 *)&v12);
     __4__event_revoker_UIPackageCatalog_ApplicationModel_Windows_winrt___MP8type___abi_UIPackageCatalog_ApplicationModel_Windows_winrt__X_impl_4_EAAHUevent_token_4___E1___95674__BEI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
       (__int64 *)this + 30,
       v11);
-    __1__event_revoker_UIPackageCatalog_ApplicationModel_Windows_winrt___MP8type___abi_UIPackageCatalog_ApplicationModel_Windows_winrt__X_impl_4_EAAHUevent_token_4___E1___95674__BEI_AA_impl_winrt__QEAA_XZ(v15);
+    __1__event_revoker_UIPackageCatalog_ApplicationModel_Windows_winrt___MP8type___abi_UIPackageCatalog_ApplicationModel_Windows_winrt__X_impl_4_EAAHUevent_token_4___E1___95674__BEI_AA_impl_winrt__QEAA_XZ((__int64 *)&v14.Reserved.Reserved2[16]);
     if ( v12 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v12);

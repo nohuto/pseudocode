@@ -44,7 +44,7 @@ NTSTATUS __fastcall VidSchiDeferredVisibilityThread(__int64 a1, __int64 a2, __in
   {
     v19 = 0;
   }
-  ((void (__fastcall *)(int *, __int64))DxgCoreInterface[82])(&v17, 4024LL);
+  ((__int64 (__fastcall **)(int *, __int64, __int64))DxgCoreInterface)[82](&v17, 4024LL, a3);
   ((void (__fastcall *)(__int64, __int64))DxgCoreInterface[15])(a1, 3LL);
   if ( *(_DWORD *)(a1 + 200) == 1 )
   {

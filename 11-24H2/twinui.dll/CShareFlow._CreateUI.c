@@ -78,17 +78,11 @@ __int64 __fastcall CShareFlow::_CreateUI(
       }
     }
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_dqq(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
-      0xAu,
-      &WPP_bbcf0dd7faf234cddcabaf460b634f6c_Traceguids,
-      v10,
-      a2,
-      a3);
+    WPP_SF_dqq(WPP_GLOBAL_Control[2].Logger, 0xAu, &WPP_bbcf0dd7faf234cddcabaf460b634f6c_Traceguids, v10, a2, a3);
   }
   return (unsigned int)v10;
 }

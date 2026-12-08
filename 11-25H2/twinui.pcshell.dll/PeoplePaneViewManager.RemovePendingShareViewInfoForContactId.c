@@ -12,17 +12,17 @@
 
 void __fastcall PeoplePaneViewManager::RemovePendingShareViewInfoForContactId(RTL_SRWLOCK *this, char *a2)
 {
-  PVOID Ptr; // rdi
+  char *Ptr; // rdi
   RTL_SRWLOCK *v5; // rsi
-  __int64 i; // rbx
+  char *i; // rbx
   __int64 v7; // rcx
   RTL_SRWLOCK *v8; // [rsp+40h] [rbp+8h] BYREF
   __int64 v9; // [rsp+48h] [rbp+10h] BYREF
 
   wil::AcquireSRWLockExclusive(&v8, this + 16);
-  Ptr = this[18].Ptr;
+  Ptr = (char *)this[18].Ptr;
   v5 = this + 17;
-  for ( i = (__int64)this[17].Ptr; (PVOID)i != Ptr; i += 16LL )
+  for ( i = (char *)this[17].Ptr; i != Ptr; i += 16 )
   {
     v7 = *(_QWORD *)i;
     if ( *(_DWORD *)(*(_QWORD *)i + 60LL) == 1
@@ -32,9 +32,9 @@ void __fastcall PeoplePaneViewManager::RemovePendingShareViewInfoForContactId(RT
       break;
     }
   }
-  if ( (PVOID)i != Ptr )
+  if ( i != Ptr )
   {
-    std::vector<std::shared_ptr<PeoplePaneViewInfo>>::erase((__int64)v5, &v9, i);
+    std::vector<std::shared_ptr<PeoplePaneViewInfo>>::erase((__int64)v5, &v9, (__int64)i);
   }
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v8);
 }

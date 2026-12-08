@@ -46,7 +46,7 @@ __int64 __fastcall winrt::impl::produce<std::experimental::coroutine_traits<winr
     }
     catch ( ... )
     {
-      *(_DWORD *)(v4 + 96) = *(_DWORD *)winrt::to_hresult(&v12);
+      *(_DWORD *)(v4 + 96) = *winrt::to_hresult(&v12);
       return v12;
     }
   }

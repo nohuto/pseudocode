@@ -55,14 +55,7 @@ __int64 __fastcall NtfsQueryFileMetadataOptimization(__int64 a1, _IRP *a2)
   v21 = 0;
   v22 = 0;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  v6 = NtfsDecodeFileObject(
-         a1,
-         (__int64)CurrentStackLocation->FileObject,
-         (__int64)v26,
-         &v24,
-         (__int64)&v23,
-         (__int64)v25,
-         1);
+  v6 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)v26, &v24, (__int64)&v23, (__int64)v25, 1);
   v7 = v6;
   if ( ((v6 - 2) & 0xFFFFFFFA) != 0
     || v6 == 7

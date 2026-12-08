@@ -35,7 +35,7 @@ void __fastcall NvmeNamespaceExecuteNvmeSrbComplete(_SLIST_HEADER *a1, __int64 *
   __int64 v24; // r8
   __int64 v25; // r9
   __int64 v26; // r10
-  __int64 v27; // r11
+  _IRP *v27; // r11
   __int64 v28; // rsi
   __int64 v29; // r9
   unsigned __int64 v30; // rcx
@@ -356,7 +356,7 @@ LABEL_28:
     *(_DWORD *)(v24 + 96) = *(_DWORD *)v26;
     *(_WORD *)(v24 + 86) = *(_WORD *)(v26 + 14);
   }
-  v28 = *(_QWORD *)(*(_QWORD *)v27 + 4216LL);
+  v28 = *(_QWORD *)(*(_QWORD *)&v27->Type + 4216LL);
   v29 = *(_QWORD *)(v28 + 16);
   if ( (unsigned __int8)*(_DWORD *)(v24 + 16) == 9 && (unsigned __int8)*(_DWORD *)(v24 + 56) == 6 )
   {
@@ -366,7 +366,7 @@ LABEL_28:
     }
     *(_QWORD *)(v29 + 1096) = *(unsigned int *)(v24 + 60) ^ (*(_QWORD *)(v29 + 1096) ^ *(unsigned int *)(v24 + 60)) & 0xFFFFFFFFFFFFFFFEuLL | 2;
   }
-  _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)v27 + 4256LL), 3u);
+  _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)&v27->Type + 4256LL), 3u);
   NvmeControllerReclaimExtendedCommand(a1, v27);
   ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(v28 + 120));
   v11 = StorEtwLoggingEnabled == 0;

@@ -29,7 +29,7 @@ void __fastcall MiMapPageFileHash(__int64 a1, __int64 a2, __int64 a3, int a4, un
   int v6; // esi
   __int64 v10; // r14
   unsigned __int8 CurrentIrql; // cl
-  unsigned int v12; // r15d
+  unsigned int AllFlags; // r15d
   LONG *v13; // rcx
   KIRQL v14; // bl
   unsigned __int64 v15; // r13
@@ -61,31 +61,30 @@ void __fastcall MiMapPageFileHash(__int64 a1, __int64 a2, __int64 a3, int a4, un
   int v41; // edx
   LONG *v42; // rcx
   signed __int32 v43[8]; // [rsp+0h] [rbp-88h] BYREF
-  unsigned int v44; // [rsp+20h] [rbp-68h] BYREF
-  unsigned int v45; // [rsp+24h] [rbp-64h]
-  __int64 *v46; // [rsp+28h] [rbp-60h]
-  __int64 v47; // [rsp+30h] [rbp-58h]
-  __int128 v48; // [rsp+38h] [rbp-50h] BYREF
-  unsigned __int8 v49; // [rsp+90h] [rbp+8h]
-  int v50; // [rsp+A8h] [rbp+20h]
+  _KSCHEDULING_GROUP_POLICY v44; // [rsp+20h] [rbp-68h] BYREF
+  __int64 *v45; // [rsp+28h] [rbp-60h]
+  __int64 v46; // [rsp+30h] [rbp-58h]
+  __int128 v47; // [rsp+38h] [rbp-50h] BYREF
+  unsigned __int8 v48; // [rsp+90h] [rbp+8h]
+  int v49; // [rsp+A8h] [rbp+20h]
 
-  v50 = a4;
+  v49 = a4;
   v5 = *(_QWORD *)(a1 + 184) == 0LL;
-  v48 = 0LL;
+  v47 = 0LL;
   v6 = a4;
   if ( !v5 )
   {
-    MiInitializePageColorBase((__int64)&unk_140E37580, 3, 0, (__int64)&v48);
+    MiInitializePageColorBase((__int64)&unk_140E37580, 3, 0, (__int64)&v47);
     v10 = a2 + 48 + 8 * a3;
-    v46 = (__int64 *)v10;
+    v45 = (__int64 *)v10;
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql == 2 )
     {
       CurrentIrql = 17;
     }
-    v12 = DWORD2(v48) & 0xFFFFFF00;
-    v49 = CurrentIrql;
-    v45 = DWORD2(v48) & 0xFFFFFF00;
+    AllFlags = DWORD2(v47) & 0xFFFFFF00;
+    v48 = CurrentIrql;
+    v44.AllFlags = DWORD2(v47) & 0xFFFFFF00;
     do
     {
       v5 = CurrentIrql == 17;
@@ -99,9 +98,9 @@ void __fastcall MiMapPageFileHash(__int64 a1, __int64 a2, __int64 a3, int a4, un
       {
         v14 = ExAcquireSpinLockExclusive(v13);
       }
-      v47 = *(_QWORD *)(a1 + 184);
-      v15 = (((v47 + (unsigned __int64)(unsigned int)(dword_140E3630C * v6)) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-      v16 = (4096 - (((_DWORD)v47 + dword_140E3630C * v6) & 0xFFFu)) / dword_140E3630C;
+      v46 = *(_QWORD *)(a1 + 184);
+      v15 = (((v46 + (unsigned __int64)(unsigned int)(dword_140E3630C * v6)) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+      v16 = (4096 - (((_DWORD)v46 + dword_140E3630C * v6) & 0xFFFu)) / dword_140E3630C;
       v17 = a5;
       if ( v16 <= a5 )
       {
@@ -144,14 +143,14 @@ void __fastcall MiMapPageFileHash(__int64 a1, __int64 a2, __int64 a3, int a4, un
       }
       FileHashPage = MiGetFileHashPage(
                        a1,
-                       v12 | (unsigned __int8)_InterlockedExchangeAdd((volatile signed __int32 *)v48, 1u));
+                       AllFlags | (unsigned __int8)_InterlockedExchangeAdd((volatile signed __int32 *)v47, 1u));
       v29 = FileHashPage;
       if ( FileHashPage == -1 )
       {
         v30 = 0LL;
         v31 = 17;
         v32 = (LONG *)(a1 + 200);
-        if ( v49 != 17 )
+        if ( v48 != 17 )
         {
           v33 = ExAcquireSpinLockExclusive(v32);
           goto LABEL_27;
@@ -169,7 +168,7 @@ void __fastcall MiMapPageFileHash(__int64 a1, __int64 a2, __int64 a3, int a4, un
           (*(_QWORD *)(((v15 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) >> 12) & 0xFFFFFFFFFFLL,
           2560);
         v33 = 17;
-        if ( v49 == 17 )
+        if ( v48 == 17 )
         {
           v31 = 17;
         }
@@ -186,7 +185,7 @@ void __fastcall MiMapPageFileHash(__int64 a1, __int64 a2, __int64 a3, int a4, un
             KiRaiseIrqlProcessIrqlFlags(v31, v41);
           }
         }
-        v44 = 0;
+        v44.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v30 + 24), 0x3FuLL) )
         {
           do
@@ -199,7 +198,7 @@ void __fastcall MiMapPageFileHash(__int64 a1, __int64 a2, __int64 a3, int a4, un
       }
       ExAcquireSpinLockExclusiveAtDpcLevel(v32);
 LABEL_27:
-      if ( v47 != *(_QWORD *)(a1 + 184) )
+      if ( v46 != *(_QWORD *)(a1 + 184) )
       {
         v40 = (LONG *)(a1 + 200);
         if ( v33 == 17 )
@@ -226,7 +225,7 @@ LABEL_27:
           _InterlockedDecrement64(&qword_140E37C68);
         }
         v26 = a5;
-        v6 = v50;
+        v6 = v49;
         goto LABEL_18;
       }
       v34 = *(_QWORD *)v15;
@@ -248,7 +247,7 @@ LABEL_27:
         {
           ExReleaseSpinLockExclusive(v42, v33);
         }
-        v6 = v50;
+        v6 = v49;
         goto LABEL_17;
       }
       *(_QWORD *)(v30 + 16) = MiUpdatePageFileHighInPte(*(_QWORD *)(v30 + 16), v36);
@@ -280,20 +279,20 @@ LABEL_27:
         }
         __writecr8(v31);
       }
-      v6 = v50;
-      v25 = v46;
+      v6 = v49;
+      v25 = v45;
 LABEL_16:
       MiWritePageFileHash(a1, v25, v6, v17);
 LABEL_17:
       v6 += v17;
       v26 = a5 - v17;
-      v50 = v6;
+      v49 = v6;
       a5 -= v17;
-      v46 += v17;
+      v45 += v17;
 LABEL_18:
-      v10 = (__int64)v46;
-      CurrentIrql = v49;
-      v12 = v45;
+      v10 = (__int64)v45;
+      CurrentIrql = v48;
+      AllFlags = v44.AllFlags;
     }
     while ( v26 );
   }

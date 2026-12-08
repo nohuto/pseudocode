@@ -13,24 +13,24 @@
  *     <none>
  */
 
-__int64 __fastcall KiUpdatePriorityMatrixForRunningTransition(_QWORD *a1, __int64 a2)
+__int64 __fastcall KiUpdatePriorityMatrixForRunningTransition(struct _KPRCB *a1, _KTHREAD *a2)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rdx
+  unsigned __int64 GroupSetMember; // rcx
   __int64 result; // rax
 
-  a1[1] = a2;
-  if ( *(_BYTE *)(a2 + 388) == 1 )
+  a1->CurrentThread = a2;
+  if ( a2->WaitBlockFill6[68] == 1 )
   {
-    *(_DWORD *)(a2 + 132) += SharedUserData.TickCount.LowPart - *(_DWORD *)(a2 + 436);
+    a2->ReadyTime += SharedUserData.TickCount.LowPart - a2->WaitBlock[2].SpareLong;
   }
-  *(_BYTE *)(a2 + 388) = 2;
-  v2 = a1[24];
-  v3 = a1[25];
-  result = *(_QWORD *)(v2 + 400);
-  if ( (result & v3) != 0 )
+  a2->WaitBlockFill6[68] = 2;
+  SchedulerSubNode = a1->SchedulerSubNode;
+  GroupSetMember = a1->GroupSetMember;
+  result = SchedulerSubNode->StealableStandbyThreads;
+  if ( (result & GroupSetMember) != 0 )
   {
-    _InterlockedAnd64((volatile signed __int64 *)(v2 + 400), ~v3);
+    _InterlockedAnd64((volatile signed __int64 *)&SchedulerSubNode->StealableStandbyThreads, ~GroupSetMember);
   }
   return result;
 }

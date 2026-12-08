@@ -11,7 +11,7 @@ void **__fastcall boost::detail::sp_counted_impl_pd<char const *,bond::blob::del
 {
   void **result; // rax
 
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)(a1 + 3));
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)a1 + 1);
   result = &boost::detail::sp_counted_base::`vftable';
   *a1 = &boost::detail::sp_counted_base::`vftable';
   return result;

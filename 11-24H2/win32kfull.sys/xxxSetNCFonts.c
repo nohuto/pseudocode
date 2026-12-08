@@ -18,7 +18,7 @@
  *     UserSetFont
  */
 
-__int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, unsigned __int64 a2)
+__int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, struct tagNONCLIENTMETRICSW *a2)
 {
   __int64 v4; // rcx
   __int64 v5; // rcx
@@ -30,7 +30,7 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, unsigned __int64 a2
   __int64 v11; // r14
   __int64 v12; // rcx
   __int64 v13; // rsi
-  __int128 *v14; // r12
+  __int128 *p_lfHeight; // r12
   __int128 *v15; // rax
   Gre::Base **v16; // r12
   __int64 v17; // rcx
@@ -108,7 +108,7 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, unsigned __int64 a2
   v13 = *(_QWORD *)(W32GetUserSessionState(v12) + 21056);
   if ( !(unsigned int)UserSetFont(
                         a1,
-                        (__int128 *)((a2 + 24) & ((unsigned __int128)-(__int128)a2 >> 64)),
+                        (__int128 *)((unsigned __int64)&a2->lfCaptionFont & ((unsigned __int128)-(__int128)(unsigned __int64)a2 >> 64)),
                         0x8Bu,
                         (struct HLFONT__ **)(v7 + 5104))
     || !(unsigned int)UserSetAltScaleFont(*(Gre::Base **)(v7 + 5104), (__int64 *)(v9 + 5208)) )
@@ -119,12 +119,12 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, unsigned __int64 a2
   *(_DWORD *)(v7 + 5112) = GetCharDimensions((__int64)v6, 0LL, (_DWORD *)(v7 + 5116));
   GreSelectFont(v6, *(_QWORD *)(v9 + 5208));
   *(_DWORD *)(v9 + 5216) = GetCharDimensions((__int64)v6, 0LL, (_DWORD *)(v9 + 5220));
-  v14 = (__int128 *)(a2 + 124);
+  p_lfHeight = (__int128 *)&a2->lfSmCaptionFont.lfHeight;
   if ( !a2 )
   {
-    v14 = (__int128 *)(((unsigned __int128)-(__int128)0LL >> 64) & 0x18);
+    p_lfHeight = (__int128 *)(((unsigned __int128)-(__int128)0LL >> 64) & 0x18);
   }
-  if ( !(unsigned int)UserSetFont(a1, v14, 0x8Eu, (struct HLFONT__ **)(v11 + 7696))
+  if ( !(unsigned int)UserSetFont(a1, p_lfHeight, 0x8Eu, (struct HLFONT__ **)(v11 + 7696))
     || !(unsigned int)UserSetAltScaleFont(*(Gre::Base **)(v11 + 7696), (__int64 *)(v13 + 7776)) )
   {
     return 0LL;
@@ -133,10 +133,10 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, unsigned __int64 a2
   *(_DWORD *)(v11 + 7704) = GetCharDimensions((__int64)v6, 0LL, (_DWORD *)(v11 + 7708));
   GreSelectFont(v6, *(_QWORD *)(v13 + 7776));
   *(_DWORD *)(v13 + 7784) = GetCharDimensions((__int64)v6, 0LL, (_DWORD *)(v13 + 7788));
-  v15 = (__int128 *)(a2 + 224);
+  v15 = (__int128 *)&a2->lfMenuFont.lfHeight;
   if ( !a2 )
   {
-    v15 = v14;
+    v15 = p_lfHeight;
   }
   v16 = (Gre::Base **)(v11 + 7664);
   v46 = v15;
@@ -231,7 +231,7 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, unsigned __int64 a2
   v66 = v81;
   v67 = 257;
   FontIndirectW = GreCreateFontIndirectW(v64);
-  v34 = (__int128 *)(a2 + 316);
+  v34 = (__int128 *)&a2->lfStatusFont.lfHeight;
   *(_QWORD *)(v13 + 7792) = FontIndirectW;
   if ( !a2 )
   {
@@ -244,13 +244,13 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, unsigned __int64 a2
   }
   if ( a2 )
   {
-    v36 = *(_DWORD *)(a2 + 496);
-    v53 = *(_OWORD *)(a2 + 408);
-    *(_OWORD *)v50 = *(_OWORD *)(a2 + 424);
-    v47 = *(_OWORD *)(a2 + 440);
-    v55 = *(_OWORD *)(a2 + 456);
-    v57 = *(_OWORD *)(a2 + 472);
-    v45 = *(struct _UNICODE_STRING **)(a2 + 488);
+    v36 = *(_DWORD *)&a2->lfMessageFont.lfFaceName[30];
+    v53 = *(_OWORD *)&a2->lfMessageFont.lfHeight;
+    *(_OWORD *)v50 = *(_OWORD *)&a2->lfMessageFont.lfWeight;
+    v47 = *(_OWORD *)&a2->lfMessageFont.lfFaceName[2];
+    v55 = *(_OWORD *)&a2->lfMessageFont.lfFaceName[10];
+    v57 = *(_OWORD *)&a2->lfMessageFont.lfFaceName[18];
+    v45 = *(struct _UNICODE_STRING **)&a2->lfMessageFont.lfFaceName[26];
     v37 = *(_QWORD *)(W32GetUserSessionState(v35) + 21056);
     *(_OWORD *)(v37 + 5004) = v53;
     *(_OWORD *)(v37 + 5020) = *(_OWORD *)v50;

@@ -20,7 +20,7 @@
 __int64 __fastcall PiIrpQueryRemoveDevice(PDEVICE_OBJECT DeviceObject, _QWORD *a2)
 {
   int v4; // r14d
-  PDEVICE_OBJECT v5; // rdi
+  struct _DEVICE_OBJECT *v5; // rdi
   int v6; // edi
   PVOID v7; // rsi
   __int64 v9; // [rsp+38h] [rbp-29h] BYREF
@@ -36,11 +36,11 @@ __int64 __fastcall PiIrpQueryRemoveDevice(PDEVICE_OBJECT DeviceObject, _QWORD *a
   memset(&Event, 0, sizeof(Event));
   memset(v14, 0, sizeof(v14));
   *(_WORD *)v14 = 283;
-  if ( PnpFindMountableDevice((__int64)DeviceObject) )
+  if ( PnpFindMountableDevice(DeviceObject) )
   {
     v4 = 1;
     PnpLockMountableDevice(DeviceObject);
-    v5 = (PDEVICE_OBJECT)PnpMarkDeviceForRemove((ULONG_PTR)DeviceObject, 1, (ULONG_PTR *)Object);
+    v5 = (struct _DEVICE_OBJECT *)PnpMarkDeviceForRemove((ULONG_PTR)DeviceObject, 1, (ULONG_PTR *)Object);
     PnpUnlockMountableDevice((__int64)DeviceObject);
   }
   else
@@ -50,7 +50,7 @@ __int64 __fastcall PiIrpQueryRemoveDevice(PDEVICE_OBJECT DeviceObject, _QWORD *a
   v9 = 0LL;
   v11 = -1073741823;
   KeInitializeEvent(&Event, SynchronizationEvent, 0);
-  v6 = PnpAsynchronousCall(v5, (__int128 *)v14, (IO_COMPLETION_ROUTINE *)&PnpDiagnosticCompletionRoutine, &v9);
+  v6 = PnpAsynchronousCall(v5, (__int128 *)v14, (IO_COMPLETION_ROUTINE *)PnpDiagnosticCompletionRoutine, &v9);
   if ( v6 == 259 )
   {
     KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);

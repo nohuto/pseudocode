@@ -26,7 +26,7 @@ LONG __fastcall MiFinishPlaceholderVadReplacement(ULONG_PTR BugCheckParameter2, 
   if ( a3 )
   {
     MiLockVadShared((__int64)CurrentThread, BugCheckParameter2);
-    if ( !(unsigned int)MiVadDeleted(BugCheckParameter2) && (WORD2(PerfGlobalGroupMask) & 0x8000) != 0 )
+    if ( !(unsigned int)MiVadDeleted(BugCheckParameter2) && (WORD2(PerfGlobalGroupMask[0]) & 0x8000) != 0 )
     {
       ProcessPartition = (__int16 *)MiGetProcessPartition(Process);
       v9 = *(unsigned int *)(BugCheckParameter2 + 24) | ((unsigned __int64)*(unsigned __int8 *)(BugCheckParameter2 + 32) << 32);

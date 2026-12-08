@@ -13,7 +13,7 @@ char __fastcall SingleViewExperienceTelemetry::OnPriorityBoostRequested<unsigned
         const WCHAR **a2,
         int *a3,
         _BYTE *a4,
-        int *a5,
+        _FILETIME *a5,
         char *a6)
 {
   const struct _tlgProvider_t *v10; // rax
@@ -21,10 +21,10 @@ char __fastcall SingleViewExperienceTelemetry::OnPriorityBoostRequested<unsigned
   __int64 v12; // r9
   __int64 v13; // r10
   char v14; // dl
-  int v15; // ecx
+  DWORD dwLowDateTime; // ecx
   char v17; // [rsp+50h] [rbp-20h] BYREF
   _BYTE v18[3]; // [rsp+51h] [rbp-1Fh] BYREF
-  int v19; // [rsp+54h] [rbp-1Ch] BYREF
+  DWORD v19; // [rsp+54h] [rbp-1Ch] BYREF
   int v20; // [rsp+58h] [rbp-18h] BYREF
   const WCHAR *v21; // [rsp+60h] [rbp-10h] BYREF
   const WCHAR *v22; // [rsp+68h] [rbp-8h] BYREF
@@ -36,13 +36,13 @@ char __fastcall SingleViewExperienceTelemetry::OnPriorityBoostRequested<unsigned
     if ( (_BYTE)v10 )
     {
       v14 = *a6;
-      v15 = *a5;
+      dwLowDateTime = a5->dwLowDateTime;
       v18[0] = *a4;
       v20 = *a3;
       v21 = *a2;
       v22 = *a1;
       v17 = v14;
-      v19 = v15;
+      v19 = dwLowDateTime;
       LOBYTE(v10) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>>(
                       v13,
                       byte_180472BCC,

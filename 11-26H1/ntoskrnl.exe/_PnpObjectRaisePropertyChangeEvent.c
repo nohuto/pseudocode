@@ -32,7 +32,7 @@ char __fastcall PnpObjectRaisePropertyChangeEvent(
     switch ( (_DWORD)a3 )
     {
       case 1:
-        return PnpDeviceRaisePropertyChangeEventWorker(a1, a2, a4, a5, a6, *(_QWORD *)(a1 + 496));
+        return PnpDeviceRaisePropertyChangeEventWorker(a1, a2, a4, a5, (const DEVPROPKEY *)a6, *(_QWORD *)(a1 + 496));
       case 2:
         return PnpInstallerClassRaisePropertyChangeEventWorker(
                  a1,
@@ -42,7 +42,13 @@ char __fastcall PnpObjectRaisePropertyChangeEvent(
                  a6,
                  *(_QWORD *)(a1 + 496));
       case 3:
-        return PnpInterfaceRaisePropertyChangeEventWorker(a1, (__int64)a2, (__int64)a4, a5, a6, *(_QWORD *)(a1 + 496));
+        return PnpInterfaceRaisePropertyChangeEventWorker(
+                 a1,
+                 (__int64)a2,
+                 (__int64)a4,
+                 a5,
+                 (const DEVPROPKEY *)a6,
+                 *(_QWORD *)(a1 + 496));
       case 4:
         return PnpInterfaceClassRaisePropertyChangeEventWorker(
                  a1,

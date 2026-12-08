@@ -11,17 +11,17 @@ int __fastcall DefViewTelemetry::DVDropTargetDragOver<unsigned long &,unsigned l
         _DWORD *a1,
         int *a2,
         int *a3,
-        int *a4,
+        struct _POINTL *a4,
         int *a5,
         __int64 *a6)
 {
   const struct _tlgProvider_t *v10; // rax
-  int v11; // ecx
+  LONG x; // ecx
   int v12; // edx
   __int64 v13; // r11
   int v14; // ecx
   int v16; // [rsp+30h] [rbp-A9h] BYREF
-  int v17; // [rsp+34h] [rbp-A5h] BYREF
+  LONG v17; // [rsp+34h] [rbp-A5h] BYREF
   int v18; // [rsp+38h] [rbp-A1h] BYREF
   int v19; // [rsp+3Ch] [rbp-9Dh] BYREF
   _DWORD v20[2]; // [rsp+40h] [rbp-99h] BYREF
@@ -37,7 +37,7 @@ int __fastcall DefViewTelemetry::DVDropTargetDragOver<unsigned long &,unsigned l
   __int64 v30; // [rsp+98h] [rbp-41h]
   int *v31; // [rsp+A0h] [rbp-39h]
   __int64 v32; // [rsp+A8h] [rbp-31h]
-  int *v33; // [rsp+B0h] [rbp-29h]
+  LONG *v33; // [rsp+B0h] [rbp-29h]
   __int64 v34; // [rsp+B8h] [rbp-21h]
   int *v35; // [rsp+C0h] [rbp-19h]
   __int64 v36; // [rsp+C8h] [rbp-11h]
@@ -47,7 +47,7 @@ int __fastcall DefViewTelemetry::DVDropTargetDragOver<unsigned long &,unsigned l
   v10 = FileExplorerLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v10 > 5u )
   {
-    v11 = *a4;
+    x = a4->x;
     v19 = *a2;
     v12 = *a5;
     v13 = *a6;
@@ -59,7 +59,7 @@ int __fastcall DefViewTelemetry::DVDropTargetDragOver<unsigned long &,unsigned l
     v29 = &v19;
     v27 = v20;
     UserData.Ptr = *((_QWORD *)v10 + 1);
-    v17 = v11;
+    v17 = x;
     v14 = *a3;
     v16 = v12;
     v18 = v14;

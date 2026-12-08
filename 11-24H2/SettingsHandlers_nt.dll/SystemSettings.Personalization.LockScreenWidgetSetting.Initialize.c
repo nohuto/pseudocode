@@ -140,7 +140,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
   signed int v85; // [rsp+108h] [rbp-280h] BYREF
   signed int v86; // [rsp+10Ch] [rbp-27Ch] BYREF
   volatile signed __int32 *v87; // [rsp+110h] [rbp-278h] BYREF
-  volatile signed __int32 *v88; // [rsp+118h] [rbp-270h] BYREF
+  struct IUnknown v88; // [rsp+118h] [rbp-270h] BYREF
   __int64 *v89; // [rsp+120h] [rbp-268h] BYREF
   __int64 v90; // [rsp+128h] [rbp-260h] BYREF
   __int64 v91; // [rsp+130h] [rbp-258h] BYREF
@@ -176,7 +176,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
   v8 = 0LL;
   v9 = (void (__fastcall ***)(void *, __int64))(a1 + 384);
   v58 = (void (__fastcall ***)(void *, __int64))(a1 + 384);
-  winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 384), (__int64 *)a2);
+  winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 384), (struct MenuItem *)a2);
   try
   {
     v10 = (winrt::hstring *)winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetInstance>::DisplayTitle(
@@ -192,7 +192,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
     v15 = (char *)std::wstring::wstring(v103, v14);
     std::wstring::operator=((char *)(v7 + 320), v15);
     std::wstring::_Tidy_deallocate((void **)v15);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v88);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v88);
     ConnectionCost = (winrt::hstring *)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetConnectionCost(
                                          v6,
                                          &v84);
@@ -221,7 +221,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
     *(_BYTE *)(v7 + 408) = v56;
     v22 = (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(v7 + 416);
     v78 = (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(v7 + 416);
-    winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(v7 + 416), (__int64 *)v71);
+    winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(v7 + 416), (struct MenuItem *)v71);
     IsPlaceholderContent = winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance3<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>::IsPlaceholderContent((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v9);
     SystemSettings::Personalization::LockScreenWidgetSetting::IsPlaceholderContent(
       (SystemSettings::Personalization::LockScreenWidgetSetting *)v7,

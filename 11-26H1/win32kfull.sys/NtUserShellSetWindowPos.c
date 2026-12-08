@@ -83,7 +83,7 @@ __int64 __fastcall NtUserShellSetWindowPos(
   __int64 v55; // rdx
   char v56; // bl
   __int64 v57; // rax
-  int v58; // ecx
+  unsigned int v58; // ecx
   char v59; // bl
   __int64 v60; // rax
   char v61; // al
@@ -110,7 +110,7 @@ __int64 __fastcall NtUserShellSetWindowPos(
   char v83; // [rsp+60h] [rbp-78h]
   char v84; // [rsp+61h] [rbp-77h]
   char v85; // [rsp+61h] [rbp-77h]
-  int v86; // [rsp+64h] [rbp-74h]
+  unsigned int v86; // [rsp+64h] [rbp-74h]
   struct tagRECT v88; // [rsp+90h] [rbp-48h] BYREF
   _BYTE v89[16]; // [rsp+A0h] [rbp-38h] BYREF
 

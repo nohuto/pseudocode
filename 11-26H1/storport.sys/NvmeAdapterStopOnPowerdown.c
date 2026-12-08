@@ -14,7 +14,7 @@ void __fastcall NvmeAdapterStopOnPowerdown(__int64 a1, _IRP *a2)
   _IRP *v4; // rdx
   __int64 v5; // rbx
 
-  NvmeAdapter = GetNvmeAdapter(a1);
+  NvmeAdapter = GetNvmeAdapter((_DEVICE_OBJECT *)a1);
   v5 = (__int64)NvmeAdapter;
   if ( (*(_DWORD *)(*((_QWORD *)NvmeAdapter + 50) + 184LL) & 0x40000000) != 0 )
   {
@@ -30,7 +30,7 @@ LABEL_3:
   }
   IoQueueWorkItem(
     *((PIO_WORKITEM *)NvmeAdapter + 166),
-    NvmeAdapterPowerDownDeviceNextStepWorkItemRoutine,
+    (PIO_WORKITEM_ROUTINE)NvmeAdapterPowerDownDeviceNextStepWorkItemRoutine,
     NormalWorkQueue,
     a2);
 }

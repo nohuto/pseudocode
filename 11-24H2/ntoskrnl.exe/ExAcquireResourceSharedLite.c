@@ -187,10 +187,9 @@ BOOLEAN __stdcall ExAcquireResourceSharedLite(PERESOURCE Resource, BOOLEAN Wait)
   int v28; // ebp
   int v29; // r13d
   struct _KPRCB *CurrentPrcb; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
-  unsigned __int32 v32; // eax
-  __int64 v33; // rdx
-  unsigned __int32 v34; // ett
+  signed __int32 *SchedulerAssist; // r8
+  signed __int32 v32; // eax
+  signed __int32 v33; // ett
   unsigned __int8 CurrentIrql; // cl
   struct _KTHREAD *CurrentThread; // r8
 
@@ -341,7 +340,7 @@ LABEL_34:
         if ( v27 )
         {
           CurrentPrcb = KeGetCurrentPrcb();
-          SchedulerAssist = (unsigned __int32 *)CurrentPrcb->SchedulerAssist;
+          SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
           if ( SchedulerAssist )
           {
             _m_prefetchw(SchedulerAssist);
@@ -349,14 +348,12 @@ LABEL_34:
             do
             {
               v33 = v32;
-              LODWORD(v33) = v32 & 0xFFDFFFFF;
-              v34 = v32;
-              v32 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v32 & 0xFFDFFFFF, v32);
+              v32 = _InterlockedCompareExchange(SchedulerAssist, v32 & 0xFFDFFFFF, v32);
             }
-            while ( v34 != v32 );
+            while ( v33 != v32 );
             if ( (v32 & 0x200000) != 0 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb, v33, SchedulerAssist);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
           _enable();

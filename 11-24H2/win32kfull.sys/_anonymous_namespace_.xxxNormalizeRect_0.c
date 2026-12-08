@@ -60,7 +60,7 @@ __m128i *__fastcall anonymous_namespace_::xxxNormalizeRect_0(
   char v35; // r15
   char v36; // di
   __int64 v37; // rax
-  const struct tagWND *v38; // r15
+  struct tagWND *v38; // r15
   char v39; // di
   char v40; // bl
   __int64 v41; // rax
@@ -81,18 +81,18 @@ __m128i *__fastcall anonymous_namespace_::xxxNormalizeRect_0(
   __int64 WindowMargins; // rax
   int v57; // r8d
   __int32 v58; // ebx
-  unsigned int v59; // edi
-  int v60; // esi
-  int v61; // r14d
+  __int32 v59; // edi
+  __int32 v60; // esi
+  __int32 v61; // r14d
   __int32 v62; // r13d
   int v63; // edx
-  int v64; // r11d
+  __int32 v64; // r11d
   int v65; // r15d
-  int v66; // r13d
+  __int32 v66; // r13d
   char v67; // dl
   char v68; // al
   __int64 v69; // rax
-  unsigned int v70; // edx
+  __int32 v70; // edx
   char v71; // al
   char v72; // si
   __int64 v73; // rax
@@ -106,12 +106,12 @@ __m128i *__fastcall anonymous_namespace_::xxxNormalizeRect_0(
   char v81; // r15
   __int64 v82; // rax
   __int64 v83; // rax
-  int v84; // edi
+  __int32 v84; // edi
   int v85; // r10d
-  int v86; // ebx
+  __int32 v86; // ebx
   int v87; // r9d
   int v88; // edx
-  int v89; // r8d
+  __int32 v89; // r8d
   char v90; // bl
   __int64 v91; // rax
   __int64 v92; // [rsp+28h] [rbp-E0h]
@@ -130,7 +130,7 @@ __m128i *__fastcall anonymous_namespace_::xxxNormalizeRect_0(
   int v105; // [rsp+90h] [rbp-78h]
   unsigned __int16 WindowDpiLastNotify; // [rsp+94h] [rbp-74h]
   INT v107; // [rsp+94h] [rbp-74h]
-  unsigned int v108; // [rsp+94h] [rbp-74h]
+  __int32 v108; // [rsp+94h] [rbp-74h]
   __int32 v109; // [rsp+98h] [rbp-70h]
   bool v111[16]; // [rsp+B8h] [rbp-50h] BYREF
   __m128i *v112; // [rsp+C8h] [rbp-40h]
@@ -451,8 +451,8 @@ LABEL_73:
   v66 = v62 - *(_DWORD *)&v111[4];
   if ( v63 != *(_DWORD *)&v111[8] - *(_DWORD *)v111 || v64 != v57 )
   {
-    v65 += (int)((v63 - (*(_DWORD *)&v111[8] - *(_DWORD *)v111)) * (v59 - *(_DWORD *)v111)
-               + (*(_DWORD *)&v111[8] - *(_DWORD *)v111) / 2)
+    v65 += ((v63 - (*(_DWORD *)&v111[8] - *(_DWORD *)v111)) * (v59 - *(_DWORD *)v111)
+          + (*(_DWORD *)&v111[8] - *(_DWORD *)v111) / 2)
          / (*(_DWORD *)&v111[8] - *(_DWORD *)v111);
     v66 += ((v64 - v57) * (v58 - *(_DWORD *)&v111[4]) + v57 / 2) / v57;
   }
@@ -500,7 +500,7 @@ LABEL_73:
   {
     anonymous_namespace_::FitRectToWorkArea(
       v116.m128i_i32,
-      (unsigned int *)a5,
+      (RECT *)a5,
       (*(_BYTE *)(*((_QWORD *)a2 + 5) + 30LL) & 4) != 0);
     v61 = v116.m128i_i32[3];
     v60 = v116.m128i_i32[2];

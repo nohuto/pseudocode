@@ -39,8 +39,8 @@ NTSTATUS __stdcall NtWriteFile(
   unsigned __int64 v11; // r15
   ULONG_PTR v12; // rbx
   _KPROCESS *Process; // rax
-  volatile signed __int64 *v14; // rax
-  volatile signed __int64 *v15; // rsi
+  signed __int64 *v14; // rax
+  signed __int64 *v15; // rsi
   signed __int64 v16; // r14
   __int64 v17; // rdi
   __int128 v18; // rt0
@@ -52,7 +52,7 @@ NTSTATUS __stdcall NtWriteFile(
   __int64 v24; // rdi
   int v25; // ebx
   char v26; // al
-  __int64 v27; // rax
+  signed __int64 v27; // rax
   NTSTATUS v28; // ebx
   __int64 v29; // rcx
   _DWORD *v30; // rax
@@ -88,14 +88,14 @@ NTSTATUS __stdcall NtWriteFile(
 LABEL_6:
   --CurrentThread->KernelApcDisable;
   if ( (v11 & 0x3FC) == 0
-    || (v14 = (volatile signed __int64 *)ExpLookupHandleTableEntry((unsigned int *)v12, v11), (v15 = v14) == 0LL) )
+    || (v14 = (signed __int64 *)ExpLookupHandleTableEntry((unsigned int *)v12, v11), (v15 = v14) == 0LL) )
   {
     LODWORD(v16) = v34[1];
     v17 = v34[0];
     goto LABEL_23;
   }
-  _m_prefetchw((const void *)v14);
-  v16 = *((_QWORD *)v14 + 1);
+  _m_prefetchw(v14);
+  v16 = v14[1];
   v34[0] = *v14;
   v17 = v34[0];
   v34[1] = v16;
@@ -106,9 +106,9 @@ LABEL_6:
       *(_QWORD *)&v18 = v17;
       *((_QWORD *)&v18 + 1) = v16;
       v19 = _InterlockedCompareExchange128(v15, v16, v17 - 2, (signed __int64 *)&v18);
+      v16 = *((_QWORD *)&v18 + 1);
       v17 = v18;
       *(_OWORD *)v34 = v18;
-      v16 = *((_QWORD *)&v18 + 1);
       if ( v19 )
       {
         if ( (unsigned __int16)((unsigned __int64)v17 >> 1) == 16 )
@@ -136,14 +136,14 @@ LABEL_20:
     else
     {
       ExpBlockOnLockedHandleEntry(v12, v15, v17);
-      _m_prefetchw((const void *)v15);
-      v16 = *((_QWORD *)v15 + 1);
+      _m_prefetchw(v15);
+      v16 = v15[1];
       v34[0] = *v15;
       v17 = v34[0];
       v34[1] = v16;
     }
   }
-  if ( !ExLockHandleTableEntry(v12, (signed __int64 *)v15) )
+  if ( !ExLockHandleTableEntry(v12, v15) )
   {
 LABEL_23:
     if ( v11 )
@@ -155,7 +155,7 @@ LABEL_23:
     v15 = 0LL;
     goto LABEL_26;
   }
-  HandlePointer = ExGetHandlePointer((__int64 *)v15);
+  HandlePointer = ExGetHandlePointer(v15);
   *(_OWORD *)v34 = *(_OWORD *)v15;
   v20 = ExSlowReplenishHandleTableEntry((unsigned __int64 *)v15);
   ObpIncrPointerCountEx((volatile signed __int64 *)HandlePointer, v20 + 1);
@@ -233,7 +233,7 @@ LABEL_26:
 LABEL_41:
   v26 = PreviousMode;
 LABEL_42:
-  if ( (v24 & 4) != 0 && v26 && !ObpAuditObjectAccess(v33, v11, (__int64 *)v15, (_BYTE *)HandlePointer, v25) )
+  if ( (v24 & 4) != 0 && v26 && !ObpAuditObjectAccess(v33, v11, v15, (_BYTE *)HandlePointer, v25) )
   {
     v28 = STATUS_INVALID_HANDLE;
     PsDereferenceSiloContext((PVOID)(HandlePointer + 48));

@@ -86,7 +86,7 @@ LABEL_18:
     ExfTryToWakePushLock((volatile signed __int64 *)&Process[194]);
   }
   KeAbPostRelease((ULONG_PTR)&Process[194]);
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   ExReleaseRundownProtection_0(Process + 61);
   return (unsigned int)v4;
 }

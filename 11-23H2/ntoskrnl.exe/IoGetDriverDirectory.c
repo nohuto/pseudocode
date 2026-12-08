@@ -51,7 +51,7 @@ NTSTATUS IoGetDriverDirectory(
     v10 = DirectoryType - 1;
     if ( !v10 )
     {
-      ServiceNameInfo = PiGetServiceNameInfo((__int64)DriverObject, &DestinationString, &v18);
+      ServiceNameInfo = PiGetServiceNameInfo(DriverObject, &DestinationString, &v18);
       if ( ServiceNameInfo < 0 )
       {
         goto LABEL_23;
@@ -66,7 +66,7 @@ NTSTATUS IoGetDriverDirectory(
     }
     if ( v10 == 1 )
     {
-      ServiceNameInfo = PiGetServiceNameInfo((__int64)DriverObject, &DestinationString, &v18);
+      ServiceNameInfo = PiGetServiceNameInfo(DriverObject, &DestinationString, &v18);
       if ( ServiceNameInfo < 0 )
       {
         goto LABEL_23;

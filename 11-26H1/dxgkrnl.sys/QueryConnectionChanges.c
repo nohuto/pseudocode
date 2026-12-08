@@ -46,7 +46,7 @@ __int64 __fastcall QueryConnectionChanges(
     v17 = 8LL;
     tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_1401685B8, byte_1401488C4, v8, 0LL, 5u, v15);
   }
-  ConnectionChanges = DxgkQueryConnectionChanges((__int64)a1, 0, 0, 0, 1u, 0);
+  ConnectionChanges = DxgkQueryConnectionChanges(a1, 0, 0, 0, 1u, 0);
   if ( (unsigned int)dword_1401685B8 > 5 && tlgKeywordOn((__int64)&dword_1401685B8, 512LL) )
   {
     v12.LowPart = ConnectionChanges;

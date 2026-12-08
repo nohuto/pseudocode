@@ -34,7 +34,7 @@ char __fastcall KeUpdateGroupSchedulingConstants(char a1)
   LOBYTE(v3) = KiAssignSchedulingGroupWeights(0, 1, 0LL);
   if ( !a1 )
   {
-    LOBYTE(v3) = (unsigned __int8)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    LOBYTE(v3) = (unsigned __int8)KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -51,7 +51,7 @@ char __fastcall KeUpdateGroupSchedulingConstants(char a1)
         SchedulerAssist[5] &= v3;
         if ( v7 )
         {
-          LOBYTE(v3) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

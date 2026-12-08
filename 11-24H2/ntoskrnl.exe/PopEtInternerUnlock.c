@@ -8,5 +8,5 @@
 
 __int64 PopEtInternerUnlock()
 {
-  return PopReleaseRwLock((signed __int64 *)(PopEtGlobals + 40));
+  return PopReleaseRwLock((UNICODE_STRING *)(PopEtGlobals + 40));
 }

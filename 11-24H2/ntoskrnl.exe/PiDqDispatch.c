@@ -75,7 +75,7 @@ __int64 __fastcall PiDqDispatch(__int64 a1, IRP *a2)
       else if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 4653063
              || CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 4653064 )
       {
-        return (unsigned int)PiDqIrpQueryGetResult((__int64)a2);
+        return (unsigned int)PiDqIrpQueryGetResult(a2);
       }
       else
       {

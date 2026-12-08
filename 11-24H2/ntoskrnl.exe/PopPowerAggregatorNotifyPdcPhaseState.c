@@ -69,7 +69,7 @@ LABEL_13:
   }
 LABEL_16:
   PopPowerAggregatorEvaluateDozeTimers();
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   if ( LODWORD(v4[0]) != 17 )
   {
     v3[2] = 0;

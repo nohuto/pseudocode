@@ -31,12 +31,12 @@ bool __fastcall SepAdtStagingEvent(
         int a9,
         unsigned __int8 a10,
         __int64 a11,
-        __int64 a12)
+        PACCESS_STATE a12)
 {
   __int64 v12; // rbx
   void *v13; // rsi
   void *v14; // r14
-  __int64 v15; // r12
+  char *AuxData; // r12
   _KPROCESS *CurrentThreadProcess; // rax
   signed int AllocatedFullProcessImageName; // edi
   __int64 *v18; // rax
@@ -76,13 +76,13 @@ bool __fastcall SepAdtStagingEvent(
   v13 = 0LL;
   v41 = a1;
   v14 = 0LL;
-  v15 = *(_QWORD *)(a12 + 72);
+  AuxData = (char *)a12->AuxData;
   P = 0LL;
   Size = 0LL;
   Src = 0LL;
   v44 = 0LL;
   v40 = 0;
-  if ( !v15 || !*(_BYTE *)(v15 + 216) || a1 != 117 && a1 != 129 && RtlCompareUnicodeString(a4, &SepFileTypeName, 0) )
+  if ( !AuxData || !AuxData[216] || a1 != 117 && a1 != 129 && RtlCompareUnicodeString(a4, &SepFileTypeName, 0) )
   {
     return 1;
   }
@@ -157,7 +157,7 @@ bool __fastcall SepAdtStagingEvent(
       }
       v49[32] = a11;
       v49[38] = P;
-      v29 = *(__int16 **)(v15 + 56);
+      v29 = (__int16 *)*((_QWORD *)AuxData + 7);
       HIDWORD(v49[35]) = v20 + *(unsigned __int16 *)P;
       v49[31] = 0x80000000BLL;
       LODWORD(v49[35]) = 2;
@@ -168,7 +168,7 @@ bool __fastcall SepAdtStagingEvent(
       }
       else
       {
-        v30 = SepCheckAndCopySelfRelativeSD(*(__int16 **)(v15 + 64), &v44, (ULONG *)&Size, (_BYTE *)&v40 + 1);
+        v30 = SepCheckAndCopySelfRelativeSD(*((__int16 **)AuxData + 8), &v44, (ULONG *)&Size, (_BYTE *)&v40 + 1);
         v14 = v44;
         AllocatedFullProcessImageName = v30;
         v13 = Src;
@@ -192,14 +192,14 @@ bool __fastcall SepAdtStagingEvent(
             }
             *((_DWORD *)v34 + 33) = 4;
             *(_DWORD *)v34 = a9 & 0xFDFFFFFF;
-            *(_OWORD *)(v34 + 4) = *(_OWORD *)(v15 + 88);
-            *(_OWORD *)(v34 + 20) = *(_OWORD *)(v15 + 104);
-            *(_OWORD *)(v34 + 36) = *(_OWORD *)(v15 + 120);
-            *(_OWORD *)(v34 + 52) = *(_OWORD *)(v15 + 136);
-            *(_OWORD *)(v34 + 68) = *(_OWORD *)(v15 + 152);
-            *(_OWORD *)(v34 + 84) = *(_OWORD *)(v15 + 168);
-            *(_OWORD *)(v34 + 100) = *(_OWORD *)(v15 + 184);
-            *(_OWORD *)(v34 + 116) = *(_OWORD *)(v15 + 200);
+            *(_OWORD *)(v34 + 4) = *(_OWORD *)(AuxData + 88);
+            *(_OWORD *)(v34 + 20) = *(_OWORD *)(AuxData + 104);
+            *(_OWORD *)(v34 + 36) = *(_OWORD *)(AuxData + 120);
+            *(_OWORD *)(v34 + 52) = *(_OWORD *)(AuxData + 136);
+            *(_OWORD *)(v34 + 68) = *(_OWORD *)(AuxData + 152);
+            *(_OWORD *)(v34 + 84) = *(_OWORD *)(AuxData + 168);
+            *(_OWORD *)(v34 + 100) = *(_OWORD *)(AuxData + 184);
+            *(_OWORD *)(v34 + 116) = *(_OWORD *)(AuxData + 200);
             if ( v13 )
             {
               memmove(v34 + 144, v13, v31);

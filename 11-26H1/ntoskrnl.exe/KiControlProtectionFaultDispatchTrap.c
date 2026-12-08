@@ -63,7 +63,7 @@ void __fastcall KiControlProtectionFaultDispatchTrap(__int64 a1, __int64 a2, __i
   if ( v6 != 3 )
   {
 LABEL_17:
-    ((void (__fastcall *)(__int64, __int64))KiSystemCall64End)(127LL, 21LL);
+    ((void (__fastcall *)(__int64, __int64, __int64, __int64))KiSystemCall64End)(127LL, 21LL, a3, a4);
   }
   ((void (__fastcall *)(__int64, _QWORD, _QWORD))KiExceptionDispatch)(2147483699LL, 0LL, *(_QWORD *)(v5 + 232));
 LABEL_19:
@@ -120,7 +120,7 @@ LABEL_19:
     v9 = KeGetCurrentThread();
     if ( (v9->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v9);
+      KiCopyCounters(v9);
     }
     if ( *(_WORD *)(v5 + 128) )
     {

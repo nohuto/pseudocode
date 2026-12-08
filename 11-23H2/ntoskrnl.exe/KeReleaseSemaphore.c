@@ -43,16 +43,16 @@ LONG __stdcall KeReleaseSemaphore(PRKSEMAPHORE Semaphore, KPRIORITY Increment, L
   _KSEMAPHORE **v15; // rcx
   char v16; // al
   bool v17; // zf
-  __int64 v19; // rdi
-  _QWORD *v20; // r15
+  _KQUEUE *v19; // rdi
+  LIST_ENTRY *p_WaitListHead; // r15
   unsigned __int8 v21; // cl
   _DWORD *v22; // r9
   __int64 v23; // rdx
   struct _KPRCB *v24; // r14
   __int64 CurrentThread; // rbp
   char IsThreadRunning; // al
-  int v27; // r8d
-  __int64 *v28; // rdx
+  LONG v27; // r8d
+  _KQUEUE **Blink; // rdx
   unsigned __int8 v29; // al
   struct _KPRCB *v30; // r9
   _DWORD *v31; // r8
@@ -96,7 +96,7 @@ LONG __stdcall KeReleaseSemaphore(PRKSEMAPHORE Semaphore, KPRIORITY Increment, L
         v31[5] &= v32;
         if ( v17 )
         {
-          KiRemoveSystemWorkPriorityKick(v30);
+          KiRemoveSystemWorkPriorityKick((__int64)v30);
         }
       }
     }
@@ -135,9 +135,9 @@ LABEL_45:
           break;
         case 2:
           *(_BYTE *)(v14 + 17) = 5;
-          v19 = *(_QWORD *)(v14 + 24);
+          v19 = *(_KQUEUE **)(v14 + 24);
           *(_QWORD *)v14 = 0LL;
-          v20 = (_QWORD *)(v19 + 8);
+          p_WaitListHead = &v19->Header.WaitListHead;
           v21 = KeGetCurrentIrql();
           __writecr8(2uLL);
           if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v21 <= 0xFu )
@@ -157,36 +157,36 @@ LABEL_45:
           CurrentThread = (__int64)v24->CurrentThread;
           if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
           {
-            IsThreadRunning = KeIsThreadRunning((__int64)v24->CurrentThread);
+            IsThreadRunning = KeIsThreadRunning(v24->CurrentThread);
             EtwTraceEnqueueWork(CurrentThread, v14, IsThreadRunning);
           }
-          KiAcquireKobjectLockSafe((volatile signed __int32 *)v19);
-          if ( (_QWORD *)*v20 == v20
-            || *(_DWORD *)(v19 + 40) >= *(_DWORD *)(v19 + 44)
-            || *(_QWORD *)(CurrentThread + 232) == v19 && *(_BYTE *)(CurrentThread + 643) == 15
-            || !KiWakeQueueWaiter((__int64)v24, v19, v14) )
+          KiAcquireKobjectLockSafe(&v19->Header.Lock);
+          if ( p_WaitListHead->Flink == p_WaitListHead
+            || v19->CurrentCount >= v19->MaximumCount
+            || *(_KQUEUE **)(CurrentThread + 232) == v19 && *(_BYTE *)(CurrentThread + 643) == 15
+            || !KiWakeQueueWaiter(v24, v19, v14) )
           {
-            v27 = *(_DWORD *)(v19 + 4);
-            *(_DWORD *)(v19 + 4) = v27 + 1;
-            v28 = *(__int64 **)(v19 + 32);
-            if ( *v28 != v19 + 24 )
+            v27 = v19->Header.SignalState;
+            v19->Header.SignalState = v27 + 1;
+            Blink = (_KQUEUE **)v19->EntryListHead.Blink;
+            if ( *Blink != (_KQUEUE *)&v19->EntryListHead )
             {
               goto LABEL_45;
             }
-            *(_QWORD *)v14 = v19 + 24;
-            *(_QWORD *)(v14 + 8) = v28;
-            *v28 = v14;
-            *(_QWORD *)(v19 + 32) = v14;
-            if ( !v27 && (_QWORD *)*v20 != v20 )
+            *(_QWORD *)v14 = &v19->EntryListHead;
+            *(_QWORD *)(v14 + 8) = Blink;
+            *Blink = (_KQUEUE *)v14;
+            v19->EntryListHead.Blink = (struct _LIST_ENTRY *)v14;
+            if ( !v27 && p_WaitListHead->Flink != p_WaitListHead )
             {
-              KiWakeOtherQueueWaiters((__int64)v24, v19);
+              KiWakeOtherQueueWaiters((__int64)v24, (__int64)v19);
             }
           }
           else
           {
             *(_QWORD *)v14 = 0LL;
           }
-          _InterlockedAnd((volatile signed __int32 *)v19, 0xFFFFFF7F);
+          _InterlockedAnd(&v19->Header.Lock, 0xFFFFFF7F);
           v17 = Semaphore->Header.SignalState-- == 1;
           if ( v17 )
           {
@@ -207,6 +207,6 @@ LABEL_45:
   }
 LABEL_17:
   _InterlockedAnd(&Semaphore->Header.Lock, 0xFFFFFF7F);
-  KiExitDispatcher((_DWORD)v33, Wait != 0 ? 3 : 0, 1, Increment, CurrentIrql);
+  KiExitDispatcher(v33, Wait != 0 ? 3 : 0, (_PROCESSOR_NUMBER)1, Increment, CurrentIrql);
   return v35;
 }

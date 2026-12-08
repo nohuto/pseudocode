@@ -205,7 +205,7 @@ void __fastcall CcPerformReadAhead(__int64 a1, __int64 a2)
       MmWaitForCacheManagerPrefetch(v10);
       v14 = CurrentThread;
       PsSetPagePriorityThread((__int64)CurrentThread, v46);
-      CcMapAndCopyFromCache(a2, v4, v47, 1, 0LL, v33, v46, *(_QWORD *)(a1 + 24), 0LL);
+      CcMapAndCopyFromCache((PFILE_OBJECT)a2, v4, v47, 1, 0LL, v33, v46, *(_QWORD *)(a1 + 24), 0LL);
       PsSetPagePriorityThread((__int64)v14, PagePriorityThread);
     }
     v2 = (_QWORD *)a2;

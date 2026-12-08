@@ -42,7 +42,7 @@ __int64 __fastcall xxxSetSysMenu(struct tagWND *a1, __int64 a2)
   __int64 v17; // rdx
   char v18; // cl
   _QWORD *v19; // rcx
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-30h] BYREF
+  RECT BugCheckParameter3; // [rsp+20h] [rbp-30h] BYREF
   _QWORD **v22[2]; // [rsp+30h] [rbp-20h] BYREF
   _QWORD *v23; // [rsp+40h] [rbp-10h]
   int v24; // [rsp+88h] [rbp+38h]
@@ -69,7 +69,7 @@ __int64 __fastcall xxxSetSysMenu(struct tagWND *a1, __int64 a2)
       {
         v9 = (__int64)*v22[0];
       }
-      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v9);
+      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v9);
       v10 = *((_QWORD *)a1 + 5);
       v11 = 0;
       v24 = 3;
@@ -129,7 +129,7 @@ LABEL_18:
             }
             SetMenuDefaultItem(v19, v14, 0);
           }
-          Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(BugCheckParameter3);
+          Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(&BugCheckParameter3);
           goto LABEL_33;
         }
         v11 = 3;

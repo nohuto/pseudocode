@@ -49,7 +49,7 @@ __int64 __fastcall PopEtProcessEnumSnapshotCallback(_QWORD *a1, __int64 a2)
       PsQueryProcessEnergyValues(a1, v8);
     }
     PopEtProcessSnapshotUpdate(a2);
-    PopReleaseRwLock((signed __int64 *)(a1[205] + 440LL));
+    PopReleaseRwLock((UNICODE_STRING *)(a1[205] + 440LL));
     *(_QWORD *)(a2 + 8) = 0LL;
     ++*(_DWORD *)(a2 + 4);
   }

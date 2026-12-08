@@ -89,7 +89,7 @@ LABEL_8:
     RtlInitAnsiString(&DestinationString, SourceString);
     if ( RtlAnsiStringToUnicodeString(&UnicodeString, &DestinationString, 1u) >= 0 )
     {
-      v20 = PortMiniportRegistryRead((__int64)&Destination, (__int64)&UnicodeString, a4, (__int64)v13);
+      v20 = PortMiniportRegistryRead(&Destination, &UnicodeString, a4, (__int64)v13);
       if ( v20 >= 0 )
       {
         v19 = 1;

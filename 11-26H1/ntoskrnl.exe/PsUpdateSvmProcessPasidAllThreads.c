@@ -47,7 +47,7 @@ __int64 __fastcall PsUpdateSvmProcessPasidAllThreads(__int64 a1)
   v3 = 0;
   v4 = 0LL;
   v5 = 0;
-  PspLockProcessThreadListShared(a1, (__int64)CurrentThread);
+  PspLockProcessThreadListShared(a1, CurrentThread);
   v6 = (char *)(v2 + 880);
   v7 = 0;
   v8 = *(char **)(v2 + 880);

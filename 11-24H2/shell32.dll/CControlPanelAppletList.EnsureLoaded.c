@@ -51,8 +51,8 @@ __int64 __fastcall CControlPanelAppletList::EnsureLoaded(
             v9 = CControlPanelAppletList::_AddAppletsToCategories(this, (IUnknown *)*a3, *a4, 0);
             if ( v9 < 0 )
             {
-              SafeRelease<IViewSettings>((__int64 *)a3);
-              SafeRelease<IViewSettings>((__int64 *)a4);
+              SafeRelease<IViewSettings>((IUnknown *)a3);
+              SafeRelease<IViewSettings>((IUnknown *)a4);
             }
           }
         }

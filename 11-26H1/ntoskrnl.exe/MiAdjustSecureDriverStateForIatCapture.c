@@ -132,7 +132,7 @@ LABEL_31:
     MiReleaseProcessorFlushList();
   }
   LOBYTE(v10) = CurrentIrql;
-  result = MiUnlockWorkingSetShared(&unk_140E371C0, v10);
+  MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v10);
   if ( !a2 )
   {
     *(_OWORD *)&stru_140E2D510.MutantListHead.Blink = 0LL;

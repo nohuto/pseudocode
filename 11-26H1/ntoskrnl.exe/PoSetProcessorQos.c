@@ -14,20 +14,20 @@
  *     PpmPerfArbitratorApplyProcessorState
  */
 
-__int64 __fastcall PoSetProcessorQos(__int64 a1, int a2)
+__int64 __fastcall PoSetProcessorQos(struct _KPRCB *a1, int a2)
 {
   __int64 v2; // rdi
   unsigned __int8 v4; // bp
-  __int64 v5; // rsi
+  _PROC_PERF_CONSTRAINT *Constraint; // rsi
   bool v6; // r14
   char v7; // r15
   bool v8; // al
-  volatile signed __int32 *v9; // rcx
-  int v10; // eax
+  volatile signed __int32 *p_QosUpdateLock; // rcx
+  int QosEquivalencyMask; // eax
   bool v11; // zf
   LARGE_INTEGER PerformanceCounter; // rax
   unsigned __int64 v14; // r8
-  LARGE_INTEGER v15; // r9
+  unsigned __int64 QuadPart; // r9
   unsigned __int64 v16; // rax
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
@@ -37,69 +37,71 @@ __int64 __fastcall PoSetProcessorQos(__int64 a1, int a2)
 
   v2 = a2;
   v4 = 1;
-  if ( a2 == *(_DWORD *)(a1 + 35544) )
+  if ( a2 == a1->PowerState.RequestedQosClass )
   {
     return 1LL;
   }
-  v5 = *(_QWORD *)(a1 + 35400);
+  Constraint = a1->PowerState.CheckContext.Constraint;
   v6 = 0;
   v7 = 0;
-  if ( v5 && *(_BYTE *)(v5 + 169) )
+  if ( Constraint && Constraint->UseQosUpdateLock )
   {
     v7 = 1;
     v8 = KeDisableInterrupts();
-    v9 = (volatile signed __int32 *)(v5 + 176);
+    p_QosUpdateLock = (volatile signed __int32 *)&Constraint->QosUpdateLock;
     v6 = v8;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      if ( _interlockedbittestandset64(v9, 0LL) )
+      if ( _interlockedbittestandset64(p_QosUpdateLock, 0LL) )
       {
-        KxWaitForSpinLockAndAcquire(v9);
+        KxWaitForSpinLockAndAcquire(p_QosUpdateLock);
       }
     }
     else
     {
-      KiAcquireSpinLockInstrumented(v9);
+      KiAcquireSpinLockInstrumented(p_QosUpdateLock);
     }
   }
-  v10 = *(unsigned __int16 *)(a1 + 35552);
-  if ( !_bittest(&v10, v2) )
+  QosEquivalencyMask = a1->PowerState.QosEquivalencyMask;
+  if ( !_bittest(&QosEquivalencyMask, v2) )
   {
     PerformanceCounter = KeQueryPerformanceCounter(0LL);
-    v14 = PerformanceCounter.QuadPart - *(_QWORD *)(a1 + 35528);
-    v15 = PerformanceCounter;
-    if ( PpmPerfQosHysteresis[7 * v2 + *(int *)(a1 + 35544)] && v14 < *(_QWORD *)(a1 + 35536) && !*(_BYTE *)(a1 + 35494) )
+    v14 = PerformanceCounter.QuadPart - a1->PowerState.LastQosTransitionTime;
+    QuadPart = PerformanceCounter.QuadPart;
+    if ( PpmPerfQosHysteresis[7 * v2 + (int)a1->PowerState.RequestedQosClass]
+      && v14 < a1->PowerState.QosTransitionHysteresis
+      && !a1->PowerState.LongPriorQosPeriod )
     {
       v4 = 0;
       goto LABEL_11;
     }
-    v16 = 2LL * *(_QWORD *)(a1 + 35536);
-    *(LARGE_INTEGER *)(a1 + 35528) = v15;
-    *(_BYTE *)(a1 + 35494) = v14 >= v16;
+    v16 = 2 * a1->PowerState.QosTransitionHysteresis;
+    a1->PowerState.LastQosTransitionTime = QuadPart;
+    a1->PowerState.LongPriorQosPeriod = v14 >= v16;
   }
   v11 = PpmPerfVmQosSupported == 0;
-  *(_DWORD *)(a1 + 35544) = v2;
+  a1->PowerState.RequestedQosClass = v2;
   if ( v11 )
   {
     PpmPerfArbitratorApplyProcessorState(a1, 1u, 0);
   }
   else
   {
-    *(_DWORD *)(a1 + 35548) = v2;
+    a1->PowerState.ResolvedQosClass = v2;
     PpmHvSetVirtualProcessorQos(a1, v2);
     PpmEventVpQosChange(a1);
   }
-  *(_BYTE *)(a1 + 236) = v2;
+  LOBYTE(a1->PrcbFlags.PrcbFlags) = v2;
 LABEL_11:
   if ( v7 )
   {
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
-      _InterlockedAnd64((volatile signed __int64 *)(v5 + 176), 0LL);
+      _InterlockedAnd64((volatile signed __int64 *)&Constraint->QosUpdateLock, 0LL);
     }
     else
     {
-      KiReleaseSpinLockInstrumented((volatile signed __int64 *)(v5 + 176), retaddr);
+      KiReleaseSpinLockInstrumented((volatile signed __int64 *)&Constraint->QosUpdateLock, retaddr);
     }
     if ( v6 )
     {

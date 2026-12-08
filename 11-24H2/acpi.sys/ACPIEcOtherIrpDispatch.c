@@ -29,7 +29,7 @@ __int64 __fastcall ACPIEcOtherIrpDispatch(ULONG_PTR a1, _IRP *a2)
     v6 = *(_QWORD *)(ACPIInternalGetDeviceExtension(a1) + 184);
     if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 2228247 )
     {
-      v7 = ACPIEcConnectHandler(v6, (__int64)a2);
+      v7 = ACPIEcConnectHandler(v6, a2);
     }
     else
     {
@@ -37,7 +37,7 @@ __int64 __fastcall ACPIEcOtherIrpDispatch(ULONG_PTR a1, _IRP *a2)
       {
         goto LABEL_10;
       }
-      v7 = ACPIEcDisconnectHandler(v6, (__int64)a2);
+      v7 = ACPIEcDisconnectHandler(v6, a2);
     }
     v5 = v7;
     if ( v7 == 259 )
@@ -49,5 +49,5 @@ LABEL_10:
     IofCompleteRequest(a2, 0);
     return v5;
   }
-  return ACPIEcReadWrite(a1, (__int64)a2);
+  return ACPIEcReadWrite(a1, a2);
 }

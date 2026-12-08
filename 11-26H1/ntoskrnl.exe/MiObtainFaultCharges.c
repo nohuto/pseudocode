@@ -79,7 +79,7 @@ LABEL_7:
     return a2;
   }
   v10 = a2;
-  while ( !(unsigned int)MiChargeCommit(a1, v10, 1LL, a4) )
+  while ( !(unsigned int)MiChargeCommit(a1, v10, 1) )
   {
     v12 = v10;
     v10 >>= 1;
@@ -96,7 +96,7 @@ LABEL_15:
   if ( (a3 & 2) != 0 )
   {
     v10 = 1LL;
-    MiChargeCommit(a1, 1LL, 4LL, a4);
+    MiChargeCommit(a1, 1uLL, 4);
   }
 LABEL_11:
   if ( v10 != a2 )

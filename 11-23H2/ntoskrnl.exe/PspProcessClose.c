@@ -14,7 +14,7 @@
 void __fastcall PspProcessClose(__int64 a1, ULONG_PTR a2, __int64 a3, unsigned __int64 a4)
 {
   struct _KTHREAD *CurrentThread; // r14
-  volatile signed __int64 *v6; // rsi
+  _EX_RUNDOWN_REF *v6; // rsi
   signed __int32 v7; // ebp
 
   if ( a4 > 1 || *(_DWORD *)(a2 + 1520) )
@@ -29,7 +29,7 @@ void __fastcall PspProcessClose(__int64 a1, ULONG_PTR a2, __int64 a3, unsigned _
   else
   {
     CurrentThread = KeGetCurrentThread();
-    v6 = (volatile signed __int64 *)(a2 + 1080);
+    v6 = (_EX_RUNDOWN_REF *)(a2 + 1080);
     v7 = 0x2000000;
     --CurrentThread->KernelApcDisable;
     ExAcquirePushLockExclusiveEx((PULONG_PTR)(a2 + 1080), 0);
@@ -38,7 +38,7 @@ void __fastcall PspProcessClose(__int64 a1, ULONG_PTR a2, __int64 a3, unsigned _
       _m_prefetchw((const void *)(a2 + 1124));
       v7 = _InterlockedOr((volatile signed __int32 *)(a2 + 1124), 8u);
     }
-    if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v6);
     }

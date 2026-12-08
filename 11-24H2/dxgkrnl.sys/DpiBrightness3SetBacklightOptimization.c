@@ -29,7 +29,7 @@ __int64 __fastcall DpiBrightness3SetBacklightOptimization(
   v3 = a1[8];
   v7 = (_KMUTANT *)(v3 + 4544);
   KeWaitForSingleObject((PVOID)(v3 + 4544), Executive, 0, 0, 0LL);
-  v8 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+  v8 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
   v10 = v8;
   if ( v8 >= 0 )
   {
@@ -61,7 +61,7 @@ __int64 __fastcall DpiBrightness3SetBacklightOptimization(
     {
       v10 = -1073741637;
     }
-    DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v9);
+    DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v9);
   }
   else
   {

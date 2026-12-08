@@ -31,7 +31,7 @@ __int64 __fastcall RtlpProbeAssemblyStorageRootForAssembly(
   WCHAR *Atom; // rbx
   _WORD *v12; // r14
   _WORD *v13; // rdx
-  unsigned __int16 v14; // r14
+  __int64 v14; // r14
   NTSTATUS v15; // edi
   HANDLE ContainingDirectory; // rax
   __int64 *v17; // r9
@@ -146,7 +146,7 @@ LABEL_52:
   v13 = *(_WORD **)&DestinationString.Length;
   DestinationString = 0LL;
   *(_WORD *)((char *)v12 + (unsigned __int16)*v13) = 0;
-  v14 = 2 * v23 + *(_WORD *)a2 + *v13;
+  v14 = (unsigned __int16)(2 * v23 + *(_WORD *)a2 + *v13);
   if ( RtlInitUnicodeStringEx(&DestinationString, Atom) < 0
     || (int)RtlpDosPathNameToRelativeNtPathName(
               2,
@@ -155,7 +155,7 @@ LABEL_52:
               &v26.Length,
               0LL,
               0LL,
-              (__int64)&RelativeName) < 0 )
+              &RelativeName) < 0 )
   {
     DbgPrintEx(0x33u, 0, "SXS: Attempt to translate DOS path name \"%S\" to NT format failed\n", Atom);
     v15 = STATUS_OBJECT_PATH_NOT_FOUND;
@@ -206,12 +206,12 @@ LABEL_52:
   {
     if ( v10 <= *(unsigned __int16 *)(v7 + 2) )
     {
-      memmove(*(void **)(v7 + 8), Atom, v14);
+      memmove(*(void **)(v7 + 8), Atom, (unsigned __int16)v14);
 LABEL_25:
       v17 = v28;
       v15 = 0;
       *v28 = v7;
-      *(_DWORD *)(*(_QWORD *)(v7 + 8) + v14) = 92;
+      *(_DWORD *)(*(_QWORD *)(v7 + 8) + (unsigned __int16)v14) = 92;
       *(_WORD *)*v17 = v14 + 2;
       *a7 = FileHandle;
       FileHandle = 0LL;
@@ -230,7 +230,7 @@ LABEL_50:
     *(_QWORD *)(a5 + 8) = v22;
     if ( v22 )
     {
-      memmove(v22, Atom, v14);
+      memmove(v22, Atom, (unsigned __int16)v14);
       goto LABEL_50;
     }
     v15 = STATUS_NO_MEMORY;

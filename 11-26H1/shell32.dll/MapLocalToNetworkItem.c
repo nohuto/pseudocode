@@ -47,7 +47,7 @@ __int64 __fastcall MapLocalToNetworkItem(__int64 *a1, __int64 a2, void **a3)
       if ( v5 >= 0 )
       {
         v5 = SHCreateItemFromParsingName(v12, pbc, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, a3);
-        SafeRelease<IUpdatableItemSet>((__int64 *)&pbc);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&pbc);
       }
       CoTaskMemFree((LPVOID)v12);
     }

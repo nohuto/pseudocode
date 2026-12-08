@@ -91,7 +91,7 @@ __int64 __fastcall ExRegisterHost(__int64 *a1, __int64 a2, __int64 a3)
   v14 = _InterlockedExchangeAdd64((volatile signed __int64 *)&ExpHostListLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v14 & 2) != 0 && (v14 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExpHostListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpHostListLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpHostListLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

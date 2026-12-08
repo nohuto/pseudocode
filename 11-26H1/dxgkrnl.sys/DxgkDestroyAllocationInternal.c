@@ -224,7 +224,7 @@ __int64 __fastcall DxgkDestroyAllocationInternal(
     v119 = 0;
     while ( v14 < a7 )
     {
-      a3[v14] = RtlReadULongFromUser((unsigned int *)&a9[v14]);
+      a3[v14] = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)&a9[v14]);
       v119 = ++v14;
     }
     *a6 = a3;

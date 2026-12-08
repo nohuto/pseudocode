@@ -43,7 +43,7 @@ char __fastcall PostInputMessageWithSourceIdentity(
   const struct tagQMSG *CoalesceableMouseMessage; // rax
   ULONG64 v20; // rsi
   _DWORD *v21; // rax
-  __int64 v22; // rdx
+  unsigned __int64 v22; // rdx
   unsigned int v23; // eax
   char v24; // r12
   __int64 UserSessionState; // rax

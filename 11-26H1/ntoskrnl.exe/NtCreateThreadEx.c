@@ -32,7 +32,7 @@ NTSTATUS NtCreateThreadEx(
         SIZE_T MaximumStackSize,
         PPS_ATTRIBUTE_LIST AttributeList)
 {
-  __int64 v13; // r14
+  _CONTEXT *v13; // r14
   NTSTATUS result; // eax
   void *v15; // rdi
   NTSTATUS Thread; // ebx
@@ -113,7 +113,7 @@ NTSTATUS NtCreateThreadEx(
           goto LABEL_11;
         }
         v21 = (__int64)(Pool2 + 72);
-        v13 = (__int64)(Pool2 + 112);
+        v13 = (_CONTEXT *)(Pool2 + 112);
         Pool2[72] = 0;
         *((_QWORD *)Pool2 + 11) = StackSize;
         *((_QWORD *)Pool2 + 12) = MaximumStackSize;
@@ -132,7 +132,7 @@ NTSTATUS NtCreateThreadEx(
                  0LL,
                  (__int64)v32,
                  v33,
-                 v13,
+                 (__int64)v13,
                  (__int64)v15,
                  CreateFlags,
                  (__int64)v23,

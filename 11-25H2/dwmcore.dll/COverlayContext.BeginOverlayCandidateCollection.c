@@ -230,7 +230,7 @@ unsigned __int8 __fastcall COverlayContext::BeginOverlayCandidateCollection(
         v29 = *((_QWORD *)v4 + 1586);
         while ( v27 != v29 )
         {
-          COverlayContext::OverlayPlaneInfo::GetLocalClipRect(v27, (__int64)v47, v28);
+          COverlayContext::OverlayPlaneInfo::GetLocalClipRect(v27, (_EVENT_DATA_DESCRIPTOR *)v47, v28);
           v40 = (const struct tagRECT *)PixelAlign(v46, v47, v3);
           CRegion::AddRectangle((const struct FastRegion::Internal::CRgnData **)v45, v40);
           v27 += 392LL;
@@ -240,7 +240,7 @@ unsigned __int8 __fastcall COverlayContext::BeginOverlayCandidateCollection(
         v31 = *(_QWORD *)(*(_QWORD *)v48 + 6392LL);
         while ( v30 != v31 )
         {
-          COverlayContext::OverlayPlaneInfo::GetLocalClipRect(v30, (__int64)v48, v28);
+          COverlayContext::OverlayPlaneInfo::GetLocalClipRect(v30, (_EVENT_DATA_DESCRIPTOR *)v48, v28);
           v41 = (const struct tagRECT *)PixelAlign((int *)v47, v48, v3);
           CRegion::AddRectangle((const struct FastRegion::Internal::CRgnData **)v45, v41);
           v30 += 392LL;
@@ -265,7 +265,7 @@ LABEL_29:
     v51 = 4LL;
     v53 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_OVERLAY_CANDIDATECOLLECTION_Start,
       v14,
       3u,

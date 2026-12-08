@@ -15,12 +15,12 @@ __int64 __fastcall MiValidateAndLockAweMapCountPage(__int64 a1, unsigned __int64
   unsigned __int64 v7; // rax
   __int64 v8; // rdx
   unsigned __int64 v9; // r14
-  __int64 v10; // rbp
+  unsigned __int64 v10; // rbp
   __int64 v11; // rbx
-  __int64 v12; // rdi
+  unsigned __int64 v12; // rdi
   const signed __int64 *v13; // r15
   __int64 v14; // r9
-  unsigned int v16; // [rsp+60h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v16; // [rsp+60h] [rbp+18h] BYREF
 
   *(_QWORD *)a4 = 0LL;
   if ( a3 )
@@ -66,7 +66,7 @@ __int64 __fastcall MiValidateAndLockAweMapCountPage(__int64 a1, unsigned __int64
       }
       *(_QWORD *)a4 = v10;
       *(_DWORD *)(a4 + 8) = 1;
-      v16 = 0;
+      v16.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0x3FuLL) )
       {
         do
@@ -106,7 +106,7 @@ __int64 __fastcall MiValidateAndLockAweMapCountPage(__int64 a1, unsigned __int64
   {
     *(_QWORD *)a4 = v10;
     *(_DWORD *)(a4 + 8) = 1;
-    v16 = 0;
+    v16.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0x3FuLL) )
     {
       do

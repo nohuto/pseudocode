@@ -106,7 +106,7 @@ LPVOID *__fastcall Windows::Internal::UI::WindowsTip::CreateSoftLandingExtension
     throw (winrt::hresult_error *)&v17;
   }
   v13 = *(_OWORD *)winrt::hstring::operator std::basic_string_view<unsigned short>(&v15, &v17);
-  winrt::guid::parse<std::basic_string_view<unsigned short>>((__int64)&rclsid, (unsigned __int16 **)&v13);
+  winrt::guid::parse<std::basic_string_view<unsigned short>>(&rclsid, (unsigned __int16 **)&v13);
   ppv = 0LL;
   pExceptionObject = 0;
   v12 = 0LL;

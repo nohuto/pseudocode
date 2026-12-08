@@ -34,7 +34,7 @@ __int64 __fastcall DxgkEvictInternal(struct _D3DKMT_EVICT *a1, int a2, char *a3)
   __int64 v6; // rdx
   __int64 v7; // rcx
   DXGPROCESS *Current; // r8
-  struct _D3DKMT_EVICT *v9; // rax
+  __int128 *v9; // rax
   struct _D3DKMT_EVICT *v10; // r13
   __int64 v11; // rcx
   __int64 v12; // rdx
@@ -128,13 +128,13 @@ LABEL_50:
   v66 = 0LL;
   if ( a2 )
   {
-    v9 = a1;
+    v9 = (__int128 *)a1;
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
-      v9 = (struct _D3DKMT_EVICT *)MmUserProbeAddress;
+      v9 = (__int128 *)MmUserProbeAddress;
     }
-    v65 = *(_OWORD *)&v9->hDevice;
-    v66 = *(_OWORD *)&v9->Flags.0;
+    v65 = *v9;
+    v66 = v9[1];
     v10 = (struct _D3DKMT_EVICT *)&v65;
     v57 = (struct _D3DKMT_EVICT *)&v65;
   }

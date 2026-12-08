@@ -76,7 +76,7 @@ LABEL_6:
       v11[1] = v11;
       *v11 = v11;
     }
-    v5 = AuthzBasepSetSecurityAttributesToken(*((_QWORD **)v7 + 2), a2, a3);
+    v5 = AuthzBasepSetSecurityAttributesToken(*((_QWORD **)v7 + 2), (_PS_PKG_CLAIM *)a2, a3);
     SepSingletonGlobal[4] |= 1u;
     ExReleaseSpinLockExclusiveFromDpcLevel(v7);
     if ( (_DWORD)KiIrqlFlags )

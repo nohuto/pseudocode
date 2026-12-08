@@ -170,7 +170,7 @@ __int64 __fastcall CPackageInstallStateStore::Begin(
                               (__int128 *)&v38,
                               (unsigned __int16 **)&v32) >= 0 )
                   {
-                    IPropertyStore_SetString((__int64 *)v15[v16], (__int64)&PKEY_ItemNameDisplay, v32);
+                    IPropertyStore_SetString((struct IPropertyStore *)v15[v16], (__int64)&PKEY_ItemNameDisplay, v32);
                   }
                   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v32);
                 }

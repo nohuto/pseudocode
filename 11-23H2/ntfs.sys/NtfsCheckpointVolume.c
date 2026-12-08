@@ -695,7 +695,7 @@ LABEL_278:
           Context2 = (unsigned __int64)Resource;
           Object[1] = (PVOID)0x7FFFFFFFFFFFFFFFLL;
           *((_QWORD *)&v144 + 1) = &v116;
-          CcGetDirtyPages(*(PVOID *)(a2 + 232), DirtyPageRoutine, v10, &Context2);
+          CcGetDirtyPages(*(PVOID *)(a2 + 232), (PDIRTY_PAGE_ROUTINE)DirtyPageRoutine, v10, &Context2);
           v38 = Object[1];
           QuadPart = Object[1];
           if ( (_BYTE)v144 )

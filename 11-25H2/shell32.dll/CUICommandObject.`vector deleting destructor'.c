@@ -12,7 +12,7 @@ CUICommandObject *__fastcall CUICommandObject::`vector deleting destructor'(CUIC
   *((_QWORD *)this + 2) = &CUICommandObject::`vftable'{for `IUICommand2'};
   *((_QWORD *)this + 3) = &CSearchEverywhereTask::`vftable'{for `IExplorerCommand'};
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
   if ( (a2 & 1) != 0 )
   {
     operator delete(this, (const struct std::nothrow_t *)0x38);

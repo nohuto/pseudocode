@@ -81,7 +81,8 @@ __int64 __fastcall KeInsertQueueApc(__int64 a1, __int64 a2, __int64 a3, int a4)
   v23 = *(_QWORD *)(a1 + 56);
   v24 = *(_QWORD *)(a1 + 48);
   v25 = v7 != 0;
-  if ( *(__int64 (__fastcall **)(int, int, int, int, __int64))(a1 + 32) != KeSpecialUserApcKernelRoutine || v7 )
+  if ( *(__int64 (__fastcall **)(__int64, __int64 *, __int64 *, __int64 *, __int64 *))(a1 + 32) != KeSpecialUserApcKernelRoutine
+    || v7 )
   {
     v8 = *(_QWORD *)(a1 + 8);
     v9 = 0;
@@ -154,11 +155,11 @@ LABEL_6:
     *(_QWORD *)(a1 + 72) = a3;
     *(_BYTE *)(a1 + 82) = 1;
     KiInsertQueueApc(a1);
-    KiSignalThreadForApc((__int64)CurrentPrcb, a1, CurrentIrql, 0);
+    KiSignalThreadForApc(CurrentPrcb, a1, CurrentIrql, 0);
     v19 = 1;
   }
   *(_QWORD *)(v11 + 64) = 0LL;
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, a4, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, a4, CurrentIrql);
   if ( v13 )
   {
     if ( v19 )

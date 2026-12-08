@@ -29,30 +29,29 @@ void __fastcall LegacyAutoBoost::KiAbEntryRemoveFromTree(_RTL_BALANCED_NODE **th
   unsigned __int8 CurrentIrql; // al
   int v8; // r13d
   unsigned __int64 v9; // rdi
-  __int64 i; // r14
+  unsigned __int64 i; // r14
   unsigned __int64 v11; // rax
   unsigned __int64 v12; // rax
-  _QWORD *v13; // rdx
+  struct _KLOCK_ENTRY *v13; // rdx
   _RTL_RB_TREE *v14; // rcx
   struct _KLOCK_ENTRY *v15; // r8
-  _RTL_BALANCED_NODE *v16; // rdx
-  LONG *v17; // rcx
-  struct _KLOCK_ENTRY *v18; // r8
-  __int64 v19; // rax
+  LONG *v16; // rcx
+  struct _KLOCK_ENTRY *v17; // r8
+  __int64 v18; // rax
   unsigned __int64 Root; // rbx
-  struct _KLOCK_ENTRY *v21; // r8
+  struct _KLOCK_ENTRY *v20; // r8
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-30h] BYREF
-  _KLOCK_QUEUE_HANDLE v23; // [rsp+38h] [rbp-18h] BYREF
-  struct _KLOCK_ENTRY *v24; // [rsp+90h] [rbp+40h]
-  unsigned __int8 v25; // [rsp+98h] [rbp+48h]
+  _KLOCK_QUEUE_HANDLE v22; // [rsp+38h] [rbp-18h] BYREF
+  struct _KLOCK_ENTRY *v23; // [rsp+90h] [rbp+40h]
+  unsigned __int8 v24; // [rsp+98h] [rbp+48h]
 
   v3 = (unsigned __int64)*this & 0x7FFFFFFFFFFFFFFCLL;
   v4 = *((_BYTE *)this + 8);
   memset(&LockHandle, 0, sizeof(LockHandle));
-  memset(&v23, 0, sizeof(v23));
+  memset(&v22, 0, sizeof(v22));
   if ( v4 < 0x80u )
   {
-    v6 = (unsigned __int64)&unk_140E165C0 + 64 * ((v3 >> 4) & 0x3FF);
+    v6 = (unsigned __int64)&qword_140E165C0[8 * ((v3 >> 4) & 0x3FF)];
   }
   else
   {
@@ -60,7 +59,7 @@ void __fastcall LegacyAutoBoost::KiAbEntryRemoveFromTree(_RTL_BALANCED_NODE **th
     v6 = *(_QWORD *)(ParentValue + 88) + 24LL * ((unsigned int)(v3 >> 4) % *(_DWORD *)(ParentValue + 96));
   }
   CurrentIrql = KeGetCurrentIrql();
-  v25 = CurrentIrql;
+  v24 = CurrentIrql;
   if ( CurrentIrql != 2 )
   {
     __writecr8(2uLL);
@@ -107,11 +106,11 @@ void __fastcall LegacyAutoBoost::KiAbEntryRemoveFromTree(_RTL_BALANCED_NODE **th
       }
     }
     LockHandle.LockQueue.Next = 0LL;
-    v24 = (struct _KLOCK_ENTRY *)(v9 - 16);
+    v23 = (struct _KLOCK_ENTRY *)(v9 - 16);
     LockHandle.LockQueue.Lock = (unsigned __int64 *volatile)(i + 56);
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v13 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(i + 56), (__int64)&LockHandle);
+      v13 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)(i + 56), (__int64)&LockHandle);
       if ( v13 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v13);
@@ -142,18 +141,18 @@ LABEL_28:
         }
         Root = (unsigned __int64)v14->Root;
         RtlRbRemoveNode(v14, v14->Root);
-        RtlRbReplaceNode(v6, i, Root);
-        v23.LockQueue.Next = 0LL;
-        v23.LockQueue.Lock = (unsigned __int64 *volatile)(Root + 56);
-        KxAcquireQueuedSpinLock((__int64)&v23, (volatile __int64 *)(Root + 56));
+        RtlRbReplaceNode(v6, (_RTL_BALANCED_NODE *)i, Root);
+        v22.LockQueue.Next = 0LL;
+        v22.LockQueue.Lock = (unsigned __int64 *volatile)(Root + 56);
+        KxAcquireQueuedSpinLock((__int64)&v22, (volatile __int64 *)(Root + 56));
         ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v6 + 16));
         *(_OWORD *)(Root + 24) = *(_OWORD *)(i + 24);
         *(_OWORD *)(Root + 40) = *(_OWORD *)(i + 40);
         *(_BYTE *)(Root + 68) = *(_BYTE *)(i + 68);
         *(_DWORD *)(Root + 68) ^= (*(_DWORD *)(i + 68) ^ *(_DWORD *)(Root + 68)) & 0x7F00;
-        LegacyAutoBoost::KiAbTryDecrementIoWaiterCounts((LegacyAutoBoost *)v24, (struct _KLOCK_ENTRY *)(Root - 16), v21);
+        LegacyAutoBoost::KiAbTryDecrementIoWaiterCounts((LegacyAutoBoost *)v23, (struct _KLOCK_ENTRY *)(Root - 16), v20);
         *(_BYTE *)(Root - 5) |= 1u;
-        KeReleaseInStackQueuedSpinLockFromDpcLevel(&v23);
+        KeReleaseInStackQueuedSpinLockFromDpcLevel(&v22);
       }
       else
       {
@@ -175,34 +174,33 @@ LABEL_29:
 LABEL_43:
     ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v6 + 16));
   }
-  v17 = (LONG *)(v6 + 16);
+  v16 = (LONG *)(v6 + 16);
   if ( v8 )
   {
-    ExReleaseSpinLockExclusiveFromDpcLevel(v17);
+    ExReleaseSpinLockExclusiveFromDpcLevel(v16);
   }
   else
   {
-    ExReleaseSpinLockSharedFromDpcLevel(v17);
+    ExReleaseSpinLockSharedFromDpcLevel(v16);
   }
   *((_BYTE *)this + 7) &= ~0x80u;
   if ( *((_BYTE *)this + 9) )
   {
-    LegacyAutoBoost::KiAbTryDecrementIoWaiterCounts((LegacyAutoBoost *)this, v24, v18);
-    v19 = 40LL;
+    LegacyAutoBoost::KiAbTryDecrementIoWaiterCounts((LegacyAutoBoost *)this, v23, v17);
+    v18 = 40LL;
   }
   else
   {
-    v19 = 24LL;
+    v18 = 24LL;
   }
-  RtlRbRemoveNode((PRTL_RB_TREE)(i + v19), (PRTL_BALANCED_NODE)(this + 2));
+  RtlRbRemoveNode((PRTL_RB_TREE)(i + v18), (PRTL_BALANCED_NODE)(this + 2));
 LABEL_31:
   KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
-  v16 = this[-11 * ((_BYTE)this[1] & 0x3F) - 2];
-  _InterlockedDecrement8((volatile signed __int8 *)v16[33].Children - (*((_BYTE *)this + 9) != 0) + 1);
+  _InterlockedDecrement8((volatile signed __int8 *)this[-11 * ((_BYTE)this[1] & 0x3F) - 2][33].Children
+                       - (*((_BYTE *)this + 9) != 0) + 1);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v16) = v25;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v16);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v24);
   }
-  __writecr8(v25);
+  __writecr8(v24);
 }

@@ -15,7 +15,7 @@ __int64 __fastcall CLockScreenConsentDialog::_AddDialogButtons(CLockScreenConsen
   WCHAR v5[128]; // [rsp+120h] [rbp-118h] BYREF
 
   v2 = *((_DWORD *)this + 10) != 0 ? 0x15 : 0;
-  if ( (unsigned int)(LoadStringW(&_ImageBase, *((_DWORD *)this + 10) != 0 ? 10530 : 10511, Buffer, 128) - 1) > 0x7F )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, *((_DWORD *)this + 10) != 0 ? 10530 : 10511, Buffer, 128) - 1) > 0x7F )
   {
     return 2147942522LL;
   }
@@ -24,7 +24,7 @@ __int64 __fastcall CLockScreenConsentDialog::_AddDialogButtons(CLockScreenConsen
   {
     return result;
   }
-  if ( (unsigned int)(LoadStringW(&_ImageBase, v2 + 10510, v5, 128) - 1) <= 0x7F )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v2 + 10510, v5, 128) - 1) <= 0x7F )
   {
     return CMessageDialogHelper::AddButton(*((_QWORD *)this + 3), 0, v5, 2);
   }

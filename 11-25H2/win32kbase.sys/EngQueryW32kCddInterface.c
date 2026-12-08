@@ -27,11 +27,7 @@ __int64 __fastcall EngQueryW32kCddInterface(void *a1, _QWORD *a2, __int64 a3, _Q
   __int64 v24; // r9
   __int64 v25; // rax
 
-  if ( *(_DWORD *)(a3 + 4) != 4 )
-  {
-    return 3221225485LL;
-  }
-  if ( *(_DWORD *)a3 != 160 )
+  if ( *(_QWORD *)a3 != 0x4000000A0LL )
   {
     return 3221225485LL;
   }

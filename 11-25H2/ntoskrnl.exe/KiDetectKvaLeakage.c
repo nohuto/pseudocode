@@ -26,14 +26,16 @@ unsigned __int64 __fastcall KiDetectKvaLeakage(__int64 a1)
   BYTE2(v8) = (KiFeatureSimulations & 0x10) != 0;
   v6 = 0LL;
   v7 = 0LL;
-  KiDetectHardwareSpecControlFeatures(a1, 0LL, (__int64)&v6, 0LL, 0LL);
+  KiDetectHardwareSpecControlFeatures((struct _KPRCB *)a1, 0LL, (__int64)&v6, 0LL, 0LL);
   v4 = (v6 & 0x8000) != 0
-    && (unsigned int)KiIsBranchConfusionMitigationDesired(a1, &v6)
+    && (unsigned int)KiIsBranchConfusionMitigationDesired((struct _KPRCB *)a1, &v6)
     && KiIsBranchConfusionMitigationSupported(v3, &v6);
   v7 = 0LL;
   v6 = 0LL;
-  KiDetectHardwareSpecControlFeatures(a1, 0LL, (__int64)&v6, 0LL, 0LL);
-  if ( (v6 & 0x8000000) == 0 || !(unsigned int)KiIsTsaMitigationDesired() || !KiIsTsaMitigationSupported(a1) )
+  KiDetectHardwareSpecControlFeatures((struct _KPRCB *)a1, 0LL, (__int64)&v6, 0LL, 0LL);
+  if ( (v6 & 0x8000000) == 0
+    || !(unsigned int)KiIsTsaMitigationDesired()
+    || !KiIsTsaMitigationSupported((struct _KPRCB *)a1) )
   {
     v1 = 0;
   }

@@ -90,12 +90,12 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSession(
   struct CAudioSession *v59; // [rsp+70h] [rbp-E8h] BYREF
   BOOL fPending; // [rsp+78h] [rbp-E0h] BYREF
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+80h] [rbp-D8h] BYREF
-  WCHAR *v62; // [rsp+88h] [rbp-D0h] BYREF
+  _RTL_RUN_ONCE *v62; // [rsp+88h] [rbp-D0h] BYREF
   int v63; // [rsp+90h] [rbp-C8h] BYREF
   struct CAudioSession **v64; // [rsp+98h] [rbp-C0h]
   _QWORD v65[4]; // [rsp+A0h] [rbp-B8h] BYREF
   char v66; // [rsp+C0h] [rbp-98h]
-  CAudioSessionManager *v67; // [rsp+C8h] [rbp-90h]
+  _RTL_RUN_ONCE *v67; // [rsp+C8h] [rbp-90h]
   _QWORD *v68; // [rsp+D0h] [rbp-88h]
   char v69; // [rsp+D8h] [rbp-80h]
   _RTL_RUN_ONCE *v70; // [rsp+E0h] [rbp-78h]
@@ -133,7 +133,7 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSession(
       v15 = v58;
       v16 = (WCHAR *)((char *)v58 + 608);
       EnterCriticalSection((LPCRITICAL_SECTION)((char *)v58 + 608));
-      v62 = v16;
+      v62 = (_RTL_RUN_ONCE *)v16;
       if ( (*(unsigned int (__fastcall **)(__int64))(*((_QWORD *)v15 + 1) + 32LL))((__int64)v15 + 8) != 2 )
       {
         v17 = (*(__int64 (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)a2 + 40LL))(a2);
@@ -306,13 +306,13 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSession(
           (__int64)v65,
           a3,
           (__int64 *)&v56);
-        v67 = (CAudioSessionManager *)this;
+        v67 = this;
         v68 = v65;
         v69 = 1;
         v65[2] = this;
         v65[3] = &v56;
         v66 = 1;
-        v62 = (WCHAR *)this;
+        v62 = this;
         fPending = 0;
         if ( !InitOnceBeginInitialize(this + 37, 0, &fPending, 0LL) )
         {
@@ -413,7 +413,7 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSession(
         {
           v63 = (*(__int64 (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)a2 + 40LL))(a2);
           LODWORD(v58) = v57;
-          v62 = (WCHAR *)*((_QWORD *)v12 + 90);
+          v62 = (_RTL_RUN_ONCE *)*((_QWORD *)v12 + 90);
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
             v49,
             byte_1801A4B91,
@@ -472,7 +472,7 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSession(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x17E,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
                            v20);
   }
   return result;

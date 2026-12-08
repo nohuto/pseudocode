@@ -108,7 +108,7 @@ LABEL_63:
   }
   memset(&Event, 0, sizeof(Event));
   KeInitializeEvent(&Event, NotificationEvent, 0);
-  v15 = DpiAcquireCoreSyncAccessSafe(a1, 1);
+  v15 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1);
   if ( (v15 & 0xC0000000) == 0xC0000000 )
   {
     DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
@@ -123,7 +123,7 @@ LABEL_63:
           a2,
           v14,
           &Event);
-  DpiReleaseCoreSyncAccessSafe(a1, 1, v19);
+  DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1, v19);
   if ( (v18 & 0xC0000000) == 0xC0000000 )
   {
     if ( !v14 && (_DWORD)v18 != -1071774920 )
@@ -145,7 +145,7 @@ LABEL_32:
     WdLogSingleEntry3(0LL, 275LL, 21LL, 258LL);
     WdLogGlobalForLineNumber = 121;
   }
-  LODWORD(v18) = DpiAcquireCoreSyncAccessSafe(a1, 1);
+  LODWORD(v18) = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1);
   if ( (v18 & 0xC0000000) == 0xC0000000 )
   {
     goto LABEL_32;
@@ -153,7 +153,7 @@ LABEL_32:
   v32 = 0;
   v33 = -1073741822;
   v22 = (*(int (__fastcall **)(_QWORD, _QWORD, int *, int *))(v11 + 6504))(*(_QWORD *)(v11 + 6464), a2, &v33, &v32);
-  DpiReleaseCoreSyncAccessSafe(a1, 1, v23);
+  DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1, v23);
   if ( (v22 & 0xC0000000) == 0xC0000000 )
   {
     WdLogSingleEntry2(2LL, v22, v14);

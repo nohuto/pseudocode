@@ -64,7 +64,7 @@ LABEL_11:
     }
     RtlInitUnicodeString(&DestinationString, SourceString);
     KsepCacheLock((struct _KTHREAD *)qword_140E67038);
-    v13 = (void **)KsepCacheLookup(qword_140E67038, (__int64)v18);
+    v13 = (void **)KsepCacheLookup((struct _KTHREAD *)qword_140E67038, (__int64)v18);
     v17 = v13;
     v14 = v13;
     if ( v13 )

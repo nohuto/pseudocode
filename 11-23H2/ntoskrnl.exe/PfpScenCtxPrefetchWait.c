@@ -72,7 +72,7 @@ LABEL_18:
     *(_DWORD *)(BugCheckParameter2 + 8) = *(_DWORD *)(BugCheckParameter2 + 8) & 0xFFFFFFF3 | 4;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
     }
     KeAbPostRelease(BugCheckParameter2);
     KeLeaveCriticalRegion();
@@ -91,7 +91,7 @@ LABEL_18:
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
   }
   KeAbPostRelease(BugCheckParameter2);
   KeLeaveCriticalRegion();

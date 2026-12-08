@@ -44,7 +44,7 @@ __int64 __fastcall IopLiveDumpMarkRequiredDumpData(__int64 a1, __int64 a2)
   LODWORD(v16) = v16 | 1;
   v15[2] = a1 + 544;
   v15[4] = a2;
-  v15[0] = &IoSetDumpRange;
+  v15[0] = IoSetDumpRange;
   v15[1] = 0LL;
   result = MmAddRangeToCrashDump((__int64)v15, (unsigned __int64)&KdDebuggerDataBlock, 928LL);
   if ( (int)result >= 0 )

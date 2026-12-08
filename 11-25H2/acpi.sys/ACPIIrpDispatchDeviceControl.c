@@ -43,7 +43,7 @@ NTSTATUS __fastcall ACPIIrpDispatchDeviceControl(__int64 BugCheckParameter3, PIR
   int v12; // eax
   int v13; // r14d
   void *v14; // r8
-  int v15; // esi
+  NTSTATUS v15; // esi
   NTSTATUS result; // eax
   char v17; // r8
   int v18; // eax
@@ -52,7 +52,7 @@ NTSTATUS __fastcall ACPIIrpDispatchDeviceControl(__int64 BugCheckParameter3, PIR
   unsigned int v21; // edi
   unsigned int v22; // edi
   unsigned int LowPart; // edi
-  int Status; // esi
+  NTSTATUS Status; // esi
   unsigned __int64 v25; // rdi
   __int64 DeviceExtension; // rax
   unsigned __int64 v27; // rdi
@@ -108,7 +108,7 @@ NTSTATUS __fastcall ACPIIrpDispatchDeviceControl(__int64 BugCheckParameter3, PIR
       || LowPart == 3325952
       || (v27 = LowPart - 3325968, (unsigned int)v27 <= 0x38) && (v28 = 0x111110001111111LL, _bittest64(&v28, v27)) )
     {
-      Status = -1073741637;
+      Status = STATUS_NOT_SUPPORTED;
       Irp->IoStatus.Status = -1073741637;
 LABEL_40:
       IofCompleteRequest(Irp, 0);
@@ -149,13 +149,13 @@ LABEL_3:
       case 0x32C01Cu:
         v12 = ACPIIoctlEvalPreProcessingV1Ex(
                 (ULONG_PTR)v7,
-                (__int64)Irp,
-                (__int64)CurrentStackLocation,
+                Irp,
+                CurrentStackLocation,
                 a4,
                 (volatile signed __int32 **)hHeap,
                 &P,
                 &v32,
-                (unsigned int *)&PrivilegeValue);
+                &PrivilegeValue);
         break;
       case 0x32C000u:
         v12 = ACPIIoctlEvalPreProcessingV1(
@@ -182,13 +182,13 @@ LABEL_3:
       case 0x32C048u:
         v12 = ACPIIoctlEvalPreProcessingV2Ex(
                 (ULONG_PTR)v7,
-                (__int64)Irp,
-                (__int64)CurrentStackLocation,
+                Irp,
+                CurrentStackLocation,
                 a4,
                 (volatile signed __int32 **)hHeap,
                 &P,
                 &v32,
-                (unsigned int *)&PrivilegeValue);
+                &PrivilegeValue);
         break;
       default:
         goto LABEL_11;
@@ -207,7 +207,7 @@ LABEL_11:
             (__int64)v11,
             v10,
             (__int64)v9,
-            &ACPIIoctlAsyncEvalControlMethodCompletion,
+            ACPIIoctlAsyncEvalControlMethodCompletion,
             (__int64)Irp);
     AMLIDereferenceHandleEx((volatile signed __int32 *)hHeap[0]);
     if ( v9 )
@@ -215,7 +215,7 @@ LABEL_11:
       AcpiIoctlCleanupArgumentObjects((__int64)v9, v10);
       ExFreePoolWithTag(v9, 'ApcA');
     }
-    v15 = 259;
+    v15 = STATUS_PENDING;
     if ( v13 == 259 )
     {
       return v15;
@@ -248,7 +248,7 @@ LABEL_19:
           v13 = v18;
 LABEL_20:
           dword_140089668 = 0;
-          pszDest = 0;
+          pszDest[0] = 0;
           FreeDataBuffs((__int64)v11, 1LL, v14);
           goto LABEL_21;
         }
@@ -276,37 +276,37 @@ LABEL_21:
     case 0x32C018u:
     case 0x32C03Cu:
     case 0x32C044u:
-      result = ACPIIoctlEvalControlMethod((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);
+      result = ACPIIoctlEvalControlMethod((ULONG_PTR)v7, Irp, CurrentStackLocation);
       break;
     case 0x32C008u:
-      result = ACPIIoctlRegisterOpRegionHandler((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);
+      result = ACPIIoctlRegisterOpRegionHandler((ULONG_PTR)v7, Irp, CurrentStackLocation);
       break;
     case 0x32C00Cu:
-      return ACPIIoctlUnRegisterOpRegionHandler((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);
+      return ACPIIoctlUnRegisterOpRegionHandler((ULONG_PTR)v7, Irp, CurrentStackLocation);
     case 0x32C010u:
-      result = ACPIIoctlAcquireGlobalLock(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+      result = ACPIIoctlAcquireGlobalLock(BugCheckParameter3, Irp, CurrentStackLocation);
       break;
     case 0x32C014u:
-      result = ACPIIoctlReleaseGlobalLock(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+      result = ACPIIoctlReleaseGlobalLock(BugCheckParameter3, Irp, CurrentStackLocation);
       break;
     case 0x32C020u:
-      return ACPIIoctlEnumChildren((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);
+      return ACPIIoctlEnumChildren((ULONG_PTR)v7, Irp, CurrentStackLocation);
     case 0x32C024u:
-      return ACPIIoctlQueryDeviceBiosName((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);
+      return ACPIIoctlQueryDeviceBiosName((ULONG_PTR)v7, Irp, CurrentStackLocation);
     case 0x32C028u:
-      return ACPIIoctlGetDeviceInformation((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);
+      return ACPIIoctlGetDeviceInformation((ULONG_PTR)v7, Irp, CurrentStackLocation);
     case 0x32C02Cu:
-      return ACPIIoctlTranslateBiosResources((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);
+      return ACPIIoctlTranslateBiosResources((ULONG_PTR)v7, Irp, CurrentStackLocation);
     case 0x32C030u:
-      return ACPIIoctlRegisterDeviceFirmwareLock(v7, Irp, (__int64)CurrentStackLocation);
+      return ACPIIoctlRegisterDeviceFirmwareLock(v7, Irp, CurrentStackLocation);
     case 0x32C034u:
-      return ACPIIoctlUnregisterDeviceFirmwareLockHandler(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+      return ACPIIoctlUnregisterDeviceFirmwareLockHandler(BugCheckParameter3, Irp, CurrentStackLocation);
     case 0x32C038u:
-      return ACPIIoctlGetDeviceSpecificData((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);
+      return ACPIIoctlGetDeviceSpecificData((ULONG_PTR)v7, Irp, CurrentStackLocation);
     case 0x32C04Cu:
       return ACPIIoctlEvaluateUsb4Osc((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);
     case 0x32C050u:
-      return ACPIIoctlQueryDeviceBiosNameEx((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);
+      return ACPIIoctlQueryDeviceBiosNameEx((ULONG_PTR)v7, Irp, CurrentStackLocation);
     default:
       v19 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
       v20 = v7[8];

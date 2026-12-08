@@ -70,7 +70,7 @@ NTSTATUS NtTerminateProcess(HANDLE ProcessHandle, NTSTATUS ExitStatus)
       if ( PreviousMode == 1 || (*(_BYTE *)(Process + 992) & 1) != 0 )
       {
         _InterlockedOr((volatile signed __int32 *)&CurrentThread[1].SwapListEntry + 2, 1u);
-        KeForceResumeThread((__int64)CurrentThread);
+        KeForceResumeThread(CurrentThread);
         KeLeaveCriticalRegionThread((__int64)CurrentThread);
         PspExitThread(ExitStatus);
         __debugbreak();
@@ -106,17 +106,17 @@ NTSTATUS NtTerminateProcess(HANDLE ProcessHandle, NTSTATUS ExitStatus)
     }
     if ( (_InterlockedExchangeAdd64(v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(Process + 1080));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(Process + 1080));
     }
     KeAbPostRelease(Process + 1080);
-    v11 = PspTerminateAllThreads(Process, (ULONG_PTR)CurrentThread, ExitStatus, 0);
+    v11 = PspTerminateAllThreads(Process, CurrentThread, ExitStatus, 0);
 LABEL_18:
     KeLeaveCriticalRegionThread((__int64)CurrentThread);
     return v11;
   }
   if ( (_InterlockedExchangeAdd64(v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(Process + 1080));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(Process + 1080));
   }
   KeAbPostRelease(Process + 1080);
   KeLeaveCriticalRegionThread((__int64)CurrentThread);

@@ -11,10 +11,10 @@
 
 void __fastcall DXGGLOBAL::EffectivePowerModeChangeCallback(PO_EFFECTIVE_POWER_MODE Mode, void *Context)
 {
-  int v3; // ebx
-  int v4; // ebx
-  int v5; // ebx
-  int v6; // ebx
+  __int32 v3; // ebx
+  __int32 v4; // ebx
+  __int32 v5; // ebx
+  __int32 v6; // ebx
   int v7; // ebx
   struct DXGGLOBAL *Global; // rax
   int v9; // eax

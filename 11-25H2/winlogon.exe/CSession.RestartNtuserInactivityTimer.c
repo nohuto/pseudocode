@@ -28,20 +28,20 @@ void __fastcall CSession::RestartNtuserInactivityTimer(CSession *this, void *a2)
       if ( v2 < pvParam )
       {
         pvParam = v2;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Eu, (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids);
+          WPP_SF_(WPP_GLOBAL_Control->Logger, 0x3Eu, (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids);
         }
       }
     }
     if ( SystemParametersInfoW(0xFu, pvParam, 0LL, 0)
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Fu, (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x3Fu, (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids);
     }
   }
 }

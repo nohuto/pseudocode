@@ -44,7 +44,7 @@ char __fastcall CcIsThereDirtyDataHelper(__int64 a1, __int64 a2, __int64 a3)
   if ( *v4 == v4 )
   {
 LABEL_6:
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -84,7 +84,7 @@ LABEL_6:
       {
         *(_DWORD *)(v8 + 152) |= 0x20u;
         ++*(_DWORD *)(v8 + 112);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v13 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -115,7 +115,7 @@ LABEL_6:
         goto LABEL_6;
       }
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v12 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

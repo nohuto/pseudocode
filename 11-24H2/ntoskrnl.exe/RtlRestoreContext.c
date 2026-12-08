@@ -22,7 +22,7 @@ void RtlRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD *Excepti
   unsigned __int64 Rsp; // [rsp+508h] [rbp+18h]
   unsigned __int16 SegSs; // [rsp+510h] [rbp+20h]
   int v15; // [rsp+560h] [rbp+70h]
-  int v16; // [rsp+568h] [rbp+78h]
+  __int64 v16; // [rsp+568h] [rbp+78h]
   int v17; // [rsp+570h] [rbp+80h]
   int v18; // [rsp+578h] [rbp+88h]
   int v19; // [rsp+580h] [rbp+90h]
@@ -35,21 +35,9 @@ void RtlRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD *Excepti
   int v26; // [rsp+5B8h] [rbp+C8h]
   int v27; // [rsp+5C0h] [rbp+D0h]
   int v28; // [rsp+5C8h] [rbp+D8h]
-  int v29; // [rsp+5D0h] [rbp+E0h]
-  int v30; // [rsp+5D8h] [rbp+E8h]
-  int v31; // [rsp+5E0h] [rbp+F0h]
-  int v32; // [rsp+5E8h] [rbp+F8h]
-  int v33; // [rsp+5F0h] [rbp+100h]
-  int v34; // [rsp+5F8h] [rbp+108h]
-  int v35; // [rsp+600h] [rbp+110h]
-  int v36; // [rsp+608h] [rbp+118h]
-  int v37; // [rsp+610h] [rbp+120h]
-  int v38; // [rsp+618h] [rbp+128h]
-  int v39; // [rsp+620h] [rbp+130h]
-  int v40; // [rsp+628h] [rbp+138h]
-  __int64 v41; // [rsp+630h] [rbp+140h]
+  unsigned __int64 v29; // [rsp+5D0h] [rbp+E0h]
 
-  KasanWrapperRtlRestoreContext((__int64)ContextRecord);
+  KasanWrapperRtlRestoreContext(ContextRecord);
   if ( !ExceptionRecord )
   {
 LABEL_6:
@@ -118,10 +106,10 @@ LABEL_6:
   _4C0[3] = v8[19];
   _4C0[0] = v8[31];
   RcFrameConsolidation(
-    (_DWORD)ExceptionRecord,
-    (unsigned int)RcFrameConsolidation,
-    (unsigned int)_4C0,
-    (_DWORD)ExceptionRecord,
+    ExceptionRecord,
+    (__int64)RcFrameConsolidation,
+    (__int64)_4C0,
+    ExceptionRecord,
     v15,
     v16,
     v17,
@@ -136,17 +124,5 @@ LABEL_6:
     v26,
     v27,
     v28,
-    v29,
-    v30,
-    v31,
-    v32,
-    v33,
-    v34,
-    v35,
-    v36,
-    v37,
-    v38,
-    v39,
-    v40,
-    v41);
+    v29);
 }

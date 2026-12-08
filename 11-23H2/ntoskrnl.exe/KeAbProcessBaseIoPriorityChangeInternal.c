@@ -53,7 +53,7 @@ __int64 __fastcall KeAbProcessBaseIoPriorityChangeInternal(__int64 a1, int a2)
   }
   if ( (unsigned int)KiAbThreadInsertList(a1, p_AbPropagateBoostsList, v7) )
   {
-    KiAbQueueAutoBoostDpc((__int64)CurrentPrcb);
+    KiAbQueueAutoBoostDpc(CurrentPrcb);
   }
 LABEL_4:
   if ( (_DWORD)KiIrqlFlags )
@@ -68,7 +68,7 @@ LABEL_4:
       v11[5] &= v12;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(v10);
+        KiRemoveSystemWorkPriorityKick((__int64)v10);
       }
     }
   }

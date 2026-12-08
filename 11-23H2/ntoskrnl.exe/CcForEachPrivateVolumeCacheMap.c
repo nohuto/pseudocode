@@ -58,7 +58,7 @@ char __fastcall CcForEachPrivateVolumeCacheMap(
     v6 = (__int64)(v5 - 72);
     v7 = v5;
     ++*((_DWORD *)v5 - 143);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -75,7 +75,7 @@ char __fastcall CcForEachPrivateVolumeCacheMap(
         SchedulerAssist[5] &= v15;
         if ( v16 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -105,7 +105,7 @@ char __fastcall CcForEachPrivateVolumeCacheMap(
     }
   }
   while ( v4 );
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v10 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -119,7 +119,7 @@ char __fastcall CcForEachPrivateVolumeCacheMap(
       v23[5] &= v24;
       if ( v16 )
       {
-        KiRemoveSystemWorkPriorityKick(v22);
+        KiRemoveSystemWorkPriorityKick((__int64)v22);
       }
     }
   }

@@ -23,7 +23,7 @@ __int64 __fastcall CReadingPaneHostUpdateWorkItem::_Initialize(
   v6 = 1;
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 8);
   return Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-           (__int64 *)this + 8,
+           (struct IUnknown *)this + 8,
            &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
            &v5,
            &v6);

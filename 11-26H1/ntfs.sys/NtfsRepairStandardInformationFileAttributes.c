@@ -21,7 +21,7 @@ char __fastcall NtfsRepairStandardInformationFileAttributes(
   unsigned int v10; // ebx
   unsigned int v11; // edi
   char result; // al
-  __int64 v13; // rcx
+  _DWORD *v13; // rcx
 
   if ( *(_QWORD *)(a5 + 48) )
   {
@@ -48,15 +48,15 @@ char __fastcall NtfsRepairStandardInformationFileAttributes(
             *(_WORD *)(a4 + 20) + 32,
             *(_DWORD *)(*(_QWORD *)(a1 + 104) + 360LL));
   result = NtfsRestartChangeValue((__int64)a3, v11, v10, &a6, 4u, 0);
-  v13 = (__int64)a7;
+  v13 = a7;
   if ( a7 )
   {
     *a7 |= 4u;
-    *(_DWORD *)(v13 + 4) |= 3u;
-    *(_DWORD *)(v13 + 8) |= 0x8000u;
-    *(_DWORD *)(v13 + 12) |= 1u;
-    *(_QWORD *)(v13 + 96) |= 0x10uLL;
-    return NtfsRepairLogAddMsg(v13, 0x61ACu, L"%I64x", *(_QWORD *)(a2 + 8));
+    v13[1] |= 3u;
+    v13[2] |= 0x8000u;
+    v13[3] |= 1u;
+    *((_QWORD *)v13 + 12) |= 0x10uLL;
+    return NtfsRepairLogAddMsg((__int64)v13, 0x61ACu, L"%I64x", *(_QWORD *)(a2 + 8));
   }
   return result;
 }

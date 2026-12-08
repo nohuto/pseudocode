@@ -8,15 +8,15 @@
  */
 
 void __fastcall tip2::tip_test<tip2::details::merged_data<tip2::_tip_tip_test_dynamic_attributes,tip2::test_data_dynamic>>::complete_and_fail(
-        __int64 *a1,
+        HSTRING_HEADER *a1,
         __int16 a2,
         __int64 a3)
 {
-  __int64 v3; // rcx
+  PVOID Reserved1; // rcx
 
-  v3 = *a1;
-  if ( v3 )
+  Reserved1 = a1->Reserved.Reserved1;
+  if ( Reserved1 )
   {
-    tip2::details::shared_data<1,1,1>::complete_without_lock(v3 + 8, 3, a2, a3);
+    tip2::details::shared_data<1,1,1>::complete_without_lock((__int64)Reserved1 + 8, 3, a2, a3);
   }
 }

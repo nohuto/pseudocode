@@ -13,7 +13,7 @@ void __fastcall CLockScreenApplicationFlyout::OnListenedEvent(
         struct DirectUI::Element *a2,
         const WCHAR **a3)
 {
-  _QWORD *v5; // rbp
+  const WCHAR **v5; // rbp
   __int16 ID; // bx
   const WCHAR *v7; // rcx
   const WCHAR *AccName; // rax
@@ -31,7 +31,11 @@ void __fastcall CLockScreenApplicationFlyout::OnListenedEvent(
     if ( a3[1] == (const WCHAR *)TileActivatedEvent::TileActivated )
     {
       *((_DWORD *)this + 18) = 3;
-      *((_DWORD *)this + 162) = _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, a3[4], (_QWORD *)this + 8);
+      *((_DWORD *)this + 162) = _AllocString<CTCoAllocPolicy>(
+                                  (__int64)this,
+                                  (__int64)a2,
+                                  a3[4],
+                                  (HSTRING_HEADER *)((char *)this + 64));
 LABEL_12:
       v14 = (void *)*((_QWORD *)this + 82);
       *((_BYTE *)this + 664) = 1;
@@ -49,7 +53,7 @@ LABEL_12:
         v7 = *a3;
         v15 = 0LL;
         AccName = (const WCHAR *)DirectUI::Element::GetAccName((__int64)v7, (__int64)&v15);
-        v11 = _AllocString<CTCoAllocPolicy>(v10, v9, AccName, (_QWORD *)this + 8);
+        v11 = _AllocString<CTCoAllocPolicy>(v10, v9, AccName, (HSTRING_HEADER *)((char *)this + 64));
         v12 = (void *)*((_QWORD *)this + 82);
         *((_DWORD *)this + 162) = v11;
         *((_BYTE *)this + 664) = 1;

@@ -18,9 +18,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<AppViewIconFactory
 {
   void *v6; // rax
   AppViewIconFactory *v8; // rax
-  __int64 v9; // rdx
-  AppViewIconFactory *v10; // rdi
-  __int64 v11; // rbx
+  IUnknown *v9; // rdx
+  signed __int64 *v10; // rdi
+  IUnknown *v11; // rbx
   volatile int *v12; // rdx
   signed __int64 v13; // rax
   signed __int64 v14; // rtt
@@ -35,26 +35,24 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<AppViewIconFactory
     return 2147942414LL;
   }
   v8 = AppViewIconFactory::AppViewIconFactory((AppViewIconFactory *)v6);
-  v9 = *a2;
-  v10 = v8;
+  v9 = (IUnknown *)*a2;
+  v10 = (signed __int64 *)v8;
   v15 = 0LL;
-  v11 = *a3;
+  v11 = (IUnknown *)*a3;
   v16 = v8;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)v8 + 4,
     v9);
-  wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
-    (__int64 *)v10 + 5,
-    v11);
+  wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(v10 + 5, v11);
   if ( v10 )
   {
-    v13 = *((_QWORD *)v10 + 3);
+    v13 = v10[3];
     while ( v13 >= 0 )
     {
       if ( (_DWORD)v13 != 0x7FFFFFFF )
       {
         v14 = v13;
-        v13 = _InterlockedCompareExchange64((volatile signed __int64 *)v10 + 3, v13 + 1, v13);
+        v13 = _InterlockedCompareExchange64(v10 + 3, v13 + 1, v13);
         if ( v14 != v13 )
         {
           continue;
@@ -65,7 +63,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<AppViewIconFactory
     Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(2 * v13 + 16), v12);
   }
 LABEL_10:
-  *a1 = v10;
+  *a1 = (AppViewIconFactory *)v10;
   Microsoft::WRL::ComPtr<AppViewIconFactory>::InternalRelease((__int64 *)&v16);
   Microsoft::WRL::Details::MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>::~MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>(&v15);
   return 0LL;

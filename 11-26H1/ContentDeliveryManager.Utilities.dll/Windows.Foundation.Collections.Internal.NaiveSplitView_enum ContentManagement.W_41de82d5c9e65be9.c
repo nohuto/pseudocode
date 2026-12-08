@@ -17,11 +17,11 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
   _DWORD *v4; // rax
   int v5; // ebx
   unsigned int v6; // r15d
-  __int64 (__fastcall *v7)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v7)(__int64, _QWORD *); // rbx
   __int64 v8; // r14
   __int64 v9; // r12
   __int64 v10; // rax
-  __int64 v12[2]; // [rsp+20h] [rbp-10h] BYREF
+  _QWORD v12[2]; // [rsp+20h] [rbp-10h] BYREF
   __int64 v13; // [rsp+70h] [rbp+40h] BYREF
   void *v14; // [rsp+78h] [rbp+48h] BYREF
 
@@ -44,8 +44,8 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
         if ( v6 < 0x10 )
         {
           v12[0] = 0LL;
-          v7 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a2 + 48LL);
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v12);
+          v7 = *(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)a2 + 48LL);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)v12);
           v5 = v7(a2, v12);
           if ( v5 >= 0 )
           {
@@ -58,7 +58,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
             }
             else
             {
-              (*(void (__fastcall **)(__int64))(*(_QWORD *)v12[0] + 8LL))(v12[0]);
+              (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v12[0] + 8LL))(v12[0]);
               *(_QWORD *)(v8 + 8LL * (unsigned int)(*(_DWORD *)(v8 + 12))++ + 16) = v9;
             }
             if ( v5 >= 0 )
@@ -66,7 +66,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
               v5 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a2 + 64LL))(a2, &v13);
             }
           }
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v12);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)v12);
           ++v6;
           if ( v5 >= 0 )
           {

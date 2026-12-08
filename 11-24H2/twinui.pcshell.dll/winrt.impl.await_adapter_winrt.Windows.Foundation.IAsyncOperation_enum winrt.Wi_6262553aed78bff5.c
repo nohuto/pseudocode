@@ -16,7 +16,7 @@ char __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOpe
         char *a2)
 {
   char *v4; // rax
-  __int64 v5; // rdx
+  char *v5; // rdx
   __int64 v6; // rax
   __int64 v7; // r8
   __int64 *v8; // rdi
@@ -30,13 +30,13 @@ char __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOpe
   __int64 v17; // [rsp+98h] [rbp+38h] BYREF
 
   v4 = a2 - 112;
-  v5 = (__int64)(a2 - 80);
+  v5 = a2 - 80;
   v6 = -(__int64)v4;
-  v7 = v5 & -(__int64)(v6 != 0);
+  v7 = (unsigned __int64)v5 & -(__int64)(v6 != 0);
   if ( *(_BYTE *)(v7 + 0x10) )
   {
     *(_QWORD *)a1 = v7;
-    *(_QWORD *)((v5 & -(__int64)(v6 != 0)) + 8) = a1;
+    *(_QWORD *)(((unsigned __int64)v5 & -(__int64)(v6 != 0)) + 8) = a1;
     *(_QWORD *)v7 = _lambda_6df262792ed19d9f37b8132f1161a915_::_lambda_invoker_cdecl_;
   }
   v8 = (__int64 *)*((_QWORD *)a1 + 1);

@@ -17,9 +17,9 @@ _WDF_IFR_HEADER *__fastcall FxIFRCreateSnapshot(const char *DriverName, _FX_DRIV
   int v4; // ebx
   KIRQL v6; // al
   unsigned int v7; // r8d
-  _FX_DRIVER_GLOBALS *Flink; // rdi
+  _LIST_ENTRY *Flink; // rdi
   KIRQL v9; // r15
-  signed __int32 WdfLogHeaderRefCount; // eax
+  signed __int32 Blink; // eax
   signed __int32 v11; // ecx
   signed __int32 v12; // edx
   unsigned int v13; // ecx
@@ -35,47 +35,44 @@ _WDF_IFR_HEADER *__fastcall FxIFRCreateSnapshot(const char *DriverName, _FX_DRIV
 
   v3 = 0LL;
   v4 = 0;
-  v6 = KeAcquireSpinLockRaiseToDpc(&qword_1400C7FD0);
-  Flink = (_FX_DRIVER_GLOBALS *)qword_1400C7FD8;
+  v6 = KeAcquireSpinLockRaiseToDpc(&FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock);
+  Flink = FxLibraryGlobals.FxDriverGlobalsList.Flink;
   v9 = v6;
   while ( 1 )
   {
-    if ( Flink == (_FX_DRIVER_GLOBALS *)&qword_1400C7FD8 )
+    if ( Flink == &FxLibraryGlobals.FxDriverGlobalsList )
     {
       WPP_IFR_SF_s(FxGlobalsForTracing, 3u, v7, 0xAu, traceGuid, DriverName);
       WPP_IFR_SF_(FxGlobalsForTracing, 3u, 0x16u, 0xBu, WPP_TracingIfrReplay_cpp_Traceguids);
       goto LABEL_31;
     }
-    if ( !_stricmp(Flink->Public.DriverName, DriverName) )
+    if ( !_stricmp((const char *)&Flink[29], DriverName) )
     {
       break;
     }
-    Flink = (_FX_DRIVER_GLOBALS *)Flink->Linkage.Flink;
+    Flink = Flink->Flink;
   }
-  if ( !Flink->WdfLogHeader )
+  if ( !Flink[6].Blink )
   {
     WPP_IFR_SF_s(FxGlobalsForTracing, 3u, v7, 0xCu, traceGuid, DriverName);
     goto LABEL_31;
   }
-  WdfLogHeaderRefCount = Flink->WdfLogHeaderRefCount;
-  while ( WdfLogHeaderRefCount > 0 )
+  Blink = (signed __int32)Flink[25].Blink;
+  while ( Blink > 0 )
   {
-    v11 = WdfLogHeaderRefCount;
-    v12 = WdfLogHeaderRefCount + 1;
-    WdfLogHeaderRefCount = _InterlockedCompareExchange(
-                             &Flink->WdfLogHeaderRefCount,
-                             WdfLogHeaderRefCount + 1,
-                             WdfLogHeaderRefCount);
-    if ( v11 == WdfLogHeaderRefCount )
+    v11 = Blink;
+    v12 = Blink + 1;
+    Blink = _InterlockedCompareExchange((volatile signed __int32 *)&Flink[25].Blink, Blink + 1, Blink);
+    if ( v11 == Blink )
     {
       goto LABEL_12;
     }
   }
-  v12 = WdfLogHeaderRefCount;
+  v12 = Blink;
 LABEL_12:
   if ( v12 )
   {
-    v13 = *((_DWORD *)Flink->WdfLogHeader + 6);
+    v13 = (unsigned int)Flink[6].Blink[1].Blink;
     v14 = v13 + 72;
     if ( (unsigned int)v14 < v13 )
     {
@@ -94,10 +91,10 @@ LABEL_12:
     {
       v4 = -1073741670;
 $DoneReleaseLock:
-      FxIFRStop(Flink);
+      FxIFRStop((_FX_DRIVER_GLOBALS *)Flink);
       goto LABEL_31;
     }
-    memmove(Pool2, Flink->WdfLogHeader, v15);
+    memmove(Pool2, Flink[6].Blink, v15);
     *((_QWORD *)v3 + 2) = v3 + 72;
     v17 = *((_DWORD *)v3 + 6);
     if ( v17 + 72 < v17 )
@@ -126,7 +123,7 @@ $DoneReleaseLock:
     goto $DoneReleaseLock;
   }
 LABEL_31:
-  KeReleaseSpinLock(&qword_1400C7FD0, v9);
+  KeReleaseSpinLock(&FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock, v9);
   if ( v4 < 0 )
   {
     WPP_IFR_SF_ds(FxGlobalsForTracing, v19, v20, v21, traceGuid, v4, DriverName);

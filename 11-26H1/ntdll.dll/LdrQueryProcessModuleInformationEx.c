@@ -21,7 +21,7 @@
 __int64 __fastcall LdrQueryProcessModuleInformationEx(
         void *a1,
         __int64 a2,
-        _DWORD *a3,
+        PRTL_PROCESS_MODULES a3,
         unsigned int a4,
         unsigned int *a5)
 {
@@ -34,16 +34,16 @@ __int64 __fastcall LdrQueryProcessModuleInformationEx(
   int v11; // eax
   __int64 v12; // rdx
   unsigned int v13; // eax
-  _DWORD *v14; // rdx
+  RTL_PROCESS_MODULE_INFORMATION *v14; // rdx
   __int64 v15; // rcx
-  _DWORD *v17; // [rsp+38h] [rbp-80h]
+  RTL_PROCESS_MODULE_INFORMATION *Modules; // [rsp+38h] [rbp-80h]
   __int64 v18; // [rsp+40h] [rbp-78h] BYREF
   int v19; // [rsp+48h] [rbp-70h]
   __int64 v20; // [rsp+50h] [rbp-68h] BYREF
   _QWORD v21[2]; // [rsp+58h] [rbp-60h] BYREF
   int v22; // [rsp+68h] [rbp-50h]
   __int64 v23; // [rsp+70h] [rbp-48h]
-  _DWORD *v24; // [rsp+78h] [rbp-40h]
+  RTL_PROCESS_MODULE_INFORMATION *v24; // [rsp+78h] [rbp-40h]
   void *v25; // [rsp+C0h] [rbp+8h]
 
   v25 = a1;
@@ -52,14 +52,14 @@ __int64 __fastcall LdrQueryProcessModuleInformationEx(
   v21[0] = 0LL;
   if ( a4 >= 8 )
   {
-    *a3 = 0;
-    v17 = a3 + 2;
+    a3->NumberOfModules = 0;
+    Modules = a3->Modules;
     v6 = 0;
   }
   else
   {
     v6 = -1073741820;
-    v17 = 0LL;
+    Modules = 0LL;
   }
   if ( !a1 || (a2 & 2) != 0 )
   {
@@ -128,23 +128,23 @@ LABEL_25:
           }
           else
           {
-            v11 = (*(&funcs_18008CC85 + 5 * i))((int)v25, (int)v17, v18, v21[0], a2);
+            v11 = (*(&funcs_18008CC85 + 5 * i))((int)v25, (int)Modules, v18, v21[0], a2);
             if ( v11 < 0 )
             {
               goto LABEL_25;
             }
-            v14 = v17;
-            v10 = *((_QWORD *)v17 + 2) != 0LL;
+            v14 = Modules;
+            v10 = Modules->ImageBase != 0LL;
             v19 = v10;
-            v15 = 74LL * v10;
-            v17 = (_DWORD *)((char *)v17 + v15 * 4);
+            v15 = v10;
+            Modules = (RTL_PROCESS_MODULE_INFORMATION *)((char *)Modules + v15 * 296);
             v24 = &v14[v15];
             v12 = v18;
             v13 = a4;
           }
           if ( a3 && v13 >= 0x130 )
           {
-            *a3 += v10;
+            a3->NumberOfModules += v10;
           }
           v11 = ((__int64 (__fastcall *)(void *, __int64, __int64 *))*(&funcs_18008CBED + 5 * i))(v25, v12, &v18);
           if ( v11 < 0 )

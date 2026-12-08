@@ -110,7 +110,7 @@ LABEL_11:
     (int *)&v18,
     &v15,
     &v14,
-    (int *)&SystemTimeAsFileTime,
+    &SystemTimeAsFileTime,
     v13,
     &v12,
     &v11);

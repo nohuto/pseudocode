@@ -14,13 +14,13 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CWindowNode::GetEffectiveBounds(__int64 a1, __int64 a2, int *a3, char *a4)
+__int64 __fastcall CWindowNode::GetEffectiveBounds(__int64 a1, __int64 a2, struct D2D_RECT_F *a3, char *a4)
 {
   __m128 v4; // xmm2
   unsigned __int32 v8; // esi
   char v9; // dl
   __int64 v10; // rax
-  __int64 (__fastcall *v11)(__int64, __int64, __int64); // rax
+  __int64 (__fastcall *v11)(__int64, struct D2D_RECT_F *, __int64); // rax
   __m128i v12; // xmm3
   __m128i v13; // xmm6
   __m128i v14; // xmm7
@@ -35,12 +35,12 @@ __int64 __fastcall CWindowNode::GetEffectiveBounds(__int64 a1, __int64 a2, int *
   __m128 v23; // xmm2
   __m128 v24; // xmm2
   int v25; // ecx
-  int v26; // r9d
-  int v27; // r8d
-  int v28; // edx
-  int v29; // eax
+  FLOAT left; // r9d
+  FLOAT top; // r8d
+  FLOAT right; // edx
+  FLOAT bottom; // eax
   __int64 v30; // rax
-  bool (__fastcall *v31)(CRoundedRectangleShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v31)(CRoundedRectangleShape *, unsigned int *); // rax
   __int64 v32; // rax
   signed __int32 v33; // eax
   __m128 v35; // rt1
@@ -48,16 +48,16 @@ __int64 __fastcall CWindowNode::GetEffectiveBounds(__int64 a1, __int64 a2, int *
   __int128 v37; // [rsp+40h] [rbp-61h] BYREF
   struct tagRECT v38; // [rsp+50h] [rbp-51h] BYREF
 
-  *(_QWORD *)a3 = 0LL;
-  a3[2] = *(_DWORD *)(a1 + 728);
+  *(_QWORD *)&a3->left = 0LL;
+  a3->right = *(FLOAT *)(a1 + 728);
   v8 = 0;
   v9 = 1;
-  a3[3] = HIDWORD(*(_QWORD *)(a1 + 728));
+  LODWORD(a3->bottom) = HIDWORD(*(_QWORD *)(a1 + 728));
   if ( a2 )
   {
     v10 = *(_QWORD *)a2;
     v37 = 0LL;
-    v11 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(v10 + 48);
+    v11 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(v10 + 48);
     if ( v11 == CRegionShape::GetTightBounds )
     {
       v38 = 0LL;
@@ -76,7 +76,7 @@ __int64 __fastcall CWindowNode::GetEffectiveBounds(__int64 a1, __int64 a2, int *
     }
     else
     {
-      v33 = v11(a2, (__int64)&v37, 0LL);
+      v33 = v11(a2, (struct D2D_RECT_F *)&v37, 0LL);
       v8 = v33;
       if ( v33 < 0 )
       {
@@ -155,38 +155,38 @@ LABEL_5:
     {
       v25 = CFloatFPU::CeilingSat(*(float *)v15.m128i_i32);
     }
-    v26 = *a3;
-    if ( v16 > *a3 )
+    left = a3->left;
+    if ( v16 > SLODWORD(a3->left) )
     {
-      *a3 = v16;
-      v26 = v16;
+      LODWORD(a3->left) = v16;
+      left = *(float *)&v16;
     }
-    v27 = a3[1];
-    if ( v19 > v27 )
+    top = a3->top;
+    if ( v19 > SLODWORD(top) )
     {
-      a3[1] = v19;
-      v27 = v19;
+      LODWORD(a3->top) = v19;
+      top = *(float *)&v19;
     }
-    v28 = a3[2];
-    if ( v22 < v28 )
+    right = a3->right;
+    if ( v22 < SLODWORD(right) )
     {
-      a3[2] = v22;
-      v28 = v22;
+      LODWORD(a3->right) = v22;
+      right = *(float *)&v22;
     }
-    v29 = a3[3];
-    if ( v25 < v29 )
+    bottom = a3->bottom;
+    if ( v25 < SLODWORD(bottom) )
     {
-      a3[3] = v25;
-      v29 = v25;
+      LODWORD(a3->bottom) = v25;
+      bottom = *(float *)&v25;
     }
-    if ( v28 <= v26 || v29 <= v27 )
+    if ( SLODWORD(right) <= SLODWORD(left) || SLODWORD(bottom) <= SLODWORD(top) )
     {
-      *((_QWORD *)a3 + 1) = 0LL;
-      *(_QWORD *)a3 = 0LL;
+      *(_QWORD *)&a3->right = 0LL;
+      *(_QWORD *)&a3->left = 0LL;
     }
     v30 = *(_QWORD *)a2;
     v36 = 0.0;
-    v31 = *(bool (__fastcall **)(CRoundedRectangleShape *__hidden, unsigned int *))(v30 + 64);
+    v31 = *(char (__fastcall **)(CRoundedRectangleShape *, unsigned int *))(v30 + 64);
     if ( v31 == CRoundedRectangleShape::IsRectangles )
     {
       if ( !CRoundedRectangleGeometryData::HasAnyRoundedCorners((CRoundedRectangleGeometryData *)(*(_QWORD *)(a2 + 16)
@@ -202,7 +202,7 @@ LABEL_33:
     {
       v32 = (__int64)(*(_QWORD *)(a2 + 24) - *(_QWORD *)(a2 + 16)) >> 4;
     }
-    else if ( v31 == CRegionShape::IsRectangles )
+    else if ( (char *)v31 == (char *)CRegionShape::IsRectangles )
     {
       LODWORD(v32) = FastRegion::CRegion::GetRectangleCount((int **)(a2 + 16));
     }

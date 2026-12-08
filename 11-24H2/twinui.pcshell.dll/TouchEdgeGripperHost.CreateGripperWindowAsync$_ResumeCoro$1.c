@@ -162,7 +162,7 @@ LABEL_22:
           *(_DWORD *)(v8 + 28) = 0;
           *(_QWORD *)(a1 + 256) = 0LL;
           winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(
-            (__int64 *)(v8 + 48),
+            (RTL_SRWLOCK *)(v8 + 48),
             (__int64 *)(a1 + 256));
           if ( *(_QWORD *)(a1 + 256) )
           {

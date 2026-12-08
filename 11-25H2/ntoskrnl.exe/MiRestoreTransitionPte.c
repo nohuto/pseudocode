@@ -65,13 +65,12 @@ void __fastcall MiRestoreTransitionPte(ULONG_PTR BugCheckParameter2, int a2)
   unsigned __int64 v28; // [rsp+68h] [rbp-21h]
   __int128 v29; // [rsp+70h] [rbp-19h]
   __int128 v30; // [rsp+80h] [rbp-9h]
-  __int64 v31; // [rsp+90h] [rbp+7h]
-  signed __int64 v32; // [rsp+98h] [rbp+Fh]
-  unsigned __int64 v33; // [rsp+F0h] [rbp+67h] BYREF
-  int v34; // [rsp+F8h] [rbp+6Fh]
-  unsigned __int64 v35; // [rsp+100h] [rbp+77h]
+  signed __int64 v31[10]; // [rsp+90h] [rbp+7h]
+  unsigned __int64 v32; // [rsp+F0h] [rbp+67h] BYREF
+  int v33; // [rsp+F8h] [rbp+6Fh]
+  unsigned __int64 v34; // [rsp+100h] [rbp+77h]
 
-  v34 = a2;
+  v33 = a2;
   v2 = 0LL;
   v3 = (*(_QWORD *)(BugCheckParameter2 + 40) >> 53) & 1LL;
   v4 = (*(_QWORD *)(BugCheckParameter2 + 40) >> 60) & 7;
@@ -137,9 +136,9 @@ void __fastcall MiRestoreTransitionPte(ULONG_PTR BugCheckParameter2, int a2)
     }
   }
   v7 = *((_QWORD *)qword_140E30208 + ((*(_QWORD *)(v5 + 40) >> 43) & 0x3FFLL));
-  v33 = *(_QWORD *)(v5 + 16);
-  v8 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v33);
-  v33 = v8 & ((-(__int64)((v8 & 0x400) != 0) & 0xFFFFFFFFFFFFF808uLL) - 9);
+  v32 = *(_QWORD *)(v5 + 16);
+  v8 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v32);
+  v32 = v8 & ((-(__int64)((v8 & 0x400) != 0) & 0xFFFFFFFFFFFFF808uLL) - 9);
   if ( v2 )
   {
     v10 = 0LL;
@@ -148,15 +147,15 @@ void __fastcall MiRestoreTransitionPte(ULONG_PTR BugCheckParameter2, int a2)
   {
     v9 = *(_QWORD *)(v5 + 40) & 0xFFFFFFFFFFLL;
     v10 = 48 * v9 - 0x220000000000LL;
-    v2 = MiMapPageInHyperSpaceWorker(v9, 0LL, 0x80000000LL) + 8 * ((*(_QWORD *)(v5 + 8) >> 3) & 0x1FFLL);
+    v2 = MiMapPageInHyperSpaceWorker(v9, 0LL, 0x80000000) + 8 * ((*(_QWORD *)(v5 + 8) >> 3) & 0x1FFLL);
   }
-  v11 = v33;
-  v35 = v33;
+  v11 = v32;
+  v34 = v32;
   v12 = 0;
   if ( MiPteInShadowRange(v2) )
   {
     v22 = MiSanitizeShadowPxe();
-    v11 = v35;
+    v11 = v34;
     v12 = v22;
   }
   *(_QWORD *)v2 = v11;
@@ -207,8 +206,8 @@ void __fastcall MiRestoreTransitionPte(ULONG_PTR BugCheckParameter2, int a2)
   if ( !(_DWORD)v3 )
   {
     v14 = *(_QWORD *)(v5 + 40);
-    v31 = 0LL;
-    v32 = v14;
+    v31[0] = 0LL;
+    v31[1] = v14;
     v27 = 0LL;
     v28 = v14 & 0x8FFFFFFFFFFFFFFFuLL;
     v29 = 0LL;
@@ -223,22 +222,22 @@ void __fastcall MiRestoreTransitionPte(ULONG_PTR BugCheckParameter2, int a2)
         break;
       }
       v17 = v15;
-      v32 = v15;
+      v31[1] = v15;
       v28 = v15 & 0x8FFFFFFFFFFFFFFFuLL;
       v15 = _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 40), v15 & 0x8FFFFFFFFFFFFFFFuLL, v15);
     }
-    if ( (v34 & 1) != 0 )
+    if ( (v33 & 1) != 0 )
     {
-      LODWORD(v33) = *(_DWORD *)(v5 + 32);
-      BYTE3(v33) &= 0xF8u;
-      *(_DWORD *)(v5 + 32) = v33;
+      LODWORD(v32) = *(_DWORD *)(v5 + 32);
+      BYTE3(v32) &= 0xF8u;
+      *(_DWORD *)(v5 + 32) = v32;
     }
     else
     {
       _InterlockedIncrement((volatile signed __int32 *)(v7 + 4LL * (unsigned int)MiGetPfnPriority(v5) + 7200));
-      LODWORD(v33) = *(_DWORD *)(v5 + 32);
-      BYTE3(v33) &= 0xF8u;
-      *(_DWORD *)(v5 + 32) = v33;
+      LODWORD(v32) = *(_DWORD *)(v5 + 32);
+      BYTE3(v32) &= 0xF8u;
+      *(_DWORD *)(v5 + 32) = v32;
       MiLogStandbyRepurpose(v7, v5);
     }
   }

@@ -25,5 +25,5 @@ void __fastcall ExpDeleteCallback(__int64 a1)
   }
   *v5 = v4;
   *(_QWORD *)(v4 + 8) = v5;
-  ExpUnlockCallbackListExclusive((__int64)CurrentThread);
+  ExpUnlockCallbackListExclusive(CurrentThread);
 }

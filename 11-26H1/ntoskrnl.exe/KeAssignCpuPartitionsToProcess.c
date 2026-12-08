@@ -106,7 +106,7 @@ LABEL_34:
     }
     v21 = 0;
     KiAdjustProcessCpuSetsAfterCpuPartitionChange(a3, v9, Pool2, v30, (__int64)v31);
-    KiUpdateProcessAvailableCpuState(a3, 1);
+    KiUpdateProcessAvailableCpuState((_KPROCESS *)a3, 1);
     KiNotifyAvailableCpusChangeProcess(a3);
     KiReleaseCpuPartitionAssignmentLock(v32);
     *v11 = 0LL;

@@ -28,7 +28,7 @@ __int64 __fastcall CheckAndReNavigateToParentTask::_GetIDList(
   __int64 v9; // rdx
   int v10; // edi
   struct IBindCtx *v11; // r8
-  ITEMIDLIST *v12; // rbx
+  LPITEMIDLIST v12; // rbx
   const struct _ITEMIDLIST_RELATIVE *v13; // rax
   __int64 v14; // rdx
   struct IBindCtx *v15; // r8

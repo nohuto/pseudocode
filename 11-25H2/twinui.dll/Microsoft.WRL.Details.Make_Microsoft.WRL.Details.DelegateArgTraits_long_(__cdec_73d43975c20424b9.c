@@ -14,7 +14,7 @@ __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::Deleg
         _OWORD *a2)
 {
   _QWORD *v4; // rax
-  char *v5; // rbx
+  __int64 v5; // rbx
   volatile int *v6; // rdx
   _QWORD *v7; // rcx
   void *v9; // [rsp+30h] [rbp+8h] BYREF
@@ -22,15 +22,15 @@ __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::Deleg
   *a1 = 0LL;
   v4 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
   v9 = v4;
-  v5 = (char *)v4;
+  v5 = (__int64)v4;
   if ( v4 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IPopupEventHandler>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IPopupEventHandler>(v4);
     v6 = (volatile int *)(v5 + 32);
     v7 = a2 + 1;
-    *((_OWORD *)v5 + 1) = *a2;
-    *((_QWORD *)v5 + 4) = 0LL;
-    if ( v5 + 32 != (char *)(a2 + 1) )
+    *(_OWORD *)(v5 + 16) = *a2;
+    *(_QWORD *)(v5 + 32) = 0LL;
+    if ( (_OWORD *)(v5 + 32) != a2 + 1 )
     {
       *(_QWORD *)v6 = *v7;
       *v7 = 0LL;
@@ -43,7 +43,7 @@ __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::Deleg
         v6);
     }
     v9 = 0LL;
-    *a1 = (__int64)v5;
+    *a1 = v5;
   }
   Microsoft::WRL::Details::MakeAllocator_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IDataTransferBrokerFetchHandler::___void__noexcept_::DelegateInvokeHelper_IDataTransferBrokerFetchHandler__lambda_b0b00bc5e89a884dcd0ae52fe8f23c0b___1___::_MakeAllocator_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IDataTransferBrokerFetchHandler::___void__noexcept_::DelegateInvokeHelper_IDataTransferBrokerFetchHandler__lambda_b0b00bc5e89a884dcd0ae52fe8f23c0b___1___(&v9);
   return a1;

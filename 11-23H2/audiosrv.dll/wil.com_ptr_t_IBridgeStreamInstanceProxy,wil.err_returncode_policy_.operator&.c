@@ -6,15 +6,16 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 *__fastcall wil::com_ptr_t<IBridgeStreamInstanceProxy,wil::err_returncode_policy>::operator&(__int64 *a1)
+__int64 *__fastcall wil::com_ptr_t<IBridgeStreamInstanceProxy,wil::err_returncode_policy>::operator&(
+        struct IMMDevice *a1)
 {
-  __int64 v2; // rcx
+  struct IMMDeviceVtbl *lpVtbl; // rcx
 
-  v2 = *a1;
-  *a1 = 0LL;
-  if ( v2 )
+  lpVtbl = a1->lpVtbl;
+  a1->lpVtbl = 0LL;
+  if ( lpVtbl )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+    (*((void (__fastcall **)(struct IMMDeviceVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
   }
-  return a1;
+  return (__int64 *)a1;
 }

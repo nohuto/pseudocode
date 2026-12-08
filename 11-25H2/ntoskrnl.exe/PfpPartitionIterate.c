@@ -54,7 +54,7 @@ __int64 __fastcall PfpPartitionIterate(__int64 a1, char a2, __int64 a3)
 
   v4 = 0;
   v5 = a3;
-  First = PfpPartitionGetFirst((__int64)&unk_140E67398);
+  First = PfpPartitionGetFirst((__int64)qword_140E67398);
   if ( !First )
   {
     return 0LL;
@@ -104,7 +104,7 @@ __int64 __fastcall PfpPartitionIterate(__int64 a1, char a2, __int64 a3)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
     LOBYTE(v29) = CurrentIrql;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v12 = (_QWORD *)_InterlockedExchange64(v10, (__int64)&v28);
       if ( v12 )
@@ -129,7 +129,7 @@ __int64 __fastcall PfpPartitionIterate(__int64 a1, char a2, __int64 a3)
     }
     v15 = 0LL;
 LABEL_20:
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 && !PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
     {
       KiReleaseQueuedSpinLockInstrumented((volatile signed __int64 **)&v28, retaddr);
       goto LABEL_5;
@@ -155,7 +155,7 @@ LABEL_5:
     v9 = (unsigned __int8)v29;
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v29);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v29);
     }
     __writecr8(v9);
     ExReleaseRundownProtectionCacheAware((PEX_RUNDOWN_REF_CACHE_AWARE)First[2]);

@@ -11,13 +11,13 @@
 
 __int64 __fastcall CSynchronousSuperWetInk::GetBounds(__int64 a1, __int64 a2, _OWORD *a3)
 {
-  int *v3; // rdx
-  _DWORD *v4; // r8
+  const struct D2D_SIZE_F *v3; // rdx
+  FLOAT *v4; // r8
   __int64 v5; // r9
-  int v6; // xmm1_4
+  FLOAT width; // xmm1_4
   _OWORD *v7; // rcx
   _DWORD *v8; // r8
-  int v10; // xmm0_4
+  FLOAT height; // xmm0_4
   __int64 v11; // rcx
   int Bounds; // eax
   unsigned int v13; // ebx
@@ -30,14 +30,15 @@ __int64 __fastcall CSynchronousSuperWetInk::GetBounds(__int64 a1, __int64 a2, _O
   }
   if ( *(_DWORD *)(v5 - 140) == 2 )
   {
-    v6 = *v3;
-    if ( COERCE_FLOAT(*v3 & _xmm) >= 0.0000011920929 || COERCE_FLOAT(v3[1] & _xmm) >= 0.0000011920929 )
+    width = v3->width;
+    if ( COERCE_FLOAT(LODWORD(v3->width) & _xmm) >= 0.0000011920929
+      || COERCE_FLOAT(LODWORD(v3->height) & _xmm) >= 0.0000011920929 )
     {
-      v10 = v3[1];
-      *v4 = 0;
-      v4[1] = 0;
-      v4[2] = v6;
-      v4[3] = v10;
+      height = v3->height;
+      *v4 = 0.0;
+      v4[1] = 0.0;
+      v4[2] = width;
+      v4[3] = height;
     }
     else if ( TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::IsEmpty((float *)(v5 - 240)) )
     {
@@ -57,7 +58,7 @@ __int64 __fastcall CSynchronousSuperWetInk::GetBounds(__int64 a1, __int64 a2, _O
   {
     return 0LL;
   }
-  Bounds = CCompositionSurfaceBitmap::GetBounds(v11 + 224, (__int64)v3, (__int64)v4);
+  Bounds = CCompositionSurfaceBitmap::GetBounds(v11 + 224, v3, (__int64)v4);
   v13 = Bounds;
   if ( Bounds >= 0 )
   {

@@ -22,20 +22,20 @@
 __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
 {
   unsigned __int64 *v1; // rdi
-  ULONG_PTR *v3; // r14
+  unsigned __int64 *v3; // r14
   __int64 *v4; // rax
   __int64 *v5; // rbx
   ULONG_PTR v6; // rsi
-  ULONG_PTR *v7; // r14
+  unsigned __int64 *v7; // r14
   __int64 *v8; // rax
   __int64 *v9; // rsi
   ULONG_PTR v10; // rsi
-  ULONG_PTR *v11; // r14
+  unsigned __int64 *v11; // r14
   volatile signed __int32 *v12; // rdi
   __int64 *v13; // rax
   __int64 *v14; // rsi
   ULONG_PTR v15; // rsi
-  ULONG_PTR *v16; // r14
+  unsigned __int64 *v16; // r14
   volatile signed __int32 *v17; // rdi
   __int64 *v18; // rax
   __int64 *v19; // rsi
@@ -79,7 +79,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
   while ( 1 )
   {
     v6 = *v3;
-    if ( (ULONG_PTR *)*v3 == v3 )
+    if ( (unsigned __int64 *)*v3 == v3 )
     {
       break;
     }
@@ -129,7 +129,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
       *((_BYTE *)v9 + 10) = 1;
     }
     v10 = *v7;
-    if ( (ULONG_PTR *)*v7 == v7 )
+    if ( (unsigned __int64 *)*v7 == v7 )
     {
       break;
     }
@@ -170,7 +170,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
       *((_BYTE *)v14 + 10) = 1;
     }
     v15 = *v11;
-    if ( (ULONG_PTR *)*v11 == v11 )
+    if ( (unsigned __int64 *)*v11 == v11 )
     {
       break;
     }
@@ -211,7 +211,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
       *((_BYTE *)v19 + 10) = 1;
     }
     v20 = *v16;
-    if ( (ULONG_PTR *)*v16 == v16 )
+    if ( (unsigned __int64 *)*v16 == v16 )
     {
       break;
     }

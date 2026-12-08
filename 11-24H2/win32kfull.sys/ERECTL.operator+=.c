@@ -9,39 +9,39 @@
  *     <none>
  */
 
-__int64 __fastcall ERECTL::operator+=(__int64 a1, __int64 a2)
+__int64 __fastcall ERECTL::operator+=(struct _RECTL *a1, struct _RECTL *a2)
 {
   __int64 result; // rax
-  int v3; // r10d
-  int v4; // r9d
-  int v5; // r8d
-  int v6; // r8d
+  LONG v3; // r10d
+  LONG bottom; // r9d
+  LONG top; // r8d
+  int right; // r8d
 
-  result = *(unsigned int *)(a1 + 8);
-  if ( *(_DWORD *)a1 == (_DWORD)result || (v3 = *(_DWORD *)(a1 + 4), v4 = *(_DWORD *)(a1 + 12), v3 == v4) )
+  result = (unsigned int)a1->right;
+  if ( a1->left == (_DWORD)result || (v3 = a1->top, bottom = a1->bottom, v3 == bottom) )
   {
-    *(_OWORD *)a1 = *(_OWORD *)a2;
+    *a1 = *a2;
   }
   else
   {
-    if ( *(_DWORD *)a2 < *(_DWORD *)a1 )
+    if ( a2->left < a1->left )
     {
-      *(_DWORD *)a1 = *(_DWORD *)a2;
+      a1->left = a2->left;
     }
-    v5 = *(_DWORD *)(a2 + 4);
-    if ( v5 < v3 )
+    top = a2->top;
+    if ( top < v3 )
     {
-      *(_DWORD *)(a1 + 4) = v5;
+      a1->top = top;
     }
-    v6 = *(_DWORD *)(a2 + 8);
-    if ( v6 > (int)result )
+    right = a2->right;
+    if ( right > (int)result )
     {
-      *(_DWORD *)(a1 + 8) = v6;
+      a1->right = right;
     }
-    result = *(unsigned int *)(a2 + 12);
-    if ( (int)result > v4 )
+    result = (unsigned int)a2->bottom;
+    if ( (int)result > bottom )
     {
-      *(_DWORD *)(a1 + 12) = result;
+      a1->bottom = result;
     }
   }
   return result;

@@ -264,7 +264,7 @@ LABEL_59:
   *(_OWORD *)v35 = 0LL;
   if ( v22 )
   {
-    PnpDeviceRaisePropertyChangeEventWorker(a1, a4, 0LL, 0LL, (__int64)&DEVPKEY_Device_ContainerId, v22);
+    PnpDeviceRaisePropertyChangeEventWorker(a1, a4, 0LL, 0LL, &DEVPKEY_Device_ContainerId, v22);
   }
 LABEL_4:
   if ( Handle )

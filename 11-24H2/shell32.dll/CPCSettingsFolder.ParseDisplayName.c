@@ -83,7 +83,7 @@ __int64 __fastcall CPCSettingsFolder::ParseDisplayName(
                            CachedScopeItemFlag,
                            1,
                            0,
-                           (__int64)v11,
+                           v11,
                            (__int64)&v21);
             if ( EnumIDList >= 0 )
             {

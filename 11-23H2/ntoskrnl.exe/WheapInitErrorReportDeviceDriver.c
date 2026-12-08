@@ -110,7 +110,7 @@ LABEL_13:
       *((_DWORD *)PreallocatedPacketBuffer + 7) = -2147483646;
       *((_DWORD *)PreallocatedPacketBuffer + 8) = a1;
       *((_DWORD *)PreallocatedPacketBuffer + 9) = 12;
-      *(_OWORD *)(PreallocatedPacketBuffer + 40) = DEVICE_DRIVER_NOTIFY_TYPE_GUID;
+      *(GUID *)(PreallocatedPacketBuffer + 40) = DEVICE_DRIVER_NOTIFY_TYPE_GUID;
       *((_DWORD *)PreallocatedPacketBuffer + 16) = 7;
       *((_DWORD *)PreallocatedPacketBuffer + 18) = 80;
       *((_QWORD *)*a2 + 2) = PreallocatedPacketBuffer + 88;

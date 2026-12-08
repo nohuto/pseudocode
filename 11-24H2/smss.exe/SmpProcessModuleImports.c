@@ -40,7 +40,7 @@ int __fastcall SmpProcessModuleImports(__int64 a1, const char *a2)
                    &v9.Length,
                    *(_QWORD *)a1,
                    v8,
-                   (__int64)&v10);
+                   &v10);
         if ( result >= 0 )
         {
           if ( v8[0] )

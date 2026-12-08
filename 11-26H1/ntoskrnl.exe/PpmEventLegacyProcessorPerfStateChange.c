@@ -8,50 +8,50 @@
  *     PpmFireWmiEvent
  */
 
-__int64 __fastcall PpmEventLegacyProcessorPerfStateChange(__int64 a1)
+__int64 __fastcall PpmEventLegacyProcessorPerfStateChange(struct _KPRCB *a1)
 {
-  _DWORD *v1; // r8
-  int v3; // esi
-  int v4; // edi
-  unsigned int v5; // eax
-  __int64 v6; // rdx
+  _PROC_PERF_CONSTRAINT *Constraint; // r8
+  int SelectedState; // esi
+  unsigned int SelectedFrequency; // edi
+  unsigned int SelectedPercent; // eax
+  _PROC_PERF_DOMAIN *Domain; // rdx
   bool v7; // cf
   __int64 result; // rax
   __int128 v9; // [rsp+30h] [rbp-48h] BYREF
-  int v10; // [rsp+40h] [rbp-38h]
+  unsigned int Number; // [rsp+40h] [rbp-38h]
   __int128 v11; // [rsp+48h] [rbp-30h] BYREF
-  __int64 v12; // [rsp+58h] [rbp-20h]
+  unsigned __int64 GroupSetMember; // [rsp+58h] [rbp-20h]
 
-  v1 = *(_DWORD **)(a1 + 35400);
+  Constraint = a1->PowerState.CheckContext.Constraint;
   v11 = 0LL;
-  v12 = 0LL;
-  v3 = v1[16];
-  v4 = v1[21];
+  GroupSetMember = 0LL;
+  SelectedState = Constraint->Selection.SelectedState;
+  SelectedFrequency = Constraint->Selection.SelectedFrequency;
   if ( (xmmword_140FC1C10 & 0x8000) != 0 )
   {
-    v5 = v1[20];
-    v6 = *(_QWORD *)(a1 + 35392);
+    SelectedPercent = Constraint->Selection.SelectedPercent;
+    Domain = a1->PowerState.CheckContext.Domain;
     *((_QWORD *)&v9 + 1) = 24LL;
-    if ( v5 >= *(_DWORD *)(v6 + 536) )
+    if ( SelectedPercent >= Domain->GuaranteedPercent )
     {
-      v5 = *(_DWORD *)(v6 + 536);
+      SelectedPercent = Domain->GuaranteedPercent;
     }
-    v7 = v5 < *(_DWORD *)(v6 + 464);
-    DWORD1(v11) = v4;
+    v7 = SelectedPercent < Domain->MinPerfPercent;
+    DWORD1(v11) = SelectedFrequency;
     LODWORD(v11) = v7 + 1;
-    DWORD2(v11) = v1[38];
-    v12 = *(_QWORD *)(a1 + 200);
+    DWORD2(v11) = Constraint->PreviousFrequency;
+    GroupSetMember = a1->GroupSetMember;
     *(_QWORD *)&v9 = &v11;
     EtwTraceKernelEvent((__int64)&v9, 1u, 0x80008000, 4659, 0x501802u);
   }
   result = (unsigned int)WmiPerfStateEventEnabled;
   if ( WmiPerfStateEventEnabled )
   {
-    v10 = *(_DWORD *)(a1 + 36);
+    Number = a1->Number;
     *(_QWORD *)((char *)&v9 + 4) = 0LL;
-    LODWORD(v9) = v3;
-    HIDWORD(v9) = v4;
-    return PpmFireWmiEvent(a1 + 35256, (__int128 *)&PPM_PERFSTATE_CHANGE_GUID, 0x14u, &v9);
+    LODWORD(v9) = SelectedState;
+    HIDWORD(v9) = SelectedFrequency;
+    return PpmFireWmiEvent((__int64)&a1->PowerState.WmiDispatchPtr, (__int128 *)&PPM_PERFSTATE_CHANGE_GUID, 0x14u, &v9);
   }
   return result;
 }

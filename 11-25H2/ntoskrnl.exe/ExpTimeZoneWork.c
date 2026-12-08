@@ -18,7 +18,7 @@ BOOLEAN __fastcall ExpTimeZoneWork(_EJOB *Object)
   BOOLEAN result; // al
 
   v2 = PsAttachSiloToCurrentThread(Object);
-  v3 = *((_QWORD *)PsGetServerSiloGlobals((__int64)Object) + 153);
+  v3 = *((_QWORD *)PsGetServerSiloGlobals(Object) + 153);
   do
   {
     ZwSetSystemTime(0LL, 0LL);

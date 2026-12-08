@@ -24,7 +24,7 @@ __int64 __fastcall TouchpadSettingsManager::GetGestureActionParameters(__int64 a
   v4 = a4;
   *a4 = 0;
   v5 = (const char *)&TouchpadSettingsManager::s_GestureToSettingIdentifierMapping;
-  while ( *((_DWORD *)v5 + 1) != (_DWORD)a3 || *(_DWORD *)v5 != a2 )
+  while ( *(_QWORD *)v5 != __PAIR64__(a3, a2) )
   {
     v5 += 16;
     a4 = (int *)"shell\\twinui\\touchpadgestureprovider\\lib\\touchpadgesturehandler.cpp";
@@ -32,7 +32,7 @@ __int64 __fastcall TouchpadSettingsManager::GetGestureActionParameters(__int64 a
     {
       v6 = -2147467259;
       v7 = 333LL;
-LABEL_6:
+LABEL_5:
       wil::details::in1diag3::Return_Hr(
         retaddr,
         v7,
@@ -61,7 +61,7 @@ LABEL_6:
   if ( v6 < 0 )
   {
     v7 = 336LL;
-    goto LABEL_6;
+    goto LABEL_5;
   }
   *v4 = v13;
   return 0LL;

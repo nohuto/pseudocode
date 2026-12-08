@@ -10,18 +10,23 @@
 
 void __fastcall DevicesUI::_ProjectUpdateErrorString(DevicesUI *this, __int64 a2, __int64 a3)
 {
-  __int64 v4[5]; // [rsp+30h] [rbp-28h] BYREF
+  HSTRING_HEADER v4; // [rsp+30h] [rbp-28h] BYREF
   unsigned __int16 v5; // [rsp+68h] [rbp+10h] BYREF
   char *v6; // [rsp+70h] [rbp+18h] BYREF
 
-  memset(v4, 0, 24);
-  if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x2567u, a3, (const unsigned __int16 **)&v6, &v5)
+  memset(&v4, 0, sizeof(v4));
+  if ( Windows::Internal::ResourceString::FindAndSize(
+         (HINSTANCE)&_ImageBase,
+         0x2567u,
+         a3,
+         (const unsigned __int16 **)&v6,
+         &v5)
     && (int)Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
-              (__int64)v4,
+              (__int64)&v4,
               v6,
               v5) >= 0 )
   {
-    DirectUI::Element::SetContentString(*((_QWORD *)this + 61), v4[0]);
+    DirectUI::Element::SetContentString(*((_QWORD *)this + 61), (__int64)v4.Reserved.Reserved1);
   }
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v4);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v4);
 }

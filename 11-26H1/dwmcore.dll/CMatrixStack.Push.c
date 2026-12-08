@@ -21,7 +21,7 @@ __int64 __fastcall CMatrixStack::Push(CMatrixStack *this, const struct CMILMatri
   unsigned int v8; // eax
   __int64 result; // rax
   __int64 v10; // rcx
-  __int64 v11; // rax
+  _DWORD *v11; // rax
   __int64 v12; // rdx
   __int64 v13; // r8
   __int64 v14; // r9
@@ -127,12 +127,12 @@ LABEL_14:
   v29 = 0;
   v31 = 0;
   v10 = (unsigned int)(v3 - 1);
-  v11 = *(_QWORD *)this;
+  v11 = *(_DWORD **)this;
   v28[0] = *(__m128 *)(68 * v10 + *(_QWORD *)this);
-  v28[1] = *(__m128 *)(68 * v10 + v11 + 16);
-  v28[2] = *(__m128 *)(68 * v10 + v11 + 32);
-  v28[3] = *(__m128 *)(68 * v10 + v11 + 48);
-  v29 = *(_DWORD *)(68 * v10 + v11 + 64);
+  v28[1] = *(__m128 *)&v11[17 * v10 + 4];
+  v28[2] = *(__m128 *)&v11[17 * v10 + 8];
+  v28[3] = *(__m128 *)&v11[17 * v10 + 12];
+  v29 = v11[17 * v10 + 16];
   CMILMatrix::Multiply(a2, v28, (struct CMILMatrix *)v30);
   if ( *((_DWORD *)this + 2) == *((_DWORD *)this + 3)
     && (v26 = CWatermarkStack<CMILMatrix,8,2,8>::Grow((__int64)this, v12, v13, v14, (const void **)this),

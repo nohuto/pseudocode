@@ -25,7 +25,7 @@
 void __fastcall PipUpdateDeviceProducts(void *a1)
 {
   ULONG v1; // esi
-  PVOID v2; // rbx
+  void *v2; // rbx
   PVOID v3; // rdi
   wchar_t *v4; // r15
   WCHAR *Pool2; // r12

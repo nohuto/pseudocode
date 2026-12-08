@@ -15,7 +15,7 @@
 
 // Hidden C++ exception states: #wind=4
 __int64 __fastcall IterateOverStorageProviderCustomStatesPropDesc__lambda_24648bbc0f64d14edf6b9429f17effa1_(
-        __int64 a1,
+        PROPVARIANT *a1,
         __int64 (__fastcall *****a2)(_QWORD, GUID *, __int64 *))
 {
   unsigned int v4; // ebx
@@ -35,7 +35,7 @@ __int64 __fastcall IterateOverStorageProviderCustomStatesPropDesc__lambda_24648b
   PROPVARIANT pvar; // [rsp+38h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
 
-  if ( *(_WORD *)a1 == 4113 )
+  if ( a1->vt == 4113 )
   {
     ppv = 0LL;
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
@@ -43,10 +43,10 @@ __int64 __fastcall IterateOverStorageProviderCustomStatesPropDesc__lambda_24648b
     v4 = v5;
     if ( v5 >= 0 )
     {
-      v5 = (*(__int64 (__fastcall **)(void *, _QWORD, _QWORD))(*(_QWORD *)ppv + 32LL))(
+      v5 = (*(__int64 (__fastcall **)(void *, BYTE *, _QWORD))(*(_QWORD *)ppv + 32LL))(
              ppv,
-             *(_QWORD *)(a1 + 16),
-             *(unsigned int *)(a1 + 8));
+             a1->bstrblobVal.pData,
+             a1->ulVal);
       v4 = v5;
       if ( v5 >= 0 )
       {

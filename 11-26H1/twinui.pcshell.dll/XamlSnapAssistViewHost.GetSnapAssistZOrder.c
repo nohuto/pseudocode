@@ -49,7 +49,9 @@ HWND __fastcall XamlSnapAssistViewHost::GetSnapAssistZOrder(
          (__int64)&v18,
          (__int64)&v16,
          (__int64)&v15);
-  EnumWindows(EnumWindowsHelpers::LambdaEnumWindowsProc__lambda_b90ba3034bff2a6798db754b0e1f537a___, (LPARAM)v9);
+  EnumWindows(
+    (WNDENUMPROC)EnumWindowsHelpers::LambdaEnumWindowsProc__lambda_b90ba3034bff2a6798db754b0e1f537a___,
+    (LPARAM)v9);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::GetImpl'::`2'::impl,
     1u,

@@ -25,15 +25,11 @@ __int64 __fastcall CMuteSoftware::InitializeAPOs(
   __int64 v13; // [rsp+20h] [rbp-28h]
   __int64 v14; // [rsp+50h] [rbp+8h] BYREF
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x1Cu,
-      (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x1Cu, (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids, this);
   }
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 56));
   v7 = 0;
@@ -57,11 +53,11 @@ __int64 __fastcall CMuteSoftware::InitializeAPOs(
     v9 = *((_QWORD *)this + 6);
     if ( !v9 )
     {
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids);
       }
       v7 = -2147467262;
 LABEL_20:
@@ -78,17 +74,12 @@ LABEL_20:
             1LL,
             &v14);
     v7 = v11;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       LODWORD(v13) = v11;
-      WPP_SF_qD(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Eu,
-        (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids,
-        this,
-        v13);
+      WPP_SF_qD(WPP_GLOBAL_Control->Logger, 0x1Eu, (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids, this, v13);
     }
     if ( v7 < 0 )
     {

@@ -13,7 +13,7 @@
 __int64 __fastcall Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::As<IServiceProvider>(__int64 *a1, __int64 *a2)
 {
   __int64 v3; // rdi
-  _DWORD *v4; // rcx
+  GUID *v4; // rcx
   _DWORD *v5; // r9
   int CanCastTo; // edi
 

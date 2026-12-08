@@ -20,7 +20,7 @@ char __fastcall ndisBindReadFilterDriverFromV2Registry(struct NDIS_BIND_FILTER_D
   HANDLE Handle[2]; // [rsp+40h] [rbp-228h] BYREF
   wchar_t v7[256]; // [rsp+50h] [rbp-218h] BYREF
 
-  netsetupBuildObjectPath(3, (__int64)&a1->Guid, 0, 2, v7);
+  netsetupBuildObjectPath(3, &a1->Guid, 0, 2, v7);
   Handle[0] = 0LL;
   v2 = KRegKey::Open((KRegKey *)Handle, 1u, v7, 0LL);
   if ( v2 >= 0 )

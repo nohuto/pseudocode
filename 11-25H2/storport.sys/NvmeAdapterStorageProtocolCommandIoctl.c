@@ -70,7 +70,7 @@ __int64 __fastcall NvmeAdapterStorageProtocolCommandIoctl(__int64 a1, _SLIST_HEA
   __int64 v51; // [rsp+48h] [rbp-71h]
   char v52; // [rsp+A0h] [rbp-19h] BYREF
   char v53[3]; // [rsp+A1h] [rbp-18h] BYREF
-  _BYTE Size[12]; // [rsp+A4h] [rbp-15h]
+  unsigned int Size[3]; // [rsp+A4h] [rbp-15h]
   __int64 v55; // [rsp+B0h] [rbp-9h]
   void *v56[2]; // [rsp+B8h] [rbp-1h] BYREF
   GUID Guid; // [rsp+C8h] [rbp+Fh] BYREF
@@ -79,13 +79,13 @@ __int64 __fastcall NvmeAdapterStorageProtocolCommandIoctl(__int64 a1, _SLIST_HEA
   v5 = 0;
   *a4 = 1;
   v6 = *(_DWORD **)(a3 + 24);
-  *(_QWORD *)&Size[4] = a4;
+  *(_QWORD *)&Size[1] = a4;
   v55 = a1;
   v9 = 0LL;
   v53[0] = 0;
   ExtendedCommand = 0LL;
   v52 = 0;
-  *(_DWORD *)Size = 0;
+  Size[0] = 0;
   *(_OWORD *)v56 = 0LL;
   if ( v6 && a2 )
   {
@@ -181,7 +181,7 @@ LABEL_33:
       v18 = (unsigned int)v6[12];
     }
     v9 = (char *)v6 + v18;
-    *(_DWORD *)Size = v17;
+    Size[0] = v17;
     if ( v9 )
     {
       ProtocolCommandEffects = NvmeAllocateDmaBuffer((__int64)a2, v17, a3, v56, &v56[1], 0);
@@ -189,19 +189,19 @@ LABEL_33:
       {
         goto LABEL_13;
       }
-      v19 = *(_DWORD *)Size;
+      v19 = Size[0];
       if ( v6[9] )
       {
-        memset_0(v56[0], 0, *(unsigned int *)Size);
+        memset_0(v56[0], 0, Size[0]);
       }
       else
       {
-        memmove(v56[0], v9, *(unsigned int *)Size);
+        memmove(v56[0], v9, Size[0]);
       }
     }
     else
     {
-      v19 = *(_DWORD *)Size;
+      v19 = Size[0];
     }
 LABEL_49:
     *(_DWORD *)(ExtendedCommand->QuadPart + 4256) = (v6[14] == 1) | *(_DWORD *)(ExtendedCommand->QuadPart + 4256) & 0xFFFFFFFE;
@@ -248,7 +248,7 @@ LABEL_49:
       ProtocolCommandEffects = NvmeControllerProcessCommand((__int64)a2, (_IRP *)ExtendedCommand);
       if ( ProtocolCommandEffects >= 0 )
       {
-        **(_BYTE **)&Size[4] = 0;
+        **(_BYTE **)&Size[1] = 0;
         return 259LL;
       }
     }
@@ -264,11 +264,11 @@ LABEL_13:
   if ( ExtendedCommand )
   {
     _interlockedbittestandreset((volatile signed __int32 *)(ExtendedCommand->QuadPart + 4256), 3u);
-    NvmeControllerReclaimExtendedCommand(a2, (__int64)ExtendedCommand);
+    NvmeControllerReclaimExtendedCommand(a2, (_IRP *)ExtendedCommand);
   }
   if ( v56[0] )
   {
-    NvmeFreeDmaBuffer((__int64)a2, *(unsigned int *)Size, a3, (__int64)v56[0], (__int64)v56[1]);
+    NvmeFreeDmaBuffer((__int64)a2, Size[0], a3, (__int64)v56[0], (__int64)v56[1]);
   }
   v13 = StorEtwLoggingEnabled == 0;
   *(_BYTE *)(a3 + 141) = -84;
@@ -352,12 +352,13 @@ LABEL_114:
   }
   v35 = *(_DWORD *)(v27 + 56);
   v14 = 0LL;
-  *(_QWORD *)Size = v35;
+  Size[1] = 0;
+  Size[0] = v35;
   if ( !v35 )
   {
     goto LABEL_87;
   }
-  v36 = *(_DWORD *)Size;
+  v36 = Size[0];
   v37 = (unsigned int *)(v27 + 120);
   v55 = v27 + 120;
   while ( 1 )
@@ -374,7 +375,7 @@ LABEL_114:
 LABEL_80:
     v14 = (unsigned int)(v14 + 1);
     v37 = (unsigned int *)(v55 + 4);
-    *(_DWORD *)&Size[4] = v14;
+    Size[1] = v14;
     v55 += 4LL;
     if ( (unsigned int)v14 >= v36 )
     {
@@ -422,8 +423,8 @@ LABEL_78:
     {
       goto LABEL_86;
     }
-    LODWORD(v14) = *(_DWORD *)&Size[4];
-    v36 = *(_DWORD *)Size;
+    LODWORD(v14) = Size[1];
+    v36 = Size[0];
     goto LABEL_80;
   }
   if ( *(_BYTE *)(v38 + v27 + 10) )

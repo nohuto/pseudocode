@@ -36,7 +36,7 @@ __int64 __fastcall KeRemoveSchedulingGroup(unsigned __int16 *a1)
   __int64 v17; // r9
   int v18; // ebx
   struct _LIST_ENTRY *v19; // r8
-  __int64 v20; // r8
+  struct _KSCHEDULING_GROUP *v20; // r8
   int v22; // eax
   struct _KSCB *v23; // rbx
   __int64 v24; // rdi

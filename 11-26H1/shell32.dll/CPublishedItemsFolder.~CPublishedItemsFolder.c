@@ -28,15 +28,15 @@ void __fastcall CPublishedItemsFolder::~CPublishedItemsFolder(CPublishedItemsFol
   *((_QWORD *)this + 19) = &CPublishedItemsFolder::`vftable'{for `IFrameLayoutDefinitionFactory'};
   *((_QWORD *)this + 20) = &CPublishedItemsFolder::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 22) = &CPublishedItemsFolder::`vftable'{for `IExplorerPaneVisibility'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 25);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 25);
   ILFree(*((LPITEMIDLIST *)this + 23));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 24);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 26);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 29);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 27);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 24);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 26);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 29);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 27);
   ILFree(*((LPITEMIDLIST *)this + 28));
   *((_QWORD *)this + 20) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 21);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 21);
   CItemIDFactory<PCSETTINGIDL,2226236028>::~CItemIDFactory<PCSETTINGIDL,2226236028>((_QWORD *)this + 4);
   *(_QWORD *)this = &CAggregatedUnknown::`vftable';
 }

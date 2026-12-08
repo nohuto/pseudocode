@@ -23,8 +23,10 @@ __int64 __fastcall PciReenumerateSelfInterface_Constructor(
   }
   *(_WORD *)a5 = 40;
   *(_QWORD *)(a5 + 8) = a1;
-  PciGetDriverProxyEndpoint((_QWORD *)(a5 + 16), (__int64)PciInterface_Noop);
-  PciGetDriverProxyEndpoint((_QWORD *)(v6 + 24), v7);
-  PciGetDriverProxyEndpoint((_QWORD *)(v8 + 32), (__int64)PciSurpriseRemoveAndReenumerateSelf);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16), (__int64)PciInterface_Noop);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v6 + 24), v7);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v8 + 32),
+    (__int64)PciSurpriseRemoveAndReenumerateSelf);
   return 0LL;
 }

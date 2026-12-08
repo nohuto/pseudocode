@@ -34,10 +34,9 @@ __int64 __fastcall CScreenClippingExperienceManager::RegisterForPackageUpdatesWN
   struct wil::details::wnf_subscription_state_base *v12; // rdx
   __int64 v13; // [rsp+28h] [rbp-49h] BYREF
   wil::details *v14; // [rsp+30h] [rbp-41h] BYREF
-  __int64 v15; // [rsp+38h] [rbp-39h] BYREF
-  _BYTE v16[8]; // [rsp+48h] [rbp-29h] BYREF
-  _QWORD v17[13]; // [rsp+50h] [rbp-21h] BYREF
-  _QWORD *v18; // [rsp+B8h] [rbp+47h]
+  HSTRING_HEADER v15; // [rsp+38h] [rbp-39h] BYREF
+  _QWORD v16[13]; // [rsp+50h] [rbp-21h] BYREF
+  _QWORD *v17; // [rsp+B8h] [rbp+47h]
   wil::details::in1diag3 *retaddr; // [rsp+D0h] [rbp+5Fh]
 
   v2 = SingleViewExperienceLogging::Provider((__int64)this);
@@ -57,15 +56,15 @@ __int64 __fastcall CScreenClippingExperienceManager::RegisterForPackageUpdatesWN
   if ( v5 >= 0 )
   {
     v9 = lambda_56f82e2d72bc142b92699b1566ad23a5_::_lambda_56f82e2d72bc142b92699b1566ad23a5_(&v15, (__int64)this, &v13);
-    v18 = 0LL;
-    v18 = wistd::__function::__func__lambda_56f82e2d72bc142b92699b1566ad23a5__void___cdecl_unsigned_long_const____::__func__lambda_56f82e2d72bc142b92699b1566ad23a5__void___cdecl_unsigned_long_const____(
-            v17,
+    v17 = 0LL;
+    v17 = wistd::__function::__func__lambda_56f82e2d72bc142b92699b1566ad23a5__void___cdecl_unsigned_long_const____::__func__lambda_56f82e2d72bc142b92699b1566ad23a5__void___cdecl_unsigned_long_const____(
+            v16,
             v9);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(v10 + 8));
     wnf_subscription = (wil::details **)wil::make_wnf_subscription_nothrow<unsigned long>(
                                           &v14,
                                           &WNF_SHEL_PACKAGE_SERVICING_STATUS,
-                                          (__int64)v16);
+                                          (__int64)&v15.Reserved.Reserved2[16]);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>>::operator=(
       this + 42,
       wnf_subscription);
@@ -73,7 +72,7 @@ __int64 __fastcall CScreenClippingExperienceManager::RegisterForPackageUpdatesWN
     {
       wil::details::delete_wnf_subscription_state(v14, v12);
     }
-    wistd::function<bool (long)>::~function<bool (long)>((__int64)v16);
+    wistd::function<bool (long)>::~function<bool (long)>((__int64)&v15.Reserved.Reserved2[16]);
     if ( !this[42] )
     {
       v3 = -2147467259;

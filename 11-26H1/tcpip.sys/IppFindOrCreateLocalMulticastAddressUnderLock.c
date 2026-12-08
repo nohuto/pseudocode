@@ -26,7 +26,7 @@ __int64 __fastcall IppFindOrCreateLocalMulticastAddressUnderLock(
 {
   bool v4; // zf
   __int64 v5; // rsi
-  volatile signed __int64 v6; // rax
+  __int64 v6; // rax
   RTL_AVL_TABLE *Parent; // rdi
   __int64 v12; // rbp
   size_t v13; // r12

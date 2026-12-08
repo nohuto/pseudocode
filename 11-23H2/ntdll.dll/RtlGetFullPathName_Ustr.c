@@ -34,7 +34,7 @@ __int64 __fastcall RtlGetFullPathName_Ustr(
         __int64 a6)
 {
   unsigned int v8; // r14d
-  int v9; // r8d
+  unsigned int v9; // r8d
   unsigned int v10; // edi
   _WORD *v11; // rdx
   unsigned int i; // ecx

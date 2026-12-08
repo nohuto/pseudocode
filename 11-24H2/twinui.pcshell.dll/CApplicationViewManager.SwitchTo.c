@@ -30,7 +30,7 @@ __int64 __fastcall CApplicationViewManager::SwitchTo(CApplicationViewManager *th
   v3 = (RTL_SRWLOCK *)((char *)this - 120);
   punk = 0LL;
   v4 = *(__int64 (__fastcall **)(RTL_SRWLOCK *, struct _GUID *, void **))(*((_QWORD *)this - 15) + 32LL);
-  v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+  v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
   if ( v4 == CWRLObjectWithGITSite::GetSite )
   {
     CWRLObjectWithGITSite::GetSite(v3, &GUID_00000000_0000_0000_c000_000000000046, (void **)v5);

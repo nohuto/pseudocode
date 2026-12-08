@@ -31,7 +31,7 @@ char __fastcall NtfsPurgeKernelEA(__int64 a1, __int64 a2)
   __int64 v13; // rcx
   int v14; // eax
   CHAR *v15; // rdi
-  BOOL v16; // ecx
+  _BOOL8 v16; // rcx
   int v17; // ecx
   __int64 v18; // rdx
   __int64 v19; // rax
@@ -123,7 +123,7 @@ LABEL_41:
       {
         goto LABEL_23;
       }
-      v16 = 0;
+      LODWORD(v16) = 0;
     }
     if ( !v16 )
     {

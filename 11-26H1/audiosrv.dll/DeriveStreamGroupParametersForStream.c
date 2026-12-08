@@ -66,7 +66,7 @@ __int64 __fastcall DeriveStreamGroupParametersForStream(
   LPVOID *v37; // rdx
   int v39[2]; // [rsp+20h] [rbp-79h]
   __int64 v40; // [rsp+28h] [rbp-71h]
-  char v41; // [rsp+40h] [rbp-59h] BYREF
+  unsigned __int8 v41; // [rsp+40h] [rbp-59h] BYREF
   char v42[7]; // [rsp+41h] [rbp-58h] BYREF
   __int64 v43; // [rsp+48h] [rbp-51h] BYREF
   LPVOID pv; // [rsp+50h] [rbp-49h] BYREF
@@ -74,13 +74,13 @@ __int64 __fastcall DeriveStreamGroupParametersForStream(
   void *v46[2]; // [rsp+60h] [rbp-39h] BYREF
   struct _GUID v47; // [rsp+70h] [rbp-29h] BYREF
   char v48; // [rsp+80h] [rbp-19h]
-  unsigned __int64 v49; // [rsp+90h] [rbp-9h] BYREF
+  __int64 *v49; // [rsp+90h] [rbp-9h] BYREF
   __int64 v50; // [rsp+98h] [rbp-1h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+3Fh]
 
   v50 = a4;
   LODWORD(v43) = a3;
-  v49 = (unsigned __int64)a1;
+  v49 = a1;
   v14 = (_DWORD *)*((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);
   if ( *v14 > 4u )
   {
@@ -186,7 +186,7 @@ LABEL_16:
     if ( a11 )
     {
       v47 = *a6;
-      if ( EffectPack::CanProcessingModeBeParameterized(*(EffectPack **)(v49 + 8), &v47, a2, v29) )
+      if ( EffectPack::CanProcessingModeBeParameterized((EffectPack *)v49[1], &v47, a2, v29) )
       {
         v32 = a11[74];
         if ( v32 )
@@ -220,7 +220,7 @@ LABEL_16:
         v34 = (_DWORD *)*((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);
         if ( *v34 > 4u )
         {
-          v49 = 0xCCCCCCCCCCCCCCCDuLL * ((__int64)(*((_QWORD *)v23 + 8) - *((_QWORD *)v23 + 7)) >> 2);
+          v49 = (__int64 *)(0xCCCCCCCCCCCCCCCDuLL * ((__int64)(*((_QWORD *)v23 + 8) - *((_QWORD *)v23 + 7)) >> 2));
           v41 = v23[88];
           *(_QWORD *)&v47.Data1 = *v33;
           v43 = (*((__int64 (__fastcall **)(char **))*a11 + 10))(a11);
@@ -244,13 +244,13 @@ LABEL_16:
     {
       std::default_delete<StreamGroupParams>::operator()(v27, v37);
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       LODWORD(v40) = v30;
       v39[0] = a7;
-      WPP_SF_Idd(*((_QWORD *)WPP_GLOBAL_Control + 2), a7, v28, v50, *(_QWORD *)v39, v40);
+      WPP_SF_Idd(WPP_GLOBAL_Control->Logger, a7, v28, v50, *(_QWORD *)v39, v40);
     }
     std::unique_ptr<StreamGroupParams>::~unique_ptr<StreamGroupParams>(&v45);
     v20 = 0;

@@ -34,7 +34,7 @@ __int64 __fastcall MiWriteEnclavePte(ULONG_PTR BugCheckParameter4, __int64 a2, _
   v11 = (__int64 *)(((BugCheckParameter4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   if ( a5 )
   {
-    v12 = MiLockWorkingSetShared((__int64)&CurrentThread->ApcState.Process[2].ReadyListHead.Blink);
+    v12 = MiLockWorkingSetShared((_KPROCESS *)((char *)CurrentThread->ApcState.Process + 1024));
     MiMakeSystemAddressValid(BugCheckParameter4, (*(_DWORD *)(a3 + 48) >> 10) & 0x7F, v12, 0);
   }
   else
@@ -82,7 +82,7 @@ __int64 __fastcall MiWriteEnclavePte(ULONG_PTR BugCheckParameter4, __int64 a2, _
   {
     MiUnlockPageTableInternal(p_Blink, (unsigned __int64)v11);
     LOBYTE(v18) = v12;
-    return MiUnlockWorkingSetShared(p_Blink, v18);
+    MiUnlockWorkingSetShared(p_Blink, v18);
   }
   return result;
 }

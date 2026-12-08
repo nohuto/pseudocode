@@ -61,7 +61,7 @@ LABEL_11:
       v3 = (char)*v8 | (1 << v7);
       *v8 = v3;
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || (LOBYTE(v3) = PopHibernateInProgress, PopHibernateInProgress) )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || (LOBYTE(v3) = PopHibernateInProgress, PopHibernateInProgress) )
     {
       dword_140E35DA0 = 0;
     }

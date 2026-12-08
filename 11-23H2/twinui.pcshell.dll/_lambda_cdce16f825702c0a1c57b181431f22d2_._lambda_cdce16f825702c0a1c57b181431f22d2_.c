@@ -23,7 +23,7 @@ __int64 __fastcall lambda_cdce16f825702c0a1c57b181431f22d2_::_lambda_cdce16f8257
   *(_BYTE *)(a1 + 328) = *(_BYTE *)(a2 + 328);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)(a1 + 336),
-    (_QWORD *)(a2 + 336));
+    (RTL_SRWLOCK *)(a2 + 336));
   *(_BYTE *)(a1 + 344) = *(_BYTE *)(a2 + 344);
   v4 = (_QWORD *)(a2 + 352);
   *(_QWORD *)(a1 + 352) = 0LL;

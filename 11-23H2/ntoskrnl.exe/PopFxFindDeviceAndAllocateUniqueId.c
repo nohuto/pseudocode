@@ -18,7 +18,7 @@ __int64 __fastcall PopFxFindDeviceAndAllocateUniqueId(__int64 a1, _QWORD *a2)
 
   v9 = 0LL;
   P = 0LL;
-  if ( PopFxQueryBiosDeviceName(a1, (__int64)&P) < 0 )
+  if ( PopFxQueryBiosDeviceName(a1, &P) < 0 )
   {
     v4 = *(UNICODE_STRING *)(a1 + 40);
 LABEL_3:

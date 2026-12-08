@@ -34,23 +34,23 @@ __int64 NtfsUpdateAllInformation(__int64 a1, _QWORD *a2, ...)
   PFAST_MUTEX *v17; // rdx
   __int64 v18; // rcx
   __int64 v19; // [rsp+A0h] [rbp+18h] BYREF
-  va_list va; // [rsp+A0h] [rbp+18h]
-  __int16 *v21; // [rsp+A8h] [rbp+20h] BYREF
-  va_list va1; // [rsp+A8h] [rbp+20h]
+  __int16 *v20; // [rsp+A8h] [rbp+20h] BYREF
   va_list va2; // [rsp+B0h] [rbp+28h] BYREF
+  va_list va; // [rsp+A0h] [rbp+18h]
+  va_list va1; // [rsp+A8h] [rbp+20h]
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
   v19 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v21 = va_arg(va2, __int16 *);
+  v20 = va_arg(va2, __int16 *);
   v3 = a2[13];
   v5 = *(_QWORD *)(a1 + 392);
   v6 = a2[12];
-  v7 = v21;
+  v7 = v20;
   v8 = a2[14];
-  NtfsUpdateScbFromFileObject(*(_QWORD *)(a2[22] + 48LL), v3, 1);
+  NtfsUpdateScbFromFileObject(*(PFILE_OBJECT *)(a2[22] + 48LL), v3, 1);
   if ( (*(_DWORD *)(v6 + 4) & 0x10) != 0 )
   {
     NtfsUpdateStandardInformation((_LIST_ENTRY *)a1, v6, 0LL);
@@ -107,9 +107,9 @@ __int64 NtfsUpdateAllInformation(__int64 a1, _QWORD *a2, ...)
       *(_QWORD *)(a1 + 392) = v5;
     }
     NtfsPrepareForUpdateDuplicate(a1, v6, (__int64 *)va, (__int64 *)va1, 1, 0);
-    v10 = v21;
+    v10 = v20;
     v11 = v19;
-    if ( !NtfsUpdateDuplicateInfo(a1, v6, v19, v21) )
+    if ( !NtfsUpdateDuplicateInfo(a1, v6, v19, v20) )
     {
       if ( v11 )
       {
@@ -123,7 +123,7 @@ __int64 NtfsUpdateAllInformation(__int64 a1, _QWORD *a2, ...)
           {
             NtfsReportDirNotify(
               a1,
-              v11,
+              (PFILE_OBJECT)v11,
               v12,
               (unsigned __int16 *)(v8 + 16),
               *(unsigned __int16 *)(v8 + 32),

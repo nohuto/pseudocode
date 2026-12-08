@@ -28,7 +28,7 @@ __int64 __fastcall MiUpdatePartitionLargePfnBitMap(unsigned __int16 *a1, _QWORD 
   v13[0] = a1;
   v4 = 0;
   CurrentThread = KeGetCurrentThread();
-  MiLockDynamicMemoryExclusive((__int64)a1, (__int64)CurrentThread);
+  MiLockDynamicMemoryExclusive((__int64)a1, CurrentThread);
   v6 = *a2;
   i = 0LL;
   while ( v6 )
@@ -68,6 +68,6 @@ __int64 __fastcall MiUpdatePartitionLargePfnBitMap(unsigned __int16 *a1, _QWORD 
       break;
     }
   }
-  MiUnlockDynamicMemoryExclusive((__int64)a1, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive((__int64)a1, CurrentThread);
   return v4;
 }

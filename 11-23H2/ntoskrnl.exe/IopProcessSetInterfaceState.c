@@ -311,7 +311,7 @@ LABEL_36:
   }
 LABEL_42:
   RtlFreeUnicodeString(&UnicodeString);
-  PnpUnicodeStringToWstrFree(v8, (__int64)a1);
+  PnpUnicodeStringToWstrFree(v8, a1);
   if ( v7 )
   {
     ObfDereferenceObjectWithTag(v7, 'IpnP');

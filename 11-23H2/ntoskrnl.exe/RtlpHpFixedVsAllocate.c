@@ -22,7 +22,7 @@ __m128i *__fastcall RtlpHpFixedVsAllocate(unsigned __int64 a1, unsigned int a2, 
   unsigned __int64 ClearBitsAndSet; // rsi
   __m128i *v12; // rsi
   int v14; // ecx
-  __int32 v15; // eax
+  int v15; // eax
   LONG *v16; // rdi
   struct _KTHREAD *CurrentThread; // rcx
   bool v18; // zf
@@ -96,7 +96,7 @@ __m128i *__fastcall RtlpHpFixedVsAllocate(unsigned __int64 a1, unsigned int a2, 
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v16, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v16);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v16);
       }
       KeAbPostRelease((ULONG_PTR)v16);
       CurrentThread = KeGetCurrentThread();

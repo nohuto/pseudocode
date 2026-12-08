@@ -81,7 +81,7 @@ __int64 __fastcall MiLockPageTableInternal(__int64 a1, ULONG_PTR a2, char a3)
     *(_QWORD *)(v12 + 8) = v10;
     if ( (a3 & 1) != 0 )
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
         _m_prefetchw(v10);
         if ( *v10 || _InterlockedCompareExchange64((volatile signed __int64 *)v10, v12, 0LL) )
@@ -96,7 +96,7 @@ __int64 __fastcall MiLockPageTableInternal(__int64 a1, ULONG_PTR a2, char a3)
       }
       return v7;
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v20 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v10, v12);
       if ( v20 )

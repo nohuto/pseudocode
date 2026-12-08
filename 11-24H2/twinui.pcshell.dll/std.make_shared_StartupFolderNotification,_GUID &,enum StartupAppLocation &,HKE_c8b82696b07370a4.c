@@ -26,7 +26,7 @@ _QWORD *__fastcall std::make_shared<StartupFolderNotification,_GUID &,enum Start
   *((_DWORD *)v13 + 2) = 1;
   *((_DWORD *)v13 + 3) = 1;
   *(_QWORD *)v13 = &std::_Ref_count_obj2<StartupFolderNotification>::`vftable';
-  v9 = (void **)std::wstring::wstring((__int64)v12, a5);
+  v9 = (void **)std::wstring::wstring((__int64)v12, (_RTL_CRITICAL_SECTION *)a5);
   v11 = *a2;
   StartupFolderNotification::StartupFolderNotification((void **)v13 + 2, &v11, *a3, *a4, v9);
   *a1 = v13 + 16;

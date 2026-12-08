@@ -15,6 +15,6 @@ LOGICAL __fastcall TppAlpcpFree(_QWORD *a1)
   v2 = a1 - 9;
   TpAdjustBindingCount(a1[18], 0xFFFFFFFF);
   *(a1 - 2) = 0LL;
-  TppCleanupGroupMemberDestroy(a1);
+  TppCleanupGroupMemberDestroy((_TP_IO *)a1);
   return RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, TppHeapTag + 0x80000, v2);
 }

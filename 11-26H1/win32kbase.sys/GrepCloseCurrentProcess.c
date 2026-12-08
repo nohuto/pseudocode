@@ -50,34 +50,30 @@ __int64 GrepCloseCurrentProcess(void)
   __int64 v10; // rcx
   __int64 v11; // r14
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v13; // rcx
-  int (*v14)(void); // rax
+  int (*v13)(void); // rax
+  void (*v14)(void); // rax
   __int64 v15; // rcx
-  void (*v16)(void); // rax
-  __int64 v17; // rcx
-  __int64 v18; // rcx
-  __int64 v19; // rcx
-  int (*v20)(void); // rax
-  void (__fastcall *v21)(_QWORD); // rax
+  __int64 v16; // rcx
+  int (*v17)(void); // rax
+  void (__fastcall *v18)(_QWORD); // rax
   unsigned int i; // ecx
-  unsigned int v23; // esi
+  unsigned int v20; // esi
+  __int64 v21; // rcx
+  __int64 v22; // rcx
+  __int64 v23; // rcx
   __int64 v24; // rcx
   __int64 v25; // rcx
-  __int64 v26; // rcx
-  __int64 v27; // rcx
+  int (*v26)(void); // rax
+  void (__fastcall *v27)(_QWORD); // rax
   __int64 v28; // rcx
-  __int64 v29; // rcx
-  int (*v30)(void); // rax
-  void (__fastcall *v31)(_QWORD); // rax
-  __int64 v32; // rcx
-  PVOID v33; // rcx
+  PVOID v29; // rcx
   unsigned int j; // ecx
-  HDRVOBJ v35; // rbx
-  __int64 v36; // rcx
-  int (*v37)(void); // rax
-  unsigned int v38; // esi
+  HDRVOBJ v31; // rbx
+  char v32; // cl
+  int (*v33)(void); // rax
+  unsigned int v34; // esi
   HDRVOBJ hdo; // [rsp+60h] [rbp+40h] BYREF
-  struct OBJECT *v41; // [rsp+68h] [rbp+48h] BYREF
+  struct OBJECT *v37; // [rsp+68h] [rbp+48h] BYREF
   PVOID Buffer; // [rsp+70h] [rbp+50h] BYREF
 
   v0 = (unsigned __int64)PsGetCurrentProcessId() & 0xFFFFFFFC;
@@ -120,45 +116,45 @@ __int64 GrepCloseCurrentProcess(void)
   {
     LOBYTE(v10) = 18;
     MultiUserGreCleanupHmgRemoveAllLocks(v10);
-    v14 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v13) + 24) + 2288LL);
-    if ( v14 )
+    v13 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2288LL);
+    if ( v13 )
     {
-      if ( v14() >= 0 )
+      if ( v13() >= 0 )
       {
-        v16 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v15) + 24) + 2296LL);
-        if ( v16 )
+        v14 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2296LL);
+        if ( v14 )
         {
-          v16();
+          v14();
         }
       }
     }
   }
   vCleanupDCs((unsigned int)v0);
-  LOBYTE(v17) = 10;
-  MultiUserGreCleanupHmgRemoveAllLocks(v17);
-  v19 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v18) + 24);
-  v20 = *(int (**)(void))(v19 + 2320);
-  if ( v20 )
+  LOBYTE(v15) = 10;
+  MultiUserGreCleanupHmgRemoveAllLocks(v15);
+  v16 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24);
+  v17 = *(int (**)(void))(v16 + 2320);
+  if ( v17 )
   {
-    if ( v20() >= 0 )
+    if ( v17() >= 0 )
     {
-      v19 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v19) + 24);
-      v21 = *(void (__fastcall **)(_QWORD))(v19 + 2328);
-      if ( v21 )
+      v16 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24);
+      v18 = *(void (__fastcall **)(_QWORD))(v16 + 2328);
+      if ( v18 )
       {
-        v21((unsigned int)v0);
+        v18((unsigned int)v0);
       }
     }
   }
-  LOBYTE(v19) = 16;
-  MultiUserGreCleanupHmgRemoveAllLocks(v19);
+  LOBYTE(v16) = 16;
+  MultiUserGreCleanupHmgRemoveAllLocks(v16);
   if ( HmgIsProcessCleanupRequiredByW32Pid(v0) )
   {
     hdo = 0LL;
-    for ( i = 0; ; i = v23 )
+    for ( i = 0; ; i = v20 )
     {
-      v23 = HmgNextOwned(i, v0, (struct HOBJ__ **)&hdo, &v41);
-      if ( !v23 )
+      v20 = HmgNextOwned(i, v0, (struct HOBJ__ **)&hdo, &v37);
+      if ( !v20 )
       {
         break;
       }
@@ -169,44 +165,44 @@ __int64 GrepCloseCurrentProcess(void)
     }
   }
   DxLddmCleanupAtProcessDestroy((unsigned int)v0);
-  if ( (int)IsvCleanupUMWindowlessSpriteSupported(v24) >= 0 )
+  if ( (int)IsvCleanupUMWindowlessSpriteSupported(v21) >= 0 )
   {
     vCleanupUMWindowlessSprite((unsigned int)v0);
   }
   if ( *(_DWORD *)(v3 + 3112) )
   {
-    vReleaseCurrentpMapProcForSurfaces(v25);
+    vReleaseCurrentpMapProcForSurfaces(v22);
     *(_QWORD *)(v3 + 4376) = 0LL;
     *(_QWORD *)(v3 + 3872) = 0LL;
     *(_QWORD *)(v3 + 3904) = 0LL;
     *(_QWORD *)(v3 + 3896) = 0LL;
   }
-  LOBYTE(v25) = 5;
-  MultiUserGreCleanupHmgRemoveAllLocks(v25);
+  LOBYTE(v22) = 5;
+  MultiUserGreCleanupHmgRemoveAllLocks(v22);
   vCleanupSurfaces(v0);
-  vGarbageCollectObjects(v26);
+  vGarbageCollectObjects(v23);
   if ( *(_DWORD *)(v3 + 3112) )
   {
     *(_QWORD *)(v3 + 2328) = 0LL;
   }
-  LOBYTE(v27) = 9;
-  MultiUserGreCleanupHmgRemoveAllLocks(v27);
+  LOBYTE(v24) = 9;
+  MultiUserGreCleanupHmgRemoveAllLocks(v24);
   vCleanupLCSPs(v0);
   if ( *(_DWORD *)(v3 + 3112) )
   {
-    LOBYTE(v28) = 21;
-    MultiUserGreCleanupHmgRemoveAllLocks(v28);
-    v28 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v29) + 24);
-    v30 = *(int (**)(void))(v28 + 2352);
-    if ( v30 )
+    LOBYTE(v25) = 21;
+    MultiUserGreCleanupHmgRemoveAllLocks(v25);
+    v25 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24);
+    v26 = *(int (**)(void))(v25 + 2352);
+    if ( v26 )
     {
-      if ( v30() >= 0 )
+      if ( v26() >= 0 )
       {
-        v28 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v28) + 24);
-        v31 = *(void (__fastcall **)(_QWORD))(v28 + 2360);
-        if ( v31 )
+        v25 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24);
+        v27 = *(void (__fastcall **)(_QWORD))(v25 + 2360);
+        if ( v27 )
         {
-          v31((unsigned int)v0);
+          v27((unsigned int)v0);
         }
       }
     }
@@ -216,73 +212,72 @@ __int64 GrepCloseCurrentProcess(void)
       *(_QWORD *)(v3 + 4264) = 0LL;
     }
   }
-  LOBYTE(v28) = 4;
-  MultiUserGreCleanupHmgRemoveAllLocks(v28);
+  LOBYTE(v25) = 4;
+  MultiUserGreCleanupHmgRemoveAllLocks(v25);
   MultiUserGreCleanupHmgRemoveAllLocks(0LL);
   vCleanupRegionsAndPaths(v0);
   if ( *(_DWORD *)(v3 + 3112) )
   {
     goto LABEL_42;
   }
-  if ( (int)IsvCleanupPrivateFontsSupported(v32) >= 0 )
+  if ( (int)IsvCleanupPrivateFontsSupported(v28) >= 0 )
   {
-    vCleanupPrivateFonts(v32);
+    vCleanupPrivateFonts(v28);
   }
   if ( *(_DWORD *)(v3 + 3112) )
   {
 LABEL_42:
     hdo = 0LL;
-    v41 = 0LL;
+    v37 = 0LL;
     Buffer = 0LL;
-    if ( (int)IsGetgpniFontsDirectoryAndScratchSupported(v32) >= 0 )
+    if ( (int)IsGetgpniFontsDirectoryAndScratchSupported(v28) >= 0 )
     {
-      GetgpniFontsDirectoryAndScratch((__int64)&hdo, (__int64)&v41, (__int64)&Buffer);
+      GetgpniFontsDirectoryAndScratch((__int64)&hdo, (__int64)&v37, (__int64)&Buffer);
       if ( *(_QWORD *)hdo )
       {
         GreDeleteFastMutex(*(char **)hdo);
       }
-      if ( *(_QWORD *)v41 )
+      if ( *(_QWORD *)v37 )
       {
-        GreDeleteFastMutex(*(char **)v41);
+        GreDeleteFastMutex(*(char **)v37);
       }
-      v33 = Buffer;
+      v29 = Buffer;
       if ( Buffer )
       {
         GreDeleteFastMutex((char *)Buffer);
       }
     }
-    UmfdSessionUninitialize((__int64)v33);
+    UmfdSessionUninitialize((__int64)v29);
   }
   vRemoveRefPalettes(v0);
   hdo = 0LL;
   if ( HmgIsProcessCleanupRequiredByW32Pid(v0) )
   {
-    for ( j = 0; ; j = v38 )
+    for ( j = 0; ; j = v34 )
     {
-      v38 = HmgNextOwned(j, v0, (struct HOBJ__ **)&hdo, &v41);
-      if ( !v38 )
+      v34 = HmgNextOwned(j, v0, (struct HOBJ__ **)&hdo, &v37);
+      if ( !v34 )
       {
         break;
       }
-      v35 = hdo;
-      v36 = (unsigned int)hdo >> 16;
-      LOBYTE(v36) = BYTE2(hdo) & 0x1F;
+      v31 = hdo;
+      v32 = BYTE2(hdo) & 0x1F;
       if ( (BYTE2(hdo) & 0x1F) == 6 )
       {
-        v37 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v36) + 24) + 2416LL);
-        if ( v37 && v37() >= 0 )
+        v33 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2416LL);
+        if ( v33 && v33() >= 0 )
         {
-          GreDeleteClientObj((__int64)v35);
+          GreDeleteClientObj((__int64)v31);
         }
       }
-      else if ( (_BYTE)v36 == 8 )
+      else if ( v32 == 8 )
       {
         v1 = bDeletePalette((__int64)hdo);
       }
-      else if ( (_BYTE)v36 == 28 )
+      else if ( v32 == 28 )
       {
         EngLockDriverObj(hdo);
-        EngDeleteDriverObj(v35, 1, 1);
+        EngDeleteDriverObj(v31, 1, 1);
       }
       else
       {

@@ -12,10 +12,10 @@
  *     RaidGetIoStartingLbaAndLength
  */
 
-void __fastcall RaidUpdateZoneIoSubmission(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall RaidUpdateZoneIoSubmission(__int64 a1, PIRP a2, __int64 a3)
 {
-  __int64 v5; // r13
-  __int64 v6; // rdi
+  _IO_STACK_LOCATION *CurrentStackLocation; // r13
+  __int64 SecurityContext; // rdi
   int v7; // r12d
   unsigned __int8 *v8; // rsi
   char v9; // bp
@@ -36,7 +36,7 @@ void __fastcall RaidUpdateZoneIoSubmission(__int64 a1, __int64 a2, __int64 a3)
   __int64 v24; // rdx
   int v25; // ecx
   int v26; // ecx
-  __int64 v27; // r14
+  __int64 DeviceExtension; // r14
   ULONG_PTR LbaFromCdb; // rax
   __int64 ZoneIndexFromUnitAndLba; // r11
   _QWORD *v30; // rdx
@@ -49,36 +49,36 @@ void __fastcall RaidUpdateZoneIoSubmission(__int64 a1, __int64 a2, __int64 a3)
 
   if ( a3 )
   {
-    a2 = *(_QWORD *)(a3 + 160);
+    a2 = *(PIRP *)(a3 + 160);
   }
   if ( !a2 )
   {
     return;
   }
-  v5 = *(_QWORD *)(a2 + 184);
-  v6 = *(_QWORD *)(v5 + 8);
-  v7 = *(_DWORD *)(v6 + 12);
-  if ( *(_BYTE *)(v6 + 2) != 40 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  SecurityContext = (__int64)CurrentStackLocation->Parameters.Create.SecurityContext;
+  v7 = *(_DWORD *)(SecurityContext + 12);
+  if ( *(_BYTE *)(SecurityContext + 2) != 40 )
   {
-    v19 = *(_BYTE *)(v6 + 10);
-    v8 = (unsigned __int8 *)(v6 + 72);
+    v19 = *(_BYTE *)(SecurityContext + 10);
+    v8 = (unsigned __int8 *)(SecurityContext + 72);
     goto LABEL_42;
   }
   v8 = 0LL;
   v9 = 0;
-  if ( !*(_DWORD *)(v6 + 20) )
+  if ( !*(_DWORD *)(SecurityContext + 20) )
   {
-    v10 = *(_DWORD *)(v6 + 56);
+    v10 = *(_DWORD *)(SecurityContext + 56);
     for ( i = 0LL; (unsigned int)i < v10; i = (unsigned int)(i + 1) )
     {
-      v12 = *(unsigned int *)(v6 + 4 * i + 120);
+      v12 = *(unsigned int *)(SecurityContext + 4 * i + 120);
       if ( (unsigned int)v12 >= 0x80 )
       {
-        v13 = *(unsigned int *)(v6 + 16);
+        v13 = *(unsigned int *)(SecurityContext + 16);
         if ( (unsigned int)v12 < (unsigned int)v13 )
         {
           v14 = (unsigned int)v12;
-          v15 = *(_DWORD *)(v12 + v6) - 64;
+          v15 = *(_DWORD *)(v12 + SecurityContext) - 64;
           if ( v15 )
           {
             v16 = v15 - 1;
@@ -86,8 +86,8 @@ void __fastcall RaidUpdateZoneIoSubmission(__int64 a1, __int64 a2, __int64 a3)
             {
               if ( v16 == 1 && v14 + 40 <= v13 )
               {
-                v17 = (unsigned __int8 *)(v14 + v6 + 32);
-                if ( !*(_DWORD *)(v14 + v6 + 12) )
+                v17 = (unsigned __int8 *)(v14 + SecurityContext + 32);
+                if ( !*(_DWORD *)(v14 + SecurityContext + 12) )
                 {
                   v17 = v8;
                 }
@@ -98,18 +98,18 @@ void __fastcall RaidUpdateZoneIoSubmission(__int64 a1, __int64 a2, __int64 a3)
             else if ( v14 + 56 <= v13 )
             {
               v9 = 1;
-              if ( !*(_BYTE *)(v14 + v6 + 10) )
+              if ( !*(_BYTE *)(v14 + SecurityContext + 10) )
               {
                 break;
               }
-              v8 = (unsigned __int8 *)(v14 + v6 + 24);
+              v8 = (unsigned __int8 *)(v14 + SecurityContext + 24);
             }
           }
           else if ( v14 + 40 <= v13 )
           {
-            if ( *(_BYTE *)(v14 + v6 + 10) )
+            if ( *(_BYTE *)(v14 + SecurityContext + 10) )
             {
-              v8 = (unsigned __int8 *)(v14 + v6 + 24);
+              v8 = (unsigned __int8 *)(v14 + SecurityContext + 24);
             }
             break;
           }
@@ -123,11 +123,11 @@ void __fastcall RaidUpdateZoneIoSubmission(__int64 a1, __int64 a2, __int64 a3)
   }
   v18 = 0;
   v19 = 0;
-  if ( *(_DWORD *)(v6 + 20) )
+  if ( *(_DWORD *)(SecurityContext + 20) )
   {
     goto LABEL_42;
   }
-  v20 = *(_DWORD *)(v6 + 56);
+  v20 = *(_DWORD *)(SecurityContext + 56);
   v21 = 0LL;
   if ( !v20 )
   {
@@ -135,10 +135,10 @@ void __fastcall RaidUpdateZoneIoSubmission(__int64 a1, __int64 a2, __int64 a3)
   }
   while ( 1 )
   {
-    v22 = *(unsigned int *)(v6 + 4 * v21 + 120);
+    v22 = *(unsigned int *)(SecurityContext + 4 * v21 + 120);
     if ( (unsigned int)v22 >= 0x80 )
     {
-      v23 = *(unsigned int *)(v6 + 16);
+      v23 = *(unsigned int *)(SecurityContext + 16);
       if ( (unsigned int)v22 < (unsigned int)v23 )
       {
         break;
@@ -152,7 +152,7 @@ LABEL_38:
     }
   }
   v24 = (unsigned int)v22;
-  v25 = *(_DWORD *)(v22 + v6) - 64;
+  v25 = *(_DWORD *)(v22 + SecurityContext) - 64;
   if ( v25 )
   {
     v26 = v25 - 1;
@@ -165,7 +165,7 @@ LABEL_38:
     }
     else if ( v24 + 56 <= v23 )
     {
-      v19 = *(_BYTE *)(v24 + v6 + 10);
+      v19 = *(_BYTE *)(v24 + SecurityContext + 10);
       v18 = 1;
     }
     goto LABEL_37;
@@ -179,14 +179,14 @@ LABEL_37:
     }
     goto LABEL_38;
   }
-  v19 = *(_BYTE *)(v24 + v6 + 10);
+  v19 = *(_BYTE *)(v24 + SecurityContext + 10);
 LABEL_42:
-  v27 = *(_QWORD *)(*(_QWORD *)(v5 + 40) + 64LL);
-  if ( IsZonedWriteRequest(v27, a2, 0LL, 0LL) )
+  DeviceExtension = (__int64)CurrentStackLocation->DeviceObject->DeviceExtension;
+  if ( IsZonedWriteRequest(DeviceExtension, a2, 0LL, 0LL) )
   {
     LbaFromCdb = PortSrbGetLbaFromCdb(v8, v19);
-    ZoneIndexFromUnitAndLba = (unsigned int)GetZoneIndexFromUnitAndLba(v27, LbaFromCdb);
-    v30 = (_QWORD *)(v27 + 3440);
+    ZoneIndexFromUnitAndLba = (unsigned int)GetZoneIndexFromUnitAndLba(DeviceExtension, LbaFromCdb);
+    v30 = (_QWORD *)(DeviceExtension + 3440);
     if ( (v7 & 0x1000000) != 0 )
     {
       _InterlockedDecrement((volatile signed __int32 *)(a1 + 176));
@@ -212,7 +212,14 @@ LABEL_42:
       v36 = 0LL;
       v35 = 0;
       RaidGetIoStartingLbaAndLength(v8, (__int64)&v36, (__int64)&v35);
-      DbgLogRequest(*(_QWORD *)(v27 + 24), 46, v36, v35, *(unsigned __int8 *)(v34 + *v33), v6, 0LL);
+      DbgLogRequest(
+        *(_QWORD *)(DeviceExtension + 24),
+        46,
+        v36,
+        v35,
+        *(unsigned __int8 *)(v34 + *v33),
+        SecurityContext,
+        0LL);
     }
   }
 }

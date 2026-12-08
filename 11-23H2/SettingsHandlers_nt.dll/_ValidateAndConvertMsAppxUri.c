@@ -32,9 +32,10 @@ __int64 __fastcall _ValidateAndConvertMsAppxUri(const unsigned __int16 *a1, cons
     PackageInfo = v6;
     if ( v6 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x13u, &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids, v6);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x13u, &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids, v6);
       }
     }
     else
@@ -42,13 +43,10 @@ __int64 __fastcall _ValidateAndConvertMsAppxUri(const unsigned __int16 *a1, cons
       PackageInfo = _ValidateUri(v11);
       if ( PackageInfo < 0 )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x12u,
-            &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids,
-            PackageInfo);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x12u, &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids, PackageInfo);
         }
       }
       else

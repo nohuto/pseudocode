@@ -106,13 +106,13 @@ LABEL_8:
   }
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v23,
-    *(_QWORD *)(a1 + 64));
+    *(struct IInspectable **)(a1 + 64));
   v24 = *(_QWORD *)(a1 + 72);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v24);
   v25 = v9;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v26,
-    *(_QWORD *)(a1 + 104));
+    *(struct IInspectable **)(a1 + 104));
   v11 = CreationThreadDispatcher::RunSync__lambda_295f43981740dfc4368107ff45ecad2f___(
           *(_QWORD *)(a1 + 40),
           (__int64)v18);

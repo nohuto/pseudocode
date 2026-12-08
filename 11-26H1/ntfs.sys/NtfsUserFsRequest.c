@@ -141,11 +141,11 @@ __int64 __fastcall NtfsUserFsRequest(_DWORD *a1, PIRP a2, __int64 a3, LARGE_INTE
   {
     if ( LowPart == 590432 )
     {
-      return NtfsGlobalCorruptionHandling((__int64)a1, (__int64)a2);
+      return NtfsGlobalCorruptionHandling((__int64)a1, a2);
     }
     if ( LowPart == 590852 )
     {
-      return NtfsEncryptionKeyCtl((__int64)a1, (__int64)a2);
+      return NtfsEncryptionKeyCtl((__int64)a1, a2);
     }
     if ( NtfsStatusDebugFlags )
     {
@@ -164,13 +164,13 @@ LABEL_168:
   switch ( LowPart )
   {
     case 0x900BBu:
-      return NtfsReadUsnJournal((__int64)a1, (__int64)a2, 1, 0LL);
+      return NtfsReadUsnJournal((__int64)a1, a2, 1, 0LL);
     case 0x941E4u:
       return TxfFsctl((__int64)a1, a2);
     case 0x900A8u:
-      return NtfsGetReparsePoint((__int64)a1, (__int64)a2);
+      return NtfsGetReparsePoint((__int64)a1, a2);
     case 0x900EBu:
-      return NtfsReadFileUsnData((__int64)a1, (__int64)a2);
+      return NtfsReadFileUsnData((__int64)a1, a2);
     case 0x90240u:
       return NtfsOplockRequest((__int64)a1, a2);
   }
@@ -192,10 +192,10 @@ LABEL_168:
       case 0x9005Cu:
         return NtfsOplockRequest((__int64)a1, a2);
       case 0x90018u:
-        result = NtfsLockVolume(a1, (__int64)a2);
+        result = NtfsLockVolume(a1, a2);
         break;
       case 0x9001Cu:
-        result = NtfsUnlockVolume(a1, (__int64)a2);
+        result = NtfsUnlockVolume(a1, a2);
         break;
       case 0x90020u:
         v9 = a2;
@@ -204,24 +204,24 @@ LABEL_168:
         {
           return NtfsPostRequest(v10, v9, 1, 0);
         }
-        result = NtfsDismountVolume((__int64)a1, (__int64)a2, a3);
+        result = NtfsDismountVolume((__int64)a1, a2, a3);
         break;
       case 0x90028u:
-        result = NtfsIsVolumeMounted((__int64)a1, (__int64)a2);
+        result = NtfsIsVolumeMounted((__int64)a1, a2);
         break;
       case 0x9002Cu:
         goto LABEL_21;
       case 0x90030u:
-        result = NtfsMarkVolumeDirty((__int64)a1, (__int64)a2);
+        result = NtfsMarkVolumeDirty((__int64)a1, a2);
         break;
       case 0x9003Bu:
-        result = NtfsQueryRetrievalPointers((__int64)a1, (__int64)a2);
+        result = NtfsQueryRetrievalPointers((__int64)a1, a2);
         break;
       case 0x9003Cu:
         result = NtfsGetCompression((__int64)a1, a2);
         break;
       case 0x9004Fu:
-        result = NtfsSetBootloaderAccessed((__int64)a1, (__int64)a2);
+        result = NtfsSetBootloaderAccessed((__int64)a1, a2);
         break;
       case 0x90060u:
         result = NtfsGetStatistics((__int64)a1, a2);
@@ -236,7 +236,7 @@ LABEL_168:
         result = NtfsGetVolumeBitmap((__int64)a1, (__int64)a2);
         break;
       case 0x90073u:
-        result = NtfsGetRetrievalPointers((__int64)a1, (__int64)a2, 0);
+        result = NtfsGetRetrievalPointers((__int64)a1, a2, 0);
         break;
       case 0x90074u:
         result = NtfsDefragFile(a1, a2);
@@ -245,10 +245,10 @@ LABEL_168:
         result = NtfsIsVolumeDirty((__int64)a1, a2);
         break;
       case 0x90083u:
-        result = NtfsSetExtendedDasdIo((__int64)a1, (__int64)a2);
+        result = NtfsSetExtendedDasdIo((__int64)a1, a2);
         break;
       case 0x9008Fu:
-        result = NtfsFindFilesOwnedBySid((__int64)a1, (__int64)a2);
+        result = NtfsFindFilesOwnedBySid((__int64)a1, a2);
         break;
       case 0x90098u:
         result = NtfsSetObjectId((__int64)a1, (__int64)a2);
@@ -260,16 +260,16 @@ LABEL_168:
         result = NtfsDeleteObjectId((__int64)a1, (__int64)a2);
         break;
       case 0x900A4u:
-        result = NtfsSetReparsePoint((__int64)a1, (__int64)a2);
+        result = NtfsSetReparsePoint((__int64)a1, a2);
         break;
       case 0x900ACu:
         result = NtfsDeleteReparsePoint((__int64)a1, (__int64)a2);
         break;
       case 0x900B3u:
-        result = NtfsEnumerateUsnData((__int64)a1, (__int64)a2);
+        result = NtfsEnumerateUsnData((__int64)a1, a2);
         break;
       case 0x900BCu:
-        result = NtfsSetObjectIdExtendedInfo((__int64)a1, (__int64)a2);
+        result = NtfsSetObjectIdExtendedInfo((__int64)a1, a2);
         break;
       case 0x900C0u:
         result = NtfsCreateOrGetObjectId((__int64)a1, a2);
@@ -281,7 +281,7 @@ LABEL_168:
         result = NtfsSetEncryption((__int64)a1, a2);
         break;
       case 0x900DBu:
-        result = NtfsEncryptionFsctl((__int64)a1, (__int64)a2);
+        result = NtfsEncryptionFsctl((__int64)a1, a2);
         break;
       case 0x900DFu:
         result = NtfsWriteRawEncrypted((__int64)a1, (__int64)a2);
@@ -293,7 +293,7 @@ LABEL_168:
         result = NtfsCreateUsnJournal((__int64)a1, (_KPROCESS *)a2);
         break;
       case 0x900EFu:
-        result = NtfsWriteUsnCloseRecord((__int64)a1, (__int64)a2);
+        result = NtfsWriteUsnCloseRecord((__int64)a1, a2);
         break;
       case 0x900F0u:
         result = NtfsChangeVolumeSize((__int64)a1, a2, 0);
@@ -319,28 +319,28 @@ LABEL_168:
       switch ( LowPart )
       {
         case 0x90194u:
-          result = NtfsSetZeroOnDeallocate((__int64)a1, (__int64)a2);
+          result = NtfsSetZeroOnDeallocate((__int64)a1, a2);
           break;
         case 0x90198u:
-          result = NtfsSetRepairState((__int64)a1, (__int64)a2);
+          result = NtfsSetRepairState((__int64)a1, a2);
           break;
         case 0x9019Cu:
           result = NtfsGetRepairState((__int64)a1, a2);
           break;
         case 0x901A0u:
-          result = NtfsWaitForRepair((__int64)a1, (__int64)a2);
+          result = NtfsWaitForRepair((__int64)a1, a2);
           break;
         case 0x901A8u:
-          result = NtfsInitiateRepair((__int64)a1, (__int64)a2);
+          result = NtfsInitiateRepair((__int64)a1, a2);
           break;
         case 0x901B0u:
           result = NtfsChangeVolumeSize((__int64)a1, a2, 1);
           break;
         case 0x901B4u:
-          result = NtfsSetShortNameBehavior((__int64)a1, (__int64)a2);
+          result = NtfsSetShortNameBehavior((__int64)a1, a2);
           break;
         case 0x901ECu:
-          result = NtfsResetVolsnapBehaviorForVolume((__int64)a1, (__int64)a2);
+          result = NtfsResetVolsnapBehaviorForVolume((__int64)a1, a2);
           break;
         case 0x901F4u:
           result = NtfsGlobalSdUpdate((__int64)a1, a2);
@@ -376,10 +376,10 @@ LABEL_168:
           result = NtfsCorruptionHandling((__int64)a1, a2);
           break;
         case 0x90270u:
-          result = NtfsSetPurgeFailureMode((__int64)a1, (__int64)a2);
+          result = NtfsSetPurgeFailureMode((__int64)a1, a2);
           break;
         case 0x90277u:
-          result = NtfsQueryFileLayout((__int64)a1, (__int64)a2);
+          result = NtfsQueryFileLayout((__int64)a1, a2);
           break;
         case 0x90284u:
           result = NtfsQueryFileRegions((__int64)a1, a2);
@@ -401,24 +401,24 @@ LABEL_168:
   {
     if ( LowPart == 590804 )
     {
-      return NtfsQueryVolumeNumaInfo((__int64)a1, (__int64)a2);
+      return NtfsQueryVolumeNumaInfo((__int64)a1, a2);
     }
     switch ( LowPart )
     {
       case 0x902D0u:
-        result = NtfsWriteUsnReason((__int64)a1, (__int64)a2);
+        result = NtfsWriteUsnReason((__int64)a1, a2);
         break;
       case 0x902ECu:
         result = NtfsQueryStorageClasses((__int64)a1, a2);
         break;
       case 0x902F0u:
-        result = NtfsQueryRegionInfo((__int64)a1, (__int64)a2);
+        result = NtfsQueryRegionInfo((__int64)a1, a2);
         break;
       case 0x902F4u:
         result = NtfsUsnTrackModifiedRanges(a1, (__int64)a2);
         break;
       case 0x90348u:
-        result = NtfsCheckForSection(a1, (__int64)a2);
+        result = NtfsCheckForSection(a1, a2);
         break;
       case 0x9034Cu:
         result = NtfsSparseOverAllocate((__int64)a1, a2);
@@ -430,7 +430,7 @@ LABEL_168:
         {
           return NtfsPostRequest(v10, v9, 1, 0);
         }
-        result = NtfsInitiateFileMetadataOptimization((__int64)a1, (__int64)a2);
+        result = NtfsInitiateFileMetadataOptimization((__int64)a1, a2);
         break;
       case 0x90360u:
         v9 = a2;
@@ -442,17 +442,17 @@ LABEL_168:
         result = NtfsQueryFileMetadataOptimization((__int64)a1, a2);
         break;
       case 0x9037Cu:
-        result = NtfsCleanVolumeMetadata((__int64)a1, (__int64)a2);
+        result = NtfsCleanVolumeMetadata((__int64)a1, a2);
         break;
       case 0x9038Cu:
         result = NtfsGetStatisticsEx((__int64)a1, a2);
         break;
       case 0x9039Bu:
-        result = NtfsQueryDirectAccessExtents((__int64)a1, (__int64)a2);
+        result = NtfsQueryDirectAccessExtents((__int64)a1, a2);
         break;
       case 0x903ABu:
         LOBYTE(a4.LowPart) = 1;
-        result = NtfsReadUsnJournal((__int64)a1, (__int64)a2, 1, a4);
+        result = NtfsReadUsnJournal((__int64)a1, a2, 1, a4);
         break;
       default:
         goto LABEL_147;
@@ -465,7 +465,7 @@ LABEL_168:
     {
       if ( LowPart == 622792 )
       {
-        return NtfsZeroRange(a1, (__int64)a2);
+        return NtfsZeroRange(a1, a2);
       }
       if ( LowPart > 0x94160 )
       {
@@ -496,17 +496,17 @@ LABEL_168:
         v11 = LowPart - 598012;
         if ( !v11 )
         {
-          return NtfsSetBreakOnCorrupt((__int64)a1, (__int64)a2, 0);
+          return NtfsSetBreakOnCorrupt((__int64)a1, a2, 0);
         }
         v12 = v11 - 8;
         if ( !v12 )
         {
-          return NtfsToggleTraceVolume((__int64)a1, (__int64)a2);
+          return NtfsToggleTraceVolume((__int64)a1, a2);
         }
         v13 = v12 - 8395;
         if ( !v13 )
         {
-          return NtfsQueryAllocatedRanges((__int64)a1, (__int64)a2);
+          return NtfsQueryAllocatedRanges((__int64)a1, a2);
         }
         v14 = v13 - 79;
         if ( !v14 )
@@ -552,7 +552,7 @@ LABEL_147:
           }
           return NtfsPostRequest(v10, v9, 1, 0);
         case 0x9C340u:
-          return NtfsShuffleFile((__int64)a1, (__int64)a2);
+          return NtfsShuffleFile((__int64)a1, a2);
         case 0x9C420u:
           return NtfsRearrangeFile((__int64)a1, a2);
       }
@@ -600,7 +600,7 @@ LABEL_167:
   }
   if ( LowPart == 598008 )
   {
-    return NtfsSetBreakOnCorrupt((__int64)a1, (__int64)a2, 1);
+    return NtfsSetBreakOnCorrupt((__int64)a1, a2, 1);
   }
   switch ( LowPart )
   {
@@ -608,25 +608,25 @@ LABEL_167:
       result = NtfsQueryBadRanges((__int64)a1, (__int64 *)&a2->Type);
       break;
     case 0x903F0u:
-      result = NtfsSetDaxAllocAlignmentHint((__int64)a1, (__int64)a2);
+      result = NtfsSetDaxAllocAlignmentHint((__int64)a1, a2);
       break;
     case 0x9040Cu:
       result = NtfsSetReparsePointEx((__int64)a1, a2);
       break;
     case 0x90410u:
-      result = NtfsDefineStorageReserve(a1, (__int64)a2);
+      result = NtfsDefineStorageReserve(a1, a2);
       break;
     case 0x90414u:
-      result = NtfsQueryStorageReserve((__int64)a1, (__int64)a2);
+      result = NtfsQueryStorageReserve((__int64)a1, a2);
       break;
     case 0x90418u:
-      result = NtfsDeleteStorageReserve((__int64)a1, (__int64)a2);
+      result = NtfsDeleteStorageReserve((__int64)a1, a2);
       break;
     case 0x9041Cu:
-      result = NtfsRepairStorageReserve((__int64)a1, (__int64)a2);
+      result = NtfsRepairStorageReserve((__int64)a1, a2);
       break;
     case 0x9042Bu:
-      result = NtfsGetRetrievalPointers((__int64)a1, (__int64)a2, 1);
+      result = NtfsGetRetrievalPointers((__int64)a1, a2, 1);
       break;
     case 0x9042Cu:
 LABEL_21:
@@ -634,7 +634,7 @@ LABEL_21:
       result = 0LL;
       break;
     case 0x90447u:
-      result = NtfsQueryCachedRuns((__int64)a1, (__int64)a2);
+      result = NtfsQueryCachedRuns((__int64)a1, a2);
       break;
     case 0x90448u:
       result = NtfsManageBypassIo((__int64)a1, a2);

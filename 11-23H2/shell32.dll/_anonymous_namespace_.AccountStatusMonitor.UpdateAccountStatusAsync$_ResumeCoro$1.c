@@ -31,7 +31,7 @@
 // Hidden C++ exception states: #wind=2 #try_helpers=2
 void __fastcall anonymous_namespace_::AccountStatusMonitor::UpdateAccountStatusAsync__ResumeCoro_1(__int64 a1)
 {
-  HINSTANCE__ *v2; // rdx
+  IMAGE_DOS_HEADER *v2; // rdx
   __int64 v3; // rcx
   char v4; // r14
   int v5; // eax

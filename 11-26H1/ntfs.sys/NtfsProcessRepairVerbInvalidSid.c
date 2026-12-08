@@ -177,7 +177,7 @@ void __fastcall NtfsProcessRepairVerbInvalidSid(__int64 a1, __int64 a2, __int64 
       goto LABEL_80;
     }
     v17 = (unsigned __int64)(unsigned int)v15 << *(_BYTE *)(v8 + 492);
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(v8 + 48) + 184LL), 0LL, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(v8 + 48) + 184LL), 0LL, 0);
     v41 = 1;
     v19 = *(_QWORD *)(*(_QWORD *)(v8 + 48) + 32LL);
     v20 = v17 == v19;
@@ -333,7 +333,7 @@ LABEL_32:
               {
                 if ( v44 )
                 {
-                  NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(v8 + 104) + 184LL), *(_QWORD *)(v8 + 104), 0);
+                  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(v8 + 104) + 184LL), *(_QWORD *)(v8 + 104), 0);
                   v42 = 1;
                   if ( NtfsVerifySecurityIdExists((_QWORD *)a1, v50) )
                   {

@@ -49,16 +49,16 @@ void FxLibraryGlobalsQueryRegistrySettings()
   {
     if ( FxRegKey::_QueryULong(hWdf.m_Key, &ifrDisabledName, &ifrDisabled) >= 0 && ifrDisabled == 1 )
     {
-      unk_1400C8098 = 1;
+      FxLibraryGlobals.IfrDisabled = 1;
     }
-    unk_1400C8099 = 0;
+    FxLibraryGlobals.SleepStudyDisabled = 0;
     if ( FxRegKey::_QueryULong(hWdf.m_Key, &ssDisabledName, &ssDisabled) >= 0 && ssDisabled == 1 )
     {
-      unk_1400C8099 = 1;
+      FxLibraryGlobals.SleepStudyDisabled = 1;
     }
     if ( FxRegKey::_QueryULong(hWdf.m_Key, &dfxOptInName, &dfxOptIn) >= 0 )
     {
-      unk_1400C809A = dfxOptIn == 1;
+      FxLibraryGlobals.WdfDirectedPowerTransitionEnabled = dfxOptIn == 1;
     }
   }
   FxAutoRegKey::~FxAutoRegKey(&hWdf);

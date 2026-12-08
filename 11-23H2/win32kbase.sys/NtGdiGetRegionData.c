@@ -41,7 +41,7 @@ __int64 __fastcall NtGdiGetRegionData(struct HOBJ__ *a1, unsigned int a2, volati
   }
   if ( v6 )
   {
-    RegionData = GreGetRegionData(a1, a2, (__int64)v7);
+    RegionData = GreGetRegionData(a1, a2, (LPRGNDATA)v7);
     v6 = RegionData;
     if ( a3 )
     {

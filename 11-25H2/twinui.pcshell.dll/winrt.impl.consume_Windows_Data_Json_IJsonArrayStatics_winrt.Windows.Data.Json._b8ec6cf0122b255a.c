@@ -32,7 +32,7 @@ char __fastcall winrt::impl::consume_Windows_Data_Json_IJsonArrayStatics<winrt::
   v10 = 0LL;
   v12 = 0LL;
   v7 = *(__int64 (__fastcall **)(__int64 *, _QWORD, __int64 *, _BYTE *))(v6 + 56);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a3, &v10);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a3, &v10);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
   v8 = v7(v3, *a2, a3, v13);
   winrt::check_hresult((signed int *)&v10, v8, &v11);

@@ -116,7 +116,7 @@ LABEL_14:
         }
         v25[5] |= v26;
       }
-      if ( KiIsIntelPebsSupported((__int64)KeGetCurrentPrcb(), v11) )
+      if ( KiIsIntelPebsSupported(KeGetCurrentPrcb(), v11) )
       {
         v14 = *(_PROCESSOR_PROFILE_CONTROL_AREA **)(v12 + 34968);
         if ( v14 )

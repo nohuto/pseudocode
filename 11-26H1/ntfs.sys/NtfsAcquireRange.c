@@ -238,9 +238,9 @@ LABEL_20:
   else if ( v23 >= 0 )
   {
     *(_DWORD *)a6 |= 2 - ((a5 & 0x10) != 0);
-    v24 = *(_QWORD *)(a2 + 288) + 48LL;
+    v24 = *(_QWORD *)(a2 + 288);
     *(_QWORD *)(a6 + 16) = v15;
-    *(_QWORD *)(a6 + 8) = v24;
+    *(_QWORD *)(a6 + 8) = v24 + 48;
     result = 1;
     *(_QWORD *)(a6 + 24) = v17;
     return result;

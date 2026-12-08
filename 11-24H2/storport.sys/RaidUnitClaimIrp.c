@@ -68,7 +68,7 @@ __int64 __fastcall RaidUnitClaimIrp(__int64 a1, _IRP *a2, __int64 a3, __int64 a4
   _MDL *v57; // [rsp+88h] [rbp-60h] BYREF
   __int64 v58; // [rsp+90h] [rbp-58h]
   __int64 v59; // [rsp+98h] [rbp-50h]
-  __int64 v60; // [rsp+A0h] [rbp-48h]
+  unsigned __int64 v60; // [rsp+A0h] [rbp-48h]
   unsigned __int8 v61; // [rsp+F8h] [rbp+10h]
 
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
@@ -395,7 +395,7 @@ LABEL_41:
       *(_QWORD *)(SecurityContext + 56) = v48;
     }
   }
-  if ( (unsigned int)RaidAdapterMapBuffers(*v33, (__int64)a2) == -1073741670 )
+  if ( (unsigned int)RaidAdapterMapBuffers(*v33, a2) == -1073741670 )
   {
     if ( *(_BYTE *)(SecurityContext + 2) == 40 )
     {

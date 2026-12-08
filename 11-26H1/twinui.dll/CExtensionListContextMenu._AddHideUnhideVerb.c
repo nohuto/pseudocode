@@ -36,11 +36,11 @@ __int64 __fastcall CExtensionListContextMenu::_AddHideUnhideVerb(unsigned __int1
   wchar_t *v15; // rcx
   volatile int *v16; // rdx
   unsigned __int16 *v17; // rbx
-  __int64 (__fastcall *v18)(unsigned __int16 *, __int64); // r15
+  __int64 (__fastcall *v18)(unsigned __int16 *, unsigned __int16 *); // r15
   volatile int *v19; // rdx
   __int64 *v20; // rax
   volatile int *v21; // rdx
-  __int64 v22; // rdi
+  unsigned __int16 *v22; // rdi
   unsigned __int16 *v23; // rcx
   volatile int *v24; // rdx
   __int64 *v25; // rax
@@ -52,7 +52,7 @@ __int64 __fastcall CExtensionListContextMenu::_AddHideUnhideVerb(unsigned __int1
   unsigned __int16 *v32; // [rsp+38h] [rbp-51h] BYREF
   int v33; // [rsp+40h] [rbp-49h] BYREF
   unsigned __int16 *v34; // [rsp+48h] [rbp-41h] BYREF
-  __int64 v35; // [rsp+50h] [rbp-39h] BYREF
+  unsigned __int16 *v35; // [rsp+50h] [rbp-39h] BYREF
   _QWORD *v36; // [rsp+58h] [rbp-31h] BYREF
   _QWORD *v37; // [rsp+60h] [rbp-29h] BYREF
   __int64 v38[3]; // [rsp+68h] [rbp-21h] BYREF
@@ -76,7 +76,7 @@ __int64 __fastcall CExtensionListContextMenu::_AddHideUnhideVerb(unsigned __int1
       v10 = 0LL;
       v7 = -2147467259;
       if ( Windows::Internal::ResourceString::FindAndSize(
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              (v33 != 0) + 8903,
              v9,
              (const unsigned __int16 **)&v32,
@@ -85,7 +85,7 @@ __int64 __fastcall CExtensionListContextMenu::_AddHideUnhideVerb(unsigned __int1
         v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                 (LPVOID *)string,
                 (__int64)v32,
-                v31);
+                (IRawElementProviderSimple *)v31);
         v10 = (const unsigned __int16 *)string[0];
         v7 = v11;
       }
@@ -113,14 +113,14 @@ __int64 __fastcall CExtensionListContextMenu::_AddHideUnhideVerb(unsigned __int1
               Microsoft::WRL::ComPtr<CExtensionListContextMenu>::InternalAddRef((__int64 *)&v32, v16);
               v17 = v34;
               v37 = a2;
-              v18 = *(__int64 (__fastcall **)(unsigned __int16 *, __int64))(*(_QWORD *)v34 + 72LL);
+              v18 = *(__int64 (__fastcall **)(unsigned __int16 *, unsigned __int16 *))(*(_QWORD *)v34 + 72LL);
               Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v37);
               v38[0] = (__int64)a1;
               Microsoft::WRL::ComPtr<CExtensionListContextMenu>::InternalAddRef(v38, v19);
               v20 = Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Windows::UI::Popups::IUICommandInvokedHandler::___Windows::UI::Popups::IUICommand____::DelegateInvokeHelper_Windows::UI::Popups::IUICommandInvokedHandler__lambda_2dfee54058f8ea3ad17cc537c5a4a1c4___1_Windows::UI::Popups::IUICommand_____lambda_2dfee54058f8ea3ad17cc537c5a4a1c4___(
                       (__int64 *)&v32,
                       &v37);
-              v22 = *v20;
+              v22 = (unsigned __int16 *)*v20;
               *v20 = 0LL;
               v23 = v32;
               v35 = v22;
@@ -134,18 +134,18 @@ __int64 __fastcall CExtensionListContextMenu::_AddHideUnhideVerb(unsigned __int1
             }
             else
             {
-              v35 = (__int64)a1;
-              Microsoft::WRL::ComPtr<CExtensionListContextMenu>::InternalAddRef(&v35, v16);
+              v35 = a1;
+              Microsoft::WRL::ComPtr<CExtensionListContextMenu>::InternalAddRef((__int64 *)&v35, v16);
               v17 = v34;
               v37 = a2;
-              v18 = *(__int64 (__fastcall **)(unsigned __int16 *, __int64))(*(_QWORD *)v34 + 72LL);
+              v18 = *(__int64 (__fastcall **)(unsigned __int16 *, unsigned __int16 *))(*(_QWORD *)v34 + 72LL);
               Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v37);
               v38[0] = (__int64)a1;
               Microsoft::WRL::ComPtr<CExtensionListContextMenu>::InternalAddRef(v38, v24);
               v25 = Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Windows::UI::Popups::IUICommandInvokedHandler::___Windows::UI::Popups::IUICommand____::DelegateInvokeHelper_Windows::UI::Popups::IUICommandInvokedHandler__lambda_1f0d37c1bc908015e736bc9a9677aec6___1_Windows::UI::Popups::IUICommand_____lambda_1f0d37c1bc908015e736bc9a9677aec6___(
                       (__int64 *)&v32,
                       &v37);
-              v22 = *v25;
+              v22 = (unsigned __int16 *)*v25;
               *v25 = 0LL;
               v27 = v32;
               v35 = v22;
@@ -158,7 +158,7 @@ __int64 __fastcall CExtensionListContextMenu::_AddHideUnhideVerb(unsigned __int1
               }
             }
             v7 = v18(v17, v22);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v35);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
             lambda_c1e97813842de44209d4c29c64e5665c_::__lambda_c1e97813842de44209d4c29c64e5665c_((__int64 *)&v37, v28);
             if ( a1 )
             {

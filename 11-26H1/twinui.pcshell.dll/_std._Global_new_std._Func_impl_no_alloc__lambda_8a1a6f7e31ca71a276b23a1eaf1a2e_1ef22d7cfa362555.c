@@ -10,5 +10,5 @@ __int64 __fastcall std::_Global_new_std::_Func_impl_no_alloc__lambda_8a1a6f7e31c
         __int64 a1,
         __int64 a2)
 {
-  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)(*(_QWORD *)(a2 + 56) + 24LL));
+  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((RTL_SRWLOCK *)(*(_QWORD *)(a2 + 56) + 24LL));
 }

@@ -15,7 +15,7 @@ _BOOL8 __fastcall MiRebuildPartitionMemoryBlock(ULONG_PTR *a1)
 
   CurrentThread = KeGetCurrentThread();
   v3 = 1;
-  MiLockDynamicMemoryExclusive((__int64)a1, (__int64)CurrentThread);
+  MiLockDynamicMemoryExclusive((__int64)a1, CurrentThread);
   if ( a1[2786] )
   {
     if ( !a1[10] )
@@ -27,6 +27,6 @@ _BOOL8 __fastcall MiRebuildPartitionMemoryBlock(ULONG_PTR *a1)
       }
     }
   }
-  MiUnlockDynamicMemoryExclusive((__int64)a1, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive((__int64)a1, CurrentThread);
   return v3;
 }

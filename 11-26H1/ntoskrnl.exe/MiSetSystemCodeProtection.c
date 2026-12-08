@@ -63,7 +63,7 @@ __int64 __fastcall MiSetSystemCodeProtection(
   unsigned int *v30; // [rsp+30h] [rbp-88h]
   unsigned __int64 v31; // [rsp+38h] [rbp-80h]
   int v32; // [rsp+40h] [rbp-78h]
-  __int64 v33; // [rsp+48h] [rbp-70h] BYREF
+  unsigned __int64 v33; // [rsp+48h] [rbp-70h] BYREF
   __int64 v34; // [rsp+50h] [rbp-68h] BYREF
   unsigned __int64 v35; // [rsp+58h] [rbp-60h]
   unsigned __int64 v36; // [rsp+60h] [rbp-58h]
@@ -113,7 +113,7 @@ __int64 __fastcall MiSetSystemCodeProtection(
   }
   v13 = 0LL;
   v31 = 0LL;
-  v14 = MiLockWorkingSetShared((__int64)&unk_140E371C0);
+  v14 = MiLockWorkingSetShared((_KPROCESS *)&unk_140E371C0);
   v16 = 0LL;
   v41 = v14;
   v30 = 0LL;
@@ -157,9 +157,9 @@ LABEL_17:
         }
         MiUnlockPageTableInternal((__int64)&unk_140E371C0, v31);
         LOBYTE(v24) = v41;
-        MiUnlockWorkingSetShared(&unk_140E371C0, v24);
+        MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v24);
         v30 = MiOffsetToProtos(v36, v23, (unsigned __int64 *)&v34);
-        MiLockWorkingSetShared((__int64)&unk_140E371C0);
+        MiLockWorkingSetShared((_KPROCESS *)&unk_140E371C0);
         MiLockPageTableInternal((__int64)&unk_140E371C0, v31, 0);
         v15 = v34;
         v25 = v30;
@@ -210,7 +210,7 @@ LABEL_43:
         {
           do
           {
-            KeYieldProcessorEx((unsigned int *)&v33);
+            KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v33);
           }
           while ( *(__int64 *)(v19 + 24) < 0 );
         }
@@ -309,6 +309,6 @@ LABEL_12:
     MiUnlockPageTableInternal((__int64)&unk_140E371C0, v13);
   }
   LOBYTE(v15) = v41;
-  MiUnlockWorkingSetShared(&unk_140E371C0, v15);
+  MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v15);
   return v10;
 }

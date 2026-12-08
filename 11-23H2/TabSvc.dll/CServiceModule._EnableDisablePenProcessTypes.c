@@ -13,9 +13,9 @@
 
 __int64 __fastcall CServiceModule::_EnableDisablePenProcessTypes(CServiceModule *this, int a2)
 {
-  __int64 v4; // rcx
+  TRACEHANDLE Logger; // rcx
   int ManualOverride; // r15d
-  __int64 v6; // rcx
+  TRACEHANDLE v6; // rcx
   bool v7; // zf
   int v8; // eax
   unsigned int v9; // ebx
@@ -31,8 +31,8 @@ __int64 __fastcall CServiceModule::_EnableDisablePenProcessTypes(CServiceModule 
   __int16 v20; // [rsp+56h] [rbp-2Ah]
   _DWORD v21[6]; // [rsp+58h] [rbp-28h] BYREF
 
-  v4 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
-  if ( v4 )
+  Logger = WPP_GLOBAL_Control[1].Logger;
+  if ( Logger )
   {
     v16 = 56;
     *(_OWORD *)&v18[16] = 0LL;
@@ -44,10 +44,10 @@ __int64 __fastcall CServiceModule::_EnableDisablePenProcessTypes(CServiceModule 
     BYTE2(v17) = 1;
     *(_OWORD *)&v18[6] = MobTabEventGuid;
     WORD2(v17) = 1561;
-    EtwLogTraceEvent(v4, (__int64)&v16);
+    EtwLogTraceEvent(Logger, (__int64)&v16);
   }
   ManualOverride = GetManualOverride();
-  v6 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
+  v6 = WPP_GLOBAL_Control[1].Logger;
   if ( v6 )
   {
     v16 = 56;

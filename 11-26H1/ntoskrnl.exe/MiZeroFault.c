@@ -45,7 +45,7 @@ __int64 __fastcall MiZeroFault(__int64 a1, _BYTE *a2, unsigned int *a3, __int64 
   __int128 v28; // [rsp+50h] [rbp-31h]
   __int128 v29; // [rsp+60h] [rbp-21h]
   __m256i v30; // [rsp+70h] [rbp-11h]
-  void *retaddr; // [rsp+D8h] [rbp+57h]
+  __int64 retaddr; // [rsp+D8h] [rbp+57h]
   unsigned int v32; // [rsp+E0h] [rbp+5Fh] BYREF
   _BYTE *v33; // [rsp+E8h] [rbp+67h]
   unsigned int *v34; // [rsp+F0h] [rbp+6Fh]
@@ -88,7 +88,7 @@ __int64 __fastcall MiZeroFault(__int64 a1, _BYTE *a2, unsigned int *a3, __int64 
     }
   }
   Process = (__int64)CurrentThread->ApcState.Process;
-  v14 = MiCheckVirtualAddress(v8, (int *)&v32, (__int64 *)&BugCheckParameter2, &BugCheckParameter2.Blink);
+  v14 = MiCheckVirtualAddress(v8, (int *)&v32, &BugCheckParameter2, &BugCheckParameter2.Blink);
   Flink = BugCheckParameter2.Flink;
   v16 = v14;
   if ( BugCheckParameter2.Flink )

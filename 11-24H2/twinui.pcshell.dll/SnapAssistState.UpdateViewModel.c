@@ -34,7 +34,7 @@ void __fastcall SnapAssistState::UpdateViewModel(
   __int64 v11; // rcx
   __int64 v12; // r8
   void **v13; // r9
-  CWin32ApplicationView *v14; // rbx
+  struct IUnknown *v14; // rbx
   __int64 v15; // r8
   __int64 v16; // r9
   _OWORD *TargetRegion; // rax
@@ -75,13 +75,13 @@ void __fastcall SnapAssistState::UpdateViewModel(
   v10 = (*(__int64 (__fastcall **)(__int64, CWin32ApplicationView *))(*(_QWORD *)v8 + 56LL))(v8, v9);
   __abi_ThrowIfFailed(v10);
   __abi_winrt_ptr_dtor(v9);
-  v14 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
-                                   v11,
-                                   *(_QWORD *)(a1 + 168),
-                                   v12,
-                                   v13);
-  v24 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v14);
-  __abi_winrt_ptr_dtor(v14);
+  v14 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
+                             v11,
+                             *(_QWORD *)(a1 + 168),
+                             v12,
+                             v13);
+  v24 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v14);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v14);
   TargetRegion = SnapAssistState::GetTargetRegion(a1, pExceptionObject, v15, v16);
   v18 = (*(__int64 (__fastcall **)(__int64, _QWORD, CWin32ApplicationView *))(*(_QWORD *)a2 + 64LL))(
           a2,

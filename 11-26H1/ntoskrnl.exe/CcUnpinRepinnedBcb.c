@@ -52,7 +52,7 @@ void __stdcall CcUnpinRepinnedBcb(PVOID Bcb, BOOLEAN WriteThrough, PIO_STATUS_BL
         CcPerfLogFlushSection(0LL, v5, (_QWORD *)Bcb + 1, *((_DWORD *)Bcb + 1), 1u);
       }
       MmFlushSection(*(__int64 **)(v9 + 40), (unsigned __int64 *)Bcb + 1, *((unsigned int *)Bcb + 1), 0LL, IoStatus, 1);
-      ObFastDereferenceObjectDeferDelete((signed __int64 *)(v5 + 96), v9, 0x63536343u);
+      ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(v5 + 96), v9, 0x63536343u);
       if ( IoStatus->Status < 0 && !CcIsFatalWriteError(*((_QWORD *)Bcb + 22), IoStatus->Status) )
       {
         CcSetDirtyPinnedData(Bcb, 0LL);

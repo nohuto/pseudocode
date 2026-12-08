@@ -73,7 +73,7 @@ void __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
   v37 = 0;
   v40 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  SharedVm = MiGetSharedVm((__int64)&a1->Vm);
+  SharedVm = MiGetSharedVm(&a1->Vm);
   v4 = SharedVm;
   _InterlockedOr((volatile signed __int32 *)&a1->1124, 0x40u);
   if ( (p_Vm->Instance.Flags.u2 & 0x60) == 0x20 )
@@ -82,7 +82,7 @@ void __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
   }
   else if ( (p_Vm->Instance.Flags.u2 & 0x60) == 0x40 && *(_QWORD *)(SharedVm[4] + 40LL) )
   {
-    MiReleaseCommitForResetPages((__int64)a1);
+    MiReleaseCommitForResetPages(a1);
   }
   if ( p_Vm->Instance.WorkingSetSize != 1 || (p_Vm->Instance.Flags.u2 & 2) != 0 )
   {
@@ -106,7 +106,7 @@ void __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
       goto LABEL_56;
     }
     p_Vm->Instance.ExitOutswapGate = (_KGATE *)&v35;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -135,7 +135,7 @@ void __fastcall MmOutSwapProcess(struct _EPROCESS *a1)
   if ( v5 )
   {
 LABEL_56:
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v28 = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
@@ -160,7 +160,7 @@ LABEL_56:
   Blink->Flink = Flink;
   Flink->Blink = Blink;
   p_WorkingSetExpansionLinks->Flink = 0LL;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v14 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -237,7 +237,7 @@ LABEL_41:
     MiWritePteShadow((__int64)v22);
   }
   MiUnmapPageInHyperSpaceWorker((unsigned __int64)v22, v40);
-  MiLockAndDecrementShareCount(v21, 0);
+  MiLockAndDecrementShareCount((struct _KTHREAD *)v21, 0);
   KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
   v43 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v21 + 24), 0x3FuLL) )
@@ -256,7 +256,7 @@ LABEL_41:
   p_Vm->Instance.WorkingSetPrivateSize = 0LL;
   MiDecrementShareCount(v21);
   _InterlockedAnd64((volatile signed __int64 *)(v21 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v28 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

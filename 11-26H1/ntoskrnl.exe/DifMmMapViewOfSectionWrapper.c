@@ -33,7 +33,7 @@ __int64 __fastcall DifMmMapViewOfSectionWrapper(
   BOOLEAN v19; // di
   __int128 *j; // rbx
   PVOID v22; // [rsp+50h] [rbp-61h] BYREF
-  unsigned __int64 v23; // [rsp+58h] [rbp-59h]
+  __int64 v23; // [rsp+58h] [rbp-59h]
   __int64 v24; // [rsp+60h] [rbp-51h]
   __int64 *v25; // [rsp+68h] [rbp-49h]
   unsigned __int64 *v26; // [rsp+70h] [rbp-41h]
@@ -72,7 +72,8 @@ LABEL_7:
   v26 = a6;
   v25 = a7;
   LODWORD(v24) = a8;
-  v23 = __PAIR64__(a9, a10);
+  HIDWORD(v23) = a9;
+  LODWORD(v23) = a10;
   v30 = a2;
   v29 = a3;
   v28 = a4;

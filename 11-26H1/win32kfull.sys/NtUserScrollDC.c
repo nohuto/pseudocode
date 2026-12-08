@@ -26,7 +26,7 @@ _BOOL8 __fastcall NtUserScrollDC(
   __int64 v14; // rdx
   __int64 v15; // rcx
   BOOL v16; // edi
-  __int128 v18; // [rsp+60h] [rbp-98h] BYREF
+  struct tagRECT v18; // [rsp+60h] [rbp-98h] BYREF
   __int128 *v19; // [rsp+70h] [rbp-88h]
   __int128 *v20; // [rsp+78h] [rbp-80h]
   __int128 v21; // [rsp+80h] [rbp-78h] BYREF
@@ -38,7 +38,7 @@ _BOOL8 __fastcall NtUserScrollDC(
   v23 = 0LL;
   v11 = 0LL;
   v12 = 0LL;
-  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v18, 1LL);
+  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v18.left, 1LL);
   if ( a4 )
   {
     v21 = *UmpDetail::ReadFromUser<tagRECT>(&v18, a4);

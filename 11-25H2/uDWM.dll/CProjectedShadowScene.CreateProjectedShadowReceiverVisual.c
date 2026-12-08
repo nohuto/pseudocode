@@ -16,35 +16,35 @@
 // Hidden C++ exception states: #wind=3
 __int64 __fastcall CProjectedShadowScene::CreateProjectedShadowReceiverVisual(CProjectedShadowScene *this, __int64 a2)
 {
-  __int64 v4; // rbx
-  __int64 (__fastcall *v5)(__int64, GUID *, __int64 *); // rdi
+  void *v4; // rbx
+  __int64 (__fastcall *v5)(void *, GUID *, __int64 *); // rdi
   _QWORD *v6; // r15
   __int64 *v7; // rax
   int v8; // eax
   unsigned int v9; // edi
-  __int64 (__fastcall *v10)(__int64, _QWORD, HANDLE *); // rdi
+  __int64 (__fastcall *v10)(void *, _QWORD, HANDLE *); // rdi
   int v11; // eax
   __int64 v12; // rdx
-  __int64 (__fastcall *v13)(__int64, char *); // rdi
+  __int64 (__fastcall *v13)(void *, char *); // rdi
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   HANDLE hObject; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v17; // [rsp+60h] [rbp+18h] BYREF
+  RTL_SRWLOCK v17; // [rsp+60h] [rbp+18h] BYREF
 
   hObject = 0LL;
-  v4 = *(_QWORD *)(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6) + 32LL);
-  v17 = v4;
+  v4 = *(void **)(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6) + 32LL);
+  v17.Ptr = v4;
   if ( v4 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)v4 + 8LL))(v4);
   }
-  v5 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v4 + 216LL);
+  v5 = *(__int64 (__fastcall **)(void *, GUID *, __int64 *))(*(_QWORD *)v4 + 216LL);
   v6 = (_QWORD *)((char *)this + 48);
   v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<Windows::UI::Composition::IExpCompositionProjectedShadow>>((__int64 *)this + 6);
   v8 = v5(v4, &GUID_eacdd04c_117e_4e17_88f4_d1b12b0e3d89, v7);
   v9 = v8;
   if ( v8 >= 0 )
   {
-    v10 = *(__int64 (__fastcall **)(__int64, _QWORD, HANDLE *))(*(_QWORD *)v4 + 224LL);
+    v10 = *(__int64 (__fastcall **)(void *, _QWORD, HANDLE *))(*(_QWORD *)v4 + 224LL);
     wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::reset(
       &hObject,
       0LL);
@@ -52,13 +52,13 @@ __int64 __fastcall CProjectedShadowScene::CreateProjectedShadowReceiverVisual(CP
     v9 = v11;
     if ( v11 >= 0 )
     {
-      v13 = *(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v4 + 48LL);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 5);
+      v13 = *(__int64 (__fastcall **)(void *, char *))(*(_QWORD *)v4 + 48LL);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 5);
       v11 = v13(v4, (char *)this + 40);
       v9 = v11;
       if ( v11 >= 0 )
       {
-        v11 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v4 + 24LL))(v4);
+        v11 = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)v4 + 24LL))(v4);
         v9 = v11;
         if ( v11 >= 0 )
         {
@@ -66,7 +66,7 @@ __int64 __fastcall CProjectedShadowScene::CreateProjectedShadowReceiverVisual(CP
           v9 = v11;
           if ( v11 >= 0 )
           {
-            v11 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v4 + 24LL))(v4);
+            v11 = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)v4 + 24LL))(v4);
             v9 = v11;
             if ( v11 >= 0 )
             {
@@ -130,7 +130,7 @@ LABEL_24:
     (const char *)(unsigned int)v8);
   if ( v4 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)v4 + 16LL))(v4);
   }
   if ( (char *)hObject - 1 <= (char *)0xFFFFFFFFFFFFFFFDLL )
   {

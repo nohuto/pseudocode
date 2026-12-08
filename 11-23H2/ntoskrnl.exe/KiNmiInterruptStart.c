@@ -18,7 +18,7 @@
 
 void __fastcall KiNmiInterruptStart(
         __int64 a1,
-        __int64 a2,
+        __int64 _RDX,
         __int64 a3,
         __int64 a4,
         __int64 a5,
@@ -43,50 +43,50 @@ void __fastcall KiNmiInterruptStart(
   unsigned __int64 v23; // rax
   __int128 v24; // xmm4
   __int128 v25; // xmm5
-  __int64 v28; // rcx
-  __int64 v29; // r10
-  unsigned __int64 v30; // rax
+  __int64 v27; // rcx
+  __int64 v28; // r10
+  unsigned __int64 v29; // rax
   unsigned __int8 CurrentIrql; // al
-  unsigned __int8 v32; // cf
+  unsigned __int8 v31; // cf
   struct _KTHREAD *CurrentThread; // rcx
-  __int64 v37; // r9
-  __int64 v38; // r8
-  __int64 v39; // rdx
-  __int64 v40; // rcx
+  __int64 v36; // r9
+  __int64 v37; // r8
+  __int64 v38; // rdx
+  __int64 v39; // rcx
   ULONG_PTR BugCheckParameter4[5]; // [rsp+0h] [rbp-80h] BYREF
-  unsigned __int8 v42; // [rsp+28h] [rbp-58h]
-  unsigned __int8 v43; // [rsp+29h] [rbp-57h]
-  char v44; // [rsp+2Bh] [rbp-55h]
-  unsigned int v45; // [rsp+2Ch] [rbp-54h]
-  __int64 v46; // [rsp+30h] [rbp-50h]
-  __int64 v47; // [rsp+38h] [rbp-48h]
-  __int64 v48; // [rsp+40h] [rbp-40h]
-  __int64 v49; // [rsp+48h] [rbp-38h]
-  __int64 v50; // [rsp+50h] [rbp-30h]
-  __int64 v51; // [rsp+58h] [rbp-28h]
-  __int64 v52; // [rsp+60h] [rbp-20h]
-  unsigned __int64 v53; // [rsp+68h] [rbp-18h]
-  _OWORD v54[6]; // [rsp+70h] [rbp-10h] BYREF
-  unsigned __int64 v55; // [rsp+D0h] [rbp+50h]
-  __int64 v56; // [rsp+D8h] [rbp+58h]
-  __int16 v57; // [rsp+100h] [rbp+80h]
-  unsigned int v58; // [rsp+140h] [rbp+C0h]
-  __int64 (__fastcall *retaddr)(); // [rsp+168h] [rbp+E8h]
-  char v60; // [rsp+170h] [rbp+F0h]
+  unsigned __int8 v41; // [rsp+28h] [rbp-58h]
+  unsigned __int8 v42; // [rsp+29h] [rbp-57h]
+  char v43; // [rsp+2Bh] [rbp-55h]
+  unsigned int v44; // [rsp+2Ch] [rbp-54h]
+  __int64 v45; // [rsp+30h] [rbp-50h]
+  __int64 v46; // [rsp+38h] [rbp-48h]
+  __int64 v47; // [rsp+40h] [rbp-40h]
+  __int64 v48; // [rsp+48h] [rbp-38h]
+  __int64 v49; // [rsp+50h] [rbp-30h]
+  __int64 v50; // [rsp+58h] [rbp-28h]
+  __int64 v51; // [rsp+60h] [rbp-20h]
+  unsigned __int64 v52; // [rsp+68h] [rbp-18h]
+  _OWORD v53[6]; // [rsp+70h] [rbp-10h] BYREF
+  unsigned __int64 v54; // [rsp+D0h] [rbp+50h]
+  __int64 v55; // [rsp+D8h] [rbp+58h]
+  __int16 v56; // [rsp+100h] [rbp+80h]
+  unsigned int v57; // [rsp+140h] [rbp+C0h]
+  void *retaddr; // [rsp+168h] [rbp+E8h]
+  char v59; // [rsp+170h] [rbp+F0h]
 
-  v44 = 0;
-  v46 = v8;
-  v47 = a1;
-  v48 = a2;
-  v49 = a3;
-  v50 = a4;
-  v51 = v9;
-  v52 = v10;
-  if ( (v60 & 1) == 0 )
+  v43 = 0;
+  v45 = v8;
+  v46 = a1;
+  v47 = _RDX;
+  v48 = a3;
+  v49 = a4;
+  v50 = v9;
+  v51 = v10;
+  if ( (v59 & 1) == 0 )
   {
     __asm { rdsspq  rdx }
-    v56 = _RDX;
-    v53 = __readmsr(0xC0000101);
+    v55 = _RDX;
+    v52 = __readmsr(0xC0000101);
     v17 = __segmentlimit(0x50u);
     if ( v16 )
     {
@@ -97,14 +97,14 @@ void __fastcall KiNmiInterruptStart(
     {
       if ( (KeFeatureBits & 0x400000000LL) == 0 )
       {
-        __sgdt(v54);
-        v18 = *(_QWORD *)(*(_QWORD *)((char *)v54 + 2) - 8000LL);
+        __sgdt(v53);
+        v18 = *(_QWORD *)(*(_QWORD *)((char *)v53 + 2) - 8000LL);
 LABEL_8:
         v21 = v18;
         v22 = HIDWORD(v18);
         __writemsr(0xC0000101, __PAIR64__(v22, v21));
         v23 = __readcr2();
-        v55 = v23;
+        v54 = v23;
         KiSetSpecCtrlNmi(3221225729LL, v22);
         goto LABEL_20;
       }
@@ -120,7 +120,8 @@ LABEL_8:
     __asm { swapgs }
   }
   _mm_lfence();
-  if ( KeGetPcr()->Prcb.KernelShadowStackInitial )
+  _RCX = KeGetPcr()->Prcb.KernelShadowStackInitial;
+  if ( _RCX )
   {
     __asm { rdsspq  rdx }
     if ( _RDX == KeGetPcr()->Prcb.TransitionShadowStack + 8 )
@@ -132,42 +133,41 @@ LABEL_8:
       }
     }
   }
-  ((void (*)(void))KiSetSpecCtrlNmi)();
+  KiSetSpecCtrlNmi(_RCX, _RDX);
   if ( KiUserCetPl3SspCanonicalizeUpperMask )
   {
-    v28 = 1703LL;
-    v30 = __readmsr(0x6A7u);
-    if ( HIDWORD(v30) )
+    v27 = 1703LL;
+    v29 = __readmsr(0x6A7u);
+    if ( HIDWORD(v29) )
     {
-      v28 = HIDWORD(v30);
-      if ( (KiUserCetPl3SspCanonicalizeUpperMask & HIDWORD(v30)) != HIDWORD(v30) )
+      v27 = HIDWORD(v29);
+      if ( (KiUserCetPl3SspCanonicalizeUpperMask & HIDWORD(v29)) != HIDWORD(v29) )
       {
-        v28 = 1703LL;
-        __writemsr(0x6A7u, __PAIR64__((unsigned int)KiUserCetPl3SspCanonicalizeUpperMask & HIDWORD(v30), v30));
+        v27 = 1703LL;
+        __writemsr(0x6A7u, __PAIR64__((unsigned int)KiUserCetPl3SspCanonicalizeUpperMask & HIDWORD(v29), v29));
       }
     }
   }
-  v16 = (*(_BYTE *)(v29 + 3) & 3) == 0;
-  v57 = 0;
+  v16 = (*(_BYTE *)(v28 + 3) & 3) == 0;
+  v56 = 0;
   if ( !v16 )
   {
-    *(double *)&v11 = KiSaveDebugRegisterState(v28);
+    *(double *)&v11 = KiSaveDebugRegisterState(v27);
   }
 LABEL_20:
-  v45 = _mm_getcsr();
+  v44 = _mm_getcsr();
   _mm_setcsr(KeGetPcr()->Prcb.MxCsr);
-  v54[0] = v11;
-  v54[1] = v12;
-  v54[2] = v13;
-  v54[3] = v14;
-  v54[4] = v24;
-  v54[5] = v25;
+  v53[0] = v11;
+  v53[1] = v12;
+  v53[2] = v13;
+  v53[3] = v14;
+  v53[4] = v24;
+  v53[5] = v25;
   if ( KeGetPcr()->Prcb.DeepSleep )
   {
     KeWakeProcessor();
   }
-  if ( &ExpInterlockedPopEntrySListResume < (_UNKNOWN *)retaddr
-    && &ExpInterlockedPopEntrySListEnd >= (_UNKNOWN *)retaddr )
+  if ( &ExpInterlockedPopEntrySListResume < retaddr && &ExpInterlockedPopEntrySListEnd >= retaddr )
   {
     KiCheckForSListAddress((__int64)BugCheckParameter4);
   }
@@ -185,15 +185,12 @@ LABEL_20:
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(0xFuLL);
   }
-  v43 = CurrentIrql;
+  v42 = CurrentIrql;
   KiMcheckFastForward((ULONG_PTR)BugCheckParameter4, 1);
-  v32 = _bittestandset16(MK_FP(__GS__, 32806LL), 0);
-  if ( v32
-    || (v60 & 1) == 0
-    && (unsigned __int64)KiNmiInterruptStart <= (unsigned __int64)retaddr
-    && &KiNmiInterruptEnd > (_UNKNOWN *)retaddr
-    || (unsigned __int64)KiNmiInterruptShadow <= (unsigned __int64)retaddr
-    && &KiNmiInterruptShadowEnd > (_UNKNOWN *)retaddr )
+  v31 = _bittestandset16(MK_FP(__GS__, 32806LL), 0);
+  if ( v31
+    || (v59 & 1) == 0 && (char *)KiNmiInterruptStart <= retaddr && &KiNmiInterruptEnd > retaddr
+    || (char *)KiNmiInterruptShadow <= retaddr && &KiNmiInterruptShadowEnd > retaddr )
   {
     KiBugCheckDispatch(0x111u, 0LL, 0LL, 0LL);
   }
@@ -201,13 +198,13 @@ LABEL_20:
   __writegsbyte(0x8026u, 0);
   if ( (_DWORD)KiIrqlFlags )
   {
-    KzSetIrqlUnsafe(v43);
+    KzSetIrqlUnsafe(v42);
   }
   else
   {
-    __writecr8(v43);
+    __writecr8(v42);
   }
-  if ( (v60 & 1) != 0 )
+  if ( (v59 & 1) != 0 )
   {
     if ( (_BYTE)KeSmapEnabled )
     {
@@ -216,11 +213,11 @@ LABEL_20:
     CurrentThread = KeGetCurrentThread();
     if ( (CurrentThread->Header.LockNV & 0x10000) != 0 && (CurrentThread->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)CurrentThread);
+      KiCopyCounters(CurrentThread);
       CurrentThread = KeGetCurrentThread();
     }
-    _mm_setcsr(v45);
-    if ( v57 )
+    _mm_setcsr(v44);
+    if ( v56 )
     {
       KiRestoreDebugRegisterState(CurrentThread);
     }
@@ -237,15 +234,15 @@ LABEL_20:
         }
       }
     }
-    v37 = v50;
-    v38 = v49;
-    __writegsbyte(0x856u, v42);
+    v36 = v49;
+    v37 = v48;
+    __writegsbyte(0x856u, v41);
     if ( KeGetPcr()->Prcb.BpbKernelSpecCtrl )
     {
-      __writemsr(0x48u, v58);
+      __writemsr(0x48u, v57);
     }
-    v39 = v48;
-    v40 = v47;
+    v38 = v47;
+    v39 = v46;
     if ( (KiKvaShadow & 1) == 0 )
     {
       if ( (KeGetPcr()->Prcb.BpbState & 0x100) != 0 )
@@ -261,22 +258,22 @@ LABEL_20:
   }
   else
   {
-    _mm_setcsr(v45);
-    __writegsbyte(0x856u, v42);
+    _mm_setcsr(v44);
+    __writegsbyte(0x856u, v41);
     if ( KeGetPcr()->Prcb.BpbKernelSpecCtrl )
     {
-      __writemsr(0x48u, v58);
+      __writemsr(0x48u, v57);
     }
-    __writemsr(0xC0000101, v53);
-    __writecr2(v55);
-    v37 = v50;
-    v38 = v49;
-    v39 = v48;
-    v40 = v47;
+    __writemsr(0xC0000101, v52);
+    __writecr2(v54);
+    v36 = v49;
+    v37 = v48;
+    v38 = v47;
+    v39 = v46;
     if ( (KiKvaShadow & 1) == 0 )
     {
       __asm { iretq }
     }
   }
-  KiKernelIstExit(v40, v39, v38, v37, a5, a6, a7, a8);
+  KiKernelIstExit(v39, v38, v37, v36, a5, a6, a7, a8);
 }

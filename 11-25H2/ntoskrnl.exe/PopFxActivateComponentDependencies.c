@@ -101,7 +101,7 @@ LABEL_3:
     ExFreePoolWithTag(v11 - 7, 'MXFP');
   }
   v12 = *(_DWORD *)(a1 + 184) == 0;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd64((volatile signed __int64 *)(a1 + 128), 0LL);
   }
@@ -111,7 +111,7 @@ LABEL_3:
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v8);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
   }
   __writecr8(v8);
   return v12;

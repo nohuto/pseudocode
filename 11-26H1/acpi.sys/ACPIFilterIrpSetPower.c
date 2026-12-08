@@ -61,18 +61,15 @@ __int64 __fastcall ACPIFilterIrpSetPower(ULONG_PTR a1, _IRP *a2)
         v8[-1].FileObject = v8->FileObject;
         v8[-1].Control = 0;
         v9 = a2->Tail.Overlay.CurrentStackLocation;
-        v9[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))&ACPIDeviceIrpDeviceFilterRequest;
-        v9[-1].Context = &ACPIDeviceIrpCompleteRequest;
+        v9[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))ACPIDeviceIrpDeviceFilterRequest;
+        v9[-1].Context = ACPIDeviceIrpCompleteRequest;
         v9[-1].Control = -32;
         PoCallDriver(*(PDEVICE_OBJECT *)(v6 + 776), a2);
         return 259LL;
       }
       a2->IoStatus.Status = 0;
       _InterlockedAdd((volatile signed __int32 *)(v6 + 728), 1u);
-      ACPIBuildRegRequest(
-        a1,
-        (__int64)a2,
-        (void (__fastcall *)(__int64, __int64, _QWORD))&ACPIDeviceIrpDelayedDeviceOffRequest);
+      ACPIBuildRegRequest(a1, a2, (void (__fastcall *)(__int64, __int64, _QWORD))ACPIDeviceIrpDelayedDeviceOffRequest);
 LABEL_18:
       AMLIDereferenceHandleEx((volatile signed __int32 *)v7);
       return 259LL;
@@ -139,12 +136,12 @@ LABEL_18:
         KeReleaseSpinLock(&AcpiPowerLock, v16);
       }
     }
-    v12 = (void (__fastcall *)(__int64, __int64, __int64))&ACPIDeviceIrpDelayedDeviceOnRequest;
+    v12 = (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpDelayedDeviceOnRequest;
     if ( !v7 )
     {
       v12 = (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpForwardRequest;
     }
-    ACPIDeviceIrpDeviceRequest(a1, (__int64)a2, v12);
+    ACPIDeviceIrpDeviceRequest(a1, a2, v12);
     if ( v7 )
     {
       goto LABEL_18;
@@ -156,7 +153,7 @@ LABEL_18:
     _InterlockedAdd((volatile signed __int32 *)(DeviceExtension + 728), 1u);
     ACPIDeviceIrpWarmEjectRequest(
       (_QWORD *)DeviceExtension,
-      (__int64)a2,
+      a2,
       (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpForwardRequest,
       0);
   }

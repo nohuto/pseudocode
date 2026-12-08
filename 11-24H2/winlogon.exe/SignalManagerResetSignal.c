@@ -16,11 +16,11 @@ __int64 __fastcall SignalManagerResetSignal(PRTL_CRITICAL_SECTION CriticalSectio
   _QWORD *v9; // r8
 
   v4 = a2;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x15u, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x15u, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, a2);
   }
   RtlEnterCriticalSection(CriticalSection);
   v6 = (char *)CriticalSection[1].OwningThread + 4 * v4;
@@ -29,12 +29,12 @@ __int64 __fastcall SignalManagerResetSignal(PRTL_CRITICAL_SECTION CriticalSectio
     if ( (*(_BYTE *)(a3 + 8) & 2) != 0 )
     {
       --*v6;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         WPP_SF_dd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x16u,
           (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids,
           v4,
@@ -68,11 +68,11 @@ __int64 __fastcall SignalManagerResetSignal(PRTL_CRITICAL_SECTION CriticalSectio
     *(_OWORD *)v7 = 0LL;
     *((_QWORD *)v7 + 2) = 0LL;
   }
-  else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-         && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+         && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, v4);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x17u, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, v4);
   }
 LABEL_21:
   RtlLeaveCriticalSection(CriticalSection);

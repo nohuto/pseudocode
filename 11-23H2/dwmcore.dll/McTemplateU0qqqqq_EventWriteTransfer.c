@@ -43,7 +43,7 @@ ULONG __fastcall McTemplateU0qqqqq_EventWriteTransfer(
   v17 = &a7;
   v18 = 4LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_SCHEDULE_WFW_Stop,
            a3,
            6u,

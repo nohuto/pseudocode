@@ -41,7 +41,7 @@ __int64 __fastcall MiProtectPrivateMemory(
   __int64 v16; // rax
   __int64 result; // rax
   unsigned __int64 v18; // r14
-  __int64 v19; // rdi
+  _KPROCESS *v19; // rdi
   int v20; // ebx
   char v21; // al
   __int64 v22; // rdx
@@ -54,7 +54,7 @@ __int64 __fastcall MiProtectPrivateMemory(
   __int64 v29; // rbx
   __int64 v30; // rcx
   __int64 v31; // [rsp+30h] [rbp-61h] BYREF
-  struct _LIST_ENTRY **p_Blink; // [rsp+38h] [rbp-59h]
+  _KPROCESS *v32; // [rsp+38h] [rbp-59h]
   char v33; // [rsp+40h] [rbp-51h]
   char v34; // [rsp+41h] [rbp-50h]
   char v35; // [rsp+42h] [rbp-4Fh]
@@ -75,7 +75,7 @@ __int64 __fastcall MiProtectPrivateMemory(
   v38 = a4;
   v31 = a1;
   Process = KeGetCurrentThread()->ApcState.Process;
-  p_Blink = &Process[2].ReadyListHead.Blink;
+  v32 = (_KPROCESS *)((char *)Process + 1024);
   v13 = v35;
   if ( (a5 & 0x101) != 0 )
   {
@@ -111,9 +111,9 @@ __int64 __fastcall MiProtectPrivateMemory(
   v18 = v46[0];
   if ( !v46[0] || (result = MiChargeFullProcessCommitment((ULONG_PTR)Process, v46[0]), (int)result >= 0) )
   {
-    v19 = (__int64)p_Blink;
+    v19 = v32;
     v20 = (v15 >> 10) & 0x7F;
-    v21 = MiLockWorkingSetShared((__int64)p_Blink);
+    v21 = MiLockWorkingSetShared(v32);
     v23 = v42;
     v33 = v21;
     if ( v14 > v43 )
@@ -126,10 +126,10 @@ LABEL_29:
           MiFlushTbList(v44);
           MiReleaseProcessorFlushList();
         }
-        MiUnlockPageTableInternal(v19, v23);
+        MiUnlockPageTableInternal((__int64)v19, v23);
       }
       LOBYTE(v22) = v33;
-      MiUnlockWorkingSetShared(v19, v22);
+      MiUnlockWorkingSetShared((__int64)v19, v22);
       if ( v18 )
       {
         MiReturnFullProcessCommitment((ULONG_PTR)Process, v18);
@@ -156,12 +156,12 @@ LABEL_29:
             v44 = 0LL;
             v45 = 0LL;
           }
-          MiUnlockPageTableInternal(v19, v23);
+          MiUnlockPageTableInternal((__int64)v19, v23);
         }
-        if ( MiWorkingSetIsContended(v19, 0) || KeShouldYieldProcessor() )
+        if ( MiWorkingSetIsContended((__int64)v19, 0) || KeShouldYieldProcessor() )
         {
           LOBYTE(v28) = v33;
-          MiUnlockWorkingSetShared(v19, v28);
+          MiUnlockWorkingSetShared((__int64)v19, v28);
           MiLockWorkingSetShared(v19);
         }
       }
@@ -177,9 +177,9 @@ LABEL_29:
         v34 = 1;
         break;
       }
-      v19 = (__int64)p_Blink;
+      v19 = v32;
       v23 = 0LL;
-      MiLockWorkingSetShared((__int64)p_Blink);
+      MiLockWorkingSetShared(v32);
 LABEL_27:
       if ( v14 > v43 )
       {
@@ -222,14 +222,14 @@ LABEL_21:
       if ( (v14 & 0xFFF) == 0 )
       {
 LABEL_26:
-        v19 = (__int64)p_Blink;
+        v19 = v32;
         v23 = v42;
         goto LABEL_27;
       }
       if ( v14 > v43 )
       {
         v23 = v42;
-        v19 = (__int64)p_Blink;
+        v19 = v32;
         goto LABEL_28;
       }
     }

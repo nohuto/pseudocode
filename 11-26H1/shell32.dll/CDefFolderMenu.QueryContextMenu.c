@@ -44,7 +44,7 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
   unsigned int v13; // r14d
   UINT v14; // ebx
   BOOL v15; // r13d
-  int v16; // ebx
+  unsigned int v16; // ebx
   int v17; // eax
   int v18; // ecx
   UINT v19; // eax
@@ -158,7 +158,7 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
   }
   if ( (v13 & 1) == 0 )
   {
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 12);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 12);
     CDefFolderMenu::_InitDropTarget(v10);
   }
   v23 = uIDAdjust;

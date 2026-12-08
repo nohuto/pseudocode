@@ -45,7 +45,7 @@ __int64 __fastcall ExpQueryBootLoaderMetadata(void *a1, unsigned int a2, _DWORD 
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExBootLoaderMetadataLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExBootLoaderMetadataLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExBootLoaderMetadataLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExBootLoaderMetadataLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

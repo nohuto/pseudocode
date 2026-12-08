@@ -116,7 +116,7 @@ char NtfsZeroData(__int64 a1, __int64 a2, PFILE_OBJECT FileObject, char *a4, __i
         }
         else
         {
-          NtfsZeroEndOfSectorNonCached(a1, *(_QWORD *)(a1 + 104), a2);
+          NtfsZeroEndOfSectorNonCached(a1, *(_IRP **)(a1 + 104), a2, (__int64)a4);
         }
       }
       else

@@ -68,10 +68,10 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
   __int64 v42; // rdx
   unsigned __int64 v43; // r8
   __int64 v44; // rax
-  char *v45; // r10
+  detail::liberal_expansion_policy *v45; // r10
   char *v46; // r9
   __int64 v47; // rdx
-  char *v48; // rdi
+  _DWORD *v48; // rdi
   __int64 v49; // rcx
   char *v50; // rax
   char *v51; // rcx
@@ -84,7 +84,7 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
   __int64 v58; // rcx
   char *v59; // rax
   __m128i v60; // xmm1
-  char *v61; // r8
+  detail::liberal_expansion_policy *v61; // r8
   unsigned __int64 v62; // rsi
   float v63; // xmm7_4
   __int64 *v64; // rdx
@@ -92,7 +92,7 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
   float v66; // xmm8_4
   float *j; // rdx
   __int64 v68; // r10
-  char *v69; // r9
+  detail::liberal_expansion_policy *v69; // r9
   char *v70; // r8
   __int64 v71; // rdx
   unsigned __int64 v72; // r11
@@ -110,20 +110,20 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
   SIZE_T v85; // rax
   LPVOID v86; // rax
   __int64 v87; // r8
-  char *v88; // rdx
+  detail::liberal_expansion_policy *v88; // rdx
   LPVOID v89; // rbx
-  char *v90; // rcx
+  detail::liberal_expansion_policy *v90; // rcx
   bool v91; // zf
-  _QWORD *v92; // rcx
+  detail::liberal_expansion_policy *v92; // rcx
   unsigned __int64 v93; // rdi
   SIZE_T v94; // r9
   SIZE_T v95; // rax
   LPVOID v96; // rax
   __int64 v97; // r8
-  char *v98; // rdx
+  detail::liberal_expansion_policy *v98; // rdx
   LPVOID v99; // rbx
-  char *v100; // rcx
-  _QWORD *v101; // rcx
+  detail::liberal_expansion_policy *v100; // rcx
+  detail::liberal_expansion_policy *v101; // rcx
   _BYTE *v102; // r8
   _BYTE *v103; // r8
   _DWORD *v104; // rbx
@@ -140,10 +140,10 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
   unsigned __int64 v115; // rdi
   LPVOID v116; // rax
   __int64 v117; // r8
-  char *v118; // rdx
+  detail::liberal_expansion_policy *v118; // rdx
   LPVOID v119; // rbx
-  char *v120; // rcx
-  _QWORD *v121; // rcx
+  detail::liberal_expansion_policy *v120; // rcx
+  detail::liberal_expansion_policy *v121; // rcx
   unsigned __int64 v122; // rax
   unsigned __int64 v123; // rsi
   char *v124; // rdi
@@ -153,10 +153,10 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
   unsigned __int64 v128; // rdi
   LPVOID v129; // rax
   __int64 v130; // r8
-  char *v131; // rdx
+  detail::liberal_expansion_policy *v131; // rdx
   LPVOID v132; // rbx
-  char *v133; // rcx
-  _QWORD *v134; // rcx
+  detail::liberal_expansion_policy *v133; // rcx
+  detail::liberal_expansion_policy *v134; // rcx
   __int128 v135; // [rsp+28h] [rbp-E0h] BYREF
   signed __int64 v136; // [rsp+38h] [rbp-D0h]
   unsigned __int64 v137; // [rsp+48h] [rbp-C0h] BYREF
@@ -166,7 +166,7 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
   __m128i v141; // [rsp+78h] [rbp-90h] BYREF
   __int64 v142; // [rsp+88h] [rbp-80h]
   __m128i *v143; // [rsp+98h] [rbp-70h]
-  char *v144; // [rsp+A8h] [rbp-60h] BYREF
+  detail::liberal_expansion_policy *v144; // [rsp+A8h] [rbp-60h] BYREF
   __m128i v145; // [rsp+B8h] [rbp-50h]
   __int128 v146; // [rsp+C8h] [rbp-40h] BYREF
   __int64 v147; // [rsp+D8h] [rbp-30h]
@@ -216,7 +216,7 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
       }
       v86 = operator new[](v85);
       v87 = *((_QWORD *)a5 + 1);
-      v88 = *(char **)a5;
+      v88 = *(detail::liberal_expansion_policy **)a5;
       v141.m128i_i64[0] = (__int64)v86;
       v141.m128i_i64[1] = v16;
       v89 = v86;
@@ -229,7 +229,7 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
         v87,
         &v135,
         (__int64)v86);
-      v90 = *(char **)a5;
+      v90 = *(detail::liberal_expansion_policy **)a5;
       v91 = *(_QWORD *)a5 == (_QWORD)a5 + 24;
       v138 = 0LL;
       *(_QWORD *)a5 = v89;
@@ -238,7 +238,7 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
         v90 = 0LL;
       }
       operator delete(v90);
-      v92 = *(_QWORD **)a5;
+      v92 = *(detail::liberal_expansion_policy **)a5;
       *((_QWORD *)a5 + 1) = *(_QWORD *)a5 + 4 * v16;
       *((_QWORD *)a5 + 2) = (char *)v92 + 4 * v83;
       std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v138);
@@ -264,7 +264,7 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
       }
       v96 = operator new[](v95);
       v97 = *((_QWORD *)a6 + 1);
-      v98 = *(char **)a6;
+      v98 = *(detail::liberal_expansion_policy **)a6;
       v141.m128i_i64[0] = (__int64)v96;
       v99 = v96;
       v141.m128i_i64[1] = v18;
@@ -277,7 +277,7 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
         v97,
         &v135,
         (__int64)v96);
-      v100 = *(char **)a6;
+      v100 = *(detail::liberal_expansion_policy **)a6;
       v91 = *(_QWORD *)a6 == (_QWORD)a6 + 24;
       v138 = 0LL;
       *(_QWORD *)a6 = v99;
@@ -286,7 +286,7 @@ int __fastcall CoordMap::ComputeTexPositions<detail::vector_facade<float,detail:
         v100 = 0LL;
       }
       operator delete(v100);
-      v101 = *(_QWORD **)a6;
+      v101 = *(detail::liberal_expansion_policy **)a6;
       *((_QWORD *)a6 + 1) = *(_QWORD *)a6 + 4 * v18;
       *((_QWORD *)a6 + 2) = (char *)v101 + 4 * v93;
       std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v138);
@@ -534,7 +534,7 @@ LABEL_40:
         v115 = v114;
         v116 = operator new[](saturated_mul(v114, 4uLL));
         v117 = *((_QWORD *)a5 + 1);
-        v118 = *(char **)a5;
+        v118 = *(detail::liberal_expansion_policy **)a5;
         *(_QWORD *)&v135 = v116;
         v119 = v116;
         *((_QWORD *)&v135 + 1) = v137;
@@ -547,27 +547,27 @@ LABEL_40:
           v117,
           &v146,
           (__int64)v116);
-        v120 = *(char **)a5;
+        v120 = *(detail::liberal_expansion_policy **)a5;
         *(_QWORD *)a5 = v119;
         v144 = 0LL;
-        if ( v120 == (char *)a5 + 24 )
+        if ( v120 == (detail::liberal_expansion_policy *)((char *)a5 + 24) )
         {
           v120 = 0LL;
         }
         operator delete(v120);
-        v121 = *(_QWORD **)a5;
+        v121 = *(detail::liberal_expansion_policy **)a5;
         *((_QWORD *)a5 + 1) = *(_QWORD *)a5 + 4 * v137;
         *((_QWORD *)a5 + 2) = (char *)v121 + 4 * v115;
         std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v144);
         v43 = v137;
         v23 = 1LL;
       }
-      v45 = *(char **)a5;
+      v45 = *(detail::liberal_expansion_policy **)a5;
       v46 = (char *)*((_QWORD *)a5 + 1);
       v144 = v45;
-      v47 = (v46 - v45) >> 2;
+      v47 = (v46 - (char *)v45) >> 2;
       v25 = v47 - v43;
-      v48 = &v45[4 * v47];
+      v48 = (_DWORD *)((char *)v45 + 4 * v47);
       if ( !v48 )
       {
         goto LABEL_22;
@@ -589,7 +589,7 @@ LABEL_40:
         {
           goto LABEL_22;
         }
-        *(_DWORD *)v48 = *(_DWORD *)v46;
+        *v48 = *(_DWORD *)v46;
       }
       v23 = 1LL;
       if ( v25 > 1 )
@@ -600,7 +600,7 @@ LABEL_40:
         }
         *((_QWORD *)&v135 + 1) = v47;
         v136 = v47;
-        v25 = (unsigned __int64)&v45[4 * v43];
+        v25 = (unsigned __int64)v45 + 4 * v43;
         *(_QWORD *)&v135 = v45;
         v78 = 4 * v47 - 4 * v43 - 4;
         v79 = std::_Get_unwrapped_n<stdext::checked_array_iterator<enum IRenderTarget::Type *> &,__int64>(
@@ -615,7 +615,7 @@ LABEL_40:
       *((_QWORD *)a5 + 1) += 4LL;
       v36 = (unsigned __int64)(v51 + 1);
       v35 = (char *)v139[0];
-      *(float *)&v45[4 * v43] = v37;
+      *((float *)v45 + v43) = v37;
       v138 = (char *)v36;
       if ( v36 >= (unsigned __int64)v35 )
       {
@@ -690,11 +690,11 @@ LABEL_49:
     {
       break;
     }
-    v61 = (char *)v60.m128i_i64[0];
+    v61 = (detail::liberal_expansion_policy *)v60.m128i_i64[0];
     v52 = 0LL;
     v143 = 0LL;
     v62 = 0LL;
-    v144 = (char *)v60.m128i_i64[0];
+    v144 = (detail::liberal_expansion_policy *)v60.m128i_i64[0];
     if ( !v60.m128i_i64[0] )
     {
       goto LABEL_94;
@@ -783,12 +783,12 @@ LABEL_82:
       if ( (__int64)(*((_QWORD *)a6 + 2) - *((_QWORD *)a6 + 1)) >> 2 )
       {
 LABEL_83:
-        v69 = *(char **)a6;
+        v69 = *(detail::liberal_expansion_policy **)a6;
         v70 = (char *)*((_QWORD *)a6 + 1);
         v139[0] = v69;
-        v71 = (v70 - v69) >> 2;
+        v71 = (v70 - (char *)v69) >> 2;
         v72 = v71 - v9;
-        v73 = &v69[4 * v71];
+        v73 = (char *)v69 + 4 * v71;
         if ( !v73 )
         {
           goto LABEL_22;
@@ -818,14 +818,14 @@ LABEL_83:
           {
             *((_QWORD *)&v135 + 1) = v71;
             v136 = v71;
-            v80 = &v69[4 * v9];
+            v80 = (char *)v69 + 4 * v9;
             *(_QWORD *)&v135 = v69;
             v81 = 4 * v71 - 4 * v9 - 4;
             v82 = std::_Get_unwrapped_n<stdext::checked_array_iterator<enum IRenderTarget::Type *> &,__int64>(
                     &v135,
                     -(v81 >> 2));
             memmove_0((void *)(v82 - v81), v80, v81);
-            v69 = (char *)v139[0];
+            v69 = (detail::liberal_expansion_policy *)v139[0];
             goto LABEL_89;
           }
 LABEL_22:
@@ -836,7 +836,7 @@ LABEL_89:
         *((_QWORD *)a6 + 1) += 4LL;
         v52 = (unsigned __int64)v76->m128i_u64 + 1;
         v61 = v144;
-        *(float *)&v69[4 * v9] = v63;
+        *((float *)v69 + v9) = v63;
         v143 = (__m128i *)v52;
         if ( v52 >= (unsigned __int64)v61 )
         {
@@ -856,7 +856,7 @@ LABEL_89:
       v128 = v127;
       v129 = operator new[](saturated_mul(v127, 4uLL));
       v130 = *((_QWORD *)a6 + 1);
-      v131 = *(char **)a6;
+      v131 = *(detail::liberal_expansion_policy **)a6;
       *(_QWORD *)&v135 = v129;
       v132 = v129;
       *((_QWORD *)&v135 + 1) = v9;
@@ -869,15 +869,15 @@ LABEL_89:
         v130,
         &v146,
         (__int64)v129);
-      v133 = *(char **)a6;
+      v133 = *(detail::liberal_expansion_policy **)a6;
       *(_QWORD *)a6 = v132;
       v139[0] = 0LL;
-      if ( v133 == (char *)a6 + 24 )
+      if ( v133 == (detail::liberal_expansion_policy *)((char *)a6 + 24) )
       {
         v133 = 0LL;
       }
       operator delete(v133);
-      v134 = *(_QWORD **)a6;
+      v134 = *(detail::liberal_expansion_policy **)a6;
       *((_QWORD *)a6 + 1) = *(_QWORD *)a6 + 4 * v9;
       *((_QWORD *)a6 + 2) = (char *)v134 + 4 * v128;
       std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>(v139);

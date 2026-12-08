@@ -13,12 +13,12 @@
 void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmFeEmpty(__int64 a1)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v2; // rsi
+  _EX_RUNDOWN_REF *v2; // rsi
   char *v4; // rdx
   struct _KTHREAD *v5; // rax
 
   CurrentThread = KeGetCurrentThread();
-  v2 = (volatile signed __int64 *)(a1 + 440);
+  v2 = (_EX_RUNDOWN_REF *)(a1 + 440);
   --CurrentThread->SpecialApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 440), 0);
   v4 = *(char **)(a1 + 448);
@@ -29,7 +29,7 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmFeEmpty(__int64 a1)
       v4);
   }
   *(_OWORD *)(a1 + 448) = 0LL;
-  if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v2);
   }

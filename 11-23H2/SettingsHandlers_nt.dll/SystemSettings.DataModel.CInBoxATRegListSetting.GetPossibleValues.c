@@ -58,7 +58,7 @@ __int64 __fastcall SystemSettings::DataModel::CInBoxATRegListSetting::GetPossibl
     v8 = (__int64 *)((char *)this + 280);
     if ( !*((_QWORD *)this + 35) )
     {
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 35);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)this + 35);
       *v8 = 0LL;
       v9 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
       v22 = v9;
@@ -133,7 +133,7 @@ __int64 __fastcall SystemSettings::DataModel::CInBoxATRegListSetting::GetPossibl
     v19 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
             *v8,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-            a2);
+            (struct IInspectable *)a2);
     v20 = v19;
     if ( v19 >= 0 )
     {

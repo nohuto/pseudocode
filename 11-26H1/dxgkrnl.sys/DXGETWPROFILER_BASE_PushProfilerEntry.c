@@ -615,13 +615,13 @@
  *     DxgkLogInternalTriageEvent
  */
 
-char __fastcall DXGETWPROFILER_BASE_PushProfilerEntry(__int64 a1, int a2)
+char __fastcall DXGETWPROFILER_BASE_PushProfilerEntry(GUID *a1, int a2)
 {
   struct DXGTHREAD *Current; // rax
   struct DXGTHREAD *v5; // rbx
   int v6; // eax
 
-  if ( *(_QWORD *)(a1 + 8) )
+  if ( *(_QWORD *)a1->Data4 )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 383;
@@ -631,7 +631,7 @@ char __fastcall DXGETWPROFILER_BASE_PushProfilerEntry(__int64 a1, int a2)
   if ( (unsigned __int8)Current < 2u )
   {
     Current = DXGTHREAD::GetCurrent();
-    *(_QWORD *)(a1 + 8) = Current;
+    *(_QWORD *)a1->Data4 = Current;
     v5 = Current;
     if ( Current )
     {

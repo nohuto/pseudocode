@@ -12,5 +12,5 @@ __int64 PopEsExitSleep()
 {
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopEsLock);
   PopEsStartTelemetry();
-  return PopReleaseRwLock(&PopEsLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopEsLock);
 }

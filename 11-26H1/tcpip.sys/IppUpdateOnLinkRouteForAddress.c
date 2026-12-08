@@ -19,7 +19,7 @@ __int64 __fastcall IppUpdateOnLinkRouteForAddress(__int64 a1, __int64 a2, int a3
   __int64 result; // rax
   __int16 v10; // cx
   __m256i v11; // [rsp+60h] [rbp-58h] BYREF
-  __int128 v12; // [rsp+80h] [rbp-38h] BYREF
+  IN6_ADDR v12; // [rsp+80h] [rbp-38h] BYREF
 
   memset(&v11, 0, 29);
   v5 = *(_DWORD *)(a2 + 188);
@@ -38,7 +38,7 @@ __int64 __fastcall IppUpdateOnLinkRouteForAddress(__int64 a1, __int64 a2, int a3
   {
     return 0LL;
   }
-  CopyPrefix((__int64)&v12, **(_QWORD **)(a2 + 16), v5, *(unsigned __int16 *)(v6 + 6));
+  CopyPrefix(&v12, **(IN6_ADDR ***)(a2 + 16), v5, *(unsigned __int16 *)(v6 + 6));
   result = IppUpdateUnicastRouteUnderLock(
              a3,
              *(_QWORD **)(a2 + 8),

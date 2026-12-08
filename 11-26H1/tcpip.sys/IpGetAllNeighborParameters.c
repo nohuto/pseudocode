@@ -48,7 +48,7 @@ __int64 __fastcall IpGetAllNeighborParameters(__int64 a1)
   v4 = *(_QWORD *)(*(_QWORD *)a1 + 32LL);
   memset(&v22, 0, sizeof(v22));
   v5 = *(unsigned __int16 *)(*(_QWORD *)(v4 + 16) + 6LL);
-  IppGetThreadCompartmentInfo(v4, (__int64)&v22);
+  IppGetThreadCompartmentInfo(v4, &v22);
   v6 = *(_DWORD *)(a1 + 32);
   if ( v6 )
   {

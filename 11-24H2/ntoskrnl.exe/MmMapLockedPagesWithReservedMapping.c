@@ -124,7 +124,7 @@ PVOID __stdcall MmMapLockedPagesWithReservedMapping(
       if ( !--v9 )
       {
         return (PVOID)MiMapMdlCommon(
-                        (char *)MemoryDescriptorList,
+                        MemoryDescriptorList,
                         (((unsigned __int64)MappingAddress >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL,
                         0LL,
                         4,

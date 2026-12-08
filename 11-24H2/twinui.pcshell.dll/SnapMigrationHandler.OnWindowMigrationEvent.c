@@ -117,12 +117,7 @@ void __fastcall SnapMigrationHandler::OnWindowMigrationEvent(
       &v40);
     if ( v17 != v18 || !Geometry::operator==(&v39, &v38) )
     {
-      v19 = (struct tagRECT *)SnapLayoutHelpers::ComputeMigrationInfo(
-                                (__int64)v36,
-                                &v40,
-                                &v39.left,
-                                (unsigned int *)&v38,
-                                v18);
+      v19 = (struct tagRECT *)SnapLayoutHelpers::ComputeMigrationInfo((__int64)v36, &v40, &v39.left, &v38, v18);
       left = v19[1].left;
       v37 = *v19;
       v21 = _mm_srli_si128((__m128i)v37, 8).m128i_u64[0];

@@ -21,13 +21,13 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CActionCenterExperienceManager::QueryInterface(
         CActionCenterExperienceManager *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   _DWORD *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r9
-  _DWORD *v6; // rdx
+  GUID *v6; // rdx
   _DWORD *v7; // rcx
   _DWORD *v8; // rcx
   _QWORD *v9; // r8

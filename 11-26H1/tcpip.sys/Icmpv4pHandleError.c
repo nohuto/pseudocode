@@ -30,10 +30,10 @@ void __fastcall Icmpv4pHandleError(__int64 a1, __int64 a2)
   __int128 v15; // xmm13
   __int128 v16; // xmm14
   __int128 v17; // xmm15
-  _WORD *DataBuffer; // r14
+  IN6_ADDR *DataBuffer; // r14
   unsigned __int8 v19; // di
   __int64 v20; // rcx
-  _WORD *v21; // rdx
+  IN6_ADDR *v21; // rdx
   __int64 v22; // rdi
   int *v23; // r8
   int *v24; // rax
@@ -80,8 +80,8 @@ void __fastcall Icmpv4pHandleError(__int64 a1, __int64 a2)
     LogIcmpReceiveDrop((__int64)&Ipv4Global, *(_BYTE *)a1, *(_BYTE *)(a1 + 1), 6, 62, (__int64 *)a2, 0, -536854120);
     goto LABEL_19;
   }
-  DataBuffer = NdisGetDataBuffer(v5, 0x14u, Storage, 4u, 0);
-  v19 = 4 * (*(_BYTE *)DataBuffer & 0xF);
+  DataBuffer = (IN6_ADDR *)NdisGetDataBuffer(v5, 0x14u, Storage, 4u, 0);
+  v19 = 4 * (DataBuffer->u.Byte[0] & 0xF);
   if ( v19 > 0x14u )
   {
     if ( v5->DataLength < v19 )
@@ -92,7 +92,7 @@ LABEL_27:
       LogIcmpReceiveDrop((__int64)&Ipv4Global, *(_BYTE *)a1, *(_BYTE *)(a1 + 1), v28, 62, (__int64 *)a2, 0, -536854120);
       goto LABEL_19;
     }
-    DataBuffer = NdisGetDataBuffer(v5, v19, Storage, 4u, 0);
+    DataBuffer = (IN6_ADDR *)NdisGetDataBuffer(v5, v19, Storage, 4u, 0);
   }
   NetioAdvanceNetBuffer(v5, v19);
   *(_DWORD *)(a2 + 48) += v19;
@@ -104,12 +104,12 @@ LABEL_27:
   *(_BYTE *)(a2 + 161) = *(_BYTE *)(a1 + 1);
   *(_DWORD *)(a2 + 164) = *(_DWORD *)(a1 + 4);
   *(_QWORD *)(a2 + 8) = v2;
-  *(_QWORD *)(a2 + 24) = DataBuffer + 8;
-  *(_DWORD *)(a2 + 20) = IppGetExternalScopeId(*(_DWORD **)(*(_QWORD *)(a2 + 216) + 8LL), DataBuffer + 8);
+  *(_QWORD *)(a2 + 24) = DataBuffer + 1;
+  *(_DWORD *)(a2 + 20) = IppGetExternalScopeId(*(_DWORD **)(*(_QWORD *)(a2 + 216) + 8LL), DataBuffer + 1);
   v20 = *(_QWORD *)(a2 + 216);
   *(_QWORD *)(a2 + 32) = v20;
-  *(_DWORD *)(a2 + 44) = *((unsigned __int8 *)DataBuffer + 9);
-  v21 = *(_WORD **)(a2 + 264);
+  *(_DWORD *)(a2 + 44) = DataBuffer->u.Byte[9];
+  v21 = *(IN6_ADDR **)(a2 + 264);
   *(_QWORD *)(a2 + 168) = v21;
   *(_DWORD *)(a2 + 176) = IppGetExternalScopeId(*(_DWORD **)(v20 + 8), v21);
   do

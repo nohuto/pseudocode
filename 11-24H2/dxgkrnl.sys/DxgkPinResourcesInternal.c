@@ -36,7 +36,7 @@ __int64 __fastcall DxgkPinResourcesInternal(struct _D3DKMT_PINRESOURCES *a1, __i
   struct DXGPROCESS *Current; // rax
   struct _KTHREAD **v5; // rbx
   char v6; // r12
-  struct _D3DKMT_PINRESOURCES *v7; // rdx
+  const volatile void *v7; // rdx
   DXGDEVICE *v8; // r14
   __int64 v9; // r15
   __int64 v10; // rcx
@@ -127,7 +127,7 @@ __int64 __fastcall DxgkPinResourcesInternal(struct _D3DKMT_PINRESOURCES *a1, __i
   v7 = a1;
   if ( (unsigned __int64)a1 >= MmUserProbeAddress )
   {
-    v7 = (struct _D3DKMT_PINRESOURCES *)MmUserProbeAddress;
+    v7 = (const volatile void *)MmUserProbeAddress;
   }
   RtlCopyVolatileMemory(&Destination, v7, 0x20uLL);
   v46 = 0LL;

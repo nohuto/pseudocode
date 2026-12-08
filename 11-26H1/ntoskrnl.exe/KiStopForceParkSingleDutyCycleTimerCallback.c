@@ -17,7 +17,7 @@ __int64 __fastcall KiStopForceParkSingleDutyCycleTimerCallback(__int64 a1, __int
   __int64 v7; // [rsp+48h] [rbp+10h] BYREF
 
   v7 = 0LL;
-  KiAcquirePrcbLocksForIsolationUnit(a2, 0, &v7);
+  KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)a2, 0, &v7);
   v3 = *(_QWORD *)(a2 + 34672);
   if ( *(_DWORD *)(v3 + 336) == 2 )
   {

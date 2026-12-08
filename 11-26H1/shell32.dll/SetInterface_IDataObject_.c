@@ -9,7 +9,7 @@
 
 __int64 __fastcall SetInterface<IDataObject>(__int64 *a1, __int64 (__fastcall ***a2)(_QWORD, GUID *, __int64 *))
 {
-  SafeRelease<IUpdatableItemSet>(a1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)a1);
   if ( a2 )
   {
     return (**a2)(a2, &GUID_0000010e_0000_0000_c000_000000000046, a1);

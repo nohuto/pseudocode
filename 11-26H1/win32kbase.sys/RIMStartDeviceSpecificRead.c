@@ -35,31 +35,30 @@ __int64 __fastcall RIMStartDeviceSpecificRead(__int64 a1, __int64 a2, __int64 a3
   __int64 v18; // rdi
   __int64 v19; // rax
   __int64 v20; // rdx
-  __int64 v21; // r8
-  unsigned __int8 v22; // cl
-  char v23; // si
-  char v24; // r14
+  unsigned __int8 v21; // cl
+  char v22; // si
+  char v23; // r14
   __int64 UserSessionState; // rax
-  int v26; // edx
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  __int64 v29; // r9
-  char v30; // si
-  char v31; // r14
-  int v32; // edx
-  __int64 v33; // rcx
-  __int64 v34; // r8
-  __int64 v35; // r9
-  __int64 v36; // rax
-  int v37; // edx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // r9
+  int v25; // edx
+  __int64 v26; // rcx
+  __int64 v27; // r8
+  __int64 v28; // r9
+  char v29; // si
+  char v30; // r14
+  int v31; // edx
+  __int64 v32; // rcx
+  __int64 v33; // r8
+  __int64 v34; // r9
+  __int64 v35; // rax
+  int v36; // edx
+  __int64 v37; // rcx
+  __int64 v38; // r8
+  __int64 v39; // r9
   PIO_STATUS_BLOCK IoStatusBlock; // [rsp+20h] [rbp-40h]
   PIO_STATUS_BLOCK IoStatusBlocka; // [rsp+20h] [rbp-40h]
   LARGE_INTEGER ByteOffset; // [rsp+A8h] [rbp+48h] BYREF
-  const WCHAR *v44; // [rsp+B0h] [rbp+50h] BYREF
-  const WCHAR *v45; // [rsp+B8h] [rbp+58h] BYREF
+  const WCHAR *v43; // [rsp+B0h] [rbp+50h] BYREF
+  const WCHAR *v44; // [rsp+B8h] [rbp+58h] BYREF
 
   if ( (*(_DWORD *)(a2 + 168) & 0x2000) != 0 )
   {
@@ -129,7 +128,7 @@ LABEL_9:
         v13 = ZwReadFile(
                 v12,
                 0LL,
-                rimInputApc,
+                (PIO_APC_ROUTINE)rimInputApc,
                 (PVOID)a2,
                 (PIO_STATUS_BLOCK)(a2 + 240),
                 Buffer,
@@ -157,22 +156,22 @@ LABEL_9:
         {
           ObfDereferenceObject(*(PVOID *)(a2 + 32));
           if ( (v11 == -1073741670 || v11 == -1073741663 || v11 == -1073741801)
-            && (v22 = *(_BYTE *)(a2 + 188), *(_BYTE *)(a2 + 188) = v22 + 1, v22 < 5u) )
+            && (v21 = *(_BYTE *)(a2 + 188), *(_BYTE *)(a2 + 188) = v21 + 1, v21 < 5u) )
           {
             if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
               || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-              || (v23 = 1, WPP_GLOBAL_Control->Level < 2u) )
+              || (v22 = 1, WPP_GLOBAL_Control->Level < 2u) )
             {
-              v23 = 0;
+              v22 = 0;
             }
-            v24 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-            if ( v23 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+            v23 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+            if ( v22 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
             {
-              UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v20, v21);
+              UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
               WPP_RECORDER_AND_TRACE_SF_qqd(
                 WPP_GLOBAL_Control->Logger,
+                v22,
                 v23,
-                v24,
                 *(void **)(UserSessionState + 20504),
                 2u,
                 1u,
@@ -186,17 +185,17 @@ LABEL_9:
               && (qword_1402ABF30 & 0x400000000000LL) != 0
               && (qword_1402ABF38 & 0x400000000000LL) == qword_1402ABF38 )
             {
-              v26 = *(_DWORD *)(a2 + 48);
-              v44 = *(const WCHAR **)(a2 + 200);
+              v25 = *(_DWORD *)(a2 + 48);
+              v43 = *(const WCHAR **)(a2 + 200);
               ByteOffset.LowPart = v11;
-              v45 = RimDeviceTypeToRimInputTypeString(a2, v26);
+              v44 = RimDeviceTypeToRimInputTypeString(a2, v25);
               _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
-                v27,
+                v26,
                 byte_140288888,
+                v27,
                 v28,
-                v29,
-                &v45,
                 &v44,
+                &v43,
                 (__int64)&ByteOffset);
             }
             *(_DWORD *)(a2 + 168) &= ~0x80u;
@@ -206,19 +205,19 @@ LABEL_9:
           {
             if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
               || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-              || (v30 = 1, WPP_GLOBAL_Control->Level < 2u) )
+              || (v29 = 1, WPP_GLOBAL_Control->Level < 2u) )
             {
-              v30 = 0;
+              v29 = 0;
             }
-            v31 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-            if ( v30 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+            v30 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+            if ( v29 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
             {
-              v36 = W32GetUserSessionState(WPP_GLOBAL_Control, v20, v21);
+              v35 = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
               WPP_RECORDER_AND_TRACE_SF_qqd(
                 WPP_GLOBAL_Control->Logger,
+                v29,
                 v30,
-                v31,
-                *(void **)(v36 + 20504),
+                *(void **)(v35 + 20504),
                 2u,
                 1u,
                 0xBu,
@@ -231,17 +230,17 @@ LABEL_9:
               && (qword_1402ABF30 & 0x400000000000LL) != 0
               && (qword_1402ABF38 & 0x400000000000LL) == qword_1402ABF38 )
             {
-              v32 = *(_DWORD *)(a2 + 48);
-              v44 = *(const WCHAR **)(a2 + 200);
+              v31 = *(_DWORD *)(a2 + 48);
+              v43 = *(const WCHAR **)(a2 + 200);
               ByteOffset.LowPart = v11;
-              v45 = RimDeviceTypeToRimInputTypeString(a2, v32);
+              v44 = RimDeviceTypeToRimInputTypeString(a2, v31);
               _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
-                v33,
+                v32,
                 byte_1402888DF,
+                v33,
                 v34,
-                v35,
-                &v45,
                 &v44,
+                &v43,
                 (__int64)&ByteOffset);
             }
           }
@@ -252,17 +251,17 @@ LABEL_9:
             && (qword_1402ABF30 & 0x400000000000LL) != 0
             && (qword_1402ABF38 & 0x400000000000LL) == qword_1402ABF38 )
           {
-            v37 = *(_DWORD *)(a2 + 48);
-            v44 = *(const WCHAR **)(a2 + 200);
+            v36 = *(_DWORD *)(a2 + 48);
+            v43 = *(const WCHAR **)(a2 + 200);
             ByteOffset.LowPart = v11;
-            v45 = RimDeviceTypeToRimInputTypeString(a2, v37);
+            v44 = RimDeviceTypeToRimInputTypeString(a2, v36);
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
-              v38,
+              v37,
               byte_1402887F3,
+              v38,
               v39,
-              v40,
-              &v45,
               &v44,
+              &v43,
               (__int64)&ByteOffset);
           }
           *(_DWORD *)(a2 + 168) &= ~0x100u;

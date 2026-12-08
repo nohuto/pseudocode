@@ -145,7 +145,7 @@ LABEL_48:
     ShouldUseBluetoothControls = Microsoft::WRL::Details::MakeAndInitialize<BluetoothControls::BluetoothVolume,IVolumeControlHandler,IMMDevice * &,IControlChangeNotify * &>(
                                    &this[21].lpVtbl,
                                    &v36,
-                                   (__int64 *)&v40);
+                                   &v40);
     v9 = ShouldUseBluetoothControls;
     if ( ShouldUseBluetoothControls < 0 )
     {
@@ -178,11 +178,11 @@ LABEL_48:
   }
   if ( !v16->lpVtbl )
   {
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_3a53c1b98d243e7fdf5f1bbdfd5ff184_Traceguids, a2);
+      WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_3a53c1b98d243e7fdf5f1bbdfd5ff184_Traceguids, a2);
     }
     v18 = (struct IMMDeviceVtbl *)&this[1];
     Path = CVolumeSoftware::Make(
@@ -218,7 +218,7 @@ LABEL_15:
     Path = Microsoft::WRL::Details::MakeAndInitialize<BluetoothControls::BluetoothMute,IMuteControlHandler,IMMDevice * &,IControlChangeNotify * &>(
              &this[22].lpVtbl,
              &v36,
-             (__int64 *)&v40);
+             &v40);
     v9 = Path;
     if ( Path < 0 )
     {
@@ -238,15 +238,11 @@ LABEL_15:
     }
     if ( !v20->lpVtbl )
     {
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xDu,
-          (__int64)&WPP_3a53c1b98d243e7fdf5f1bbdfd5ff184_Traceguids,
-          a2);
+        WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_3a53c1b98d243e7fdf5f1bbdfd5ff184_Traceguids, a2);
       }
       Path = CMuteSoftware::Make(
                v35,
@@ -296,11 +292,11 @@ LABEL_15:
   v26 = this[23].lpVtbl;
   if ( !v26 )
   {
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_3a53c1b98d243e7fdf5f1bbdfd5ff184_Traceguids, a2);
+      WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_3a53c1b98d243e7fdf5f1bbdfd5ff184_Traceguids, a2);
     }
     v27 = (CMeterControlBase *)operator new(0x50uLL, (const struct std::nothrow_t *)&std::nothrow);
     v28 = v27;

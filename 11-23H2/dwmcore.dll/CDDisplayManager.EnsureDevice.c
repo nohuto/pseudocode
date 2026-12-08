@@ -12,7 +12,7 @@
 
 __int64 __fastcall CDDisplayManager::EnsureDevice(
         CDDisplayManager *this,
-        struct _LUID *a2,
+        const struct _LUID *a2,
         struct Windows::Devices::Display::Core::IDisplayAdapter *a3,
         struct Windows::Devices::Display::Core::IDisplayDevice **a4)
 {

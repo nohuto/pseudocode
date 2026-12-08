@@ -26,7 +26,7 @@ __int64 __fastcall CCalendarControl::_GetPropVariant(CCalendarControl *this, str
   {
     if ( !(unsigned int)CmpDate(&v6, &v7) )
     {
-      return (unsigned int)InitPropVariantFromSystemTimeEx((const FILETIME *)&v6, 512, 257, (__int64)a2);
+      return (unsigned int)InitPropVariantFromSystemTimeEx((const FILETIME *)&v6, 512, 257, a2);
     }
     if ( (int)ConvertTimeHelper((const FILETIME *)&v6, 514, &prgft, 257) >= 0
       && (int)ConvertTimeHelper((const FILETIME *)&v7, 514, &v9, 257) >= 0 )

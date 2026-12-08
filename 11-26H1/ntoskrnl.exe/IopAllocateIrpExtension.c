@@ -13,13 +13,13 @@
  *     ExAllocatePool2
  */
 
-_WORD *__fastcall IopAllocateIrpExtension(__int64 a1, int a2)
+_WORD *__fastcall IopAllocateIrpExtension(PIRP a1, int a2)
 {
   _WORD *result; // rax
   char v3; // di
-  char v5; // cl
+  UCHAR AllocationFlags; // cl
 
-  result = *(_WORD **)(a1 + 200);
+  result = (_WORD *)*((_QWORD *)&a1->Tail.CompletionKey + 10);
   v3 = a2;
   if ( !result )
   {
@@ -29,33 +29,33 @@ _WORD *__fastcall IopAllocateIrpExtension(__int64 a1, int a2)
       if ( result )
       {
         result[1] = 1 << v3;
-        *(_BYTE *)(a1 + 71) |= 0x40u;
-        *(_QWORD *)(a1 + 200) = result;
+        a1->AllocationFlags |= 0x40u;
+        *((_QWORD *)&a1->Tail.CompletionKey + 10) = result;
         *result |= 1u;
         return result;
       }
       return 0LL;
     }
-    *(_BYTE *)(a1 + 71) |= 0x80u;
-    return (_WORD *)(a1 + 196);
+    a1->AllocationFlags |= 0x80u;
+    return (_WORD *)&a1->Tail.CompletionKey + 38;
   }
-  if ( *(char *)(a1 + 71) >= 0 )
+  if ( (a1->AllocationFlags & 0x80u) == 0 )
   {
     result[1] |= 1 << a2;
     return result;
   }
   if ( a2 == 2 )
   {
-    return (_WORD *)(a1 + 196);
+    return (_WORD *)&a1->Tail.CompletionKey + 38;
   }
   result = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x50uLL, 'XprI');
   if ( result )
   {
     result[1] = (1 << v3) | 4;
-    *((_DWORD *)result + 1) = *(_DWORD *)(a1 + 200);
-    v5 = *(_BYTE *)(a1 + 71);
-    *(_QWORD *)(a1 + 200) = result;
-    *(_BYTE *)(a1 + 71) = v5 & 0x3F | 0x40;
+    *((_DWORD *)result + 1) = *((_DWORD *)&a1->Tail.CompletionKey + 20);
+    AllocationFlags = a1->AllocationFlags;
+    *((_QWORD *)&a1->Tail.CompletionKey + 10) = result;
+    a1->AllocationFlags = AllocationFlags & 0x3F | 0x40;
     *result |= 1u;
     return result;
   }

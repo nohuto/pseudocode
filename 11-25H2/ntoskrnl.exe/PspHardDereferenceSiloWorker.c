@@ -11,7 +11,7 @@
  *     ObfReferenceObjectWithTag
  */
 
-void __fastcall PspHardDereferenceSiloWorker(__int64 a1)
+void __fastcall PspHardDereferenceSiloWorker(PESILO a1)
 {
   signed __int64 v2; // rax
   bool v3; // cc
@@ -21,11 +21,11 @@ void __fastcall PspHardDereferenceSiloWorker(__int64 a1)
   {
     NT_ASSERT("!PsIsHostSilo(Silo)");
   }
-  if ( (*(_DWORD *)(a1 + 1552) & 0x40000000) == 0 )
+  if ( (a1->JobFlags & 0x40000000) == 0 )
   {
     NT_ASSERT("PspJobIsSilo(Silo)");
   }
-  v2 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 1752), 0xFFFFFFFFFFFFFFFFuLL);
+  v2 = _InterlockedExchangeAdd64(&a1->SiloHardReferenceCount, 0xFFFFFFFFFFFFFFFFuLL);
   v3 = v2 <= 1;
   v4 = v2 - 1;
   if ( v3 )
@@ -34,10 +34,10 @@ void __fastcall PspHardDereferenceSiloWorker(__int64 a1)
     {
       __fastfail(0xEu);
     }
-    ObfReferenceObjectWithTag((PVOID)a1, 'tlfD');
-    *(_QWORD *)(a1 + 1760) = 0LL;
-    *(_QWORD *)(a1 + 1776) = PspCompleteHardDereferenceSiloDeferred;
-    *(_QWORD *)(a1 + 1784) = a1;
-    ExQueueWorkItem((PWORK_QUEUE_ITEM)(a1 + 1760), DelayedWorkQueue);
+    ObfReferenceObjectWithTag(a1, 'tlfD');
+    a1->RundownWorkItem.List.Flink = 0LL;
+    a1->RundownWorkItem.WorkerRoutine = (void (__fastcall *)(void *))PspCompleteHardDereferenceSiloDeferred;
+    a1->RundownWorkItem.Parameter = a1;
+    ExQueueWorkItem(&a1->RundownWorkItem, DelayedWorkQueue);
   }
 }

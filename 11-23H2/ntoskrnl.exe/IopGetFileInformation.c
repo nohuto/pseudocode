@@ -21,7 +21,7 @@ __int64 __fastcall IopGetFileInformation(struct _FILE_OBJECT *Object, ULONG a2, 
   PDEVICE_OBJECT RelatedDeviceObject; // rsi
   IRP *Irp; // rax
   IRP *v11; // rbx
-  __int64 v12; // rcx
+  IRP *v12; // rcx
   struct _KTHREAD *CurrentThread; // rax
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int v15; // edx
@@ -38,7 +38,7 @@ __int64 __fastcall IopGetFileInformation(struct _FILE_OBJECT *Object, ULONG a2, 
   if ( Irp )
   {
     Irp->Tail.Overlay.OriginalFileObject = Object;
-    v12 = (__int64)Irp;
+    v12 = Irp;
     CurrentThread = KeGetCurrentThread();
     v11->Overlay.AllocationSize.QuadPart = 0LL;
     v11->Tail.Overlay.Thread = CurrentThread;

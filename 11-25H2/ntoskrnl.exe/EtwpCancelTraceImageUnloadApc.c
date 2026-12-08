@@ -13,7 +13,7 @@
 void __fastcall EtwpCancelTraceImageUnloadApc(PVOID P)
 {
   __int64 v2; // rcx
-  unsigned __int16 *v3; // rcx
+  __int128 *v3; // rcx
   __int128 v4; // [rsp+50h] [rbp-18h] BYREF
   __int64 v5; // [rsp+70h] [rbp+8h] BYREF
 
@@ -22,14 +22,14 @@ void __fastcall EtwpCancelTraceImageUnloadApc(PVOID P)
   v4 = 0LL;
   if ( (int)FsRtlGetFileNameInformation(v2, 512LL, (__int64)&v4, (__int64)&v5) < 0 )
   {
-    v3 = (unsigned __int16 *)(*((_QWORD *)P + 11) + 88LL);
+    v3 = (__int128 *)(*((_QWORD *)P + 11) + 88LL);
   }
   else
   {
-    v3 = (unsigned __int16 *)&v4;
+    v3 = &v4;
   }
   EtwpTraceImageUnload(
-    v3,
+    (unsigned __int16 *)v3,
     *((_QWORD *)P + 12),
     *((_QWORD *)P + 13),
     *((_QWORD *)P + 14),

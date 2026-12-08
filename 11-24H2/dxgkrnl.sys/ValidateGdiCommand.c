@@ -29,7 +29,7 @@ unsigned __int8 __fastcall ValidateGdiCommand(
   unsigned __int64 v15; // rax
   unsigned int v17; // r9d
   __int64 v18; // rax
-  const unsigned __int8 *v19; // rcx
+  unsigned __int8 *v19; // rcx
   unsigned __int8 *v20; // rsi
   const wchar_t *v21; // r9
   unsigned int i; // edi
@@ -37,14 +37,14 @@ unsigned __int8 __fastcall ValidateGdiCommand(
   v15 = 16LL * a14;
   if ( v15 > 0xFFFFFFFF )
   {
-    WdLogSingleEntry0(2LL);
+    WdLogSingleEntry0(2LL, a2);
     v18 = 2394LL;
     goto LABEL_31;
   }
   v17 = v15 + a1;
   if ( (unsigned int)v15 + a1 < a1 )
   {
-    WdLogSingleEntry0(2LL);
+    WdLogSingleEntry0(2LL, a2);
     v18 = 2400LL;
     goto LABEL_31;
   }

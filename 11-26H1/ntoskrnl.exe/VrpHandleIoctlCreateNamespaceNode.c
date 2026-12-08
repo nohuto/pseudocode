@@ -27,7 +27,7 @@ __int64 __fastcall VrpHandleIoctlCreateNamespaceNode(
 {
   PEJOB v8; // rsi
   unsigned __int64 *v9; // r15
-  __int64 v10; // rdi
+  unsigned __int16 *v10; // rdi
   int v11; // eax
   int v12; // r12d
   int v13; // edx
@@ -115,14 +115,14 @@ __int64 __fastcall VrpHandleIoctlCreateNamespaceNode(
       v9 = (unsigned __int64 *)ReturnedSiloContext;
       VrpLockJobContextExclusive((__int64)ReturnedSiloContext, v20, v21, v22);
       v23 = VrpCreateNamespaceNode((__int64)v9, (unsigned __int16 *)&v27, Job, (unsigned __int16 *)&v26, v17, v19, &a6);
-      v10 = (__int64)a6;
+      v10 = a6;
       JobSilo = v23;
       if ( v23 >= 0 )
       {
         JobSilo = VrpAddNamespaceNodeToList(v9, a6);
         if ( JobSilo >= 0 )
         {
-          JobSilo = VrpCreateNamespaceNodePlaceholderKey(v10);
+          JobSilo = VrpCreateNamespaceNodePlaceholderKey((__int64)v10);
           if ( JobSilo >= 0 )
           {
             JobSilo = 0;
@@ -135,7 +135,7 @@ LABEL_20:
 LABEL_17:
       if ( v10 )
       {
-        VrpDestroyNamespaceNode(v9, v10);
+        VrpDestroyNamespaceNode(v9, (__int64)v10);
       }
       if ( !v12 )
       {

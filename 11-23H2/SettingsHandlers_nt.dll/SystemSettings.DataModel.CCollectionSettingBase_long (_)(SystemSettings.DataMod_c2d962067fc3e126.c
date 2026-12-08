@@ -21,7 +21,7 @@ __int64 __fastcall SystemSettings::DataModel::CCollectionSettingBase<long (*)(Sy
         RTL_SRWLOCK *a1,
         __int64 *a2)
 {
-  __int64 *v4; // rdi
+  RTL_SRWLOCK *v4; // rdi
   void *v5; // rax
   __int64 v6; // rbx
   int v7; // ebx
@@ -40,13 +40,13 @@ __int64 __fastcall SystemSettings::DataModel::CCollectionSettingBase<long (*)(Sy
   *a2 = 0LL;
   v16 = 0LL;
   wil::AcquireSRWLockExclusive(&v17, a1 + 27);
-  v4 = (__int64 *)&a1[26];
+  v4 = a1 + 26;
   if ( a1[26].Ptr )
   {
     goto LABEL_9;
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)&a1[26]);
-  *v4 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(a1 + 26);
+  v4->Ptr = 0LL;
   v5 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v18 = v5;
   v6 = 0LL;
@@ -58,7 +58,7 @@ __int64 __fastcall SystemSettings::DataModel::CCollectionSettingBase<long (*)(Sy
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v18);
   if ( v6 )
   {
-    *v4 = v6;
+    v4->Ptr = (PVOID)v6;
     v7 = 0;
   }
   else
@@ -69,7 +69,7 @@ __int64 __fastcall SystemSettings::DataModel::CCollectionSettingBase<long (*)(Sy
   {
 LABEL_9:
     v9 = Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::As<IInspectable>(
-           (__int64 *)&a1[26],
+           a1 + 26,
            &v16);
     v10 = v9;
     if ( v9 >= 0 )

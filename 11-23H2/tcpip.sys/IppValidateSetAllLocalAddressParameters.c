@@ -127,7 +127,7 @@ LABEL_46:
     && (v19 = *(unsigned __int16 *)(v17 + 6), v18 != 8 * v19)
     && (CreateBroadcastAddress((__int64)v10, v18, 4u, *((_BYTE *)InterfaceForThread + 409) >> 7, &Buf2),
         !memcmp(v10, &Buf2, v19))
-    || (IppGetScopeId((unsigned int *)InterfaceForThread, (__int64)v10),
+    || (IppGetScopeId((_LIST_ENTRY *)InterfaceForThread, (__int64)v10),
         INET_IS_ADDR_LOOPBACK(*(_WORD *)(*(_QWORD *)(*(_QWORD *)InterfaceForThread + 40LL) + 28LL), v10))
     && (v20 & 0xFFFFFFF) != *(_DWORD *)(v21 + 28) )
   {

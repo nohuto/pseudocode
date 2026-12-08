@@ -63,7 +63,7 @@ __int64 __fastcall EtwpCovSampCaptureQueueApc(__int64 a1)
     v14 = (__int64)(&v12[3].Next + 1);
     KeInitializeApc(
       (__int64)(&v12[3].Next + 1),
-      (__int64)CurrentThread,
+      CurrentThread,
       0,
       (__int64)EtwpCovSampCaptureApc,
       (__int64)EtwpCovSampCaptureApcRundown,
@@ -81,7 +81,7 @@ __int64 __fastcall EtwpCovSampCaptureQueueApc(__int64 a1)
         v2 = 1;
         --v16->KernelApcDisable;
       }
-      if ( !(unsigned __int8)KeInsertQueueApc(v14, a1, 0LL, 0LL) )
+      if ( !(unsigned __int8)KeInsertQueueApc(v14, a1, 0LL, 0) )
       {
         v7 = -1073741823;
         goto LABEL_18;
@@ -91,7 +91,7 @@ __int64 __fastcall EtwpCovSampCaptureQueueApc(__int64 a1)
     {
       if ( (CurrentThread->MiscFlags & 0x4000) != 0 )
       {
-        KeIsThreadRunning((__int64)CurrentThread);
+        KeIsThreadRunning(CurrentThread);
       }
       v7 = -1073741823;
       goto LABEL_21;

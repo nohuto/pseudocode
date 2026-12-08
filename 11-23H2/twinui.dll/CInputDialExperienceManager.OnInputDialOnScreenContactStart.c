@@ -16,7 +16,7 @@ __int64 __fastcall CInputDialExperienceManager::OnInputDialOnScreenContactStart(
         struct tagPOINT a2,
         struct tagRECT *a3)
 {
-  __int128 v6; // xmm0
+  struct tagRECT v6; // xmm0
   int KnownOnScreenInfo; // eax
   unsigned int v8; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
@@ -38,11 +38,11 @@ __int64 __fastcall CInputDialExperienceManager::OnInputDialOnScreenContactStart(
   if ( !*((_BYTE *)this + 438) )
   {
     *((_BYTE *)this + 438) = 1;
-    InputDial::InputDialTelemetry::OnScreenByContactStart<long &,long &>((int *)&v11, &v11.y);
+    InputDial::InputDialTelemetry::OnScreenByContactStart<long &,long &>(&v11, &v11.y);
   }
-  v6 = (__int128)*a3;
+  v6 = *a3;
   this[55] = (InputDialMenuStateModel *)a2;
-  *((_OWORD *)this + 28) = v6;
+  *((struct tagRECT *)this + 28) = v6;
   KnownOnScreenInfo = CInputDialExperienceManager::SendLastKnownOnScreenInfo((CInputDialExperienceManager *)(this + 10));
   v8 = KnownOnScreenInfo;
   if ( KnownOnScreenInfo >= 0 )

@@ -209,7 +209,7 @@ LABEL_65:
           LOBYTE(v33) = (unsigned int)EtwpCovSampStackHashLookup(v34, v35, &v52) != 0;
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)v34, 0LL, 17LL) != 17 )
           {
-            ExfReleasePushLockShared(v34);
+            ExfReleasePushLockShared((signed __int64 *)v34);
           }
           KeAbPostRelease(v34);
           KeLeaveCriticalRegionThread();
@@ -219,7 +219,7 @@ LABEL_65:
     }
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)v32, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(v32);
+      ExfReleasePushLockShared((signed __int64 *)v32);
     }
     KeAbPostRelease(v32);
     KeLeaveCriticalRegionThread();
@@ -312,7 +312,7 @@ LABEL_42:
             }
           }
         }
-        v26 = EtwpCovSampProcessUpperBoundModule((__int64)Affinity, *v8);
+        v26 = EtwpCovSampProcessUpperBoundModule(Affinity, *v8);
         v21 = v56;
         v20 = v58;
         if ( v26 >= LODWORD(Affinity->StaticBitmap[3]) )

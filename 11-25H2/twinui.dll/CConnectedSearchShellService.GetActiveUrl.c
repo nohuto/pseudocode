@@ -13,7 +13,7 @@
 __int64 __fastcall CConnectedSearchShellService::GetActiveUrl(RTL_SRWLOCK *this, unsigned __int16 **a2)
 {
   int ActiveSRVImpressionData; // ebx
-  struct CImpressionData *v5; // rbx
+  RTL_SRWLOCK *v5; // rbx
   struct CImpressionData *v7; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v8; // [rsp+38h] [rbp+10h] BYREF
 
@@ -23,11 +23,11 @@ __int64 __fastcall CConnectedSearchShellService::GetActiveUrl(RTL_SRWLOCK *this,
   ActiveSRVImpressionData = CConnectedSearchShellService::_GetActiveSRVImpressionData(this - 13, &v7);
   if ( ActiveSRVImpressionData >= 0 )
   {
-    v5 = v7;
+    v5 = (RTL_SRWLOCK *)v7;
     *a2 = 0LL;
-    Microsoft::WRL::Wrappers::SRWLock::LockShared(&v8, (RTL_SRWLOCK *)v5 + 2);
+    Microsoft::WRL::Wrappers::SRWLock::LockShared(&v8, v5 + 2);
     ActiveSRVImpressionData = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                                (__int64 *)v5 + 27,
+                                v5 + 27,
                                 a2);
     Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v8);
   }

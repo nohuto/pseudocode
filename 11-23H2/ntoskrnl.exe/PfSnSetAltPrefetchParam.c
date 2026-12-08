@@ -288,7 +288,7 @@ LABEL_57:
           RtlRbInsertNodeEx(&Tree, (PRTL_BALANCED_NODE)v27, v29, (PRTL_BALANCED_NODE)v8 + 1);
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C6A7F8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C6A7F8);
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C6A7F8);
           }
           KeAbPostRelease((ULONG_PTR)&qword_140C6A7F8);
           KeLeaveCriticalRegion();
@@ -307,7 +307,7 @@ LABEL_67:
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C6A7F8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C6A7F8);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C6A7F8);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C6A7F8);
     KeLeaveCriticalRegion();

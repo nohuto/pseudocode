@@ -8,7 +8,7 @@
  *     DpiFdoValidateDxgkColorimetry
  */
 
-__int64 __fastcall DpiGetMonitorColorimetryOverride(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall DpiGetMonitorColorimetryOverride(__int64 a1, int a2, struct _DXGK_COLORIMETRY *a3)
 {
   unsigned int v5; // edi
   _QWORD *ChildDescriptor; // rax
@@ -16,7 +16,7 @@ __int64 __fastcall DpiGetMonitorColorimetryOverride(__int64 a1, int a2, __int64 
   __int64 v8; // r9
   __int64 v10; // rcx
   __int64 v11; // rsi
-  int v12; // eax
+  DXGK_STANDARD_COLORIMETRY_FLAGS v12; // eax
   DXGADAPTER *v13; // rcx
   int v14; // eax
   struct _DXGKARG_QUERYADAPTERINFO v15; // [rsp+20h] [rbp-30h] BYREF
@@ -28,10 +28,10 @@ __int64 __fastcall DpiGetMonitorColorimetryOverride(__int64 a1, int a2, __int64 
   {
     return 3221225485LL;
   }
-  *(_OWORD *)a3 = 0LL;
-  *(_OWORD *)(a3 + 16) = 0LL;
-  *(_OWORD *)(a3 + 32) = 0LL;
-  *(_DWORD *)(a3 + 48) = 0;
+  *(_OWORD *)&a3->RedPoint.cx = 0LL;
+  *(_OWORD *)&a3->BluePoint.cx = 0LL;
+  *(_OWORD *)&a3->MinLuminance = 0LL;
+  a3->StandardColorimetryFlags.Value = 0;
   v10 = ChildDescriptor[13];
   if ( !v10 )
   {
@@ -53,33 +53,33 @@ __int64 __fastcall DpiGetMonitorColorimetryOverride(__int64 a1, int a2, __int64 
     v15.Type = DXGKQAITYPE_QUERYCOLORIMETRYOVERRIDES;
     v15.InputDataSize = 4;
     v15.OutputDataSize = 52;
-    v15.pOutputData = (void *)a3;
+    v15.pOutputData = a3;
     if ( (int)DXGADAPTER::DdiQueryAdapterInfo(v13, &v15, v7) >= 0 )
     {
-      v14 = DpiFdoValidateDxgkColorimetry((unsigned int *)a3, a2);
+      v14 = DpiFdoValidateDxgkColorimetry((unsigned int *)&a3->RedPoint, a2);
       v5 = v14;
       if ( v14 >= 0 && v14 != 279 )
       {
         return v5;
       }
     }
-    v12 = 0;
-    *(_OWORD *)a3 = 0LL;
+    v12.Value = 0;
+    *(_OWORD *)&a3->RedPoint.cx = 0LL;
     v5 = -1071841279;
-    *(_OWORD *)(a3 + 16) = 0LL;
-    *(_OWORD *)(a3 + 32) = 0LL;
+    *(_OWORD *)&a3->BluePoint.cx = 0LL;
+    *(_OWORD *)&a3->MinLuminance = 0LL;
     goto LABEL_12;
   }
   v11 = v10 + 68;
-  if ( RtlCompareMemory((const void *)a3, (const void *)(v10 + 68), 0x34uLL) != 52 )
+  if ( RtlCompareMemory(a3, (const void *)(v10 + 68), 0x34uLL) != 52 )
   {
     v5 = 0;
-    *(_OWORD *)a3 = *(_OWORD *)v11;
-    *(_OWORD *)(a3 + 16) = *(_OWORD *)(v11 + 16);
-    *(_OWORD *)(a3 + 32) = *(_OWORD *)(v11 + 32);
-    v12 = *(_DWORD *)(v11 + 48);
+    *(_OWORD *)&a3->RedPoint.cx = *(_OWORD *)v11;
+    *(_OWORD *)&a3->BluePoint.cx = *(_OWORD *)(v11 + 16);
+    *(_OWORD *)&a3->MinLuminance = *(_OWORD *)(v11 + 32);
+    v12.0 = *(struct _DXGK_STANDARD_COLORIMETRY_FLAGS::$EB80654863EB95CBD7331D8F81564556 *)(v11 + 48);
 LABEL_12:
-    *(_DWORD *)(a3 + 48) = v12;
+    a3->StandardColorimetryFlags = v12;
   }
   return v5;
 }

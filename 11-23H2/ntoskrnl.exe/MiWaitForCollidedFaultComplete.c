@@ -108,7 +108,7 @@ LABEL_33:
         SchedulerAssist[5] &= v21;
         if ( v22 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -126,7 +126,7 @@ LABEL_33:
   v12 = *(_QWORD *)(v10 + 184);
   if ( v12 )
   {
-    v16 = (__int64 *)KeAbPreAcquire(v12, 0LL, 0LL);
+    v16 = (__int64 *)KeAbPreAcquire(v12, 0LL);
     v13 = (ULONG_PTR)v16;
     if ( v16 )
     {
@@ -140,7 +140,7 @@ LABEL_33:
   KeWaitForSingleObject((PVOID)(v10 + 24), WrPageIn, 0, 0, 0LL);
   if ( v13 )
   {
-    KeAbPreAcquire(*(_QWORD *)(v10 + 184), v13, 0LL);
+    KeAbPreAcquire(*(_QWORD *)(v10 + 184), v13);
     KeAbPostReleaseEx(*(_QWORD *)(v10 + 184), v13);
   }
   MiFreeInPageSupportBlock((PSLIST_ENTRY)(v10 - 32));

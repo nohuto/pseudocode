@@ -35,7 +35,7 @@ __int64 __fastcall SmmIoMmuUnmapStagingMdl(__int64 a1, unsigned int *a2)
       *(_QWORD *)(v5 + 32) = 0LL;
       *(_DWORD *)(v5 + 44) = 0;
       *(_WORD *)(v5 + 8) = 8 * ((v6 >> 12) + 6);
-      SmmUnmapIommu(a1, 0LL, *(_DWORD **)(a1 + 176));
+      SmmUnmapIommu(a1, 0LL, *(struct _MDL **)(a1 + 176));
     }
     result = a2[4];
   }

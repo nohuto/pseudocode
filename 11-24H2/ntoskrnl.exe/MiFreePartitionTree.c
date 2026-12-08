@@ -15,7 +15,7 @@ __int64 __fastcall MiFreePartitionTree(unsigned __int16 *a1, unsigned __int64 *a
 {
   bool v4; // bl
   int v6; // ebp
-  __int64 v10; // rdi
+  unsigned __int64 v10; // rdi
   _QWORD *v11; // rdx
   _QWORD *v12; // rax
 
@@ -28,7 +28,7 @@ __int64 __fastcall MiFreePartitionTree(unsigned __int16 *a1, unsigned __int64 *a
     {
       return (unsigned int)v6;
     }
-    RtlAvlRemoveNode(a2, *a2);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)a2, *a2);
     if ( a4 )
     {
       v6 = MiFreePartitionNodePages(a1, v10, a3);

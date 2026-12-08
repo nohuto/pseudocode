@@ -392,7 +392,7 @@ LABEL_63:
         v46 = *(_QWORD *)(v30 + 32);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v46 + 72), 0LL, 17LL) != 17 )
         {
-          ExfReleasePushLockShared(v46 + 72);
+          ExfReleasePushLockShared((signed __int64 *)(v46 + 72));
         }
         KeAbPostRelease(v46 + 72);
         v11 = v81;

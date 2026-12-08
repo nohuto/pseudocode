@@ -44,7 +44,7 @@ void __fastcall MiMakeSystemCacheRangeValid(unsigned __int64 a1, unsigned __int6
   _QWORD *v21; // r15
   unsigned int v22; // eax
   bool v23; // sf
-  int v24; // eax
+  char v24; // al
   int v25; // r9d
   unsigned __int64 v26; // rdx
   unsigned __int64 *v27; // r15
@@ -73,7 +73,7 @@ void __fastcall MiMakeSystemCacheRangeValid(unsigned __int64 a1, unsigned __int6
   __int64 v50; // [rsp+48h] [rbp-B8h]
   signed __int32 v51; // [rsp+48h] [rbp-B8h]
   __int128 v52; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v53; // [rsp+60h] [rbp-A0h]
+  unsigned __int64 v53; // [rsp+60h] [rbp-A0h]
   unsigned int v54; // [rsp+68h] [rbp-98h] BYREF
   unsigned __int64 *v55; // [rsp+70h] [rbp-90h]
   __int64 v56; // [rsp+78h] [rbp-88h]
@@ -140,7 +140,7 @@ LABEL_4:
     }
     v40[5] |= v41;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     ExpAcquireSpinLockSharedAtDpcLevelInstrumented(v9, (unsigned __int8)CurrentIrql);
   }
@@ -242,7 +242,7 @@ LABEL_10:
                 }
 LABEL_62:
                 MiEmptyDeferredWorkingSetEntries((__int64)&v52);
-                LODWORD(v16) = v48;
+                v16 = v48;
                 v13 = WORD5(v52);
                 v15 = BYTE13(v52);
               }
@@ -271,7 +271,7 @@ LABEL_24:
               }
               v24 = 4;
             }
-            MiAllocateWsle(v16, a1, 48 * (v20 >> 12), 0, v20, v24, 0LL);
+            MiAllocateWsle(v16, a1, v21, 0, v20, v24, 0LL);
             if ( ((unsigned __int16)v55 & 0x400) != 0 && PfSnNumActiveTraces )
             {
               v60[v18] = v21[1] | 0x8000000000000000uLL;
@@ -327,7 +327,7 @@ LABEL_31:
     BYTE13(v52) = v15 | 2;
     v53 = 0LL;
   }
-  MiUnlockWorkingSetShared(v16, (unsigned __int8)CurrentIrql);
+  MiUnlockWorkingSetShared(v16, CurrentIrql);
   v27 = &v55[-v4];
   if ( v54 )
   {
@@ -365,7 +365,7 @@ LABEL_31:
             v44[5] &= v45;
             if ( v46 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }

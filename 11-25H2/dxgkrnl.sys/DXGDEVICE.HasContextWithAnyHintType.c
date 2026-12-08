@@ -11,7 +11,7 @@ unsigned __int8 __fastcall DXGDEVICE::HasContextWithAnyHintType(
         ADAPTER_RENDER **this,
         const enum _D3DKMT_CLIENTHINT *a2)
 {
-  ADAPTER_RENDER **v4; // rcx
+  ADAPTER_RENDER *v4; // rcx
   __int64 i; // rdx
 
   if ( !ADAPTER_RENDER::IsCoreResourceSharedOwner(this[2]) )
@@ -33,9 +33,9 @@ unsigned __int8 __fastcall DXGDEVICE::HasContextWithAnyHintType(
   {
     return 0;
   }
-  v4 = (ADAPTER_RENDER **)this[62];
+  v4 = this[62];
 LABEL_5:
-  if ( v4 == this + 62 || !v4 )
+  if ( v4 == (ADAPTER_RENDER *)(this + 62) || !v4 )
   {
     return 0;
   }
@@ -43,7 +43,7 @@ LABEL_5:
   {
     if ( (unsigned int)i >= 8 )
     {
-      v4 = (ADAPTER_RENDER **)*v4;
+      v4 = *(ADAPTER_RENDER **)v4;
       goto LABEL_5;
     }
     if ( *((_DWORD *)v4 + 36) == a2[i] )

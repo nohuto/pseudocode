@@ -9,7 +9,7 @@
 
 const struct DXGALLOCATION *__fastcall DISPLAY_SOURCE::GetPlaneAllocationUnsafe(DISPLAY_SOURCE *this, unsigned int a2)
 {
-  __int64 v2; // rbx
+  const struct DXGALLOCATION *v2; // rbx
   struct _DISPLAY_PLANE_CONFIG *LatestPlaneConfigInternal; // rax
 
   v2 = 0LL;
@@ -33,5 +33,5 @@ const struct DXGALLOCATION *__fastcall DISPLAY_SOURCE::GetPlaneAllocationUnsafe(
   {
     return *(const struct DXGALLOCATION **)LatestPlaneConfigInternal;
   }
-  return (const struct DXGALLOCATION *)v2;
+  return v2;
 }

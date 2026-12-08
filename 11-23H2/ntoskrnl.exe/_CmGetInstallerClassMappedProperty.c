@@ -66,7 +66,7 @@ __int64 __fastcall CmGetInstallerClassMappedProperty(
                                                 a1,
                                                 (__int64)a2,
                                                 a3,
-                                                a5,
+                                                (const DEVPROPKEY *)a5,
                                                 a6,
                                                 (__int64)a7,
                                                 a8,

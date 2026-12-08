@@ -27,18 +27,18 @@ void __fastcall CVirtualDesktopContainerElement::FrameRectChanged(
   __int64 (__fastcall ****v9)(_QWORD, GUID *, __int64 *); // rbx
   __int64 (__fastcall ****v10)(_QWORD, GUID *, __int64 *); // rsi
   int v11; // eax
-  _DWORD v12[4]; // [rsp+20h] [rbp-10h] BYREF
+  struct tagRECT v12; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
   __int64 v14; // [rsp+50h] [rbp+20h] BYREF
   __int64 (__fastcall ***v15)(_QWORD, GUID *, __int64 *); // [rsp+58h] [rbp+28h] BYREF
 
-  v12[0] = a2->left;
-  v12[1] = a2->top;
-  v12[2] = a2->right;
+  v12.left = a2->left;
+  v12.top = a2->top;
+  v12.right = a2->right;
   bottom = a2->bottom;
-  v12[3] = bottom;
+  v12.bottom = bottom;
   v3 = (char *)this + 32;
-  if ( !Geometry::operator==((_DWORD *)this + 8, v12) )
+  if ( !Geometry::operator==((_DWORD *)this + 8, &v12) )
   {
     v8 = (struct tagPOINT *)(v4 - 216);
     *(_DWORD *)(v4 - 216 + 248) = v5;

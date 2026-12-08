@@ -57,7 +57,7 @@ int __fastcall PciGetRequirementsForVfs(__int64 a1, __int64 a2)
             v7 = *((_DWORD *)&pullResult[6] + v6 + 1);
           }
           v8 = (_IO_RESOURCE_DESCRIPTOR *)(a2 + 32 * (v5 + 7LL));
-          result = PciRequirementFromBar(*((_DWORD *)&pullResult[6] + v5 + 1), v7, (__int64)v8, v12);
+          result = PciRequirementFromBar(*((_DWORD *)&pullResult[6] + v5 + 1), v7, v8, v12);
           if ( result < 0 )
           {
             return result;

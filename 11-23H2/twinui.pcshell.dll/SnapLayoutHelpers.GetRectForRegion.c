@@ -48,21 +48,21 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
   int v24; // esi
   int v25; // r13d
   int v26; // eax
-  _DWORD *v27; // rax
-  _DWORD *v28; // rax
+  tagRECT *v27; // rax
+  tagRECT *v28; // rax
   int v29; // eax
   __int64 v30; // rsi
   __int64 v31; // r12
-  LONG v32; // eax
-  LONG v33; // eax
+  LONG bottom; // eax
+  LONG top; // eax
   __int64 v34; // rdx
   volatile signed __int32 *v35; // rcx
   int v36; // ebx
   volatile signed __int32 *v37; // rdx
-  LONG v38; // eax
+  LONG right; // eax
   int v39; // r14d
   bool v40; // zf
-  LONG v41; // eax
+  LONG left; // eax
   __int64 v42; // rdx
   volatile signed __int32 *v43; // rcx
   int v44; // ebx
@@ -80,7 +80,7 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
   RECT *v56; // [rsp+78h] [rbp-90h] BYREF
   LPRECT lprcDst; // [rsp+80h] [rbp-88h]
   _BYTE v58[56]; // [rsp+88h] [rbp-80h] BYREF
-  __int128 v59; // [rsp+C0h] [rbp-48h] BYREF
+  tagRECT v59; // [rsp+C0h] [rbp-48h] BYREF
   volatile signed __int32 *v60[2]; // [rsp+D0h] [rbp-38h] BYREF
   __int128 v61; // [rsp+E0h] [rbp-28h] BYREF
   RECT rcSrc; // [rsp+F0h] [rbp-18h] BYREF
@@ -151,8 +151,8 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
       v22 = SnapLayoutHelpers::DetermineFillWindow(
               SnapRegionAnchorLocations,
               (__int64)a4,
-              (unsigned __int8 (__fastcall *)(_QWORD))&SnapLayoutHelpers::IsVerticalEdge,
-              (unsigned __int8 (__fastcall *)(_QWORD, _QWORD, char *))&SnapLayoutHelpers::HasComplementaryVerticalEdge,
+              (unsigned __int8 (__fastcall *)(_QWORD))SnapLayoutHelpers::IsVerticalEdge,
+              (unsigned __int8 (__fastcall *)(_QWORD, _QWORD, char *))SnapLayoutHelpers::HasComplementaryVerticalEdge,
               v48,
               v49,
               &v52);
@@ -174,8 +174,8 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
       v26 = SnapLayoutHelpers::DetermineFillWindow(
               SnapRegionAnchorLocations,
               (__int64)v60[0],
-              (unsigned __int8 (__fastcall *)(_QWORD))&SnapLayoutHelpers::IsHorizontalEdge,
-              (unsigned __int8 (__fastcall *)(_QWORD, _QWORD, char *))&SnapLayoutHelpers::HasComplementaryHorizontalEdge,
+              (unsigned __int8 (__fastcall *)(_QWORD))SnapLayoutHelpers::IsHorizontalEdge,
+              (unsigned __int8 (__fastcall *)(_QWORD, _QWORD, char *))SnapLayoutHelpers::HasComplementaryHorizontalEdge,
               v48,
               v49,
               &v54);
@@ -190,13 +190,17 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
     }
     if ( v21 == 1 && v24 == 1 )
     {
-      v27 = (_DWORD *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v20 + 48LL))(v20, v60);
-      LODWORD(v59) = SnapLayoutHelpers::GetSnapRegionAnchorLocations(v27, &v61, v51);
-      v28 = (_DWORD *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v23 + 48LL))(v23, v60);
+      v27 = (tagRECT *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v20 + 48LL))(
+                         v20,
+                         v60);
+      v59.left = SnapLayoutHelpers::GetSnapRegionAnchorLocations(v27, &v61, v51);
+      v28 = (tagRECT *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v23 + 48LL))(
+                         v23,
+                         v60);
       v29 = SnapLayoutHelpers::GetSnapRegionAnchorLocations(v28, &v61, v51);
       if ( (v29 & 0xA) == 0xA )
       {
-        SnapLayoutHelpers::HasNonComplementaryEdge(SnapRegionAnchorLocations, v59, (int *)&v55 + 1);
+        SnapLayoutHelpers::HasNonComplementaryEdge(SnapRegionAnchorLocations, v59.left, (int *)&v55 + 1);
         v30 = v54;
         v23 = v20;
         v54 = v20;
@@ -230,27 +234,27 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
     }
     if ( v24 )
     {
-      (*(void (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v23 + 48LL))(v23, &v59);
+      (*(void (__fastcall **)(__int64, tagRECT *))(*(_QWORD *)v23 + 48LL))(v23, &v59);
       if ( (SnapRegionAnchorLocations & 1) != 0 )
       {
-        v32 = HIDWORD(v59);
+        bottom = v59.bottom;
         if ( v25 == 1 )
         {
-          v32 = DWORD1(v59);
+          bottom = v59.top;
         }
-        rcSrc.bottom = v32;
+        rcSrc.bottom = bottom;
       }
       else if ( (SnapRegionAnchorLocations & 4) != 0 )
       {
-        v33 = HIDWORD(v59);
+        top = v59.bottom;
         if ( v25 == 1 )
         {
-          v33 = DWORD1(v59);
+          top = v59.top;
         }
-        rcSrc.top = v33;
+        rcSrc.top = top;
       }
       v35 = *tip2::tip_test<tip2::details::merged_data<_tip_SmartFillTest,_tip_SmartFillTest>>::operator->(&v50, v60);
-      *(_OWORD *)(v35 + 85) = v59;
+      *(tagRECT *)(v35 + 85) = v59;
       if ( !*((_BYTE *)v35 + 356) )
       {
         *((_BYTE *)v35 + 356) = 1;
@@ -267,16 +271,16 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
     }
     if ( v21 )
     {
-      (*(void (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v20 + 48LL))(v20, &v59);
+      (*(void (__fastcall **)(__int64, tagRECT *))(*(_QWORD *)v20 + 48LL))(v20, &v59);
       if ( (SnapRegionAnchorLocations & 2) != 0 )
       {
-        v38 = DWORD2(v59);
+        right = v59.right;
         v39 = HIDWORD(v53);
         if ( HIDWORD(v53) == 2 )
         {
-          v38 = v59;
+          right = v59.left;
         }
-        rcSrc.right = v38;
+        rcSrc.right = right;
       }
       else
       {
@@ -284,16 +288,16 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
         v39 = HIDWORD(v53);
         if ( !v40 )
         {
-          v41 = DWORD2(v59);
+          left = v59.right;
           if ( HIDWORD(v53) == 2 )
           {
-            v41 = v59;
+            left = v59.left;
           }
-          rcSrc.left = v41;
+          rcSrc.left = left;
         }
       }
       v43 = *tip2::tip_test<tip2::details::merged_data<_tip_SmartFillTest,_tip_SmartFillTest>>::operator->(&v50, v60);
-      *(_OWORD *)(v43 + 79) = v59;
+      *(tagRECT *)(v43 + 79) = v59;
       if ( !*((_BYTE *)v43 + 332) )
       {
         *((_BYTE *)v43 + 332) = 1;

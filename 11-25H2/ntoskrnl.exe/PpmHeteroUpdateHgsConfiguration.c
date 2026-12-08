@@ -482,7 +482,7 @@ LABEL_98:
       if ( (PpmHeteroHgsContainmentState & 4) != 0 )
       {
         PpmHeteroHgsGetContainmentType(&v80.Count, &v74);
-        PpmEventHgsContainmentHwUpdate((__int64)&v80, (__int64)&v74, 0);
+        PpmEventHgsContainmentHwUpdate(&v80, (__int64)&v74, 0);
       }
       else if ( v2 )
       {

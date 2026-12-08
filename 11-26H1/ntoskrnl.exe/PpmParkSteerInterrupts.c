@@ -325,7 +325,7 @@ LABEL_36:
       v29 = 0LL;
       v30 = (struct _KAFFINITY_EX *)&v49;
       v31 = 0LL;
-      return KeIntSteerPeriodic(v48, v29, (__int64)v31, (__int64)v30);
+      return KeIntSteerPeriodic(v48, v29, v31, v30);
     default:
       if ( (unsigned int)(PpmIntSteerMode - 5) < 2 )
       {
@@ -393,5 +393,5 @@ LABEL_83:
       }
       break;
   }
-  return KeIntSteerPeriodic(v48, v29, (__int64)v31, (__int64)v30);
+  return KeIntSteerPeriodic(v48, v29, v31, v30);
 }

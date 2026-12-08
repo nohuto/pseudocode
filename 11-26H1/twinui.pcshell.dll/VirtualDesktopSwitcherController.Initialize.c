@@ -16,15 +16,15 @@ __int64 __fastcall VirtualDesktopSwitcherController::Initialize(__int64 a1)
   __int64 v2; // rax
   __int64 *v3; // rax
   __int128 v5; // [rsp+30h] [rbp-58h] BYREF
-  __int64 (__fastcall *v6)(); // [rsp+40h] [rbp-48h] BYREF
+  _QWORD *(__fastcall *v6)(__int64, _QWORD *, __int64); // [rsp+40h] [rbp-48h] BYREF
   int v7; // [rsp+48h] [rbp-40h]
   _QWORD v8[7]; // [rsp+50h] [rbp-38h] BYREF
-  __int64 v9; // [rsp+90h] [rbp+8h]
+  struct IUnknown *v9; // [rsp+90h] [rbp+8h]
 
   v2 = Platform::Details::Heap::Allocate(24LL, 304LL);
-  v9 = WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler::VirtualDesktopInvokedEventHandler(
-         v2,
-         a1);
+  v9 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler::VirtualDesktopInvokedEventHandler(
+                            v2,
+                            a1);
   *(_QWORD *)&v5 = WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitcherControlBasePublicNonVirtuals::DismissAnimated;
   DWORD2(v5) = 0;
   v6 = _add__Q__IVirtualDesktopBarElementViewModelPublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__VirtualDesktopInvoked_VirtualDesktopBarElementViewModel_2345_UE_AAA_AVEventRegistrationToken_Foundation_Windows__PE_AAVVirtualDesktopInvokedEventHandler_2345__Z;
@@ -34,7 +34,7 @@ __int64 __fastcall VirtualDesktopSwitcherController::Initialize(__int64 a1)
                     *(_QWORD *)(a1 + 176),
                     (__int64)&v6,
                     &v5,
-                    v9);
+                    (__int64)v9);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel>::operator=(
     (__int64 *)(a1 + 184),
     v3);

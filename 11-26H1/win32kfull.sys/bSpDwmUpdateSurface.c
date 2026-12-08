@@ -32,89 +32,94 @@ _BOOL8 __fastcall bSpDwmUpdateSurface(
 {
   PVOID v9; // r12
   struct _GRETHREAD *CurrentThread; // rax
-  __int64 v13; // r9
+  __int64 v13; // rcx
+  __int64 v14; // r9
   __int64 CurrentProcessWin32Process; // rax
-  int v15; // ecx
-  __int64 v16; // rsi
-  void *v17; // rbx
-  int v18; // edi
-  Gre::Base *v19; // rcx
-  struct Gre::Base::SESSION_GLOBALS *v20; // rax
-  int v21; // eax
-  HSURF v22; // rbx
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  __int64 v26; // r9
-  _BYTE *v27; // rsi
+  int v16; // ecx
+  __int64 v17; // rsi
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // r8
+  __int64 v21; // r9
+  void *v22; // rbx
+  int v23; // edi
+  Gre::Base *v24; // rcx
+  struct Gre::Base::SESSION_GLOBALS *v25; // rax
+  int v26; // eax
+  HSURF v27; // rbx
+  __int64 v28; // rdx
+  __int64 v29; // rcx
+  __int64 v30; // r8
+  __int64 v31; // r9
+  _BYTE *v32; // rsi
   __int64 CurrentProcess; // rax
-  __int64 v29; // rbx
-  BOOL (__stdcall *v30)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // r10
-  __int64 v31; // rbx
-  __int64 v32; // rax
-  int v34; // edx
-  Gre::Base *v35; // rcx
-  struct Gre::Base::SESSION_GLOBALS *v36; // rax
+  __int64 v34; // rbx
+  void *v35; // r10
+  __int64 v36; // rbx
+  __int64 v37; // rax
+  int v39; // edx
+  Gre::Base *v40; // rcx
+  struct Gre::Base::SESSION_GLOBALS *v41; // rax
   PVOID *Object; // [rsp+20h] [rbp-E0h]
   PVOID *Objecta; // [rsp+20h] [rbp-E0h]
   POBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+28h] [rbp-D8h]
-  __int64 v40; // [rsp+30h] [rbp-D0h]
-  __int64 v41; // [rsp+38h] [rbp-C8h]
-  __int64 v42; // [rsp+38h] [rbp-C8h]
-  __int64 v43; // [rsp+38h] [rbp-C8h]
-  __int64 v44; // [rsp+40h] [rbp-C0h]
-  __int64 v45; // [rsp+40h] [rbp-C0h]
-  __int64 v46; // [rsp+40h] [rbp-C0h]
-  __int64 v47; // [rsp+48h] [rbp-B8h]
-  __int64 v48; // [rsp+48h] [rbp-B8h]
-  __int64 v49; // [rsp+50h] [rbp-B0h] BYREF
+  __int64 v45; // [rsp+30h] [rbp-D0h]
+  __int64 v46; // [rsp+38h] [rbp-C8h]
+  __int64 v47; // [rsp+38h] [rbp-C8h]
+  __int64 v48; // [rsp+38h] [rbp-C8h]
+  __int64 v49; // [rsp+40h] [rbp-C0h]
+  __int64 v50; // [rsp+40h] [rbp-C0h]
+  __int64 v51; // [rsp+40h] [rbp-C0h]
+  __int64 v52; // [rsp+48h] [rbp-B8h]
+  __int64 v53; // [rsp+48h] [rbp-B8h]
+  __int64 v54; // [rsp+50h] [rbp-B0h] BYREF
   HANDLE Handle; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v51; // [rsp+60h] [rbp-A0h] BYREF
-  int v52; // [rsp+68h] [rbp-98h]
-  PVOID v53; // [rsp+70h] [rbp-90h] BYREF
-  __int64 *v54; // [rsp+78h] [rbp-88h] BYREF
-  char v55; // [rsp+80h] [rbp-80h]
-  int v56; // [rsp+84h] [rbp-7Ch]
-  __int64 v57; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v58; // [rsp+90h] [rbp-70h] BYREF
-  HSURF v59; // [rsp+98h] [rbp-68h]
-  int v60; // [rsp+A0h] [rbp-60h] BYREF
-  int v61; // [rsp+A4h] [rbp-5Ch]
-  int v62; // [rsp+A8h] [rbp-58h]
-  int v63; // [rsp+ACh] [rbp-54h]
-  __int64 v64; // [rsp+B0h] [rbp-50h]
-  int v65; // [rsp+B8h] [rbp-48h]
-  int v66; // [rsp+BCh] [rbp-44h]
-  _BYTE v67[32]; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v68; // [rsp+E0h] [rbp-20h]
-  _BYTE v69[160]; // [rsp+F0h] [rbp-10h] BYREF
-  _BYTE v70[4]; // [rsp+190h] [rbp+90h] BYREF
-  _BYTE v71[52]; // [rsp+194h] [rbp+94h] BYREF
-  __int64 v72; // [rsp+1C8h] [rbp+C8h]
-  __int64 v73; // [rsp+1E0h] [rbp+E0h]
-  int v74; // [rsp+1E8h] [rbp+E8h]
-  int v75; // [rsp+210h] [rbp+110h]
-  __int64 v76; // [rsp+220h] [rbp+120h]
+  __int64 v56; // [rsp+60h] [rbp-A0h] BYREF
+  int v57; // [rsp+68h] [rbp-98h]
+  PVOID v58; // [rsp+70h] [rbp-90h] BYREF
+  __int64 *v59; // [rsp+78h] [rbp-88h] BYREF
+  char v60; // [rsp+80h] [rbp-80h]
+  int v61; // [rsp+84h] [rbp-7Ch]
+  __int64 v62; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v63; // [rsp+90h] [rbp-70h] BYREF
+  HSURF v64; // [rsp+98h] [rbp-68h]
+  int v65; // [rsp+A0h] [rbp-60h] BYREF
+  int v66; // [rsp+A4h] [rbp-5Ch]
+  int v67; // [rsp+A8h] [rbp-58h]
+  int v68; // [rsp+ACh] [rbp-54h]
+  __int64 v69; // [rsp+B0h] [rbp-50h]
+  int v70; // [rsp+B8h] [rbp-48h]
+  int v71; // [rsp+BCh] [rbp-44h]
+  _BYTE v72[32]; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v73; // [rsp+E0h] [rbp-20h]
+  _BYTE v74[160]; // [rsp+F0h] [rbp-10h] BYREF
+  _BYTE v75[4]; // [rsp+190h] [rbp+90h] BYREF
+  _BYTE v76[52]; // [rsp+194h] [rbp+94h] BYREF
+  __int64 v77; // [rsp+1C8h] [rbp+C8h]
+  __int64 v78; // [rsp+1E0h] [rbp+E0h]
+  int v79; // [rsp+1E8h] [rbp+E8h]
+  int v80; // [rsp+210h] [rbp+110h]
+  __int64 v81; // [rsp+220h] [rbp+120h]
 
   v9 = 0LL;
-  v53 = 0LL;
   v58 = 0LL;
-  v54 = 0LL;
-  v55 = 0;
-  v56 = 0;
+  v63 = 0LL;
+  v59 = 0LL;
   v60 = 0;
-  v63 = 0;
-  v66 = 0;
-  v59 = a4;
-  v49 = a2;
+  v61 = 0;
+  v65 = 0;
+  v68 = 0;
+  v71 = 0;
+  v64 = a4;
+  v54 = a2;
   CurrentThread = GreGetCurrentThread();
   if ( CurrentThread && (*((_DWORD *)CurrentThread + 84) & 8) != 0 )
   {
-    v34 = 2;
+    v39 = 2;
   }
   else
   {
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v13);
     if ( !CurrentProcessWin32Process )
     {
       goto LABEL_6;
@@ -127,222 +132,222 @@ _BOOL8 __fastcall bSpDwmUpdateSurface(
     {
       goto LABEL_6;
     }
-    v15 = *(_DWORD *)(CurrentProcessWin32Process + 276);
-    if ( (v15 & 1) != 0 )
+    v16 = *(_DWORD *)(CurrentProcessWin32Process + 276);
+    if ( (v16 & 1) != 0 )
     {
       goto LABEL_6;
     }
-    v34 = 1;
-    *(_DWORD *)(CurrentProcessWin32Process + 276) = v15 | 1;
+    v39 = 1;
+    *(_DWORD *)(CurrentProcessWin32Process + 276) = v16 | 1;
   }
   if ( (unsigned int)dword_1403B0AF8 > 5
     && (qword_1403B0B08 & 0x400000000000LL) != 0
     && (qword_1403B0B10 & 0x400000000000LL) == qword_1403B0B10 )
   {
-    LODWORD(v57) = v34;
+    LODWORD(v62) = v39;
     LODWORD(Handle) = 0;
-    v51 = 0x2000000LL;
+    v56 = 0x2000000LL;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
       (__int64)&dword_1403B0AF8,
       byte_140380622,
       0x400000000000LL,
-      v13,
-      (__int64)&v51,
+      v14,
+      (__int64)&v56,
       (__int64)&Handle,
-      (__int64)&v57);
+      (__int64)&v62);
   }
 LABEL_6:
-  v61 = *((_DWORD *)a8 + 2) - *(_DWORD *)a8;
-  v62 = *((_DWORD *)a8 + 3) - *((_DWORD *)a8 + 1);
-  v64 = 0LL;
-  v65 = 1;
+  v66 = *((_DWORD *)a8 + 2) - *(_DWORD *)a8;
+  v67 = *((_DWORD *)a8 + 3) - *((_DWORD *)a8 + 1);
+  v69 = 0LL;
+  v70 = 1;
   UserEnterUserCritSecShared();
-  v16 = UserReferenceDwmProcess();
-  v17 = (void *)UserReferenceDwmApiPort();
+  v17 = UserReferenceDwmProcess();
+  v22 = (void *)UserReferenceDwmApiPort(v19, v18, v20, v21);
   UserLeaveUserCritSec();
   LODWORD(Handle) = 88;
-  if ( v16 && v17 )
+  if ( v17 && v22 )
   {
-    v18 = DwmSyncCaptureSurfaceBits(v17, a1, a5, a6, a7, v61, v62, v49, &Handle, (unsigned __int64 *)&v53);
+    v23 = DwmSyncCaptureSurfaceBits(v22, a1, a5, a6, a7, v66, v67, v54, &Handle, (unsigned __int64 *)&v58);
   }
   else
   {
-    v18 = -1073741823;
-    UserDereferenceDwmApiPort((__int64)v17);
+    v23 = -1073741823;
+    UserDereferenceDwmApiPort((__int64)v22);
   }
-  v20 = Gre::Base::Globals(v19);
-  SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v57, v20);
-  DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v69);
-  v21 = DEVLOCKOBJ::bLock((__int64)v69, (__int64)a3, 0LL);
-  v22 = v59;
-  if ( v21 && **(HSURF **)(*(_QWORD *)a3 + 496LL) == v59 )
+  v25 = Gre::Base::Globals(v24);
+  SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v62, v25);
+  DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v74);
+  v26 = DEVLOCKOBJ::bLock((__int64)v74, (__int64)a3, 0LL);
+  v27 = v64;
+  if ( v26 && **(HSURF **)(*(_QWORD *)a3 + 496LL) == v64 )
   {
-    if ( v18 >= 0 )
+    if ( v23 >= 0 )
     {
       Handle = 0LL;
-      v18 = ObDuplicateObject(v16, (__int64)v53, 0LL);
-      if ( v18 >= 0 )
+      v23 = ObDuplicateObject(v17, (__int64)v58, 0LL);
+      if ( v23 >= 0 )
       {
-        v53 = 0LL;
-        v18 = ObReferenceObjectByHandle(Handle, 4u, MmSectionObjectType, 0, &v53, 0LL);
-        v9 = v53;
+        v58 = 0LL;
+        v23 = ObReferenceObjectByHandle(Handle, 4u, MmSectionObjectType, 0, &v58, 0LL);
+        v9 = v58;
         ZwClose(Handle);
       }
     }
   }
   else
   {
-    v18 = -1073741823;
+    v23 = -1073741823;
   }
-  UserDereferenceDwmProcess(v16);
-  v27 = 0LL;
-  if ( v18 >= 0 )
+  UserDereferenceDwmProcess(v17);
+  v32 = 0LL;
+  if ( v23 >= 0 )
   {
-    v51 = 0LL;
-    v49 = 0LL;
-    CurrentProcess = PsGetCurrentProcess(v24, v23, v25, v26);
-    LODWORD(v47) = 2;
-    LODWORD(v44) = 0;
-    LODWORD(v41) = 2;
-    v18 = MmMapViewOfSection(
+    v56 = 0LL;
+    v54 = 0LL;
+    CurrentProcess = PsGetCurrentProcess(v29, v28, v30, v31);
+    LODWORD(v52) = 2;
+    LODWORD(v49) = 0;
+    LODWORD(v46) = 2;
+    v23 = MmMapViewOfSection(
             (__int64)v9,
             CurrentProcess,
-            (__int64)&v58,
+            (__int64)&v63,
             0LL,
             0LL,
-            (__int64)&v51,
-            (__int64)&v49,
-            v41,
-            v44,
-            v47);
-    if ( v18 >= 0 )
+            (__int64)&v56,
+            (__int64)&v54,
+            v46,
+            v49,
+            v52);
+    if ( v23 >= 0 )
     {
-      LODWORD(v48) = 0;
-      LODWORD(v45) = 1;
-      LODWORD(v42) = 0;
+      LODWORD(v53) = 0;
+      LODWORD(v50) = 1;
+      LODWORD(v47) = 0;
       LODWORD(Object) = 0;
-      v60 = 6;
+      v65 = 6;
       if ( (unsigned int)SURFMEM::bCreateDIB(
-                           (__int64)&v54,
-                           (__int64)&v60,
-                           v58,
+                           (__int64)&v59,
+                           (__int64)&v65,
+                           v63,
                            0LL,
                            (__int64)Object,
                            0LL,
                            0LL,
-                           v42,
-                           v45,
-                           v48) )
+                           v47,
+                           v50,
+                           v53) )
       {
-        LODWORD(v46) = 1;
-        LODWORD(v43) = 512;
-        LODWORD(v40) = 0;
+        LODWORD(v51) = 1;
+        LODWORD(v48) = 512;
+        LODWORD(v45) = 0;
         LODWORD(HandleInformation) = 0;
-        v52 = 0;
-        v51 = 0LL;
+        v57 = 0;
+        v56 = 0LL;
         LODWORD(Objecta) = 0;
         if ( (unsigned int)PALMEMOBJ::bCreatePalette(
-                             (__int64)&v51,
+                             (__int64)&v56,
                              8LL,
                              0LL,
                              0LL,
                              (__int64)Objecta,
                              (__int64)HandleInformation,
-                             v40,
-                             v43,
-                             v46) )
+                             v45,
+                             v48,
+                             v51) )
         {
-          v52 = 1;
-          v49 = v54[16];
-          XEPALOBJ::vUnrefPalette((__int64)&v49);
-          v35 = (Gre::Base *)v54;
-          v54[16] = v51;
-          if ( v51 )
+          v57 = 1;
+          v54 = v59[16];
+          XEPALOBJ::vUnrefPalette((__int64)&v54);
+          v40 = (Gre::Base *)v59;
+          v59[16] = v56;
+          if ( v56 )
           {
-            v36 = Gre::Base::Globals(v35);
-            INC_SHARE_REF_CNT((__int64)v36, v51);
+            v41 = Gre::Base::Globals(v40);
+            INC_SHARE_REF_CNT((__int64)v41, v56);
           }
         }
         else
         {
-          v18 = -1073741823;
+          v23 = -1073741823;
         }
-        PALMEMOBJ::~PALMEMOBJ((__int64)&v51);
+        PALMEMOBJ::~PALMEMOBJ((__int64)&v56);
       }
       else
       {
-        v18 = -1073741823;
+        v23 = -1073741823;
       }
     }
-    if ( v18 >= 0 )
+    if ( v23 >= 0 )
     {
-      SURFREF::SURFREF((SURFREF *)v67, (__int64)v22);
-      if ( v68 && *(_DWORD *)(v68 + 96) == 6 )
+      SURFREF::SURFREF((SURFREF *)v72, (__int64)v27);
+      if ( v73 && *(_DWORD *)(v73 + 96) == 6 )
       {
-        v29 = *(_QWORD *)(*(_QWORD *)a3 + 48LL);
-        v49 = v29;
-        v51 = 0LL;
+        v34 = *(_QWORD *)(*(_QWORD *)a3 + 48LL);
+        v54 = v34;
+        v56 = 0LL;
         SURFREFVIEW::bMap(
-          (__int64)&v51,
-          (unsigned __int64)(v54 + 3) & ((unsigned __int128)-(__int128)(unsigned __int64)v54 >> 64));
-        if ( v51 )
+          (__int64)&v56,
+          (unsigned __int64)(v59 + 3) & ((unsigned __int128)-(__int128)(unsigned __int64)v59 >> 64));
+        if ( v56 )
         {
-          v73 = 0LL;
-          v74 = 0;
-          v75 = 1;
-          v76 = 0LL;
-          v72 = 0LL;
+          v78 = 0LL;
+          v79 = 0;
+          v80 = 1;
+          v81 = 0LL;
+          v77 = 0LL;
           if ( a9 )
           {
-            XCLIPOBJ::vSetup((__int64)v70, (__int64)a9, (__int64)a8, 0LL);
-            v27 = v70;
+            XCLIPOBJ::vSetup((__int64)v75, (__int64)a9, (__int64)a8, 0LL);
+            v32 = v75;
           }
-          if ( (unsigned int)bNeedRenderHint((struct PDEVOBJ *)&v49) )
+          if ( (unsigned int)bNeedRenderHint((struct PDEVOBJ *)&v54) )
           {
-            v30 = RedirCopyBits;
+            v35 = RedirCopyBits;
           }
           else if ( (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)a3 + 496LL) + 112LL) & 0x400) != 0 )
           {
-            v30 = *(BOOL (__stdcall **)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *))(v29 + 2832);
+            v35 = *(void **)(v34 + 2832);
           }
           else
           {
-            v30 = EngCopyBits;
+            v35 = EngCopyBits;
           }
-          if ( !v27 || !ERECTL::bEmpty((ERECTL *)v71) )
+          if ( !v32 || !ERECTL::bEmpty((ERECTL *)v76) )
           {
-            v49 = 0LL;
-            ((void (__fastcall *)(__int64, unsigned __int64, _BYTE *, _QWORD, struct ERECTL *, __int64 *))v30)(
-              (v68 + 24) & -(__int64)(v68 != 0),
-              (unsigned __int64)(v54 + 3) & -(__int64)(v54 != 0LL),
-              v27,
+            v54 = 0LL;
+            ((void (__fastcall *)(__int64, unsigned __int64, _BYTE *, _QWORD, struct ERECTL *, __int64 *))v35)(
+              (v73 + 24) & -(__int64)(v73 != 0),
+              (unsigned __int64)(v59 + 3) & -(__int64)(v59 != 0LL),
+              v32,
               0LL,
               a8,
-              &v49);
+              &v54);
           }
         }
-        SURFREFVIEW::bUnMap((__int64)&v51);
+        SURFREFVIEW::bUnMap((__int64)&v56);
       }
-      SFMALTLOGICALSURFACEREF::~SFMALTLOGICALSURFACEREF((SFMALTLOGICALSURFACEREF *)v67);
+      SFMALTLOGICALSURFACEREF::~SFMALTLOGICALSURFACEREF((SFMALTLOGICALSURFACEREF *)v72);
     }
   }
   if ( a9 )
   {
-    v49 = (__int64)a9;
-    RGNOBJ::vDeleteRGNOBJ((__int64)&v49);
+    v54 = (__int64)a9;
+    RGNOBJ::vDeleteRGNOBJ((__int64)&v54);
   }
-  v31 = v58;
-  if ( v58 )
+  v36 = v63;
+  if ( v63 )
   {
-    v32 = PsGetCurrentProcess(v24, v23, v25, v26);
-    MmUnmapViewOfSection(v32, v31);
+    v37 = PsGetCurrentProcess(v29, v28, v30, v31);
+    MmUnmapViewOfSection(v37, v36);
   }
   if ( v9 )
   {
     ObfDereferenceObject(v9);
   }
-  DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v69);
-  GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v57);
-  SURFMEM::~SURFMEM((__int64)&v54);
-  return v18 >= 0;
+  DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v74);
+  GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v62);
+  SURFMEM::~SURFMEM((__int64)&v59);
+  return v23 >= 0;
 }

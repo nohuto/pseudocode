@@ -173,7 +173,7 @@ LABEL_80:
     v22 = 0;
     goto LABEL_81;
   }
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(v11 + 184), v11, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v11 + 184), v11, 0);
   v30 = 1;
   if ( (*(_DWORD *)(v11 + 512) & 0x10000) != 0 )
   {

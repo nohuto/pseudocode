@@ -15,7 +15,7 @@
  */
 
 // Hidden C++ exception states: #wind=7
-__int64 __fastcall CViewFilterFactory::_AttachFilterLeafConditions(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall CViewFilterFactory::_AttachFilterLeafConditions(__int64 a1, int a2, struct IObjectCollection *a3)
 {
   int Instance; // ebx
   const struct _GUID *v7; // rdx
@@ -110,7 +110,9 @@ __int64 __fastcall CViewFilterFactory::_AttachFilterLeafConditions(__int64 a1, i
           Instance = CViewFilterFactory::_CreateAndOrCondition((LPVOID *)a1, 1u, v31, v16, (void **)&v32);
           if ( Instance >= 0 )
           {
-            Instance = (*(__int64 (__fastcall **)(__int64, struct IObjectCollection *))(*(_QWORD *)a3 + 40LL))(a3, v32);
+            Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, struct IObjectCollection *))a3->lpVtbl->AddObject)(
+                         a3,
+                         v32);
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
         }
@@ -175,7 +177,9 @@ LABEL_35:
             Instance = CViewFilterFactory::_CreateAndOrCondition((LPVOID *)a1, 1u, v32, v22, (void **)&string);
             if ( Instance >= 0 )
             {
-              Instance = (*(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)a3 + 40LL))(a3, string);
+              Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, HSTRING))a3->lpVtbl->AddObject)(
+                           a3,
+                           string);
             }
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);
           }
@@ -186,7 +190,7 @@ LABEL_35:
   }
   for ( i = 0LL;
         Instance >= 0;
-        Instance = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)a3 + 40LL))(
+        Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, _QWORD))a3->lpVtbl->AddObject)(
                      a3,
                      *(_QWORD *)(*(_QWORD *)(a1 + 16) + 8 * i++)) )
   {

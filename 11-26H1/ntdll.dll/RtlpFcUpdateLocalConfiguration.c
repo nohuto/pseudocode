@@ -111,7 +111,7 @@ __int64 __fastcall RtlpFcUpdateLocalConfiguration(PRTL_SRWLOCK SRWLock, unsigned
         v10 = (unsigned int)(v10 + 1);
         if ( (unsigned int)v10 >= 4 )
         {
-          RtlpFcBufferManagerUpdateBuffers((volatile __int64 *)&SRWLock[1], SystemInformation[0], (__int64)v26);
+          RtlpFcBufferManagerUpdateBuffers(SRWLock + 1, SystemInformation[0], (__int64)v26);
           break;
         }
       }

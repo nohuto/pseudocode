@@ -61,7 +61,7 @@ __int64 __fastcall DXGCONTEXT::Blt(
   int v36; // ecx
   signed int v37; // r8d
   int v38; // edx
-  unsigned int i; // eax
+  UINT i; // eax
   int *p_top; // rbx
   struct DXGDEVICE *v41; // rsi
   unsigned int v42; // edi

@@ -60,7 +60,7 @@ void __fastcall xxxDDETrackGetMessageHook(__int64 a1, __int64 a2)
   __int64 v33; // rdx
   ULONG_PTR v34[2]; // [rsp+20h] [rbp-30h] BYREF
   ULONG_PTR v35[2]; // [rsp+30h] [rbp-20h] BYREF
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+40h] [rbp-10h] BYREF
+  RECT BugCheckParameter3; // [rsp+40h] [rbp-10h] BYREF
 
   if ( *(_DWORD *)(a1 + 8) == 993 )
   {
@@ -70,7 +70,7 @@ void __fastcall xxxDDETrackGetMessageHook(__int64 a1, __int64 a2)
     {
       return;
     }
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v3);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v3);
     v6 = (struct tagWND *)HMValidateCatHandleNoSecure(*(_QWORD *)(a1 + 16), v5);
     if ( !v6 )
     {
@@ -80,7 +80,7 @@ void __fastcall xxxDDETrackGetMessageHook(__int64 a1, __int64 a2)
     if ( !DdeConv )
     {
 LABEL_24:
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v8);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v8);
       return;
     }
     IsEnabledDeviceUsageNoInline = Feature_433841464__private_IsEnabledDeviceUsageNoInline();

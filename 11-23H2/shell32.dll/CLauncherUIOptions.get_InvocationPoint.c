@@ -16,7 +16,7 @@ __int64 __fastcall CLauncherUIOptions::get_InvocationPoint(__int64 a1, _QWORD *a
   AcquireSRWLockShared((PSRWLOCK)(a1 + 136));
   if ( *(_QWORD *)(a1 + 80) )
   {
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 80));
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a1 + 80));
     *a2 = *(_QWORD *)(a1 + 80);
   }
   if ( v4 )

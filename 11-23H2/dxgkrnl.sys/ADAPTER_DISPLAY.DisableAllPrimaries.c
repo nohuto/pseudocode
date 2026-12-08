@@ -32,7 +32,7 @@ void __fastcall ADAPTER_DISPLAY::DisableAllPrimaries(PERESOURCE **this, PERESOUR
   unsigned int v7; // eax
   unsigned int v8; // ebx
   __int64 v9; // rbp
-  struct ADAPTER_RENDER **v10; // rdi
+  PERESOURCE ***v10; // rdi
   int v11; // r8d
   struct COREDEVICEACCESS *v12; // r9
   __int64 v13; // r8
@@ -261,10 +261,10 @@ void __fastcall ADAPTER_DISPLAY::DisableAllPrimaries(PERESOURCE **this, PERESOUR
       do
       {
         v9 = 500LL * v8;
-        v10 = (struct ADAPTER_RENDER **)this[16][v9 + 91];
+        v10 = (PERESOURCE ***)this[16][v9 + 91];
         if ( v10 )
         {
-          if ( a2 != (PERESOURCE **)v10[2] )
+          if ( a2 != v10[2] )
           {
             WdLogSingleEntry1(1LL, 3973LL);
             DxgkLogInternalTriageEvent(
@@ -281,7 +281,7 @@ void __fastcall ADAPTER_DISPLAY::DisableAllPrimaries(PERESOURCE **this, PERESOUR
           if ( LODWORD(this[16][v9 + 91][4].OwnerEntry.OwnerThread) )
           {
             DXGDEVICE::UnpinPrimaryAllocations((DXGDEVICE *)v10, v8);
-            if ( *(int *)(*((_QWORD *)v10[2] + 2) + 2820LL) < 2200 )
+            if ( *((int *)v10[2][2] + 705) < 2200 )
             {
               DXGDEVICE::UnpinAllDirectFlipAllocations((DXGDEVICE *)v10, v8, v11, v12);
             }

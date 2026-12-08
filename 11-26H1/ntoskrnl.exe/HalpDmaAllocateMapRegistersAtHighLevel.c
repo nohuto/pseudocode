@@ -19,7 +19,7 @@ __int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, ULONG *a2)
   char v3; // r13
   ULONG v4; // r14d
   __int64 v6; // r15
-  int v8; // esi
+  ULONG v8; // esi
   bool v9; // zf
   __int64 v10; // rdi
   __int64 result; // rax
@@ -38,7 +38,7 @@ __int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, ULONG *a2)
   _QWORD *v24; // r8
   __int64 v25; // rax
   int v26; // [rsp+70h] [rbp+40h] BYREF
-  int v27; // [rsp+78h] [rbp+48h] BYREF
+  ULONG v27; // [rsp+78h] [rbp+48h] BYREF
 
   v2 = *(_BYTE *)(a1 + 442);
   v3 = 0;

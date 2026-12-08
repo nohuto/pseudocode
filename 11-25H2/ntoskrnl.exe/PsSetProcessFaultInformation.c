@@ -80,7 +80,7 @@ LABEL_19:
       EtwTelemetryCoverageReport((__int64)&off_140E086E8);
     }
     CurrentThread = KeGetCurrentThread();
-    PspLockProcessExclusive(a1, (__int64)CurrentThread);
+    PspLockProcessExclusive(a1, CurrentThread);
     if ( (*(_BYTE *)(a1 + 1531) & 7) != 7 )
     {
       *(_BYTE *)(a1 + 1531) ^= (*(_BYTE *)(a1 + 1531) ^ (*(_BYTE *)(a1 + 1531) + 1)) & 7;
@@ -90,7 +90,7 @@ LABEL_19:
   if ( (*a2 & 4) != 0 )
   {
     v8 = KeGetCurrentThread();
-    PspLockProcessExclusive(a1, (__int64)v8);
+    PspLockProcessExclusive(a1, v8);
     if ( (*(_BYTE *)(a1 + 1531) & 0x38u) < 0x38 )
     {
       *(_BYTE *)(a1 + 1531) ^= (*(_BYTE *)(a1 + 1531) ^ (*(_BYTE *)(a1 + 1531) + 8)) & 0x38;
@@ -100,7 +100,7 @@ LABEL_19:
   if ( (*a2 & 8) != 0 )
   {
     v4 = KeGetCurrentThread();
-    PspLockProcessExclusive(a1, (__int64)v4);
+    PspLockProcessExclusive(a1, v4);
     *(_BYTE *)(a1 + 1531) |= 0x40u;
     PspUnlockProcessExclusive(a1, (__int64)v4);
   }

@@ -25,7 +25,7 @@ __int64 __fastcall RaidAdapterStorageTcgGetLockingObjectMetadata(__int64 a1, _IR
   __int64 v13; // r8
   char v14; // r11
   const wchar_t *v15; // rcx
-  __int128 v17; // [rsp+C0h] [rbp-88h] BYREF
+  UNICODE_STRING v17; // [rsp+C0h] [rbp-88h] BYREF
   __int128 v18; // [rsp+D0h] [rbp-78h] BYREF
   _OWORD v19[2]; // [rsp+E0h] [rbp-68h] BYREF
 
@@ -73,7 +73,7 @@ LABEL_23:
     a2->IoStatus.Information = 0LL;
     if ( v3 )
     {
-      RaidDriverGetName(*(_QWORD *)(a1 + 16), (__int64)&v17);
+      RaidDriverGetName(*(_QWORD *)(a1 + 16), &v17);
       if ( (byte_1C0093A07 & 4) != 0 )
       {
         v15 = (const wchar_t *)&unk_1C0082788;
@@ -91,7 +91,7 @@ LABEL_23:
           SBYTE2(RaidNullAddress),
           (__int64)&v18,
           a1 + 5000,
-          *((const wchar_t **)&v17 + 1),
+          v17.Buffer,
           byte_1C0082FE6,
           byte_1C0082FE6,
           byte_1C0082FE6,

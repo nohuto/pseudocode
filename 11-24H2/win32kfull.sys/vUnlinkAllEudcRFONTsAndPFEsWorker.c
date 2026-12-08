@@ -13,7 +13,7 @@ struct PFF *__fastcall vUnlinkAllEudcRFONTsAndPFEsWorker(int a1, struct PFF *a2)
   char *v4; // r14
   __int64 *i; // rbx
   unsigned int j; // esi
-  __int64 *v7; // rcx
+  _LIST_ENTRY *v7; // rcx
   __int64 *v8; // rcx
   unsigned int k; // ecx
   __int64 v10; // rax
@@ -33,22 +33,22 @@ struct PFF *__fastcall vUnlinkAllEudcRFONTsAndPFEsWorker(int a1, struct PFF *a2)
       {
         if ( i[30] )
         {
-          vMakeInactiveHelper(i + 30);
+          vMakeInactiveHelper((_LIST_ENTRY *)i + 15);
         }
         if ( i[31] )
         {
-          vMakeInactiveHelper(i + 31);
+          vMakeInactiveHelper((_LIST_ENTRY *)(i + 31));
         }
         if ( i[32] )
         {
-          vMakeInactiveHelper(i + 32);
+          vMakeInactiveHelper((_LIST_ENTRY *)i + 16);
         }
         if ( a1 && i[33] )
         {
           for ( j = 0; j < *((_DWORD *)i + 90); ++j )
           {
-            v7 = (__int64 *)(i[33] + 8LL * j);
-            if ( *v7 )
+            v7 = (_LIST_ENTRY *)(i[33] + 8LL * j);
+            if ( v7->Flink )
             {
               vMakeInactiveHelper(v7);
             }

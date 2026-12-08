@@ -116,7 +116,7 @@ LABEL_41:
     BYTE8(PopBsdPowerTransition) |= 8u;
     LOBYTE(PopBsdPowerTransitionExtension) = dword_140F0C8F4;
     PopBsdHandleRequest(11);
-    PopReleaseRwLock(&PopBsdUpdateLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
   }
   PopAcquirePolicyLock();
   PopExecutePowerAction((__int64)&v20, 0, v19, LightestSystemState, 1u);

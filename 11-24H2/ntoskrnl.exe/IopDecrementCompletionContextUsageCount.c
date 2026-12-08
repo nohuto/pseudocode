@@ -18,7 +18,6 @@ unsigned __int8 __fastcall IopDecrementCompletionContextUsageCount(ULONG_PTR Bug
   __int64 v4; // r8
   unsigned __int64 v5; // rbp
   signed __int64 BugCheckParameter4; // rsi
-  signed __int64 v7; // rdx
   __int64 retaddr; // [rsp+38h] [rbp+0h]
 
   v1 = (volatile signed __int64 *)(BugCheckParameter1 + 184);
@@ -26,9 +25,8 @@ unsigned __int8 __fastcall IopDecrementCompletionContextUsageCount(ULONG_PTR Bug
   v4 = *(_QWORD *)(BugCheckParameter1 + 176);
   v5 = result;
   BugCheckParameter4 = *(_QWORD *)(v4 + 16);
-  v7 = BugCheckParameter4 - 1;
   *(_QWORD *)(v4 + 16) = BugCheckParameter4 - 1;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || (result = PopHibernateInProgress, PopHibernateInProgress) )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || (result = PopHibernateInProgress, PopHibernateInProgress) )
   {
     _InterlockedAnd64(v1, 0LL);
   }
@@ -38,8 +36,7 @@ unsigned __int8 __fastcall IopDecrementCompletionContextUsageCount(ULONG_PTR Bug
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v7) = v5;
-    result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v7);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
   }
   __writecr8(v5);
   if ( BugCheckParameter4 <= 0 )

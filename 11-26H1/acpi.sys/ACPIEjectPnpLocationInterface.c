@@ -9,22 +9,23 @@
  *     ACPIInternalGetDeviceExtension
  */
 
-__int64 __fastcall ACPIEjectPnpLocationInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall ACPIEjectPnpLocationInterface(ULONG_PTR a1, _IRP *a2)
 {
-  __int64 v2; // rbx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
   __int64 DeviceExtension; // rsi
-  __int64 v6; // rbx
+  _LARGE_INTEGER ByteOffset; // rbx
   char *Pool2; // rax
   char *v8; // rcx
   void (*v9)(void); // rax
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  if ( *(_WORD *)(v2 + 16) < 0x28u || !*(_WORD *)(v2 + 18) )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size < 0x28u
+    || !CurrentStackLocation->Parameters.QueryInterface.Version )
   {
     return 3221225485LL;
   }
-  v6 = *(_QWORD *)(v2 + 24);
+  ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
   Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 0x38uLL, 'FpcA');
   v8 = Pool2;
   if ( !Pool2 )
@@ -33,7 +34,7 @@ __int64 __fastcall ACPIEjectPnpLocationInterface(ULONG_PTR a1, __int64 a2)
   }
   *(_QWORD *)Pool2 = DeviceExtension;
   *((_DWORD *)Pool2 + 12) = 0;
-  if ( *(_DWORD *)(a2 + 48) )
+  if ( a2->IoStatus.Status )
   {
     *(_OWORD *)(Pool2 + 8) = 0LL;
     *(_OWORD *)(Pool2 + 24) = 0LL;
@@ -41,15 +42,15 @@ __int64 __fastcall ACPIEjectPnpLocationInterface(ULONG_PTR a1, __int64 a2)
   }
   else
   {
-    *(_OWORD *)(Pool2 + 8) = *(_OWORD *)v6;
-    *(_OWORD *)(Pool2 + 24) = *(_OWORD *)(v6 + 16);
-    *((_QWORD *)Pool2 + 5) = *(_QWORD *)(v6 + 32);
+    *(_OWORD *)(Pool2 + 8) = *(_OWORD *)ByteOffset.QuadPart;
+    *(_OWORD *)(Pool2 + 24) = *(_OWORD *)(ByteOffset.QuadPart + 16);
+    *((_QWORD *)Pool2 + 5) = *(_QWORD *)(ByteOffset.QuadPart + 32);
   }
-  *(_OWORD *)v6 = PnpLocationInterface;
-  *(_OWORD *)(v6 + 16) = *(_OWORD *)&off_140088E60;
-  *(_QWORD *)(v6 + 32) = off_140088E70;
-  v9 = *(void (**)(void))(v6 + 16);
-  *(_QWORD *)(v6 + 8) = v8;
+  *(_OWORD *)ByteOffset.QuadPart = PnpLocationInterface;
+  *(_OWORD *)(ByteOffset.QuadPart + 16) = *(_OWORD *)&off_140088E60;
+  *(_QWORD *)(ByteOffset.QuadPart + 32) = off_140088E70;
+  v9 = *(void (**)(void))(ByteOffset.QuadPart + 16);
+  *(_QWORD *)(ByteOffset.QuadPart + 8) = v8;
   v9();
   return 0LL;
 }

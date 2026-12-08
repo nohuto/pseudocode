@@ -193,7 +193,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   __int64 v42; // rax
   struct _KTHREAD *CurrentThread; // rax
   __int64 v44; // rcx
-  int v45; // eax
+  NTSTATUS v45; // eax
   __int64 v46; // rsi
   int v47; // r14d
   unsigned __int64 v48; // rdi
@@ -237,7 +237,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   _DWORD *Pool2; // rdi
   char *v87; // rdx
   struct _KTHREAD *v88; // r14
-  NTSTATUS v89; // edi
+  int v89; // edi
   unsigned int v90; // ecx
   unsigned int v91; // ecx
   unsigned int v92; // eax
@@ -268,7 +268,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   unsigned __int8 v117; // r14
   int v118; // eax
   POBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+28h] [rbp-800h]
-  int VerifierInformation; // [rsp+40h] [rbp-7E8h]
+  NTSTATUS VerifierInformation; // [rsp+40h] [rbp-7E8h]
   ULONG v121; // [rsp+44h] [rbp-7E4h] BYREF
   unsigned __int8 PreviousMode; // [rsp+48h] [rbp-7E0h]
   unsigned __int16 v123; // [rsp+4Ch] [rbp-7DCh]
@@ -614,7 +614,7 @@ LABEL_15:
         case 15:
         case 19:
 LABEL_372:
-          VerifierInformation = -1073741822;
+          VerifierInformation = STATUS_NOT_IMPLEMENTED;
           goto LABEL_30;
         case 16:
           if ( Length < 0x20 )
@@ -1179,7 +1179,7 @@ LABEL_122:
           else
           {
             *(_DWORD *)a4 = 7;
-            v84 = off_140C01CE8[0] != xKdEnumerateDebuggingDevices;
+            v84 = off_140C01CE8[0] != (__int64 (__fastcall *)())xKdEnumerateDebuggingDevices;
           }
           *(_DWORD *)(a4 + 4) = v84;
           goto LABEL_119;
@@ -1304,7 +1304,7 @@ LABEL_113:
           VerifierInformation = PsQueryFullProcessImageName((__int64)Object, (_OWORD *)(a4 + 8), v149, &v138);
           ObfDereferenceObjectWithTag(Object, 'tlfD');
           KeLeaveCriticalRegionThread((__int64)v88);
-          if ( VerifierInformation == -1073741820 )
+          if ( VerifierInformation == STATUS_INFO_LENGTH_MISMATCH )
           {
             *(_WORD *)(a4 + 10) = v138;
           }
@@ -1394,7 +1394,7 @@ LABEL_428:
                                   (__int64)&v155,
                                   (int *)NumberOfBytes);
           SystemBasicInformation = -1073741820;
-          if ( VerifierInformation != -1073741820 )
+          if ( VerifierInformation != STATUS_INFO_LENGTH_MISMATCH )
           {
             goto LABEL_30;
           }
@@ -1421,7 +1421,7 @@ LABEL_428:
           }
           else
           {
-            VerifierInformation = -1073741670;
+            VerifierInformation = STATUS_INSUFFICIENT_RESOURCES;
           }
           goto LABEL_30;
         case 101:
@@ -1492,7 +1492,7 @@ LABEL_428:
                                   0LL,
                                   0LL,
                                   NumberOfBytes);
-          if ( VerifierInformation != -1073741820 )
+          if ( VerifierInformation != STATUS_INFO_LENGTH_MISMATCH )
           {
             goto LABEL_202;
           }
@@ -1508,7 +1508,7 @@ LABEL_428:
             P = v67;
             if ( !v67 )
             {
-              VerifierInformation = -1073741670;
+              VerifierInformation = STATUS_INSUFFICIENT_RESOURCES;
               goto LABEL_30;
             }
             v26 = NumberOfBytes[0];
@@ -1530,7 +1530,7 @@ LABEL_428:
           }
           goto LABEL_520;
         case 106:
-          VerifierInformation = -1073741821;
+          VerifierInformation = STATUS_INVALID_INFO_CLASS;
           goto LABEL_30;
         case 107:
         case 231:
@@ -1557,7 +1557,7 @@ LABEL_428:
             VerifierInformation = KeQueryLogicalProcessorRelationship(p_ProcNumber, v12, v28, &v121);
             if ( VerifierInformation < 0 )
             {
-              if ( VerifierInformation == -1073741820 )
+              if ( VerifierInformation == STATUS_INFO_LENGTH_MISMATCH )
               {
                 if ( v121 <= Length )
                 {
@@ -1576,11 +1576,11 @@ LABEL_428:
                     p_ProcNumber = v136;
                     continue;
                   }
-                  VerifierInformation = -1073741670;
+                  VerifierInformation = STATUS_INSUFFICIENT_RESOURCES;
                 }
                 else
                 {
-                  VerifierInformation = -1073741820;
+                  VerifierInformation = STATUS_INFO_LENGTH_MISMATCH;
                 }
               }
             }
@@ -1606,7 +1606,7 @@ LABEL_428:
           {
             LODWORD(v13) = Length >> 3;
             v132 = Length >> 3;
-            VerifierInformation = -1073741820;
+            VerifierInformation = STATUS_INFO_LENGTH_MISMATCH;
           }
           v135 = (_QWORD *)a4;
           while ( 1 )
@@ -1711,7 +1711,7 @@ LABEL_428:
           P = v67;
           if ( !v67 )
           {
-            VerifierInformation = -1073741670;
+            VerifierInformation = STATUS_INSUFFICIENT_RESOURCES;
             goto LABEL_30;
           }
           VerifierInformation = ((__int64 (__fastcall *)(__int64, __int64, _DWORD *, ULONG *))off_140C020E8[0])(
@@ -1760,7 +1760,7 @@ LABEL_428:
           v158 = *(_DWORD *)a4;
           if ( v158 != 1 )
           {
-            VerifierInformation = -1073741637;
+            VerifierInformation = STATUS_NOT_SUPPORTED;
             goto LABEL_30;
           }
           if ( Length < 0xC )
@@ -1848,14 +1848,14 @@ LABEL_428:
           }
           if ( (unsigned int)HvlQueryActiveProcessors(&v140, 0LL) )
           {
-            VerifierInformation = -1073741637;
+            VerifierInformation = STATUS_NOT_SUPPORTED;
           }
           else
           {
             VerifierInformation = HvlQueryProcessorTopologyCount(0LL, &v141);
             if ( VerifierInformation )
             {
-              VerifierInformation = -1073741637;
+              VerifierInformation = STATUS_NOT_SUPPORTED;
             }
             else
             {
@@ -1902,24 +1902,24 @@ LABEL_428:
                     }
                     else
                     {
-                      VerifierInformation = -1073741670;
+                      VerifierInformation = STATUS_INSUFFICIENT_RESOURCES;
                     }
                   }
                 }
                 else
                 {
-                  VerifierInformation = -1073741789;
+                  VerifierInformation = STATUS_BUFFER_TOO_SMALL;
                 }
               }
               else
               {
-                VerifierInformation = -1073741670;
+                VerifierInformation = STATUS_INSUFFICIENT_RESOURCES;
               }
             }
           }
           else
           {
-            VerifierInformation = -1073741811;
+            VerifierInformation = STATUS_INVALID_PARAMETER;
           }
           goto LABEL_30;
         case 143:
@@ -1975,7 +1975,7 @@ LABEL_428:
           {
             if ( Length < 0xC )
             {
-              VerifierInformation = -1073741820;
+              VerifierInformation = STATUS_INFO_LENGTH_MISMATCH;
             }
             else
             {
@@ -2261,7 +2261,7 @@ LABEL_491:
         case 178:
           if ( !Length )
           {
-            VerifierInformation = -1073741789;
+            VerifierInformation = STATUS_BUFFER_TOO_SMALL;
             goto LABEL_30;
           }
           if ( PreviousMode && !SeSinglePrivilegeCheck(SeSystemProfilePrivilege, PreviousMode) )
@@ -2273,7 +2273,7 @@ LABEL_491:
           P = v116;
           if ( !v116 )
           {
-            VerifierInformation = -1073741670;
+            VerifierInformation = STATUS_INSUFFICIENT_RESOURCES;
             goto LABEL_30;
           }
           VerifierInformation = VslQuerySecureKernelProfileInformation(v153, v116, Length, &v121);
@@ -2410,7 +2410,7 @@ LABEL_192:
           if ( Length < v97 )
           {
 LABEL_500:
-            VerifierInformation = -1073741789;
+            VerifierInformation = STATUS_BUFFER_TOO_SMALL;
           }
           else
           {
@@ -2466,7 +2466,7 @@ LABEL_500:
                                   0LL,
                                   0LL,
                                   NumberOfBytes);
-          if ( VerifierInformation != -1073741820 )
+          if ( VerifierInformation != STATUS_INFO_LENGTH_MISMATCH )
           {
             return STATUS_NOT_SUPPORTED;
           }
@@ -2484,7 +2484,7 @@ LABEL_65:
             P = v67;
             if ( !v67 )
             {
-              VerifierInformation = -1073741670;
+              VerifierInformation = STATUS_INSUFFICIENT_RESOURCES;
               goto LABEL_30;
             }
             v26 = NumberOfBytes[0];
@@ -2536,7 +2536,7 @@ LABEL_520:
           else
           {
 LABEL_202:
-            VerifierInformation = -1073741637;
+            VerifierInformation = STATUS_NOT_SUPPORTED;
           }
           goto LABEL_30;
         case 206:
@@ -2616,7 +2616,7 @@ LABEL_119:
           v102 = ExpFwRamdiskInfo;
           if ( !ExpFwRamdiskInfo )
           {
-            VerifierInformation = -1073741810;
+            VerifierInformation = STATUS_NO_SUCH_DEVICE;
             goto LABEL_30;
           }
           v121 = 24;

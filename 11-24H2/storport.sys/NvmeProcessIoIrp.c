@@ -237,7 +237,7 @@ LABEL_49:
               v37 = v22 ^ 1;
               MdlAddress = a2->MdlAddress;
               v51 = KfRaiseIrql(2u);
-              v6 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, __int64, _DWORD, __int64 (__fastcall *)(), __int64, char, __int64, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v53 + 128) + 1144LL) + 8LL) + 112LL))(
+              v6 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, __int64, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, char, __int64, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v53 + 128) + 1144LL) + 8LL) + 112LL))(
                      *(_QWORD *)(*(_QWORD *)(v53 + 128) + 1144LL),
                      *(_QWORD *)(*(_QWORD *)(v53 + 128) + 8LL),
                      MdlAddress,
@@ -251,7 +251,7 @@ LABEL_49:
               if ( v6 == -1073741789 )
               {
                 LOBYTE(v48) = v37;
-                v6 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v53 + 128) + 1144LL) + 8LL) + 88LL))(
+                v6 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, __int64, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v53 + 128) + 1144LL) + 8LL) + 88LL))(
                        *(_QWORD *)(*(_QWORD *)(v53 + 128) + 1144LL),
                        *(_QWORD *)(*(_QWORD *)(v53 + 128) + 8LL),
                        MdlAddress,

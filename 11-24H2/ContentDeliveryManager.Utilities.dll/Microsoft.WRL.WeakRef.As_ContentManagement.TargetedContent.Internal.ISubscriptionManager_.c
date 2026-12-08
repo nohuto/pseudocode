@@ -11,7 +11,7 @@ __int64 __fastcall Microsoft::WRL::WeakRef::As<ContentManagement::TargetedConten
         __int64 a1,
         __int64 *a2)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a2);
   return Microsoft::WRL::WeakRef::InternalResolve(
            (Microsoft::WRL::WeakRef *)&ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::s_singletonSubscriptionManagerWeak,
            &GUID_d5343860_de91_4cae_b38a_84536a72847c,

@@ -102,7 +102,7 @@ LABEL_31:
     v30 = 0LL;
     v19 = v34;
     v20 = *(__int64 (__fastcall **)(CEnumerableObjectCollection *, unsigned int, struct _GUID *, void **))(*(_QWORD *)v34 + 32LL);
-    v21 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v30);
+    v21 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v30);
     if ( v20 == CEnumerableObjectCollection::GetAt )
     {
       v22 = CEnumerableObjectCollection::GetAt(v19, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, (void **)v21);

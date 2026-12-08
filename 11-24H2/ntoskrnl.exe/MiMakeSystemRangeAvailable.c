@@ -20,14 +20,14 @@ __int64 __fastcall MiMakeSystemRangeAvailable(ULONG_PTR BugCheckParameter2, ULON
   ULONG_PTR BugCheckParameter4; // rsi
   ULONG_PTR v4; // rbp
   __int64 *v7; // rbx
-  __int64 *v8; // r14
+  _RTL_BITMAP_EX *v8; // r14
   ULONG_PTR v9; // rdi
   __int64 v10; // rax
   LONG *v11; // rcx
-  __int64 v12; // rcx
-  __int64 *v13; // rdx
-  __int64 v14; // r9
-  __int64 *v15; // r10
+  unsigned __int64 *Buffer; // rcx
+  unsigned __int64 *v13; // rdx
+  unsigned __int64 v14; // r9
+  unsigned __int64 *v15; // r10
   bool v16; // zf
   bool i; // zf
   bool v18; // zf
@@ -45,11 +45,11 @@ __int64 __fastcall MiMakeSystemRangeAvailable(ULONG_PTR BugCheckParameter2, ULON
   {
     v7 = MiSystemVaToDynamicBitmap(a3);
   }
-  v8 = v7;
+  v8 = (_RTL_BITMAP_EX *)v7;
   v9 = (BugCheckParameter2 - v7[4]) >> 21;
   if ( (((_DWORD)BugCheckParameter4 - 10) & 0xFFFFFFFD) == 0 )
   {
-    v8 = (__int64 *)&v20;
+    v8 = (_RTL_BITMAP_EX *)&v20;
     v10 = v7[2];
     *((_QWORD *)&v20 + 1) = v7[1];
     *(_QWORD *)&v20 = v10;
@@ -64,34 +64,34 @@ __int64 __fastcall MiMakeSystemRangeAvailable(ULONG_PTR BugCheckParameter2, ULON
   {
     v21 = ExAcquireSpinLockExclusive(v11);
   }
-  if ( v9 >= *v8 )
+  if ( v9 >= v8->SizeOfBitMap )
   {
     goto LABEL_37;
   }
   if ( v4 <= 1 )
   {
-    if ( v4 == 1 && _bittest64((const signed __int64 *)(v8[1] + 8 * (v9 >> 6)), v9 & 0x3F) )
+    if ( v4 == 1 && _bittest64((const signed __int64 *)&v8->Buffer[v9 >> 6], v9 & 0x3F) )
     {
       goto LABEL_23;
     }
 LABEL_37:
     KeBugCheckEx(0x1Au, 0x101CuLL, BugCheckParameter2, BugCheckParameter3, BugCheckParameter4);
   }
-  if ( *v8 - v9 < v4 )
+  if ( v8->SizeOfBitMap - v9 < v4 )
   {
     goto LABEL_37;
   }
-  v12 = v8[1];
-  v13 = (__int64 *)(v12 + 8 * (v9 >> 6));
+  Buffer = v8->Buffer;
+  v13 = &Buffer[v9 >> 6];
   v14 = *v13;
-  v15 = (__int64 *)(v12 + 8 * ((v9 + v4 - 1) >> 6));
+  v15 = &Buffer[(v9 + v4 - 1) >> 6];
   if ( v13 == v15 )
   {
     v16 = ((0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v4) << v9) & v14) == 0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v4) << v9;
   }
   else
   {
-    for ( i = ((-1LL << v9) & v14) == -1LL << v9; ; i = *v13 == -1 )
+    for ( i = ((-1LL << v9) & v14) == -1LL << v9; ; i = *v13 == -1LL )
     {
       if ( !i )
       {
@@ -109,7 +109,7 @@ LABEL_37:
     goto LABEL_37;
   }
 LABEL_23:
-  RtlClearBitsEx((__int64)v8, v9, v4);
+  RtlClearBitsEx(v8, v9, v4);
   if ( (((_DWORD)BugCheckParameter4 - 10) & 0xFFFFFFFD) != 0 )
   {
     if ( v9 >= v7[3] )

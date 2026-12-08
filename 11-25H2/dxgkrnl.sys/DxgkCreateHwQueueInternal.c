@@ -38,51 +38,47 @@ __int64 __fastcall DxgkCreateHwQueueInternal(__int64 a1, char a2, __int64 a3)
   __int64 v14; // r8
   __int64 v16; // rcx
   __int64 v17; // r8
-  __int64 v18; // rdx
-  __int64 v19; // rcx
   struct _KTHREAD **Current; // r8
-  DXGCONTEXT *v21; // r13
-  struct DXGDEVICE *v22; // rbx
-  __int64 v23; // r9
-  int v24; // ebx
-  struct DXGHWQUEUE *v25; // rdx
-  __int64 v26; // rax
-  size_t v27; // r8
-  void *v28; // rcx
-  ULONG64 v29; // rax
+  DXGCONTEXT *v19; // r13
+  struct DXGDEVICE *v20; // rbx
+  __int64 v21; // r9
+  int v22; // ebx
+  struct DXGHWQUEUE *v23; // rdx
+  __int64 v24; // rax
+  size_t v25; // r8
+  void *v26; // rcx
+  ULONG64 v27; // rax
+  __int64 v28; // rcx
+  __int64 v29; // r8
   __int64 v30; // rcx
   __int64 v31; // r8
-  __int64 v32; // rcx
-  __int64 v33; // r8
   __int64 CurrentProcess; // rax
-  __int64 v35; // rdx
-  __int64 v36; // rcx
-  __int64 v37; // rax
-  int v39; // [rsp+58h] [rbp-190h] BYREF
-  __int64 v40; // [rsp+60h] [rbp-188h]
-  char v41; // [rsp+68h] [rbp-180h]
-  struct DXGCONTEXT *v42; // [rsp+70h] [rbp-178h] BYREF
-  struct _D3DKMT_CREATEHWQUEUE *v43; // [rsp+78h] [rbp-170h]
-  PVOID v44; // [rsp+80h] [rbp-168h]
-  struct DXGHWQUEUE *v45; // [rsp+88h] [rbp-160h] BYREF
-  _BYTE v46[16]; // [rsp+90h] [rbp-158h] BYREF
-  _BYTE v47[16]; // [rsp+A0h] [rbp-148h] BYREF
-  __int64 v48; // [rsp+B0h] [rbp-138h]
-  char *v49; // [rsp+B8h] [rbp-130h]
-  PVOID v50; // [rsp+C0h] [rbp-128h]
+  __int64 v33; // rax
+  int v35; // [rsp+58h] [rbp-190h] BYREF
+  __int64 v36; // [rsp+60h] [rbp-188h]
+  char v37; // [rsp+68h] [rbp-180h]
+  struct DXGCONTEXT *v38; // [rsp+70h] [rbp-178h] BYREF
+  struct _D3DKMT_CREATEHWQUEUE *v39; // [rsp+78h] [rbp-170h]
+  PVOID v40; // [rsp+80h] [rbp-168h]
+  struct DXGHWQUEUE *v41; // [rsp+88h] [rbp-160h] BYREF
+  _BYTE v42[16]; // [rsp+90h] [rbp-158h] BYREF
+  _BYTE v43[16]; // [rsp+A0h] [rbp-148h] BYREF
+  __int64 v44; // [rsp+B0h] [rbp-138h]
+  char *v45; // [rsp+B8h] [rbp-130h]
+  PVOID v46; // [rsp+C0h] [rbp-128h]
   _OWORD Destination[3]; // [rsp+C8h] [rbp-120h] BYREF
   PVOID P; // [rsp+F8h] [rbp-F0h] BYREF
-  _BYTE v53[16]; // [rsp+100h] [rbp-E8h] BYREF
-  int v54; // [rsp+110h] [rbp-D8h]
-  _BYTE v55[160]; // [rsp+120h] [rbp-C8h] BYREF
+  _BYTE v49[16]; // [rsp+100h] [rbp-E8h] BYREF
+  int v50; // [rsp+110h] [rbp-D8h]
+  _BYTE v51[160]; // [rsp+120h] [rbp-C8h] BYREF
 
   v4 = (struct _D3DKMT_CREATEHWQUEUE *)a1;
-  v39 = -1;
-  v40 = 0LL;
+  v35 = -1;
+  v36 = 0LL;
   if ( (qword_14016A4C0 & 2) != 0 )
   {
-    v41 = 1;
-    v39 = 2153;
+    v37 = 1;
+    v35 = 2153;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, a3, 2153);
@@ -90,15 +86,15 @@ __int64 __fastcall DxgkCreateHwQueueInternal(__int64 a1, char a2, __int64 a3)
   }
   else
   {
-    v41 = 0;
+    v37 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v39, 2153);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v35, 2153);
   memset(Destination, 0, sizeof(Destination));
-  v43 = 0LL;
+  v39 = 0LL;
   P = 0LL;
-  v54 = 0;
+  v50 = 0;
   pPrivateDriverData = 0LL;
-  v44 = 0LL;
+  v40 = 0LL;
   if ( a2 )
   {
     v6 = v4;
@@ -108,12 +104,12 @@ __int64 __fastcall DxgkCreateHwQueueInternal(__int64 a1, char a2, __int64 a3)
     }
     RtlCopyVolatileMemory(Destination, v6, 0x30uLL);
     v7 = (struct _D3DKMT_CREATEHWQUEUE *)Destination;
-    v43 = (struct _D3DKMT_CREATEHWQUEUE *)Destination;
+    v39 = (struct _D3DKMT_CREATEHWQUEUE *)Destination;
   }
   else
   {
     v7 = v4;
-    v43 = v4;
+    v39 = v4;
   }
   p_PrivateDriverDataSize = &v7->PrivateDriverDataSize;
   if ( !v7->pPrivateDriverData )
@@ -125,16 +121,16 @@ __int64 __fastcall DxgkCreateHwQueueInternal(__int64 a1, char a2, __int64 a3)
 LABEL_18:
     WdLogSingleEntry0(3LL);
     WdLogGlobalForLineNumber = 949;
-    if ( P != v53 && P )
+    if ( P != v49 && P )
     {
       ExFreePoolWithTag(P, 0);
     }
     P = 0LL;
-    v54 = 0;
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v39);
-    if ( v41 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    v50 = 0;
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+    if ( v37 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v13, &EventProfilerExit, v14, v39);
+      McTemplateK0q_EtwWriteTransfer(v13, &EventProfilerExit, v14, v35);
     }
     return 3221225485LL;
   }
@@ -150,39 +146,39 @@ LABEL_11:
   if ( !a2 )
   {
     pPrivateDriverData = v7->pPrivateDriverData;
-    v44 = pPrivateDriverData;
+    v40 = pPrivateDriverData;
     goto LABEL_36;
   }
   v9 = PagedPoolZeroedArray<unsigned char,16>::AllocateElements(&P, *p_PrivateDriverDataSize);
   PrivateDriverDataSize = v7->PrivateDriverDataSize;
   if ( v9 )
   {
-    v48 = v7->PrivateDriverDataSize;
+    v44 = v7->PrivateDriverDataSize;
     v11 = (char *)v7->pPrivateDriverData;
-    v49 = v11;
+    v45 = v11;
     v12 = P;
-    v50 = P;
+    v46 = P;
     if ( &v11[PrivateDriverDataSize] < v11 || (unsigned __int64)&v11[PrivateDriverDataSize] > MmUserProbeAddress )
     {
       *(_BYTE *)MmUserProbeAddress = 0;
     }
     memmove(v12, v11, PrivateDriverDataSize);
     pPrivateDriverData = P;
-    v44 = P;
+    v40 = P;
 LABEL_36:
     Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
     if ( !Current )
     {
-      CurrentProcess = PsGetCurrentProcess(v19, v18);
+      CurrentProcess = PsGetCurrentProcess();
       WdLogSingleEntry2(2LL, CurrentProcess, -1073741811LL);
       WdLogGlobalForLineNumber = 993;
-      v37 = PsGetCurrentProcess(v36, v35);
+      v33 = PsGetCurrentProcess();
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"unexpected process 0x%I64x, returning 0x%I64x",
-        v37,
+        v33,
         -1073741811LL,
         0LL,
         0LL,
@@ -204,45 +200,45 @@ LABEL_36:
         0LL,
         0LL);
 LABEL_62:
-      if ( P != v53 && P )
+      if ( P != v49 && P )
       {
         ExFreePoolWithTag(P, 0);
       }
       P = 0LL;
-      v54 = 0;
-      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v39);
-      if ( v41 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+      v50 = 0;
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+      if ( v37 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v32, &EventProfilerExit, v33, v39);
+        McTemplateK0q_EtwWriteTransfer(v30, &EventProfilerExit, v31, v35);
       }
       return 3221225485LL;
     }
-    v42 = 0LL;
-    DXGCONTEXTBYHANDLE::DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v46, v7->hHwContext, Current, &v42, 0, 1);
-    v21 = v42;
-    if ( v42 )
+    v38 = 0LL;
+    DXGCONTEXTBYHANDLE::DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v42, v7->hHwContext, Current, &v38, 0, 1);
+    v19 = v38;
+    if ( v38 )
     {
-      if ( (*((_DWORD *)v42 + 98) & 0x10) != 0 )
+      if ( (*((_DWORD *)v38 + 98) & 0x10) != 0 )
       {
-        v22 = (struct DXGDEVICE *)*((_QWORD *)v42 + 2);
-        DXGDEVICEACCESSLOCKEXCLUSIVE::DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v47, v22);
-        COREDEVICEACCESS::COREDEVICEACCESS((__int64)v55, (__int64)v22, 0, v23, 0);
-        v24 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v55, 0LL);
-        if ( v24 >= 0 )
+        v20 = (struct DXGDEVICE *)*((_QWORD *)v38 + 2);
+        DXGDEVICEACCESSLOCKEXCLUSIVE::DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v43, v20);
+        COREDEVICEACCESS::COREDEVICEACCESS((__int64)v51, (__int64)v20, 0, v21, 0);
+        v22 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v51, 0LL);
+        if ( v22 >= 0 )
         {
-          v45 = 0LL;
-          v24 = DXGCONTEXT::CreateHwQueue(v21, v7, pPrivateDriverData, &v45);
-          if ( v24 >= 0 )
+          v41 = 0LL;
+          v22 = DXGCONTEXT::CreateHwQueue(v19, v7, pPrivateDriverData, &v41);
+          if ( v22 >= 0 )
           {
-            v25 = v45;
-            if ( !*(_BYTE *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v45 + 2) + 16LL) + 16LL) + 16LL) + 209LL)
+            v23 = v41;
+            if ( !*(_BYTE *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v41 + 2) + 16LL) + 16LL) + 16LL) + 209LL)
               && (v7->Flags.Value & 0x10) == 0 )
             {
-              v7->hHwQueueProgressFence = *(_DWORD *)(*((_QWORD *)v45 + 6) + 40LL);
-              v7->HwQueueProgressFenceCPUVirtualAddress = *(void **)(*((_QWORD *)v25 + 6) + 56LL);
-              v7->HwQueueProgressFenceGPUVirtualAddress = *(_QWORD *)(*((_QWORD *)v25 + 6) + 48LL);
+              v7->hHwQueueProgressFence = *(_DWORD *)(*((_QWORD *)v41 + 6) + 40LL);
+              v7->HwQueueProgressFenceCPUVirtualAddress = *(void **)(*((_QWORD *)v23 + 6) + 56LL);
+              v7->HwQueueProgressFenceGPUVirtualAddress = *(_QWORD *)(*((_QWORD *)v23 + 6) + 48LL);
             }
-            v7->hHwQueue = *((_DWORD *)v25 + 6);
+            v7->hHwQueue = *((_DWORD *)v23 + 6);
             if ( a2 )
             {
               if ( (unsigned __int64)v4 >= MmUserProbeAddress )
@@ -250,39 +246,39 @@ LABEL_62:
                 v4 = (struct _D3DKMT_CREATEHWQUEUE *)MmUserProbeAddress;
               }
               RtlCopyVolatileMemory(v4, v7, 0x30uLL);
-              v26 = v7->PrivateDriverDataSize;
-              if ( (_DWORD)v26 )
+              v24 = v7->PrivateDriverDataSize;
+              if ( (_DWORD)v24 )
               {
-                v27 = (unsigned int)v26;
-                v28 = v7->pPrivateDriverData;
-                v29 = (ULONG64)v28 + v26;
-                if ( v29 <= (unsigned __int64)v28 || v29 > MmUserProbeAddress )
+                v25 = (unsigned int)v24;
+                v26 = v7->pPrivateDriverData;
+                v27 = (ULONG64)v26 + v24;
+                if ( v27 <= (unsigned __int64)v26 || v27 > MmUserProbeAddress )
                 {
                   *(_BYTE *)MmUserProbeAddress = 0;
                 }
-                memmove(v28, pPrivateDriverData, v27);
+                memmove(v26, pPrivateDriverData, v25);
               }
             }
           }
         }
-        COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v55);
-        DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v47);
-        DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v46);
-        if ( P != v53 && P )
+        COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v51);
+        DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v43);
+        DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v42);
+        if ( P != v49 && P )
         {
           ExFreePoolWithTag(P, 0);
         }
         P = 0LL;
-        v54 = 0;
-        DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v39);
-        if ( v41 )
+        v50 = 0;
+        DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+        if ( v37 )
         {
           if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
           {
-            McTemplateK0q_EtwWriteTransfer(v30, &EventProfilerExit, v31, v39);
+            McTemplateK0q_EtwWriteTransfer(v28, &EventProfilerExit, v29, v35);
           }
         }
-        return (unsigned int)v24;
+        return (unsigned int)v22;
       }
       WdLogSingleEntry1(2LL, v7->hHwContext);
       WdLogGlobalForLineNumber = 1018;
@@ -312,21 +308,21 @@ LABEL_62:
         0LL,
         0LL);
     }
-    DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v46);
+    DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v42);
     goto LABEL_62;
   }
   WdLogSingleEntry3(3LL, v7->hHwContext, PrivateDriverDataSize, -1073741801LL);
   WdLogGlobalForLineNumber = 963;
-  if ( P != v53 && P )
+  if ( P != v49 && P )
   {
     ExFreePoolWithTag(P, 0);
   }
   P = 0LL;
-  v54 = 0;
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v39);
-  if ( v41 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  v50 = 0;
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+  if ( v37 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v16, &EventProfilerExit, v17, v39);
+    McTemplateK0q_EtwWriteTransfer(v16, &EventProfilerExit, v17, v35);
   }
   return 3221225495LL;
 }

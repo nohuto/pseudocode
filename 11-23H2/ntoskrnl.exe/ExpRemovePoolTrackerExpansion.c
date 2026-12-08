@@ -19,7 +19,7 @@ int __fastcall ExpRemovePoolTrackerExpansion(int a1, __int64 a2, char a3)
   __int64 v6; // rdx
   __int64 v7; // rax
   int v8; // ecx
-  __int64 CurrentIrql; // rax
+  unsigned __int64 CurrentIrql; // rax
   unsigned __int64 v10; // rdi
   struct _KPRCB *v11; // r10
   _DWORD *v12; // r8
@@ -56,7 +56,7 @@ int __fastcall ExpRemovePoolTrackerExpansion(int a1, __int64 a2, char a3)
       goto LABEL_6;
     }
     ExpPoolTrackerReturnLimit((a3 & 1) == 0, a2, PoolTrackTableExpansion + 80 * v6);
-    LODWORD(CurrentIrql) = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&v20);
+    LODWORD(CurrentIrql) = (unsigned int)KxReleaseQueuedSpinLock(&v20);
     OldIrql = v20.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -73,7 +73,7 @@ int __fastcall ExpRemovePoolTrackerExpansion(int a1, __int64 a2, char a3)
         SchedulerAssist[5] &= CurrentIrql;
         if ( v13 )
         {
-          LODWORD(CurrentIrql) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -82,7 +82,7 @@ int __fastcall ExpRemovePoolTrackerExpansion(int a1, __int64 a2, char a3)
   else
   {
 LABEL_6:
-    CurrentIrql = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v20);
+    CurrentIrql = (unsigned __int64)KxReleaseQueuedSpinLock(&v20);
     v10 = v20.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -99,7 +99,7 @@ LABEL_6:
         v12[5] &= CurrentIrql;
         if ( v13 )
         {
-          CurrentIrql = KiRemoveSystemWorkPriorityKick(v11);
+          KiRemoveSystemWorkPriorityKick((__int64)v11);
         }
       }
     }

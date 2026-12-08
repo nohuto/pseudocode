@@ -22,8 +22,8 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<BadgeWindowControl
   int v7; // edi
   BadgeWindowController *v8; // rbx
   volatile int *v9; // rdx
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
+  GUID *v10; // rcx
+  struct _GUID *v11; // rcx
   BadgeWindowController *v12; // r8
   BadgeWindowController *v13; // r9
   void *v15; // [rsp+30h] [rbp+8h] BYREF

@@ -40,7 +40,7 @@ __int64 __fastcall PciDisconnectDevice(__int64 a1)
   __int16 v14; // r10
   __int64 v15; // rdi
   ULONG64 v16; // rax
-  unsigned int v17; // edx
+  __int64 v17; // rdx
   __int64 v18; // rdi
   void *retaddr; // [rsp+88h] [rbp+0h]
   __int16 v20; // [rsp+90h] [rbp+8h] BYREF
@@ -121,7 +121,7 @@ __int64 __fastcall PciDisconnectDevice(__int64 a1)
       {
         v17 = v12 % PciCfgAccessLogSize;
         *(_DWORD *)(v8 + 36) = v12 + 1;
-        v15 = *(_QWORD *)(v8 + 56) + 48LL * v17;
+        v15 = *(_QWORD *)(v8 + 56) + 48LL * (unsigned int)v17;
         *(_DWORD *)v15 = 2;
         *(_DWORD *)(v15 + 10) = 131076;
         *(_QWORD *)(v15 + 40) = retaddr;

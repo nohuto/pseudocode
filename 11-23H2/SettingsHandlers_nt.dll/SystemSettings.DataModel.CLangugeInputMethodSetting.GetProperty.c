@@ -128,7 +128,7 @@ LABEL_21:
                                                     (struct IInspectable **)this + 275),
           *v16) )
     {
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this + 275);
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)this + 275);
       Instance_LanguageIMESettingsDBDesktop = 0;
       *a3 = *v16;
     }

@@ -13,7 +13,7 @@
 void __fastcall RestoreLogicalPoint(struct tagWND *a1, struct tagPOINT *a2, const struct _SUBPIXELS **a3)
 {
   struct tagPOINT *v6; // rdx
-  struct tagDCE_WINDOW_HIT_TEST_ARGS *v7; // r8
+  const struct _SUBPIXELS **v7; // r8
 
   if ( a1 )
   {

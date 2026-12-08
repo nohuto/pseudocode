@@ -22,8 +22,8 @@ void __fastcall CSuggestFilterWorker::~CSuggestFilterWorker(CSuggestFilterWorker
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 15);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 21);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 15);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 21);
   CDPA_Base<IFilterWorkerItem,CTContainer_PolicyRelease<IFilterWorkerItem>>::~CDPA_Base<IFilterWorkerItem,CTContainer_PolicyRelease<IFilterWorkerItem>>((struct _DPA **)this + 20);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 19);
   *((_QWORD *)this + 1) = &CFrameWorkItem::`vftable';

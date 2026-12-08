@@ -144,7 +144,7 @@ LABEL_15:
     }
   }
   v14 = (__int128 *)lambda_547110194625afb30e1346eed892b91c_::_lambda_547110194625afb30e1346eed892b91c_(
-                      (__int64)&rclsid,
+                      &rclsid,
                       &v20,
                       (__int64)this);
   v15 = CSafeElementProxy::InvokeAsync__lambda_547110194625afb30e1346eed892b91c___((__int64)this, v14);

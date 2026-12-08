@@ -17,10 +17,10 @@ __int64 __fastcall CSFToolbar::SetShellFolder(CSFToolbar *this, IUnknown *punk, 
   const struct _GUID *v5; // r8
   HRESULT v6; // edi
   __int64 *v7; // rcx
-  __int64 v8; // r12
+  struct IUnknownVtbl *v8; // r12
   ITEMIDLIST *v9; // r15
   __int64 v10; // rax
-  __int64 v12; // [rsp+30h] [rbp-20h] BYREF
+  IUnknown v12; // [rsp+30h] [rbp-20h] BYREF
   void *ppv; // [rsp+38h] [rbp-18h] BYREF
   IUnknown *punka; // [rsp+40h] [rbp-10h] BYREF
 
@@ -45,12 +45,12 @@ __int64 __fastcall CSFToolbar::SetShellFolder(CSFToolbar *this, IUnknown *punk, 
     ((void (__fastcall *)(IUnknown *))punka->lpVtbl->Release)(punka);
   }
   v7 = (__int64 *)ppv;
-  v8 = *((_QWORD *)this + 27);
+  v8 = (struct IUnknownVtbl *)*((_QWORD *)this + 27);
   v9 = (ITEMIDLIST *)*((_QWORD *)this + 26);
   *((_QWORD *)this + 27) = 0LL;
   *((_QWORD *)this + 26) = 0LL;
   v10 = *v7;
-  v12 = v8;
+  v12.lpVtbl = v8;
   v6 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, const GUID *, GUID *, char *))(v10 + 24))(
          v7,
          0LL,
@@ -67,7 +67,7 @@ __int64 __fastcall CSFToolbar::SetShellFolder(CSFToolbar *this, IUnknown *punk, 
       SafeRelease<IViewSettings>(&v12);
       goto LABEL_11;
     }
-    SafeRelease<IViewSettings>((__int64 *)this + 27);
+    SafeRelease<IViewSettings>((IUnknown *)this + 27);
   }
   *((_QWORD *)this + 27) = v8;
   *((_QWORD *)this + 26) = v9;

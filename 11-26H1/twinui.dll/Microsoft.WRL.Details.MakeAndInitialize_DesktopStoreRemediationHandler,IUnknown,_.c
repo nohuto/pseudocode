@@ -18,9 +18,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<DesktopStoreRemedi
   _QWORD *v3; // rbx
   int v4; // edi
   _QWORD *v5; // rsi
-  _DWORD *v6; // rcx
-  _DWORD *v7; // rcx
-  _DWORD *v8; // rcx
+  struct _GUID *v6; // rcx
+  struct _GUID *v7; // rcx
+  struct _GUID *v8; // rcx
   volatile int *v9; // rdx
   void *v11; // [rsp+30h] [rbp+8h] BYREF
 

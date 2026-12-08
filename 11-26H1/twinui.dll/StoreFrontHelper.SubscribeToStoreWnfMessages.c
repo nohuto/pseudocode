@@ -27,14 +27,13 @@ __int64 __fastcall StoreFrontHelper::SubscribeToStoreWnfMessages(Concurrency::de
   WNF_USER_SUBSCRIPTION ***v10; // rax
   Concurrency::details::_RefCounter *v11; // [rsp+20h] [rbp-E0h] BYREF
   Concurrency::details::_RefCounter **v12; // [rsp+28h] [rbp-D8h] BYREF
-  _QWORD v13[2]; // [rsp+30h] [rbp-D0h] BYREF
-  _BYTE v14[8]; // [rsp+40h] [rbp-C0h] BYREF
-  _QWORD v15[2]; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v16; // [rsp+58h] [rbp-A8h] BYREF
-  _QWORD *v17; // [rsp+B0h] [rbp-50h]
-  _BYTE v18[8]; // [rsp+B8h] [rbp-48h] BYREF
-  _QWORD v19[13]; // [rsp+C0h] [rbp-40h] BYREF
-  _QWORD *v20; // [rsp+128h] [rbp+28h]
+  HSTRING_HEADER v13; // [rsp+30h] [rbp-D0h] BYREF
+  _QWORD v14[2]; // [rsp+48h] [rbp-B8h] BYREF
+  __int64 v15; // [rsp+58h] [rbp-A8h] BYREF
+  _QWORD *v16; // [rsp+B0h] [rbp-50h]
+  _BYTE v17[8]; // [rsp+B8h] [rbp-48h] BYREF
+  _QWORD v18[13]; // [rsp+C0h] [rbp-40h] BYREF
+  _QWORD *v19; // [rsp+128h] [rbp+28h]
   wil::details::in1diag3 *retaddr; // [rsp+148h] [rbp+48h]
 
   StoreFrontHelperTelemetry::TraceLoggingInfo("Subscribing to WNF_LM_APP_LICENSE_EVENT.");
@@ -44,12 +43,12 @@ __int64 __fastcall StoreFrontHelper::SubscribeToStoreWnfMessages(Concurrency::de
     (*((void (__fastcall **)(Concurrency::details::_RefCounter **))*this + 1))(this);
   }
   v2 = lambda_87f403e9fc1a74a18294241cbaea1d3b_::_lambda_87f403e9fc1a74a18294241cbaea1d3b_(
-         v13,
+         &v13,
          (__int64)this,
          (__int64 *)&v12);
-  v20 = 0LL;
-  v20 = wistd::__function::__func__lambda_87f403e9fc1a74a18294241cbaea1d3b__void___cdecl_void__::__func__lambda_87f403e9fc1a74a18294241cbaea1d3b__void___cdecl_void__(
-          v19,
+  v19 = 0LL;
+  v19 = wistd::__function::__func__lambda_87f403e9fc1a74a18294241cbaea1d3b__void___cdecl_void__::__func__lambda_87f403e9fc1a74a18294241cbaea1d3b__void___cdecl_void__(
+          v18,
           v2);
   v4 = *(_QWORD *)(v3 + 8);
   if ( v4 )
@@ -60,7 +59,7 @@ __int64 __fastcall StoreFrontHelper::SubscribeToStoreWnfMessages(Concurrency::de
   v5 = wil::make_wnf_subscription_nothrow<wil::details::empty_wnf_state>(
          (WNF_USER_SUBSCRIPTION ***)&v11,
          (WNF_STATE_NAME *)&WNF_LM_APP_LICENSE_EVENT,
-         (__int64)v18,
+         (__int64)v17,
          0);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>>::operator=(
     this + 13,
@@ -69,9 +68,9 @@ __int64 __fastcall StoreFrontHelper::SubscribeToStoreWnfMessages(Concurrency::de
   {
     Concurrency::details::_RefCounter::_Destroy(v11);
   }
-  if ( v20 )
+  if ( v19 )
   {
-    (*(void (__fastcall **)(_QWORD *))(*v20 + 24LL))(v20);
+    (*(void (__fastcall **)(_QWORD *))(*v19 + 24LL))(v19);
   }
   if ( !this[13] )
   {
@@ -84,19 +83,19 @@ __int64 __fastcall StoreFrontHelper::SubscribeToStoreWnfMessages(Concurrency::de
     return 2147942414LL;
   }
   v7 = lambda_87f403e9fc1a74a18294241cbaea1d3b_::_lambda_87f403e9fc1a74a18294241cbaea1d3b_(
-         v13,
+         &v13,
          (__int64)this,
          (__int64 *)&v12);
-  v15[0] = &off_1803D6018;
-  v15[1] = *v7;
+  v14[0] = &off_1803D6018;
+  v14[1] = *v7;
   v8 = v7 + 1;
-  v16 = 0LL;
-  if ( &v16 != v7 + 1 )
+  v15 = 0LL;
+  if ( &v15 != v7 + 1 )
   {
-    v16 = *v8;
+    v15 = *v8;
     *v8 = 0LL;
   }
-  v17 = v15;
+  v16 = v14;
   v9 = *v8;
   if ( *v8 )
   {
@@ -106,7 +105,7 @@ __int64 __fastcall StoreFrontHelper::SubscribeToStoreWnfMessages(Concurrency::de
   v10 = wil::make_wnf_subscription_nothrow<wil::details::empty_wnf_state>(
           (WNF_USER_SUBSCRIPTION ***)&v11,
           (WNF_STATE_NAME *)&WNF_LM_PACKAGE_SUSPEND_REQUIRED,
-          (__int64)v14,
+          (__int64)&v13.Reserved.Reserved2[16],
           0);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>>::operator=(
     this + 14,
@@ -115,9 +114,9 @@ __int64 __fastcall StoreFrontHelper::SubscribeToStoreWnfMessages(Concurrency::de
   {
     Concurrency::details::_RefCounter::_Destroy(v11);
   }
-  if ( v17 )
+  if ( v16 )
   {
-    (*(void (__fastcall **)(_QWORD *))(*v17 + 24LL))(v17);
+    (*(void (__fastcall **)(_QWORD *))(*v16 + 24LL))(v16);
   }
   if ( !this[14] )
   {

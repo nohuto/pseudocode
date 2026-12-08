@@ -13,13 +13,13 @@ __int64 __fastcall EditionGetLogicalPointForMouseCaptureButtonEvent(
         __int64 a4,
         int *a5)
 {
-  int *v5; // rdi
+  struct tagPOINT *v5; // rdi
   const struct tagWND *v8; // rsi
   __int64 result; // rax
   __int64 v10; // [rsp+40h] [rbp+18h] BYREF
 
   v10 = a3;
-  v5 = a5;
+  v5 = (struct tagPOINT *)a5;
   *(_QWORD *)a5 = a3;
   v8 = *(const struct tagWND **)(a1 + 80);
   result = IsWindowDesktopComposed((__int64)v8);
@@ -30,7 +30,7 @@ __int64 __fastcall EditionGetLogicalPointForMouseCaptureButtonEvent(
     {
       if ( *(const struct tagWND **)(a2 + 80) == v8 )
       {
-        *(_QWORD *)v5 = a4;
+        *v5 = (struct tagPOINT)a4;
       }
       else
       {

@@ -45,8 +45,8 @@ __int64 __fastcall ModalWindowExperienceManager::_GetModalWindowPosition(
   struct tagSIZE v26; // [rsp+38h] [rbp-41h] BYREF
   int v27; // [rsp+40h] [rbp-39h]
   float v28[2]; // [rsp+48h] [rbp-31h] BYREF
-  __int64 (__fastcall ***v29)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-29h] BYREF
-  tagRECT *v30; // [rsp+58h] [rbp-21h]
+  struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v29; // [rsp+50h] [rbp-29h] BYREF
+  struct tagRECT *v30; // [rsp+58h] [rbp-21h]
   tagRECT Rect; // [rsp+60h] [rbp-19h] BYREF
   struct tagSIZE v32; // [rsp+70h] [rbp-9h] BYREF
   int v33; // [rsp+78h] [rbp-1h]
@@ -56,7 +56,7 @@ __int64 __fastcall ModalWindowExperienceManager::_GetModalWindowPosition(
   wil::details::in1diag3 *retaddr; // [rsp+D0h] [rbp+57h]
 
   v30 = a5;
-  v29 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a2;
+  v29 = a2;
   if ( a2 )
   {
     (*(void (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *))(*(_QWORD *)a2 + 8LL))(a2);
@@ -88,7 +88,7 @@ LABEL_8:
 LABEL_11:
     v26 = 0LL;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions>::As<Windows::Foundation::Collections::IPropertySet>(
-      &v29,
+      (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v29,
       (__int64 *)&v26);
     v32 = v26;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v32);

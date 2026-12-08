@@ -430,7 +430,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
       *((_QWORD *)a3 + 181) = *(_QWORD *)(v10 + 1672);
     }
     LODWORD(Handle) = 0;
-    DpiIsFeatureEnabled(a1, 4u, 0, &Handle);
+    DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 4u, 0, &Handle);
     if ( (BYTE2(Handle) & 4) != 0 )
     {
       v33 = (unsigned __int16)Handle;
@@ -457,7 +457,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
     if ( !a2[41] )
     {
       LODWORD(Handle) = 0;
-      DpiIsFeatureEnabled(a1, 0x21u, 0, &Handle);
+      DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x21u, 0, &Handle);
       if ( (BYTE2(Handle) & 4) != 0 )
       {
         v34 = (unsigned __int16)Handle;
@@ -475,7 +475,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
         }
       }
       LODWORD(Handle) = 0;
-      if ( (int)DpiIsFeatureEnabled(a1, 0x27u, 0, &Handle) >= 0 && (BYTE2(Handle) & 1) != 0 )
+      if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x27u, 0, &Handle) >= 0 && (BYTE2(Handle) & 1) != 0 )
       {
         if ( (_WORD)Handle )
         {
@@ -488,7 +488,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
       }
       Feature_NotifyResidency2__private_ReportDeviceUsage();
       LODWORD(Handle) = 0;
-      if ( (int)DpiIsFeatureEnabled(a1, 0x2Bu, 0, &Handle) >= 0 && (BYTE2(Handle) & 1) != 0 )
+      if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x2Bu, 0, &Handle) >= 0 && (BYTE2(Handle) & 1) != 0 )
       {
         if ( (_WORD)Handle )
         {
@@ -502,7 +502,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
       if ( (unsigned int)Feature_ProcessDebugBlobCollection__private_IsEnabledDeviceUsageNoInline() )
       {
         LODWORD(Handle) = 0;
-        if ( (int)DpiIsFeatureEnabled(a1, 0x2Du, 0, &Handle) >= 0 && (BYTE2(Handle) & 1) != 0 )
+        if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x2Du, 0, &Handle) >= 0 && (BYTE2(Handle) & 1) != 0 )
         {
           if ( (_WORD)Handle )
           {
@@ -517,7 +517,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
       if ( (unsigned int)Feature_IntelligentCarveout__private_IsEnabledDeviceUsageNoInline() )
       {
         LODWORD(Handle) = 0;
-        if ( (int)DpiIsFeatureEnabled(a1, 0x30u, 0, &Handle) >= 0
+        if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x30u, 0, &Handle) >= 0
           && (BYTE2(Handle) & 1) != 0
           && (unsigned __int16)Handle >= 3u )
         {
@@ -531,7 +531,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
       if ( (unsigned int)Feature_IntelligentCarveout__private_IsEnabledDeviceUsageNoInline() )
       {
         LODWORD(Handle) = 0;
-        if ( (int)DpiIsFeatureEnabled(a1, 0x33u, 0, &Handle) >= 0
+        if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x33u, 0, &Handle) >= 0
           && (BYTE2(Handle) & 1) != 0
           && (unsigned __int16)Handle >= 2u )
         {
@@ -545,7 +545,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
       if ( (unsigned int)Feature_TargetProperties__private_IsEnabledDeviceUsageNoInline() )
       {
         LODWORD(Handle) = 0;
-        if ( (int)DpiIsFeatureEnabled(a1, 0x31u, 0, &Handle) >= 0 && (BYTE2(Handle) & 1) != 0 )
+        if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x31u, 0, &Handle) >= 0 && (BYTE2(Handle) & 1) != 0 )
         {
           if ( (_WORD)Handle )
           {
@@ -560,7 +560,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
       if ( (unsigned int)Feature_IntelligentCarveout__private_IsEnabledDeviceUsageNoInline() )
       {
         LODWORD(Handle) = 0;
-        if ( (int)DpiIsFeatureEnabled(a1, 0x35u, 0, &Handle) >= 0
+        if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x35u, 0, &Handle) >= 0
           && (BYTE2(Handle) & 1) != 0
           && (unsigned __int16)Handle >= 2u )
         {
@@ -574,7 +574,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
       if ( (unsigned int)Feature_EnginePpmSettings__private_IsEnabledDeviceUsageNoInline() )
       {
         LODWORD(Handle) = 0;
-        if ( (int)DpiIsFeatureEnabled(a1, 0x2Fu, 0, &Handle) >= 0 && (BYTE2(Handle) & 1) != 0 )
+        if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x2Fu, 0, &Handle) >= 0 && (BYTE2(Handle) & 1) != 0 )
         {
           if ( (_WORD)Handle )
           {
@@ -754,8 +754,8 @@ LABEL_209:
     if ( *((_WORD *)a2 + 64) && **((_WORD **)a2 + 17) == 35 )
     {
       Handle = 0LL;
-      DxgkFreeUnicodeString((__int64)(a2 + 128));
-      DxgkFreeUnicodeString((__int64)(a2 + 152));
+      DxgkFreeUnicodeString((struct _UNICODE_STRING *)a2 + 8);
+      DxgkFreeUnicodeString((struct _UNICODE_STRING *)(a2 + 152));
       RtlInitUnicodeString(&v46, L"OpenGL");
       ObjectAttributes.RootDirectory = v44;
       ObjectAttributes.Length = 48;

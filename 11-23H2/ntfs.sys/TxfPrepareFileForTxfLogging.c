@@ -52,6 +52,7 @@ void __fastcall TxfPrepareFileForTxfLogging(
   char v13; // r14
   _DWORD *v14; // r15
   __int64 *v15; // rax
+  _BOOL8 v16; // rcx
   char *v17; // r10
   __int64 v18; // rdi
   _QWORD *NextChildScb; // rax
@@ -78,7 +79,7 @@ void __fastcall TxfPrepareFileForTxfLogging(
   __int64 v40; // rax
   __int64 v41; // rdx
   int v42; // r8d
-  BOOL v43; // ecx
+  _BOOL8 v43; // rcx
   size_t v44; // [rsp+38h] [rbp-140h]
   char v45; // [rsp+50h] [rbp-128h]
   int v46; // [rsp+60h] [rbp-118h] BYREF
@@ -125,7 +126,15 @@ void __fastcall TxfPrepareFileForTxfLogging(
     *(_QWORD *)(a3 + 328) = TxfFcb;
     v15 = (__int64 *)(a3 + 320);
   }
-  if ( *v14 == 5 || *(_DWORD *)(*v15 + 88) == *v14 )
+  if ( *v14 == 5 )
+  {
+    LODWORD(v16) = 1;
+  }
+  else
+  {
+    v16 = *(_DWORD *)(*v15 + 88) == *v14;
+  }
+  if ( v16 )
   {
     return;
   }
@@ -151,7 +160,9 @@ void __fastcall TxfPrepareFileForTxfLogging(
     if ( *(_WORD *)(a3 + 190) == 1
       || ExIsResourceAcquiredSharedLite((PERESOURCE)(*(_QWORD *)(*(_QWORD *)(a4[3] + 176LL) + 104LL) + 64LL))
       && (v40 = *(_QWORD *)(a4[3] + 176LL), (v41 = *(_QWORD *)(v40 + 328)) != 0)
-      && ((v42 = *(_DWORD *)(v40 + 8), v42 != 5) ? (v43 = *(_DWORD *)(*(_QWORD *)(v40 + 320) + 88LL) == v42) : (v43 = 1),
+      && ((v42 = *(_DWORD *)(v40 + 8), v42 != 5)
+        ? (v43 = *(_DWORD *)(*(_QWORD *)(v40 + 320) + 88LL) == v42)
+        : (LODWORD(v43) = 1),
           v43 || *(PERESOURCE *)(v41 + 24) == a2 || TxfSearchNoRenameList((__int64)a2, v41)) )
     {
 LABEL_11:

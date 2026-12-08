@@ -11,7 +11,7 @@ __int64 __fastcall ApplicationViewOperation::SetPosition(
         struct IApplicationViewPosition *a2)
 {
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 8,
-    (__int64)a2);
+    (RTL_SRWLOCK *)this + 8,
+    (struct IWICBitmapSource *)a2);
   return 0LL;
 }

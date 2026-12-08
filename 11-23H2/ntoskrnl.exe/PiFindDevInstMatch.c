@@ -12,7 +12,12 @@
  *     ZwQueryValueKey
  */
 
-__int64 __fastcall PiFindDevInstMatch(void *a1, const UNICODE_STRING *a2, unsigned int *a3, __int64 a4, _DWORD *a5)
+__int64 __fastcall PiFindDevInstMatch(
+        void *a1,
+        const UNICODE_STRING *a2,
+        unsigned int *a3,
+        UNICODE_STRING *a4,
+        _DWORD *a5)
 {
   _DWORD *v5; // rax
   unsigned int v6; // ebx
@@ -38,8 +43,8 @@ __int64 __fastcall PiFindDevInstMatch(void *a1, const UNICODE_STRING *a2, unsign
 
   v5 = a5;
   v6 = 0;
-  *(_WORD *)a4 = 0;
-  *(_QWORD *)(a4 + 8) = 0LL;
+  a4->Length = 0;
+  a4->Buffer = 0LL;
   *v5 = -1;
   *a3 = 0;
   ResultLength = 0;
@@ -80,7 +85,7 @@ __int64 __fastcall PiFindDevInstMatch(void *a1, const UNICODE_STRING *a2, unsign
   {
 LABEL_15:
     ExFreePoolWithTag(Pool2, 0);
-    if ( !*(_WORD *)a4 )
+    if ( !a4->Length )
     {
       ExFreePoolWithTag(v14, 0);
     }
@@ -116,7 +121,7 @@ LABEL_15:
         {
           v22 = ValueName;
           *a5 = v15;
-          *(UNICODE_STRING *)a4 = v22;
+          *a4 = v22;
           goto LABEL_15;
         }
       }

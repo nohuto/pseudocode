@@ -47,7 +47,7 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
   unsigned __int16 v20; // bx
   unsigned int PagingFileOffset; // edx
   unsigned __int8 v22; // bl
-  ULONG_PTR v23; // rbx
+  struct _KTHREAD *v23; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -121,7 +121,7 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
       SchedulerAssist[5] &= v27;
       if ( v28 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         v16 = v33;
       }
     }
@@ -174,7 +174,7 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
       v31[5] &= v32;
       if ( v28 )
       {
-        KiRemoveSystemWorkPriorityKick(v30);
+        KiRemoveSystemWorkPriorityKick((__int64)v30);
       }
     }
   }
@@ -188,7 +188,7 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
     v37 = v37 & 0xFFFFFFFFFFFFF5DFuLL | 0x820;
     MiWriteValidPteNewProtection(v38, v37);
   }
-  v23 = 48 * v40 - 0x220000000000LL;
+  v23 = (struct _KTHREAD *)(48 * v40 - 0x220000000000LL);
   if ( (WsleContents & 0xF) == 8 )
   {
     MiUnlockPageTableCharges(48 * v40 - 0x220000000000LL, 1);
@@ -205,7 +205,7 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
     v46 = 0;
     v44 = &v42;
     v45 = 24;
-    EtwTraceKernelEvent((unsigned int)&v44, 1, 671088641, 630, 289413892);
+    EtwTraceKernelEvent((__int64)&v44, 1u, 0x28000001u, 630, 289413892);
   }
   return 1LL;
 }

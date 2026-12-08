@@ -22,12 +22,12 @@ __int64 __fastcall CExtensionList::GetAppIdFilteredExtensionList(RTL_SRWLOCK *a1
   int v7; // ebx
   __int64 v8; // rbx
   RTL_SRWLOCK **v9; // r14
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
+  struct _GUID *v10; // rcx
+  struct _GUID *v11; // rcx
   int CanCastTo; // edi
-  _DWORD *v13; // rdx
-  _DWORD *v14; // rcx
-  _DWORD *v15; // rcx
+  GUID *v13; // rdx
+  struct _GUID *v14; // rcx
+  struct _GUID *v15; // rcx
   int v17[2]; // [rsp+20h] [rbp-48h] BYREF
   RTL_SRWLOCK *v18[8]; // [rsp+28h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]

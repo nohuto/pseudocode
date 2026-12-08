@@ -23,7 +23,7 @@
  */
 
 __int64 __fastcall CmpCopySyncTree2(
-        __int64 a1,
+        struct _PRIVILEGE_SET *a1,
         __int64 a2,
         __int64 a3,
         ULONG_PTR a4,
@@ -31,13 +31,13 @@ __int64 __fastcall CmpCopySyncTree2(
         __int16 a6,
         int a7)
 {
-  __int64 v8; // rdi
+  struct _PRIVILEGE_SET *v8; // rdi
   __int64 v9; // r14
   __int64 v10; // r13
-  unsigned int *v11; // r12
-  ULONG_PTR v12; // rdx
+  struct _PRIVILEGE_SET *v11; // r12
+  ULONG_PTR PrivilegeCount; // rdx
   _DWORD *CellFlat; // rax
-  unsigned int v14; // r8d
+  unsigned int LowPart; // r8d
   int SubKeyByNumber; // edi
   unsigned int v16; // esi
   char v17; // di
@@ -58,18 +58,18 @@ __int64 __fastcall CmpCopySyncTree2(
   __int64 v32; // r14
   __int64 v33; // rax
   __int64 v34; // rcx
-  int v35; // eax
+  ULONG v35; // eax
   unsigned int v36; // edx
   _BYTE *v37; // r13
   int v38; // esi
-  __int64 v39; // rdi
+  struct _PRIVILEGE_SET *v39; // rdi
   bool v40; // zf
   __int64 v41; // rax
   int v42; // edx
   size_t v43; // r8
   int v44; // eax
   ULONG_PTR CellPaged; // rax
-  ULONG_PTR v46; // rdx
+  ULONG_PTR Control; // rdx
   __int64 v47; // rax
   int v48; // edx
   __int64 v49; // rdx
@@ -148,8 +148,8 @@ __int64 __fastcall CmpCopySyncTree2(
     }
   }
 LABEL_2:
-  v11 = (unsigned int *)(v8 + 20LL * (unsigned int)v9);
-  v11[2] = 0;
+  v11 = &v8[(unsigned int)v9];
+  v11->Privilege[0].Luid.LowPart = 0;
   while ( 1 )
   {
     while ( 1 )
@@ -165,24 +165,24 @@ LABEL_2:
           HvpReleaseCellPaged(a4, v75);
         }
       }
-      v12 = *v11;
+      PrivilegeCount = v11->PrivilegeCount;
       if ( (*(_BYTE *)(a4 + 140) & 1) != 0 )
       {
-        CellFlat = (_DWORD *)HvpGetCellFlat(a4, v12, v75);
+        CellFlat = (_DWORD *)HvpGetCellFlat(a4, PrivilegeCount, v75);
       }
       else
       {
-        CellFlat = (_DWORD *)HvpGetCellPaged(a4, v12, (__int64)v75);
+        CellFlat = (_DWORD *)HvpGetCellPaged(a4, PrivilegeCount, (__int64)v75);
       }
-      v14 = v11[2];
+      LowPart = v11->Privilege[0].Luid.LowPart;
       v78 = CellFlat;
       v10 = (__int64)CellFlat;
-      SubKeyByNumber = CmpFindSubKeyByNumber(a4, CellFlat, v14, (int *)&BugCheckParameter4);
+      SubKeyByNumber = CmpFindSubKeyByNumber(a4, CellFlat, LowPart, (int *)&BugCheckParameter4);
       if ( SubKeyByNumber < 0 )
       {
         goto LABEL_123;
       }
-      ++v11[2];
+      ++v11->Privilege[0].Luid.LowPart;
       v16 = BugCheckParameter4;
       v17 = v82;
       if ( (_DWORD)BugCheckParameter4 == -1 || !(_BYTE)v82 && (BugCheckParameter4 & 0x80000000) != 0LL )
@@ -201,14 +201,14 @@ LABEL_2:
         }
         v30 = CellPaged;
         CmpInitializeKeyNameString(CellPaged, (__int64)v85, (unsigned __int64)P);
-        v46 = v11[1];
+        Control = v11->Control;
         if ( (*(_BYTE *)(BugCheckParameter3 + 140) & 1) != 0 )
         {
-          v47 = HvpGetCellFlat(BugCheckParameter3, v46, v79);
+          v47 = HvpGetCellFlat(BugCheckParameter3, Control, v79);
         }
         else
         {
-          v47 = HvpGetCellPaged(BugCheckParameter3, v46, (__int64)v79);
+          v47 = HvpGetCellPaged(BugCheckParameter3, Control, (__int64)v79);
         }
         LODWORD(v68) = 0;
         CmpFindSubKeyByNameWithStatus(BugCheckParameter3, v47, v85, &v68);
@@ -234,14 +234,14 @@ LABEL_2:
           v32 = v57;
           if ( a7 == 2 || *(_QWORD *)(v57 + 4) < *(_QWORD *)(v30 + 4) )
           {
-            if ( (v11[4] & 2) == 0 && *(_WORD *)(v30 + 74) > *(_WORD *)(v57 + 74) )
+            if ( (v11->Privilege[0].Attributes & 2) == 0 && *(_WORD *)(v30 + 74) > *(_WORD *)(v57 + 74) )
             {
-              SubKeyByNumber = HvpMarkCellDirty(BugCheckParameter3, v11[1], 0, 0);
+              SubKeyByNumber = HvpMarkCellDirty(BugCheckParameter3, v11->Control, 0, 0);
               if ( SubKeyByNumber < 0 )
               {
                 goto LABEL_125;
               }
-              *((_BYTE *)v11 + 16) |= 2u;
+              LOBYTE(v11->Privilege[0].Attributes) |= 2u;
             }
             if ( a7 == 2 )
             {
@@ -256,7 +256,7 @@ LABEL_2:
             {
               goto LABEL_125;
             }
-            v61 = v11[1];
+            v61 = v11->Control;
             if ( (*(_BYTE *)(BugCheckParameter3 + 140) & 1) != 0 )
             {
               v62 = HvpGetCellFlat(BugCheckParameter3, v61, v69);
@@ -335,13 +335,13 @@ LABEL_2:
       }
       if ( v20 > v72 )
       {
-        *((_BYTE *)v11 + 16) |= 1u;
+        LOBYTE(v11->Privilege[0].Attributes) |= 1u;
         v40 = (*(_BYTE *)(a4 + 140) & 1) == 0;
       }
       else
       {
         v21 = *(_BYTE *)(a4 + 140) & 1;
-        if ( v20 > (int)(v11[3] << 29) >> 29 )
+        if ( v20 > v11->Privilege[0].Luid.HighPart << 29 >> 29 )
         {
           if ( v21 )
           {
@@ -352,26 +352,34 @@ LABEL_2:
             HvpReleaseCellPaged(a4, v70);
           }
 LABEL_22:
-          SubKeyByNumber = CmpCopyKeyPartial(a4, v16, BugCheckParameter3, v11[1], a6 | 4u, v64, 2, (unsigned int *)&v68);
+          SubKeyByNumber = CmpCopyKeyPartial(
+                             a4,
+                             v16,
+                             BugCheckParameter3,
+                             v11->Control,
+                             a6 | 4u,
+                             v64,
+                             2,
+                             (unsigned int *)&v68);
           if ( SubKeyByNumber < 0 )
           {
             goto LABEL_123;
           }
-          if ( (v11[4] & 2) == 0 )
+          if ( (v11->Privilege[0].Attributes & 2) == 0 )
           {
-            SubKeyByNumber = HvpMarkCellDirty(BugCheckParameter3, v11[1], 0, 0);
+            SubKeyByNumber = HvpMarkCellDirty(BugCheckParameter3, v11->Control, 0, 0);
             if ( SubKeyByNumber < 0 )
             {
               goto LABEL_123;
             }
-            *((_BYTE *)v11 + 16) |= 2u;
+            LOBYTE(v11->Privilege[0].Attributes) |= 2u;
           }
           v22 = *(_DWORD *)(v10 + 4 * ((unsigned __int64)v16 >> 31) + 20);
           v23 = v68;
-          SubKeyByNumber = CmpAddSubKeyEx(BugCheckParameter3, v11[1], v68, v22);
+          SubKeyByNumber = CmpAddSubKeyEx(BugCheckParameter3, v11->Control, v68, v22);
           if ( SubKeyByNumber >= 0 )
           {
-            v24 = v11[1];
+            v24 = v11->Control;
             v81[1] = 0;
             v40 = (*(_BYTE *)(BugCheckParameter3 + 140) & 1) == 0;
             v81[0] = -1;
@@ -443,15 +451,15 @@ LABEL_41:
               if ( (unsigned int)v33 < 0x200 )
               {
                 v8 = a1;
-                v34 = 5 * v33;
+                v34 = v33;
                 LODWORD(v9) = v33;
                 v35 = BugCheckParameter4;
-                *(_DWORD *)(a1 + 4 * v34 + 12) &= 0xFFFFFFF8;
-                *(_DWORD *)(a1 + 4 * v34) = v35;
-                LOBYTE(v35) = *(_BYTE *)(a1 + 4 * v34 + 16) & 0xFC;
-                *(_DWORD *)(a1 + 4 * v34 + 4) = v23;
+                a1[v34].Privilege[0].Luid.HighPart &= 0xFFFFFFF8;
+                a1[v34].PrivilegeCount = v35;
+                LOBYTE(v35) = a1[v34].Privilege[0].Attributes & 0xFC;
+                a1[v34].Control = v23;
                 v10 = (__int64)v78;
-                *(_BYTE *)(a1 + 4 * v34 + 16) = (2 * v31) | v35;
+                LOBYTE(a1[v34].Privilege[0].Attributes) = (2 * v31) | v35;
                 goto LABEL_2;
               }
               SubKeyByNumber = -1073741670;
@@ -480,7 +488,7 @@ LABEL_125:
     }
     if ( v88 && a7 != 2 )
     {
-      v54 = v11[1];
+      v54 = v11->Control;
       if ( (*(_BYTE *)(BugCheckParameter3 + 140) & 1) != 0 )
       {
         v55 = (_DWORD *)HvpGetCellFlat(BugCheckParameter3, v54, v69);
@@ -511,7 +519,7 @@ LABEL_125:
       }
     }
     v36 = v66;
-    if ( (v11[4] & 1) == 0 )
+    if ( (v11->Privilege[0].Attributes & 1) == 0 )
     {
       v37 = Src;
       v38 = v72;
@@ -526,13 +534,13 @@ LABEL_125:
     v37 = Src;
 LABEL_87:
     v38 = v72;
-    v11[2] = 0;
-    v52 = v38 ^ (v11[3] ^ v38) & 0xFFFFFFF8;
-    *((_BYTE *)v11 + 16) &= ~1u;
-    v11[3] = v52;
+    v11->Privilege[0].Luid.LowPart = 0;
+    v52 = v38 ^ (v11->Privilege[0].Luid.HighPart ^ v38) & 0xFFFFFFF8;
+    LOBYTE(v11->Privilege[0].Attributes) &= ~1u;
+    v11->Privilege[0].Luid.HighPart = v52;
     v53 = 5LL * v36;
-    *(_OWORD *)&v37[4 * v53] = *(_OWORD *)v11;
-    *(_DWORD *)&v37[4 * v53 + 16] = v11[4];
+    *(_OWORD *)&v37[4 * v53] = *(_OWORD *)&v11->PrivilegeCount;
+    *(_DWORD *)&v37[4 * v53 + 16] = v11->Privilege[0].Attributes;
 LABEL_46:
     if ( (_DWORD)v9 )
     {
@@ -556,18 +564,18 @@ LABEL_46:
       v43 = 20 * v41;
       if ( ((v37[12] ^ v37[20 * v41 + 12]) & 7) != 0 )
       {
-        *(_OWORD *)a1 = *(_OWORD *)v37;
-        *(_DWORD *)(a1 + 16) = *((_DWORD *)v37 + 4);
+        *(_OWORD *)&a1->PrivilegeCount = *(_OWORD *)v37;
+        a1->Privilege[0].Attributes = *((_DWORD *)v37 + 4);
         memmove(v37, v37 + 20, v43);
         v42 = v66;
       }
       else
       {
-        *(_OWORD *)a1 = *(_OWORD *)&v37[v43];
-        *(_DWORD *)(a1 + 16) = *(_DWORD *)&v37[v43 + 16];
+        *(_OWORD *)&a1->PrivilegeCount = *(_OWORD *)&v37[v43];
+        a1->Privilege[0].Attributes = *(_DWORD *)&v37[v43 + 16];
       }
       LODWORD(v9) = 1;
-      if ( v38 == (int)(*(_DWORD *)(a1 + 12) << 29) >> 29 )
+      if ( v38 == a1->Privilege[0].Luid.HighPart << 29 >> 29 )
       {
         v44 = *(_DWORD *)(BugCheckParameter3 + 280);
         v72 = v38 + 1;
@@ -585,7 +593,7 @@ LABEL_46:
     v10 = (__int64)v78;
     v9 = (unsigned int)(v9 - 1);
     v73 = v9;
-    v11 = (unsigned int *)(v39 + 20 * v9);
+    v11 = &v39[v9];
     if ( v87 && (_DWORD)v9 == v83 )
     {
       v88 = 1;

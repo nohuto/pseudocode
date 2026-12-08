@@ -23,18 +23,18 @@
  *     <none>
  */
 
-_QWORD *__fastcall CempListEntryRemoveAndClear(_QWORD *a1)
+_QWORD *__fastcall CempListEntryRemoveAndClear(_LIST_ENTRY *a1)
 {
-  __int64 v1; // rdx
+  _LIST_ENTRY *Flink; // rdx
   _QWORD *result; // rax
 
-  v1 = *a1;
-  if ( *(_QWORD **)(*a1 + 8LL) != a1 || (result = (_QWORD *)a1[1], (_QWORD *)*result != a1) )
+  Flink = a1->Flink;
+  if ( a1->Flink->Blink != a1 || (result = &a1->Blink->Flink, (_LIST_ENTRY *)*result != a1) )
   {
     __fastfail(3u);
   }
-  *result = v1;
-  *(_QWORD *)(v1 + 8) = result;
-  *(_OWORD *)a1 = 0LL;
+  *result = Flink;
+  Flink->Blink = (_LIST_ENTRY *)result;
+  *a1 = 0LL;
   return result;
 }

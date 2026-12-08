@@ -93,7 +93,7 @@ void __fastcall NtfsSetupUsnJournal(_LIST_ENTRY *a1, __int64 a2, int *a3, int a4
   signed __int64 v48; // rax
   __int16 v49; // ax
   int v50; // ebx
-  __int64 v51; // rbx
+  int *v51; // rbx
   __int64 v52; // rcx
   __int64 v53; // rbx
   __int64 v54; // rcx
@@ -117,7 +117,7 @@ void __fastcall NtfsSetupUsnJournal(_LIST_ENTRY *a1, __int64 a2, int *a3, int a4
   __int64 v72; // rbx
   __int64 v73; // rbx
   __int64 v74; // r9
-  __int64 v75; // rbx
+  int *v75; // rbx
   __m128i *v76; // r13
   _DWORD *v77; // rcx
   __int64 v78; // rbx
@@ -897,7 +897,7 @@ LABEL_55:
   }
   if ( !v50 )
   {
-    v51 = (__int64)v173;
+    v51 = v173;
     if ( !NtfsLookupInFileRecord(
             a1,
             (__int64)v173,
@@ -914,7 +914,7 @@ LABEL_81:
       v50 = v161;
       goto LABEL_82;
     }
-    NtfsMapAttributeValue(a1, v51, (PVOID *)&v188, &v155, &v170, v207);
+    NtfsMapAttributeValue(a1, (__int64)v51, (PVOID *)&v188, &v155, &v170, v207);
     if ( v155 >= 0x20 )
     {
       v43 = 18762LL;
@@ -985,7 +985,12 @@ LABEL_82:
   *(_DWORD *)(*((_QWORD *)v39 + 22) + 4LL) |= 0x8000u;
   if ( !v50 )
   {
-    RtlInitializeGenericTableAvl(&Table, NtfsUsnTableCompare, NtfsUsnTableAllocate, TxfFreeTableSpace, 0LL);
+    RtlInitializeGenericTableAvl(
+      &Table,
+      (PRTL_AVL_COMPARE_ROUTINE)NtfsUsnTableCompare,
+      (PRTL_AVL_ALLOCATE_ROUTINE)NtfsUsnTableAllocate,
+      (PRTL_AVL_FREE_ROUTINE)TxfFreeTableSpace,
+      0LL);
     v156 = 1;
   }
   NtfsPreloadAllocationInternal((__int64)a1, (__int64)v39, 0, 0LL, 0x7FFFFFFFFFFFFFFFLL, 0LL);
@@ -1204,14 +1209,14 @@ LABEL_266:
           *(_QWORD *)v198 = (char *)v194[0] + *((unsigned __int16 *)v194[0] + 10);
           if ( **(_DWORD **)v198 != 16 )
           {
-            v75 = (__int64)v173;
+            v75 = v173;
             NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0x140002B1008LL, v74, v177, (__int64)v173, 0);
             NtfsAttachRepairInfoPriv((__int64)a1, 256, 0LL, (_LIST_ENTRY *)0x140002B1008LL);
             if ( NtfsStatusDebugFlags )
             {
               NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x2B1008u);
             }
-            NtfsRaiseStatusInternal((__int64)a1, 0xC0000102, v200, v75, 2822152LL);
+            NtfsRaiseStatusInternal((__int64)a1, 0xC0000102, v200, (__int64)v75, 2822152LL);
           }
           *(_QWORD *)&v198[4] = v164;
           *(PVOID *)&v198[2] = v194[0];

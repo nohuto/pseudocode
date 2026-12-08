@@ -20,7 +20,7 @@ __int64 __fastcall NvmeAdapterPowerUpDeviceCompletion(__int64 a1, _IRP *a2)
   __int64 v8; // rcx
   GUID Guid; // [rsp+40h] [rbp-28h] BYREF
 
-  NvmeAdapter = (_SLIST_HEADER **)GetNvmeAdapter(a1);
+  NvmeAdapter = (_SLIST_HEADER **)GetNvmeAdapter((_DEVICE_OBJECT *)a1);
   v5 = (__int64)NvmeAdapter;
   if ( *(_BYTE *)(v4 + 65) )
   {
@@ -33,7 +33,11 @@ __int64 __fastcall NvmeAdapterPowerUpDeviceCompletion(__int64 a1, _IRP *a2)
   }
   if ( (*(_BYTE *)(v5 + 416) & 0x40) != 0 )
   {
-    IoQueueWorkItem(*(PIO_WORKITEM *)(v5 + 1312), NvmeAdapterPowerUpDeviceLastStepWorkItemRoutine, NormalWorkQueue, a2);
+    IoQueueWorkItem(
+      *(PIO_WORKITEM *)(v5 + 1312),
+      (PIO_WORKITEM_ROUTINE)NvmeAdapterPowerUpDeviceLastStepWorkItemRoutine,
+      NormalWorkQueue,
+      a2);
     if ( StorEtwLoggingEnabled )
     {
       Guid = 0LL;
@@ -53,7 +57,7 @@ __int64 __fastcall NvmeAdapterPowerUpDeviceCompletion(__int64 a1, _IRP *a2)
   }
   else
   {
-    NvmeAdapterPowerUpDeviceCompletionLastStep(v5, (__int64)a2);
+    NvmeAdapterPowerUpDeviceCompletionLastStep(v5, a2);
   }
   return 3221225494LL;
 }

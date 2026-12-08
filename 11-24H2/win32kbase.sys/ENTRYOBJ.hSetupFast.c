@@ -21,62 +21,58 @@ struct HOBJ__ *__fastcall ENTRYOBJ::hSetupFast(
   unsigned int v6; // r15d
   struct _ENTRY *EntrySkipInUseValidation; // rbx
   __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
   struct _GRETHREAD *CurrentThread; // r14
-  __int64 v13; // rbp
-  unsigned __int64 v14; // rsi
-  __int64 (__fastcall *v15)(struct _GRETHREAD *); // rax
-  __int64 v16; // rax
-  __int64 v17; // rax
-  unsigned __int16 v18; // ax
-  unsigned __int64 v19; // rbx
-  signed __int32 v21[8]; // [rsp+0h] [rbp-68h] BYREF
-  unsigned __int16 v23; // [rsp+80h] [rbp+18h]
+  __int64 v11; // rbp
+  unsigned __int64 v12; // rsi
+  __int64 (__fastcall *v13)(struct _GRETHREAD *); // rax
+  __int64 v14; // rax
+  __int64 v15; // rax
+  unsigned __int16 v16; // ax
+  struct HOBJ__ *v17; // rbx
+  signed __int32 v19[8]; // [rsp+0h] [rbp-68h] BYREF
+  unsigned __int16 v21; // [rsp+80h] [rbp+18h]
 
-  LOBYTE(v23) = a3;
+  LOBYTE(v21) = a3;
   v6 = a4;
   EntrySkipInUseValidation = GdiHandleManager::GetEntrySkipInUseValidation(a1[709], a5);
   CurrentThread = GreGetCurrentThread();
   if ( !CurrentThread || (v6 & 0x10) != 0 )
   {
-    v13 = 0LL;
+    v11 = 0LL;
   }
   else
   {
-    v13 = *((_QWORD *)CurrentThread + 8);
+    v11 = *((_QWORD *)CurrentThread + 8);
   }
   *((_BYTE *)EntrySkipInUseValidation + 14) = a3;
   *((_BYTE *)EntrySkipInUseValidation + 15) = 0;
   *((_QWORD *)EntrySkipInUseValidation + 2) = 0LL;
   if ( (v6 & 8) != 0 )
   {
-    LODWORD(v14) = 0;
+    LODWORD(v12) = 0;
   }
-  else if ( v13 )
+  else if ( v11 )
   {
-    v14 = (unsigned __int64)UMPDGetThreadClientPID((__int64)CurrentThread) & 0xFFFFFFFE;
+    v12 = (unsigned __int64)UMPDGetThreadClientPID((__int64)CurrentThread) & 0xFFFFFFFE;
   }
   else
   {
-    v14 = (unsigned __int64)PsGetCurrentProcessId() & 0xFFFFFFFC;
+    v12 = (unsigned __int64)PsGetCurrentProcessId() & 0xFFFFFFFC;
   }
   if ( (v6 & 1) != 0 )
   {
-    if ( v13 )
+    if ( v11 )
     {
-      v15 = *(__int64 (__fastcall **)(struct _GRETHREAD *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v9, 1LL, v10, v11)
-                                                                      + 24)
-                                                          + 1568LL);
-      if ( v15 )
+      v13 = *(__int64 (__fastcall **)(struct _GRETHREAD *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v9) + 24) + 1568LL);
+      if ( v13 )
       {
-        v16 = v15(CurrentThread);
+        v14 = v13(CurrentThread);
       }
       else
       {
-        v16 = 0LL;
+        v14 = 0LL;
       }
-      *((_QWORD *)a2 + 2) = v16;
+      *((_QWORD *)a2 + 2) = v14;
     }
     else
     {
@@ -87,10 +83,10 @@ struct HOBJ__ *__fastcall ENTRYOBJ::hSetupFast(
   *((_DWORD *)a2 + 2) = (v6 >> 1) & 1;
   if ( CurrentThread )
   {
-    v17 = *((_QWORD *)CurrentThread + 42);
-    if ( v17 )
+    v15 = *((_QWORD *)CurrentThread + 42);
+    if ( v15 )
     {
-      if ( *(_BYTE *)(v17 + 80) )
+      if ( *(_BYTE *)(v15 + 80) )
       {
         if ( (v6 & 1) != 0 )
         {
@@ -103,15 +99,15 @@ struct HOBJ__ *__fastcall ENTRYOBJ::hSetupFast(
       }
     }
   }
-  HIBYTE(v23) = BYTE2(a5);
-  v18 = v23;
-  *((_WORD *)EntrySkipInUseValidation + 6) = v23;
+  HIBYTE(v21) = BYTE2(a5);
+  v16 = v21;
+  *((_WORD *)EntrySkipInUseValidation + 6) = v21;
   *((_QWORD *)EntrySkipInUseValidation + 2) = 0LL;
-  *((_DWORD *)EntrySkipInUseValidation + 2) = v14;
+  *((_DWORD *)EntrySkipInUseValidation + 2) = v12;
   if ( (v6 & 0x40) != 0 )
   {
-    v18 = v23 | 0x80;
-    *((_WORD *)EntrySkipInUseValidation + 6) = v23 | 0x80;
+    v16 = v21 | 0x80;
+    *((_WORD *)EntrySkipInUseValidation + 6) = v21 | 0x80;
   }
   if ( (v6 & 0x80) != 0 )
   {
@@ -119,9 +115,9 @@ struct HOBJ__ *__fastcall ENTRYOBJ::hSetupFast(
   }
   *((_BYTE *)EntrySkipInUseValidation + 7) = -1;
   *(_DWORD *)EntrySkipInUseValidation = a5;
-  v19 = (unsigned __int16)a5 | (unsigned __int64)(v18 << 16);
-  *(_QWORD *)a2 = v19;
-  _InterlockedOr(v21, 0);
+  v17 = (struct HOBJ__ *)((unsigned __int16)a5 | (unsigned __int64)(v16 << 16));
+  *(_QWORD *)a2 = v17;
+  _InterlockedOr(v19, 0);
   GdiHandleManager::SetEntryObject(a1[709], a5, a2);
-  return (struct HOBJ__ *)v19;
+  return v17;
 }

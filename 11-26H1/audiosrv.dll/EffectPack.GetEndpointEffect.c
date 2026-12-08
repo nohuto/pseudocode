@@ -23,9 +23,9 @@ __int64 __fastcall EffectPack::GetEndpointEffect(
         struct IAudioSystemEffects2 **a6)
 {
   unsigned int v6; // ebx
-  unsigned __int64 v9; // rdi
+  ULONG_PTR v9; // rdi
   __int64 v10; // r14
-  __int64 v11; // rcx
+  _RTL_CRITICAL_SECTION_DEBUG *v11; // rcx
   int v12; // r14d
   __int64 v14; // rax
   GUID v15; // [rsp+60h] [rbp-58h] BYREF
@@ -76,7 +76,7 @@ __int64 __fastcall EffectPack::GetEndpointEffect(
   {
     v12 = v17;
 LABEL_18:
-    v14 = gsl::span<SystemEffectDescriptor,-1>::operator[](&this[36].SpinCount, v9);
+    v14 = gsl::span<SystemEffectDescriptor,-1>::operator[]((_RTL_CRITICAL_SECTION *)((char *)this + 1472), v9);
     v15 = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
     return (unsigned int)EffectPack::GetInitializedSystemEffectInterface(
                            (__int64)this,
@@ -94,13 +94,13 @@ LABEL_18:
   if ( v9 >= this[36].SpinCount )
   {
 LABEL_19:
-    _o_terminate(this, a2, a3, a4);
+    _o_terminate(this, a2);
     __debugbreak();
     JUMPOUT(0x180012418LL);
   }
-  v11 = (__int64)&this[37].DebugInfo[v10];
+  v11 = &this[37].DebugInfo[v10];
   v15 = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
-  if ( SystemEffectDescriptor::IsModeSupportedForStreaming(v11, (__m128i *)&v15, 1) )
+  if ( SystemEffectDescriptor::IsModeSupportedForStreaming((__int64)v11, (__m128i *)&v15, 1) )
   {
     v12 = v17;
     if ( *(_DWORD *)(EffectPack::GetSupportedConnectorModesInternal(this, (_RTL_CRITICAL_SECTION *)v17, 0LL, 0LL) + 8) <= 1u )

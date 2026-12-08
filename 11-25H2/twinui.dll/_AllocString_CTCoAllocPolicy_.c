@@ -95,7 +95,7 @@
  *     memset_0
  */
 
-__int64 __fastcall _AllocString<CTCoAllocPolicy>(__int64 a1, __int64 a2, const WCHAR *a3, _QWORD *a4)
+__int64 __fastcall _AllocString<CTCoAllocPolicy>(__int64 a1, __int64 a2, const WCHAR *a3, HSTRING_HEADER *a4)
 {
   unsigned __int64 v4; // rbx
   unsigned __int64 v7; // rdi
@@ -122,11 +122,11 @@ __int64 __fastcall _AllocString<CTCoAllocPolicy>(__int64 a1, __int64 a2, const W
   }
   while ( a3[v4] );
   v7 = v4 + 1;
-  *a4 = 0LL;
-  if ( v4 + 1 >= v4 && (*a4 = 0LL, is_mul_ok(v7, 2uLL)) )
+  a4->Reserved.Reserved1 = 0LL;
+  if ( v4 + 1 >= v4 && (a4->Reserved.Reserved1 = 0LL, is_mul_ok(v7, 2uLL)) )
   {
     v22 = CoTaskMemAlloc(2 * v7);
-    *a4 = v22;
+    a4->Reserved.Reserved1 = v22;
     v17 = v22;
     if ( v22 )
     {

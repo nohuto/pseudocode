@@ -28,7 +28,7 @@ void __fastcall std::call_once__lambda_b845a5ef8d523a7a273348395baf5ff1___(_RTL_
     v5 = a1;
     v6 = 4;
     v4 = std::make_shared<KeyboardHosting::UIAutomationHelpers,>(&v7);
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(*(_QWORD *)a2 + 696LL), v4);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)(*(_QWORD *)a2 + 696LL), v4);
     if ( v8 )
     {
       std::_Ref_count_base::_Decref(v8);

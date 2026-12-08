@@ -23,7 +23,7 @@ __int64 __fastcall GamingAudio::AppList::GetEndpointSessions(
         __int64 *a2)
 {
   __int64 *v2; // r15
-  __int64 v3; // r13
+  RTL_SRWLOCK *v3; // r13
   __int64 v4; // rdi
   __int64 (__fastcall *v5)(__int64, GUID *, __int64); // rbx
   int v6; // eax
@@ -42,16 +42,16 @@ __int64 __fastcall GamingAudio::AppList::GetEndpointSessions(
   int (__fastcall *v19)(__int64, __int64 *); // rdi
   unsigned int i; // r14d
   __int64 v21; // rbx
-  __int64 (__fastcall *v22)(__int64, _QWORD, _QWORD); // rdi
+  __int64 (__fastcall *v22)(__int64, _QWORD, RTL_SRWLOCK **); // rdi
   int v23; // eax
-  int (__fastcall ***v24)(_QWORD, _QWORD, _QWORD); // rbx
-  int (__fastcall *v25)(_QWORD, GUID *, __int64 *); // rdi
+  RTL_SRWLOCK *v24; // rbx
+  int (__fastcall *v25)(RTL_SRWLOCK *, GUID *, __int64 *); // rdi
   __int64 (__fastcall ***v27)(__int64, GUID *, __int64 *); // [rsp+30h] [rbp-98h] BYREF
   __int64 *v28; // [rsp+38h] [rbp-90h]
   void *v29[4]; // [rsp+40h] [rbp-88h] BYREF
   __int64 v30; // [rsp+60h] [rbp-68h] BYREF
   int v31; // [rsp+68h] [rbp-60h] BYREF
-  int (__fastcall ***v32)(_QWORD, GUID *, __int64 *); // [rsp+70h] [rbp-58h] BYREF
+  RTL_SRWLOCK *v32; // [rsp+70h] [rbp-58h] BYREF
   __int64 v33; // [rsp+78h] [rbp-50h] BYREF
   int v34[2]; // [rsp+80h] [rbp-48h] BYREF
   _WORD *v35; // [rsp+88h] [rbp-40h] BYREF
@@ -60,8 +60,8 @@ __int64 __fastcall GamingAudio::AppList::GetEndpointSessions(
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
 
   v2 = a2;
-  v3 = (__int64)a1;
-  v32 = a1;
+  v3 = (RTL_SRWLOCK *)a1;
+  v32 = (RTL_SRWLOCK *)a1;
   v28 = a2;
   *(_QWORD *)v34 = 0LL;
   v4 = *a2;
@@ -99,10 +99,10 @@ __int64 __fastcall GamingAudio::AppList::GetEndpointSessions(
       {
         try
         {
-          v11 = (__int64 *)(v3 + 88);
+          v11 = (__int64 *)&v3[11];
           std::wstring::wstring((char **)v29, v35);
           std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-            v3 + 88,
+            v3 + 11,
             v36,
             (unsigned __int16 *)v29);
           v12 = v37;
@@ -115,11 +115,13 @@ __int64 __fastcall GamingAudio::AppList::GetEndpointSessions(
           }
           std::wstring::_Tidy_deallocate(v29);
           if ( v12 == *v11
-            && (*(int (__fastcall **)(__int64, __int64))(*(_QWORD *)v30 + 48LL))(v30, (v3 + 8) & -(__int64)(v3 != 0)) >= 0 )
+            && (*(int (__fastcall **)(__int64, unsigned __int64))(*(_QWORD *)v30 + 48LL))(
+                 v30,
+                 (unsigned __int64)&v3[1] & -(__int64)(v3 != 0LL)) >= 0 )
           {
             std::wstring::wstring((char **)v29, v35);
             v15 = std::map<std::wstring,Microsoft::WRL::ComPtr<IAudioSessionManager2>>::_Try_emplace<std::wstring,>(
-                    (__int64 *)(v3 + 88),
+                    (__int64 *)&v3[11],
                     (__int64)v36,
                     (unsigned __int16 *)v29);
             v16 = *(_QWORD *)v15;
@@ -145,7 +147,7 @@ __int64 __fastcall GamingAudio::AppList::GetEndpointSessions(
             (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\Audio.cpp",
             v14);
           v2 = v28;
-          v3 = (__int64)v32;
+          v3 = v32;
         }
       }
       v31 = 0;
@@ -160,7 +162,7 @@ __int64 __fastcall GamingAudio::AppList::GetEndpointSessions(
           v32 = 0LL;
           v36[0] = 0LL;
           v21 = v33;
-          v22 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)v33 + 32LL);
+          v22 = *(__int64 (__fastcall **)(__int64, _QWORD, RTL_SRWLOCK **))(*(_QWORD *)v33 + 32LL);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
           v23 = v22(v21, i, &v32);
           if ( v23 < 0 )
@@ -173,8 +175,8 @@ __int64 __fastcall GamingAudio::AppList::GetEndpointSessions(
           }
           else
           {
-            v24 = (int (__fastcall ***)(_QWORD, _QWORD, _QWORD))v32;
-            v25 = **v32;
+            v24 = v32;
+            v25 = *(int (__fastcall **)(RTL_SRWLOCK *, GUID *, __int64 *))v32->Ptr;
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v36);
             if ( v25(v24, &GUID_bfb7ff88_7239_4fc9_8fa2_07c950be9c6d, v36) >= 0 )
             {
@@ -183,9 +185,7 @@ __int64 __fastcall GamingAudio::AppList::GetEndpointSessions(
               {
                 (*(void (__fastcall **)(__int64))(*(_QWORD *)v36[0] + 8LL))(v36[0]);
               }
-              GamingAudio::AppList::GetSessionInfo(
-                (__int64 (__fastcall ***)(_QWORD, GUID *, volatile signed __int64 **))v3,
-                &v27);
+              GamingAudio::AppList::GetSessionInfo(v3, &v27);
             }
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v36);

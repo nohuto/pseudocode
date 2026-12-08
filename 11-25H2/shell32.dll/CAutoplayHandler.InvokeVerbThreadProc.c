@@ -20,9 +20,9 @@ __int64 __fastcall CAutoplayHandler::InvokeVerbThreadProc(LPVOID lpThreadParamet
          *((_QWORD *)lpThreadParameter + 23),
          0LL,
          (__int64)pszDst);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, (__int64)&WPP_d0e3f207877f30507f8dfac6107936a0_Traceguids, v2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_d0e3f207877f30507f8dfac6107936a0_Traceguids, v2);
   }
   CAutoplayHandler::Release((CAutoplayHandler *)lpThreadParameter);
   return 0LL;

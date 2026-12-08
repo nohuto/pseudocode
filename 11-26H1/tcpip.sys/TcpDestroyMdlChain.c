@@ -28,7 +28,7 @@ void __fastcall TcpDestroyMdlChain(_QWORD *a1, int a2)
     a1 = (_QWORD *)*a1;
     if ( TcpAllocHooksDispatch )
     {
-      (*(void (__fastcall **)(_QWORD *, _QWORD *))(TcpAllocHooksDispatch + 8LL))(v4, v6);
+      ((void (__fastcall *)(_QWORD *, _QWORD *))TcpAllocHooksDispatch[1])(v4, v6);
     }
     else
     {

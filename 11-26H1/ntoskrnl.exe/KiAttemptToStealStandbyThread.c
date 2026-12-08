@@ -27,18 +27,18 @@ __int64 __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, 
   __int64 v3; // r13
   __int64 v4; // r14
   unsigned __int64 v5; // rbx
-  unsigned __int8 *v6; // rax
+  _KCORE_CONTROL_BLOCK *v6; // rax
   __int64 v7; // rsi
-  unsigned __int8 *v8; // rdx
-  unsigned __int8 *v9; // r8
-  unsigned __int8 *v10; // rcx
+  _KCORE_CONTROL_BLOCK *v8; // rdx
+  unsigned __int8 *ProcessorCount; // r8
+  unsigned __int8 *Prcbs; // rcx
   __int64 v11; // rax
-  unsigned __int64 *v12; // r13
+  _KPRCB **v12; // r13
   unsigned __int64 v13; // rdi
   unsigned __int8 *v14; // r12
   unsigned __int64 v15; // rsi
   unsigned __int64 v16; // rax
-  unsigned __int64 v17; // r14
+  _KPRCB *v17; // r14
   unsigned int v18; // r15d
   unsigned __int8 v19; // r9
   _BYTE *v20; // rax
@@ -53,7 +53,7 @@ __int64 __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, 
   __int64 v30; // r8
   unsigned int v31; // ecx
   _WORD *v32; // rdx
-  __int64 v33; // rax
+  __int64 Group; // rax
   unsigned __int8 *p_ProcessorCount; // r12
   unsigned __int8 *v35; // rax
   unsigned int v36; // r12d
@@ -118,7 +118,7 @@ __int64 __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, 
   unsigned int v95; // r9d
   __int64 v96; // r14
   __int64 v97; // r10
-  __int64 v98; // rcx
+  _KTHREAD *v98; // rcx
   __int64 v99; // rbx
   unsigned __int64 v100; // rax
   __int64 v101; // r11
@@ -156,18 +156,18 @@ __int64 __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, 
   __int64 v133; // rdx
   unsigned __int64 *v134; // r8
   struct _KPRCB *v135; // r12
-  char v136; // r14
   struct _SINGLE_LIST_ENTRY *Next; // rbx
+  char v137; // r14
   struct _KPRCB *v138; // rdi
   __int64 v139; // rdi
   __int64 v140; // r14
   __int64 v141; // r10
-  __int64 v142; // rcx
+  _KTHREAD *v142; // rcx
   __int64 v143; // rbx
   unsigned __int64 v144; // rax
   unsigned __int8 v145; // cl
   int v146; // eax
-  __int64 v147; // r15
+  _KTHREAD *v147; // r15
   unsigned __int8 v148; // cl
   unsigned __int8 v149; // dl
   unsigned __int8 v150; // cl
@@ -208,7 +208,7 @@ __int64 __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, 
   unsigned __int8 *v185; // [rsp+48h] [rbp-C0h]
   struct _SINGLE_LIST_ENTRY v186; // [rsp+50h] [rbp-B8h] BYREF
   unsigned __int64 v187; // [rsp+58h] [rbp-B0h]
-  __int64 v188; // [rsp+60h] [rbp-A8h]
+  struct _KPRCB *v188; // [rsp+60h] [rbp-A8h]
   unsigned __int8 *v189; // [rsp+68h] [rbp-A0h]
   unsigned __int64 v190; // [rsp+70h] [rbp-98h] BYREF
   unsigned __int64 v191; // [rsp+78h] [rbp-90h]
@@ -226,7 +226,7 @@ __int64 __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, 
 
   v3 = a2;
   v4 = a3;
-  v188 = a3;
+  v188 = (struct _KPRCB *)a3;
   v193 = a2;
   v192 = a1;
   memset_0(&v198, 0, 0xF0uLL);
@@ -234,32 +234,32 @@ __int64 __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, 
   v186.Next = 0LL;
   v195 = 0LL;
   v184 = 0LL;
-  v6 = *(unsigned __int8 **)(v4 + 36632);
+  v6 = *(_KCORE_CONTROL_BLOCK **)(v4 + 36632);
   LODWORD(v7) = 1;
-  v8 = *(unsigned __int8 **)(v3 + 36632);
+  v8 = *(_KCORE_CONTROL_BLOCK **)(v3 + 36632);
   if ( v8 == v6 )
   {
-    KiAcquirePrcbLocksForIsolationUnit(v4, 1, &v184);
+    KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)v4, 1, &v184);
     v13 = v184;
     v191 = v184;
     goto LABEL_23;
   }
-  v9 = (unsigned __int8 *)*v6;
-  v10 = v6 + 8;
-  v11 = *v8;
-  v12 = (unsigned __int64 *)(v8 + 8);
-  v187 = (unsigned __int64)v10;
+  ProcessorCount = (unsigned __int8 *)v6->ProcessorCount;
+  Prcbs = (unsigned __int8 *)v6->Prcbs;
+  v11 = v8->ProcessorCount;
+  v12 = v8->Prcbs;
+  v187 = (unsigned __int64)Prcbs;
   v5 = v193 & 0xFFFFFFFFFFFFFFFEuLL | 1;
-  v185 = v9;
+  v185 = ProcessorCount;
   v195 = v5;
   v13 = v4 & 0xFFFFFFFFFFFFFFFEuLL | 1;
-  v14 = v10;
+  v14 = Prcbs;
   v191 = v13;
-  v15 = (unsigned __int64)&v8[8 * v11 + 8];
+  v15 = (unsigned __int64)&v8->Prcbs[v11];
   v184 = v13;
   while ( 1 )
   {
-    v16 = (unsigned __int64)&v10[8 * (_QWORD)v9];
+    v16 = (unsigned __int64)&Prcbs[8 * (_QWORD)ProcessorCount];
     if ( (unsigned __int64)v12 >= v15 )
     {
       break;
@@ -270,15 +270,15 @@ __int64 __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, 
       ++v12;
       goto LABEL_10;
     }
-    if ( v17 >= *(_QWORD *)v14 )
+    if ( (unsigned __int64)v17 >= *(_QWORD *)v14 )
     {
-      v17 = *(_QWORD *)v14;
+      v17 = *(_KPRCB **)v14;
       goto LABEL_9;
     }
     ++v12;
 LABEL_10:
     v18 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 48), 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&v17->PrcbLock, 0LL) )
     {
       do
       {
@@ -293,21 +293,21 @@ LABEL_10:
           _mm_pause();
         }
       }
-      while ( *(_QWORD *)(v17 + 48) );
+      while ( v17->PrcbLock );
     }
-    v10 = (unsigned __int8 *)v187;
-    v9 = v185;
+    Prcbs = (unsigned __int8 *)v187;
+    ProcessorCount = v185;
   }
   if ( (unsigned __int64)v14 < v16 )
   {
-    v17 = *(_QWORD *)v14;
+    v17 = *(_KPRCB **)v14;
 LABEL_9:
     v14 += 8;
     goto LABEL_10;
   }
   v3 = v193;
   LODWORD(v7) = 1;
-  v4 = v188;
+  v4 = (__int64)v188;
 LABEL_23:
   if ( (*(_BYTE *)(v4 + 35) & 1) != 0 )
   {
@@ -346,14 +346,14 @@ LABEL_23:
   {
     v28 = !(*(_BYTE *)(v26 + 35) & 1);
   }
-  if ( (v29 = v28 != 0, KiMayStealStandbyThread(v3, v188, 1))
+  if ( (v29 = v28 != 0, KiMayStealStandbyThread(v3, (__int64)v188, 1))
     && ((v30 = *(_QWORD *)(v3 + 16), v181 = v30, v31 = (*(_DWORD *)(v30 + 120) >> 1) & 1, v31 == 1)
-     && *(_QWORD *)(v188 + 36632) == *(_QWORD *)(v3 + 36632)
+     && v188->CoreControlBlock == *(_KCORE_CONTROL_BLOCK **)(v3 + 36632)
      || v31 <= v29)
     && (*(_QWORD *)(v30 + 568) == KiCpuSetSequence || (*(_DWORD *)(v30 + 116) & 8) != 0)
-    && (v32 = *(_WORD **)(v30 + 576), v33 = *(unsigned __int8 *)(v188 + 208), (unsigned __int16)v33 < *v32)
-    && ((*(_QWORD *)&v32[4 * v33 + 4] >> *(_BYTE *)(v188 + 209)) & 1) != 0
-    && (*(_DWORD *)(v30 + 536) = *(_DWORD *)(v188 + 36), v30) )
+    && (v32 = *(_WORD **)(v30 + 576), Group = v188->Group, (unsigned __int16)Group < *v32)
+    && ((*(_QWORD *)&v32[4 * Group + 4] >> v188->GroupIndex) & 1) != 0
+    && (*(_DWORD *)(v30 + 536) = v188->Number, v30) )
   {
     p_ProcessorCount = &v192->StaticRescheduleContext->ProcessorCount;
     v187 = (unsigned __int64)p_ProcessorCount;
@@ -446,7 +446,7 @@ LABEL_23:
         {
           if ( (*(_DWORD *)(NextThread + 120) & 0x400000) != 0 )
           {
-            if ( KiIsThreadStateControlledByProcessor(NextThread, (__int64)v54) )
+            if ( KiIsThreadStateControlledByProcessor(NextThread, v54) )
             {
               KiUpdateVPBackingThreadPriority((struct _KTHREAD *)NextThread, (__int64)v54, v176, 1);
               v37 = v185;
@@ -607,7 +607,7 @@ LABEL_49:
         {
           if ( (*(_DWORD *)(CurrentThread + 120) & 0x400000) != 0 )
           {
-            if ( KiIsThreadStateControlledByProcessor(CurrentThread, (__int64)v63) )
+            if ( KiIsThreadStateControlledByProcessor(CurrentThread, v63) )
             {
               KiUpdateVPBackingThreadPriority((struct _KTHREAD *)CurrentThread, (__int64)v63, v177, 1);
               v45 = (_QWORD *)v184;
@@ -670,7 +670,7 @@ LABEL_56:
     }
     else
     {
-      KiStartRescheduleContext((__int64)p_ProcessorCount, &v184, 0LL);
+      KiStartRescheduleContext((struct _KI_RESCHEDULE_CONTEXT *)p_ProcessorCount, &v184, 0LL);
       v185 = p_ProcessorCount;
     }
     v47 = 0LL;
@@ -811,7 +811,7 @@ LABEL_108:
     v87 = 0LL;
     for ( ii = 0LL; ; ii = (unsigned int)(ii + 1) )
     {
-      v89 = v188;
+      v89 = (__int64)v188;
       if ( (unsigned int)ii >= v86 )
       {
         v91 = 16LL;
@@ -820,7 +820,7 @@ LABEL_108:
         goto LABEL_114;
       }
       v90 = 5 * ii;
-      if ( *(_QWORD *)&v78[40 * ii + 16] == v188 )
+      if ( *(struct _KPRCB **)&v78[40 * ii + 16] == v188 )
       {
         break;
       }
@@ -841,14 +841,14 @@ LABEL_114:
       {
         if ( (_BYTE)v86 )
         {
-          v139 = v188;
+          v139 = (__int64)v188;
           v140 = 0LL;
           do
           {
             v141 = 5 * v140;
-            v142 = *(_QWORD *)&v78[40 * v140 + 40];
+            v142 = *(_KTHREAD **)&v78[40 * v140 + 40];
             v143 = *(_QWORD *)&v78[40 * v140 + 16];
-            v144 = v142 - 1;
+            v144 = (unsigned __int64)&v142[-1].Padding[4] + 7;
             if ( v143 == v139 )
             {
               if ( v144 <= 0xFFFFFFFFFFFFFFFCuLL && !KiIsPrcbThread(v142) )
@@ -858,7 +858,7 @@ LABEL_114:
                   *(_DWORD *)(v167 + 116) |= 2u;
                 }
                 *(_BYTE *)(v167 + 565) = 1;
-                KiInsertDeferredReadyList((__int64 *)&v186, v167);
+                KiInsertDeferredReadyList(&v186, v167);
               }
               v145 = v78[8 * v141 + 48];
               *(_QWORD *)&v78[8 * v141 + 32] = v181;
@@ -867,14 +867,14 @@ LABEL_114:
               v78[8 * v141 + 49] &= ~1u;
               *(_QWORD *)&v78[8 * v141 + 40] = v181;
               v78[8 * v141 + 48] = v145 & 0xC0 | (2 * ((v146 & 2) != 0)) & 0xC3 | 4;
-              if ( !KiIsPrcbThread(v181) )
+              if ( !KiIsPrcbThread((_KTHREAD *)v181) )
               {
                 *(_DWORD *)(v181 + 536) = *(_DWORD *)(v143 + 36);
               }
             }
             else
             {
-              v147 = *(_QWORD *)(v143 + 36672);
+              v147 = *(_KTHREAD **)(v143 + 36672);
               if ( v144 <= 0xFFFFFFFFFFFFFFFCuLL && !KiIsPrcbThread(v142) )
               {
                 if ( (v78[8 * v141 + 49] & 1) != 0 )
@@ -882,14 +882,14 @@ LABEL_114:
                   *(_DWORD *)(v168 + 116) |= 2u;
                 }
                 *(_BYTE *)(v168 + 565) = 1;
-                KiInsertDeferredReadyList((__int64 *)&v186, v168);
+                KiInsertDeferredReadyList(&v186, v168);
               }
               v148 = v78[8 * v141 + 48];
               *(_QWORD *)&v78[8 * v141 + 32] = v181;
               v78[8 * v141 + 48] = v148 & 0xFE;
               v149 = v148 & 0xC4 | (2 * ((*(_DWORD *)(v181 + 120) & 2) != 0)) & 0xC7 | 4;
               v150 = v148 & 0xE4 | (2 * ((*(_DWORD *)(v181 + 120) & 2) != 0)) & 0xE7 | 0x24;
-              if ( v181 == v147 )
+              if ( (_KTHREAD *)v181 == v147 )
               {
                 v150 = v149;
               }
@@ -898,7 +898,7 @@ LABEL_114:
               *(_QWORD *)&v78[8 * v141 + 40] = v147;
               if ( !KiIsPrcbThread(v147) )
               {
-                *(_DWORD *)(v147 + 536) = *(_DWORD *)(v143 + 36);
+                v147->NextProcessor = *(_DWORD *)(v143 + 36);
               }
             }
             v140 = (unsigned int)(v140 + 1);
@@ -919,7 +919,7 @@ LABEL_114:
             *(_DWORD *)(v121 + 116) |= 2u;
           }
           *(_BYTE *)(v121 + 565) = 1;
-          KiInsertDeferredReadyList((__int64 *)&v186, v121);
+          KiInsertDeferredReadyList(&v186, v121);
         }
         v122 = *(_BYTE *)v93;
         v123 = *(_BYTE *)v93;
@@ -943,9 +943,9 @@ LABEL_114:
         do
         {
           v97 = 5 * v96;
-          v98 = *(_QWORD *)&v78[40 * v96 + 40];
+          v98 = *(_KTHREAD **)&v78[40 * v96 + 40];
           v99 = *(_QWORD *)&v78[40 * v96 + 16];
-          v100 = v98 - 1;
+          v100 = (unsigned __int64)&v98[-1].Padding[4] + 7;
           if ( v99 == v89 )
           {
             if ( v100 <= 0xFFFFFFFFFFFFFFFCuLL && !KiIsPrcbThread(v98) )
@@ -955,7 +955,7 @@ LABEL_114:
                 *(_DWORD *)(v169 + 116) |= 2u;
               }
               *(_BYTE *)(v169 + 565) = 1;
-              KiInsertDeferredReadyList((__int64 *)&v186, v169);
+              KiInsertDeferredReadyList(&v186, v169);
             }
             v151 = v78[8 * v97 + 48];
             *(_QWORD *)&v78[8 * v97 + 32] = v181;
@@ -964,7 +964,7 @@ LABEL_114:
             v78[8 * v97 + 49] &= ~1u;
             *(_QWORD *)&v78[8 * v97 + 40] = v181;
             v78[8 * v97 + 48] = v151 & 0xC0 | (2 * ((v152 & 2) != 0)) & 0xC3 | 4;
-            if ( !KiIsPrcbThread(v181) )
+            if ( !KiIsPrcbThread((_KTHREAD *)v181) )
             {
               *(_DWORD *)(v181 + 536) = *(_DWORD *)(v99 + 36);
             }
@@ -979,7 +979,7 @@ LABEL_114:
                 *(_DWORD *)(v166 + 116) |= 2u;
               }
               *(_BYTE *)(v166 + 565) = 1;
-              KiInsertDeferredReadyList((__int64 *)&v186, v166);
+              KiInsertDeferredReadyList(&v186, v166);
             }
             v78[8 * v97 + 48] |= 1u;
             v102 = v78[8 * v97 + 48];
@@ -987,11 +987,11 @@ LABEL_114:
             v78[8 * v97 + 48] = (v102 ^ ((2 * (*(_DWORD *)(v101 + 120) >> 1)) ^ v102) & 2) & 0xC3 | 4;
             v78[8 * v97 + 49] &= ~1u;
             *(_QWORD *)&v78[8 * v97 + 40] = v101;
-            if ( !KiIsPrcbThread(v101) )
+            if ( !KiIsPrcbThread((_KTHREAD *)v101) )
             {
               *(_DWORD *)(v103 + 536) = *(_DWORD *)(v99 + 36);
             }
-            v89 = v188;
+            v89 = (__int64)v188;
           }
           v96 = (unsigned int)(v96 + 1);
         }
@@ -1107,28 +1107,29 @@ LABEL_263:
       }
     }
     v135 = v192;
-    KiFlushSoftwareInterruptBatch((char *)&v192->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&v192->DeferredDispatchInterrupts);
 LABEL_180:
+    Next = v186.Next;
     if ( v186.Next )
     {
-      v136 = 0;
+      v137 = 0;
       v186.Next = v186.Next->Next;
       do
       {
-        KiDeferredReadySingleThread(v135);
+        KiDeferredReadySingleThread(v135, Next - 27, &v186, 0LL);
         Next = v186.Next;
-        ++v136;
+        ++v137;
         if ( v186.Next )
         {
           v186.Next = v186.Next->Next;
         }
-        if ( (v136 & 0xF) == 0 )
+        if ( (v137 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch((char *)&v135->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&v135->DeferredDispatchInterrupts);
         }
       }
       while ( Next );
-      KiFlushSoftwareInterruptBatch((char *)&v135->DeferredDispatchInterrupts);
+      KiFlushSoftwareInterruptBatch(&v135->DeferredDispatchInterrupts);
     }
     v19 = 1;
   }

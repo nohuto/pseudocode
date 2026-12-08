@@ -32,25 +32,25 @@ __int64 AMLIRegEventHandler(unsigned int a1, __int64 a2, ...)
   void *v13; // r8
   __int64 v14[3]; // [rsp+30h] [rbp-18h] BYREF
   __int64 v15; // [rsp+60h] [rbp+18h] BYREF
-  va_list va; // [rsp+60h] [rbp+18h]
-  __int64 v17; // [rsp+68h] [rbp+20h] BYREF
-  va_list va1; // [rsp+68h] [rbp+20h]
+  __int64 v16; // [rsp+68h] [rbp+20h] BYREF
   va_list va2; // [rsp+70h] [rbp+28h] BYREF
+  va_list va; // [rsp+60h] [rbp+18h]
+  va_list va1; // [rsp+68h] [rbp+20h]
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
   v15 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v17 = va_arg(va2, _QWORD);
+  v16 = va_arg(va2, _QWORD);
   v2 = 0LL;
   v3 = (const void *)a1;
   dword_140089668 = 0;
-  v4 = v17;
+  v4 = v16;
   v5 = v15;
   v6 = a2;
   v14[0] = 0LL;
-  pszDest = 0;
+  pszDest[0] = 0;
   if ( g_SimulatorCallbackObject )
   {
     result = Simulator_Pre_RegEventHandler(a1, a2, (__int64 *)va, (__int64 *)va1, v14);
@@ -58,7 +58,7 @@ __int64 AMLIRegEventHandler(unsigned int a1, __int64 a2, ...)
     {
       return result;
     }
-    v4 = v17;
+    v4 = v16;
     v5 = v15;
     v2 = v14[0];
   }
@@ -69,19 +69,19 @@ __int64 AMLIRegEventHandler(unsigned int a1, __int64 a2, ...)
       switch ( (_DWORD)v3 )
       {
         case 0xD:
-          v8 = &ghMapTable;
+          v8 = (__int64 *)&ghMapTable;
           goto LABEL_14;
         case 0xE:
           v8 = (__int64 *)&ghGetAcpiTableVersion;
           goto LABEL_14;
         case 0xF:
-          v8 = &ghCheckOsiString;
+          v8 = (__int64 *)&ghCheckOsiString;
           goto LABEL_14;
         case 0x10:
           v8 = &ghMutexObject;
           goto LABEL_14;
         case 0x11:
-          v8 = &ghQueryDLMSupportHandler;
+          v8 = (__int64 *)&ghQueryDLMSupportHandler;
           goto LABEL_14;
         case 0x12:
           v8 = &ghLoadTable;
@@ -117,7 +117,7 @@ __int64 AMLIRegEventHandler(unsigned int a1, __int64 a2, ...)
       }
       else
       {
-        v8 = &ghCreate;
+        v8 = (__int64 *)&ghCreate;
       }
       goto LABEL_14;
     }
@@ -143,13 +143,13 @@ LABEL_49:
       }
       goto LABEL_51;
     case 2:
-      v8 = &ghNotify;
+      v8 = (__int64 *)&ghNotify;
       goto LABEL_14;
     case 3:
-      v8 = &ghFatal;
+      v8 = (__int64 *)&ghFatal;
       goto LABEL_14;
     case 4:
-      v8 = &ghValidateTable;
+      v8 = (__int64 *)&ghValidateTable;
       goto LABEL_14;
     case 5:
       v8 = (__int64 *)&ghGlobalLock;

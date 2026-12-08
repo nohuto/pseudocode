@@ -118,8 +118,8 @@ HWND __fastcall ApplicationViewHelpers::GetWindowForView(
   __int64 (__fastcall *v6)(CWin32ApplicationView *, HWND *); // rax
   int Window; // eax
   HWND v8; // rbx
-  __int64 (__fastcall **v10)(__int64, int *, __int64 *); // rax
-  __int64 (__fastcall *v11)(__int64, int *, __int64 *); // rdi
+  __int64 (__fastcall **v10)(CWin32ApplicationView *, struct _GUID *, void **); // rax
+  __int64 (__fastcall *v11)(__int64, struct _GUID *, __int64 *); // rdi
   int v12; // eax
   struct IImmersiveApplication *v13; // rbx
   __int64 (__fastcall *v14)(__int64, unsigned int, __int64, __int64 *); // rdi
@@ -133,7 +133,7 @@ HWND __fastcall ApplicationViewHelpers::GetWindowForView(
   __int64 *v22; // rax
   HWND v23[2]; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
-  __int64 v25; // [rsp+60h] [rbp+20h] BYREF
+  struct IUnknown v25; // [rsp+60h] [rbp+20h] BYREF
   struct IImmersiveApplication *v26; // [rsp+68h] [rbp+28h] BYREF
   CWinRTApplicationView *v27; // [rsp+70h] [rbp+30h] BYREF
   CWin32ApplicationView *v28; // [rsp+78h] [rbp+38h] BYREF
@@ -156,20 +156,20 @@ HWND __fastcall ApplicationViewHelpers::GetWindowForView(
   }
   if ( Interface < 0 )
   {
-    v10 = (__int64 (__fastcall **)(__int64, int *, __int64 *))*this;
+    v10 = *this;
     v27 = 0LL;
-    v11 = *v10;
+    v11 = (__int64 (__fastcall *)(__int64, struct _GUID *, __int64 *))*v10;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v27);
     if ( v11 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       v12 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
               (__int64)this,
-              (int *)&GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b,
+              &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b,
               (__int64 *)&v27);
     }
     else
     {
-      v12 = v11((__int64)this, (int *)&GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, (__int64 *)&v27);
+      v12 = v11((__int64)this, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, (__int64 *)&v27);
     }
     if ( v12 < 0 )
     {
@@ -204,16 +204,20 @@ LABEL_22:
       goto LABEL_21;
     }
     v13 = v26;
-    v25 = 0LL;
+    v25.lpVtbl = 0LL;
     v14 = *(__int64 (__fastcall **)(__int64, unsigned int, __int64, __int64 *))(*(_QWORD *)v26 + 24LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
     if ( v14 == CImmersiveApp::GetWindows )
     {
-      Windows = CImmersiveApp::GetWindows((__int64)v13, 5u, (__int64)&GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, &v25);
+      Windows = CImmersiveApp::GetWindows(
+                  (__int64)v13,
+                  5u,
+                  (__int64)&GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891,
+                  (__int64 *)&v25);
     }
     else
     {
-      Windows = v14((__int64)v13, 5u, (__int64)&GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, &v25);
+      Windows = v14((__int64)v13, 5u, (__int64)&GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, (__int64 *)&v25);
     }
     if ( Windows == -2147023728 )
     {
@@ -224,7 +228,7 @@ LABEL_22:
     }
     if ( Windows >= 0 )
     {
-      Windows = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v25 + 32LL))(v25, v23);
+      Windows = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v25.lpVtbl->QueryInterface + 4))(v25.lpVtbl, v23);
       if ( Windows >= 0 )
       {
         goto LABEL_20;
@@ -241,7 +245,7 @@ LABEL_22:
       (__int64)"shell\\twinui\\applicationviewhelper\\applicationviewhelpers.cpp",
       (const char *)(unsigned int)Windows);
 LABEL_20:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
 LABEL_21:
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v26);
     goto LABEL_22;

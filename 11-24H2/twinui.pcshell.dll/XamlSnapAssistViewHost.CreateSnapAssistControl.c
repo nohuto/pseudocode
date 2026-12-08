@@ -47,12 +47,12 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
         int a4)
 {
   char v4; // si
-  CWin32ApplicationView *v8; // rbx
+  struct IUnknown *v8; // rbx
   __int64 v9; // rdx
   __int64 v10; // rcx
   __int64 v11; // r8
   void **v12; // r9
-  CWin32ApplicationView *v13; // rbx
+  struct IUnknown *v13; // rbx
   CWin32ApplicationView *v14; // r15
   int v15; // eax
   int v16; // eax
@@ -60,17 +60,17 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
   CWin32ApplicationView **v18; // rax
   CWin32ApplicationView *v19; // rax
   CWin32ApplicationView *v20; // rbx
-  CWin32ApplicationView *v21; // rsi
+  __int64 (__fastcall ***v21)(_QWORD, void *, __int64 *); // rsi
   int v22; // eax
   __int64 v23; // rcx
   __int64 v24; // r8
   void **v25; // r9
-  CWin32ApplicationView *v26; // rbx
+  struct IUnknown *v26; // rbx
   CWin32ApplicationView *v27; // r12
   __int64 v28; // rcx
   void **v29; // r9
   unsigned int v30; // r8d
-  CWin32ApplicationView *v31; // rbx
+  struct IUnknown *v31; // rbx
   CWin32ApplicationView *v32; // rsi
   __int64 v33; // r9
   __int64 v34; // r9
@@ -85,15 +85,15 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
   CWin32ApplicationView *v43; // rdi
   int v44; // eax
   CWin32ApplicationView *v45; // rbx
-  CWin32ApplicationView *v46; // rbx
-  CWin32ApplicationView *v47; // rdi
+  struct IUnknown *v46; // rbx
+  struct IUnknown *v47; // rdi
   CWin32ApplicationView *v48; // r15
   int v49; // eax
   __int64 (__fastcall ***v50)(_QWORD, void *, CWin32ApplicationView **); // r8
   struct _GUID v51; // xmm6
   __int64 v52; // rcx
   void **v53; // r9
-  CWin32ApplicationView *v54; // rbx
+  struct IUnknown *v54; // rbx
   __int64 v55; // rcx
   __int64 v56; // r8
   void **v57; // r9
@@ -103,7 +103,7 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
   CWin32ApplicationView *v61; // r14
   CWin32ApplicationView *v62; // r13
   int v63; // eax
-  CWin32ApplicationView *v64; // rbx
+  struct IUnknown *v64; // rbx
   CWin32ApplicationView *v65; // r12
   __int64 v66; // r8
   void **v67; // r9
@@ -134,7 +134,7 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
   __int64 v93; // [rsp+A8h] [rbp-19h]
   CWin32ApplicationView *v94; // [rsp+B0h] [rbp-11h]
   CWin32ApplicationView *v95; // [rsp+B8h] [rbp-9h]
-  CWin32ApplicationView *v96; // [rsp+128h] [rbp+67h] BYREF
+  __int64 (__fastcall ***v96)(_QWORD, void *, __int64 *); // [rsp+128h] [rbp+67h] BYREF
   float *v97; // [rsp+130h] [rbp+6Fh] BYREF
   struct IImmersiveMonitor *v98; // [rsp+138h] [rbp+77h]
   int v99; // [rsp+140h] [rbp+7Fh]
@@ -144,20 +144,20 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
   v97 = a2;
   v4 = a4;
   v88 = 0LL;
-  v8 = (CWin32ApplicationView *)to_cx<Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>((__int64 (__fastcall ****)(_QWORD, void *, CWin32ApplicationView **))a1 + 29);
-  v96 = v8;
-  v89 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v8);
-  __abi_winrt_ptr_dtor(v8);
+  v8 = (struct IUnknown *)to_cx<Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>((__int64 (__fastcall ****)(_QWORD, void *, CWin32ApplicationView **))a1 + 29);
+  v96 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v8;
+  v89 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v8);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v8);
   v96 = 0LL;
-  v13 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModelArgs::SwitchItemListViewModelArgs(
-                                   v10,
-                                   v9,
-                                   v11,
-                                   v12);
-  v96 = v13;
-  v14 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v13);
+  v13 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModelArgs::SwitchItemListViewModelArgs(
+                             v10,
+                             v9,
+                             v11,
+                             v12);
+  v96 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v13;
+  v14 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v13);
   v94 = v14;
-  __abi_winrt_ptr_dtor(v13);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v13);
   v15 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, CWin32ApplicationView *))(*(_QWORD *)v14 + 56LL))(v14, v89);
   __abi_ThrowIfFailed(v15);
   v16 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, _QWORD))(*(_QWORD *)v14 + 72LL))(v14, 0LL);
@@ -179,37 +179,37 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
     __abi_ThrowIfFailed(v22);
     v21 = v96;
   }
-  v83[0] = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v21;
+  v83[0] = v21;
   WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemListViewModelArgsPublicNonVirtuals::ItemIconSize::set(
     (__int64)v14,
     (__int64)v21);
-  __abi_winrt_ptr_dtor(v21);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v21);
   __abi_winrt_ptr_dtor(v20);
   v96 = 0LL;
-  v26 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
-                                   v23,
-                                   (__int64)v14,
-                                   v24,
-                                   v25);
-  v96 = v26;
-  v27 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v26);
+  v26 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
+                             v23,
+                             (__int64)v14,
+                             v24,
+                             v25);
+  v96 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v26;
+  v27 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v26);
   v90 = v27;
-  __abi_winrt_ptr_dtor(v26);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v26);
   v30 = 0;
   if ( (v99 & 1) != 0 )
   {
     v30 = 2;
   }
   v96 = 0LL;
-  v31 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssistViewModel::SnapAssistViewModel(
-                                   v28,
-                                   (__int64)v27,
-                                   v30,
-                                   v29);
-  v96 = v31;
-  v32 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v31);
+  v31 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssistViewModel::SnapAssistViewModel(
+                             v28,
+                             (__int64)v27,
+                             v30,
+                             v29);
+  v96 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v31;
+  v32 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v31);
   v95 = v32;
-  __abi_winrt_ptr_dtor(v31);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v31);
   *(_OWORD *)v92 = 0LL;
   v93 = 0LL;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
@@ -295,25 +295,25 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)v83);
   }
   v96 = 0LL;
-  v46 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssist::SnapAssist(
-                                   v40,
-                                   v39,
-                                   v41,
-                                   v42);
-  v96 = v46;
-  v47 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v46);
-  v91 = v47;
-  __abi_winrt_ptr_dtor(v46);
+  v46 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssist::SnapAssist(
+                             v40,
+                             v39,
+                             v41,
+                             v42);
+  v96 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v46;
+  v47 = (struct IUnknown *)__abi_winrt_ptr_ctor(v46);
+  v91 = (CWin32ApplicationView *)v47;
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v46);
   v48 = 0LL;
   v96 = 0LL;
   if ( v47 )
   {
-    v49 = (**(__int64 (__fastcall ***)(CWin32ApplicationView *, __int64, __int64 *))v47)(
+    v49 = ((__int64 (__fastcall *)(struct IUnknown *, void *, __int64 *))v47->lpVtbl->QueryInterface)(
             v47,
-            (__int64)&_uuidof__AU__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__,
+            &_uuidof__AU__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__,
             (__int64 *)&v96);
     __abi_ThrowIfFailed(v49);
-    v48 = v96;
+    v48 = (CWin32ApplicationView *)v96;
   }
   v88 = v48;
   v84 = *(__m128i *)Platform::Guid::Guid((struct _GUID *)&v87, &stru_1807EBA18);
@@ -322,7 +322,7 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
     (__int128 *)v84.m128i_i8);
   __abi_winrt_cast_use_helper(
     0,
-    (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))v47,
+    v47,
     (__int64)&_uuidof__AU__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__,
     (__int64)v48);
   v84 = *(__m128i *)Platform::Guid::Guid((struct _GUID *)&v87, &stru_1807EBA08);
@@ -332,14 +332,14 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
   GetWorkArea((float *)v84.m128i_i32, (__int64 *)a3);
   v96 = 0LL;
   v51 = (struct _GUID)v84;
-  v54 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::FadeMinimizedAndItemsOnOtherMonitorsInvokePolicy::FadeMinimizedAndItemsOnOtherMonitorsInvokePolicy(
-                                   v52,
-                                   (__int64)v89,
-                                   (__int128 *)v84.m128i_i8,
-                                   v53);
-  v96 = v54;
-  v85 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v54);
-  __abi_winrt_ptr_dtor(v54);
+  v54 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::FadeMinimizedAndItemsOnOtherMonitorsInvokePolicy::FadeMinimizedAndItemsOnOtherMonitorsInvokePolicy(
+                             v52,
+                             (__int64)v89,
+                             (__int128 *)v84.m128i_i8,
+                             v53);
+  v96 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v54;
+  v85 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v54);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v54);
   v86 = 0LL;
   v96 = 0LL;
   v58 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::DismissAnimationFilter::DismissAnimationFilter(
@@ -358,19 +358,19 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
             &_uuidof__AUIFilterAnimatable_Switcher_Experiences_ComposableShell_WindowsInternal__,
             (__int64 *)&v96);
     __abi_ThrowIfFailed(v63);
-    v62 = v96;
+    v62 = (CWin32ApplicationView *)v96;
   }
   v84.m128i_i64[0] = (__int64)v62;
   v87 = (__m128i)v51;
-  v64 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::FadeMinimizedAndItemsOnOtherMonitorsDismissPolicy::FadeMinimizedAndItemsOnOtherMonitorsDismissPolicy(
-                                   v59,
-                                   (__int64)v62,
-                                   (__int128 *)v87.m128i_i8,
-                                   v60);
-  v86 = v64;
-  v65 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v64);
+  v64 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::FadeMinimizedAndItemsOnOtherMonitorsDismissPolicy::FadeMinimizedAndItemsOnOtherMonitorsDismissPolicy(
+                             v59,
+                             (__int64)v62,
+                             (__int128 *)v87.m128i_i8,
+                             v60);
+  v86 = (CWin32ApplicationView *)v64;
+  v65 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v64);
   v86 = v65;
-  __abi_winrt_ptr_dtor(v64);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v64);
   __abi_winrt_ptr_dtor(v62);
   __abi_winrt_ptr_dtor(v61);
   *(double *)v84.m128i_i64 = GetRawPixelsPerViewPixelForMonitor(v98);
@@ -387,7 +387,7 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
     __abi_ThrowIfFailed(v70);
     v68 = (CWin32ApplicationView *)v97;
   }
-  v96 = v68;
+  v96 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v68;
   v71 = (struct _GUID)v84;
   v87 = v84;
   v72 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssistAnimationProviderFactory::CreateDesktopInvokeAnimationProvider(
@@ -396,7 +396,7 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
                                    v66,
                                    v67);
   v84.m128i_i64[0] = (__int64)v72;
-  v73 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, CWin32ApplicationView *))(*(_QWORD *)v47 + 80LL))(v47, v72);
+  v73 = ((__int64 (__fastcall *)(struct IUnknown *, CWin32ApplicationView *))v47->lpVtbl[3].AddRef)(v47, v72);
   __abi_ThrowIfFailed(v73);
   __abi_winrt_ptr_dtor(v72);
   __abi_winrt_ptr_dtor(v68);
@@ -411,7 +411,7 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
     __abi_ThrowIfFailed(v77);
     v76 = (CWin32ApplicationView *)v97;
   }
-  v96 = v76;
+  v96 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v76;
   v87 = (__m128i)v71;
   DesktopDismissAnimationProvider = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssistAnimationProviderFactory::CreateDesktopDismissAnimationProvider(
                                                                (__int64)v76,
@@ -419,20 +419,20 @@ __int64 __fastcall XamlSnapAssistViewHost::CreateSnapAssistControl(
                                                                v74,
                                                                v75);
   v84.m128i_i64[0] = (__int64)DesktopDismissAnimationProvider;
-  v79 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, CWin32ApplicationView *))(*(_QWORD *)v47 + 96LL))(
+  v79 = ((__int64 (__fastcall *)(struct IUnknown *, CWin32ApplicationView *))v47->lpVtbl[4].QueryInterface)(
           v47,
           DesktopDismissAnimationProvider);
   __abi_ThrowIfFailed(v79);
   __abi_winrt_ptr_dtor(DesktopDismissAnimationProvider);
   __abi_winrt_ptr_dtor(v76);
-  v80 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, CWin32ApplicationView *))(*(_QWORD *)v47 + 64LL))(v47, v32);
+  v80 = ((__int64 (__fastcall *)(struct IUnknown *, CWin32ApplicationView *))v47->lpVtbl[2].Release)(v47, v32);
   __abi_ThrowIfFailed(v80);
-  v81 = __abi_winrt_ptr_ctor((__int64)v47);
+  v81 = __abi_winrt_ptr_ctor(v47);
   __abi_winrt_ptr_dtor(v65);
   __abi_winrt_ptr_dtor(v69);
   __abi_winrt_ptr_dtor(v48);
   v88 = 0LL;
-  __abi_winrt_ptr_dtor(v47);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v47);
   std::vector<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU>::_Tidy((__int64)v92);
   __abi_winrt_ptr_dtor(v32);
   __abi_winrt_ptr_dtor(v90);

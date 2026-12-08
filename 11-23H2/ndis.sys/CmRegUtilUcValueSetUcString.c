@@ -19,7 +19,7 @@ __int64 __fastcall CmRegUtilUcValueSetUcString(HANDLE KeyHandle, PUNICODE_STRING
   UnicodeString = 0LL;
   if ( a3[1] - v4 < 2 )
   {
-    v7 = CmpRegUtilAllocateUnicodeString((__int64)&UnicodeString, v4);
+    v7 = CmpRegUtilAllocateUnicodeString(&UnicodeString, v4);
     if ( v7 >= 0 )
     {
       v8 = (const void *)*((_QWORD *)a3 + 1);

@@ -20,17 +20,17 @@ void __fastcall winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrappe
   char v3; // al
   __int64 v4; // rdx
   __int64 v5; // rdi
-  void (__fastcall ***v6)(_QWORD, __int64 *, __int64 *); // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   CFadeOut *v7; // rcx
   _QWORD v8[7]; // [rsp+20h] [rbp-40h] BYREF
   _QWORD *v9; // [rsp+58h] [rbp-8h]
-  void (__fastcall ***v10)(_QWORD, __int64 *, __int64 *); // [rsp+80h] [rbp+20h] BYREF
-  void (__fastcall ***v11)(_QWORD, __int64 *, __int64 *); // [rsp+90h] [rbp+30h] BYREF
+  struct IUnknown v10; // [rsp+80h] [rbp+20h] BYREF
+  struct IUnknown v11; // [rsp+90h] [rbp+30h] BYREF
 
   winrt::Windows::Foundation::IUnknown::operator=(
     (winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper *)((char *)this + 40),
     a2);
-  v10 = 0LL;
+  v10.lpVtbl = 0LL;
   v3 = winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 5, &v10);
   v5 = *((_QWORD *)this + 4);
   if ( v3 )
@@ -38,26 +38,26 @@ void __fastcall winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrappe
     winrt::impl::root_implements<winrt::Udwm::Transitions::implementation::UserResizeVisual,winrt::Udwm::Transitions::UserResizeVisual,IUserResizeVisualNative>::get_weak<winrt::Udwm::Transitions::implementation::UserResizeVisual>(
       (__int64)this + 16,
       &v10);
-    v6 = v10;
-    v10 = 0LL;
-    v11 = v6;
+    lpVtbl = v10.lpVtbl;
+    v10.lpVtbl = 0LL;
+    v11.lpVtbl = lpVtbl;
     v9 = 0LL;
     if ( CFadeOut::IsIndependent(v7) )
     {
       v8[0] = off_180105BC0;
-      v11 = 0LL;
-      v8[1] = v6;
+      v11.lpVtbl = 0LL;
+      v8[1] = lpVtbl;
       v9 = v8;
-      v6 = 0LL;
+      lpVtbl = 0LL;
     }
     CTopLevelWindow3D::RegisterAnimationCompletedHandler(v5, (__int64)v8);
-    if ( v6 )
+    if ( lpVtbl )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v11);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v11);
     }
-    if ( v10 )
+    if ( v10.lpVtbl )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v10);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v10);
     }
   }
   else

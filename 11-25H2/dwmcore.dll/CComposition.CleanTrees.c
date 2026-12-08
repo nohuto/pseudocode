@@ -95,11 +95,11 @@ __int64 __fastcall CComposition::CleanTrees(_RTL_CRITICAL_SECTION *this, __int64
   char v39; // r15
   __int64 v40; // rcx
   char *v41; // rsi
-  __int64 (__fastcall *v42)(); // rax
+  __int64 (__fastcall *v42)(__int64); // rax
   __int128 *v43; // rax
   __int128 v44; // xmm0
   float v45; // xmm6_4
-  float (__fastcall *v46)(CLegacyRenderTarget *__hidden); // rax
+  float (__fastcall *v46)(CLegacyRenderTarget *); // rax
   float v47; // xmm0_4
   char v48; // cl
   __int64 v49; // rax
@@ -131,11 +131,11 @@ __int64 __fastcall CComposition::CleanTrees(_RTL_CRITICAL_SECTION *this, __int64
   char v75; // si
   __int64 v76; // rcx
   char *v77; // rdi
-  __int64 (__fastcall *v78)(); // rax
+  __int64 (__fastcall *v78)(__int64); // rax
   __int128 *v79; // rax
   __int128 v80; // xmm0
   float v81; // xmm6_4
-  float (__fastcall *v82)(CLegacyRenderTarget *__hidden); // rax
+  float (__fastcall *v82)(CLegacyRenderTarget *); // rax
   float v83; // xmm0_4
   char v84; // cl
   __int64 v85; // rax
@@ -168,7 +168,7 @@ __int64 __fastcall CComposition::CleanTrees(_RTL_CRITICAL_SECTION *this, __int64
   __int64 v112; // rdx
   __int64 v113; // rax
   __int64 v114; // rdx
-  __int64 (__fastcall *v115)(); // rax
+  __int64 (__fastcall *v115)(detail::liberal_expansion_policy *, __int64 *); // rax
   __int64 v116; // r12
   unsigned __int64 v117; // rcx
   __int64 v118; // rax
@@ -577,7 +577,7 @@ LABEL_232:
   v176 = *v6;
   if ( v13 )
   {
-    v115 = (__int64 (__fastcall *)())*((_QWORD *)*v13 + 2);
+    v115 = (__int64 (__fastcall *)(detail::liberal_expansion_policy *, __int64 *))*((_QWORD *)*v13 + 2);
     if ( v115 == std::_Func_impl_no_alloc__lambda_bf05f3608ca87f48c2ec569075cf1e18__void_CVisualTree___::_Do_call )
     {
       v175 = v19;
@@ -587,7 +587,7 @@ LABEL_232:
     }
     else
     {
-      ((void (__fastcall *)(detail::liberal_expansion_policy **, __int64 **))v115)(v13, &v176);
+      v115((detail::liberal_expansion_policy *)v13, (__int64 *)&v176);
     }
     v13 = v179;
     goto LABEL_232;
@@ -762,14 +762,14 @@ LABEL_38:
                 {
                   v41 = *v163;
                   *((_BYTE *)v26 + 2631) |= (*(__int64 (__fastcall **)(char *))(*(_QWORD *)*v163 + 56LL))(*v163);
-                  v42 = *(__int64 (__fastcall **)())(*(_QWORD *)v41 + 32LL);
+                  v42 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)v41 + 32LL);
                   if ( v42 == COffScreenRenderTarget::GetTreeBounds )
                   {
                     v43 = (__int128 *)(v41 + 196);
                   }
                   else
                   {
-                    v43 = (__int128 *)((__int64 (__fastcall *)(char *))v42)(v41);
+                    v43 = (__int128 *)v42((__int64)v41);
                   }
                   v44 = *v43;
                   v183 = *v43;
@@ -791,7 +791,7 @@ LABEL_38:
                   }
                   *((_BYTE *)v26 + 2630) |= (*(__int64 (__fastcall **)(char *))(*(_QWORD *)v41 + 40LL))(v41);
                   v45 = *((float *)v26 + 648);
-                  v46 = *(float (__fastcall **)(CLegacyRenderTarget *__hidden))(*(_QWORD *)v41 + 48LL);
+                  v46 = *(float (__fastcall **)(CLegacyRenderTarget *))(*(_QWORD *)v41 + 48LL);
                   if ( v46 == CLegacyRenderTarget::GetInflationScale )
                   {
                     *(float *)&v44 = CMonitorTransform::GetInflationScale(
@@ -1105,14 +1105,14 @@ LABEL_115:
                 {
                   v77 = *v165;
                   *((_BYTE *)v25 + 2631) |= (*(__int64 (__fastcall **)(char *))(*(_QWORD *)*v165 + 56LL))(*v165);
-                  v78 = *(__int64 (__fastcall **)())(*(_QWORD *)v77 + 32LL);
+                  v78 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)v77 + 32LL);
                   if ( v78 == COffScreenRenderTarget::GetTreeBounds )
                   {
                     v79 = (__int128 *)(v77 + 196);
                   }
                   else
                   {
-                    v79 = (__int128 *)((__int64 (__fastcall *)(char *))v78)(v77);
+                    v79 = (__int128 *)v78((__int64)v77);
                   }
                   v80 = *v79;
                   v181 = *v79;
@@ -1173,7 +1173,7 @@ LABEL_115:
                   }
                   *((_BYTE *)v25 + 2630) |= (*(__int64 (__fastcall **)(char *))(*(_QWORD *)v77 + 40LL))(v77);
                   v81 = *((float *)v25 + 648);
-                  v82 = *(float (__fastcall **)(CLegacyRenderTarget *__hidden))(*(_QWORD *)v77 + 48LL);
+                  v82 = *(float (__fastcall **)(CLegacyRenderTarget *))(*(_QWORD *)v77 + 48LL);
                   if ( v82 == CLegacyRenderTarget::GetInflationScale )
                   {
                     *(float *)&v80 = CMonitorTransform::GetInflationScale(

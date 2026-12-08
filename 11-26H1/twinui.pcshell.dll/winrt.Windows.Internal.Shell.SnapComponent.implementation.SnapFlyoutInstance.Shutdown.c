@@ -30,7 +30,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
   struct IInspectable v8; // [rsp+50h] [rbp+10h] BYREF
   IInspectable v9; // [rsp+58h] [rbp+18h] BYREF
-  __int64 v10; // [rsp+60h] [rbp+20h] BYREF
+  struct IUnknown v10; // [rsp+60h] [rbp+20h] BYREF
 
   SnapFlyoutTelemetry::SnapFlyoutInstance_Shutdown<unsigned int &>((int *)this + 80);
   if ( !*((_BYTE *)this + 340) )

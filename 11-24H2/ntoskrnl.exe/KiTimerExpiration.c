@@ -13,12 +13,12 @@
  *     KiProcessExpiredTimerList
  */
 
-void __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, char a4, _DWORD *a5)
+void __fastcall KiTimerExpiration(struct _KPRCB *a1, int a2, unsigned __int64 a3, char a4, _DWORD *a5)
 {
   unsigned __int64 v5; // rbp
-  __int64 v8; // rax
-  __int64 v9; // r12
-  unsigned int v10; // ecx
+  struct _KPRCB *v8; // rax
+  __int64 p_TimerTable; // r12
+  unsigned int TimerExpirationTraceCount; // ecx
   unsigned __int64 v11; // rbx
   unsigned __int64 v12; // rsi
   unsigned int v13; // edi
@@ -38,7 +38,7 @@ void __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, char 
   unsigned int v27; // r9d
   __int64 v28; // rbx
   _QWORD *v29; // r12
-  unsigned int v30; // eax
+  unsigned int PeriodicBias; // eax
   unsigned int v31; // r12d
   volatile signed __int64 *v32; // r12
   _QWORD *v33; // rcx
@@ -105,32 +105,32 @@ void __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, char 
   v92 = 0LL;
   if ( KiSerializeTimerExpiration )
   {
-    if ( !*(_BYTE *)(a1 + 33) )
+    if ( !a1->ClockOwner )
     {
       return;
     }
-    v8 = KiProcessorBlock[0];
+    v8 = (struct _KPRCB *)KiProcessorBlock[0];
   }
   else
   {
     v8 = a1;
   }
-  v9 = v8 + 16640;
-  v73 = v8 + 16640;
-  if ( v8 != -16640 )
+  p_TimerTable = (__int64)&v8->TimerTable;
+  v73 = (__int64)&v8->TimerTable;
+  if ( v8 != (struct _KPRCB *)-16640LL )
   {
-    v10 = *(_DWORD *)(a1 + 37952);
-    *(_DWORD *)(a1 + 37952) = ((_BYTE)v10 + 1) & 0xF;
-    *(_QWORD *)(a1 + 16LL * v10 + 37960) = a3;
-    *(LARGE_INTEGER *)(a1 + 16LL * v10 + 37968) = KeQueryPerformanceCounter(0LL);
+    TimerExpirationTraceCount = a1->TimerExpirationTraceCount;
+    a1->TimerExpirationTraceCount = ((_BYTE)TimerExpirationTraceCount + 1) & 0xF;
+    a1->TimerExpirationTrace[TimerExpirationTraceCount].InterruptTime = a3;
+    a1->TimerExpirationTrace[TimerExpirationTraceCount].PerformanceCounter = KeQueryPerformanceCounter(0LL);
     v11 = v5 >> 18;
-    if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+    if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
     {
       *(_QWORD *)&v92 = v5;
       v93[0] = &v92;
       BYTE8(v92) = 0;
       v93[1] = 16LL;
-      EtwTraceKernelEvent((unsigned int)v93, 1, 1073872896, 3920, 1538);
+      EtwTraceKernelEvent((char *)v93, 1u, 0x40020000u, 3920, 1538);
     }
     v12 = 0LL;
     v13 = v11 - a2 + 1;
@@ -172,7 +172,7 @@ void __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, char 
       {
         v74 = ++v17;
         v67 = (unsigned __int8)v17;
-        v21 = v9 + 32 * ((unsigned __int8)v17 + 16LL);
+        v21 = p_TimerTable + 32 * ((unsigned __int8)v17 + 16LL);
         if ( v18 <= v16 || *(_QWORD *)(v21 + 24) <= v12 )
         {
           v22 = (_QWORD *)(v21 + 8);
@@ -223,7 +223,7 @@ LABEL_16:
                 *(_QWORD *)(v21 + 24) = v34;
 LABEL_44:
                 _InterlockedAnd64(v32, 0LL);
-                v9 = v73;
+                p_TimerTable = v73;
                 goto LABEL_16;
               }
               v90 = 0;
@@ -377,8 +377,8 @@ LABEL_67:
             }
             while ( v19 != 64 );
             _InterlockedAnd64(v32, 0LL);
-            v9 = v73;
-            KiProcessExpiredTimerList((struct _KPRCB *)a1, a5, v73, 0x40u);
+            p_TimerTable = v73;
+            KiProcessExpiredTimerList(a1, a5, v73, 0x40u);
             v19 = 0;
             v69 = 0;
           }
@@ -387,7 +387,7 @@ LABEL_67:
       while ( v17 != v20 );
       if ( v19 )
       {
-        KiProcessExpiredTimerList((struct _KPRCB *)a1, a5, v9, v19);
+        KiProcessExpiredTimerList(a1, a5, p_TimerTable, v19);
       }
       if ( a4 )
       {
@@ -403,7 +403,7 @@ LABEL_67:
         v80 = v24 + v15;
         while ( 1 )
         {
-          v28 = v9 + 32 * ((unsigned __int8)++v23 + 272LL);
+          v28 = p_TimerTable + 32 * ((unsigned __int8)++v23 + 272LL);
           if ( v25 > v24 && *(_QWORD *)(v28 + 24) > v12 )
           {
             goto LABEL_26;
@@ -415,7 +415,7 @@ LABEL_24:
             break;
           }
 LABEL_25:
-          v9 = v73;
+          p_TimerTable = v73;
           v25 = v75 + 1;
           v24 = v82;
           v27 = v80;
@@ -425,7 +425,7 @@ LABEL_26:
           {
             if ( v26 )
             {
-              KiProcessExpiredTimerList((struct _KPRCB *)a1, a5, v9, v26);
+              KiProcessExpiredTimerList(a1, a5, p_TimerTable, v26);
             }
             goto LABEL_29;
           }
@@ -595,7 +595,7 @@ LABEL_62:
           if ( v26 == 64 )
           {
             _InterlockedAnd64(v37, 0LL);
-            KiProcessExpiredTimerList((struct _KPRCB *)a1, a5, v38, 0x40u);
+            KiProcessExpiredTimerList(a1, a5, v38, 0x40u);
             v26 = 0;
             v68 = 0;
             goto LABEL_24;
@@ -627,17 +627,17 @@ LABEL_29:
       v13 -= v76;
       if ( !v13 )
       {
-        if ( (*(_BYTE *)(a1 + 14524) & 8) == 0 )
+        if ( (a1->DpcRequestSummary & 8) == 0 )
         {
-          v30 = *(_DWORD *)(a1 + 34408);
-          *(_DWORD *)(a1 + 34404) = 0;
-          if ( v30 >= KeTimeIncrement )
+          PeriodicBias = a1->PeriodicBias;
+          a1->PeriodicCount = 0;
+          if ( PeriodicBias >= KeTimeIncrement )
           {
-            *(_DWORD *)(a1 + 34408) = v30 - KeTimeIncrement;
+            a1->PeriodicBias = PeriodicBias - KeTimeIncrement;
           }
           else
           {
-            *(_DWORD *)(a1 + 34408) = 0;
+            a1->PeriodicBias = 0;
           }
         }
         return;

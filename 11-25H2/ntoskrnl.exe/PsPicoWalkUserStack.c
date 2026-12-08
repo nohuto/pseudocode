@@ -21,7 +21,7 @@ __int64 __fastcall PsPicoWalkUserStack(__int64 a1, unsigned int a2)
   _BYTE v10[400]; // [rsp+20h] [rbp-1A8h] BYREF
 
   memset_0(v10, 0, sizeof(v10));
-  BaseTrapFrame = (_OWORD *)PsGetBaseTrapFrame((__int64)KeGetCurrentThread(), 0LL);
+  BaseTrapFrame = (_OWORD *)PsGetBaseTrapFrame(KeGetCurrentThread(), 0LL);
   result = 0LL;
   if ( (_QWORD)xmmword_140F067B0 )
   {

@@ -24,7 +24,7 @@
 __int64 __fastcall MiIncrementSubsectionViewCount(__int64 *BugCheckParameter2, __int16 a2)
 {
   __int64 v2; // r8
-  __int64 SubsectionHoldingCrossPartitionReferences; // rdi
+  ULONG_PTR SubsectionHoldingCrossPartitionReferences; // rdi
   unsigned int v4; // esi
   int v5; // ebx
   int *v6; // r14
@@ -37,7 +37,7 @@ __int64 __fastcall MiIncrementSubsectionViewCount(__int64 *BugCheckParameter2, _
   __int64 retaddr; // [rsp+48h] [rbp+0h]
 
   v2 = *BugCheckParameter2;
-  SubsectionHoldingCrossPartitionReferences = (__int64)BugCheckParameter2;
+  SubsectionHoldingCrossPartitionReferences = (ULONG_PTR)BugCheckParameter2;
   v4 = 2;
   if ( (a2 & 8) != 0 )
   {
@@ -87,7 +87,7 @@ __int64 __fastcall MiIncrementSubsectionViewCount(__int64 *BugCheckParameter2, _
       v6 = (int *)(*((_QWORD *)qword_140E30108
                    + (*(_WORD *)(*(_QWORD *)SubsectionHoldingCrossPartitionReferences + 60LL) & 0x3FF))
                  + 1728LL);
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
         v7 = 0;
         if ( _interlockedbittestandset(v6, 0x1Fu) )
@@ -117,7 +117,7 @@ __int64 __fastcall MiIncrementSubsectionViewCount(__int64 *BugCheckParameter2, _
         ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented(v6, 0xFFu);
       }
       MiUnlinkUnusedSubsection((__int64 *)SubsectionHoldingCrossPartitionReferences);
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         *v6 = 0;
       }

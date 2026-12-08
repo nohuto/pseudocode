@@ -18,7 +18,7 @@ __int64 __fastcall NvmeNamespaceExecuteScsiSrbEx(__int64 a1, __int64 a2, unsigne
 {
   _IRP *v3; // rsi
   __int64 v5; // rbx
-  _BYTE *v7; // rdi
+  char *v7; // rdi
   char v8; // r11
   unsigned int v9; // r10d
   __int64 i; // r9
@@ -26,7 +26,7 @@ __int64 __fastcall NvmeNamespaceExecuteScsiSrbEx(__int64 a1, __int64 a2, unsigne
   unsigned __int64 v12; // r8
   int v13; // ecx
   int v14; // ecx
-  _BYTE *v15; // rcx
+  __int64 v15; // rcx
   char v16; // r11
   unsigned int v17; // r14d
   __int64 j; // r10
@@ -50,7 +50,7 @@ __int64 __fastcall NvmeNamespaceExecuteScsiSrbEx(__int64 a1, __int64 a2, unsigne
   v5 = a2;
   if ( *(_BYTE *)(a2 + 2) != 40 )
   {
-    v7 = (_BYTE *)(a2 + 72);
+    v7 = (char *)(a2 + 72);
     LOBYTE(a2) = *(_BYTE *)(a2 + 10);
     goto LABEL_39;
   }
@@ -76,12 +76,12 @@ __int64 __fastcall NvmeNamespaceExecuteScsiSrbEx(__int64 a1, __int64 a2, unsigne
             {
               if ( v14 == 1 && a2 + 40 <= v12 )
               {
-                v15 = (_BYTE *)(a2 + v5 + 32);
+                v15 = a2 + v5 + 32;
                 if ( !*(_DWORD *)(a2 + v5 + 12) )
                 {
-                  v15 = v7;
+                  v15 = (__int64)v7;
                 }
-                v7 = v15;
+                v7 = (char *)v15;
                 break;
               }
             }
@@ -92,14 +92,14 @@ __int64 __fastcall NvmeNamespaceExecuteScsiSrbEx(__int64 a1, __int64 a2, unsigne
               {
                 break;
               }
-              v7 = (_BYTE *)(a2 + v5 + 24);
+              v7 = (char *)(a2 + v5 + 24);
             }
           }
           else if ( a2 + 40 <= v12 )
           {
             if ( *(_BYTE *)(a2 + v5 + 10) )
             {
-              v7 = (_BYTE *)(a2 + v5 + 24);
+              v7 = (char *)(a2 + v5 + 24);
             }
             break;
           }
@@ -159,7 +159,7 @@ LABEL_39:
   if ( v7 && (unsigned __int8)a2 >= 6u )
   {
     v24 = *v7;
-    if ( *v7 == 0xA2 || v24 == -75 )
+    if ( *v7 == -94 || v24 == -75 )
     {
       goto LABEL_51;
     }
@@ -228,7 +228,7 @@ LABEL_64:
       }
 LABEL_65:
       _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)&v3->Type + 4256LL), 3u);
-      NvmeControllerReclaimExtendedCommand(*v27, (__int64)v3);
+      NvmeControllerReclaimExtendedCommand(*v27, v3);
       return v25;
     }
     v28 = 37;

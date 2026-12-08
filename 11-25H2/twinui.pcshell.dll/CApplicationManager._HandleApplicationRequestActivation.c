@@ -63,11 +63,11 @@ __int64 __fastcall CApplicationManager::_HandleApplicationRequestActivation(
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
   }
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(v6) = First;
     WPP_SF_qd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0xFu,
       &WPP_a0525cc0079a3d02a22c40122f663f82_Traceguids,
       *((_QWORD *)a2 + 1),

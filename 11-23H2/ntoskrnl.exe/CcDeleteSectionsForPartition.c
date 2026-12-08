@@ -25,15 +25,15 @@ void __fastcall CcDeleteSectionsForPartition(_QWORD **a1, __int64 a2)
   _DWORD *SchedulerAssist; // r9
   int v10; // eax
   bool v11; // zf
-  _QWORD *i; // rcx
-  _QWORD *v13; // rbx
+  _QWORD **i; // rcx
+  _QWORD **v13; // rbx
   int v14; // eax
   unsigned __int64 v15; // rbx
   unsigned __int8 v16; // al
   struct _KPRCB *v17; // r10
   _DWORD *v18; // r9
   int v19; // eax
-  __int64 v20; // rax
+  _QWORD *v20; // rax
   unsigned __int64 v21; // rbx
   unsigned __int8 v22; // al
   struct _KPRCB *v23; // r10
@@ -70,7 +70,7 @@ void __fastcall CcDeleteSectionsForPartition(_QWORD **a1, __int64 a2)
 LABEL_2:
   if ( v3 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -101,16 +101,17 @@ LABEL_2:
     v3 = 1;
   }
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a2 + 768), &v43);
-  for ( i = *a1; i != a1; i = (_QWORD *)*i )
+  for ( i = (_QWORD **)*a1; i != a1; i = (_QWORD **)*i )
   {
     v13 = i - 17;
-    if ( (i[2] & 0x800) == 0 )
+    if ( ((_DWORD)i[2] & 0x800) == 0 )
     {
-      if ( MmGetControlAreaPartition(*(_QWORD *)((v13[12] & 0xFFFFFFFFFFFFFFF0uLL) + 0x28)) != *(_QWORD *)(a2 + 8) )
+      if ( MmGetControlAreaPartition(*(PSECTION_OBJECT_POINTERS *)(((unsigned __int64)v13[12] & 0xFFFFFFFFFFFFFFF0uLL)
+                                                                 + 0x28)) != *(_QWORD *)(a2 + 8) )
       {
         KeBugCheckEx(0x34u, 0x377uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
       }
-      if ( (_QWORD *)v13[29] == v13 + 29 )
+      if ( v13[29] == v13 + 29 )
       {
         v14 = *((_DWORD *)v13 + 38);
         if ( (v14 & 0x8000) != 0 )
@@ -130,11 +131,11 @@ LABEL_2:
           *(_QWORD *)&Object = v13[35];
           if ( CcEnablePerVolumeLazyWriter )
           {
-            v27 = (_BYTE *)v13[75];
+            v27 = v13[75];
           }
-          v13[35] = (char *)&Object + 1;
+          v13[35] = (_QWORD *)((char *)&Object + 1);
           CcScheduleLazyWriteScan((_BYTE *)a2, v27, 1, 1);
-          KxReleaseQueuedSpinLock((signed __int64)&v43);
+          KxReleaseQueuedSpinLock(&v43);
           v28 = v43.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -158,7 +159,7 @@ LABEL_2:
         else
         {
           v20 = v13[75];
-          if ( !v20 || *(_DWORD *)(v20 + 4) != 1 )
+          if ( !v20 || *((_DWORD *)v20 + 1) != 1 )
           {
             if ( v3 )
             {
@@ -178,7 +179,7 @@ LABEL_44:
             goto LABEL_44;
           }
           v2 = 1;
-          KxReleaseQueuedSpinLock((signed __int64)&v43);
+          KxReleaseQueuedSpinLock(&v43);
           v21 = v43.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -202,7 +203,7 @@ LABEL_44:
       else
       {
 LABEL_21:
-        KxReleaseQueuedSpinLock((signed __int64)&v43);
+        KxReleaseQueuedSpinLock(&v43);
         v15 = v43.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -228,7 +229,7 @@ LABEL_21:
   }
   if ( v3 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v33 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -248,7 +249,7 @@ LABEL_21:
     }
     __writecr8(v33);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v43);
+  KxReleaseQueuedSpinLock(&v43);
   v38 = v43.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

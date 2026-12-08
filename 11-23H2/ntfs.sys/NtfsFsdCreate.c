@@ -99,7 +99,7 @@ __int64 __fastcall NtfsFsdCreate(__int64 a1, _IRP *a2)
   v34 = 0;
   if ( *(_WORD *)(a1 + 2) != 336 )
   {
-    VcbFromIrp = NtfsGetVcbFromIrp((__int64)a2);
+    VcbFromIrp = NtfsGetVcbFromIrp(a2);
     v4 = NtfsInitializeTopLevelIrp((__int64)v56, 0, VcbFromIrp);
     v46 = v4;
     IoIsOperationSynchronous(a2);
@@ -235,7 +235,7 @@ __int64 __fastcall NtfsFsdCreate(__int64 a1, _IRP *a2)
         v23 = 0;
         NtfsDecodeFileObject(
           (__int64)v8,
-          (__int64)CurrentStackLocation->FileObject,
+          CurrentStackLocation->FileObject,
           (__int64)&v37,
           &v55,
           (__int64)&v45,

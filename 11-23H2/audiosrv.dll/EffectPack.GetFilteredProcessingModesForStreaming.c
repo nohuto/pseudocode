@@ -46,7 +46,7 @@ __int64 __fastcall EffectPack::GetFilteredProcessingModesForStreaming(
     {
 LABEL_13:
       if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
-                            a5,
+                            (struct _GUID *)a5,
                             (_OWORD *)(v10 + 16LL * v5)) )
       {
         break;

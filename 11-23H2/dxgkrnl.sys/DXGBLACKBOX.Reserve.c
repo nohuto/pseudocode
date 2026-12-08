@@ -13,7 +13,7 @@ unsigned __int8 *__fastcall DXGBLACKBOX::Reserve(DXGBLACKBOX *this, int a2)
 {
   __int64 v5; // rax
   __int64 v6; // rcx
-  __int64 v7; // rbx
+  unsigned __int8 *v7; // rbx
   _BYTE v8[24]; // [rsp+50h] [rbp-18h] BYREF
 
   if ( !*((_QWORD *)this + 7) )
@@ -27,7 +27,7 @@ unsigned __int8 *__fastcall DXGBLACKBOX::Reserve(DXGBLACKBOX *this, int a2)
   if ( (unsigned int)(v6 + a2) <= 0x1000 )
   {
     *(_DWORD *)(v5 + 4) = v6 + a2;
-    v7 = v5 + v6;
+    v7 = (unsigned __int8 *)(v5 + v6);
   }
   else
   {
@@ -48,5 +48,5 @@ unsigned __int8 *__fastcall DXGBLACKBOX::Reserve(DXGBLACKBOX *this, int a2)
   {
     DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v8);
   }
-  return (unsigned __int8 *)v7;
+  return v7;
 }

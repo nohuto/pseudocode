@@ -18,5 +18,5 @@ __int64 __fastcall Windows::Internal::CMarshaledInterfaceResult<Windows::Foundat
     *(_QWORD *)(a1 + 24) = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 16));
+  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 16));
 }

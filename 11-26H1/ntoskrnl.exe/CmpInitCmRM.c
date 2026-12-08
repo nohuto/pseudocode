@@ -48,7 +48,7 @@
 __int64 __fastcall CmpInitCmRM(__int64 a1, int a2)
 {
   __int64 v2; // r15
-  __int64 v3; // rbx
+  ULONG_PTR v3; // rbx
   NTSTATUS v4; // eax
   __int64 v5; // rcx
   int IsFileInSystemConfig; // edi

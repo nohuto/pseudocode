@@ -20,9 +20,9 @@ void __fastcall KeFlushCurrentTbOnly(int a1)
 {
   unsigned __int64 v2; // rdi
   char v3; // bl
-  _BYTE v4[272]; // [rsp+20h] [rbp-128h] BYREF
+  _KAFFINITY_EX v4; // [rsp+20h] [rbp-128h] BYREF
 
-  memset_0(v4, 0, 0x108uLL);
+  memset_0(&v4, 0, sizeof(v4));
   if ( (HvlEnlightenments & 0x800000) == 0 || (HvlEnlightenments & 2) == 0 && !KiIsFlushEntire(a1) )
   {
     KiFlushCurrentTbOnly(a1);
@@ -48,24 +48,24 @@ LABEL_9:
 LABEL_11:
   v3 = 1;
 LABEL_12:
-  KiPrepareFlushCurrentAffinity((__int64)v4);
+  KiPrepareFlushCurrentAffinity((__int64)&v4);
   if ( HvlpUseExtendedProcessorSetHypercalls() )
   {
     if ( ((HvlpFlags >> 8) & 0xF) + 5 > 0xE || (HvlEnlightenments & 0x80u) == 0 )
     {
-      HvlpSlowFlushAddressSpaceTbEx(v2, (__int64)v4, v3);
+      HvlpSlowFlushAddressSpaceTbEx(v2, (__int64)&v4, v3);
     }
     else
     {
-      HvlpFastFlushAddressSpaceTbEx(v2, (__int64)v4, v3);
+      HvlpFastFlushAddressSpaceTbEx(v2, (__int64)&v4, v3);
     }
   }
   else if ( (HvlEnlightenments & 0x80u) == 0 )
   {
-    HvlpSlowFlushAddressSpaceTb(v2, (__int64)v4, v3);
+    HvlpSlowFlushAddressSpaceTb(v2, (__int64)&v4, v3);
   }
   else
   {
-    HvlpFastFlushAddressSpaceTb(v2, (__int64)v4, v3);
+    HvlpFastFlushAddressSpaceTb(v2, &v4, v3);
   }
 }

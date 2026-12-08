@@ -34,7 +34,7 @@ __int64 __fastcall SystemSettings::DataModel::CAccountPictureSetting::GetHistory
   unsigned __int64 v10; // rdx
   unsigned __int64 v11; // rdx
   struct IInspectable *v12; // rax
-  __int64 v13; // rdi
+  void *v13; // rdi
   unsigned __int64 v14; // r14
   __int64 v15; // rdi
   __int64 (__fastcall *v16)(__int64, __int64, unsigned __int16 **); // rbx
@@ -45,7 +45,7 @@ __int64 __fastcall SystemSettings::DataModel::CAccountPictureSetting::GetHistory
   unsigned __int64 v22; // [rsp+40h] [rbp-20h]
   __int64 v23; // [rsp+48h] [rbp-18h]
   __int64 v24; // [rsp+50h] [rbp-10h]
-  __int64 v25; // [rsp+98h] [rbp+38h] BYREF
+  RTL_SRWLOCK v25; // [rsp+98h] [rbp+38h] BYREF
   struct IInspectable *v26; // [rsp+A0h] [rbp+40h] BYREF
 
   *a2 = 0LL;
@@ -94,22 +94,22 @@ __int64 __fastcall SystemSettings::DataModel::CAccountPictureSetting::GetHistory
       v22 = v10;
       ++v9;
     }
-    v25 = 0LL;
+    v25.Ptr = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v25);
-    v25 = 0LL;
+    v25.Ptr = 0LL;
     SortedAccountHistory = 0;
     v12 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v26 = v12;
     v13 = 0LL;
     if ( v12 )
     {
-      v13 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v12);
+      v13 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v12);
       v26 = 0LL;
     }
     Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v26);
     if ( v13 )
     {
-      v25 = v13;
+      v25.Ptr = v13;
     }
     else
     {
@@ -137,7 +137,7 @@ __int64 __fastcall SystemSettings::DataModel::CAccountPictureSetting::GetHistory
           if ( SortedAccountHistory >= 0 )
           {
             SortedAccountHistory = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                                     v25,
+                                     (__int64)v25.Ptr,
                                      0,
                                      (__int64)v26,
                                      1);
@@ -152,9 +152,9 @@ __int64 __fastcall SystemSettings::DataModel::CAccountPictureSetting::GetHistory
         }
       }
       SortedAccountHistory = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                               v25,
+                               (__int64)v25.Ptr,
                                &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-                               a2);
+                               (struct IInspectable *)a2);
     }
 LABEL_29:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v25);

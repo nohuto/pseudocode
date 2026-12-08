@@ -156,7 +156,7 @@ __int64 __fastcall TaskFlowImmersiveShellBroker::UnsubscribeFromServices(
         (__int64)"pcshell\\twinui\\taskflowbroker\\lib\\taskflowimmersiveshellbroker.cpp",
         (const char *)(unsigned int)v21);
     }
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 22);
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 22);
   }
   if ( *((_QWORD *)this + 16) )
   {

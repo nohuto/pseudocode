@@ -89,7 +89,7 @@ __int64 __fastcall EtwpWriteUserEvent(
   __int64 v50; // rdx
   int v51; // edx
   bool v52; // al
-  int v53; // esi
+  ULONG v53; // esi
   void *v54; // rsp
   _SLIST_ENTRY *v55; // rdi
   void *v56; // rsp
@@ -115,8 +115,8 @@ __int64 __fastcall EtwpWriteUserEvent(
   _OWORD *v76; // rax
   __int128 v77; // xmm0
   __int64 v78; // rcx
-  __int16 v79; // si
-  unsigned __int16 v80; // si
+  __int64 v79; // rsi
+  __int64 v80; // rsi
   __int64 v81; // rdx
   int v82; // edi
   int v83; // ecx
@@ -206,7 +206,7 @@ __int64 __fastcall EtwpWriteUserEvent(
   char *v168; // [rsp+950h] [rbp+120h]
   __int64 v169; // [rsp+958h] [rbp+128h]
   __int64 v170; // [rsp+960h] [rbp+130h]
-  __int64 v171; // [rsp+968h] [rbp+138h]
+  unsigned __int64 v171; // [rsp+968h] [rbp+138h]
   __int128 v172; // [rsp+970h] [rbp+140h] BYREF
   __int64 v173; // [rsp+980h] [rbp+150h]
   __int64 v174; // [rsp+988h] [rbp+158h]
@@ -727,15 +727,15 @@ LABEL_248:
         {
           v75 = (unsigned __int16 *)(v67 + 80);
           v78 = v158;
-          v79 = (*(_WORD *)(v158 + 4224) + 15) & 0xFFF8;
+          v79 = (unsigned __int16)(*(_WORD *)(v158 + 4224) + 15) & 0xFFF8;
           *(_WORD *)(v67 + 80) = v79;
           *(_WORD *)(v67 + 82) = 16;
           *(_WORD *)(v67 + 86) = *(_WORD *)(v78 + 4224);
           *(_WORD *)(v67 + 84) &= ~1u;
           *(_WORD *)(v67 + 84) = 0;
-          v80 = v79 - *(_WORD *)(v78 + 4224) - 8;
+          v80 = (unsigned __int16)(v79 - *(_WORD *)(v78 + 4224) - 8);
           memmove((void *)(v67 + 88), *(const void **)(v78 + 4216), *(unsigned __int16 *)(v78 + 4224));
-          memset((void *)(v67 + 88 + *(unsigned __int16 *)(v158 + 4224)), 0, v80);
+          memset((void *)(v67 + 88 + *(unsigned __int16 *)(v158 + 4224)), 0, (unsigned __int16)v80);
           *(_WORD *)(v67 + 4) |= 1u;
           v74 = (unsigned int)*(unsigned __int16 *)(v67 + 80) + 80;
           v128 = *(unsigned __int16 *)(v67 + 80) + 80;

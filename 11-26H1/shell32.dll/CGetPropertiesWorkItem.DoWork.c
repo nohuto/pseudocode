@@ -80,9 +80,7 @@ __int64 __fastcall CGetPropertiesWorkItem::DoWork(CGetPropertiesWorkItem *this, 
         LODWORD(v12.Ptr) = 2;
         v10[0] = 0;
       }
-      StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
-        v10,
-        (int *)&v12);
+      StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(v10, &v12);
     }
   }
   else

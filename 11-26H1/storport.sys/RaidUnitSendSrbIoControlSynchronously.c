@@ -247,7 +247,7 @@ LABEL_23:
   memset(&Event, 0, sizeof(Event));
   KeInitializeEvent(&Event, SynchronizationEvent, 0);
   v25 = Irp->Tail.Overlay.CurrentStackLocation;
-  v25[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))&RiSignalCompletion;
+  v25[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))RiSignalCompletion;
   v25[-1].Context = &Event;
   v25[-1].Control = -32;
   v26 = IofCallDriver(v24, Irp);

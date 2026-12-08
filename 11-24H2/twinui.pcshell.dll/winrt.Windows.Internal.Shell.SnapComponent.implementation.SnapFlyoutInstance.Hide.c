@@ -23,7 +23,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   __int64 v7; // rdx
   __int64 v8; // r8
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v10; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v10; // [rsp+40h] [rbp+8h] BYREF
   __int64 v11; // [rsp+48h] [rbp+10h] BYREF
   __int64 v12; // [rsp+50h] [rbp+18h] BYREF
 
@@ -52,11 +52,11 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       a4);
   }
   SnapFlyoutTelemetry::SnapFlyoutInstance_Hide<unsigned int &>((int *)this + 80);
-  v10 = 0LL;
+  v10.lpVtbl = 0LL;
   v5 = *((_QWORD *)this + 28);
   *((_QWORD *)this + 28) = 0LL;
   v11 = v5;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 28, &v10);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 28, &v10);
   v6 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::ISnapLayoutPickerExtension2>::get(&v11, &v12);
   _revoke_impl___event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__AEAAXUISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_3__Z(
     (__int64)this + 224,
@@ -65,9 +65,9 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v11);
   }
-  if ( v10 )
+  if ( v10.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v10);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v10);
   }
   winrt::impl::consume_WindowsUdk_UI_Shell_ISnapLayoutPickerExtension2<winrt::WindowsUdk::UI::Shell::SnapLayoutPickerExtension>::Hide(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))this + 36,

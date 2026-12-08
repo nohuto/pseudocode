@@ -20,7 +20,7 @@ char __fastcall KeTryToFreezeThreadStack(__int64 a1, _QWORD *a2)
   char result; // al
   unsigned int v5; // edi
   unsigned __int8 v6; // r15
-  __int64 v7; // rsi
+  struct _KPRCB *v7; // rsi
   volatile __int64 *v8; // rdi
   __int64 v9; // r14
   char v10; // al
@@ -80,9 +80,9 @@ LABEL_30:
             v12 = *(unsigned int *)(a1 + 536);
             if ( (int)v12 >= 0 )
             {
-              v7 = KiProcessorBlock[v12];
+              v7 = (struct _KPRCB *)KiProcessorBlock[v12];
               KiAcquirePrcbLocksForIsolationUnit(v7, 0, (unsigned __int64 *)&v21);
-              if ( a1 == *(_QWORD *)(v7 + 8) )
+              if ( (_KTHREAD *)a1 == v7->CurrentThread )
               {
                 goto LABEL_19;
               }
@@ -97,9 +97,9 @@ LABEL_30:
             v9 = *(unsigned int *)(a1 + 536);
             if ( (int)v9 >= 0 )
             {
-              v7 = KiProcessorBlock[v9];
+              v7 = (struct _KPRCB *)KiProcessorBlock[v9];
               KiAcquirePrcbLocksForIsolationUnit(v7, 0, (unsigned __int64 *)&v21);
-              if ( a1 == *(_QWORD *)(v7 + 16) )
+              if ( (_KTHREAD *)a1 == v7->NextThread )
               {
                 goto LABEL_19;
               }
@@ -127,7 +127,7 @@ LABEL_30:
       {
         break;
       }
-      v7 = KiProcessorBlock[v13];
+      v7 = (struct _KPRCB *)KiProcessorBlock[v13];
       KiAcquirePrcbLocksForIsolationUnit(v7, 0, (unsigned __int64 *)&v21);
       if ( *(_BYTE *)(a1 + 388) == 1 && *(_DWORD *)(a1 + 536) == (_DWORD)v13 )
       {
@@ -203,7 +203,7 @@ LABEL_19:
     || (v11 = (unsigned int)v6 - 4, v6 == 4) )
   {
 LABEL_27:
-    KiReleaseThreadStateLock(v11, v7, &v21, v8, (volatile signed __int64 **)&v19);
+    KiReleaseThreadStateLock(v11, (__int64)v7, &v21, v8, (volatile signed __int64 **)&v19);
     *(_QWORD *)(a1 + 64) = 0LL;
     return 0;
   }

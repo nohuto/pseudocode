@@ -54,7 +54,7 @@ __int64 __fastcall EfsSetEfsStreamInfo(unsigned __int16 *Src, size_t Size, int a
           return (unsigned int)HeaderType;
         }
       }
-      HeaderType = EfspAquirePFileStream(Src, &v20);
+      HeaderType = EfspAquirePFileStream((UUID *)Src, &v20);
       if ( HeaderType < 0 )
       {
         return (unsigned int)HeaderType;

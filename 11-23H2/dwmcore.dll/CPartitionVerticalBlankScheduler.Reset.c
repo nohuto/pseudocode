@@ -25,7 +25,7 @@ __int64 __fastcall CPartitionVerticalBlankScheduler::Reset(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_RESET_Start,
       a3,
       1u,
@@ -45,7 +45,7 @@ __int64 __fastcall CPartitionVerticalBlankScheduler::Reset(
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_SCHEDULE_RESET_Stop,
         v7,
         1u,

@@ -17,8 +17,7 @@ __int64 __fastcall MiReadyLargeAwePageForFree(__int64 a1)
   __int64 v4; // rcx
   unsigned __int64 v5; // rdx
   __int64 result; // rax
-  unsigned __int64 v7; // rdx
-  unsigned int v8; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+30h] [rbp+8h] BYREF
 
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
@@ -29,12 +28,12 @@ __int64 __fastcall MiReadyLargeAwePageForFree(__int64 a1)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  v8 = 0;
+  v7.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v8);
+      KeYieldProcessorEx(&v7);
     }
     while ( *(__int64 *)(a1 + 24) < 0 );
   }
@@ -43,16 +42,14 @@ __int64 __fastcall MiReadyLargeAwePageForFree(__int64 a1)
   v4 = v3 + 1;
   v5 = (v3 ^ (v3 + 1)) & 0xC000000000000000uLL;
   result = 0x7FFFFFFFFFFFFFFFLL;
-  v7 = v4 ^ v5;
-  *(_QWORD *)(a1 + 24) = v7;
+  *(_QWORD *)(a1 + 24) = v4 ^ v5;
   *(_QWORD *)(a1 + 16) = 0LL;
   _InterlockedAnd64((volatile signed __int64 *)(a1 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( CurrentIrql < 2u )
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v7) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v7);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);

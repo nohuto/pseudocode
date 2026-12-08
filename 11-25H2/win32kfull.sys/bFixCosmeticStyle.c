@@ -6,29 +6,29 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall bFixCosmeticStyle(__int64 a1)
+__int64 __fastcall bFixCosmeticStyle(struct _LINEATTRS *a1)
 {
-  unsigned int v2; // eax
-  unsigned int v3; // ecx
+  ULONG cstyle; // eax
+  ULONG v3; // ecx
   unsigned int v4; // edi
   __int64 v5; // rdx
-  __int64 v6; // r9
-  int v7; // eax
+  PFLOAT_LONG pstyle; // r9
+  int l; // eax
   int v9; // [rsp+20h] [rbp-20h] BYREF
   int v10; // [rsp+24h] [rbp-1Ch]
-  unsigned int v11; // [rsp+28h] [rbp-18h]
+  ULONG v11; // [rsp+28h] [rbp-18h]
 
-  if ( !*(_QWORD *)(a1 + 24) || (*(_DWORD *)a1 & 3) != 0 )
+  if ( !a1->pstyle || (a1->fl & 3) != 0 )
   {
     return 1LL;
   }
-  v2 = *(_DWORD *)(a1 + 20);
-  if ( v2 <= 0x10 )
+  cstyle = a1->cstyle;
+  if ( cstyle <= 0x10 )
   {
     v3 = 0;
     v4 = 0;
     v5 = 0LL;
-    if ( !v2 )
+    if ( !cstyle )
     {
       return 1LL;
     }
@@ -37,34 +37,34 @@ __int64 __fastcall bFixCosmeticStyle(__int64 a1)
   {
     v9 = 63305580;
     v10 = 1;
-    v11 = v2;
+    v11 = cstyle;
     RtlLogUnexpectedCodepath((__int64)&v9);
     v3 = 0;
-    *(_DWORD *)(a1 + 20) = 16;
+    a1->cstyle = 16;
     v4 = 0;
     v5 = 0LL;
   }
   do
   {
-    v6 = *(_QWORD *)(a1 + 24);
-    v7 = *(_DWORD *)(v6 + 4 * v5);
-    if ( v7 > 0 )
+    pstyle = a1->pstyle;
+    l = pstyle[v5].l;
+    if ( l > 0 )
     {
-      if ( v7 > 0x3FFF )
+      if ( l > 0x3FFF )
       {
         v3 |= 4u;
-        *(_DWORD *)(v6 + 4 * v5) = 0x3FFF;
+        pstyle[v5].l = 0x3FFF;
       }
     }
     else
     {
-      *(_DWORD *)(v6 + 4 * v5) = 1;
-      v3 |= (v7 >> 31) + 2;
+      pstyle[v5].l = 1;
+      v3 |= (l >> 31) + 2;
     }
-    v4 += *(_DWORD *)(*(_QWORD *)(a1 + 24) + 4 * v5);
+    v4 += a1->pstyle[v5].l;
     v5 = (unsigned int)(v5 + 1);
   }
-  while ( (unsigned int)v5 < *(_DWORD *)(a1 + 20) );
+  while ( (unsigned int)v5 < a1->cstyle );
   if ( v3 )
   {
     v11 = v3;

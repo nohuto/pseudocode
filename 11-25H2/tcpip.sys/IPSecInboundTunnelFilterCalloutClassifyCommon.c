@@ -282,7 +282,7 @@ LABEL_19:
       v46 = 0LL;
       GetAddressAndPortsFromInFixedValues((unsigned __int16 *)a2, &v41, &v48, &v46, &v39, &v40);
       v32 = WfpErrorToNtStatus(v10);
-      IpsecReportPacketDropToPktMon((__int64)a5, v32, v41, 0, 1, &v48, &v46, v39, v40, 1, -536838131);
+      IpsecReportPacketDropToPktMon(a5, v32, v41, 0, 1, &v48, &v46, v39, v40, 1, -536838131);
     }
     if ( v44 && *(_DWORD *)(v44 + 88) )
     {

@@ -26,7 +26,7 @@
 __int64 __fastcall IppInspectQueryRealNextHopInterfaceInternal(char *P, _QWORD *a2, _QWORD *a3, _QWORD *a4, char a5)
 {
   _QWORD *v5; // r14
-  char *NextHopFromPath; // rdi
+  __int64 NextHopFromPath; // rdi
   char v8; // r12
   int v9; // eax
   int *v10; // r15
@@ -55,10 +55,10 @@ __int64 __fastcall IppInspectQueryRealNextHopInterfaceInternal(char *P, _QWORD *
   v5 = a4;
   *a4 = 0LL;
   v30 = 0;
-  NextHopFromPath = P;
+  NextHopFromPath = (__int64)P;
   if ( !P )
   {
-    NextHopFromPath = (char *)IppGetNextHopFromPath(a2);
+    NextHopFromPath = IppGetNextHopFromPath(a2);
     if ( !NextHopFromPath )
     {
       return 3221226021LL;
@@ -66,9 +66,9 @@ __int64 __fastcall IppInspectQueryRealNextHopInterfaceInternal(char *P, _QWORD *
     v30 = 1;
   }
   v8 = 0;
-  v9 = *((_DWORD *)NextHopFromPath + 6);
+  v9 = *(_DWORD *)(NextHopFromPath + 24);
   v10 = 0LL;
-  v11 = *((_QWORD *)NextHopFromPath + 1);
+  v11 = *(_QWORD *)(NextHopFromPath + 8);
   if ( *(_DWORD *)NextHopFromPath == 1634496585 )
   {
     if ( v9 != 3 )
@@ -78,7 +78,7 @@ __int64 __fastcall IppInspectQueryRealNextHopInterfaceInternal(char *P, _QWORD *
         __fastfail(0xEu);
       }
       v20 = 0;
-      *a3 = *((_QWORD *)NextHopFromPath + 1);
+      *a3 = *(_QWORD *)(NextHopFromPath + 8);
       goto LABEL_18;
     }
     goto LABEL_45;
@@ -99,8 +99,8 @@ LABEL_45:
       v10 = CompartmentById;
       if ( CompartmentById )
       {
-        v17 = NextHopFromPath + 136;
-        if ( *((_QWORD *)NextHopFromPath + 18) == CompartmentById[5] )
+        v17 = (_QWORD *)(NextHopFromPath + 136);
+        if ( *(_QWORD *)(NextHopFromPath + 144) == CompartmentById[5] )
         {
           v18 = 0;
           if ( *v17 )
@@ -110,9 +110,9 @@ LABEL_45:
           }
         }
         _InterlockedCompareExchange64(
-          (volatile signed __int64 *)NextHopFromPath + 18,
+          (volatile signed __int64 *)(NextHopFromPath + 144),
           v10[5],
-          *((_QWORD *)NextHopFromPath + 18));
+          *(_QWORD *)(NextHopFromPath + 144));
         v19 = Ipv4Global;
         goto LABEL_24;
       }
@@ -123,8 +123,8 @@ LABEL_45:
       v10 = v29;
       if ( v29 )
       {
-        v17 = NextHopFromPath + 136;
-        if ( *((_QWORD *)NextHopFromPath + 18) == v29[5] )
+        v17 = (_QWORD *)(NextHopFromPath + 136);
+        if ( *(_QWORD *)(NextHopFromPath + 144) == v29[5] )
         {
           v18 = 0;
           if ( *v17 )
@@ -141,9 +141,9 @@ LABEL_10:
           }
         }
         _InterlockedCompareExchange64(
-          (volatile signed __int64 *)NextHopFromPath + 18,
+          (volatile signed __int64 *)(NextHopFromPath + 144),
           v10[5],
-          *((_QWORD *)NextHopFromPath + 18));
+          *(_QWORD *)(NextHopFromPath + 144));
         v19 = Ipv6Global;
 LABEL_24:
         v18 = 1;
@@ -153,18 +153,18 @@ LABEL_22:
       v20 = -1073741275;
       goto LABEL_18;
     case 0:
-      v17 = NextHopFromPath + 136;
+      v17 = (_QWORD *)(NextHopFromPath + 136);
       v15 = 0LL;
-      if ( *((_QWORD *)NextHopFromPath + 17) && *((_QWORD *)NextHopFromPath + 18) == *(_QWORD *)(v11 + 80) )
+      if ( *(_QWORD *)(NextHopFromPath + 136) && *(_QWORD *)(NextHopFromPath + 144) == *(_QWORD *)(v11 + 80) )
       {
         v18 = 0;
       }
       else
       {
         _InterlockedCompareExchange64(
-          (volatile signed __int64 *)NextHopFromPath + 18,
+          (volatile signed __int64 *)(NextHopFromPath + 144),
           *(_QWORD *)(v11 + 80),
-          *((_QWORD *)NextHopFromPath + 18));
+          *(_QWORD *)(NextHopFromPath + 144));
         v18 = 1;
       }
 LABEL_11:
@@ -173,8 +173,8 @@ LABEL_11:
         v20 = 0;
         if ( v15 )
         {
-          v17 = NextHopFromPath + 136;
-          InterfaceByLuid = IppFindInterfaceByLuid((__int64)v15, (_QWORD *)NextHopFromPath + 17);
+          v17 = (_QWORD *)(NextHopFromPath + 136);
+          InterfaceByLuid = IppFindInterfaceByLuid((__int64)v15, (_QWORD *)(NextHopFromPath + 136));
           *a3 = InterfaceByLuid;
           if ( !InterfaceByLuid )
           {
@@ -216,9 +216,9 @@ LABEL_26:
       if ( !v20 )
       {
         _InterlockedCompareExchange64(
-          (volatile signed __int64 *)NextHopFromPath + 17,
+          (volatile signed __int64 *)(NextHopFromPath + 136),
           v32[16],
-          *((_QWORD *)NextHopFromPath + 17));
+          *(_QWORD *)(NextHopFromPath + 136));
         if ( v15 )
         {
           v27 = IppFindInterfaceByLuid((__int64)v15, &v32[16]);
@@ -228,7 +228,7 @@ LABEL_26:
             v20 = -1073741275;
           }
         }
-        v28 = *((_QWORD *)NextHopFromPath + 17);
+        v28 = *(_QWORD *)(NextHopFromPath + 136);
         *v5 = v28;
         if ( !v28 )
         {
@@ -245,7 +245,7 @@ LABEL_18:
   {
     if ( *(_DWORD *)NextHopFromPath == 1634496585 )
     {
-      IppDereferenceLocalAddress((__int64)NextHopFromPath);
+      IppDereferenceLocalAddress(NextHopFromPath);
     }
     else if ( *(_DWORD *)NextHopFromPath == 1701736521 )
     {

@@ -39,5 +39,5 @@ __int64 __fastcall PopFanUpdateRunningState(char a1)
     qword_140F0C270 = 0LL;
     byte_140F0C264 = 0;
   }
-  return PopReleaseRwLock(&PopFanLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopFanLock);
 }

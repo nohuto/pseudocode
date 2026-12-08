@@ -47,7 +47,7 @@ __int64 __fastcall IpGetAllSubInterfaceParameters(__int64 a1)
   v1 = *(_QWORD **)(a1 + 16);
   v3 = *(_QWORD *)(*(_QWORD *)a1 + 32LL);
   memset(&v25, 0, sizeof(v25));
-  IppGetThreadCompartmentInfo(v3, (__int64)&v25);
+  IppGetThreadCompartmentInfo(v3, &v25);
   v4 = *(_DWORD *)(a1 + 32);
   if ( v4 == 2 )
   {

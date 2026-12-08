@@ -49,9 +49,9 @@ __int64 __fastcall GrepCreateDIBitmapReal(
   int v22; // eax
   int v23; // edi
   unsigned int v24; // esi
-  int v25; // eax
-  int v26; // edx
-  int v27; // r8d
+  unsigned int v25; // eax
+  unsigned int v26; // edx
+  unsigned int v27; // r8d
   __int64 v28; // rdx
   __int64 v29; // r8
   __int64 v30; // rsi

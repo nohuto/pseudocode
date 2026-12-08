@@ -274,7 +274,7 @@ LABEL_80:
             (char *)&v30 + 2,
             (char *)this + 1128,
             (char *)this + 1129,
-            (int *)&v34,
+            &v34,
             (char *)&v30 + 1,
             (char *)&v30,
             &v32,
@@ -368,9 +368,9 @@ LABEL_80:
         {
 LABEL_85:
           v28 = (__int64 (__fastcall *)(HWND, _QWORD, UINT_PTR, LPARAM))qword_180824BD8;
-          if ( qword_180824BD8 == -1 )
+          if ( qword_180824BD8 == (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))-1LL )
           {
-            GetProcFromComCtl32(&qword_180824BD8, (const CHAR *)0x19D);
+            GetProcFromComCtl32((__int64 *)&qword_180824BD8, (const CHAR *)0x19D);
             v28 = (__int64 (__fastcall *)(HWND, _QWORD, UINT_PTR, LPARAM))qword_180824BD8;
           }
           if ( v28 )

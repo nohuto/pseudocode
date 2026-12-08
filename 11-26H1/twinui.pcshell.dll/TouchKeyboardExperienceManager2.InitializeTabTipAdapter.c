@@ -62,8 +62,8 @@
 // Hidden C++ exception states: #wind=7
 __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(TouchKeyboardExperienceManager2 *this)
 {
-  __int64 *v2; // rax
-  __int64 (__fastcall ***v3)(_QWORD, __int64 *, KeyboardHosting::TextUIThemeManager::Snapshot ***); // rcx
+  struct IUnknown *v2; // rax
+  __int64 (__fastcall ***v3)(_QWORD, __int64 *, IUnknownVtbl **); // rcx
   signed int v4; // eax
   int v5; // eax
   unsigned int v6; // ebx
@@ -98,7 +98,7 @@ __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(Touc
   __int64 v35; // r8
   int v36; // eax
   struct Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy *v37; // [rsp+30h] [rbp-88h] BYREF
-  KeyboardHosting::TextUIThemeManager::Snapshot **v38; // [rsp+38h] [rbp-80h] BYREF
+  IUnknownVtbl *v38; // [rsp+38h] [rbp-80h] BYREF
   int v39[2]; // [rsp+40h] [rbp-78h] BYREF
   struct Windows::Internal::Shell::KeyboardHosting::IDesktopKeyboardHostingPolicy *v40; // [rsp+48h] [rbp-70h] BYREF
   struct Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy *v41; // [rsp+50h] [rbp-68h] BYREF
@@ -107,16 +107,16 @@ __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(Touc
   unsigned int v44; // [rsp+70h] [rbp-48h] BYREF
   __int128 v45; // [rsp+78h] [rbp-40h]
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
-  KeyboardHosting::TextUIThemeManager::Snapshot **v47; // [rsp+C8h] [rbp+10h] BYREF
+  struct IUnknown v47; // [rsp+C8h] [rbp+10h] BYREF
   __int64 v48; // [rsp+D0h] [rbp+18h] BYREF
   struct Windows::Internal::Shell::KeyboardHosting::IDesktopKeyboardHostingPolicy *v49; // [rsp+D8h] [rbp+20h] BYREF
 
   try
   {
-    v2 = winrt::make<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,>(&v47);
+    v2 = (struct IUnknown *)winrt::make<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,>(&v47);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 43, v2);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v47);
-    v3 = (__int64 (__fastcall ***)(_QWORD, __int64 *, KeyboardHosting::TextUIThemeManager::Snapshot ***))*((_QWORD *)this + 43);
+    v3 = (__int64 (__fastcall ***)(_QWORD, __int64 *, IUnknownVtbl **))*((_QWORD *)this + 43);
     if ( v3 )
     {
       v38 = 0LL;
@@ -127,11 +127,11 @@ __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(Touc
              &winrt::impl::guid_v<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeTelemetryDataProvider>,
              &v38);
       winrt::check_hresult((signed int *)&v47, v4, &v44);
-      v47 = v38;
+      v47.lpVtbl = v38;
     }
     else
     {
-      v47 = 0LL;
+      v47.lpVtbl = 0LL;
     }
     v48 = 0LL;
     v5 = Microsoft::WRL::Details::MakeAndInitialize<KeyboardHosting::TabTipAdapterPolicy,KeyboardHosting::TabTipAdapterPolicy,winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeTelemetryDataProvider &>(
@@ -196,25 +196,25 @@ __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(Touc
             (__int64 *)this + 44,
             v17);
           __1__event_revoker_UITapInvokeSetting_TouchKeyboard_Shell_Internal_Windows_winrt___MP8type___abi_UITapInvokeSetting_TouchKeyboard_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ(v43);
-          if ( v47 )
+          if ( v47.lpVtbl )
           {
             winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v47);
           }
           v18 = *((_QWORD *)this + 38);
           v19 = winrt::impl::consume_Windows_Data_Json_IJsonValue<winrt::Windows::Data::Json::IJsonValue>::ValueType((__int64 *)this + 43);
           KeyboardHosting::TabTipAdapter::OnTapInvokeEffectiveSettingChanged(v18, v19);
-          v47 = (KeyboardHosting::TextUIThemeManager::Snapshot **)operator new(16LL);
+          v47.lpVtbl = (IUnknownVtbl *)operator new(16LL);
           v20 = KeyboardHosting::TextUIThemeManager::TextUIThemeManager(
-                  (KeyboardHosting::TextUIThemeManager *)v47,
+                  (KeyboardHosting::TextUIThemeManager *)v47.lpVtbl,
                   (TouchKeyboardExperienceManager2 *)((char *)this + 208));
-          v47 = 0LL;
+          v47.lpVtbl = 0LL;
           v22 = (KeyboardHosting::TextUIThemeManager::Snapshot **)*((_QWORD *)this + 46);
           *((_QWORD *)this + 46) = v20;
           if ( v22 )
           {
             std::default_delete<KeyboardHosting::TextUIThemeManager>::operator()(v21, v22);
           }
-          std::unique_ptr<KeyboardHosting::TextUIThemeManager>::~unique_ptr<KeyboardHosting::TextUIThemeManager>(&v47);
+          std::unique_ptr<KeyboardHosting::TextUIThemeManager>::~unique_ptr<KeyboardHosting::TextUIThemeManager>((KeyboardHosting::TextUIThemeManager::Snapshot ***)&v47);
           v23 = (KeyboardHosting::TextUICapabilityController **)((char *)this + 384);
           wil::com_ptr_t<KeyboardHosting::SystemEnvironmentObserver,wil::err_exception_policy>::reset((__int64 *)this + 48);
           v24 = (TouchKeyboardExperienceManager2 *)((char *)this + 216);
@@ -229,7 +229,7 @@ __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(Touc
             KeyboardHosting::TextUIThemeManager::RefreshFromRegistryAndPublish(
               *((KeyboardHosting::TextUIThemeManager **)this + 46),
               (char *)&v47);
-            *((_BYTE *)this + 465) = (_BYTE)v47;
+            *((_BYTE *)this + 465) = v47.lpVtbl;
             v27 = (KeyboardHosting::SystemEnvironmentObserver **)((char *)this + 400);
             wil::com_ptr_t<KeyboardHosting::SystemEnvironmentObserver,wil::err_exception_policy>::reset((__int64 *)this + 50);
             v28 = Microsoft::WRL::Details::MakeAndInitialize<KeyboardHosting::SystemEnvironmentObserver,KeyboardHosting::SystemEnvironmentObserver,KeyboardHosting::IEnvironmentReactor &>(
@@ -275,7 +275,7 @@ __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(Touc
                     (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager2.cpp",
                     (const char *)(unsigned int)v36);
                 }
-                LOBYTE(v47) = *((_QWORD *)*v27 + 14) != 0LL;
+                LOBYTE(v47.lpVtbl) = *((_QWORD *)*v27 + 14) != 0LL;
                 TouchKeyboardExperienceTelemetryLogger::TabTipAdapterInitialized<bool>((char *)&v47);
                 result = 0LL;
               }
@@ -351,12 +351,12 @@ __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(Touc
   }
   catch ( ... )
   {
-    LODWORD(v47) = wil::details::in1diag3::Return_CaughtException(
-                     retaddr,
-                     (void *)0x3CB,
-                     (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager2.cpp",
-                     v7);
-    return (unsigned int)v47;
+    LODWORD(v47.lpVtbl) = wil::details::in1diag3::Return_CaughtException(
+                            retaddr,
+                            (void *)0x3CB,
+                            (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager2.cpp",
+                            v7);
+    return LODWORD(v47.lpVtbl);
   }
   return result;
 }

@@ -42,7 +42,7 @@ void __fastcall PspPostFreezeOperationWorker(__int64 a1)
   int v20; // r14d
   unsigned int v21; // edi
   __int64 v22; // [rsp+28h] [rbp-E0h] BYREF
-  _QWORD **v23; // [rsp+30h] [rbp-D8h]
+  __int64 v23; // [rsp+30h] [rbp-D8h]
   _QWORD *v24; // [rsp+38h] [rbp-D0h]
   _DWORD v25[128]; // [rsp+48h] [rbp-C0h] BYREF
   _QWORD v26[128]; // [rsp+248h] [rbp+140h] BYREF
@@ -66,7 +66,7 @@ void __fastcall PspPostFreezeOperationWorker(__int64 a1)
     *((_BYTE *)v6 + 10) = 1;
   }
   v7 = (_QWORD **)(a1 + 16);
-  v23 = (_QWORD **)(a1 + 16);
+  v23 = a1 + 16;
   while ( 1 )
   {
     v8 = *v7;
@@ -161,7 +161,7 @@ LABEL_25:
     {
       ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v3, (char *)v17, (__int64)v3);
     }
-    v7 = v23;
+    v7 = (_QWORD **)v23;
     if ( v18 )
     {
       *((_BYTE *)v18 + 10) = 1;

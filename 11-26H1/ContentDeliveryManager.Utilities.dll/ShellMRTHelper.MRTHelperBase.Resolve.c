@@ -27,7 +27,7 @@ __int64 __fastcall ShellMRTHelper::MRTHelperBase::Resolve(__int64 a1, __int64 a2
   unsigned int v10; // ebx
   int v11; // eax
   __int64 v12; // rdx
-  LPWSTR v13; // rax
+  WCHAR *v13; // rax
   unsigned __int64 v14; // r9
   __int64 v15; // rdx
   const WCHAR *StringRawBuffer; // rax
@@ -40,7 +40,7 @@ __int64 __fastcall ShellMRTHelper::MRTHelperBase::Resolve(__int64 a1, __int64 a2
   __int64 v23; // rsi
   __int64 (__fastcall *v24)(__int64, _QWORD, __int64, LPWSTR *); // rdi
   HRESULT v25; // eax
-  LPWSTR v26; // rax
+  WCHAR *v26; // rax
   UINT32 length[2]; // [rsp+30h] [rbp-49h] BYREF
   LPWSTR ppwsz; // [rsp+40h] [rbp-39h] BYREF
   __int64 v30; // [rsp+48h] [rbp-31h]

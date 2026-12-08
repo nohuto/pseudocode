@@ -18,7 +18,7 @@
 __int64 __fastcall WbAddWarbirdEncryptionSegment(__int64 a1, __int64 a2, _QWORD *a3)
 {
   int v3; // eax
-  unsigned __int64 *v4; // rdi
+  _EX_RUNDOWN_REF *v4; // rdi
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v9; // rax
   __int64 *v10; // rbx
@@ -36,7 +36,7 @@ __int64 __fastcall WbAddWarbirdEncryptionSegment(__int64 a1, __int64 a2, _QWORD 
   int v23; // [rsp+4Ch] [rbp-14h]
 
   v3 = *(_DWORD *)(a2 + 24);
-  v4 = (unsigned __int64 *)(a1 + 176);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 176);
   v23 = 0;
   v20 = 0LL;
   v19 = 0;
@@ -48,7 +48,7 @@ __int64 __fastcall WbAddWarbirdEncryptionSegment(__int64 a1, __int64 a2, _QWORD 
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v4, v9, (__int64)v4);
+    ExfAcquirePushLockExclusiveEx(&v4->Count, v9, (__int64)v4);
   }
   if ( v10 )
   {
@@ -77,7 +77,7 @@ __int64 __fastcall WbAddWarbirdEncryptionSegment(__int64 a1, __int64 a2, _QWORD 
   v14 = _InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v14 & 2) != 0 && (v14 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v4);
+    ExfTryToWakePushLock(v4);
   }
   KeAbPostRelease((ULONG_PTR)v4);
   v15 = KeGetCurrentThread();

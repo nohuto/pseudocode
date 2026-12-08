@@ -7,32 +7,32 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsQueryGlobalCorruptionState(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsQueryGlobalCorruptionState(__int64 a1, _IRP *a2)
 {
   __int64 result; // rax
-  __int64 v5; // rcx
+  _IRP *MasterIrp; // rcx
   unsigned int v6; // edi
-  __int64 v7; // rbx
+  ULONG_PTR v7; // rbx
   char *v8; // rax
   __int64 v9; // [rsp+30h] [rbp-20h] BYREF
-  int *v10; // [rsp+38h] [rbp-18h]
-  unsigned int v11; // [rsp+40h] [rbp-10h]
+  _DWORD *p_Type; // [rsp+38h] [rbp-18h]
+  ULONG Length; // [rsp+40h] [rbp-10h]
   unsigned int v12; // [rsp+44h] [rbp-Ch]
   int v13; // [rsp+48h] [rbp-8h]
   int v14; // [rsp+4Ch] [rbp-4h]
 
-  v11 = *(_DWORD *)(a2[23] + 8LL);
+  Length = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.Length;
   v13 = 44;
-  if ( v11 >= 0x2C )
+  if ( Length >= 0x2C )
   {
-    v5 = a2[3];
+    MasterIrp = a2->AssociatedIrp.MasterIrp;
     v6 = 32;
     v7 = 0LL;
-    v9 = *(_QWORD *)(v5 + 12);
-    v10 = (int *)v5;
+    v9 = *(__int64 *)((char *)&MasterIrp->MdlAddress + 4);
+    p_Type = &MasterIrp->Type;
     v12 = 32;
-    *(_OWORD *)v5 = 0LL;
-    *(_OWORD *)(v5 + 16) = 0LL;
+    *(_OWORD *)&MasterIrp->Type = 0LL;
+    *(_OWORD *)&MasterIrp->Flags = 0LL;
     v14 = 0;
     NtfsForEachVcb(
       a1,
@@ -54,15 +54,15 @@ __int64 __fastcall NtfsQueryGlobalCorruptionState(__int64 a1, _QWORD *a2)
       }
       v12 = 32;
     }
-    v8 = (char *)v10 + v6;
+    v8 = (char *)p_Type + v6;
     *(_QWORD *)v8 = 0LL;
     *((_DWORD *)v8 + 2) = 0;
     v12 += 12;
-    *v10 = v13;
+    *p_Type = v13;
     v7 = v12;
     result = (unsigned int)v14;
 LABEL_12:
-    a2[7] = v7;
+    a2->IoStatus.Information = v7;
     return result;
   }
   if ( NtfsStatusDebugFlags )

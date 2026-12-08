@@ -32,7 +32,7 @@ char __fastcall ConversationalAgentHelpers::SupportsSuspendOnClose(
   const wchar_t *v14; // [rsp+68h] [rbp-8h]
   unsigned int v15; // [rsp+A8h] [rbp+38h] BYREF
   __int64 v16; // [rsp+B0h] [rbp+40h] BYREF
-  __int64 v17; // [rsp+B8h] [rbp+48h] BYREF
+  RTL_SRWLOCK v17; // [rsp+B8h] [rbp+48h] BYREF
 
   v15 = 1;
   if ( aComMicrosoftWi_3[67] )

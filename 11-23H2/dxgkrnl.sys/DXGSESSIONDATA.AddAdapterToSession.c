@@ -24,8 +24,8 @@ __int64 __fastcall DXGSESSIONDATA::AddAdapterToSession(
   SESSION_ADAPTER *v13; // rcx
   _QWORD *v14; // rax
   int v15; // r14d
-  DXGSESSIONDATA **v16; // rdx
-  DXGSESSIONDATA *v17; // rcx
+  DXGSESSIONDATA ****v16; // rdx
+  DXGSESSIONDATA **v17; // rcx
 
   SessionAdapterFromLuid = DXGSESSIONDATA::GetSessionAdapterFromLuid((DXGSESSIONDATA *)this, a2);
   if ( SessionAdapterFromLuid )
@@ -60,16 +60,16 @@ __int64 __fastcall DXGSESSIONDATA::AddAdapterToSession(
     v15 = SESSION_ADAPTER::Initialize(v13, a3);
     if ( v15 >= 0 )
     {
-      v16 = this[2323];
-      v17 = (DXGSESSIONDATA *)(v11 + 4);
-      if ( *v16 != (DXGSESSIONDATA *)(this + 2322) )
+      v16 = (DXGSESSIONDATA ****)this[2323];
+      v17 = (DXGSESSIONDATA **)(v11 + 4);
+      if ( *v16 != this + 2322 )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)v17 = this + 2322;
+      *v17 = (DXGSESSIONDATA *)(this + 2322);
       v11[5] = v16;
-      *v16 = v17;
-      this[2323] = (DXGSESSIONDATA **)v17;
+      *v16 = (DXGSESSIONDATA ***)v17;
+      this[2323] = v17;
       ++*((_DWORD *)v11 + 12);
       if ( a4 )
       {

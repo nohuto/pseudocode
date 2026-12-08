@@ -17,14 +17,18 @@
  *     ZwOpenKey
  */
 
-__int64 __fastcall PiDevCfgBuildIndirectString(__int64 a1, unsigned __int16 *a2, __int64 a3, UNICODE_STRING *a4)
+__int64 __fastcall PiDevCfgBuildIndirectString(
+        __int64 a1,
+        unsigned __int16 *a2,
+        UNICODE_STRING *a3,
+        UNICODE_STRING *a4)
 {
   unsigned __int64 v8; // rax
   NTSTATUS v9; // ebx
   unsigned int *v10; // rdi
   wchar_t *Buffer; // rsi
   _WORD *v12; // rcx
-  unsigned __int16 v13; // bx
+  __int64 v13; // rbx
   WCHAR *Pool2; // rax
   WCHAR *v15; // rdi
   NTSTATUS RegistryValue; // ebx
@@ -54,13 +58,13 @@ __int64 __fastcall PiDevCfgBuildIndirectString(__int64 a1, unsigned __int16 *a2,
   v28 = 0LL;
   if ( (unsigned int)v8 <= 4 || (v12 = (_WORD *)*((_QWORD *)a2 + 1), *v12 != 37) || v12[(v8 >> 1) - 1] != 37 )
   {
-    if ( PnpDuplicateUnicodeString(a3, (__int64)a2) )
+    if ( PnpDuplicateUnicodeString(a3, (UNICODE_STRING *)a2) )
     {
       if ( !a4 )
       {
         goto LABEL_27;
       }
-      *a4 = *(UNICODE_STRING *)a3;
+      *a4 = *a3;
       goto LABEL_23;
     }
     goto LABEL_37;
@@ -76,7 +80,7 @@ __int64 __fastcall PiDevCfgBuildIndirectString(__int64 a1, unsigned __int16 *a2,
   {
     goto LABEL_12;
   }
-  v13 = *a2 - 4;
+  v13 = (unsigned __int16)(*a2 - 4);
   Pool2 = (WCHAR *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned __int16)(v13 + 2), 'grtS');
   v15 = Pool2;
   if ( !Pool2 )
@@ -85,8 +89,8 @@ LABEL_37:
     v9 = STATUS_INSUFFICIENT_RESOURCES;
     goto LABEL_27;
   }
-  memmove(Pool2, (const void *)(*((_QWORD *)a2 + 1) + 2LL), v13);
-  v15[(unsigned __int64)v13 >> 1] = 0;
+  memmove(Pool2, (const void *)(*((_QWORD *)a2 + 1) + 2LL), (unsigned __int16)v13);
+  v15[(unsigned __int64)(unsigned __int16)v13 >> 1] = 0;
   RegistryValue = IopGetRegistryValue(KeyHandle, v15, 0, &P);
   ExFreePool(v15);
   if ( RegistryValue < 0 )
@@ -156,10 +160,10 @@ LABEL_23:
 LABEL_20:
         v24 = DestinationString;
         DestinationString = 0LL;
-        *(UNICODE_STRING *)a3 = v24;
+        *a3 = v24;
         if ( a4 )
         {
-          RtlInitUnicodeString(a4, (PCWSTR)(*(_QWORD *)(a3 + 8) + 2 * v23));
+          RtlInitUnicodeString(a4, &a3->Buffer[v23]);
         }
         goto LABEL_22;
       }

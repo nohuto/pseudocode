@@ -36,7 +36,7 @@ __int64 __fastcall CcUpdateSharedCacheMapFlag(__int64 a1, int a2, char a3)
   {
     *(_DWORD *)(a1 + 152) &= ~a2;
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v12);
+  result = (__int64)KxReleaseQueuedSpinLock(&v12);
   OldIrql = v12.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -53,7 +53,7 @@ __int64 __fastcall CcUpdateSharedCacheMapFlag(__int64 a1, int a2, char a3)
       SchedulerAssist[5] &= result;
       if ( v11 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

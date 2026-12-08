@@ -171,19 +171,19 @@ LABEL_7:
           if ( (*(_DWORD *)a1 & 4) != 0 )
           {
             v65 = ((v5 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-            MiLockWorkingSetShared(*(_QWORD *)(a1 + 24));
+            MiLockWorkingSetShared(*(_KPROCESS **)(a1 + 24));
             valid = MiLockLowestValidPageTable(v64, v65 << 25 >> 16, v92);
             if ( valid != v65 )
             {
               MiUnlockPageTableInternal(v64, valid);
-              MiUnlockWorkingSetShared(*(_QWORD *)(a1 + 24), *(unsigned __int8 *)(a1 + 7));
+              MiUnlockWorkingSetShared(*(_QWORD *)(a1 + 24), *(_BYTE *)(a1 + 7));
               goto LABEL_9;
             }
             *(_QWORD *)(a1 + 48) = v65;
           }
           else
           {
-            SharedVm = (LONG *)MiGetSharedVm(*(_QWORD *)(a1 + 24));
+            SharedVm = (LONG *)MiGetSharedVm(*(_MMSUPPORT_FULL **)(a1 + 24));
             ExAcquireSpinLockExclusive(SharedVm);
             SharedVm[1] = 0;
             if ( (*(_DWORD *)a1 & 0x400) != 0 )
@@ -444,7 +444,7 @@ LABEL_181:
         while ( v81 != v80 );
         if ( (v80 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v77);
+          KiRemoveSystemWorkPriorityKick((__int64)v77);
         }
       }
       _enable();
@@ -527,8 +527,8 @@ LABEL_32:
           }
           else
           {
-            v22 = *(_QWORD *)(((((__int64)(v5 << 25) >> 16) & 0xFFFFFFFFF000uLL) >> 9) - 0x98000000000LL);
-            if ( (unsigned __int8)((HIBYTE(v22) & 0xF) - 9) <= 1u )
+            v22 = HIBYTE(*(_QWORD *)(((((__int64)(v5 << 25) >> 16) & 0xFFFFFFFFF000uLL) >> 9) - 0x98000000000LL)) & 0xF;
+            if ( (unsigned __int8)(v22 - 9) <= 1u )
             {
               if ( (*(_BYTE *)(v3 + 184) & 7) == 0 )
               {
@@ -544,7 +544,7 @@ LABEL_32:
                 }
               }
             }
-            else if ( (HIBYTE(v22) & 0xF) != 8 || (v20 & 0x8000) != 0 )
+            else if ( (_BYTE)v22 != 8 || (v20 & 0x8000) != 0 )
             {
               goto LABEL_32;
             }
@@ -690,7 +690,7 @@ LABEL_92:
         *(_QWORD *)(a1 + 48) = v5;
       }
       v59 = 0;
-      v60 = MiWalkPageTablesRecursively(a1, (__int64)(v5 << 25) >> 16, (unsigned int)(v6 - 1));
+      v60 = MiWalkPageTablesRecursively(a1, (__int64)(v5 << 25) >> 16, (int)v6 - 1);
       v19 = v96;
       v8 = v60;
       if ( *v96 != v5 )
@@ -759,11 +759,11 @@ LABEL_140:
       {
         if ( (*(_DWORD *)a1 & 4) != 0 )
         {
-          MiLockWorkingSetShared(v3);
+          MiLockWorkingSetShared((_KPROCESS *)v3);
         }
         else
         {
-          v89 = (LONG *)MiGetSharedVm(v3);
+          v89 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)v3);
           ExAcquireSpinLockExclusive(v89);
           v89[1] = 0;
           if ( (*(_DWORD *)a1 & 0x400) != 0 )

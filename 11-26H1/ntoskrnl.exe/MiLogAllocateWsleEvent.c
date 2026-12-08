@@ -14,7 +14,8 @@ __int64 __fastcall MiLogAllocateWsleEvent(__int64 a1, int a2, __int64 a3)
   _KPROCESS *Process; // rdx
   unsigned __int64 v7; // rbx
   int v8; // eax
-  int v9; // r9d
+  __int16 v9; // r9
+  __int64 result; // rax
   __int128 v11; // [rsp+30h] [rbp-48h] BYREF
   __int128 v12; // [rsp+40h] [rbp-38h]
   __int128 *v13; // [rsp+50h] [rbp-28h] BYREF
@@ -55,5 +56,6 @@ __int64 __fastcall MiLogAllocateWsleEvent(__int64 a1, int a2, __int64 a3)
   v14 = v8;
   v13 = &v11;
   v15 = 0;
-  return EtwTraceKernelEvent((unsigned int)&v13, 1, 671088641, v9, 290462468);
+  EtwTraceKernelEvent((__int64)&v13, 1u, 0x28000001u, v9, 0x11501B04u);
+  return result;
 }

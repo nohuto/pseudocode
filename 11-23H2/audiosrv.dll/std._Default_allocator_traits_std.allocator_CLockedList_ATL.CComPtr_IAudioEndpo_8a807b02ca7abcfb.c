@@ -15,12 +15,14 @@ __int64 __fastcall std::_Default_allocator_traits<std::allocator<CLockedList<ATL
         int *a4)
 {
   int v4; // ebx
-  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+  struct IAudioEndpointVolumeCallback *v7; // [rsp+30h] [rbp+8h] BYREF
 
-  v7 = a1;
+  v7 = (struct IAudioEndpointVolumeCallback *)a1;
   v4 = *a4;
-  ATL::CComPtrBase<IAudioEndpointVolumeCallback>::CComPtrBase<IAudioEndpointVolumeCallback>(&v7, *a3);
+  ATL::CComPtrBase<IAudioEndpointVolumeCallback>::CComPtrBase<IAudioEndpointVolumeCallback>(
+    &v7,
+    (struct IAudioEndpointVolumeCallback *)*a3);
   ATL::CComPtrBase<IAudioEndpointVolumeCallback>::CComPtrBase<IAudioEndpointVolumeCallback>((_QWORD *)a2, v7);
   *(_DWORD *)(a2 + 8) = v4;
-  return wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v7);
+  return wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v7);
 }

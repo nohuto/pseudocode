@@ -114,10 +114,10 @@ __int64 __fastcall VrpPreOpenOrCreate(UNICODE_STRING ***a1, void *a2)
   {
     v45 = 0LL;
     String1 = 0LL;
-    VrpGetNextToken(&DestinationString.Length, &v45, (__int64)&String1);
+    VrpGetNextToken(&DestinationString.Length, &v45, &String1);
     if ( RtlEqualUnicodeString(&String1, &VrpRegistryString, 1u) )
     {
-      VrpGetNextToken(&DestinationString.Length, &v45, (__int64)&String1);
+      VrpGetNextToken(&DestinationString.Length, &v45, &String1);
       if ( RtlEqualUnicodeString(&String1, &VrpWcString, 1u) )
       {
         v10 = -1073741790;

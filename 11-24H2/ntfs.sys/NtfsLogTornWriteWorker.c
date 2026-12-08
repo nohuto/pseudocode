@@ -30,8 +30,9 @@ void __fastcall NtfsLogTornWriteWorker(__int64 a1, char *P)
   *(_OWORD *)&v9[7] = 0LL;
   v8 = 0;
   DestinationString = 0LL;
-  *(_WORD *)v9 = 0;
+  v9[0] = 0;
   v11 = 0LL;
+  v9[1] = 0;
   ActivityIdThread = *(LPCGUID *)(a1 + 112);
   if ( ActivityIdThread || (ActivityIdThread = IoGetActivityIdThread()) != 0LL )
   {
@@ -43,7 +44,7 @@ void __fastcall NtfsLogTornWriteWorker(__int64 a1, char *P)
     v13[0] = 0LL;
   }
   NtfsFillVcbVolumeGuid(a1);
-  NtfsRepairGetVolumeId(a1, v4, 1, (__int64)&v9[7], &v8);
+  NtfsRepairGetVolumeId(a1, v4, 1, (UNICODE_STRING *)&v9[7], &v8);
   LOWORD(v6) = 255;
   NtfsBuildPathNameForEventLog(a1, *(_QWORD *)(P + 140), 0LL, 1, v6, &DestinationString, v9);
   if ( P[172] )

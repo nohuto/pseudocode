@@ -71,7 +71,7 @@ __int64 __fastcall ExGetWakeTimerList(_QWORD *a1, _DWORD *a2)
   v7 = KeGetCurrentThread();
   _disable();
   AbEntrySummary = v7->AbEntrySummary;
-  if ( v7->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(0LL, (__int64)v7)) != 0 )
+  if ( v7->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(0LL, v7)) != 0 )
   {
     _BitScanForward(&v9, AbEntrySummary);
     v43 = v9;
@@ -90,7 +90,7 @@ __int64 __fastcall ExGetWakeTimerList(_QWORD *a1, _DWORD *a2)
       while ( v13 != v12 );
       if ( (v12 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -108,7 +108,7 @@ __int64 __fastcall ExGetWakeTimerList(_QWORD *a1, _DWORD *a2)
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpWakeTimerLock, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(&ExpWakeTimerLock, v6, &ExpWakeTimerLock);
+    ExfAcquirePushLockExclusiveEx(&ExpWakeTimerLock, (__int64 *)v6, (__int64)&ExpWakeTimerLock);
   }
   if ( v6 )
   {
@@ -189,7 +189,7 @@ LABEL_22:
           v27[5] &= v28;
           if ( v29 )
           {
-            KiRemoveSystemWorkPriorityKick(v26);
+            KiRemoveSystemWorkPriorityKick((__int64)v26);
           }
           v21 = v34;
         }
@@ -237,7 +237,7 @@ LABEL_46:
 LABEL_47:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpWakeTimerLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExpWakeTimerLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpWakeTimerLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpWakeTimerLock);
   KeLeaveCriticalRegionThread((__int64)CurrentThread);

@@ -73,7 +73,7 @@ void __fastcall HvlEnlightenProcessor(char a1)
       }
       HvlpSetRegister64(589843, v5 | 1);
     }
-    HvlpSetupSchedulerAssist((__int64)CurrentPrcb);
+    HvlpSetupSchedulerAssist(CurrentPrcb);
     v7 = HvlpFlags;
     LpcbByLpIndex = 0LL;
     if ( (HvlpFlags & 2) != 0 )

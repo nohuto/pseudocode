@@ -25,7 +25,7 @@ __int64 __fastcall CAutoplayHandler::Invoke(CAutoplayHandler *this, HWND a2)
   __int64 v7; // rax
   __int64 v8; // rax
   int v9; // eax
-  _QWORD *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   unsigned __int16 v11; // dx
   signed int LastError; // eax
   HRESULT v13; // eax
@@ -147,18 +147,20 @@ __int64 __fastcall CAutoplayHandler::Invoke(CAutoplayHandler *this, HWND a2)
     {
       v9 = (*(__int64 (**)(void))(v8 + 24))();
       v10 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         v11 = 10;
 LABEL_34:
-        WPP_SF_D(v10[2], v11, (__int64)&WPP_5cfb007e7f5b31fb6b150d56335d977a_Traceguids, v9);
+        WPP_SF_D(v10->Logger, v11, (__int64)&WPP_5cfb007e7f5b31fb6b150d56335d977a_Traceguids, v9);
       }
     }
     else
     {
       v9 = (*(__int64 (**)(void))(v8 + 32))();
       v10 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         v11 = 11;
         goto LABEL_34;
@@ -198,13 +200,10 @@ LABEL_34:
     if ( DeviceProperties >= 0 )
     {
       v13 = CoAllowSetForegroundWindow(pUnk, 0LL);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_D(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xCu,
-          (__int64)&WPP_5cfb007e7f5b31fb6b150d56335d977a_Traceguids,
-          v13);
+        WPP_SF_D(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_5cfb007e7f5b31fb6b150d56335d977a_Traceguids, v13);
       }
       DeviceProperties = ((__int64 (__fastcall *)(IUnknown *, _QWORD))pUnk->lpVtbl[1].QueryInterface)(
                            pUnk,

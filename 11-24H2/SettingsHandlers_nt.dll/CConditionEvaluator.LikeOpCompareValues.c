@@ -67,7 +67,7 @@ __int64 __fastcall CConditionEvaluator::LikeOpCompareValues(
   v16 = 0;
   v17 = 1;
   if ( a6
-    && (a7 || !(unsigned int)operator==((__int64)propkey, (__int64)&PKEY_ItemNameDisplay))
+    && (a7 || !(unsigned int)operator==((__int64)propkey, &PKEY_ItemNameDisplay))
     && ((v23 = 0, !a8)
      || (*(int (__fastcall **)(struct IPropertyInfoProvider *, PROPERTYKEY *, int *))(*(_QWORD *)a8 + 24LL))(
           a8,
@@ -97,7 +97,7 @@ __int64 __fastcall CConditionEvaluator::LikeOpCompareValues(
     {
       goto LABEL_24;
     }
-    if ( a7 && (unsigned int)operator==((__int64)propkey, (__int64)&PKEY_ItemNameDisplay) )
+    if ( a7 && (unsigned int)operator==((__int64)propkey, &PKEY_ItemNameDisplay) )
     {
       v19 = 0;
       goto LABEL_25;

@@ -60,7 +60,7 @@ __int64 __fastcall PopDirectedDripsUmDirectedFxAddTestDevice(unsigned int a1, __
         {
           v4 = -1073741670;
         }
-        PopReleaseRwLock(&PopDirectedDripsUmLock);
+        PopReleaseRwLock((UNICODE_STRING *)&PopDirectedDripsUmLock);
       }
     }
     if ( v2 )

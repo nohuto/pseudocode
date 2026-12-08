@@ -133,7 +133,7 @@ __int64 __fastcall NtfsQueryDirectory(__int64 a1, _IRP *a2, __int64 a3, __int64 
   char *v98; // rcx
   __int64 v99; // r9
   _LIST_ENTRY *v100; // rsi
-  char v101; // al
+  __int64 v101; // rax
   ULONG v102; // esi
   _QWORD *v103; // rdi
   __int64 v104; // rax
@@ -147,7 +147,7 @@ __int64 __fastcall NtfsQueryDirectory(__int64 a1, _IRP *a2, __int64 a3, __int64 
   char *v112; // rdx
   __int64 v113; // r9
   __int64 v114; // rdi
-  char v115; // al
+  __int64 v115; // rax
   unsigned __int8 *v116; // rcx
   unsigned __int8 v117; // al
   __int64 v118; // rsi
@@ -177,8 +177,8 @@ __int64 __fastcall NtfsQueryDirectory(__int64 a1, _IRP *a2, __int64 a3, __int64 
   USHORT v142; // ax
   char v143; // al
   _WORD *v144; // rbx
-  char v145; // al
-  char v146; // al
+  __int64 v145; // rax
+  __int64 v146; // rax
   __int64 v147; // rcx
   _ERESOURCE *v148; // rcx
   _WORD *v149; // rbx
@@ -743,7 +743,7 @@ LABEL_85:
   }
   v46 = *((_DWORD *)v38 + 1);
   v197 = (v46 & 1) != 0 && ((v46 & 0x4000000) != 0 || (*(_DWORD *)(*(_QWORD *)(v262 + 184) + 16LL) & 0x400) == 0);
-  Status = TxfSetupTransactionContextFromCcb(v6, (__int64)CurrentStackLocation->FileObject, 0, 0, 0LL);
+  Status = TxfSetupTransactionContextFromCcb(v6, CurrentStackLocation->FileObject, 0, 0, 0LL);
   if ( Status )
   {
     if ( NtfsStatusDebugFlags
@@ -775,7 +775,7 @@ LABEL_85:
     v24 = a2;
     goto LABEL_37;
   }
-  v241 = NtfsMapUserBuffer((__int64)a2, 16);
+  v241 = NtfsMapUserBuffer(a2, 16);
   if ( v199 || v39 )
   {
     v203 = 1;
@@ -1478,9 +1478,9 @@ LABEL_116:
               *(_QWORD *)(v262 + 184),
               854543LL);
           }
-          v101 = 2 * v98[64];
+          v101 = (unsigned __int8)(2 * v98[64]);
           v64[80] = v101;
-          memmove(v64 + 82, v98 + 66, v101);
+          memmove(v64 + 82, v98 + 66, (char)v101);
         }
         else if ( v192 )
         {
@@ -1588,9 +1588,9 @@ LABEL_264:
                 *(_QWORD *)(v114 + 184),
                 854543LL);
             }
-            v115 = 2 * v112[64];
+            v115 = (unsigned __int8)(2 * v112[64]);
             v64[68] = v115;
-            memmove(v64 + 70, v112 + 66, v115);
+            memmove(v64 + 70, v112 + 66, (char)v115);
           }
           else if ( v192 )
           {
@@ -1725,9 +1725,9 @@ LABEL_264:
                 *(_QWORD *)(v262 + 184),
                 854543LL);
             }
-            v145 = 2 * v120[64];
+            v145 = (unsigned __int8)(2 * v120[64]);
             v64[88] = v145;
-            memmove(v64 + 90, v120 + 66, v145);
+            memmove(v64 + 90, v120 + 66, (char)v145);
           }
           else if ( v192 )
           {
@@ -1823,9 +1823,9 @@ LABEL_124:
                 *(_QWORD *)(v262 + 184),
                 854543LL);
             }
-            v146 = 2 * v124[64];
+            v146 = (unsigned __int8)(2 * v124[64]);
             v64[96] = v146;
-            memmove(v64 + 98, v124 + 66, v146);
+            memmove(v64 + 98, v124 + 66, (char)v146);
           }
           else if ( v192 )
           {

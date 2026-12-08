@@ -126,7 +126,7 @@ LABEL_2:
           {
             goto LABEL_8;
           }
-          v21 = (const EVENT_DESCRIPTOR *)&EventVmBusProcessPacketDpcBegin;
+          v21 = &EventVmBusProcessPacketDpcBegin;
           goto LABEL_48;
         }
         WdLogSingleEntry1(2LL, *((int *)v12 + 4));
@@ -240,7 +240,7 @@ LABEL_8:
     {
       goto LABEL_16;
     }
-    v23 = (const EVENT_DESCRIPTOR *)&EventVmBusProcessPacketDpcEnd;
+    v23 = &EventVmBusProcessPacketDpcEnd;
   }
   LODWORD(v31) = v18 != 0LL;
   LODWORD(v30) = v14;

@@ -28,6 +28,6 @@ __int64 __fastcall PermissionsUI::SetCapabilitiesHeader(PermissionsUI *this, int
   {
     v9 = 5524 - (a2 != 0);
   }
-  LoadStringW(&_ImageBase, v9, Buffer, 128);
+  LoadStringW((HINSTANCE)&_ImageBase, v9, Buffer, 128);
   return DUI_SetElementTextAndAccName(Descendent, Buffer, 0LL);
 }

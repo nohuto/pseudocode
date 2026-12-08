@@ -32,7 +32,7 @@ char __fastcall LfsReadRestart(
   char v18; // r15
   _BYTE *v19; // r12
   char *v21; // rbx
-  LARGE_INTEGER v22; // rdi
+  LONGLONG v22; // rdi
   __int64 v23; // rax
   __int64 v24; // r8
   int v25; // r14d
@@ -42,10 +42,10 @@ char __fastcall LfsReadRestart(
   __int64 v30; // [rsp+20h] [rbp-88h]
   PVOID Bcb; // [rsp+50h] [rbp-58h] BYREF
   _DWORD *v32; // [rsp+58h] [rbp-50h] BYREF
-  LARGE_INTEGER v33; // [rsp+60h] [rbp-48h]
+  LONGLONG v33; // [rsp+60h] [rbp-48h]
   char *v34; // [rsp+68h] [rbp-40h]
   __int64 v37; // [rsp+C0h] [rbp+18h]
-  __int64 i; // [rsp+F0h] [rbp+48h]
+  _BYTE *i; // [rsp+F0h] [rbp+48h]
 
   v37 = a3;
   v15 = a1;
@@ -62,16 +62,16 @@ char __fastcall LfsReadRestart(
   *a11 = 0;
   *a12 = 0;
   *a13 = 0;
-  v22.QuadPart = -(__int64)(a4 == 0) & 0x200;
+  v22 = -(__int64)(a4 == 0) & 0x200;
   v33 = v22;
-  for ( i = -(__int64)(a4 != 0) & 0x200; ; i = 0LL )
+  for ( i = (_BYTE *)(-(__int64)(a4 != 0) & 0x200); ; i = 0LL )
   {
     v23 = a3;
     if ( a3 >= 0x10000 )
     {
       v23 = 0x10000LL;
     }
-    if ( v22.QuadPart >= v23 )
+    if ( v22 >= v23 )
     {
       break;
     }
@@ -82,7 +82,7 @@ char __fastcall LfsReadRestart(
       Bcb = 0LL;
     }
     LOBYTE(v30) = 1;
-    if ( (int)LfsPinOrMapData(v15, v22, 0x200u, 1, v30, 1, &a10, (PVOID *)&v32, &Bcb, a15) >= 0 )
+    if ( (int)LfsPinOrMapData(v15, (LARGE_INTEGER)v22, 0x200u, 1, v30, 1, &a10, (PVOID *)&v32, &Bcb, a15) >= 0 )
     {
       v24 = (__int64)v32;
       v25 = *v32;
@@ -103,8 +103,8 @@ LABEL_31:
         goto LABEL_32;
       }
       *v19 = 0;
-      *a5 = v22;
-      if ( !LfsIsRestartPageHeaderValid(a2, v22.QuadPart, v24, v21, a13) || !LfsIsRestartAreaValid((__int64)v32, *v21) )
+      a5->QuadPart = v22;
+      if ( !LfsIsRestartPageHeaderValid(a2, v22, v24, v21, a13) || !LfsIsRestartAreaValid((__int64)v32, *v21) )
       {
         goto LABEL_24;
       }
@@ -121,7 +121,7 @@ LABEL_31:
         CcUnpinData(Bcb);
         Bcb = 0LL;
         LOBYTE(v30) = 1;
-        if ( (int)LfsPinOrMapData(a1, v22, v27, 1, v30, 1, &a10, (PVOID *)&v32, &Bcb, a15) >= 0 )
+        if ( (int)LfsPinOrMapData(a1, (LARGE_INTEGER)v22, v27, 1, v30, 1, &a10, (PVOID *)&v32, &Bcb, a15) >= 0 )
         {
           v26 = v32;
           if ( LfsIsClientAreaValid((__int64)v32, *a11, (char)a10) )
@@ -160,7 +160,7 @@ LABEL_27:
       goto LABEL_31;
     }
 LABEL_32:
-    v22.QuadPart = i + 2 * v22.QuadPart;
+    v22 = (LONGLONG)&i[2 * v22];
     v33 = v22;
     v17 = Bcb;
     a3 = v37;

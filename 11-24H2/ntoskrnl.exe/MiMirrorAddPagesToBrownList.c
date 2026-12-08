@@ -54,5 +54,5 @@ LABEL_4:
     _InterlockedAnd(v6, v8);
   }
 LABEL_5:
-  RtlSetBitsEx((__int64)xmmword_140E30210, a1, a2);
+  RtlSetBitsEx((_RTL_BITMAP_EX *)xmmword_140E30210, a1, a2);
 }

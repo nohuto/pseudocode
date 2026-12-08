@@ -115,7 +115,7 @@ void __fastcall CApplicationManager::_HandleViewNavigationRequested(
       punk = 0LL;
       v48 = 2;
       v13 = *(__int64 (__fastcall **)(RTL_SRWLOCK *, struct _GUID *, void **))(*((_QWORD *)this + 6) + 32LL);
-      v14 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+      v14 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
       if ( v13 == CWRLObjectWithGITSite::GetSite )
       {
         CWRLObjectWithGITSite::GetSite(v12, &GUID_00000000_0000_0000_c000_000000000046, (void **)v14);
@@ -146,7 +146,7 @@ void __fastcall CApplicationManager::_HandleViewNavigationRequested(
         v42 = 0LL;
         v48 = 9;
         v17 = (__int64 (__fastcall *)(RTL_SRWLOCK *, struct _GUID *, void **))*((_QWORD *)v12->Ptr + 4);
-        v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v42);
+        v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v42);
         if ( v17 == CWRLObjectWithGITSite::GetSite )
         {
           CWRLObjectWithGITSite::GetSite(v12, &GUID_00000000_0000_0000_c000_000000000046, (void **)v18);

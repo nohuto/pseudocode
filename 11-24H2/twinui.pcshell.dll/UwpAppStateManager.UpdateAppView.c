@@ -88,7 +88,7 @@ void __fastcall UwpAppStateManager::UpdateAppView(
   Data1 = 0;
   wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v24, (RTL_SRWLOCK *)(a1 + 56));
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-    a1 + 64,
+    (RTL_SRWLOCK *)(a1 + 64),
     v28,
     (unsigned __int16 *)v30);
   v13 = v29;
@@ -129,7 +129,7 @@ void __fastcall UwpAppStateManager::UpdateAppView(
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_63936355>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_63936355>::GetImpl'::`2'::impl) )
       {
         std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-          a1 + 96,
+          (RTL_SRWLOCK *)(a1 + 96),
           v28,
           (unsigned __int16 *)v30);
         v17 = (struct _GUID *)v29;

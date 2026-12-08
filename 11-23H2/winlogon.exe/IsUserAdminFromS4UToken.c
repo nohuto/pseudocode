@@ -18,16 +18,12 @@ _BOOL8 __fastcall IsUserAdminFromS4UToken(HANDLE TokenHandle)
   cbSid[0] = 68;
   if ( CreateWellKnownSid(WinBuiltinAdministratorsSid, 0LL, pSid, cbSid)
     && !CheckTokenMembership(TokenHandle, pSid, &IsMember)
-    && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     LastError = GetLastError();
-    WPP_SF_D(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x12u,
-      (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
-      LastError);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, LastError);
   }
   return IsMember;
 }

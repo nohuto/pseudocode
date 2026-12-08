@@ -218,11 +218,7 @@ LABEL_24:
               RaUnitSetAtaPassThroughCdb((__int64)MasterIrp, v27);
               v21->Tail.Overlay.CurrentStackLocation[-1].Parameters.WMI.ProviderId = (unsigned __int64)Srb;
               RaSendIrpSynchronous(*(PDEVICE_OBJECT *)(a1 + 8), v21);
-              RaUnitAtaPassThroughMarshalResults(
-                (__int64)Srb,
-                (unsigned __int16 *)MasterIrp,
-                a3,
-                (__int64)&a2->IoStatus);
+              RaUnitAtaPassThroughMarshalResults((__int64)Srb, (unsigned __int16 *)MasterIrp, a3, &a2->IoStatus);
               if ( IoIs32bitProcess(a2) )
               {
                 v30 = a2->AssociatedIrp.MasterIrp;

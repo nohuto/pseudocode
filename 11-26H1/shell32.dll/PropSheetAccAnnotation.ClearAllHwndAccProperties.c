@@ -61,6 +61,6 @@ void __fastcall PropSheetAccAnnotation::ClearAllHwndAccProperties(HWND *this)
         }
       }
     }
-    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this);
+    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this);
   }
 }

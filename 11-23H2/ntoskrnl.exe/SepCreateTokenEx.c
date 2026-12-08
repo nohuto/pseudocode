@@ -58,13 +58,13 @@ __int64 __fastcall SepCreateTokenEx(
         _DWORD *a23,
         char a24)
 {
-  PSID_AND_ATTRIBUTES v24; // rdi
+  _SID_AND_ATTRIBUTES *v24; // rdi
   PSID v27; // r15
-  unsigned int v28; // r13d
+  ULONG v28; // r13d
   __int64 result; // rax
   PSID Sid; // r14
-  unsigned int v31; // ebx
-  unsigned int v32; // esi
+  ULONG v31; // ebx
+  ULONG v32; // esi
   __int64 v33; // rax
   PSID v34; // rbx
   BOOLEAN v35; // al
@@ -191,7 +191,7 @@ __int64 __fastcall SepCreateTokenEx(
   v102 = 0;
   v101 = 0;
   P = 0LL;
-  result = SeCaptureObjectAttributeSecurityDescriptorPresent((__int64)a4, a2, &v101);
+  result = SeCaptureObjectAttributeSecurityDescriptorPresent((POBJECT_ATTRIBUTES)a4, a2, &v101);
   if ( (int)result >= 0 )
   {
     Sid = a9->Sid;
@@ -589,7 +589,7 @@ LABEL_37:
       v77 = Src;
       if ( SepTokenSidSharingEnabled )
       {
-        inserted = SepSetTokenUserAndGroups((__int64)v69, (__int64)Src, v28, (__int64)v123, v107);
+        inserted = SepSetTokenUserAndGroups((__int64)v69, Src, v28, (__int64)v123, v107);
         if ( inserted < 0 )
         {
           goto LABEL_70;

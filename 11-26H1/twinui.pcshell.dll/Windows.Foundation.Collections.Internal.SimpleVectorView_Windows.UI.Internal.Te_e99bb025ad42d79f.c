@@ -19,7 +19,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::SimpleVectorView<
 
   v8 = a2;
   *a2 = 0;
-  v3 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v7, a1, (__int64)&v8);
+  v3 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+         (struct tagRECT *)v7,
+         a1,
+         (__int64)&v8);
   v4 = *(_DWORD *)(a1 + 48);
   v5 = *(_QWORD *)(a1 + 40);
   if ( v4 < 0 )

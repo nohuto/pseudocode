@@ -25,7 +25,7 @@
 __int64 __fastcall PspSetJobIoRateControl(unsigned __int64 a1, __int64 a2)
 {
   struct _KTHREAD *CurrentThread; // r15
-  volatile signed __int64 *v3; // r13
+  _EX_RUNDOWN_REF *v3; // r13
   int v4; // edi
   __int64 v7; // r12
   unsigned int v8; // r14d
@@ -79,7 +79,7 @@ __int64 __fastcall PspSetJobIoRateControl(unsigned __int64 a1, __int64 a2)
   __int64 v57; // [rsp+168h] [rbp+68h]
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (volatile signed __int64 *)(a1 + 1728);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 1728);
   v4 = 0;
   v19 = 0LL;
   v7 = -1LL;
@@ -91,7 +91,7 @@ __int64 __fastcall PspSetJobIoRateControl(unsigned __int64 a1, __int64 a2)
   v8 = 1;
   if ( (*(_DWORD *)(a2 + 36) & 1) != 0 )
   {
-    PspLockRootJobExclusive(a1, (__int64)CurrentThread, &v19);
+    PspLockRootJobExclusive(a1, CurrentThread, &v19);
     PspLockJobConditionally(a1, &v19);
     LOBYTE(v9) = 1;
     v4 = PspSetJobIoAttribution((_QWORD *)a1, v9, 0, 1u);
@@ -99,11 +99,11 @@ __int64 __fastcall PspSetJobIoRateControl(unsigned __int64 a1, __int64 a2)
     {
 LABEL_12:
       PspUnlockJobConditionally(a1, &v19);
-      PspUnlockJob(v19, (__int64)CurrentThread);
+      PspUnlockJob(v19, CurrentThread);
       goto LABEL_13;
     }
     PspUnlockJobConditionally(a1, &v19);
-    PspUnlockJob(v19, (__int64)CurrentThread);
+    PspUnlockJob(v19, CurrentThread);
     v4 = 0;
     if ( *(_QWORD *)(a2 + 24) )
     {
@@ -136,7 +136,7 @@ LABEL_8:
       if ( v4 < 0 )
       {
 LABEL_11:
-        PspLockRootJobExclusive(a1, (__int64)CurrentThread, &v19);
+        PspLockRootJobExclusive(a1, CurrentThread, &v19);
         PspLockJobConditionally(a1, &v19);
         PspSetJobIoAttribution((_QWORD *)a1, 0LL, 0, v8);
         goto LABEL_12;
@@ -164,7 +164,7 @@ LABEL_10:
     goto LABEL_11;
   }
 LABEL_13:
-  v10 = _InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL);
+  v10 = _InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v10 & 2) != 0 && (v10 & 4) == 0 )
   {
     ExfTryToWakePushLock(v3);

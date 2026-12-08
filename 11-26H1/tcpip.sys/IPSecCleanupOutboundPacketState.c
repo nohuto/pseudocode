@@ -28,5 +28,5 @@ __int64 __fastcall IPSecCleanupOutboundPacketState(__int64 a1)
     IPSecUnPendPacket(-1073741595, v3, 0LL);
   }
   IPSecDestroyOutboundSessionContext((char *)SecurityContext);
-  return IpSecSetSecurityContext(a1, 0LL);
+  return IpSecSetSecurityContext((NET_BUFFER_LIST *)a1, 0LL);
 }

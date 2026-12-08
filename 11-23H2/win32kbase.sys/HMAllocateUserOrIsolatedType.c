@@ -16,7 +16,7 @@
 
 PVOID __fastcall HMAllocateUserOrIsolatedType(SIZE_T NumberOfBytes, __int16 a2, unsigned __int8 a3)
 {
-  SIZE_T v3; // rbx
+  unsigned __int64 v3; // rbx
   NSInstrumentation::CLeakTrackingAllocator *v4; // rdi
   unsigned __int64 v5; // rsi
   int v6; // eax

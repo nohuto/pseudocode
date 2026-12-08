@@ -72,7 +72,7 @@ void __fastcall PspRemoveProcessFromJobChain(PEPROCESS Process, _QWORD *a2, unsi
     }
     v9 = 1;
     PspLockRootJobFromProcess((__int64)Process, (__int64)CurrentThread, &v17, &v18);
-    if ( (PerfGlobalGroupMask & 0x80000) != 0 )
+    if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
     {
       EtwTraceJobRemoveProcess((__int64)Process, v6, a4);
     }
@@ -151,7 +151,7 @@ LABEL_37:
     {
       PspUnlinkJobProcess(v11, (__int64)Process);
       PspUnlockJobExclusiveUnlessRoot(v11);
-      PspUnlockJobExclusive(v18, (__int64)CurrentThread);
+      PspUnlockJobExclusive(v18, CurrentThread);
     }
     else
     {
@@ -168,7 +168,7 @@ LABEL_37:
         }
       }
       PspUnlockJobExclusiveUnlessRoot(v11);
-      PspUnlockJobExclusive(v18, (__int64)CurrentThread);
+      PspUnlockJobExclusive(v18, CurrentThread);
       --CurrentThread->KernelApcDisable;
       if ( (unsigned int)Feature_ProcesDirectSwap__private_IsEnabledDeviceUsageNoInline() )
       {
@@ -178,7 +178,7 @@ LABEL_37:
       {
         PspChangeProcessExecutionStateLegacy(Process);
       }
-      KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+      KiLeaveCriticalRegionUnsafe(CurrentThread);
     }
   }
 }

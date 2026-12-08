@@ -33,7 +33,7 @@ void __fastcall PaintBatch::PaintMonitor(
   int v15; // [rsp+48h] [rbp-C0h] BYREF
   __int64 v16; // [rsp+50h] [rbp-B8h] BYREF
   int v17; // [rsp+58h] [rbp-B0h]
-  __int128 v18; // [rsp+5Ch] [rbp-ACh]
+  struct tagRECT v18; // [rsp+5Ch] [rbp-ACh]
   float v19; // [rsp+6Ch] [rbp-9Ch]
   bool v20; // [rsp+70h] [rbp-98h]
   int v21; // [rsp+71h] [rbp-97h]
@@ -66,7 +66,7 @@ void __fastcall PaintBatch::PaintMonitor(
   {
     PaintBatch::ConvertGdiBitsToWicBitmap((__int64)this, &v16, a2);
     v17 = a3;
-    v18 = (__int128)*a4;
+    v18 = *a4;
     v19 = DpiScaleFactor;
     v20 = a6;
     v21 = 0;
@@ -83,7 +83,7 @@ void __fastcall PaintBatch::PaintMonitor(
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xE7,
-      (unsigned int)"shell\\shell32\\unicpp\\wallpaper2.cpp",
+      (__int64)"shell\\shell32\\unicpp\\wallpaper2.cpp",
       v12);
   }
   wil::com_ptr_t<tip2::details::merged_data<_tip_PaintWallpaperTest,_tip_PaintWallpaperTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_PaintWallpaperTest,_tip_PaintWallpaperTest>,wil::err_returncode_policy>(&v27);

@@ -14,7 +14,7 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Data_Json_IJsonObjectWithDefault
         __int64 *a1,
         _QWORD *a2,
         _QWORD *a3,
-        _QWORD *a4)
+        struct IUnknown *a4)
 {
   __int64 v7; // rcx
   __int64 v8; // rdi
@@ -40,7 +40,11 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Data_Json_IJsonObjectWithDefault
     v8 = 0LL;
   }
   v11 = v7;
-  v9 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, __int64 *))(*(_QWORD *)v7 + 72LL))(v7, *a3, *a4, &v12);
+  v9 = (*(__int64 (__fastcall **)(__int64, _QWORD, struct IUnknownVtbl *, __int64 *))(*(_QWORD *)v7 + 72LL))(
+         v7,
+         *a3,
+         a4->lpVtbl,
+         &v12);
   if ( v9 < 0 )
   {
     winrt::throw_hresult(v9);

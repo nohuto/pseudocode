@@ -16,7 +16,7 @@ void __fastcall ExpWorkerFactoryCompletionPacketRoutine(_IO_MINI_COMPLETION_PACK
 {
   unsigned __int8 CurrentIrql; // si
   int v4; // edi
-  _QWORD *v5; // rdx
+  struct _KLOCK_ENTRY *v5; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-48h] BYREF
 
   LockHandle.LockQueue.Lock = (unsigned __int64 *volatile)Context;
@@ -35,7 +35,7 @@ void __fastcall ExpWorkerFactoryCompletionPacketRoutine(_IO_MINI_COMPLETION_PACK
   LockHandle.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v5 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)Context, (__int64)&LockHandle);
+    v5 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)Context, (__int64)&LockHandle);
     if ( v5 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v5);

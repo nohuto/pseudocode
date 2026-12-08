@@ -17,7 +17,7 @@ __int64 __fastcall CActivatedEventArgsWithViewIdBase::put_ActivationViewSwitcher
         struct IUnknown *a2)
 {
   unsigned int v4; // esi
-  struct IUnknown *Ptr; // [rsp+30h] [rbp+8h] BYREF
+  void *Ptr; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v7; // [rsp+40h] [rbp+18h] BYREF
 
   wil::AcquireSRWLockExclusive(&v7, this + 5);
@@ -36,7 +36,7 @@ __int64 __fastcall CActivatedEventArgsWithViewIdBase::put_ActivationViewSwitcher
     {
       Ptr = a2;
       Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalAddRef((__int64 *)&Ptr);
-      Ptr = (struct IUnknown *)this[2].Ptr;
+      Ptr = this[2].Ptr;
       this[2].Ptr = a2;
       Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalRelease((__int64 *)&Ptr);
     }

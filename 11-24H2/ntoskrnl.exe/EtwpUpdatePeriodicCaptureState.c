@@ -24,7 +24,7 @@ __int64 __fastcall EtwpUpdatePeriodicCaptureState(__int64 a1, unsigned int a2, u
 {
   __int64 v4; // r15
   int v5; // esi
-  _QWORD *CurrentServerSiloGlobals; // rax
+  struct _ETW_SILODRIVERSTATE **CurrentServerSiloGlobals; // rax
   unsigned int v8; // edx
   unsigned int *v9; // rax
   unsigned int *v10; // rbp
@@ -43,7 +43,7 @@ __int64 __fastcall EtwpUpdatePeriodicCaptureState(__int64 a1, unsigned int a2, u
   v4 = a3;
   Parameters = 0LL;
   v5 = 0;
-  CurrentServerSiloGlobals = PsGetCurrentServerSiloGlobals();
+  CurrentServerSiloGlobals = (struct _ETW_SILODRIVERSTATE **)PsGetCurrentServerSiloGlobals();
   v9 = EtwpAcquireLoggerContextByLoggerId(CurrentServerSiloGlobals[104], v8, 0);
   v10 = v9;
   if ( v9 )
@@ -119,7 +119,7 @@ LABEL_36:
         memmove(v17, a4, 16 * v4);
         if ( !*v16 )
         {
-          Timer = ExAllocateTimer(PeriodicCaptureStateTimerCallback, v10, 8u);
+          Timer = ExAllocateTimer((PEXT_CALLBACK)PeriodicCaptureStateTimerCallback, v10, 8u);
           *v16 = Timer;
           if ( !Timer )
           {

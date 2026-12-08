@@ -154,7 +154,7 @@ LABEL_11:
         memset_0(v27, 0, 16LL * v22);
         for ( i = 0; i < 2; ++i )
         {
-          *(_BYTE *)(((unsigned __int64)&v35 & 0xFFFFFFFFFFFFFFC0uLL) + 0x6E + (unsigned int)i) = 0;
+          *(_BYTE *)(((unsigned __int64)&v35 & 0xFFFFFFFFFFFFFFC0uLL) + (unsigned int)i + 0x6E) = 0;
           for ( j = 0LL; j != 2; ++j )
           {
             *(_DWORD *)(((unsigned __int64)&v35 & 0xFFFFFFFFFFFFFFC0uLL) + 0x88 + 4LL * (unsigned int)i + 8 * j) = 0;
@@ -182,7 +182,7 @@ LABEL_11:
         *(_QWORD *)(((unsigned __int64)&v35 & 0xFFFFFFFFFFFFFFC0uLL) + 0x70) = 1LL;
         do
         {
-          *(_BYTE *)(((unsigned __int64)&v35 & 0xFFFFFFFFFFFFFFC0uLL) + 0x6E + (unsigned int)v30) = 0;
+          *(_BYTE *)(((unsigned __int64)&v35 & 0xFFFFFFFFFFFFFFC0uLL) + (unsigned int)v30 + 0x6E) = 0;
           for ( k = 0LL; k != 2; ++k )
           {
             *(_DWORD *)(((unsigned __int64)&v35 & 0xFFFFFFFFFFFFFFC0uLL) + 0x88 + 4LL * (unsigned int)v30 + 8 * k) = 1;

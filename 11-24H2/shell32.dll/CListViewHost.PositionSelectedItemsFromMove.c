@@ -51,7 +51,7 @@ __int64 __fastcall CListViewHost::PositionSelectedItemsFromMove(
   const char *v24; // [rsp+68h] [rbp-98h]
   const char *v25; // [rsp+70h] [rbp-90h]
   __int16 v26; // [rsp+78h] [rbp-88h]
-  _QWORD v27[7]; // [rsp+80h] [rbp-80h] BYREF
+  struct DiagnosticsInfo v27[7]; // [rsp+80h] [rbp-80h] BYREF
   struct DiagnosticsInfo v28; // [rsp+B8h] [rbp-48h] BYREF
   _DWORD v29[4]; // [rsp+C0h] [rbp-40h] BYREF
   void **v30; // [rsp+D0h] [rbp-30h] BYREF

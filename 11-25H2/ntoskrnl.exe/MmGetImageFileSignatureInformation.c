@@ -11,14 +11,14 @@
 
 char __fastcall MmGetImageFileSignatureInformation(__int64 a1)
 {
-  _QWORD *v1; // rcx
+  SECTION_OBJECT_POINTERS *v1; // rcx
   char v2; // bl
   __int64 v3; // rax
   ULONG_PTR v4; // rdi
   unsigned __int8 v5; // dl
   unsigned __int8 v7; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *(_QWORD **)(a1 + 40);
+  v1 = *(SECTION_OBJECT_POINTERS **)(a1 + 40);
   v2 = 0;
   v7 = 0;
   if ( !v1 )

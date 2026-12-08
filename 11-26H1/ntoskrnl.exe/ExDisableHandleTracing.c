@@ -14,7 +14,7 @@ void __fastcall ExDisableHandleTracing(__int64 a1, __int64 a2, __int64 a3, struc
   _DWORD *v6; // rdi
 
   CurrentThread = KeGetCurrentThread();
-  ExpLockHandleTableExclusive(a1, (__int64)CurrentThread, a3, a4);
+  ExpLockHandleTableExclusive(a1, CurrentThread, a3, a4);
   v6 = *(_DWORD **)(a1 + 96);
   *(_QWORD *)(a1 + 96) = 0LL;
   if ( v6 && (v6[2] & 8) == 0 )

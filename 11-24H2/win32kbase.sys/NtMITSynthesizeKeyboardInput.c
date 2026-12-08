@@ -26,27 +26,27 @@ __int64 __fastcall NtMITSynthesizeKeyboardInput(__int64 a1, volatile void *a2, v
   int v6; // edi
   unsigned int v7; // esi
   __int64 UserSessionState; // r14
+  __int64 v9; // rcx
   struct _W32THREADNONPAGED *CurrentThreadWin32Thread; // rbx
-  unsigned __int64 v10; // r8
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // rax
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 *v21; // rax
-  int v22; // ecx
-  void (__fastcall *v23)(char *, int *); // rax
+  unsigned __int64 v11; // r8
+  __int64 v12; // rdx
+  __int64 v13; // r8
+  __int64 v14; // rax
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // r8
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // r8
+  __int64 *v22; // rax
+  int v23; // ecx
+  void (__fastcall *v24)(char *, int *); // rax
   __int64 CurrentProcessWow64Process; // rax
-  int v25; // eax
-  int v26; // r15d
-  int v27; // r14d
-  int v28; // r13d
-  __int64 v29; // rax
-  unsigned __int64 v30; // r8
+  int v26; // eax
+  int v27; // r15d
+  int v28; // r14d
+  int v29; // r13d
+  __int64 v30; // rax
   __int64 v31; // rcx
   __int64 v32; // rdx
   __int64 v33; // rax
@@ -63,33 +63,33 @@ __int64 __fastcall NtMITSynthesizeKeyboardInput(__int64 a1, volatile void *a2, v
   v6 = 0;
   v7 = 0;
   v34 = 0;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  CurrentThreadWin32Thread = (struct _W32THREADNONPAGED *)PsGetCurrentThreadWin32Thread();
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  CurrentThreadWin32Thread = (struct _W32THREADNONPAGED *)PsGetCurrentThreadWin32Thread(v9);
   KeEnterCriticalRegion();
   _lambda_63b61c2369133a205197eda5bd671ee7_::_lambda_invoker_cdecl_(
     *(struct _FAST_ERESOURCE **)UserSessionState,
     CurrentThreadWin32Thread,
-    v10);
-  v13 = *(_QWORD *)CurrentThreadWin32Thread;
+    v11);
+  v14 = *(_QWORD *)CurrentThreadWin32Thread;
   if ( *(_QWORD *)CurrentThreadWin32Thread )
   {
-    *(_BYTE *)(v13 + 1796) = 1;
+    *(_BYTE *)(v14 + 1796) = 1;
   }
   else
   {
-    v13 = 0LL;
+    v14 = 0LL;
   }
-  *(_QWORD *)(UserSessionState + 16) = v13;
-  if ( v13 )
+  *(_QWORD *)(UserSessionState + 16) = v14;
+  if ( v14 )
   {
-    DestroySharedUserCritDeferredUnlockList(UserSessionState + 20872, v11, v12);
+    DestroySharedUserCritDeferredUnlockList(UserSessionState + 20872, v12, v13);
     DestroyDeferredUnlockObjectAssignmentList((_QWORD *)(UserSessionState + 20928));
     DestroyDeferredUnlockObjectAssignmentList((_QWORD *)(UserSessionState + 20912));
   }
   memset(v41, 0, sizeof(v41));
-  if ( !IsInputThread(v15, v14, v16) )
+  if ( !IsInputThread(v16, v15, v17) )
   {
-    v22 = 5;
+    v23 = 5;
     goto LABEL_17;
   }
   memset(Destination, 0, 0x40uLL);
@@ -103,10 +103,10 @@ __int64 __fastcall NtMITSynthesizeKeyboardInput(__int64 a1, volatile void *a2, v
     v34 = 0;
     if ( DWORD1(Destination[1]) == 2 )
     {
-      v23 = *(void (__fastcall **)(char *, int *))(W32GetUserSessionState(v18, v17, v19) + 20744);
-      if ( v23 )
+      v24 = *(void (__fastcall **)(char *, int *))(W32GetUserSessionState(v19, v18) + 20744);
+      if ( v24 )
       {
-        v23((char *)&v41[1] + 8, &v34);
+        v24((char *)&v41[1] + 8, &v34);
       }
     }
     else
@@ -126,17 +126,17 @@ __int64 __fastcall NtMITSynthesizeKeyboardInput(__int64 a1, volatile void *a2, v
     {
       goto LABEL_10;
     }
-    v21 = (__int64 *)HMValidateHandleWithDescriptor(*((__int64 *)&Destination[2] + 1), 0x13u, 0);
-    if ( !*((_QWORD *)&v41[2] + 1) || v21 )
+    v22 = (__int64 *)HMValidateHandleWithDescriptor(*((__int64 *)&Destination[2] + 1), 0x13u, 0);
+    if ( !*((_QWORD *)&v41[2] + 1) || v22 )
     {
-      ProcessKeyboardInjectedInput((__int64)v41, v21, (__int64)&v41[3]);
+      ProcessKeyboardInjectedInput((__int64)v41, v22, (__int64)&v41[3]);
       v7 = 1;
       goto LABEL_10;
     }
     v7 = 0;
-    v22 = 6;
+    v23 = 6;
 LABEL_17:
-    UserSetLastError(v22);
+    UserSetLastError(v23);
     goto LABEL_10;
   }
   xxxUpdateGlobalsAndSendKeyEvent(
@@ -156,51 +156,50 @@ LABEL_17:
   v7 = 1;
   if ( a3 )
   {
-    CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
+    CurrentProcessWow64Process = PsGetCurrentProcessWow64Process(v19);
     ProbeForWrite(a3, 0x100uLL, CurrentProcessWow64Process != 0 ? 1 : 4);
     v35 = 0;
-    v25 = 0;
-    v36 = 0;
     v26 = 0;
-    v37 = 0;
+    v36 = 0;
     v27 = 0;
+    v37 = 0;
     v28 = 0;
+    v29 = 0;
     v38 = 0;
-    while ( v25 < 256 )
+    while ( v26 < 256 )
     {
-      v29 = W32GetUserSessionState(v18, v17, v19);
+      v30 = W32GetUserSessionState(v19, v18);
       v35 = v6 & 3;
-      v30 = (unsigned __int64)(unsigned __int8)v6 >> 2;
-      v39 = v30;
+      v39 = (unsigned __int64)(unsigned __int8)v6 >> 2;
       v31 = (unsigned int)(2 * v35);
       v32 = (unsigned int)(1 << (2 * v35));
-      if ( ((unsigned __int8)v32 & *(_BYTE *)(v30 + v29 + 15356)) != 0 )
+      if ( ((unsigned __int8)v32 & *(_BYTE *)(v39 + v30 + 15356)) != 0 )
       {
         LOBYTE(v31) = *((_BYTE *)a3 + v36) | 0x80;
-        *((_BYTE *)a3 + v27) = v31;
-        v26 = v37;
-        v28 = v38;
+        *((_BYTE *)a3 + v28) = v31;
+        v27 = v37;
+        v29 = v38;
       }
-      v33 = W32GetUserSessionState(v31, v32, v30);
-      v17 = (unsigned int)(1 << (2 * v35 + 1));
-      v18 = v39;
-      if ( ((unsigned __int8)v17 & *(_BYTE *)(v33 + v39 + 15356)) != 0 )
+      v33 = W32GetUserSessionState(v31, v32);
+      v18 = (unsigned int)(1 << (2 * v35 + 1));
+      v19 = v39;
+      if ( ((unsigned __int8)v18 & *(_BYTE *)(v33 + v39 + 15356)) != 0 )
       {
-        LOBYTE(v18) = *((_BYTE *)a3 + v26) | 1;
-        *((_BYTE *)a3 + v28) = v18;
+        LOBYTE(v19) = *((_BYTE *)a3 + v27) | 1;
+        *((_BYTE *)a3 + v29) = v19;
       }
-      v25 = v6 + 1;
-      v27 = v25;
+      v26 = v6 + 1;
+      v28 = v26;
       ++v6;
-      v35 = v25;
-      v36 = v25;
-      v26 = v25;
-      v37 = v25;
-      v28 = v25;
-      v38 = v25;
+      v35 = v26;
+      v36 = v26;
+      v27 = v26;
+      v37 = v26;
+      v29 = v26;
+      v38 = v26;
     }
   }
 LABEL_10:
-  UserSessionSwitchLeaveCritWithNonPaged(v18, v17, v19);
+  UserSessionSwitchLeaveCritWithNonPaged(v19, v18, v20);
   return v7;
 }

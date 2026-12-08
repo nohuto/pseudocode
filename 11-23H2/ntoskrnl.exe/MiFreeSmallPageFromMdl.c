@@ -104,7 +104,7 @@ LABEL_19:
         SchedulerAssist[5] &= v19;
         if ( v15 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

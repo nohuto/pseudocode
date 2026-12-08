@@ -63,16 +63,16 @@ __int64 RIMAddNonPnpDeviceOfTypeUsingSuppliedFileHandle(char *a1, const UNICODE_
   _QWORD v40[4]; // [rsp+C0h] [rbp-E8h] BYREF
   __m128i BackTrace[10]; // [rsp+E0h] [rbp-C8h] BYREF
   __int64 v43; // [rsp+1C8h] [rbp+20h] BYREF
-  va_list va; // [rsp+1C8h] [rbp+20h]
-  __int64 v45; // [rsp+1D0h] [rbp+28h]
-  _QWORD *v46; // [rsp+1D8h] [rbp+30h]
+  __int64 v44; // [rsp+1D0h] [rbp+28h]
+  _QWORD *v45; // [rsp+1D8h] [rbp+30h]
   va_list va1; // [rsp+1E0h] [rbp+38h] BYREF
+  va_list va; // [rsp+1C8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v43 = va_arg(va1, _QWORD);
-  v45 = va_arg(va1, _QWORD);
-  v46 = va_arg(va1, _QWORD *);
+  v44 = va_arg(va1, _QWORD);
+  v45 = va_arg(va1, _QWORD *);
   v3 = v43;
   Object = 0LL;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -146,8 +146,8 @@ __int64 RIMAddNonPnpDeviceOfTypeUsingSuppliedFileHandle(char *a1, const UNICODE_
         SourceString = 0LL;
         p_DestinationString = 0LL;
         DestinationString = 0LL;
-        v11 = v45;
-        if ( !(_DWORD)v45 )
+        v11 = v44;
+        if ( !(_DWORD)v44 )
         {
           p_DestinationString = a2;
 LABEL_68:
@@ -162,12 +162,12 @@ LABEL_68:
               if ( v9 >= 0 )
               {
                 rimDoRimDevChange((__int64)v10, v43, 2);
-                v23 = v46;
-                if ( v46 )
+                v23 = v45;
+                if ( v45 )
                 {
                   if ( v11 )
                   {
-                    if ( (unsigned __int64)v46 >= MmUserProbeAddress )
+                    if ( (unsigned __int64)v45 >= MmUserProbeAddress )
                     {
                       v23 = (_QWORD *)MmUserProbeAddress;
                     }
@@ -175,7 +175,7 @@ LABEL_68:
                   }
                   else
                   {
-                    *v46 = *(_QWORD *)(v43 + 16);
+                    *v45 = *(_QWORD *)(v43 + 16);
                   }
                 }
               }

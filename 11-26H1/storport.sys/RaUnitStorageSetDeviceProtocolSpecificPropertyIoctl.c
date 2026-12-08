@@ -21,7 +21,7 @@ NTSTATUS __fastcall RaUnitStorageSetDeviceProtocolSpecificPropertyIoctl(__int64 
   unsigned __int64 v8; // r11
   int v9; // ecx
   unsigned __int64 v10; // r10
-  int v11; // esi
+  NTSTATUS v11; // esi
   char v12; // bl
   unsigned int v13; // eax
   _DWORD *v14; // rdx
@@ -84,7 +84,7 @@ NTSTATUS __fastcall RaUnitStorageSetDeviceProtocolSpecificPropertyIoctl(__int64 
       v11 = 0;
       goto LABEL_45;
     }
-    v11 = -1073741637;
+    v11 = STATUS_NOT_SUPPORTED;
     goto LABEL_44;
   }
   if ( *v4 == 50 )
@@ -123,7 +123,7 @@ NTSTATUS __fastcall RaUnitStorageSetDeviceProtocolSpecificPropertyIoctl(__int64 
   if ( v8 < (unsigned __int64)v14 + v16 + v15 - (_QWORD)v4 )
   {
 LABEL_7:
-    v11 = -1073741585;
+    v11 = STATUS_INVALID_PARAMETER_1;
 LABEL_44:
     *(_QWORD *)(a2 + 56) = 0LL;
     goto LABEL_45;
@@ -138,7 +138,7 @@ LABEL_44:
       }
       v11 = RaBuildSetProtocolSpecificPropertyBufferForMiniport(
               *(_QWORD **)(a1 + 8),
-              a2,
+              (_IRP *)a2,
               &P,
               (unsigned int *)&v51,
               v50,
@@ -196,7 +196,7 @@ LABEL_44:
     {
       if ( (unsigned int)v10 < 8 )
       {
-        v11 = -1073741789;
+        v11 = STATUS_BUFFER_TOO_SMALL;
         goto LABEL_44;
       }
       v11 = 0;
@@ -207,7 +207,7 @@ LABEL_44:
   }
   else
   {
-    v11 = -1073741585;
+    v11 = STATUS_INVALID_PARAMETER_1;
   }
   if ( v7 )
   {

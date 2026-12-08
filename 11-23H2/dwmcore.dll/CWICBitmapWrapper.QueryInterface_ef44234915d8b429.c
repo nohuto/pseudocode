@@ -13,7 +13,7 @@
  *     ?InternalQueryInterface@?$CMILCOMBaseT@VIBitmapSource@@@@IEAAJAEBU_GUID@@PEAPEAX@Z
  */
 
-__int64 __fastcall CWICBitmapWrapper::QueryInterface(CWICBitmapWrapper *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CWICBitmapWrapper::QueryInterface(CWICBitmapWrapper *this, const struct _GUID *a2, void **a3)
 {
   return CMILCOMBaseT<IBitmapSource>::InternalQueryInterface((_QWORD *)this - 3, a2, (__int64 *)a3);
 }

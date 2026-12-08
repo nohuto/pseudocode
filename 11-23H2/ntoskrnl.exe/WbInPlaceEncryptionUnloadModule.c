@@ -15,7 +15,7 @@
 __int64 __fastcall WbInPlaceEncryptionUnloadModule(__int64 a1, __int64 a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int64 *v3; // rbx
+  _EX_RUNDOWN_REF *v3; // rbx
   int v6; // r12d
   __int64 *v7; // rax
   __int64 *v8; // rdi
@@ -26,14 +26,14 @@ __int64 __fastcall WbInPlaceEncryptionUnloadModule(__int64 a1, __int64 a2)
   __int64 v14; // rbp
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (unsigned __int64 *)(a1 + 176);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 176);
   --CurrentThread->SpecialApcDisable;
   v6 = 0;
   v7 = (__int64 *)KeAbPreAcquire(a1 + 176, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v3, v7, (__int64)v3);
+    ExfAcquirePushLockExclusiveEx(&v3->Count, v7, (__int64)v3);
   }
   if ( v8 )
   {
@@ -58,7 +58,7 @@ __int64 __fastcall WbInPlaceEncryptionUnloadModule(__int64 a1, __int64 a2)
   v10 = _InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v10 & 2) != 0 && (v10 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v3);
+    ExfTryToWakePushLock(v3);
   }
   KeAbPostRelease((ULONG_PTR)v3);
   v11 = KeGetCurrentThread();

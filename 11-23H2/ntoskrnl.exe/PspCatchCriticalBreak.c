@@ -15,20 +15,20 @@
  *     PsTerminateServerSilo
  */
 
-void __fastcall PspCatchCriticalBreak(__int64 a1, ULONG_PTR a2, __int64 a3, _EJOB *a4, NTSTATUS ExitStatus)
+void __fastcall PspCatchCriticalBreak(__int64 a1, struct _KTHREAD *a2, __int64 a3, _EJOB *a4, NTSTATUS ExitStatus)
 {
   __int64 v7; // rdx
   const CHAR *v8; // r8
   __int64 v9; // r9
   char v10; // al
   char v11; // bl
-  _KPROCESS *v12; // rsi
-  _KPROCESS *Process; // rbp
+  _KPROCESS *Process; // rsi
+  _KPROCESS *v13; // rbp
   CHAR Response[8]; // [rsp+30h] [rbp-58h] BYREF
   _OWORD v15[3]; // [rsp+38h] [rbp-50h] BYREF
 
   memset(v15, 0, sizeof(v15));
-  if ( (int)PsGetServerSiloState((__int64)a4) < 2 )
+  if ( (int)PsGetServerSiloState(a4) < 2 )
   {
     if ( !(_BYTE)KdDebuggerEnabled )
     {
@@ -69,23 +69,23 @@ LABEL_15:
     if ( !v10 )
     {
 LABEL_16:
-      v11 = *(_BYTE *)a2 & 0x7F;
+      v11 = a2->Header.Type & 0x7F;
       if ( v11 == 6 )
       {
-        v12 = *(_KPROCESS **)(a2 + 544);
+        Process = a2->Process;
       }
       else
       {
-        v12 = (_KPROCESS *)a2;
+        Process = (_KPROCESS *)a2;
       }
       if ( PsIsHostSilo(a4) )
       {
-        Process = KeGetCurrentThread()->ApcState.Process;
-        if ( v12 != Process )
+        v13 = KeGetCurrentThread()->ApcState.Process;
+        if ( Process != v13 )
         {
-          KiStackAttachProcess(v12, 0, (__int64)v15);
+          KiStackAttachProcess(Process, 0, (__int64)v15);
         }
-        KeBugCheckEx(0xEFu, a2, v11 == 6, (ULONG_PTR)Process, 0LL);
+        KeBugCheckEx(0xEFu, (ULONG_PTR)a2, v11 == 6, (ULONG_PTR)v13, 0LL);
       }
       PsTerminateServerSilo(a4, ExitStatus);
     }

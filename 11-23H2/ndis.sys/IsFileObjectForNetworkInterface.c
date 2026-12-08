@@ -7,9 +7,9 @@
  *     WPP_RECORDER_SF_
  */
 
-char __fastcall IsFileObjectForNetworkInterface(__int64 a1, __int64 a2)
+char __fastcall IsFileObjectForNetworkInterface(struct _IO_STACK_LOCATION *a1, UNICODE_STRING *a2)
 {
-  __int64 v2; // rbx
+  _FILE_OBJECT *FileObject; // rbx
   unsigned __int16 v4; // r9
   char result; // al
   unsigned __int16 Length; // r8
@@ -19,8 +19,8 @@ char __fastcall IsFileObjectForNetworkInterface(__int64 a1, __int64 a2)
   int v10; // [rsp+70h] [rbp-10h]
   wchar_t v11; // [rsp+74h] [rbp-Ch]
 
-  v2 = *(_QWORD *)(a1 + 48);
-  if ( !v2 )
+  FileObject = a1->FileObject;
+  if ( !FileObject )
   {
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
@@ -36,7 +36,7 @@ LABEL_10:
     }
     return 0;
   }
-  if ( !*(_WORD *)(v2 + 88) )
+  if ( !FileObject->FileName.Length )
   {
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
@@ -51,7 +51,7 @@ LABEL_10:
   v9[0] = *(_OWORD *)L"\\NetworkInterface\\";
   *(_QWORD *)&String2.Length = 2490404LL;
   v9[1] = *(_OWORD *)L"Interface\\";
-  if ( *(_WORD *)(v2 + 88) < 0x24u )
+  if ( FileObject->FileName.Length < 0x24u )
   {
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
@@ -61,7 +61,7 @@ LABEL_10:
     return 0;
   }
   *(_DWORD *)(&String1.MaximumLength + 1) = 0;
-  String1.Buffer = *(wchar_t **)(v2 + 96);
+  String1.Buffer = FileObject->FileName.Buffer;
   *(_DWORD *)&String1.Length = 2359332;
   if ( !RtlEqualUnicodeString(&String1, &String2, 1u) )
   {
@@ -69,8 +69,8 @@ LABEL_10:
   }
   result = 1;
   Length = String2.Length;
-  *(_QWORD *)(a2 + 8) = *(_QWORD *)(v2 + 96) + 2 * ((unsigned __int64)String2.Length >> 1);
-  *(_WORD *)a2 = *(_WORD *)(v2 + 88) - Length;
-  *(_WORD *)(a2 + 2) = *(_WORD *)(v2 + 90) - Length;
+  a2->Buffer = &FileObject->FileName.Buffer[(unsigned __int64)String2.Length >> 1];
+  a2->Length = FileObject->FileName.Length - Length;
+  a2->MaximumLength = FileObject->FileName.MaximumLength - Length;
   return result;
 }

@@ -25,18 +25,18 @@ char *__fastcall PpmParkDetectTopologyLevelInfo(__int64 a1, int a2, unsigned int
   struct _KAFFINITY_EX *v9; // rsi
   unsigned __int16 i; // cx
   unsigned int FirstSetLeftAffinity; // ebx
-  __int64 Prcb; // rax
+  struct _KPRCB *Prcb; // rax
   unsigned __int16 j; // r8
   char *result; // rax
   char *v15; // rbx
   unsigned int v16; // r15d
   unsigned __int16 k; // cx
   unsigned int v18; // esi
-  __int64 v19; // rax
+  struct _KPRCB *v19; // rax
   unsigned __int16 m; // r8
   __int64 v21; // r14
-  unsigned __int16 *v22; // r12
-  unsigned __int16 *v23; // r13
+  char *v22; // r12
+  char *v23; // r13
   unsigned int v24; // esi
   __int64 v25; // rax
   unsigned __int16 *v26; // rcx
@@ -73,17 +73,17 @@ LABEL_2:
   {
     if ( v35.Bitmap[i] )
     {
-      FirstSetLeftAffinity = KeFindFirstSetLeftAffinityEx((__int16 *)&v35);
+      FirstSetLeftAffinity = KeFindFirstSetLeftAffinityEx(&v35);
       memset_0(&v34.8, 0, 8LL * v34.Count);
       v34.Count = 1;
-      Prcb = KeGetPrcb(FirstSetLeftAffinity);
+      Prcb = (struct _KPRCB *)KeGetPrcb(FirstSetLeftAffinity);
       KeGetTopologySiblingAffinityForProcessor(Prcb, v5, &v34.Count);
       RtlpAndAffinityEx(&v34, &v35, &v34, v34.Size);
       for ( j = 0; j < v34.Count; ++j )
       {
         if ( v34.Bitmap[j] )
         {
-          RtlSubtractAffinityEx(&v35, &v34, (__int64)&v35);
+          RtlSubtractAffinityEx(&v35, &v34, &v35);
           ++v8;
           goto LABEL_2;
         }
@@ -111,10 +111,10 @@ LABEL_14:
         {
           break;
         }
-        v18 = KeFindFirstSetLeftAffinityEx((__int16 *)&v35);
+        v18 = KeFindFirstSetLeftAffinityEx(&v35);
         memset_0(&v34.8, 0, 8LL * v34.Count);
         v34.Count = 1;
-        v19 = KeGetPrcb(v18);
+        v19 = (struct _KPRCB *)KeGetPrcb(v18);
         KeGetTopologySiblingAffinityForProcessor(v19, v5, &v34.Count);
         RtlpAndAffinityEx(&v34, &v35, &v34, v34.Size);
         for ( m = 0; ; ++m )
@@ -129,7 +129,7 @@ LABEL_14:
             break;
           }
         }
-        RtlSubtractAffinityEx(&v35, &v34, (__int64)&v35);
+        RtlSubtractAffinityEx(&v35, &v34, &v35);
         v21 = 808LL * v16;
         *(_DWORD *)&v15[v21] = v5;
         *(_DWORD *)&v15[v21 + 4] = (unsigned __int8)v16;
@@ -138,10 +138,10 @@ LABEL_14:
         memset_0(&v15[v21 + 16], 0, 0x100uLL);
         RtlpCopyAffinityEx((struct _KAFFINITY_EX *)&v15[v21 + 8], *(_WORD *)&v15[v21 + 10], &v34);
         *(_QWORD *)&v15[v21 + 280] = 2097153LL;
-        v22 = (unsigned __int16 *)&v15[v21];
+        v22 = &v15[v21];
         memset_0(&v15[v21 + 288], 0, 0x100uLL);
         *(_QWORD *)&v15[v21 + 544] = 2097153LL;
-        v23 = (unsigned __int16 *)&v15[v21];
+        v23 = &v15[v21];
         memset_0(&v15[v21 + 552], 0, 0x100uLL);
         LOWORD(v31) = 0;
         *((_QWORD *)&v30 + 1) = v34.Bitmap[0];
@@ -150,15 +150,15 @@ LABEL_14:
         {
           v24 = v28;
           v25 = KeGetPrcb(v28);
-          v26 = v23 + 272;
+          v26 = (unsigned __int16 *)(v23 + 544);
           if ( *(_BYTE *)(v25 + 35488) )
           {
-            v26 = v22 + 140;
+            v26 = (unsigned __int16 *)(v22 + 280);
           }
           KeAddProcessorAffinityEx(v26, v24);
         }
-        RtlCountSetBitsAffinityEx(v23 + 272);
-        if ( (unsigned int)RtlCountSetBitsAffinityEx(v22 + 140) )
+        RtlCountSetBitsAffinityEx((unsigned __int16 *)v23 + 272);
+        if ( (unsigned int)RtlCountSetBitsAffinityEx((unsigned __int16 *)v22 + 140) )
         {
           *(_DWORD *)&v15[v21 + 276] = (v27 != 0) + 1;
         }

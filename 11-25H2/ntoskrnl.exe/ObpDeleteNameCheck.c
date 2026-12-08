@@ -99,7 +99,7 @@ void __fastcall ObpDeleteNameCheck(__int64 a1)
               goto LABEL_15;
             }
           }
-LABEL_21:
+LABEL_20:
           ExfReleasePushLock((_QWORD *)(a1 + 16));
 LABEL_15:
           KeAbPostRelease(a1 + 16);
@@ -123,7 +123,7 @@ LABEL_15:
               goto LABEL_15;
             }
           }
-          goto LABEL_21;
+          goto LABEL_20;
         }
         v36 = 0x10000000000LL;
         v14 = KeGetCurrentThread();
@@ -183,7 +183,7 @@ LABEL_15:
         if ( *(_QWORD *)v3 == v7 && (*(_BYTE *)(a1 + 27) & 0x10) == 0 && !*(_QWORD *)(a1 + 8) )
         {
           HalPutDmaAdapter((PADAPTER_OBJECT)v7);
-          goto LABEL_25;
+          goto LABEL_24;
         }
         ObpReleaseLookupContext((__int64)Object);
         _m_prefetchw((const void *)(a1 + 16));
@@ -207,7 +207,7 @@ LABEL_15:
       {
         *((_BYTE *)v15 + 10) = 1;
       }
-LABEL_25:
+LABEL_24:
       if ( *((_DWORD *)v3 + 6) )
       {
         v17 = 0LL;

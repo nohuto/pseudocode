@@ -14,10 +14,7 @@ __int64 __fastcall KernelDriver::GetDriverColorimetryOverride(KernelDriver *this
   v4 = *((_QWORD *)this + 3);
   if ( v4 )
   {
-    return DpiGetMonitorColorimetryOverride(
-             *(_QWORD *)(*(_QWORD *)(v4 + 16) + 216LL),
-             *((_DWORD *)this + 8),
-             (__int64)a2);
+    return DpiGetMonitorColorimetryOverride(*(_QWORD *)(*(_QWORD *)(v4 + 16) + 216LL), *((_DWORD *)this + 8), a2);
   }
   WdLogSingleEntry1(2LL, -1073741632LL);
   result = 3221225664LL;

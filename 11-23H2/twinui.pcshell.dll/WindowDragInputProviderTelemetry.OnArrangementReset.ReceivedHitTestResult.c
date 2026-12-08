@@ -27,14 +27,14 @@ void __fastcall WindowDragInputProviderTelemetry::OnArrangementReset::ReceivedHi
   int v13; // [rsp+94h] [rbp-6Ch] BYREF
   int v14; // [rsp+98h] [rbp-68h] BYREF
   __int64 v15; // [rsp+A0h] [rbp-60h] BYREF
-  __int128 v16; // [rsp+A8h] [rbp-58h] BYREF
-  __int128 v17; // [rsp+B8h] [rbp-48h] BYREF
-  __int128 v18; // [rsp+C8h] [rbp-38h] BYREF
-  __int128 v19; // [rsp+D8h] [rbp-28h] BYREF
-  __int128 v20; // [rsp+E8h] [rbp-18h] BYREF
-  __int128 v21; // [rsp+F8h] [rbp-8h] BYREF
-  __int128 v22; // [rsp+108h] [rbp+8h] BYREF
-  __int128 v23; // [rsp+118h] [rbp+18h] BYREF
+  struct tagRECT v16; // [rsp+A8h] [rbp-58h] BYREF
+  struct tagRECT v17; // [rsp+B8h] [rbp-48h] BYREF
+  struct tagRECT v18; // [rsp+C8h] [rbp-38h] BYREF
+  struct tagRECT v19; // [rsp+D8h] [rbp-28h] BYREF
+  struct tagRECT v20; // [rsp+E8h] [rbp-18h] BYREF
+  struct tagRECT v21; // [rsp+F8h] [rbp-8h] BYREF
+  struct tagRECT v22; // [rsp+108h] [rbp+8h] BYREF
+  struct tagRECT v23; // [rsp+118h] [rbp+18h] BYREF
   int ShouldShowThumbnail; // [rsp+150h] [rbp+50h] BYREF
   int v25; // [rsp+160h] [rbp+60h] BYREF
   int v26; // [rsp+168h] [rbp+68h] BYREF
@@ -44,8 +44,8 @@ void __fastcall WindowDragInputProviderTelemetry::OnArrangementReset::ReceivedHi
                    (void (__cdecl *)())_lambda_f79d5b8d2c405e687024ad1f66b4c06d_::_lambda_invoker_cdecl_)[1];
   if ( *v4 > 5u )
   {
-    ShouldShowThumbnail = (unsigned __int8)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::ShouldShowThumbnail((__int64 *)a2);
-    v25 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction((__int64 *)a2);
+    ShouldShowThumbnail = (unsigned __int8)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::ShouldShowThumbnail((RTL_SRWLOCK *)a2);
+    v25 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction((RTL_SRWLOCK *)a2);
     v26 = *((_DWORD *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
                         a2,
                         &v16)

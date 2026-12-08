@@ -15,13 +15,13 @@ __int64 __fastcall CImmersiveMonitorManager::QueryServiceByIdentity(
         const struct _GUID *a4,
         IUnknown *ppvOut)
 {
-  void **p_lpVtbl; // rsi
+  IUnknown *v5; // rsi
   int ImmersiveMonitor; // ebx
   __int64 *v10; // rdx
   int v12; // [rsp+58h] [rbp+10h] BYREF
 
   v12 = a2;
-  p_lpVtbl = (void **)&ppvOut->lpVtbl;
+  v5 = ppvOut;
   ppvOut->lpVtbl = 0LL;
   AcquireSRWLockExclusive(&SRWLock);
   ppvOut = 0LL;
@@ -54,7 +54,7 @@ __int64 __fastcall CImmersiveMonitorManager::QueryServiceByIdentity(
   ReleaseSRWLockExclusive(&SRWLock);
   if ( ImmersiveMonitor >= 0 )
   {
-    ImmersiveMonitor = IUnknown_QueryService(ppvOut, a3, a4, p_lpVtbl);
+    ImmersiveMonitor = IUnknown_QueryService(ppvOut, a3, a4, (void **)&v5->lpVtbl);
   }
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppvOut);
   return (unsigned int)ImmersiveMonitor;

@@ -57,7 +57,7 @@ __int64 __fastcall CAppViewManager::_ShowAsViewModeWorker(
   int v13; // eax
   __int64 v14; // rdx
   Windows::Internal::ApplicationModel::WindowManagement *v15; // rcx
-  __int64 (__fastcall *v16)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForShowAsViewMode *, GUID *, struct Windows::Foundation::Collections::IPropertySet **); // rbx
+  __int64 (__fastcall *v16)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForShowAsViewMode *, GUID *, struct IUnknown *); // rbx
   int v17; // eax
   wil::details::in1diag3 *v18; // rcx
   __int64 v19; // rdx
@@ -69,7 +69,7 @@ __int64 __fastcall CAppViewManager::_ShowAsViewModeWorker(
   int v25; // eax
   __int64 v26; // rdx
   struct Windows::Foundation::Collections::IPropertySet *v27; // rdx
-  struct Windows::Foundation::Collections::IPropertySet *v28; // rax
+  IUnknownVtbl *lpVtbl; // rax
   const unsigned __int16 *v29; // rdx
   __int64 v30; // r8
   int v31; // eax
@@ -83,9 +83,9 @@ __int64 __fastcall CAppViewManager::_ShowAsViewModeWorker(
   HWND v39; // r14
   __int64 *v40; // rax
   HRESULT Service; // eax
-  __int64 *v42; // rcx
-  __int64 v43; // rbx
-  __int64 (__fastcall *v44)(__int64, HWND, FullScreenPositionerHelpers **); // rdi
+  struct IUnknown *v42; // rcx
+  IUnknownVtbl *v43; // rbx
+  __int64 (__fastcall *v44)(IUnknownVtbl *, HWND, FullScreenPositionerHelpers **); // rdi
   int v45; // eax
   FullScreenPositionerHelpers *v46; // rbx
   int (__fastcall *v47)(FullScreenPositionerHelpers *, GUID *, __int64 *); // rdi
@@ -94,12 +94,12 @@ __int64 __fastcall CAppViewManager::_ShowAsViewModeWorker(
   bool v50; // bl
   int v51; // eax
   int v52; // edi
-  __int64 *v53; // rcx
-  __int64 *v54; // rcx
+  struct IUnknown *v53; // rcx
+  struct IUnknown *v54; // rcx
   __int64 *v55; // rax
   HRESULT v56; // eax
-  __int64 v57; // rbx
-  __int64 (__fastcall *v58)(__int64, HWND, __int64 *); // rdi
+  IUnknownVtbl *v57; // rbx
+  __int64 (__fastcall *v58)(IUnknownVtbl *, HWND, __int64 *); // rdi
   int v59; // eax
   __int64 v60; // rbx
   __int64 (__fastcall *v61)(__int64, HSTRING_HEADER *); // rdi
@@ -115,7 +115,7 @@ __int64 __fastcall CAppViewManager::_ShowAsViewModeWorker(
   __int64 *v71; // rax
   volatile int *v72; // rdx
   struct IAsyncCallback *v73; // rbx
-  __int64 v74; // rcx
+  IUnknownVtbl *v74; // rcx
   int v75; // eax
   int v76; // eax
   __int64 v77; // rdx
@@ -150,11 +150,11 @@ __int64 __fastcall CAppViewManager::_ShowAsViewModeWorker(
   struct Windows::Foundation::Collections::IPropertySet *v107; // [rsp+68h] [rbp-98h] BYREF
   __int64 v108; // [rsp+70h] [rbp-90h] BYREF
   __int64 v109; // [rsp+78h] [rbp-88h] BYREF
-  struct Windows::Foundation::Collections::IPropertySet *v110; // [rsp+80h] [rbp-80h] BYREF
+  struct IUnknown v110; // [rsp+80h] [rbp-80h] BYREF
   HSTRING string; // [rsp+88h] [rbp-78h] BYREF
   __int64 v112; // [rsp+90h] [rbp-70h] BYREF
   unsigned int v113; // [rsp+98h] [rbp-68h] BYREF
-  __int64 v114; // [rsp+A0h] [rbp-60h] BYREF
+  struct IUnknown v114; // [rsp+A0h] [rbp-60h] BYREF
   HWND v115; // [rsp+A8h] [rbp-58h] BYREF
   LPVOID v116; // [rsp+B0h] [rbp-50h] BYREF
   HWND v117; // [rsp+B8h] [rbp-48h] BYREF
@@ -348,10 +348,10 @@ LABEL_36:
         Windows::Internal::ShellHelpers::PropertySetHelper::PropertySetHelper(
           (Windows::Internal::ShellHelpers::PropertySetHelper *)&v110,
           v27);
-        v28 = v110;
-        v110 = 0LL;
+        lpVtbl = v110.lpVtbl;
+        v110.lpVtbl = 0LL;
         v124 = 0LL;
-        v103 = v28;
+        v103 = (struct Windows::Foundation::Collections::IPropertySet *)lpVtbl;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v124);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v110);
         Windows::Internal::ShellHelpers::PropertySetHelper::Remove(
@@ -447,8 +447,8 @@ LABEL_50:
       v39 = v117;
       if ( v38 == 2 )
       {
-        v110 = 0LL;
-        v40 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v110);
+        v110.lpVtbl = 0LL;
+        v40 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v110);
         Service = IUnknown_QueryService(
                     this[15],
                     &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,
@@ -463,16 +463,17 @@ LABEL_50:
             (__int64)"pcshell\\twinui\\appmanager\\lib\\appviewmanager.cpp",
             (const char *)(unsigned int)Service);
 LABEL_60:
-          v42 = (__int64 *)&v110;
+          v42 = &v110;
 LABEL_61:
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v42);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v42);
 LABEL_62:
           CAppViewManagerTelemetry::EnterCompactOverlayModeForView::~EnterCompactOverlayModeForView(v130);
           goto LABEL_50;
         }
         v122 = 0LL;
-        v43 = (__int64)v110;
-        v44 = *(__int64 (__fastcall **)(__int64, HWND, FullScreenPositionerHelpers **))(*(_QWORD *)v110 + 48LL);
+        v43 = v110.lpVtbl;
+        v44 = (__int64 (__fastcall *)(IUnknownVtbl *, HWND, FullScreenPositionerHelpers **))*((_QWORD *)v110.lpVtbl->QueryInterface
+                                                                                            + 6);
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v122);
         v45 = v44(v43, v39, &v122);
         v10 = v45;
@@ -489,7 +490,7 @@ LABEL_62:
         v117 = 0LL;
         v46 = v122;
         v47 = **(int (__fastcall ***)(FullScreenPositionerHelpers *, GUID *, __int64 *))v122;
-        v48 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v117);
+        v48 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v117);
         if ( v47(v46, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v48) < 0
           || FullScreenPositionerHelpers::IsFullScreenModeDisabledForView(v122, v49) )
         {
@@ -511,9 +512,9 @@ LABEL_62:
               (const char *)(unsigned int)v51);
             Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v117);
             Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v122);
-            v53 = (__int64 *)&v110;
+            v53 = &v110;
 LABEL_69:
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v53);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v53);
             CAppViewManagerTelemetry::EnterCompactOverlayModeForView::~EnterCompactOverlayModeForView(v130);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v108);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v109);
@@ -525,9 +526,9 @@ LABEL_69:
         }
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v117);
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v122);
-        v54 = (__int64 *)&v110;
+        v54 = &v110;
 LABEL_96:
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v54);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v54);
         if ( !v50 )
         {
           v69 = (*(__int64 (__fastcall **)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForShowAsViewMode *, __int64))(*(_QWORD *)a2 + 104LL))(
@@ -558,12 +559,12 @@ LABEL_104:
         v73 = (struct IAsyncCallback *)*v71;
         v124 = *v71;
         *v71 = 0LL;
-        v74 = (__int64)v110;
-        if ( v110 )
+        v74 = v110.lpVtbl;
+        if ( v110.lpVtbl )
         {
-          v110 = 0LL;
+          v110.lpVtbl = 0LL;
           Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener>::Release(
-            v74,
+            (__int64)v74,
             v72);
         }
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v117);
@@ -615,7 +616,7 @@ LABEL_109:
         }
         goto LABEL_104;
       }
-      v114 = 0LL;
+      v114.lpVtbl = 0LL;
       v55 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v114);
       v56 = IUnknown_QueryService(
               this[15],
@@ -635,8 +636,8 @@ LABEL_75:
         goto LABEL_61;
       }
       v112 = 0LL;
-      v57 = v114;
-      v58 = *(__int64 (__fastcall **)(__int64, HWND, __int64 *))(*(_QWORD *)v114 + 48LL);
+      v57 = v114.lpVtbl;
+      v58 = (__int64 (__fastcall *)(IUnknownVtbl *, HWND, __int64 *))*((_QWORD *)v114.lpVtbl->QueryInterface + 6);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v112);
       v59 = v58(v57, v39, &v112);
       v10 = v59;
@@ -751,16 +752,14 @@ LABEL_90:
       v54 = &v114;
       goto LABEL_96;
     }
-    v110 = 0LL;
-    v16 = **(__int64 (__fastcall ***)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForShowAsViewMode *, GUID *, struct Windows::Foundation::Collections::IPropertySet **))a2;
+    v110.lpVtbl = 0LL;
+    v16 = **(__int64 (__fastcall ***)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForShowAsViewMode *, GUID *, struct IUnknown *))a2;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v110);
     v17 = v16(a2, &GUID_0aeab5ac_7d83_4aa1_9fca_917d7d7bc43f, &v110);
     v18 = retaddr;
     if ( v17 >= 0 )
     {
-      v17 = (*(__int64 (__fastcall **)(struct Windows::Foundation::Collections::IPropertySet *, __int64 *))(*(_QWORD *)v110 + 48LL))(
-              v110,
-              &v127);
+      v17 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64 *))v110.lpVtbl->QueryInterface + 6))(v110.lpVtbl, &v127);
       v18 = retaddr;
       if ( v17 >= 0 )
       {

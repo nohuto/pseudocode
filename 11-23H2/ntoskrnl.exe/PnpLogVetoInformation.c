@@ -43,7 +43,7 @@ _QWORD *__fastcall PnpLogVetoInformation(__int64 a1, _QWORD *a2)
   v17 = 0LL;
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString, 0LL);
-  IopAllocateUnicodeString((__int64)&DestinationString, 0xC90u);
+  IopAllocateUnicodeString(&DestinationString, 0xC90u);
   for ( result = (_QWORD *)*a2; ; result = (_QWORD *)v14[3] )
   {
     v14 = result - 3;
@@ -90,13 +90,7 @@ _QWORD *__fastcall PnpLogVetoInformation(__int64 a1, _QWORD *a2)
         }
       }
       ProcessCommandLine = PnpGetProcessCommandLine((__int64)p_LockNV);
-      PnpDiagnosticTraceAppVeto(
-        v13,
-        p_LockNV[272],
-        (__int64)v7,
-        a1,
-        (__int64)ProcessCommandLine,
-        (__int64)&DestinationString);
+      PnpDiagnosticTraceAppVeto(v13, p_LockNV[272], v7, a1, (__int64)ProcessCommandLine, &DestinationString);
       if ( v5 )
       {
         RtlFreeUnicodeString(v7);

@@ -31,7 +31,7 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
   __int64 v13; // r8
   unsigned __int64 HandlePointer; // rax
   int v15; // r8d
-  volatile signed __int64 *v16; // rdi
+  __int64 v16; // rdi
   int v17; // r10d
   __int64 *HandleExtraInfo; // rax
   __int64 v19; // rcx
@@ -51,7 +51,7 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
       *a7 = 0;
       a7[1] = 0x1FFFFF;
       *a8 = 0LL;
-      ObpTraceObjectReferenceIfActive(&a2[-1].SchedulerAssistLastYieldBoostTime, 1LL, a5);
+      ObpTraceObjectReferenceIfActive((__int64)&a2[-1].SchedulerAssistLastYieldBoostTime, 1u, a5);
       ObpIncrPointerCount(&a2[-1].SchedulerAssistLastYieldBoostTime);
       result = 0LL;
       *a6 = a2;
@@ -62,7 +62,7 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
       *a7 = 0;
       a7[1] = 0x1FFFFF;
       *a8 = 0LL;
-      ObpTraceObjectReferenceIfActive(&CurrentThread[-1].SchedulerAssistLastYieldBoostTime, 1LL, a5);
+      ObpTraceObjectReferenceIfActive((__int64)&CurrentThread[-1].SchedulerAssistLastYieldBoostTime, 1u, a5);
       ObpIncrPointerCount(&CurrentThread[-1].SchedulerAssistLastYieldBoostTime);
       result = 0LL;
       *a6 = CurrentThread;
@@ -102,7 +102,7 @@ LABEL_22:
   while ( v13 != _InterlockedCompareExchange64(v12, v13 - 1, v13) );
   HandlePointer = ExGetHandlePointer(v12);
   v15 = *((_DWORD *)v12 + 2);
-  v16 = (volatile signed __int64 *)HandlePointer;
+  v16 = HandlePointer;
   v17 = v15 & 0x1FFFFFF;
   if ( *(_DWORD *)(a3 + 4)
     && (HandleExtraInfo = (__int64 *)ExpGetHandleExtraInfo((unsigned int *)a3, v8),
@@ -124,10 +124,10 @@ LABEL_22:
     v21 = v20;
   }
   *a7 = v21;
-  BugCheckParameter4 = _InterlockedIncrement64(v16);
+  BugCheckParameter4 = _InterlockedIncrement64((volatile signed __int64 *)v16);
   if ( BugCheckParameter4 <= 1 )
   {
-    KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)(v16 + 6), 0x10uLL, BugCheckParameter4);
+    KeBugCheckEx(0x18u, 0LL, v16 + 48, 0x10uLL, BugCheckParameter4);
   }
   _InterlockedIncrement64(v12);
   _InterlockedOr(v24, 0);
@@ -136,7 +136,7 @@ LABEL_22:
     ExfUnblockPushLock(a3 + 48, 0LL);
   }
   KeLeaveCriticalRegionThread();
-  ObpTraceObjectReferenceIfActive(v16, 1LL, a5);
-  *a6 = (struct _KTHREAD *)(v16 + 6);
+  ObpTraceObjectReferenceIfActive(v16, 1u, a5);
+  *a6 = (struct _KTHREAD *)(v16 + 48);
   return 0LL;
 }

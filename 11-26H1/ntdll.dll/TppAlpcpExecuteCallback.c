@@ -252,7 +252,7 @@ LABEL_2:
       {
         v14->ActivationFrame.Size = 72LL;
         v14->ActivationFrame.Format = 1;
-        RtlActivateActivationContextUnsafeFast((__int64)v14, *(_QWORD *)(a2 + 168));
+        RtlActivateActivationContextUnsafeFast(v14, *(_QWORD *)(a2 + 168));
         *((_BYTE *)v14 + 76) |= 1u;
       }
       v14->CallbackEpilogFlags |= 0x240u;

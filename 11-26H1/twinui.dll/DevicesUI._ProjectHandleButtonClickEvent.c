@@ -11,33 +11,38 @@
 
 void __fastcall DevicesUI::_ProjectHandleButtonClickEvent(struct IPopupBase **this, struct DirectUI::Event *a2)
 {
-  const unsigned __int16 *v4; // rdi
+  const unsigned __int16 *Reserved1; // rdi
   __int16 ID; // bx
   __int64 v6; // r8
-  _QWORD v7[4]; // [rsp+30h] [rbp-20h] BYREF
+  HSTRING_HEADER v7; // [rsp+30h] [rbp-20h] BYREF
   unsigned __int16 v8; // [rsp+78h] [rbp+28h] BYREF
   unsigned __int16 *v9; // [rsp+80h] [rbp+30h] BYREF
 
-  v4 = 0LL;
+  Reserved1 = 0LL;
   if ( (unsigned __int16)DirectUI::Element::GetID(*(_QWORD *)a2) )
   {
     ID = DirectUI::Element::GetID(*(_QWORD *)a2);
     if ( ID == (unsigned __int16)StrToID((__int64)L"secondscreen") )
     {
-      memset(v7, 0, 24);
+      memset(&v7, 0, sizeof(v7));
       v9 = 0LL;
       v8 = 0;
-      if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x256Eu, v6, (const unsigned __int16 **)&v9, &v8) )
+      if ( Windows::Internal::ResourceString::FindAndSize(
+             (HINSTANCE)&_ImageBase,
+             0x256Eu,
+             v6,
+             (const unsigned __int16 **)&v9,
+             &v8) )
       {
         Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
-          (__int64)v7,
+          (__int64)&v7,
           (char *)v9,
           v8);
-        v4 = (const unsigned __int16 *)v7[0];
+        Reserved1 = (const unsigned __int16 *)v7.Reserved.Reserved1;
       }
-      LaunchDisplaySwitchUI(this[29], v4, 1u);
+      LaunchDisplaySwitchUI(this[29], Reserved1, 1u);
       *((_BYTE *)a2 + 16) = 1;
-      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v7);
+      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v7);
     }
   }
 }

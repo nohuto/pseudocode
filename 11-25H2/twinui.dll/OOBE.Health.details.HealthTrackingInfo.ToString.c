@@ -215,7 +215,7 @@ LABEL_3:
       (const char *)(unsigned int)v4);
     return (unsigned int)v4;
   }
-  v4 = _AllocString<CTCoAllocPolicy>(v3, v2, v67, a2);
+  v4 = _AllocString<CTCoAllocPolicy>(v3, v2, v67, (HSTRING_HEADER *)a2);
   if ( v4 < 0 )
   {
     v5 = 304LL;

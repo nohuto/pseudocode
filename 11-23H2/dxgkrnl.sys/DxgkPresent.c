@@ -198,7 +198,7 @@ __int64 __fastcall DxgkPresent(char *Src)
   _QWORD v145[2]; // [rsp+170h] [rbp-158h] BYREF
   _BYTE v146[16]; // [rsp+180h] [rbp-148h] BYREF
   _BYTE v147[32]; // [rsp+190h] [rbp-138h] BYREF
-  _BYTE v148[64]; // [rsp+1B0h] [rbp-118h] BYREF
+  char v148[64]; // [rsp+1B0h] [rbp-118h] BYREF
   char v149[8]; // [rsp+1F0h] [rbp-D8h] BYREF
   _BYTE v150[16]; // [rsp+1F8h] [rbp-D0h] BYREF
   DXGADAPTER *v151; // [rsp+208h] [rbp-C0h]
@@ -211,7 +211,7 @@ __int64 __fastcall DxgkPresent(char *Src)
 
   v143 = Src;
   AllocationInfo = -1073741811;
-  v2 = (unsigned __int8)PsGetCurrentThreadPreviousMode() == 1;
+  v2 = (unsigned __int8)PsGetCurrentThreadPreviousMode(Src) == 1;
   Global = DXGGLOBAL::GetGlobal();
   v4 = (struct DXGCONTEXT *)ExAllocateFromLookasideListEx((PLOOKASIDE_LIST_EX)((char *)Global + 1136));
   v5 = v4;

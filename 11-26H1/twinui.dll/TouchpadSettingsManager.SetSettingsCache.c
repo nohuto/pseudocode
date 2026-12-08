@@ -22,7 +22,7 @@ __int64 __fastcall TouchpadSettingsManager::SetSettingsCache(
 
   v3 = wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
          (__int64)this + 16,
-         v6);
+         (_EVENT_DATA_DESCRIPTOR *)v6);
   v4 = std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ViewSizePair>>>::operator->((__int64)v3);
   if ( *(struct IImmersiveSettingsCache **)(v4 + 8) != a2 )
   {

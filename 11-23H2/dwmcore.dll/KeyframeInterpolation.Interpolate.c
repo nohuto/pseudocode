@@ -93,6 +93,6 @@ LABEL_2:
   }
   else
   {
-    KeyframeInterpolation::InterpolateSpherical(a2, a3, (__int64)a4, (__int64)a5, (__int64)a6);
+    KeyframeInterpolation::InterpolateSpherical(a2, a3, a4, a5, (__int64)a6);
   }
 }

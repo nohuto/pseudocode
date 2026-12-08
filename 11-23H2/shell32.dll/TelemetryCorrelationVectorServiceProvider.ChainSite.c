@@ -31,6 +31,6 @@ __int64 *__fastcall TelemetryCorrelationVectorServiceProvider::ChainSite(
   {
     *a1 = (__int64)a3;
   }
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(a1);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)a1);
   return v4;
 }

@@ -434,7 +434,9 @@ LABEL_90:
       if ( v9 < 0
         || (v36 = (IUnknown *)*((_QWORD *)this - 1)) != 0LL
         && (v9 = CoMarshalInterThreadInterfaceInStream(&IID_IUnknown, v36, v35 + 1), v9 < 0)
-        || (v35[2] = v44, *((_DWORD *)v35 + 6) = v48, !SHCreateThread(DeleteItemsThreadProc, v35, 8u, 0LL)) )
+        || (v35[2] = v44,
+            *((_DWORD *)v35 + 6) = v48,
+            !SHCreateThread((LPTHREAD_START_ROUTINE)DeleteItemsThreadProc, v35, 8u, 0LL)) )
       {
         SafeReleaseMarshalInterface(v35);
         SafeReleaseMarshalInterface(v35 + 1);

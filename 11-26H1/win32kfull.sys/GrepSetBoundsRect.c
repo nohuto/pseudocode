@@ -16,14 +16,14 @@ __int64 __fastcall GrepSetBoundsRect(struct XDCOBJ *a1, struct tagRECT *a2, __in
   unsigned int v5; // edi
   int v7; // ebx
   __int64 v8; // rax
-  _DWORD *v9; // r12
+  struct _RECTL *v9; // r12
   BOOL v10; // eax
   int v11; // r8d
   __int64 *v12; // r9
   unsigned __int8 v13; // si
   int v14; // edx
   unsigned int v15; // r13d
-  __int128 v17; // xmm0
+  struct tagRECT v17; // xmm0
   LONG x; // ecx
   LONG v19; // eax
   LONG v20; // edx
@@ -72,16 +72,16 @@ __int64 __fastcall GrepSetBoundsRect(struct XDCOBJ *a1, struct tagRECT *a2, __in
     v7 = 128;
     v8 = 1096LL;
   }
-  v9 = (_DWORD *)(v8 + v4);
+  v9 = (struct _RECTL *)(v8 + v4);
   v10 = IsRectEmptyInl((const struct tagRECT *)(v8 + v4));
   v13 = 1;
   v15 = v11 | (v14 != 0 ? 4 : 8) | (v10 ? 1 : 3);
   if ( (a3 & 1) != 0 )
   {
-    v9[1] = 0x7FFFFFFF;
-    *v9 = 0x7FFFFFFF;
-    v9[3] = 0x80000000;
-    v9[2] = 0x80000000;
+    v9->top = 0x7FFFFFFF;
+    v9->left = 0x7FFFFFFF;
+    v9->bottom = 0x80000000;
+    v9->right = 0x80000000;
   }
   if ( (a3 & 2) == 0 )
   {
@@ -100,12 +100,12 @@ __int64 __fastcall GrepSetBoundsRect(struct XDCOBJ *a1, struct tagRECT *a2, __in
     }
     else
     {
-      v17 = (__int128)*a2;
+      v17 = *a2;
       left = a2->left;
       bottom = a2->bottom;
       right = a2->right;
       top = a2->top;
-      *(_OWORD *)&v42[0].x = v17;
+      *(struct tagRECT *)&v42[0].x = v17;
       if ( EXFORMOBJ::bXform((EXFORMOBJ *)&v41, v42, 4LL) )
       {
         x = v42[1].x;

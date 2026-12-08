@@ -65,7 +65,7 @@ __int64 __fastcall KeSynchronizeSecurityDomain(_KPROCESS *a1)
   if ( v6 )
   {
     KiIpiSendPacket(0, (char *)&v11, (__int64)KiSynchronizeSecurityDomainTarget, 1LL, 0LL, 0LL);
-    KiIpiStallOnPacketTargetsPrcb(v10, (__int64)CurrentPrcb);
+    KiIpiStallOnPacketTargetsPrcb(v10, CurrentPrcb);
   }
   if ( KiIrqlFlags )
   {

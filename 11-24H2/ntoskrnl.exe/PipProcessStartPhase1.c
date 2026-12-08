@@ -35,7 +35,7 @@ __int64 __fastcall PipProcessStartPhase1(ULONG_PTR MaxDataSize, int a2, __int64 
   }
   else
   {
-    IopUncacheInterfaceInformation(*(_QWORD *)(MaxDataSize + 32), 1);
+    IopUncacheInterfaceInformation(*(PDEVICE_OBJECT *)(MaxDataSize + 32), 1);
     if ( !*(_DWORD *)(MaxDataSize + 568)
       || (PpProfileBeginHardwareProfileTransition(0),
           PpProfileIncludeInHardwareProfileTransition(MaxDataSize, 2),

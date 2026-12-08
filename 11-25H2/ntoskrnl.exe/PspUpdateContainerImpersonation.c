@@ -48,7 +48,7 @@ LABEL_22:
       while ( v14 != v13 );
       if ( (v13 & 0x1000000) != 0 )
       {
-        KeSetThreadChargeOnlySchedulingGroup(BugCheckParameter1, 0LL);
+        KeSetThreadChargeOnlySchedulingGroup((struct _KTHREAD *)BugCheckParameter1, 0LL);
       }
       goto LABEL_4;
     }
@@ -68,7 +68,7 @@ LABEL_4:
   if ( Object )
   {
     KeAdjustWobPriority(BugCheckParameter1, Object[195]);
-    KeApplyWobBamQos((__int64)KeGetCurrentPrcb(), BugCheckParameter1, (__int64)Object);
+    KeApplyWobBamQos(KeGetCurrentPrcb(), (struct _KTHREAD *)BugCheckParameter1, (__int64)Object);
   }
   else if ( (KeGetCurrentThread()->MiscFlags & 4) != 0 )
   {
@@ -99,7 +99,7 @@ LABEL_4:
       v7 = *(_QWORD *)(v6 + 1248);
       if ( v7 )
       {
-        if ( KeSetThreadChargeOnlySchedulingGroup(BugCheckParameter1, v7) )
+        if ( KeSetThreadChargeOnlySchedulingGroup((struct _KTHREAD *)BugCheckParameter1, v7) )
         {
           _InterlockedOr((volatile signed __int32 *)(BugCheckParameter1 + 1440), 0x1000000u);
         }

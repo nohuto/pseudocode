@@ -23,8 +23,8 @@ __int64 __fastcall NtfsFindPrefixHashEntry(__int64 a1, __int64 a2, __int64 a3, c
   UNICODE_STRING *v11; // rsi
   int v12; // r8d
   _DWORD *v13; // rdi
-  unsigned __int16 *Buffer; // rax
-  unsigned __int16 *i; // r9
+  PWCH Buffer; // rax
+  WCHAR *i; // r9
   int v16; // ecx
   int v17; // eax
   __int64 v18; // rcx
@@ -93,7 +93,7 @@ __int64 __fastcall NtfsFindPrefixHashEntry(__int64 a1, __int64 a2, __int64 a3, c
   __int128 v82; // [rsp+48h] [rbp-D0h] BYREF
   _QWORD *v83; // [rsp+58h] [rbp-C0h]
   _QWORD *ExistingLcb; // [rsp+60h] [rbp-B8h]
-  __int64 v85; // [rsp+68h] [rbp-B0h]
+  WCHAR *v85; // [rsp+68h] [rbp-B0h]
   UNICODE_STRING ConstantNameB; // [rsp+70h] [rbp-A8h] BYREF
   UNICODE_STRING v87; // [rsp+80h] [rbp-98h] BYREF
   __int64 v88; // [rsp+90h] [rbp-88h]
@@ -146,7 +146,7 @@ __int64 __fastcall NtfsFindPrefixHashEntry(__int64 a1, __int64 a2, __int64 a3, c
     a5[18] = v12;
   }
   Buffer = a6->Buffer;
-  for ( i = (unsigned __int16 *)((char *)Buffer + a6->Length); Buffer < i; ++Buffer )
+  for ( i = (PWCH)((char *)Buffer + a6->Length); Buffer < i; ++Buffer )
   {
     v12 = *(unsigned __int16 *)(v9[98] + 2LL * *Buffer) + 37 * v12;
   }
@@ -290,7 +290,7 @@ LABEL_38:
           ExistingLcb = (_QWORD *)v37;
           m = 0LL;
           v81 = 0;
-          v85 = (__int64)v11->Buffer + v11->Length;
+          v85 = (PWCH)((char *)v11->Buffer + v11->Length);
           v13[21] = 0;
           v13[19] = 0;
           goto LABEL_40;
@@ -473,7 +473,7 @@ LABEL_93:
           ExistingLcb = (_QWORD *)v37;
           v11 = a6;
           v81 = a6->Length - (unsigned __int16)v82 - 2;
-          v85 = (__int64)a6->Buffer + (unsigned __int16)v82 + 2;
+          v85 = (PWCH)((char *)a6->Buffer + (unsigned __int16)v82 + 2);
           v13[21] = 0;
           goto LABEL_95;
         }
@@ -574,7 +574,7 @@ LABEL_41:
   }
   v11->Length = v81;
   v11->MaximumLength = v81;
-  v11->Buffer = (PWCH)v85;
+  v11->Buffer = v85;
 LABEL_52:
   if ( (*(_DWORD *)(v43 + 16) & 0x100000) != 0 )
   {

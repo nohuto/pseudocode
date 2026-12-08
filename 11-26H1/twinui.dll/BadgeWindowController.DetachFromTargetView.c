@@ -24,13 +24,13 @@ __int64 __fastcall BadgeWindowController::DetachFromTargetView(BadgeWindowContro
 {
   int v2; // eax
   unsigned int v3; // ebx
-  __int64 *v5[2]; // [rsp+20h] [rbp-178h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+20h] [rbp-178h] BYREF
   volatile signed __int32 *v6[42]; // [rsp+30h] [rbp-168h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+198h] [rbp+0h]
 
   wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
     (__int64)this + 400,
-    v5);
+    &v5);
   if ( (*(unsigned __int8 (__fastcall **)(_QWORD))(**((_QWORD **)this + 3) + 48LL))(*((_QWORD *)this + 3)) )
   {
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 3) + 152LL))(*((_QWORD *)this + 3));
@@ -47,7 +47,7 @@ __int64 __fastcall BadgeWindowController::DetachFromTargetView(BadgeWindowContro
   v3 = v2;
   if ( v2 >= 0 )
   {
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v5[0]);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)v5.Ptr);
     (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 3) + 104LL))(*((_QWORD *)this + 3), 0LL);
     v3 = 0;
   }
@@ -59,6 +59,6 @@ __int64 __fastcall BadgeWindowController::DetachFromTargetView(BadgeWindowContro
       (__int64)"shell\\twinui\\enterprisechrome\\lib\\badgewindowcontroller.cpp",
       (const char *)(unsigned int)v2);
   }
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v5);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v5);
   return v3;
 }

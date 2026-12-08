@@ -16,9 +16,9 @@
  *     WPP_RECORDER_AND_TRACE_SF_qd
  */
 
-__int64 __fastcall USBHwSelectStreamingAudioInterface(__int64 a1, unsigned __int8 *a2)
+__int64 __fastcall USBHwSelectStreamingAudioInterface(PKSPIN a1, unsigned __int8 *a2)
 {
-  __int64 v2; // rbx
+  _QWORD *Context; // rbx
   char v5; // r14
   __int64 v6; // rax
   __int64 v7; // r12
@@ -30,7 +30,7 @@ __int64 __fastcall USBHwSelectStreamingAudioInterface(__int64 a1, unsigned __int
   struct _URB *Pool2; // rdi
   unsigned int v15; // ecx
   unsigned int v16; // edx
-  __int64 v17; // r12
+  _QWORD *v17; // r12
   __int64 v18; // rcx
   int v19; // eax
   int v20; // eax
@@ -40,14 +40,14 @@ __int64 __fastcall USBHwSelectStreamingAudioInterface(__int64 a1, unsigned __int
   PVOID v24; // rax
   char v25; // dl
   __int64 v26; // [rsp+20h] [rbp-78h]
-  __int64 v27; // [rsp+50h] [rbp-48h]
+  _QWORD *v27; // [rsp+50h] [rbp-48h]
   __int64 v28; // [rsp+B0h] [rbp+18h]
   __int64 v29; // [rsp+B8h] [rbp+20h]
 
-  v2 = *(_QWORD *)(a1 + 16);
-  v27 = v2;
+  Context = a1->Context;
+  v27 = Context;
   v5 = 1;
-  v29 = *(_QWORD *)(v2 + 16);
+  v29 = Context[2];
   v6 = *(_QWORD *)(v29 + 16);
   if ( *(_BYTE *)(v6 + 64) || *(_BYTE *)(v6 + 67) )
   {
@@ -59,9 +59,9 @@ __int64 __fastcall USBHwSelectStreamingAudioInterface(__int64 a1, unsigned __int
   v28 = v7;
   v8 = IsZeroBWInterface(*(struct _USB_CONFIGURATION_DESCRIPTOR **)(v7 + 40), a2);
   v9 = v8;
-  if ( *(_BYTE *)(v2 + 47) && !v8 )
+  if ( *((_BYTE *)Context + 47) && !v8 )
   {
-    return USBHwSelectStreamingAudioInterfaceSideband(a1, (__int64)a2);
+    return USBHwSelectStreamingAudioInterfaceSideband((__int64)a1, (__int64)a2);
   }
   v11 = -1073741808;
   v12 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -105,7 +105,7 @@ LABEL_18:
       goto LABEL_36;
     }
   }
-  v17 = *(_QWORD *)(a1 + 16);
+  v17 = a1->Context;
   Pool2->UrbSelectInterface.Interface.InterfaceNumber = a2[2];
   Pool2->UrbSelectInterface.Interface.Length = 24 * v13 + 24;
   Pool2->UrbSelectInterface.Interface.AlternateSetting = a2[3];
@@ -118,7 +118,7 @@ LABEL_18:
   }
   else
   {
-    v18 = *(_QWORD *)(v17 + 144);
+    v18 = v17[18];
     v19 = *(_DWORD *)(v18 + 216) & 0xF000;
     if ( !v19 || v19 == 0x2000 )
     {
@@ -144,7 +144,7 @@ LABEL_18:
     if ( v20 >= 0 && !v9 )
     {
       NumberOfPipes = Pool2->UrbSelectInterface.Interface.NumberOfPipes;
-      v23 = *(_QWORD *)(v17 + 152);
+      v23 = v17[19];
       *(_DWORD *)(v23 + 56) = NumberOfPipes;
       *(_QWORD *)(v23 + 64) = Pool2->UrbSelectInterface.Interface.Pipes[0].PipeHandle;
       if ( NumberOfPipes > 0x14 )
@@ -153,7 +153,7 @@ LABEL_18:
       }
       else
       {
-        USBHwFreePipes(a1);
+        USBHwFreePipes((__int64)a1);
         v24 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 24LL * *(unsigned int *)(v23 + 56), 'AbxE');
         *(_QWORD *)(v23 + 72) = v24;
         if ( v24 )
@@ -192,7 +192,7 @@ LABEL_39:
         (GUID *)&WPP_68bc925086c8316417fde9e8de5eb485_Traceguids);
     }
   }
-  if ( v9 && *(_BYTE *)(v27 + 47) )
+  if ( v9 && *((_BYTE *)v27 + 47) )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0

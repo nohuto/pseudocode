@@ -30,7 +30,7 @@ __int64 __fastcall DxgkAddSurfaceToSwapChain(char *a1, __int64 a2, __int64 a3)
   _DWORD *v13; // rsi
   __int64 v14; // rcx
   __int64 v15; // r8
-  volatile void *v16; // rcx
+  char *v16; // rcx
   PVOID *Object; // [rsp+20h] [rbp-138h]
   POBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+28h] [rbp-130h]
   __int64 v19; // [rsp+38h] [rbp-120h]
@@ -102,7 +102,7 @@ __int64 __fastcall DxgkAddSurfaceToSwapChain(char *a1, __int64 a2, __int64 a3)
             v16 = a1 + 24;
             if ( (unsigned __int64)(a1 + 24) >= MmUserProbeAddress )
             {
-              v16 = (volatile void *)MmUserProbeAddress;
+              v16 = (char *)MmUserProbeAddress;
             }
             RtlCopyVolatileMemory(v16, (char *)&Source + 8, 4uLL);
           }

@@ -24,7 +24,7 @@ char __fastcall NtfsWriteCheck(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int64 
   {
     NtfsLoadSecurityDescriptor(a1, a3);
   }
-  v9 = NtfsEffectiveMode(a4);
+  v9 = NtfsEffectiveMode((PIRP)a4);
   SeLockSubjectContext(v8 + 1);
   FileObjectGenericMapping = IoGetFileObjectGenericMapping();
   v11 = TxfAccessCheck(

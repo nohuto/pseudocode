@@ -55,7 +55,7 @@ __int64 __fastcall std::map<wil::com_ptr_t<IApplicationView,wil::err_exception_p
     {
       std::_Throw_tree_length_error();
     }
-    *(_QWORD *)&v12 = a1;
+    v12 = (unsigned __int64)a1;
     v10 = std::_Allocate<16,std::_Default_allocate_traits>(88LL);
     v14 = a3;
     ____0V__tuple___QEAV__com_ptr_t_UIApplicationView__Uerr_exception_policy_wil___wil___std__V__tuple___V_1__0A___Z_S___pair___CBV__com_ptr_t_UIApplicationView__Uerr_exception_policy_wil___wil__UAppViewInfoValue_AppViewInfoCache_DataEngine_TaskFlow_Shell_Internal_Windows___std__AEAA_AEAV__tuple___QEAV__com_ptr_t_UIApplicationView__Uerr_exception_policy_wil___wil___1_AEAV__tuple___V_1_U__integer_sequence__K_0A__1_U__integer_sequence__K_S_1__Z(

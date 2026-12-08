@@ -49,7 +49,7 @@ __int64 __fastcall NvmeControllerIoSqToCqMapping(__int64 a1)
   __int64 v36; // rax
   unsigned int v38; // [rsp+30h] [rbp-68h]
   __int64 v39; // [rsp+38h] [rbp-60h]
-  _DWORD *v40; // [rsp+40h] [rbp-58h]
+  __int64 v40; // [rsp+40h] [rbp-58h]
   char v41; // [rsp+A0h] [rbp+8h]
   unsigned int v42; // [rsp+B0h] [rbp+18h]
   int v43; // [rsp+B8h] [rbp+20h]
@@ -68,7 +68,7 @@ __int64 __fastcall NvmeControllerIoSqToCqMapping(__int64 a1)
   {
     v13 = (_DWORD *)(a1 + 908);
     v11 = 0;
-    v40 = (_DWORD *)(a1 + 908);
+    v40 = a1 + 908;
     v12 = (_WORD *)(a1 + 26);
     v17 = (unsigned __int16 *)(a1 + 22);
     goto LABEL_16;
@@ -90,14 +90,14 @@ __int64 __fastcall NvmeControllerIoSqToCqMapping(__int64 a1)
   }
   v12 = v9;
   v13 = (_DWORD *)(a1 + 908);
-  v40 = (_DWORD *)(a1 + 908);
+  v40 = a1 + 908;
   if ( *(_DWORD *)(a1 + 908) <= 1u )
   {
     goto LABEL_15;
   }
   *Pool = 1;
   Pool[1] = *v9;
-  v40 = (_DWORD *)(a1 + 908);
+  v40 = a1 + 908;
   if ( (unsigned int)NvmeControllerQueryStorMQProperty(a1, 0x80000008, v42, 1, (__int64)Pool) )
   {
     v13 = (_DWORD *)(a1 + 908);
@@ -122,14 +122,14 @@ LABEL_15:
   v16 = i == v14;
   v6 = v39;
   v17 = (unsigned __int16 *)(a1 + 22);
-  v40 = (_DWORD *)(a1 + 908);
+  v40 = a1 + 908;
   if ( v16 )
   {
     v41 = 1;
-    v40 = (_DWORD *)(a1 + 908);
+    v40 = a1 + 908;
   }
 LABEL_16:
-  for ( j = 0; j < (unsigned __int16)*v12; v13 = v40 )
+  for ( j = 0; j < (unsigned __int16)*v12; v13 = (_DWORD *)v40 )
   {
     if ( !v6 || v7 )
     {

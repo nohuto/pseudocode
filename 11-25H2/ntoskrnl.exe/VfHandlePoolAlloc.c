@@ -54,7 +54,7 @@ PVOID __fastcall VfHandlePoolAlloc(
   POOL_FLAGS v13; // rcx
   ULONG v14; // r8d
   SIZE_T v15; // rdx
-  unsigned __int64 v17; // r12
+  __int64 v17; // r12
   __int64 v18; // r15
   EX_POOL_PRIORITY v19; // r14d
   PSLIST_ENTRY v20; // rsi

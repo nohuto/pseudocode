@@ -13,17 +13,17 @@
 // Hidden C++ exception states: #wind=1
 bool __fastcall Win32AppStateManager::IsAppActive(RTL_SRWLOCK *this, unsigned __int16 *a2)
 {
-  __int64 *v3; // r14
+  RTL_SRWLOCK *v3; // r14
   RTL_SRWLOCK *v4; // rsi
   __int64 v5; // r8
-  __int64 v6; // rbx
+  __int64 Ptr; // rbx
   __int64 v7; // rcx
   bool v8; // bl
   _BYTE v10[16]; // [rsp+28h] [rbp-60h] BYREF
   __int64 v11; // [rsp+38h] [rbp-50h]
   _QWORD v12[4]; // [rsp+40h] [rbp-48h] BYREF
 
-  v3 = (__int64 *)&this[8];
+  v3 = this + 8;
   v4 = this + 7;
   AcquireSRWLockShared(this + 7);
   std::wstring::wstring(v12, a2, v5);
@@ -31,16 +31,16 @@ bool __fastcall Win32AppStateManager::IsAppActive(RTL_SRWLOCK *this, unsigned __
     v3,
     (__int64)v10,
     (char *)v12);
-  v6 = v11;
+  Ptr = v11;
   if ( !std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Win32AppInfo>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>,0>>::_Lower_bound_duplicate<std::wstring>(
           v7,
           v11,
           (char *)v12) )
   {
-    v6 = *v3;
+    Ptr = (__int64)v3->Ptr;
   }
   std::wstring::_Tidy_deallocate((__int64)v12);
-  v8 = v6 != *v3;
+  v8 = (PVOID)Ptr != v3->Ptr;
   if ( v4 )
   {
     ReleaseSRWLockShared(v4);

@@ -6,12 +6,12 @@
  *     memmove
  */
 
-unsigned __int64 __fastcall RtlpCopyBitMapTailToHead(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4)
+unsigned __int64 __fastcall RtlpCopyBitMapTailToHead(__int64 a1, PRTL_BITMAP a2, unsigned int a3, unsigned int a4)
 {
   unsigned __int64 result; // rax
-  const void **v5; // rbx
+  unsigned __int64 *v5; // rbx
   unsigned __int64 v6; // rsi
-  _QWORD *v7; // rdi
+  unsigned int **p_Buffer; // rdi
   unsigned __int64 v8; // r11
   char v9; // r10
   unsigned __int64 v10; // r10
@@ -34,9 +34,9 @@ unsigned __int64 __fastcall RtlpCopyBitMapTailToHead(__int64 a1, __int64 a2, uns
   _UNKNOWN *retaddr; // [rsp+38h] [rbp+0h] BYREF
 
   result = (unsigned __int64)&retaddr;
-  v5 = (const void **)(a1 + 8);
+  v5 = (unsigned __int64 *)(a1 + 8);
   v6 = (unsigned __int64)a3 >> 3;
-  v7 = (_QWORD *)(a2 + 8);
+  p_Buffer = &a2->Buffer;
   v8 = a3;
   v9 = a4;
   if ( (a3 & 7) != 0 )
@@ -44,10 +44,10 @@ unsigned __int64 __fastcall RtlpCopyBitMapTailToHead(__int64 a1, __int64 a2, uns
     v10 = (unsigned __int64)a4 >> 5;
     v11 = a3 & 0x1F;
     v12 = a4 & 0x1F;
-    v13 = (unsigned int *)(*v7 + 4 * (v10 + (v8 >> 5)));
-    result = (unsigned __int64)*v5;
+    v13 = &(*p_Buffer)[v10 + (v8 >> 5)];
+    result = *v5;
     v14 = v13;
-    v15 = (int *)((char *)*v5 + 4 * v10);
+    v15 = (int *)(*v5 + 4 * v10);
     if ( v12 )
     {
       v16 = *v15;
@@ -90,12 +90,12 @@ unsigned __int64 __fastcall RtlpCopyBitMapTailToHead(__int64 a1, __int64 a2, uns
     v26 = v9 & 7;
     if ( v26 )
     {
-      result = (unsigned __int64)*v5;
-      *(_BYTE *)(v6 + *v7 + v25) = ((1 << v26) - 1) & *((_BYTE *)*v5 + v25) | *(_BYTE *)(v6 + *v7 + v25) & ~((1 << v26) - 1);
+      result = *v5;
+      *((_BYTE *)*p_Buffer + v6 + v25) = ((1 << v26) - 1) & *(_BYTE *)(v25 + *v5) | *((_BYTE *)*p_Buffer + v6 + v25) & ~((1 << v26) - 1);
     }
     if ( v25 )
     {
-      return (unsigned __int64)memmove((void *)(v6 + *v7), *v5, v25);
+      return (unsigned __int64)memmove((char *)*p_Buffer + v6, (const void *)*v5, v25);
     }
   }
   return result;

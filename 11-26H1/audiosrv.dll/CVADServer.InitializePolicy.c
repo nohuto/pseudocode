@@ -42,7 +42,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   int v11; // esi
   char *v12; // r12
   int v13; // edi
-  int v14; // r14d
+  __int64 v14; // r14
   int v15; // ebx
   char *v17; // r13
   unsigned int AudioSession; // esi
@@ -55,7 +55,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   __int64 v25; // r8
   unsigned __int16 v26; // cx
   RTL_SRWLOCK *v27; // rcx
-  void *v28; // rbx
+  unsigned __int16 *v28; // rbx
   HANDLE ProcessHeap; // rax
   struct IAudioProcess *v30; // rbx
   __int64 v31; // rax
@@ -77,7 +77,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   enum __MIDL___MIDL_itf_mmdeviceapi_0000_0000_0001 v47; // r8d
   int OwningThread; // ebx
   __int64 v49; // rdx
-  void *v50; // rbx
+  unsigned __int16 *v50; // rbx
   HANDLE v51; // rax
   __int64 v52; // rax
   __int64 v53; // rax
@@ -93,8 +93,8 @@ __int64 __fastcall CVADServer::InitializePolicy(
   struct CEndpointStore *v63; // [rsp+40h] [rbp-39h] BYREF
   unsigned int v64; // [rsp+48h] [rbp-31h]
   char *v65; // [rsp+50h] [rbp-29h] BYREF
-  __int128 Buf1; // [rsp+58h] [rbp-21h] BYREF
-  __int128 v67; // [rsp+68h] [rbp-11h]
+  struct _GUID Buf1; // [rsp+58h] [rbp-21h] BYREF
+  struct _GUID v67; // [rsp+68h] [rbp-11h]
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+4Fh]
   int v71; // [rsp+E0h] [rbp+67h]
   unsigned int v73; // [rsp+F0h] [rbp+77h]
@@ -109,7 +109,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   {
     v10 = a5;
   }
-  v67 = (__int128)*a4;
+  v67 = *a4;
   Buf1 = v67;
   if ( memcmp_0(&Buf1, &GUID_SystemSounds_AudioSessionId, 0x10uLL) )
   {
@@ -154,7 +154,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   v65 = (char *)this + 48;
   v13 = v71;
   v14 = v71 != 0;
-  LODWORD(v63) = v14;
+  LODWORD(v63) = v71 != 0;
   v15 = CAudioEndpointId::Initialize((CVADServer *)((char *)this + 48), *((const unsigned __int16 **)this + 24));
   if ( v15 < 0 )
   {
@@ -164,7 +164,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   AudioSession = -2147024809;
   if ( !v71 )
   {
-    *(_OWORD *)((char *)this + 72) = v67;
+    *(struct _GUID *)((char *)this + 72) = v67;
     v30 = a2;
     v31 = (*(__int64 (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)a2 + 72LL))(a2);
     v32 = (const void *)v31;
@@ -226,7 +226,7 @@ LABEL_85:
         }
         *(_DWORD *)(v52 - 16) = v33;
         *(_WORD *)(*((_QWORD *)v17 + 1) + 2LL * (int)v33) = 0;
-        v14 = (int)v63;
+        LODWORD(v14) = (_DWORD)v63;
         v12 = v65;
         v30 = a2;
 LABEL_88:
@@ -277,7 +277,7 @@ LABEL_19:
           {
             *(_DWORD *)(*(_QWORD *)v17 - 16LL) = v55;
             *(_WORD *)(*(_QWORD *)v17 + 2LL * (int)v55) = 0;
-            v14 = (int)v63;
+            LODWORD(v14) = (_DWORD)v63;
             v12 = v65;
 LABEL_22:
             v13 = v71;
@@ -305,7 +305,7 @@ LABEL_68:
   }
   if ( memcmp_0(&Buf1, &GUID_00000000_0000_0000_0000_000000000000, 0x10uLL) )
   {
-    *(_OWORD *)((char *)this + 72) = v67;
+    *(struct _GUID *)((char *)this + 72) = v67;
 LABEL_23:
     *((_DWORD *)v17 + 10) = v14;
     v15 = CAppAudioSessionId::CalculateStaticId((const GUID *)v17);
@@ -369,8 +369,8 @@ LABEL_93:
     ATL::CStringData::Release((ATL::CStringData *)(v21 - 24));
     return 2147942414LL;
   }
-  *(_QWORD *)&v67 = &a6;
-  BYTE8(v67) = 1;
+  *(_QWORD *)&v67.Data1 = &a6;
+  v67.Data4[0] = 1;
   v24 = 2147483646LL;
   if ( (unsigned __int64)(v22 - 1) > 0x7FFFFFFE )
   {
@@ -460,11 +460,11 @@ LABEL_40:
   {
     CPolicyConfig::DisconnectAllRenderEndpoints();
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids, this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids, this);
   }
   AudioSession = CAudioSessionManager::CreateAudioSession(
                    *((_RTL_RUN_ONCE **)this + 16),

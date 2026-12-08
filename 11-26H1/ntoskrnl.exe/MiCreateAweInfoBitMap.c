@@ -30,7 +30,7 @@ __int64 __fastcall MiCreateAweInfoBitMap(__int64 a1)
   __int64 result; // rax
 
   Process = KeGetCurrentThread()->ApcState.Process;
-  AweInfoPartition = MiGetAweInfoPartition(a1);
+  AweInfoPartition = MiGetAweInfoPartition((_KPROCESS *)a1);
   v5 = *(unsigned int *)(a1 + 8);
   if ( (v5 & 4) != 0 )
   {
@@ -48,7 +48,7 @@ __int64 __fastcall MiCreateAweInfoBitMap(__int64 a1)
       HighestPhysicalPage = 0xFFFFFFFFLL;
     }
   }
-  v8 = MiPageChainCount(a1);
+  v8 = MiPageChainCount((_KPROCESS *)a1);
   if ( v8 == 1 )
   {
     v9 = HighestPhysicalPage + 1;

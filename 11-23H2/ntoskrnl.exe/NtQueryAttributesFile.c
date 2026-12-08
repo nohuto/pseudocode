@@ -62,7 +62,7 @@ NTSTATUS NtQueryAttributesFile(PCOBJECT_ATTRIBUTES ObjectAttributes, PFILE_BASIC
   __incgsdword(0x2EE4u);
   v7 = ObOpenObjectByNameEx(
          (__int64)ObjectAttributes,
-         (__int64)IoFileObjectType,
+         (POBJECT_TYPE)IoFileObjectType,
          PreviousMode,
          0LL,
          128,

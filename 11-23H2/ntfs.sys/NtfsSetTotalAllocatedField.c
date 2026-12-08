@@ -34,13 +34,13 @@ void __fastcall NtfsSetTotalAllocatedField(_LIST_ENTRY *a1, __int64 a2, __int16 
   __int64 v14; // rax
   __int64 v15; // r8
   char *PoolWithTag; // rdi
-  unsigned __int16 v17; // ax
+  __int64 v17; // rax
   __int64 v18; // rax
   __int64 v19; // r8
   unsigned int v20; // r14d
   __int64 v21; // rax
   __int64 v22; // r8
-  unsigned __int16 v23; // ax
+  __int64 v23; // rax
   __int64 v24; // rcx
   __int64 v25; // [rsp+70h] [rbp-B8h] BYREF
   char *v26; // [rsp+78h] [rbp-B0h]
@@ -157,16 +157,16 @@ void __fastcall NtfsSetTotalAllocatedField(_LIST_ENTRY *a1, __int64 a2, __int16 
     *((_OWORD *)PoolWithTag + 3) = *((_OWORD *)v9 + 3);
     if ( *((_WORD *)v9 + 5) )
     {
-      v23 = *((_WORD *)PoolWithTag + 5) + v11;
+      v23 = (unsigned __int16)(*((_WORD *)PoolWithTag + 5) + v11);
       *((_WORD *)PoolWithTag + 5) = v23;
       v6 = (const void **)(a2 + 256);
-      memmove(&PoolWithTag[v23], *(const void **)(a2 + 264), *(unsigned __int16 *)(a2 + 256));
+      memmove(&PoolWithTag[(unsigned __int16)v23], *(const void **)(a2 + 264), *(unsigned __int16 *)(a2 + 256));
     }
-    v17 = *((_WORD *)PoolWithTag + 16) + v11;
+    v17 = (unsigned __int16)(*((_WORD *)PoolWithTag + 16) + v11);
     *((_WORD *)PoolWithTag + 16) = v17;
     *((_DWORD *)PoolWithTag + 1) += v11;
     memmove(
-      &PoolWithTag[v17],
+      &PoolWithTag[(unsigned __int16)v17],
       &v9[*((unsigned __int16 *)v9 + 16)],
       *((_DWORD *)v9 + 1) - (unsigned int)*((unsigned __int16 *)v9 + 16));
     if ( a3 )

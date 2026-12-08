@@ -18,13 +18,13 @@ __int64 __fastcall KeQueryCurrentWaitInformationThread(__int64 a1, _BYTE *a2, _D
 
   v5 = 0;
   v14 = 0;
-  KiAcquireThreadLockRaiseToDpc(a1, &v14);
+  KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)a1, &v14);
   if ( *(_BYTE *)(a1 + 388) == 5 && ((v9 = *(_BYTE *)(a1 + 112) & 7, v9 == 1) || (unsigned __int8)(v9 - 3) <= 3u) )
   {
     v10 = *(_BYTE *)(a1 + 391);
     v11 = *(unsigned __int8 *)(a1 + 643);
     v12 = SharedUserData.TickCount.LowPart - *(_DWORD *)(a1 + 436);
-    KiReleaseThreadLockLowerIrql(a1, v14);
+    KiReleaseThreadLockLowerIrql((struct _KTHREAD *)a1, v14);
     if ( a2 )
     {
       *a2 = v10;
@@ -41,7 +41,7 @@ __int64 __fastcall KeQueryCurrentWaitInformationThread(__int64 a1, _BYTE *a2, _D
   }
   else
   {
-    KiReleaseThreadLockLowerIrql(a1, v14);
+    KiReleaseThreadLockLowerIrql((struct _KTHREAD *)a1, v14);
   }
   return v5;
 }

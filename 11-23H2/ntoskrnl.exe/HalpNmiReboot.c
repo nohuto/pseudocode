@@ -29,7 +29,7 @@ __int64 HalpNmiReboot()
     v3[0] = 2097153;
     HalpInterruptNmiRebootInProgress = 1;
     memset(&v3[1], 0, 0x104uLL);
-    KiCopyAffinityEx((__int64)v3, 0x20u, (unsigned __int16 *)KeActiveProcessors);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v3, 0x20u, (unsigned __int16 *)KeActiveProcessors);
     KeRemoveProcessorAffinityEx((unsigned __int16 *)v3, CurrentPrcb->Number);
     HalSendNMI((__int64)v3);
     KeStallExecutionProcessor(0x1F4u);

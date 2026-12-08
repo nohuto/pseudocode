@@ -74,7 +74,7 @@ __int64 __fastcall NvmeControllerCheckOCPCompliance(__int64 a1, char a2)
       }
     }
   }
-  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, (_IRP *)ExtendedCommand);
   NvmeFreeDmaBuffer(a1, 0x200u, v11, v12, *((__int64 *)&v12 + 1));
   return (unsigned int)DmaBuffer;
 }

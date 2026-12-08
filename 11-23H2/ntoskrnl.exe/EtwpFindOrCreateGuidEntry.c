@@ -25,7 +25,7 @@ __int64 __fastcall EtwpFindOrCreateGuidEntry(__int64 a1, unsigned int *a2, int a
   struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+58h] [rbp-40h] BYREF
 
   v9 = 0;
-  GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, a2, a3);
+  GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, (GUID *)a2, a3);
   if ( GuidEntryByGuid || (GuidEntryByGuid = EtwpAddGuidEntry(a1, a2, a3)) != 0LL )
   {
     if ( a4 )

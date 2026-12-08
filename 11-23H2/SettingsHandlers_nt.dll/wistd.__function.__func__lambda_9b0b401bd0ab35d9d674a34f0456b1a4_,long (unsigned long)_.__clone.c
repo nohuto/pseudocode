@@ -16,7 +16,7 @@ __int64 __fastcall wistd::__function::__func<_lambda_9b0b401bd0ab35d9d674a34f045
   v2 = a2 + 1;
   *a2 = &wistd::__function::__func<_lambda_9b0b401bd0ab35d9d674a34f0456b1a4_,long (unsigned long)>::`vftable';
   a2[1] = *(_QWORD *)(a1 + 8);
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(a2 + 1);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)a2 + 1);
   result = *(_QWORD *)(a1 + 16);
   v2[1] = result;
   return result;

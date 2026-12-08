@@ -30,7 +30,7 @@ __int64 __fastcall CPolicyConfig::SetEndpointVisibility(
   __int64 v12; // rdx
   CEndpointStoreCache *v13; // rcx
   int EndpointStore; // eax
-  struct CEndpointStore *v15; // rbx
+  _RTL_CRITICAL_SECTION *v15; // rbx
   DynamicAudioEndpointManager *v16; // rcx
   __int64 v18; // [rsp+30h] [rbp-20h] BYREF
   LPVOID ppv; // [rsp+38h] [rbp-18h] BYREF
@@ -82,14 +82,14 @@ __int64 __fastcall CPolicyConfig::SetEndpointVisibility(
           {
             v22 = 0LL;
             EndpointStore = CEndpointStoreCache::GetEndpointStore(v13, a2, &v22);
-            v15 = v22;
+            v15 = (_RTL_CRITICAL_SECTION *)v22;
             if ( EndpointStore >= 0 )
             {
               CAudioSessionManager::Disconnect(*((CAudioSessionManager **)v22 + 12), 0, 1u);
             }
             if ( v15 )
             {
-              Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v15);
+              Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v15);
             }
           }
           v11 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v18 + 48LL))(v18, &v23);

@@ -23,7 +23,7 @@ __int64 __fastcall SmcProcessCreateRequest(unsigned __int64 a1, int a2, char a3)
   struct _PRIVILEGE_SET *v6; // rsi
   _EX_RUNDOWN_REF *v7; // r14
   int Prepare; // ebx
-  __int64 v9; // rcx
+  unsigned __int64 v9; // rcx
   _OWORD *v10; // rax
   _OWORD *v11; // rcx
   __int64 v12; // rdx

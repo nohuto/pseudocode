@@ -20,11 +20,11 @@ void __fastcall CMonitor::HandleSimpleVolumeChanged(CMonitor *this, float a2, in
   lpCriticalSection = (LPCRITICAL_SECTION)((char *)this + 16);
   v9 = 0;
   ATL::CCritSecLock::Lock(&lpCriticalSection);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_gdl(*((_QWORD *)WPP_GLOBAL_Control + 2), v6, v7, a2, a3, *((unsigned __int8 *)this + 68));
+    WPP_SF_gdl(WPP_GLOBAL_Control->Logger, v6, v7, a2, a3, *((unsigned __int8 *)this + 68));
   }
   if ( *((_BYTE *)this + 68) )
   {

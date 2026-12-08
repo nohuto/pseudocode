@@ -148,7 +148,7 @@ __int64 __fastcall MiGetLargePage(
     {
       MiIssuePageHeatList(v26, v23, v24, v25);
     }
-    MiZeroLargePage(0, v22, v10, a5, (a6 >> 4) & 1);
+    MiZeroLargePage(0LL, v22, v10, a5, (a6 >> 4) & 1);
     *(_QWORD *)(v22 + 16) &= 0xFFFFFFFFFFFFFC1FuLL;
   }
   if ( (v13 & 1) != 0 )

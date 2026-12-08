@@ -19,13 +19,13 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
   char v1; // r14
   __int64 *v2; // rbx
   _BYTE *v4; // rsi
-  void (__fastcall ***v5)(_QWORD, __int64 *, __int64 *); // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   char v6; // bp
-  void (__fastcall ***v7)(_QWORD, __int64 *, __int64 *); // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v7; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = 0;
   v2 = (__int64 *)((char *)this + 32);
-  v7 = 0LL;
+  v7.lpVtbl = 0LL;
   if ( winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 4, &v7) )
   {
     if ( *((_BYTE *)this + 72) )
@@ -40,8 +40,8 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
   v4 = (char *)this + 72;
   if ( *((_BYTE *)this + 72) )
   {
-    v5 = 0LL;
-    v7 = 0LL;
+    lpVtbl = 0LL;
+    v7.lpVtbl = 0LL;
     v1 = 1;
     if ( winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 5, &v7) )
     {
@@ -51,13 +51,13 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
   }
   else
   {
-    v5 = v7;
+    lpVtbl = v7.lpVtbl;
   }
   v6 = 0;
 LABEL_5:
-  if ( (v1 & 1) != 0 && v5 )
+  if ( (v1 & 1) != 0 && lpVtbl )
   {
-    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v7);
+    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v7);
     v4 = (char *)this + 72;
   }
   if ( v6 )

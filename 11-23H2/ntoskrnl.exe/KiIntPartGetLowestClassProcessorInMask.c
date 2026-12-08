@@ -16,17 +16,17 @@ __int64 __fastcall KiIntPartGetLowestClassProcessorInMask(__int64 a1)
   __int64 result; // rax
   int v3; // edx
   __int64 v4; // r9
-  __int64 v5; // rcx
+  unsigned __int64 v5; // rcx
   unsigned int v6; // edx
   __int64 v7; // r10
-  __int128 v8; // [rsp+20h] [rbp-18h] BYREF
+  _GROUP_AFFINITY v8; // [rsp+20h] [rbp-18h] BYREF
 
   if ( *(_WORD *)(a1 + 8) || KiIntPartProcessorPriority != 1 && (unsigned int)(KiIntPartProcessorPriority - 2) >= 2 )
   {
-    return KeFindFirstSetRightGroupAffinity(a1);
+    return KeFindFirstSetRightGroupAffinity((_GROUP_AFFINITY *)a1);
   }
   v8 = 0LL;
-  WORD4(v8) = 0;
+  v8.Group = 0;
   if ( KiIntPartProcessorPriority == 3 )
   {
     v3 = *(unsigned __int8 *)KiInterruptEfficiencyClassGroup;
@@ -66,17 +66,17 @@ LABEL_16:
     }
   }
 LABEL_17:
-  *(_QWORD *)&v8 = v5;
+  v8.Mask = v5;
   if ( !v5 )
   {
-    return KeFindFirstSetRightGroupAffinity(a1);
+    return KeFindFirstSetRightGroupAffinity((_GROUP_AFFINITY *)a1);
   }
   result = KiIntPartProcessorPriority == 2
          ? KeFindFirstSetLeftGroupAffinity((__int64)&v8)
-         : KeFindFirstSetRightGroupAffinity((__int64)&v8);
+         : KeFindFirstSetRightGroupAffinity(&v8);
   if ( (_DWORD)result == -1 )
   {
-    return KeFindFirstSetRightGroupAffinity(a1);
+    return KeFindFirstSetRightGroupAffinity((_GROUP_AFFINITY *)a1);
   }
   return result;
 }

@@ -68,7 +68,7 @@ void __fastcall KeSetSchedulingGroupRankBias(__int64 a1, unsigned __int8 a2)
       v9 = (struct _KPRCB *)KiProcessorBlock[v5];
       if ( v9 )
       {
-        KiAcquirePrcbLocksForIsolationUnit(KiProcessorBlock[v5], 0, &v23);
+        KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)KiProcessorBlock[v5], 0, &v23);
         v2 = 0LL;
         v7 = 1;
       }
@@ -202,6 +202,6 @@ LABEL_17:
   KiProcessDeferredReadyList(CurrentPrcb, &v25, CurrentIrql);
   if ( (WORD2(xmmword_140FC1C10) & 0x4000) != 0 )
   {
-    EtwTraceSchedulingGroup((__int64 *)a1, 1380);
+    EtwTraceSchedulingGroup((struct _KSCHEDULING_GROUP *)a1, 1380);
   }
 }

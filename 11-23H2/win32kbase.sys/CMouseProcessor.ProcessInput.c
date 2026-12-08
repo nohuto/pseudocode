@@ -46,9 +46,9 @@ __int64 __fastcall CMouseProcessor::ProcessInput(
   char v15; // di
   __int64 v16; // rcx
   struct _MousePacketPerf *v17; // rbx
-  unsigned __int64 v18; // rcx
-  __int64 v19; // r14
-  unsigned int ExtraInformation; // ecx
+  struct _MOUSE_INPUT_DATA *v18; // rcx
+  struct _MOUSE_INPUT_DATA *v19; // r14
+  ULONG ExtraInformation; // ecx
   unsigned __int64 v21; // rax
   unsigned __int64 v22; // rcx
   int v23; // r14d
@@ -60,7 +60,7 @@ __int64 __fastcall CMouseProcessor::ProcessInput(
   int v30; // [rsp+40h] [rbp-C0h]
   unsigned int v31; // [rsp+44h] [rbp-BCh]
   struct tagUIPI_INFO_INT *v32; // [rsp+48h] [rbp-B8h]
-  char *v33; // [rsp+50h] [rbp-B0h]
+  struct _MOUSE_INPUT_DATA *v33; // [rsp+50h] [rbp-B0h]
   __int128 v34; // [rsp+58h] [rbp-A8h]
   __int64 *v36; // [rsp+78h] [rbp-88h] BYREF
   __int128 v37; // [rsp+80h] [rbp-80h]
@@ -171,11 +171,11 @@ LABEL_14:
   v17 = (struct _MousePacketPerf *)gptCursorAsync;
   if ( a3 )
   {
-    v18 = (unsigned __int64)a3 + v7;
-    v33 = (char *)a3 + v7;
+    v18 = (struct _MOUSE_INPUT_DATA *)((char *)a3 + v7);
+    v33 = (struct _MOUSE_INPUT_DATA *)((char *)a3 + v7);
     do
     {
-      v19 = (unsigned __int64)&a3[1] & -(__int64)((unsigned __int64)&a3[1] < v18);
+      v19 = (struct _MOUSE_INPUT_DATA *)((unsigned __int64)&a3[1] & -(__int64)(&a3[1] < v18));
       v32 = (struct tagUIPI_INFO_INT *)v19;
       if ( (a3->Flags & 4) != 0 )
       {
@@ -199,7 +199,7 @@ LABEL_14:
           v30 = v51;
         }
         CMouseProcessor::HandleMouseForLegacyTouchpad((CMouseProcessor *)v22, a3, (struct DEVICEINFO *)a2);
-        v23 = v19 == 0 ? 0x100 : 0;
+        v23 = v19 == 0LL ? 0x100 : 0;
         if ( IsMouseIVEnabled(v24) && isChildPartition(v25) )
         {
           v23 |= 4u;
@@ -250,7 +250,7 @@ LABEL_14:
               0xEu,
               (GUID *)&WPP_f645abfb8f443aa578495af70e8984ab_Traceguids);
           }
-          v19 = (__int64)v32;
+          v19 = (struct _MOUSE_INPUT_DATA *)v32;
         }
         else
         {
@@ -258,7 +258,7 @@ LABEL_14:
           {
             PoLatencySensitivityHint(0LL);
           }
-          v19 = (__int64)v32;
+          v19 = (struct _MOUSE_INPUT_DATA *)v32;
           v54 = v30;
           y_low = LOWORD(v56.y);
           memset(v53, 0, sizeof(v53));
@@ -271,9 +271,9 @@ LABEL_14:
                                                   v32,
                                                   (struct tagUIPI_INFO_INT *)((a2 + 392) & -(__int64)(a5 != 0)));
         }
-        v18 = (unsigned __int64)v33;
+        v18 = v33;
       }
-      a3 = (struct _MOUSE_INPUT_DATA *)v19;
+      a3 = v19;
     }
     while ( v19 );
   }

@@ -72,7 +72,7 @@ __int64 __fastcall CAuthenticationManager::_GetTicketFromUserId(__int64 a1, __in
               if ( v7 >= 0 )
               {
                 StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-                v7 = _AllocString<CTCoAllocPolicy>(v15, v14, StringRawBuffer, a3);
+                v7 = _AllocString<CTCoAllocPolicy>(v15, v14, StringRawBuffer, (HSTRING_HEADER *)a3);
               }
             }
             Windows::Internal::String::~String(&string);

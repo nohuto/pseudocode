@@ -17,7 +17,7 @@ ULONG_PTR *__fastcall SMKM_STORE_MGR<SM_TRAITS>::SmAsyncReadQueueInsert(
         unsigned int a4)
 {
   volatile signed __int64 *v4; // r15
-  __int128 *v8; // rdi
+  __int64 v8; // rdi
   unsigned __int64 v9; // rsi
   ULONG_PTR *v10; // rdx
   unsigned __int64 v11; // rbx
@@ -36,19 +36,19 @@ ULONG_PTR *__fastcall SMKM_STORE_MGR<SM_TRAITS>::SmAsyncReadQueueInsert(
   BugCheckParameter2[1] = (ULONG_PTR)BugCheckParameter2;
   v4 = (volatile signed __int64 *)(a2 + 768);
   *(_DWORD *)(a3 + 32) ^= (*(_DWORD *)(a3 + 32) ^ a4) & 7;
-  v8 = (__int128 *)(a2 + 24LL * a4);
+  v8 = a2 + 24LL * a4;
   *(_DWORD *)(a3 + 40) ^= (*(_DWORD *)(a3 + 40) ^ (a4 >> 3)) & 3;
   v9 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a2 + 768));
-  if ( *((_DWORD *)v8 + 4) || *((_DWORD *)v8 + 5) )
+  if ( *(_QWORD *)(v8 + 16) )
   {
-    *(_QWORD *)a3 = **((_QWORD **)v8 + 1) + 1LL;
-    **((_QWORD **)v8 + 1) = a3;
-    *((_QWORD *)v8 + 1) = a3;
+    *(_QWORD *)a3 = **(_QWORD **)(v8 + 8) + 1LL;
+    **(_QWORD **)(v8 + 8) = a3;
+    *(_QWORD *)(v8 + 8) = a3;
     v11 = *(_QWORD *)a3;
-    if ( v11 >= KeQueryActiveProcessorCountEx(0xFFFFu) && *((__int128 **)v8 + 1) != v8 )
+    if ( v11 >= KeQueryActiveProcessorCountEx(0xFFFFu) && *(_QWORD *)(v8 + 8) != v8 )
     {
-      v12 = *v8;
-      *((_QWORD *)v8 + 1) = v8;
+      v12 = *(_OWORD *)v8;
+      *(_QWORD *)(v8 + 8) = v8;
       *(_OWORD *)BugCheckParameter2 = v12;
       *(_QWORD *)v8 = 0LL;
     }
@@ -60,7 +60,7 @@ ULONG_PTR *__fastcall SMKM_STORE_MGR<SM_TRAITS>::SmAsyncReadQueueInsert(
     *v10 = a3;
     BugCheckParameter2[1] = a3;
   }
-  *((_DWORD *)v8 + 4) += *(_DWORD *)BugCheckParameter2[1];
+  *(_DWORD *)(v8 + 16) += *(_DWORD *)BugCheckParameter2[1];
   KxReleaseSpinLock(v4);
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -78,7 +78,7 @@ ULONG_PTR *__fastcall SMKM_STORE_MGR<SM_TRAITS>::SmAsyncReadQueueInsert(
       SchedulerAssist[5] = v13;
       if ( v18 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

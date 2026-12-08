@@ -44,7 +44,7 @@ __int64 __fastcall CApplicationManager::TerminateApplication(
   punk = 0LL;
   LODWORD(v24) = 2;
   v8 = *(__int64 (__fastcall **)(RTL_SRWLOCK *, struct _GUID *, void **))(*(_QWORD *)(a1 - 288) + 32LL);
-  v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+  v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
   v10 = (RTL_SRWLOCK *)(a1 - 288);
   if ( v8 == CWRLObjectWithGITSite::GetSite )
   {

@@ -26,7 +26,7 @@ bool __fastcall ImmersiveMonitorHelper::ConnectToMonitor(ImmersiveMonitorHelper 
   v4 = 0;
   if ( !(unsigned int)SHIsSameObject(*((struct IUnknown **)this + 8), a2) )
   {
-    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 8, (__int64)a2);
+    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((RTL_SRWLOCK *)this + 8, (__int64)a2);
     v4 = (*(unsigned __int8 (__fastcall **)(_QWORD))(**((_QWORD **)this + 10) + 104LL))(*((_QWORD *)this + 10)) != 0;
   }
   ppvOut = 0LL;

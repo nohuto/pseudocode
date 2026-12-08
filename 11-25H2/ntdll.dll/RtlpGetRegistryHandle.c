@@ -19,7 +19,7 @@
  *     ZwCreateKey
  */
 
-__int64 __fastcall RtlpGetRegistryHandle(int a1, const WCHAR *a2, char a3, HANDLE *a4)
+__int64 RtlpGetRegistryHandle(int a1, const WCHAR *a2, char a3, HANDLE *a4, ...)
 {
   __int64 result; // rax
   __int64 v8; // rbx

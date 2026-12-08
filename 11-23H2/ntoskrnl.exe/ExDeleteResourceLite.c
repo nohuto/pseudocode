@@ -47,14 +47,12 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
   int v12; // eax
   bool v13; // zf
   ERESOURCE_THREAD OwnerThread; // rbx
-  __int64 v15; // rdx
   POWNER_ENTRY OwnerTable; // rcx
-  unsigned int v17; // ebp
+  unsigned int v16; // ebp
   __int64 *j; // rbx
-  struct _KTHREAD *v19; // rdi
-  __int64 v20; // rdx
+  struct _KTHREAD *v18; // rdi
   __int64 retaddr; // [rsp+48h] [rbp+0h]
-  int v23; // [rsp+58h] [rbp+10h] BYREF
+  int v21; // [rsp+58h] [rbp+10h] BYREF
 
   v2 = Resource->Flag & 1;
   if ( !FeatureFastResource2 )
@@ -87,16 +85,16 @@ LABEL_3:
     }
     SchedulerAssist[5] |= v5;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented(&ExpResourceSpinLock, CurrentIrql);
   }
   else
   {
-    v23 = 0;
+    v21 = 0;
     if ( _interlockedbittestandset(&ExpResourceSpinLock, 0x1Fu) )
     {
-      v23 = ExpWaitForSpinLockExclusiveAndAcquire(&ExpResourceSpinLock, CurrentIrql);
+      v21 = ExpWaitForSpinLockExclusiveAndAcquire(&ExpResourceSpinLock, CurrentIrql);
     }
     for ( i = ExpResourceSpinLock; (ExpResourceSpinLock & 0xBFFFFFFF) != 0x80000000; i = ExpResourceSpinLock )
     {
@@ -104,7 +102,7 @@ LABEL_3:
       {
         _InterlockedOr(&ExpResourceSpinLock, 0x40000000u);
       }
-      KeYieldProcessorEx(&v23);
+      KeYieldProcessorEx(&v21);
     }
   }
   Flink = Resource->SystemResourcesList.Flink;
@@ -115,7 +113,7 @@ LABEL_3:
   }
   Blink->Flink = Flink;
   Flink->Blink = Blink;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(&ExpResourceSpinLock, retaddr);
   }
@@ -135,7 +133,7 @@ LABEL_3:
       v11[5] &= v12;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
@@ -153,7 +151,7 @@ LABEL_3:
   }
   if ( OwnerThread )
   {
-    if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource)
+    if ( ExpResourceEnforcesOwnershipTransfer(Resource)
       && (Resource->OwnerEntry.TableSize & 2) == 0
       && (struct _KTHREAD *)OwnerThread != KeGetCurrentThread() )
     {
@@ -161,8 +159,7 @@ LABEL_3:
     }
     if ( (Resource->OwnerEntry.TableSize & 1) != 0 )
     {
-      LOBYTE(v15) = 1;
-      PsBoostThreadIoEx(OwnerThread, v15, 0LL, 0LL);
+      PsBoostThreadIoEx(OwnerThread, 1, 0, 0LL);
     }
     if ( (Resource->OwnerEntry.TableSize & 4) != 0 )
     {
@@ -177,31 +174,28 @@ LABEL_45:
   OwnerTable = Resource->OwnerTable;
   if ( OwnerTable )
   {
-    v17 = 1;
-    for ( j = (__int64 *)&OwnerTable->0; v17 < OwnerTable->TableSize; ++v17 )
+    v16 = 1;
+    for ( j = (__int64 *)&OwnerTable->0; v16 < OwnerTable->TableSize; ++v16 )
     {
       j += 2;
-      v19 = (struct _KTHREAD *)ExpOwnerEntryToThread(j - 1);
-      if ( v19 )
+      v18 = (struct _KTHREAD *)ExpOwnerEntryToThread(j - 1);
+      if ( v18 )
       {
-        if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource)
-          && (*(_DWORD *)j & 2) == 0
-          && v19 != KeGetCurrentThread() )
+        if ( ExpResourceEnforcesOwnershipTransfer(Resource) && (*(_DWORD *)j & 2) == 0 && v18 != KeGetCurrentThread() )
         {
-          KeBugCheckEx(0x16Eu, (ULONG_PTR)Resource, (ULONG_PTR)KeGetCurrentThread(), (ULONG_PTR)v19, 2uLL);
+          KeBugCheckEx(0x16Eu, (ULONG_PTR)Resource, (ULONG_PTR)KeGetCurrentThread(), (ULONG_PTR)v18, 2uLL);
         }
         if ( (*(_DWORD *)j & 1) != 0 )
         {
-          LOBYTE(v20) = 1;
-          PsBoostThreadIoEx(v19, v20, 0LL, 0LL);
+          PsBoostThreadIoEx((__int64)v18, 1, 0, 0LL);
         }
         if ( (*(_DWORD *)j & 4) != 0 )
         {
-          PsBoostThreadIoQoS((__int64)v19, 1);
+          PsBoostThreadIoQoS((__int64)v18, 1);
         }
         if ( (*(_DWORD *)j & 2) != 0 )
         {
-          ObDereferenceObjectDeferDeleteWithTag(v19, 'tlfD');
+          ObDereferenceObjectDeferDeleteWithTag(v18, 'tlfD');
         }
       }
       OwnerTable = Resource->OwnerTable;

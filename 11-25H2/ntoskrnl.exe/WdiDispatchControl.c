@@ -21,7 +21,7 @@ __int64 __fastcall WdiDispatchControl(unsigned int *a1)
   result = EtwGetProviderIdFromHandle((ULONG_PTR *)*a1, 1, &v3);
   if ( (int)result >= 0 )
   {
-    return WdipStartEndScenario(&v3, (GUID *)(a1 + 6), (__int16 *)a1 + 4, a1[10]);
+    return WdipStartEndScenario(&v3, (GUID *)(a1 + 6), (EVENT_DESCRIPTOR *)(a1 + 2), a1[10]);
   }
   return result;
 }

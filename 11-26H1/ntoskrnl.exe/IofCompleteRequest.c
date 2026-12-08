@@ -103,7 +103,7 @@ void __stdcall IofCompleteRequest(PIRP Irp, CCHAR PriorityBoost)
   {
     if ( IopDispatchCompleteRequest == 3 )
     {
-      IopPerfCompleteRequest((__int64)Irp, PriorityBoost);
+      IopPerfCompleteRequest(Irp, PriorityBoost);
     }
     else
     {

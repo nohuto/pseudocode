@@ -26,7 +26,7 @@ __int64 __fastcall CEndpointInstance::CreateDeviceEndpointInstance(
         struct AUDIO_DEVICE_PIPE_DESCRIPTOR *a1,
         struct CEndpointInstance **a2)
 {
-  struct CEndpointInstance **Ptr; // r12
+  _QWORD *Ptr; // r12
   int *v4; // r15
   HRESULT v5; // eax
   unsigned int v6; // esi
@@ -43,7 +43,7 @@ __int64 __fastcall CEndpointInstance::CreateDeviceEndpointInstance(
   int v17; // eax
   __int64 v18; // rcx
   int v19; // r12d
-  BOOL v20; // esi
+  _BOOL8 v20; // rsi
   int v21; // r15d
   struct IAudioEndpointRT *v22; // rcx
   int v23; // eax
@@ -290,7 +290,7 @@ LABEL_17:
                       wil::com_ptr_t<CPrivateAPO,wil::err_returncode_policy>::~com_ptr_t<CPrivateAPO,wil::err_returncode_policy>(&v55);
                       wil::com_ptr_t<CPrivateAPO,wil::err_returncode_policy>::~com_ptr_t<CPrivateAPO,wil::err_returncode_policy>((__int64 *)&v51);
                       wil::com_ptr_t<CPrivateAPO,wil::err_returncode_policy>::~com_ptr_t<CPrivateAPO,wil::err_returncode_policy>((__int64 *)&ppv);
-                      Ptr = (struct CEndpointInstance **)v84.Ptr;
+                      Ptr = (_QWORD *)v84.Ptr;
                       goto LABEL_30;
                     }
                     wil::details::in1diag3::Return_Hr(

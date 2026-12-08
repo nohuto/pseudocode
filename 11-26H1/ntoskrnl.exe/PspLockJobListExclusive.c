@@ -9,13 +9,13 @@
  *     KeAbPreAcquire
  */
 
-void __fastcall PspLockJobListExclusive(__int64 a1, __int64 a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
+void __fastcall PspLockJobListExclusive(struct _KTHREAD *a1, __int64 a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
 {
   AutoBoost *v4; // rax
   void *v5; // rdx
   AutoBoost *v6; // rbx
 
-  --*(_WORD *)(a1 + 486);
+  --a1->SpecialApcDisable;
   v4 = (AutoBoost *)KeAbPreAcquire((__int64)&PspJobListLock, 0LL, 0LL, a4);
   v6 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&PspJobListLock, 0LL) )

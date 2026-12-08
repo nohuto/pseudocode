@@ -38,7 +38,7 @@ void __stdcall IoReuseIrp(PIRP Irp, NTSTATUS Iostatus)
   Guid = 0LL;
   if ( (MmVerifierData & 0x10) != 0 )
   {
-    VfIoInitializeIrp((unsigned __int64)Irp, retaddr, 1);
+    VfIoInitializeIrp(Irp, retaddr, 1);
     IovpLogStackTrace((__int64)Irp);
   }
   StackCount = Irp->StackCount;
@@ -108,7 +108,7 @@ void __stdcall IoReuseIrp(PIRP Irp, NTSTATUS Iostatus)
     }
     if ( (IopFunctionPointerMask & 4) != 0
       && (IopIrpExtensionStatus & 1) != 0
-      && (!IopIrpHasExtensionType((__int64)Irp, 0) || IopIsActivityTracingEventEnabled(&IoTrace_KernelIo_ReuseIrp)) )
+      && (!IopIrpHasExtensionType(Irp, 0) || IopIsActivityTracingEventEnabled(&IoTrace_KernelIo_ReuseIrp)) )
     {
       Guid = 0LL;
       EtwActivityIdControl(3u, &Guid);

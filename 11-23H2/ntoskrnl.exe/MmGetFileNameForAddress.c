@@ -14,15 +14,15 @@
  *     ObQueryNameStringMode
  */
 
-__int64 __fastcall MmGetFileNameForAddress(unsigned __int64 a1, __int64 a2)
+__int64 __fastcall MmGetFileNameForAddress(unsigned __int64 a1, UNICODE_STRING *a2)
 {
   __int64 v3; // rax
   void *v4; // rbx
   __int64 v6; // rcx
   char *v7; // rbp
   unsigned int i; // edi
-  const void **Pool; // rax
-  const void **v10; // rbx
+  unsigned __int16 *Pool; // rax
+  unsigned __int16 *v10; // rbx
   int v11; // esi
   unsigned int v12; // eax
   unsigned int v13; // [rsp+60h] [rbp+18h] BYREF
@@ -46,7 +46,7 @@ __int64 __fastcall MmGetFileNameForAddress(unsigned __int64 a1, __int64 a2)
     MiUnlockAndDereferenceVadShared(v4);
     for ( i = 1040; ; i = v13 )
     {
-      Pool = (const void **)MiAllocatePool(256LL, i, 0x20206D4Du);
+      Pool = (unsigned __int16 *)MiAllocatePool(256LL, i, 0x20206D4Du);
       v10 = Pool;
       if ( !Pool )
       {
@@ -56,11 +56,11 @@ __int64 __fastcall MmGetFileNameForAddress(unsigned __int64 a1, __int64 a2)
       v11 = ObQueryNameStringMode(v7, (__int64)Pool, i, &v13, 0);
       if ( v11 >= 0 )
       {
-        v12 = *(unsigned __int16 *)v10;
-        *(_WORD *)(a2 + 2) = v12;
-        *(_WORD *)a2 = v12;
-        *(_QWORD *)(a2 + 8) = v10;
-        memmove(v10, v10[1], v12);
+        v12 = *v10;
+        a2->MaximumLength = v12;
+        a2->Length = v12;
+        a2->Buffer = v10;
+        memmove(v10, *((const void **)v10 + 1), v12);
         goto LABEL_12;
       }
       ExFreePoolWithTag(v10, 0);

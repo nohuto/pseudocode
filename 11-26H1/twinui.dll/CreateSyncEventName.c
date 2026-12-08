@@ -30,7 +30,7 @@ __int64 __fastcall CreateSyncEventName(const unsigned __int16 *a1, const unsigne
       }
       v6 = *++v7;
     }
-    return _AllocString<CTCoAllocPolicy>((__int64)v7, v5, v8, a3);
+    return _AllocString<CTCoAllocPolicy>((__int64)v7, v5, v8, (HSTRING_HEADER *)a3);
   }
   return result;
 }

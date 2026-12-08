@@ -107,7 +107,7 @@ LABEL_59:
         v12 = 0;
         if ( (unsigned int)ACPIGet((__int64 *)a1, v30, 546308096, v29, 4, (__int64)ACPIThermalComplete, a1, 0LL, 0LL) != 259 )
         {
-          ACPIThermalLoop(a1, 0x40000000LL);
+          ACPIThermalLoop(a1, 0x40000000);
         }
       }
       if ( (v14 & 2) != 0 && *(_QWORD *)(v3 + 120) )

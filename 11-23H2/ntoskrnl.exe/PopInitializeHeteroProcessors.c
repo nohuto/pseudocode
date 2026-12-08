@@ -301,7 +301,7 @@ LABEL_66:
   v32 = 0;
   if ( PpmEtwRegistered && EtwEventEnabled(PpmEtwHandle, &PPM_ETW_PROCESSOR_CLASS_UPDATE) )
   {
-    v34[1] = (unsigned __int16 *)qword_140C0BE78;
+    v34[1] = (unsigned __int16 *)qword_140C0BE78[0];
     v34[0] = (unsigned __int16 *)&PpmCheckRegistered;
     v35 = 0;
     while ( !(unsigned int)KeEnumerateNextProcessor(&v32, v34) )

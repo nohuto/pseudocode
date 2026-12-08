@@ -24,7 +24,7 @@ __int64 __fastcall CButton::ValidateVisual(CButton *this)
   _DWORD *v11; // rax
   int v12; // edx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  int v14; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v14; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v14);
   if ( (v3 & *v2) != 0 )

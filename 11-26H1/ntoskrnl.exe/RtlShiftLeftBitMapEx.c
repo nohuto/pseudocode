@@ -18,7 +18,7 @@ void __fastcall RtlShiftLeftBitMapEx(__int64 a1, unsigned __int64 a2)
     if ( a2 < *(_QWORD *)a1 )
     {
       RtlExtractBitMapEx((_QWORD *)a1, a1, a2, v2 - a2);
-      RtlClearBitsEx(a1, *(_QWORD *)a1 - a2, a2);
+      RtlClearBitsEx((_RTL_BITMAP_EX *)a1, *(_QWORD *)a1 - a2, a2);
     }
     else
     {

@@ -30,7 +30,7 @@ void __fastcall MiEmptyKernelStackCache(_SLIST_HEADER *a1, int a2)
 
   if ( a2 || (byte_140C65B4F & 1) == 0 )
   {
-    if ( a1 == (_SLIST_HEADER *)&MiSystemPartition )
+    if ( a1 == (_SLIST_HEADER *)MiSystemPartition )
     {
       for ( i = 0; i < (unsigned int)KeNumberProcessors_0; ++i )
       {

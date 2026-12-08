@@ -59,8 +59,8 @@ __int64 __fastcall DxgkEngBltViaGDI(
   __int64 v26; // r9
   __int64 v27; // rax
   __int64 v28; // r13
-  __m128i v29; // xmm2
-  int v30; // r10d
+  RECT v29; // xmm2
+  LONG v30; // r10d
   int v31; // eax
   int v32; // r9d
   int v33; // edx
@@ -234,12 +234,12 @@ LABEL_24:
         if ( _bittest((const signed __int32 *)(*(_QWORD *)&v83[0].iUniq + 36LL), 0xEu) )
         {
           v66 = 0LL;
-          if ( (unsigned int)UserGetRedirectedWindowOrigin(a2, (__int64)&v66) )
+          if ( (unsigned int)UserGetRedirectedWindowOrigin(a2, &v66) )
           {
             ERECTL::bOffsetAdd((ERECTL *)rcSrc1, &v66, 0);
           }
         }
-        if ( v54 && (unsigned int)UserGetRedirectedWindowOrigin(a2, (__int64)&v64) )
+        if ( v54 && (unsigned int)UserGetRedirectedWindowOrigin(a2, &v64) )
         {
           ERECTL::bOffsetAdd((ERECTL *)rcSrc1, &v64, 0);
         }
@@ -525,17 +525,17 @@ LABEL_21:
         Bitmap = v76;
         goto LABEL_24;
       }
-      v29 = *(__m128i *)a3;
+      v29 = *a3;
       v30 = a3->right;
     }
     else
     {
-      v29 = *(__m128i *)(*(_QWORD *)&v83[0].iUniq + 1032LL);
-      v30 = _mm_cvtsi128_si32(_mm_srli_si128(v29, 8));
+      v29 = *(RECT *)(*(_QWORD *)&v83[0].iUniq + 1032LL);
+      v30 = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)v29, 8));
     }
-    v31 = _mm_cvtsi128_si32(v29);
-    v32 = _mm_cvtsi128_si32(_mm_srli_si128(v29, 12));
-    *(__m128i *)rcSrc1 = v29;
+    v31 = _mm_cvtsi128_si32((__m128i)v29);
+    v32 = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)v29, 12));
+    *(RECT *)rcSrc1 = v29;
     goto LABEL_19;
   }
 LABEL_29:

@@ -6,16 +6,16 @@
  *     <none>
  */
 
-__int64 __fastcall getbuf(__int64 a1)
+__int64 __fastcall getbuf(FILE *a1)
 {
   __int64 result; // rax
 
-  *(_DWORD *)(a1 + 24) |= 4u;
-  result = a1 + 32;
-  *(_DWORD *)(a1 + 32) = 0;
-  *(_DWORD *)(a1 + 8) = 0;
-  *(_QWORD *)(a1 + 16) = a1 + 32;
-  *(_QWORD *)a1 = a1 + 32;
-  *(_DWORD *)(a1 + 36) = 2;
+  a1->_flag |= 4u;
+  result = (__int64)&a1->_charbuf;
+  a1->_charbuf = 0;
+  a1->_cnt = 0;
+  a1->_base = (char *)&a1->_charbuf;
+  a1->_ptr = (char *)&a1->_charbuf;
+  a1->_bufsiz = 2;
   return result;
 }

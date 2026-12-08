@@ -116,7 +116,7 @@ void __fastcall IopCompleteRequest(__int64 a1, __int64 a2, _QWORD *a3, ULONG_PTR
     {
       v47 = 0LL;
     }
-    IopProcessBufferedIoCompletion((__int64)v8);
+    IopProcessBufferedIoCompletion(v8);
     v13 = *(struct _MDL **)(a1 - 112);
     if ( v13 )
     {
@@ -230,7 +230,7 @@ LABEL_18:
         {
           if ( (*v11 & 0x2000) != 0 )
           {
-            IopDequeueIrpFromFileObject((__int64)v8, v10);
+            IopDequeueIrpFromFileObject(v8, v10);
           }
           if ( v10 )
           {
@@ -263,10 +263,10 @@ LABEL_18:
         }
         else
         {
-          IopUpdateIrpTransferCount((__int64)v8, v47);
+          IopUpdateIrpTransferCount(v8, v47);
           if ( (*v11 & 0x2000) != 0 )
           {
-            IopDequeueIrpFromFileObject((__int64)v8, v10);
+            IopDequeueIrpFromFileObject(v8, v10);
             v17 = v40;
           }
           else

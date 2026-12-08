@@ -9,7 +9,12 @@
  *     MediaTypeToPacketType
  */
 
-__int64 __fastcall PktMonClientComponentRegister(__int64 a1, __int64 a2, __int64 a3, unsigned int a4, int a5)
+__int64 __fastcall PktMonClientComponentRegister(
+        _PKTMON_COMPONENT_CONTEXT *a1,
+        __int64 a2,
+        __int64 a3,
+        unsigned int a4,
+        int a5)
 {
   unsigned int v9; // ebx
   __int64 v11; // rax
@@ -25,15 +30,15 @@ __int64 __fastcall PktMonClientComponentRegister(__int64 a1, __int64 a2, __int64
     KeWaitForSingleObject(&PktMonCompMutex, Executive, 0, 0, 0LL);
     if ( (_QWORD)xmmword_1C00F53B0 )
     {
-      if ( *(_QWORD *)(a1 + 40) )
+      if ( a1->CompHandle )
       {
         v9 = -1073741816;
       }
       else
       {
-        *(_DWORD *)(a1 + 32) = 0;
-        *(_QWORD *)(a1 + 24) = a1 + 16;
-        *(_QWORD *)(a1 + 16) = a1 + 16;
+        a1->EdgeCount = 0;
+        a1->EdgeList.Blink = &a1->EdgeList;
+        a1->EdgeList.Flink = &a1->EdgeList;
         *((_QWORD *)&v13 + 1) = a3;
         LOWORD(v12) = 48;
         *((_QWORD *)&v12 + 1) = a1;
@@ -42,24 +47,24 @@ __int64 __fastcall PktMonClientComponentRegister(__int64 a1, __int64 a2, __int64
         DWORD2(v14) = 4;
         if ( ExAcquireRundownProtectionCacheAware(RunRefCacheAware) )
         {
-          v9 = (*(__int64 (__fastcall **)(_QWORD, __int128 *, __int64))(*((_QWORD *)&xmmword_1C00F53B0 + 1) + 8LL))(
+          v9 = (*(__int64 (__fastcall **)(_QWORD, __int128 *, void **))(*((_QWORD *)&xmmword_1C00F53B0 + 1) + 8LL))(
                  xmmword_1C00F53B0,
                  &v12,
-                 a1 + 40);
+                 &a1->CompHandle);
           if ( !v9 )
           {
-            *(_DWORD *)(a1 + 48) = a4;
-            *(_DWORD *)(a1 + 52) = MediaTypeToPacketType(a5);
+            a1->CompType = a4;
+            a1->PacketType = MediaTypeToPacketType(a5);
             v11 = PktMonCompList;
             if ( *(__int64 **)(PktMonCompList + 8) != &PktMonCompList )
             {
               __fastfail(3u);
             }
             ++PktMonCompCount;
-            *(_QWORD *)a1 = PktMonCompList;
-            *(_QWORD *)(a1 + 8) = &PktMonCompList;
+            a1->ListLink.Flink = (_LIST_ENTRY *)PktMonCompList;
+            a1->ListLink.Blink = (_LIST_ENTRY *)&PktMonCompList;
             *(_QWORD *)(v11 + 8) = a1;
-            PktMonCompList = a1;
+            PktMonCompList = (__int64)a1;
           }
           ExReleaseRundownProtectionCacheAware(RunRefCacheAware);
         }

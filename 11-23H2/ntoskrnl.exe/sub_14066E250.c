@@ -59,7 +59,7 @@ void __fastcall __noreturn sub_14066E250(__int64 a1, __int64 a2)
   Interval.QuadPart = -1200000000LL - (unsigned int)ExGenRandom(1) % 0x5F5E100uLL;
   if ( *(_QWORD *)(a1 + 8) == 1LL )
   {
-    KeRundownApcQueues((__int64)KeGetCurrentThread());
+    KeRundownApcQueues(KeGetCurrentThread());
   }
   if ( (unsigned int)ExGenRandom(1) % 0xA < 3 )
   {

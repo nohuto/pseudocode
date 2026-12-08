@@ -58,7 +58,7 @@ __int64 __fastcall xxxSetWindowNCMetrics(struct _UNICODE_STRING *a1, struct tagN
 
   memset_0(&v33, 0, 0x1F8uLL);
   v7 = 0;
-  if ( !(unsigned int)xxxSetNCFonts(a1, (__int64)a2) )
+  if ( !(unsigned int)xxxSetNCFonts(a1, a2) )
   {
     return 0LL;
   }

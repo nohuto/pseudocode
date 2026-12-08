@@ -13,7 +13,7 @@
 // Hidden C++ exception states: #wind=1
 std::filesystem *__fastcall std::filesystem::operator/(std::filesystem *a1, __int64 a2, std::filesystem::path *a3)
 {
-  std::wstring::wstring((__int64)a1, a2);
+  std::wstring::wstring((__int64)a1, (_RTL_CRITICAL_SECTION *)a2);
   std::filesystem::path::operator/=(a1, a3);
   return a1;
 }

@@ -33,7 +33,7 @@ char __fastcall ExAcquireFastResourceShared(_QWORD *BugCheckParameter2, ULONG_PT
   ULONG_PTR v11; // r9
   char v12; // al
   char v13; // r14
-  ULONG_PTR v14; // r9
+  _QWORD *v14; // r9
   int v15; // ecx
   unsigned __int64 v16; // rbp
   __int64 v17; // rdi
@@ -45,10 +45,9 @@ char __fastcall ExAcquireFastResourceShared(_QWORD *BugCheckParameter2, ULONG_PT
   int v24; // r14d
   int v25; // r12d
   struct _KPRCB *CurrentPrcb; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
-  unsigned __int32 v28; // eax
-  __int64 v29; // rdx
-  unsigned __int32 v30; // ett
+  signed __int32 *SchedulerAssist; // r8
+  signed __int32 v28; // eax
+  signed __int32 v29; // ett
 
   v5 = 2;
   if ( a3 )
@@ -76,7 +75,7 @@ char __fastcall ExAcquireFastResourceShared(_QWORD *BugCheckParameter2, ULONG_PT
   {
     KeBugCheckEx(0x1C6u, 6uLL, 0LL, 0LL, 0LL);
   }
-  if ( !ExAreApcsDisabledForThread(CurrentIrql, (__int64)CurrentThread) )
+  if ( !ExAreApcsDisabledForThread(CurrentIrql, CurrentThread) )
   {
     KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
   }
@@ -89,12 +88,12 @@ char __fastcall ExAcquireFastResourceShared(_QWORD *BugCheckParameter2, ULONG_PT
   v13 = v5;
   if ( (v12 & 2) == 0 )
   {
-    v14 = *(_QWORD *)(a2 + 24);
+    v14 = *(_QWORD **)(a2 + 24);
     if ( v14 )
     {
-      if ( (_QWORD *)v14 != BugCheckParameter2 )
+      if ( v14 != BugCheckParameter2 )
       {
-        KeBugCheckEx(0x1C6u, 2uLL, a2, v14, 0LL);
+        KeBugCheckEx(0x1C6u, 2uLL, a2, (ULONG_PTR)v14, 0LL);
       }
     }
   }
@@ -155,7 +154,7 @@ char __fastcall ExAcquireFastResourceShared(_QWORD *BugCheckParameter2, ULONG_PT
     if ( v23 )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      SchedulerAssist = (unsigned __int32 *)CurrentPrcb->SchedulerAssist;
+      SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
       if ( SchedulerAssist )
       {
         _m_prefetchw(SchedulerAssist);
@@ -163,14 +162,12 @@ char __fastcall ExAcquireFastResourceShared(_QWORD *BugCheckParameter2, ULONG_PT
         do
         {
           v29 = v28;
-          LODWORD(v29) = v28 & 0xFFDFFFFF;
-          v30 = v28;
-          v28 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v28 & 0xFFDFFFFF, v28);
+          v28 = _InterlockedCompareExchange(SchedulerAssist, v28 & 0xFFDFFFFF, v28);
         }
-        while ( v30 != v28 );
+        while ( v29 != v28 );
         if ( (v28 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb, v29, SchedulerAssist);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();

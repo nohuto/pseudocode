@@ -261,7 +261,7 @@ __int64 __fastcall IopLoadDriver(HANDLE KeyHandle, char a2, unsigned __int8 a3, 
           else if ( IopCheckIfNotNativeDriver(v14, &Destination) )
           {
             DriverNameFromKeyNode = ((_BYTE)v4 != 0) - 1073740949;
-            IopLogBlockedDriverEvent((__int64)&Destination, v36, DriverNameFromKeyNode);
+            IopLogBlockedDriverEvent(&Destination, v36, DriverNameFromKeyNode);
           }
           ExReleaseResourceLite(&IopDriverLoadResource);
           IopBootLog(&Destination, 0);
@@ -307,7 +307,7 @@ LABEL_62:
           v18 = 0LL;
           do
           {
-            v16[v18 + 14] = &IopInvalidDeviceRequest;
+            v16[v18 + 14] = IopInvalidDeviceRequest;
             v18 = (unsigned int)(v17 + 1);
             v17 = v18;
           }
@@ -386,7 +386,7 @@ LABEL_62:
               }
               PnpDiagnosticTraceObject(&KMPnPEvt_DriverInit_Start, (unsigned __int16 *)v25);
               VfDifCaptureDriverEntry(v23);
-              DriverNameFromKeyNode = PnpCallDriverEntry((__int64)v23, (__int64)v25);
+              DriverNameFromKeyNode = PnpCallDriverEntry(v23, (__int64)v25);
               if ( DriverNameFromKeyNode >= 0 )
               {
                 VfDifCaptureIoCallbacks(v23);
@@ -410,7 +410,7 @@ LABEL_62:
                 if ( !v23->MajorFunction[v32] )
                 {
                   v29 = v30;
-                  v23->MajorFunction[v31] = (PDRIVER_DISPATCH)&IopInvalidDeviceRequest;
+                  v23->MajorFunction[v31] = (PDRIVER_DISPATCH)IopInvalidDeviceRequest;
                 }
                 v32 = (unsigned int)(v29 + 1);
                 v31 = v32;
@@ -426,7 +426,7 @@ LABEL_62:
                 Lock = MmAcquireLoadLock();
                 MiFreeDriverInitialization(DriverSection);
                 MmReleaseLoadLock((__int64)Lock);
-                IopReadyDeviceObjects((__int64)v23);
+                IopReadyDeviceObjects(v23);
                 EtwTiLogDriverObjectLoad(&v23->DriverName.Length);
                 goto LABEL_40;
               }

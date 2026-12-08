@@ -12,13 +12,13 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult2<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>::SuggestedWindowPositions(
         __int64 *a1,
-        __int64 a2)
+        struct tagRECT *a2)
 {
   __int64 v3; // rcx
   __int64 v4; // rdi
   signed int v5; // eax
   __int64 v7; // [rsp+28h] [rbp-8h] BYREF
-  int v8; // [rsp+50h] [rbp+20h] BYREF
+  LONG v8; // [rsp+50h] [rbp+20h] BYREF
   __int64 v9; // [rsp+60h] [rbp+30h] BYREF
   __int64 v10; // [rsp+68h] [rbp+38h] BYREF
 
@@ -40,7 +40,7 @@ __int64 __fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestRe
     v4 = 0LL;
   }
   v10 = v3;
-  v5 = (*(__int64 (__fastcall **)(__int64, int *, __int64 *))(*(_QWORD *)v3 + 48LL))(v3, &v8, &v7);
+  v5 = (*(__int64 (__fastcall **)(__int64, LONG *, __int64 *))(*(_QWORD *)v3 + 48LL))(v3, &v8, &v7);
   if ( v5 < 0 )
   {
     winrt::throw_hresult(v5);
@@ -49,7 +49,7 @@ __int64 __fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestRe
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v10);
   }
-  *(_QWORD *)a2 = v7;
-  *(_DWORD *)(a2 + 8) = v8;
-  return a2;
+  *(_QWORD *)&a2->left = v7;
+  a2->right = v8;
+  return (__int64)a2;
 }

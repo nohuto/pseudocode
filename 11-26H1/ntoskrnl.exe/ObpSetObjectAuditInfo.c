@@ -19,22 +19,23 @@
 
 __int64 __fastcall ObpSetObjectAuditInfo(__int64 a1, PSECURITY_DESCRIPTOR *a2, char a3)
 {
-  __int64 v7; // rax
-  _QWORD *v8; // rdi
-  PSECURITY_DESCRIPTOR v9; // rsi
-  ULONG v10; // ebp
+  struct _KLOCK_ENTRIES *v6; // r9
+  __int64 v8; // rax
+  _QWORD *v9; // rdi
+  PSECURITY_DESCRIPTOR v10; // rsi
+  ULONG v11; // ebp
   PVOID Pool2; // rax
   struct _KTHREAD *CurrentThread; // rax
-  AutoBoost *v13; // rax
-  void *v14; // rdx
-  AutoBoost *v15; // rbx
-  signed __int64 *v16; // rbx
-  signed __int64 v17; // rax
-  signed __int64 v18; // r8
-  signed __int64 v19; // rtt
-  signed __int64 v20; // rax
-  signed __int64 v21; // r8
-  signed __int64 v22; // rtt
+  AutoBoost *v14; // rax
+  void *v15; // rdx
+  AutoBoost *v16; // rbx
+  signed __int64 *v17; // rbx
+  signed __int64 v18; // rax
+  signed __int64 v19; // r8
+  signed __int64 v20; // rtt
+  signed __int64 v21; // rax
+  signed __int64 v22; // r8
+  signed __int64 v23; // rtt
 
   if ( !RtlValidSecurityDescriptor(*a2) )
   {
@@ -44,75 +45,75 @@ __int64 __fastcall ObpSetObjectAuditInfo(__int64 a1, PSECURITY_DESCRIPTOR *a2, c
   {
     return 0LL;
   }
-  v7 = (unsigned __int8)ObpInfoMaskToOffset[*(_BYTE *)(a1 + 26) & 0x3F];
-  v8 = (_QWORD *)(a1 - v7);
-  if ( a1 == v7 || *v8 )
+  v8 = (unsigned __int8)ObpInfoMaskToOffset[*(_BYTE *)(a1 + 26) & 0x3F];
+  v9 = (_QWORD *)(a1 - v8);
+  if ( a1 == v8 || *v9 )
   {
     return 0LL;
   }
-  v9 = *a2;
+  v10 = *a2;
   if ( a3 )
   {
     *a2 = 0LL;
     goto LABEL_9;
   }
-  v10 = RtlLengthSecurityDescriptor(*a2);
-  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v10, 'IAbO');
-  v9 = Pool2;
+  v11 = RtlLengthSecurityDescriptor(*a2);
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v11, 'IAbO');
+  v10 = Pool2;
   if ( Pool2 )
   {
-    memmove(Pool2, *a2, v10);
+    memmove(Pool2, *a2, v11);
 LABEL_9:
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v13 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(a1 + 16), 0LL);
-    v15 = v13;
+    v14 = (AutoBoost *)KeAbPreAcquire(a1 + 16, 0LL, 0LL, v6);
+    v16 = v14;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 16), 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(a1 + 16), v13, (struct _KTHREAD *)(a1 + 16));
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(a1 + 16), v14, (struct _KTHREAD *)(a1 + 16));
     }
-    if ( v15 )
+    if ( v16 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        AutoBoost::KiAbpPostAcquire(v15, v14);
+        AutoBoost::KiAbpPostAcquire(v16, v15);
       }
       else
       {
-        *((_BYTE *)v15 + 10) = 1;
+        *((_BYTE *)v16 + 10) = 1;
       }
     }
-    v16 = (signed __int64 *)(a1 + 16);
-    if ( *v8 )
+    v17 = (signed __int64 *)(a1 + 16);
+    if ( *v9 )
     {
-      _m_prefetchw(v16);
-      v20 = *v16;
-      v21 = *v16 - 16;
-      if ( (unsigned __int64)*v16 >> 4 <= 1 )
+      _m_prefetchw(v17);
+      v21 = *v17;
+      v22 = *v17 - 16;
+      if ( (unsigned __int64)*v17 >> 4 <= 1 )
       {
-        v21 = 0LL;
+        v22 = 0LL;
       }
-      if ( (v20 & 2) != 0 || (v22 = *v16, v22 != _InterlockedCompareExchange64(v16, v21, v20)) )
+      if ( (v21 & 2) != 0 || (v23 = *v17, v23 != _InterlockedCompareExchange64(v17, v22, v21)) )
       {
-        ExfReleasePushLock((_QWORD *)(a1 + 16));
+        ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 16));
       }
       KeAbPostRelease(a1 + 16);
       KeLeaveCriticalRegion();
-      ExFreePoolWithTag(v9, 0);
+      ExFreePoolWithTag(v10, 0);
     }
     else
     {
-      *v8 = v9;
-      _m_prefetchw(v16);
-      v17 = *v16;
-      v18 = *v16 - 16;
-      if ( (unsigned __int64)*v16 >> 4 <= 1 )
+      *v9 = v10;
+      _m_prefetchw(v17);
+      v18 = *v17;
+      v19 = *v17 - 16;
+      if ( (unsigned __int64)*v17 >> 4 <= 1 )
       {
-        v18 = 0LL;
+        v19 = 0LL;
       }
-      if ( (v17 & 2) != 0 || (v19 = *v16, v19 != _InterlockedCompareExchange64(v16, v18, v17)) )
+      if ( (v18 & 2) != 0 || (v20 = *v17, v20 != _InterlockedCompareExchange64(v17, v19, v18)) )
       {
-        ExfReleasePushLock((_QWORD *)(a1 + 16));
+        ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 16));
       }
       KeAbPostRelease(a1 + 16);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

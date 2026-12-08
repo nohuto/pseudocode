@@ -18,7 +18,7 @@ void __fastcall EtwpTraceFileIo(
         const GUID *ActivityId)
 {
   unsigned __int64 v6; // rbp
-  __int64 v9; // rdi
+  _EJOB *v9; // rdi
   unsigned int v10; // ebx
   bool i; // zf
   __int64 v12; // rcx
@@ -41,10 +41,10 @@ void __fastcall EtwpTraceFileIo(
   v6 = a4;
   if ( a1 )
   {
-    v9 = *(_QWORD *)(a1 + 1688);
-    if ( v9 == -3 )
+    v9 = *(_EJOB **)(a1 + 1688);
+    if ( v9 == (_EJOB *)-3LL )
     {
-      v9 = *(_QWORD *)(*(_QWORD *)(a1 + 544) + 1520LL);
+      v9 = *(_EJOB **)(*(_QWORD *)(a1 + 544) + 1520LL);
     }
     else if ( v9 )
     {
@@ -52,9 +52,9 @@ void __fastcall EtwpTraceFileIo(
       {
         do
         {
-          v9 = *(_QWORD *)(v9 + 1304);
+          v9 = v9->ParentJob;
         }
-        while ( !PsIsServerSilo(v9) );
+        while ( !PsIsServerSilo((__int64)v9) );
       }
     }
     else

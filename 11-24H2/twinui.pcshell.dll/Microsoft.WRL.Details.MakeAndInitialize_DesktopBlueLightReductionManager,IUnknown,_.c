@@ -37,7 +37,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<DesktopBlueLightRe
   {
     v7 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,IImmersiveWindowMessageNotification,IImmersiveMonitorNotification,IImmersiveSessionIdleNotification,Microsoft::WRL::FtmBase>>(
            v5,
-           (__int64)&GUID_00000000_0000_0000_c000_000000000046,
+           &GUID_00000000_0000_0000_c000_000000000046,
            a1);
     if ( v5 )
     {

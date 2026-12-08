@@ -18,7 +18,7 @@ __int64 __fastcall PnpRaiseNtPlugPlayInterfacePropertyChangeEvent(__int64 a1, __
              a2,
              0LL,
              0LL,
-             (__int64)&DEVPKEY_DeviceInterface_Enabled,
+             &DEVPKEY_DeviceInterface_Enabled,
              *(_QWORD *)(*(_QWORD *)&PiPnpRtlCtx + 496LL));
   }
   return result;

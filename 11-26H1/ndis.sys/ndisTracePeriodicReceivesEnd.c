@@ -9,10 +9,10 @@
  *     memset
  */
 
-NTSTATUS __fastcall ndisTracePeriodicReceivesEnd(__int64 a1, __int64 a2, unsigned int a3)
+NTSTATUS __fastcall ndisTracePeriodicReceivesEnd(struct _NDIS_MINIPORT_BLOCK *a1, __int64 a2, unsigned int a3)
 {
   __int64 v3; // rdi
-  __int64 v6; // rax
+  ULONG64 v6; // rax
   NTSTATUS result; // eax
   __int64 v8; // rdx
   __int64 v9; // rcx
@@ -25,7 +25,7 @@ NTSTATUS __fastcall ndisTracePeriodicReceivesEnd(__int64 a1, __int64 a2, unsigne
   *(GUID *)&WnodeEventItem[3] = EtwGuidNdisReceive;
   WnodeEventItem[7] = a2;
   LODWORD(WnodeEventItem[9]) = KeGetPcr()->Prcb.Number;
-  v6 = *(_QWORD *)(a1 + 4024) >> 24;
+  v6 = a1->NetLuid.Value >> 24;
   LOWORD(WnodeEventItem[0]) = 80;
   WnodeEventItem[8] = v3;
   LODWORD(WnodeEventItem[6]) = v6 & 0xFFFFFF;
@@ -33,13 +33,7 @@ NTSTATUS __fastcall ndisTracePeriodicReceivesEnd(__int64 a1, __int64 a2, unsigne
   result = IoWMIWriteEvent(WnodeEventItem);
   if ( (byte_140123045 & 2) != 0 )
   {
-    return McTemplateK0qxq_EtwWriteTransfer(
-             v9,
-             v8,
-             (const GUID *)(a1 + 4008),
-             (*(_QWORD *)(a1 + 4024) >> 24) & 0xFFFFFF,
-             a2,
-             v3);
+    return McTemplateK0qxq_EtwWriteTransfer(v9, v8, &a1->InterfaceGuid, (a1->NetLuid.Value >> 24) & 0xFFFFFF, a2, v3);
   }
   return result;
 }

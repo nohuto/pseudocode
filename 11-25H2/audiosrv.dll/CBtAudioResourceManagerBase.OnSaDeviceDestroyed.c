@@ -62,7 +62,7 @@ void __fastcall CBtAudioResourceManagerBase::OnSaDeviceDestroyed(__int64 a1, int
         (const char *)(unsigned int)v9);
     }
   }
-  if ( CBtAudioResourceManagerBase::IsBidirectionalSaDevice(a1, a2, a3) )
+  if ( CBtAudioResourceManagerBase::IsBidirectionalSaDevice((RTL_SRWLOCK *)a1, a2, a3) )
   {
     CBtAudioResourceManagerBase::DecrementBidirectionalSaDeviceCount((RTL_SRWLOCK *)a1);
   }

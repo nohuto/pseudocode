@@ -50,7 +50,7 @@ void __fastcall RFONTOBJ::vDeleteRFONT(RFONTOBJ *this, HDEV a2, void **a3, int a
   {
     PDEVOBJ::DestroyFont((PDEVOBJ *)&v22, (struct _FONTOBJ *)v6);
   }
-  v23 = *(_QWORD *)(*(_QWORD *)(W32GetSessionState(this, v6) + 96) + 20328LL);
+  v23 = *(_QWORD *)(*(_QWORD *)(W32GetSessionState(this) + 96) + 20328LL);
   GreAcquireSemaphoreCommon<18,void (*)(HSEMAPHORE__ *)>((void (__fastcall *)(__int64))GreAcquireSemaphoreInternal, v23);
   v8 = *(int *)(*(_QWORD *)this + 668LL);
   if ( (int)v8 > 0 )

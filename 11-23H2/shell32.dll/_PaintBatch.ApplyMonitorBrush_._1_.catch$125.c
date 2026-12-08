@@ -31,7 +31,7 @@ __int64 __fastcall PaintBatch::ApplyMonitorBrush_::_1_::catch_125(wil *a1, __int
   }
   DesktopWallpaperTelemetry::InvalidDeviceDetected<long const &>((int *)(a2 + 64));
   v4 = tip::tip_test<_tip_PaintWallpaperTest>::ensure_data((_QWORD *)(*(_QWORD *)(a2 + 208) + 48LL));
-  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)(a2 + 208), v4);
+  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)(a2 + 208), v4);
   v5 = *(_QWORD *)(a2 + 208);
   tip::details::test_common_data<0>::begin_update(v5 + 8);
   if ( v5 )
@@ -46,7 +46,7 @@ __int64 __fastcall PaintBatch::ApplyMonitorBrush_::_1_::catch_125(wil *a1, __int
   if ( v5 )
   {
     tip::details::test_common_data<0>::end_update(v5 + 8);
-    std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset((_QWORD *)(a2 + 208));
+    std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset((tagRECT *)(a2 + 208));
   }
   v7 = *(std::_Ref_count_base **)(a2 + 216);
   if ( v7 )

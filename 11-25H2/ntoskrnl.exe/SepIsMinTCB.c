@@ -22,7 +22,7 @@ __int64 __fastcall SepIsMinTCB(
         char *a6,
         unsigned __int8 *a7)
 {
-  PESILO CurrentServerSilo; // rax
+  _EJOB *CurrentServerSilo; // rax
   volatile signed __int64 *ServerSiloGlobals; // rax
   __int64 v13; // rsi
   __int16 v14; // bp
@@ -47,7 +47,7 @@ __int64 __fastcall SepIsMinTCB(
 
   String1 = 0LL;
   CurrentServerSilo = PsGetCurrentServerSilo();
-  ServerSiloGlobals = (volatile signed __int64 *)PsGetServerSiloGlobals((__int64)CurrentServerSilo);
+  ServerSiloGlobals = (volatile signed __int64 *)PsGetServerSiloGlobals(CurrentServerSilo);
   v13 = (__int64)(ServerSiloGlobals + 92);
   if ( !_InterlockedCompareExchange64(ServerSiloGlobals + 96, 0LL, 0LL) )
   {

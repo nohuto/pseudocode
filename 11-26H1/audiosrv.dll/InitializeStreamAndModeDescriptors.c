@@ -132,7 +132,7 @@ __int64 __fastcall InitializeStreamAndModeDescriptors(
   char *v96; // rbx
   int v97; // edx
   unsigned int v98; // ecx
-  BOOL v99; // eax
+  _BOOL8 v99; // rax
   int v100; // eax
   __int64 v101; // rdx
   __int64 v102; // rdx
@@ -149,7 +149,7 @@ __int64 __fastcall InitializeStreamAndModeDescriptors(
   char *v114; // rbx
   int v115; // edx
   unsigned int v116; // ecx
-  BOOL v117; // eax
+  _BOOL8 v117; // rax
   int v118; // eax
   __int64 v119; // rdx
   __int64 v120; // rdx

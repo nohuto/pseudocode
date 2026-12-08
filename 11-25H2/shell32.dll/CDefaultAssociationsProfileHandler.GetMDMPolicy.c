@@ -51,7 +51,7 @@ __int64 __fastcall CDefaultAssociationsProfileHandler::GetMDMPolicy(
     {
       if ( v16 )
       {
-        PolicyManager_FreeGetPolicyData();
+        PolicyManager_FreeGetPolicyData(v16);
       }
       return 2147942527LL;
     }
@@ -114,7 +114,7 @@ LABEL_15:
   }
   if ( v7 )
   {
-    PolicyManager_FreeGetPolicyData();
+    PolicyManager_FreeGetPolicyData(v7);
   }
   return 0LL;
 }

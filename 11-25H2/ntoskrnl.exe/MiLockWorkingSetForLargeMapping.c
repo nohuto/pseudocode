@@ -21,7 +21,7 @@ unsigned __int8 __fastcall MiLockWorkingSetForLargeMapping(__int64 a1, __int64 a
 
   if ( (*(_DWORD *)(a1 + 184) & 0xF) != 0 )
   {
-    return MiLockWorkingSetExclusive(a1);
+    return MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)a1);
   }
   v4 = 0LL;
   ActiveProcessors = KeGetCurrentThread()->ApcState.Process[2].ActiveProcessors;
@@ -34,15 +34,15 @@ unsigned __int8 __fastcall MiLockWorkingSetForLargeMapping(__int64 a1, __int64 a
       memset_0(PoolMm, 0, 0x800uLL);
     }
   }
-  v7 = MiLockWorkingSetExclusive(a1);
+  v7 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)a1);
   v8 = v7;
   if ( v4 )
   {
     if ( ActiveProcessors[5].StaticBitmap[7] )
     {
-      MiUnlockWorkingSetExclusive(a1, v7);
+      MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)a1, v7);
       ExFreePoolWithTag(v4, 0);
-      MiLockWorkingSetExclusive(a1);
+      MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)a1);
     }
     else
     {

@@ -186,7 +186,7 @@ LABEL_20:
     {
       v17 = (int *)((char *)this + 196);
     }
-    v15 = CalculateEdgeWeight((__int64 *)pvData, *(__int64 **)pcbData, *((_QWORD *)this + 43), *v17, (tagRECT *)v38);
+    v15 = CalculateEdgeWeight(pvData, *(__int64 **)pcbData, *((_QWORD *)this + 43), *v17, (tagRECT *)v38);
     v10 = v15;
     if ( v15 < 0 )
     {

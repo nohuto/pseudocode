@@ -15,7 +15,7 @@
 
 __int64 __fastcall PermissionsUI::Create(const unsigned __int16 **a1, struct IPopupBase *a2, struct PermissionsUI **a3)
 {
-  int SettingsPopup; // edi
+  int v7; // edi
   __int64 v8; // r8
   PermissionsUI *v9; // rax
   PermissionsUI *v10; // rsi
@@ -38,11 +38,11 @@ __int64 __fastcall PermissionsUI::Create(const unsigned __int16 **a1, struct IPo
       1u,
       &v12);
   }
-  LoadStringW(&_ImageBase, 0x1591u, Buffer, 128);
+  LoadStringW((HINSTANCE)&_ImageBase, 0x1591u, Buffer, 128);
   v12.Ptr = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v12);
-  SettingsPopup = CreateSettingsPopup((__int64)Buffer, (__int64)a2, (__int64 *)&v12);
-  if ( SettingsPopup >= 0 )
+  v7 = CreateSettingsPopup((__int64)Buffer, (__int64)a2, &v12);
+  if ( v7 >= 0 )
   {
     v9 = (PermissionsUI *)DirectUI::HAllocAndZero((DirectUI *)0xE8);
     v10 = v9;
@@ -50,10 +50,9 @@ __int64 __fastcall PermissionsUI::Create(const unsigned __int16 **a1, struct IPo
     {
       PermissionsUI::PermissionsUI(v9);
       Ptr = v12.Ptr;
-      SettingsPopup = PermissionsUI::Initialize(v10, a1, (struct IPopupWindow *)v12.Ptr);
-      if ( SettingsPopup < 0
-        || (SettingsPopup = (*(__int64 (__fastcall **)(ULONGLONG, PermissionsUI *))(*(_QWORD *)Ptr + 352LL))(Ptr, v10),
-            SettingsPopup < 0) )
+      v7 = PermissionsUI::Initialize(v10, a1, (struct IPopupWindow *)v12.Ptr);
+      if ( v7 < 0
+        || (v7 = (*(__int64 (__fastcall **)(ULONGLONG, PermissionsUI *))(*(_QWORD *)Ptr + 352LL))(Ptr, v10), v7 < 0) )
       {
         DirectUI::Element::Destroy((__int64)v10, 0LL);
       }
@@ -64,7 +63,7 @@ __int64 __fastcall PermissionsUI::Create(const unsigned __int16 **a1, struct IPo
     }
     else
     {
-      SettingsPopup = -2147024882;
+      v7 = -2147024882;
     }
   }
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
@@ -77,5 +76,5 @@ __int64 __fastcall PermissionsUI::Create(const unsigned __int16 **a1, struct IPo
       &v13);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v12);
-  return (unsigned int)SettingsPopup;
+  return (unsigned int)v7;
 }

@@ -21,7 +21,7 @@ __int64 __fastcall UwpWindowWrapperBase::get_WindowTitle(UwpWindowWrapperBase *t
 
   v10 = a2;
   v2 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v7,
+                     (struct tagRECT *)v7,
                      (__int64)&v10,
                      (__int64)this - 8);
   v3 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_ead4271fd9f01e26050a849b037d7c96___(v2);

@@ -11,35 +11,31 @@
 __int64 __fastcall WLGeneric_Killing_Scrnsaver_Locked_Execute(struct _StateMachineCallContext *a1)
 {
   _RPC_ASYNC_STATE *v1; // rbx
-  CMachine *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   RPC_STATUS v3; // eax
 
   v1 = (_RPC_ASYNC_STATE *)*((_QWORD *)a1 + 5);
   v2 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Cu, (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Cu, (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids);
     v2 = WPP_GLOBAL_Control;
   }
   if ( v1 )
   {
-    if ( v2 != (CMachine *)&WPP_GLOBAL_Control && (*((_DWORD *)v2 + 7) & 0x20000) != 0 && *((_BYTE *)v2 + 25) >= 4u )
+    if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x20000) != 0 && v2->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)v2 + 2), 0x1Du, (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids);
+      WPP_SF_(v2->Logger, 0x1Du, (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids);
     }
     v3 = RpcAsyncCompleteCall(v1, 0LL);
     if ( v3
-      && WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Eu,
-        (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids,
-        v3);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Eu, (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids, v3);
     }
   }
   return WlStateMachineSetSignal(0, 0LL);

@@ -7,12 +7,12 @@
  *     PsIsJobParentImmutable
  */
 
-char __fastcall PspIsJobMovable(__int64 a1)
+char __fastcall PspIsJobMovable(_EJOB *a1)
 {
   __int64 v1; // rcx
   char result; // al
 
-  if ( *(_QWORD *)(a1 + 1784) != a1 )
+  if ( a1->PartitionOwnerJob != a1 )
   {
     return 0;
   }

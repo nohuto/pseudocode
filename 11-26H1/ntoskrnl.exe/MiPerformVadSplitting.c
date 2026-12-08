@@ -213,7 +213,7 @@ unsigned __int64 __fastcall MiPerformVadSplitting(__int64 a1)
           - (*(unsigned int *)(v4 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v4 + 32) << 32)))
          + 8;
   }
-  v32 = MiLockWorkingSetExclusive(BugCheckParameter1 + 1024);
+  v32 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)(BugCheckParameter1 + 1024));
   MiLockVadTree(3);
   ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v2 + 64));
   if ( v6 )
@@ -258,7 +258,7 @@ unsigned __int64 __fastcall MiPerformVadSplitting(__int64 a1)
   MiAdvanceVadView(v2, 0LL, 8);
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v2 + 64));
   MiUnlockVadTree(3, 0x11u);
-  MiUnlockWorkingSetExclusive(v15 + 1024, v32);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)(v15 + 1024), v32);
   if ( v6 )
   {
     MiPostInsertVad(v6, v17, 0LL);

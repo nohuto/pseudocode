@@ -18,7 +18,7 @@ __int64 __fastcall MiPerformSafePdeWrite(__int64 a1, unsigned __int64 a2, signed
   unsigned __int64 v8; // rsi
   unsigned int v9; // ebp
   LONG i; // edx
-  volatile signed __int64 v11; // r8
+  __int64 v11; // r8
   unsigned __int64 v12; // r10
   unsigned __int64 v13; // rdx
   int v14; // r8d
@@ -26,7 +26,7 @@ __int64 __fastcall MiPerformSafePdeWrite(__int64 a1, unsigned __int64 a2, signed
   __int64 v16; // rdx
   __int64 v17; // r8
   char v18; // cl
-  __int64 v19; // rdi
+  unsigned __int64 v19; // rdi
   __int64 v20; // rdx
   _KPROCESS *v21; // rax
   unsigned __int64 KernelWaitTime; // rcx
@@ -35,18 +35,18 @@ __int64 __fastcall MiPerformSafePdeWrite(__int64 a1, unsigned __int64 a2, signed
   int v25; // edx
   int v26; // r8d
   int v27; // r14d
-  __int64 v28; // rcx
+  signed __int64 v28; // rcx
   unsigned __int64 v29; // rax
   signed __int64 v30; // rcx
   __int64 retaddr; // [rsp+48h] [rbp+0h]
-  unsigned __int64 v32; // [rsp+50h] [rbp+8h]
+  __int64 v32; // [rsp+50h] [rbp+8h]
 
   v7 = 0;
   v8 = (__int64)(a2 << 25) >> 16;
   if ( (*(_DWORD *)(a1 + 184) & 0xF) != 0 && a2 >= 0xFFFFF6FB7DBED000uLL && a2 <= 0xFFFFF6FB7DBEDFFFuLL )
   {
     v7 = 1;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v9 = 0;
       if ( _interlockedbittestandset(&dword_140E36440, 0x1Fu) )
@@ -212,7 +212,7 @@ LABEL_26:
 LABEL_32:
   if ( v7 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
       || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
       dword_140E36440 = 0;

@@ -32,11 +32,11 @@ __int64 __fastcall CAudioSessionManager::NotifySessionAudioProtocol(CAudioSessio
   unsigned __int64 v20; // [rsp+80h] [rbp+20h] BYREF
   void *v21; // [rsp+98h] [rbp+38h] BYREF
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x24u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x24u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, a2);
   }
   if ( *((_DWORD *)this + 68) != a3 )
   {

@@ -101,7 +101,7 @@ __int64 __fastcall TxfSatisfyFlushForTopsRange(_LIST_ENTRY *a1, __int64 a2, ULON
         }
       }
       NtfsAcquireExclusiveScbEx(a1, *(_QWORD *)(v8 + 8), 0);
-      TxfZeroTopsPages(a2, v12, (__int64)&BitMapHeader);
+      TxfZeroTopsPages(a2, v12, &BitMapHeader);
       for ( k = 0; k < 2; ++k )
       {
         if ( *((_QWORD *)&a1[2].Blink + k) == *(_QWORD *)(*(_QWORD *)v8 + 176LL) )

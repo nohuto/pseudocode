@@ -22,7 +22,7 @@ __int64 __fastcall CTasksFolder::SetQueryText(CTasksFolder *this, const unsigned
 
   v3 = (LPVOID *)((char *)this + 88);
   CoTaskMemFree(*((LPVOID *)this + 11));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
   if ( !a3
     || IsConjunctiveWordPrefixCondition(a3)
     || !IsDisjunctiveNormalFormWordPrefixCondition(a3)

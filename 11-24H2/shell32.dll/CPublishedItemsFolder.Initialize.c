@@ -33,7 +33,7 @@ __int64 __fastcall CPublishedItemsFolder::Initialize(CPublishedItemsFolder *this
   int v24; // [rsp+8Ch] [rbp+33h]
 
   ILFree(*((LPITEMIDLIST *)this + 14));
-  SafeRelease<IViewSettings>((__int64 *)this + 15);
+  SafeRelease<IViewSettings>((IUnknown *)this + 15);
   Instance = SHILClone(a2, (struct _ITEMIDLIST_RELATIVE **)this + 14);
   if ( Instance >= 0 )
   {

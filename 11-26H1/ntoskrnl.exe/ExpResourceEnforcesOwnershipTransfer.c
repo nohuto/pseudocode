@@ -11,7 +11,7 @@
  *     <none>
  */
 
-bool __fastcall ExpResourceEnforcesOwnershipTransfer(__int64 a1)
+bool __fastcall ExpResourceEnforcesOwnershipTransfer(PERESOURCE a1)
 {
-  return (*(_BYTE *)(a1 + 26) & 1) != 0 || ExpResourceEnforceOwnerTransfer != 0;
+  return (a1->ReservedLowFlags & 1) != 0 || ExpResourceEnforceOwnerTransfer != 0;
 }

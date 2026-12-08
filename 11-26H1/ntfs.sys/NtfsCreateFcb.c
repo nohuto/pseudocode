@@ -51,7 +51,7 @@
 
 __int64 NtfsCreateFcb(__int64 a1, __int64 a2, __int64 a3, ...)
 {
-  __int64 v3; // rbx
+  int *v3; // rbx
   __int64 v5; // rdi
   char v6; // r13
   int *v7; // r14
@@ -84,29 +84,29 @@ __int64 NtfsCreateFcb(__int64 a1, __int64 a2, __int64 a3, ...)
   _QWORD *v35; // [rsp+60h] [rbp-68h]
   __int64 v36; // [rsp+68h] [rbp-60h]
   char *v37; // [rsp+70h] [rbp-58h]
-  __int64 v38; // [rsp+78h] [rbp-50h]
+  int *v38; // [rsp+78h] [rbp-50h]
   __int64 v39; // [rsp+80h] [rbp-48h]
-  __int64 v42; // [rsp+E8h] [rbp+20h] BYREF
-  va_list va; // [rsp+E8h] [rbp+20h]
-  __int64 v44; // [rsp+F0h] [rbp+28h]
-  int *v45; // [rsp+F8h] [rbp+30h]
+  int *v42; // [rsp+E8h] [rbp+20h] BYREF
+  __int64 v43; // [rsp+F0h] [rbp+28h]
+  int *v44; // [rsp+F8h] [rbp+30h]
   va_list va1; // [rsp+100h] [rbp+38h] BYREF
+  va_list va; // [rsp+E8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
-  v42 = va_arg(va1, _QWORD);
-  v44 = va_arg(va1, _QWORD);
-  v45 = va_arg(va1, int *);
+  v42 = va_arg(va1, int *);
+  v43 = va_arg(va1, _QWORD);
+  v44 = va_arg(va1, int *);
   v3 = v42;
   v5 = a2;
-  v6 = v44;
+  v6 = v43;
   v32 = 0;
   v30 = 0;
   v37 = 0LL;
   v7 = &v32;
-  if ( v45 )
+  if ( v44 )
   {
-    v7 = v45;
+    v7 = v44;
   }
   *v7 = 0;
   v8 = 0LL;
@@ -123,11 +123,11 @@ __int64 NtfsCreateFcb(__int64 a1, __int64 a2, __int64 a3, ...)
     }
     while ( 1 )
     {
-      v45 = (int *)v3;
+      v44 = v3;
       v33 = *(v11 - 2);
-      if ( (v3 & 0xFFFFFFFFFFFFuLL) >= (v33 & 0xFFFFFFFFFFFFuLL) )
+      if ( ((unsigned __int64)v3 & 0xFFFFFFFFFFFFLL) >= (v33 & 0xFFFFFFFFFFFFuLL) )
       {
-        if ( (v3 & 0xFFFFFFFFFFFFuLL) > (v33 & 0xFFFFFFFFFFFFuLL) )
+        if ( ((unsigned __int64)v3 & 0xFFFFFFFFFFFFLL) > (v33 & 0xFFFFFFFFFFFFuLL) )
         {
           goto LABEL_31;
         }
@@ -205,9 +205,9 @@ LABEL_41:
       v9 = 0;
       if ( v6 >= 0 )
       {
-        LOBYTE(v45) = (v6 & 2) != 0;
+        LOBYTE(v44) = (v6 & 2) != 0;
         LODWORD(v33) = v6 & 8;
-        if ( (v6 & 1) != 0 || (unsigned int)v3 <= 8 && (v17 = 323, _bittest(&v17, v3)) )
+        if ( (v6 & 1) != 0 || (unsigned int)v3 <= 8 && (v17 = 323, _bittest(&v17, (unsigned int)v3)) )
         {
           P = ExAllocatePoolWithTag((POOL_TYPE)528, 0x168uLL, 'fftN');
           v18 = (__int64)P;
@@ -273,7 +273,7 @@ LABEL_41:
         *(_QWORD *)(v18 + 344) = 0LL;
         *(_QWORD *)(v18 + 200) = 0LL;
         *(_QWORD *)(v18 + 216) = 0LL;
-        NonpagedFcb = (char *)NtfsCreateNonpagedFcb(v18, (char)v45);
+        NonpagedFcb = (char *)NtfsCreateNonpagedFcb(v18, (char)v44);
         *(_QWORD *)(v18 + 104) = NonpagedFcb;
         v37 = NonpagedFcb;
         if ( !NonpagedFcb )
@@ -284,7 +284,7 @@ LABEL_41:
           }
           NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 2231423LL);
         }
-        NtfsReferenceMftView(a2, (__int64 *)va);
+        NtfsReferenceMftView(a2, (int **)va);
         if ( (_DWORD)v33 || (unsigned int)v3 < 0x10 )
         {
           *(_DWORD *)(v18 + 4) |= 0x10000100u;
@@ -301,7 +301,7 @@ LABEL_41:
         *(_QWORD *)(v18 + 328) = TxfCreateTxfFcb(
                                    *(_QWORD *)(v18 + 96),
                                    0LL,
-                                   (__int64 *)va,
+                                   (int **)va,
                                    *(_WORD *)(v18 + 4) & 0x400,
                                    0,
                                    1);
@@ -322,11 +322,11 @@ LABEL_41:
           {
             v38 = v3;
             v39 = *(v22 - 2);
-            if ( (v3 & 0xFFFFFFFFFFFFuLL) < (v39 & 0xFFFFFFFFFFFFuLL) )
+            if ( ((unsigned __int64)v3 & 0xFFFFFFFFFFFFLL) < (v39 & 0xFFFFFFFFFFFFuLL) )
             {
               break;
             }
-            if ( (v3 & 0xFFFFFFFFFFFFuLL) <= (v39 & 0xFFFFFFFFFFFFuLL) )
+            if ( ((unsigned __int64)v3 & 0xFFFFFFFFFFFFLL) <= (v39 & 0xFFFFFFFFFFFFuLL) )
             {
               if ( HIWORD(v3) < HIWORD(v39) )
               {
@@ -408,7 +408,7 @@ LABEL_78:
               *(_QWORD *)(v18 + 328) = 0LL;
             }
           }
-          NtfsDereferenceMftView(a2, (__int64 *)va, 1);
+          NtfsDereferenceMftView(a2, (int **)va, 1);
           if ( v18 && v30 )
           {
             NtfsReleaseFcbEx(a1, v18, 1);

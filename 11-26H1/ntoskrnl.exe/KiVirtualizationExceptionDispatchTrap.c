@@ -101,7 +101,7 @@ void __fastcall KiVirtualizationExceptionDispatchTrap(__int64 a1, __int64 a2, __
       v11 = KeGetCurrentThread();
       if ( (v11->Header.Size & 1) != 0 )
       {
-        KiCopyCounters((__int64)v11);
+        KiCopyCounters(v11);
       }
       if ( *(_WORD *)(v5 + 128) )
       {

@@ -38,7 +38,7 @@ __int64 __fastcall SepInternalSetSecurityAttributesToken(void *a1, KPROCESSOR_MO
       --CurrentThread->KernelApcDisable;
       ExAcquireResourceExclusiveLite(v8[6], 1u);
       _InterlockedOr(v12, 0);
-      v9 = AuthzBasepSetSecurityAttributesToken(v8[97], a4, a5);
+      v9 = AuthzBasepSetSecurityAttributesToken(v8[97], (_PS_PKG_CLAIM *)a4, a5);
       if ( v9 >= 0 )
       {
         if ( a3 )

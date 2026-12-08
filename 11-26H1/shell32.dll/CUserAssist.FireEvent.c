@@ -25,7 +25,7 @@ __int64 __fastcall CUserAssist::FireEvent(ULONGLONG a1, struct _GUID *a2, __int6
 {
   __int64 v7; // rax
   struct _GUID *v8; // r13
-  GUID *v9; // rcx
+  struct _GUID *v9; // rcx
   CUADBLog *GrpLog; // rbx
   int v11; // r12d
   unsigned int v12; // esi
@@ -79,7 +79,7 @@ __int64 __fastcall CUserAssist::FireEvent(ULONGLONG a1, struct _GUID *a2, __int6
       if ( SHParseDisplayName(a4, 0LL, (LPITEMIDLIST *)&rguid, 0x10000u, (SFGAOF *)&ppszPath) >= 0
         && (v30 = (int)ppszPath, ILFree((LPITEMIDLIST)rguid.Ptr), (v30 & 0x10000) != 0) )
       {
-        v9 = (GUID *)&UAIID_SHORTCUTS;
+        v9 = (struct _GUID *)&UAIID_SHORTCUTS;
       }
       else
       {

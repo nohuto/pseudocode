@@ -128,7 +128,7 @@ LABEL_12:
   *(_QWORD *)(a4 + 472) = v15;
   if ( (*(_DWORD *)(a1 + 12) & 8) == 0 && !a8 )
   {
-    v16 = NtfsMapUserBufferNoRaise(a2, 16);
+    v16 = NtfsMapUserBufferNoRaise((_IRP *)a2, 16);
     if ( v16 )
     {
       PoolWithTag = 0LL;

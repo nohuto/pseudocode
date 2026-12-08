@@ -19,24 +19,23 @@
 
 __int64 __fastcall MiFinalizeImageHeaderPage(ULONG_PTR BugCheckParameter2)
 {
-  __int64 *v1; // r14
+  _SLIST_ENTRY *v1; // r14
   __int64 v2; // rsi
   __int64 v4; // rsi
-  __int64 v5; // rdi
+  ULONG_PTR v5; // rdi
   __int64 v6; // rbp
   unsigned int v7; // eax
   unsigned __int64 v8; // rsi
-  __int64 v9; // rdx
   __int64 result; // rax
-  int v11; // esi
-  int v12; // eax
+  int v10; // esi
+  unsigned int v11; // eax
   __int64 SlabPage; // rax
   int PfnSlabType; // eax
-  unsigned int v15; // [rsp+60h] [rbp+8h] BYREF
+  unsigned int v14; // [rsp+60h] [rbp+8h] BYREF
 
-  v1 = (__int64 *)(BugCheckParameter2 + 16);
+  v1 = (_SLIST_ENTRY *)(BugCheckParameter2 + 16);
   v2 = *(_QWORD *)(BugCheckParameter2 + 16);
-  v15 = 0;
+  v14 = 0;
   if ( qword_140E2DE00 && (v2 & 0x10) == 0 )
   {
     v2 &= ~qword_140E2DE00;
@@ -45,15 +44,15 @@ __int64 __fastcall MiFinalizeImageHeaderPage(ULONG_PTR BugCheckParameter2)
   v5 = 0LL;
   v6 = *((_QWORD *)qword_140E30208 + (*(_WORD *)(*(_QWORD *)v4 + 60LL) & 0x3FF));
   v7 = MI_NODE_FROM_PFN(BugCheckParameter2);
-  if ( (unsigned int)MiUseSlabAllocator(v6, (_DWORD *)v4, *v1, v7, &v15) )
+  if ( (unsigned int)MiUseSlabAllocator(v6, (_DWORD *)v4, (__int16)v1->Next, v7, &v14) )
   {
-    v11 = v15;
-    if ( v15 <= 4
+    v10 = v14;
+    if ( v14 <= 4
       && ((unsigned int)MiGetPfnSlabType(BugCheckParameter2) == 9
-       || !(unsigned int)MiCheckSlabPage(BugCheckParameter2, v11, 1)) )
+       || !(unsigned int)MiCheckSlabPage(BugCheckParameter2, v10, 1)) )
     {
-      v12 = MI_PAGE_TO_FULL_COLOR(0xAAAAAAAAAAAAAAABuLL * ((__int64)(BugCheckParameter2 + 0x220000000000LL) >> 4));
-      SlabPage = MiGetSlabPage(v6, v11, v12, 0, -1LL, 0x20000);
+      v11 = MI_PAGE_TO_FULL_COLOR(0xAAAAAAAAAAAAAAABuLL * ((__int64)(BugCheckParameter2 + 0x220000000000LL) >> 4));
+      SlabPage = MiGetSlabPage(v6, v10, v11, 0, (__int64 *)0xFFFFFFFFFFFFFFFFLL, 0x20000);
       if ( SlabPage != -1 )
       {
         v5 = 48 * SlabPage - 0x220000000000LL;
@@ -86,8 +85,7 @@ __int64 __fastcall MiFinalizeImageHeaderPage(ULONG_PTR BugCheckParameter2)
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v9) = v8;
-    result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
   }
   __writecr8(v8);
   return result;

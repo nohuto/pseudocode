@@ -34,31 +34,30 @@ __int64 __fastcall MiTransferPartitionPageRun(unsigned __int64 a1, ULONG_PTR *a2
   int v15; // rcx^4
   int PfnPageSizeIndex; // esi
   __int64 v17; // r12
-  unsigned int v18; // r13d
+  int AllFlags; // r13d
   unsigned __int64 v19; // rsi
-  unsigned int v21; // [rsp+30h] [rbp-68h] BYREF
-  unsigned int v22; // [rsp+34h] [rbp-64h]
-  __int64 v23; // [rsp+38h] [rbp-60h]
-  ULONG_PTR v24; // [rsp+40h] [rbp-58h]
-  KIRQL v25; // [rsp+A0h] [rbp+8h]
-  unsigned __int16 v26; // [rsp+A8h] [rbp+10h]
-  __int16 v27; // [rsp+B0h] [rbp+18h]
-  int v28; // [rsp+B8h] [rbp+20h]
+  _KSCHEDULING_GROUP_POLICY v21; // [rsp+30h] [rbp-68h] BYREF
+  __int64 v22; // [rsp+38h] [rbp-60h]
+  ULONG_PTR v23; // [rsp+40h] [rbp-58h]
+  KIRQL v24; // [rsp+A0h] [rbp+8h]
+  unsigned __int16 v25; // [rsp+A8h] [rbp+10h]
+  __int16 v26; // [rsp+B0h] [rbp+18h]
+  int v27; // [rsp+B8h] [rbp+20h]
 
   v4 = *(_WORD *)a1;
   v5 = a3 + a4;
   v6 = 0LL;
   v7 = 0;
-  v27 = *(_WORD *)a1;
-  v26 = *(_WORD *)a2;
+  v26 = *(_WORD *)a1;
+  v25 = *(_WORD *)a2;
   v8 = a3;
-  v24 = a3 + a4;
-  v23 = 0LL;
+  v23 = a3 + a4;
+  v22 = 0LL;
   v11 = MiLockPartitionPair(a1, (unsigned __int64)a2);
-  v25 = v11;
+  v24 = v11;
   while ( v8 != v5 )
   {
-    v28 = ++v7;
+    v27 = ++v7;
     if ( (v7 & 0xF) == 0 && ((*(_DWORD *)(a1 + 272) & 0x40000000) != 0 || KeShouldYieldProcessor()) )
     {
       MiUnlockPartitionPair(a1, (__int64)a2, v11);
@@ -67,7 +66,7 @@ __int64 __fastcall MiTransferPartitionPageRun(unsigned __int64 a1, ULONG_PTR *a2
       goto LABEL_42;
     }
     v12 = 48 * v8 - 0x220000000000LL;
-    v21 = 0;
+    v21.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v12 + 24), 0x3FuLL) )
     {
       do
@@ -119,16 +118,16 @@ LABEL_43:
           MiUpdatePhysicalPages((__int64)a2, v17, 0);
         }
         MiUpdatePhysicalPages(a1, -v17, 0);
-        v18 = ((*(_QWORD *)(v12 + 16) & 0x3E0LL) != 0) + 1;
-        v22 = v18;
+        AllFlags = ((*(_QWORD *)(v12 + 16) & 0x3E0LL) != 0) + 1;
+        v21.AllFlags = AllFlags;
         if ( PfnPageSizeIndex == 3 )
         {
           if ( (*(_DWORD *)(v12 + 32) & 0x40000000) != 0 )
           {
             MiMoveBadPageChargesCrossPartition(48 * v8 - 0x220000000000LL, a1, a2);
           }
-          *(_QWORD *)(v12 + 40) = ((unsigned __int64)v26 << 43) ^ (*(_QWORD *)(v12 + 40) ^ ((unsigned __int64)v26 << 43)) & 0xFFE007FFFFFFFFFFuLL;
-          MiInsertPageInFreeOrZeroedList(v8, v18);
+          *(_QWORD *)(v12 + 40) = ((unsigned __int64)v25 << 43) ^ (*(_QWORD *)(v12 + 40) ^ ((unsigned __int64)v25 << 43)) & 0xFFE007FFFFFFFFFFuLL;
+          MiInsertPageInFreeOrZeroedList(v8, AllFlags);
           _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         }
         else
@@ -139,7 +138,7 @@ LABEL_43:
           {
             do
             {
-              v21 = 0;
+              v21.Value = 0;
               while ( _interlockedbittestandset64((volatile signed __int32 *)(v19 + 24), 0x3FuLL) )
               {
                 do
@@ -152,31 +151,31 @@ LABEL_43:
               {
                 MiMoveBadPageChargesCrossPartition(v19, a1, a2);
               }
-              *(_QWORD *)(v19 + 40) = ((unsigned __int64)v26 << 43) ^ (*(_QWORD *)(v19 + 40) ^ ((unsigned __int64)v26 << 43)) & 0xFFE007FFFFFFFFFFuLL;
+              *(_QWORD *)(v19 + 40) = ((unsigned __int64)v25 << 43) ^ (*(_QWORD *)(v19 + 40) ^ ((unsigned __int64)v25 << 43)) & 0xFFE007FFFFFFFFFFuLL;
               _InterlockedAnd64((volatile signed __int64 *)(v19 + 24), 0x7FFFFFFFFFFFFFFFuLL);
               v19 -= 48LL;
             }
             while ( v19 >= v12 );
-            v18 = v22;
-            v6 = v23;
+            AllFlags = v21.AllFlags;
+            v6 = v22;
           }
-          MiInsertPossiblyBadPage(v8, v18);
+          MiInsertPossiblyBadPage(v8, AllFlags);
         }
         MiUpdatePartitionChildPageCounts((__int64)a2, a1, v8, v17);
-        v11 = v25;
-        v4 = v27;
+        v11 = v24;
+        v4 = v26;
         v8 = v17 + v8 - 1;
         v6 += v17;
-        v5 = v24;
+        v5 = v23;
       }
-      v23 = v6;
+      v22 = v6;
     }
     else
     {
       _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }
 LABEL_41:
-    v7 = v28;
+    v7 = v27;
 LABEL_42:
     ++v8;
   }

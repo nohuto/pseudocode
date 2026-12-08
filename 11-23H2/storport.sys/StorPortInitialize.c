@@ -21,7 +21,7 @@
 __int64 __fastcall StorPortInitialize(PDRIVER_OBJECT DriverObject, const UNICODE_STRING *a2, __int64 a3, __int64 a4)
 {
   char v8; // r12
-  unsigned int v9; // eax
+  int v9; // eax
   int v10; // edi
   void (__fastcall *v11)(PDRIVER_OBJECT, const UNICODE_STRING *); // rax
   char *PortData; // r14

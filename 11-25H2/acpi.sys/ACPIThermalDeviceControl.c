@@ -94,7 +94,7 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
     v45 = v44 - 4;
     if ( !v45 )
     {
-      return (unsigned int)ACPIIoctlEnumChildren(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+      return (unsigned int)ACPIIoctlEnumChildren(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
     }
     v46 = v45 - 28;
     if ( v46 )
@@ -105,7 +105,7 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
         v48 = v47 - 4;
         if ( !v48 )
         {
-          return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+          return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
         }
         if ( v48 != 4 )
         {
@@ -114,11 +114,11 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
       }
       return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184), v5);
     }
-    return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+    return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
   }
   if ( v9 == 3325976 )
   {
-    return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+    return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
   }
   v10 = v9 - 2703488;
   if ( !v10 )
@@ -243,7 +243,7 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
       {
         if ( v35 == 4 )
         {
-          return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+          return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
         }
 LABEL_60:
         v18 = -1073741637;

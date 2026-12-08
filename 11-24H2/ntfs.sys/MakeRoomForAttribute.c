@@ -75,8 +75,7 @@ LABEL_19:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000007F, 0x35B30u);
         }
-        NtfsRaiseStatusInternal(a1, -1073741697, 0, 0, 219952LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000007F, 0LL, 0LL, 219952LL);
       }
       SplitFileRecord((_LIST_ENTRY *)a1, a2, v7, a4);
       return;
@@ -122,8 +121,7 @@ LABEL_14:
   if ( !v15 )
   {
     *(_DWORD *)(a1 + 12) |= 0x2000u;
-    NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 219888LL);
-    JUMPOUT(0x1401B2EBCLL);
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 219888LL);
   }
   v17.MaximumLength = 2 * *(unsigned __int8 *)(v11 + 9);
   v17.Length = v17.MaximumLength;

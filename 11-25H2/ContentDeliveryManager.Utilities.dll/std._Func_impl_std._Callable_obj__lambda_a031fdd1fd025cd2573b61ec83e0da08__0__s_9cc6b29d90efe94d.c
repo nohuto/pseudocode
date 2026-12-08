@@ -12,7 +12,7 @@ void **__fastcall std::_Func_impl_std::_Callable_obj__lambda_a031fdd1fd025cd2573
   void **result; // rax
 
   *a1 = off_1800C7F08;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1 + 1);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 1));
   result = &std::_Func_base<bool,CreativeFramework::Triggers::PropertySetHelper &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::`vftable';
   *a1 = &std::_Func_base<bool,CreativeFramework::Triggers::PropertySetHelper &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::`vftable';
   return result;

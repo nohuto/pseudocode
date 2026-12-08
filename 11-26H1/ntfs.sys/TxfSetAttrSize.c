@@ -83,12 +83,12 @@ __int64 __fastcall TxfSetAttrSize(__int64 a1, __int64 a2, __int64 a3, char a4, _
         }
       }
       v16 = a5;
-      appended = TxfLogPriorToWrite(a1, a3, v12, a5, *(_QWORD *)(a2 + 32) - a5, 0LL, v15, 0);
+      appended = TxfLogPriorToWrite(a1, (PFILE_OBJECT)a3, v12, a5, *(_QWORD *)(a2 + 32) - a5, 0LL, v15, 0);
       if ( appended )
       {
         goto LABEL_43;
       }
-      TxfFlushUndoPriorToDiskWrite((_DWORD *)a1, a3, a5, *(_QWORD *)(a2 + 32) - a5);
+      TxfFlushUndoPriorToDiskWrite((_DWORD *)a1, (PFILE_OBJECT)a3, a5, *(_QWORD *)(a2 + 32) - a5);
     }
     else
     {

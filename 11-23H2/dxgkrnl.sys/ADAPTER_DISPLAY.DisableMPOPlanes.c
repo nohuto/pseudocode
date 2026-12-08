@@ -20,7 +20,7 @@ void __fastcall ADAPTER_DISPLAY::DisableMPOPlanes(ADAPTER_DISPLAY *this, unsigne
   __int64 v4; // r15
   __int64 v6; // rax
   __int64 v7; // rax
-  unsigned int i; // esi
+  __int64 v8; // rsi
   __int64 v9; // rdx
   __int64 v10; // rcx
   __int64 v11; // r8
@@ -41,12 +41,13 @@ void __fastcall ADAPTER_DISPLAY::DisableMPOPlanes(ADAPTER_DISPLAY *this, unsigne
   if ( v6 )
   {
     v7 = *(_QWORD *)(v6 + 16);
-    for ( i = a3 == 0; i < *(_DWORD *)(v7 + 2760); ++i )
+    v8 = a3 == 0;
+    while ( (unsigned int)v8 < *(_DWORD *)(v7 + 2760) )
     {
-      if ( ADAPTER_DISPLAY::IsPlaneEnabled(this, v4, i) )
+      if ( ADAPTER_DISPLAY::IsPlaneEnabled(this, v4, v8) )
       {
         memset(&v22[1], 0, 0x8CuLL);
-        v22[0] = i;
+        v22[0] = v8;
         v19 = v22;
         if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
         {
@@ -56,7 +57,7 @@ void __fastcall ADAPTER_DISPLAY::DisableMPOPlanes(ADAPTER_DISPLAY *this, unsigne
             v11,
             *((_QWORD *)this + 2),
             v4,
-            i,
+            v8,
             0,
             v15,
             0,
@@ -88,19 +89,20 @@ void __fastcall ADAPTER_DISPLAY::DisableMPOPlanes(ADAPTER_DISPLAY *this, unsigne
                *(_QWORD *)(*(_QWORD *)(v12 + 2928) + 744LL),
                v20) < 0 )
         {
-          WdLogSingleEntry3(2LL, i, v4, *((_QWORD *)this + 2));
+          WdLogSingleEntry3(2LL, (unsigned int)v8, v4, *((_QWORD *)this + 2));
           DxgkLogInternalTriageEvent(
             0LL,
             0x40000LL,
             0xFFFFFFFFLL,
             L"Failed to disable MPO plane 0x%I64x in SetVidPnSourceVisibility, VidPnSourceId: 0x%I64x, Adapter 0x%I64x",
-            i,
+            (unsigned int)v8,
             v4,
             *((_QWORD *)this + 2),
             0LL,
             0LL);
         }
       }
+      LODWORD(v8) = v8 + 1;
       v7 = *(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 2928LL) + 16LL);
     }
     if ( a3 )

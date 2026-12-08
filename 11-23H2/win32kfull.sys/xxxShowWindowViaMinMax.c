@@ -15,7 +15,7 @@
 bool __fastcall xxxShowWindowViaMinMax(const struct tagWND *a1, __int64 a2, __int64 a3)
 {
   char v3; // si
-  unsigned __int8 v5; // di
+  bool v5; // di
   unsigned int v6; // ebp
   struct tagWND *v7; // rdx
   bool result; // al
@@ -35,7 +35,7 @@ bool __fastcall xxxShowWindowViaMinMax(const struct tagWND *a1, __int64 a2, __in
   v11 = 0LL;
   v14 = 0;
   v15 = 0LL;
-  xxxMinMaximizeEx(a1, v6, a3, &v11);
+  xxxMinMaximizeEx((__int64)a1, v6, (unsigned __int8)a3, (__int64)&v11);
   if ( (v3 & 0x20) != 0 )
   {
     v10 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

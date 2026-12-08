@@ -27,11 +27,11 @@ __int64 __fastcall NtfsCorruptLogDecideCorruptionBatch(
   unsigned __int64 v13; // r8
   unsigned __int64 v14; // rdx
   unsigned __int64 v15; // rcx
-  BOOL v16; // eax
+  _BOOL8 v16; // rax
   unsigned __int64 v17; // r8
   unsigned __int64 v18; // rdx
   unsigned __int64 v19; // rcx
-  BOOL v20; // eax
+  _BOOL8 v20; // rax
   int v21; // eax
   unsigned int v22; // r8d
   unsigned int v23; // edx
@@ -75,7 +75,7 @@ __int64 __fastcall NtfsCorruptLogDecideCorruptionBatch(
     {
       return 0LL;
     }
-    v16 = 0;
+    LODWORD(v16) = 0;
   }
   else
   {
@@ -100,7 +100,7 @@ __int64 __fastcall NtfsCorruptLogDecideCorruptionBatch(
       {
         goto LABEL_24;
       }
-      v20 = 0;
+      LODWORD(v20) = 0;
     }
     else
     {

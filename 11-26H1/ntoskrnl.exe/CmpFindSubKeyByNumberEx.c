@@ -53,7 +53,7 @@ __int64 __fastcall CmpFindSubKeyByNumberEx(
   unsigned __int64 v33; // rax
   _WORD *v34; // rcx
   unsigned int v35; // eax
-  _QWORD *v36; // rax
+  __int64 *v36; // rax
   unsigned int v37; // ecx
   int v38; // eax
   unsigned int i; // ecx
@@ -76,15 +76,15 @@ __int64 __fastcall CmpFindSubKeyByNumberEx(
   _WORD *v56; // rcx
   unsigned int v57; // eax
   char v58; // r8
-  _QWORD *v59; // rax
+  __int64 *v59; // rax
   __int64 v60; // rdx
   _WORD *CellFlat; // rax
   __int64 v62; // rdx
-  _QWORD *v63; // rcx
+  __int64 **v63; // rcx
   _QWORD **v64; // rax
   char *NextElement; // rax
   __int64 v66; // rdx
-  _QWORD *v67; // rcx
+  __int64 **v67; // rcx
   __int64 v68; // [rsp+30h] [rbp-51h] BYREF
   unsigned int v69[2]; // [rsp+38h] [rbp-49h] BYREF
   unsigned int v70; // [rsp+40h] [rbp-41h]
@@ -338,14 +338,14 @@ LABEL_89:
       {
         if ( v49 <= 1 )
         {
-          v59 = (_QWORD *)(v9 + 224);
-          if ( (_QWORD *)*v59 != v59 )
+          v59 = (__int64 *)(v9 + 224);
+          if ( (__int64 *)*v59 != v59 )
           {
             KeBugCheckEx(0x51u, 0x34uLL, v9, 1uLL, 0LL);
           }
           v66 = a8;
-          v67 = *(_QWORD **)(a8 + 8);
-          if ( *v67 == a8 )
+          v67 = *(__int64 ***)(a8 + 8);
+          if ( *v67 == (__int64 *)a8 )
           {
             *v59 = a8;
             *(_QWORD *)(v9 + 232) = v67;
@@ -567,14 +567,14 @@ LABEL_17:
   {
     if ( v25 <= 1 )
     {
-      v36 = (_QWORD *)(v9 + 224);
-      if ( (_QWORD *)*v36 != v36 )
+      v36 = (__int64 *)(v9 + 224);
+      if ( (__int64 *)*v36 != v36 )
       {
         KeBugCheckEx(0x51u, 0x34uLL, v9, 1uLL, 0LL);
       }
       v62 = a8;
-      v63 = *(_QWORD **)(a8 + 8);
-      if ( *v63 == a8 )
+      v63 = *(__int64 ***)(a8 + 8);
+      if ( *v63 == (__int64 *)a8 )
       {
         *v36 = a8;
         *(_QWORD *)(v9 + 232) = v63;

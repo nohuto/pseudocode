@@ -151,7 +151,7 @@ __int64 __fastcall NtfsMarkHandle(_LIST_ENTRY *Context, PIRP Irp)
   v78 = CurrentStackLocation;
   v6 = NtfsDecodeFileObject(
          (__int64)Context,
-         (__int64)CurrentStackLocation->FileObject,
+         CurrentStackLocation->FileObject,
          (__int64)&v76,
          &v77,
          (__int64)&v75,
@@ -618,7 +618,7 @@ __int64 __fastcall NtfsMarkHandle(_LIST_ENTRY *Context, PIRP Irp)
         v9 = 1204828;
         goto LABEL_387;
       }
-      NtfsDecodeFileObject((__int64)Context, (__int64)Object, (__int64)&v76, &v91, (__int64)&v90, (__int64)&v85, 0);
+      NtfsDecodeFileObject((__int64)Context, (PFILE_OBJECT)Object, (__int64)&v76, &v91, (__int64)&v90, (__int64)&v85, 0);
       ObfDereferenceObject(Object);
       if ( !v85 || !_bittest16((const signed __int16 *)(v85 + 104), 9u) )
       {
@@ -1079,7 +1079,12 @@ LABEL_363:
             break;
           }
         }
-        v61 = FsRtlCheckOplock((POPLOCK)(v75 + 88), Irp, Context, NtfsOplockComplete, NtfsPrePostIrp);
+        v61 = FsRtlCheckOplock(
+                (POPLOCK)(v75 + 88),
+                Irp,
+                Context,
+                (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+                (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
         v8 = v61;
         v71 = v61;
         if ( v61 )

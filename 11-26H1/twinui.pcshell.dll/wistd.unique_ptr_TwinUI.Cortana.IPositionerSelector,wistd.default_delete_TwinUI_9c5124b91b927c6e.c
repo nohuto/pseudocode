@@ -10,10 +10,10 @@
 __int64 __fastcall wistd::unique_ptr<TwinUI::Cortana::IPositionerSelector,wistd::default_delete<TwinUI::Cortana::IPositionerSelector>>::~unique_ptr<TwinUI::Cortana::IPositionerSelector,wistd::default_delete<TwinUI::Cortana::IPositionerSelector>>(
         __int64 *a1)
 {
-  __int64 v1; // rdx
+  struct IServiceProvider *v1; // rdx
   __int64 result; // rax
 
-  v1 = *a1;
+  v1 = (struct IServiceProvider *)*a1;
   *a1 = 0LL;
   if ( v1 )
   {

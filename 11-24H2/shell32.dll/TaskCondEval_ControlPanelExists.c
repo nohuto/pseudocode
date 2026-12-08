@@ -28,7 +28,7 @@ __int64 __fastcall TaskCondEval_ControlPanelExists(struct INamedPropertyStore *a
   *a2 = 0;
   pv = 0LL;
   v4 = -1LL;
-  if ( (int)INamedPropertyStore_GetString((__int64 *)a1, (__int64)L"ControlPanel", (PWSTR *)&pv) >= 0 )
+  if ( (int)INamedPropertyStore_GetString(a1, (__int64)L"ControlPanel", (PWSTR *)&pv) >= 0 )
   {
     v5 = -1LL;
     do
@@ -74,7 +74,7 @@ LABEL_26:
     CoTaskMemFree(pv);
   }
   pszPath = 0LL;
-  Instance = INamedPropertyStore_GetString((__int64 *)a1, (__int64)L"System32CPL", (PWSTR *)&pszPath);
+  Instance = INamedPropertyStore_GetString(a1, (__int64)L"System32CPL", (PWSTR *)&pszPath);
   if ( Instance >= 0 )
   {
     do

@@ -65,8 +65,8 @@ void *__fastcall KeSynchronizeAddressPolicy(__int64 a1)
       v12 = 1LL;
       v13 = 0LL;
       v14 = KiSynchronizeAddressPolicyTarget;
-      KiIpiSendRequest((__int64)KeGetCurrentPrcb(), 0, &v15.Count, &v12, 5LL);
-      KiIpiStallOnPacketTargetsPrcb(v11, (__int64)CurrentPrcb);
+      KiIpiSendRequest(KeGetCurrentPrcb(), 0, &v15.Count, &v12, 5LL);
+      KiIpiStallOnPacketTargetsPrcb(v11, CurrentPrcb);
     }
     if ( KiIrqlFlags )
     {

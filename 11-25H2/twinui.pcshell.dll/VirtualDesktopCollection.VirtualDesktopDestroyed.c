@@ -24,12 +24,12 @@ __int64 __fastcall VirtualDesktopCollection::VirtualDesktopDestroyed(
   unsigned int v5; // ebx
   __int64 v6; // rdx
   __int64 v7; // rdi
-  __int64 v8; // rbx
+  _QWORD *v8; // rbx
   int v9; // eax
   int v10; // eax
   __int64 v12; // [rsp+20h] [rbp-20h] BYREF
   RTL_SRWLOCK *v13; // [rsp+28h] [rbp-18h] BYREF
-  __int64 v14; // [rsp+30h] [rbp-10h] BYREF
+  _QWORD *v14; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
   struct IUnknown *v16; // [rsp+60h] [rbp+20h] BYREF
   _QWORD *v17; // [rsp+78h] [rbp+38h] BYREF
@@ -65,7 +65,7 @@ LABEL_8:
     goto LABEL_5;
   }
   v17 = (_QWORD *)v17[3];
-  v8 = (__int64)v17;
+  v8 = v17;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v17);
   std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IVirtualDesktop>,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>,std::_Uhash_compare<Microsoft::WRL::ComPtr<IVirtualDesktop>,std::hash<Microsoft::WRL::ComPtr<IVirtualDesktop>>,std::equal_to<Microsoft::WRL::ComPtr<IVirtualDesktop>>>,std::allocator<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>,0>>::erase<std::_List_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>,0>(
     &this[29].Ptr,
@@ -76,7 +76,7 @@ LABEL_8:
   v9 = Microsoft::WRL::Details::MakeAndInitialize<VirtualDesktopCollectionChangedEventArgs,Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollectionChangedEventArgs,enum Windows::Internal::ComposableShell::Multitasking::VirtualDesktopCollectionChangedEventType,Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop *>(
          &v12,
          &v16,
-         &v14);
+         (__int64 *)&v14);
   v5 = v9;
   if ( v9 < 0 )
   {

@@ -25,7 +25,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSecondaryProfileRenderSaDe
   int EndpointCharacteristicsDescriptor; // eax
   int DefaultSecondaryProfileRenderSaDeviceParams; // ebx
   int SaDeviceWrapper; // eax
-  SaDeviceParams **v12; // [rsp+50h] [rbp-30h] BYREF
+  const unsigned __int16 **v12; // [rsp+50h] [rbp-30h] BYREF
   struct SaDeviceParams *v13; // [rsp+58h] [rbp-28h] BYREF
   char v14; // [rsp+60h] [rbp-20h]
   __int128 v15; // [rsp+68h] [rbp-18h] BYREF
@@ -43,7 +43,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSecondaryProfileRenderSaDe
   if ( EndpointCharacteristicsDescriptor >= 0 )
   {
     v18 = 0LL;
-    v12 = &v18;
+    v12 = (const unsigned __int16 **)&v18;
     v13 = 0LL;
     v14 = 1;
     DefaultSecondaryProfileRenderSaDeviceParams = CBtAudioResourceManagerBase::GetDefaultSecondaryProfileRenderSaDeviceParams(
@@ -57,7 +57,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSecondaryProfileRenderSaDe
       {
         CBtAudioResourceManagerBase::NotifyStreamChange((RTL_SRWLOCK *)this, 1);
       }
-      v12 = (SaDeviceParams **)this;
+      v12 = this;
       LOBYTE(v13) = 1;
       SaDeviceWrapper = CBtAudioResourceManagerBase::GetSaDeviceWrapper(
                           (__int64)this,

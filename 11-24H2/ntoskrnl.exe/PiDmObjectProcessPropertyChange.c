@@ -123,7 +123,7 @@ void __fastcall PiDmObjectProcessPropertyChange(
   v27 = 3 * v15;
   if ( LODWORD(v12[v27 + 2]) == 1 )
   {
-    Object = PnpGetObjectProperty('ZpnP', 0LL, 0LL, a5, (__int64)&v34, (__int64)&v37, (__int64)&v35, 0x10000);
+    Object = PnpGetObjectProperty('ZpnP', 16, a2, a1, 0LL, 0LL, a5, (int *)&v34, (PVOID *)&v37, &v35, 0x10000);
     if ( Object == -1073741275 )
     {
       Object = 0;

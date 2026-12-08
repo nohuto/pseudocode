@@ -18,7 +18,7 @@ void __fastcall ExpressBridgeProcessMaxPayloadSize(__int64 a1)
   int v5; // r9d
   unsigned int v6; // edx
   __int64 v7; // rcx
-  unsigned __int16 v8; // bx
+  __int64 v8; // rbx
   char v9; // si
   __int64 i; // rcx
   __int64 v11; // rax
@@ -67,7 +67,7 @@ void __fastcall ExpressBridgeProcessMaxPayloadSize(__int64 a1)
         {
           if ( *(_DWORD *)(i + 4) )
           {
-            v8 = *(_WORD *)(a1 + 2928);
+            LOWORD(v8) = *(_WORD *)(a1 + 2928);
             break;
           }
           if ( *(_DWORD *)v11 )
@@ -83,9 +83,9 @@ void __fastcall ExpressBridgeProcessMaxPayloadSize(__int64 a1)
             v13 = *(_WORD *)(v11 + 48);
           }
           v14 = v13 & 7;
-          if ( v8 > v14 )
+          if ( (unsigned __int16)v8 > v14 )
           {
-            v8 = v14;
+            LOWORD(v8) = v14;
           }
         }
       }
@@ -93,16 +93,16 @@ void __fastcall ExpressBridgeProcessMaxPayloadSize(__int64 a1)
     KeSetEvent((PRKEVENT)(v3 + 200), 0, 0);
     KeLeaveCriticalRegion();
     v15 = *(_WORD *)(a1 + 2928);
-    if ( v8 <= v15 )
+    if ( (unsigned __int16)v8 <= v15 )
     {
-      if ( v8 >= v15 )
+      if ( (unsigned __int16)v8 >= v15 )
       {
         goto LABEL_22;
       }
     }
     else if ( !v9 )
     {
-      v8 = *(_WORD *)(a1 + 2928);
+      LOWORD(v8) = *(_WORD *)(a1 + 2928);
       goto LABEL_22;
     }
     ExpressRootPortUpdateMaxPayloadSize(a1, v8);
@@ -110,7 +110,7 @@ void __fastcall ExpressBridgeProcessMaxPayloadSize(__int64 a1)
   else
   {
     PciReadSlotConfig(v7, v6, (unsigned __int8 *)&v28, v5 + 8, 2u);
-    v8 = (unsigned __int8)v28 >> 5;
+    LOWORD(v8) = (unsigned __int8)v28 >> 5;
   }
 LABEL_22:
   KeEnterCriticalRegion();
@@ -126,7 +126,7 @@ LABEL_22:
       {
         v18 = *(_WORD *)(v17 + 42);
         v19 = *(_WORD *)(v17 + 48) & 7;
-        if ( v19 < v8 )
+        if ( v19 < (unsigned __int16)v8 )
         {
           *(_WORD *)(v17 + 42) = v18 ^ v30 & (v18 ^ (32 * *(_WORD *)(v17 + 48))) ^ (v18 ^ v30 & (v18 ^ (32 * *(_WORD *)(v17 + 48))) ^ (*(_WORD *)(v17 + 48) << 12)) & 0x7000;
           _InterlockedOr64((volatile signed __int64 *)(v16 + 1712), 0x200000000000000uLL);
@@ -135,7 +135,7 @@ LABEL_22:
             v21 = v19;
             v22 = *(_DWORD *)(v16 + 36);
             LODWORD(v27) = v21;
-            LODWORD(v26) = v8;
+            LODWORD(v26) = (unsigned __int16)v8;
             LODWORD(v25) = v21;
             LODWORD(v24) = (unsigned __int8)v22 >> 5;
             WPP_RECORDER_SF_DDDDDD(
@@ -158,12 +158,12 @@ LABEL_22:
           *(_WORD *)(v17 + 42) = v20;
           if ( _bittest64((const signed __int64 *)(v3 + 1112), 0x28u) )
           {
-            *(_WORD *)(v17 + 42) = v20 ^ (v20 ^ (v8 << 12)) & 0x7000;
+            *(_WORD *)(v17 + 42) = v20 ^ (v20 ^ ((_WORD)v8 << 12)) & 0x7000;
             _InterlockedOr64((volatile signed __int64 *)(v16 + 1712), 0x200000000000000uLL);
           }
           if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing[0] )
           {
-            LODWORD(v26) = v8;
+            LODWORD(v26) = (unsigned __int16)v8;
             LODWORD(v25) = v19;
             LODWORD(v24) = (*(_DWORD *)(v16 + 36) >> 5) & 7;
             LODWORD(v23) = *(_DWORD *)(v16 + 36) & 0x1F;

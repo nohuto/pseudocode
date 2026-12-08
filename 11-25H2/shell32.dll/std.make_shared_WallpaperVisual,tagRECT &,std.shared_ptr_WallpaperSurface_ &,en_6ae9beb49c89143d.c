@@ -9,7 +9,7 @@
 
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall std::make_shared<WallpaperVisual,tagRECT &,std::shared_ptr<WallpaperSurface> &,enum winrt::Windows::UI::Composition::CompositionStretch &,float &,float &,float &,float &,float &>(
-        _QWORD *a1,
+        _RTL_CRITICAL_SECTION *a1,
         __int64 a2,
         _QWORD *a3,
         __int64 a4,
@@ -40,7 +40,7 @@ _QWORD *__fastcall std::make_shared<WallpaperVisual,tagRECT &,std::shared_ptr<Wa
   {
     v14 = 0LL;
   }
-  *a1 = v14 + 16;
-  a1[1] = v14;
-  return a1;
+  a1->DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)(v14 + 16);
+  *(_QWORD *)&a1->LockCount = v14;
+  return &a1->DebugInfo;
 }

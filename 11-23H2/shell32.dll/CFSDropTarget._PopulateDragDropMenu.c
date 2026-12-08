@@ -32,14 +32,10 @@ __int64 __fastcall CFSDropTarget::_PopulateDragDropMenu(CFSDropTarget *this, HME
   HDSA hdsa; // [rsp+60h] [rbp-A0h] BYREF
   int v17; // [rsp+68h] [rbp-98h]
   struct _DSA *v18; // [rsp+70h] [rbp-90h]
-  HMENU v19; // [rsp+78h] [rbp-88h] BYREF
-  int v20; // [rsp+80h] [rbp-80h]
-  int v21; // [rsp+84h] [rbp-7Ch]
-  int v22; // [rsp+88h] [rbp-78h]
-  __int64 v23; // [rsp+90h] [rbp-70h]
+  struct _QCMINFO v19; // [rsp+78h] [rbp-88h] BYREF
   unsigned int pitem; // [rsp+98h] [rbp-68h] BYREF
   LPITEMIDLIST ppidl; // [rsp+A0h] [rbp-60h] BYREF
-  HKEY v26[64]; // [rsp+B0h] [rbp-50h] BYREF
+  HKEY v22[64]; // [rsp+B0h] [rbp-50h] BYREF
 
   v17 = a4;
   v18 = a3;
@@ -49,7 +45,7 @@ __int64 __fastcall CFSDropTarget::_PopulateDragDropMenu(CFSDropTarget *this, HME
     v6 = SHGetIDListFromObject(*((IUnknown **)this + 5), &ppidl);
     if ( v6 >= 0 )
     {
-      v7 = SHGetAssocKeysForIDList(ppidl, v26);
+      v7 = SHGetAssocKeysForIDList(ppidl, v22);
       hdsa = 0LL;
       v8 = (int *)DSA_Create(16, 4);
       v9 = DSA_Create(16, 4);
@@ -62,7 +58,7 @@ __int64 __fastcall CFSDropTarget::_PopulateDragDropMenu(CFSDropTarget *this, HME
           for ( i = 0; i < v7; pitem = i )
           {
             v11 = *v8;
-            _AddItemsFromKey((__int64)v8, v26[i], L"shellex\\DragDropHandlers", 0LL, 0, 0LL, 0LL, 0, v9);
+            _AddItemsFromKey((__int64)v8, v22[i], L"shellex\\DragDropHandlers", 0LL, 0, 0LL, 0LL, 0, v9);
             if ( *v8 - v11 > 0 )
             {
               v15 = (unsigned int)(*v8 - v11);
@@ -77,17 +73,17 @@ __int64 __fastcall CFSDropTarget::_PopulateDragDropMenu(CFSDropTarget *this, HME
           }
         }
         v12 = (IUnknown *)*((_QWORD *)this + 1);
-        v20 = 0;
-        v23 = 0LL;
-        v19 = a2;
-        v21 = 4096;
-        v22 = 0x7FFF;
+        v19.indexMenu = 0;
+        v19.pIdMap = 0LL;
+        v19.hmenu = a2;
+        v19.idCmdFirst = 4096;
+        v19.idCmdLast = 0x7FFF;
         ItemPtr = DSA_GetItemPtr(hdsa, 0);
         HDXA_QueryContextMenu(
           v18,
           *((_QWORD *)this + 8),
           v7,
-          (__int64)v26,
+          (__int64)v22,
           0LL,
           (__int64)ppidl,
           &v19,
@@ -100,7 +96,7 @@ __int64 __fastcall CFSDropTarget::_PopulateDragDropMenu(CFSDropTarget *this, HME
       DSA_Destroy((HDSA)v8);
       CDSA_Base<int>::Destroy(&hdsa);
       DSA_Destroy(v9);
-      SHRegCloseKeys(v26, v7);
+      SHRegCloseKeys(v22, v7);
       CoTaskMemFree(ppidl);
     }
   }

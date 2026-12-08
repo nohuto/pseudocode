@@ -47,13 +47,13 @@ __int64 *__fastcall IppReceiveHeadersHelper(__int64 a1, __int64 a2, __int64 a3, 
   int v27; // ecx
   int IsEnabledDeviceUsageNoInline; // eax
   __int64 v29; // rbx
-  char v30; // r15
+  __int64 v30; // r15
   ULONG v31; // r12d
   __int64 v32; // r13
   unsigned int *v33; // rax
   char v34; // r14
   int v35; // ebx
-  char v36; // r14
+  _BOOL8 v36; // r14
   int **v37; // rax
   int *v38; // rsi
   int v39; // ecx
@@ -312,12 +312,12 @@ LABEL_16:
   *((_QWORD *)v41 + 4) = DpcTimeCount;
 LABEL_27:
   if ( (gWfpPacketQueue & 4) == 0
-    || !WfpIsNextHeaderIPsec(v35, a1, (__int64)v6)
+    || !WfpIsNextHeaderIPsec(v35, a1, v6)
     || (gWfpPacketQueue & 4) != 0
     && (SecurityContext = (_DWORD *)IpSecGetSecurityContext((__int64)v6)) != 0LL
     && (unsigned int)IPSecIsInboundContextRecvPacketBatched(SecurityContext) )
   {
-    if ( (gWfpPacketQueue & 1) != 0 && WfpIsNextHeaderIPsec(v35, a1, (__int64)v6) )
+    if ( (gWfpPacketQueue & 1) != 0 && WfpIsNextHeaderIPsec(v35, a1, v6) )
     {
       v54 = injectionHandle;
       if ( (v35 & 0xFFFFFFFB) != 0 )
@@ -335,7 +335,7 @@ LABEL_27:
       goto LABEL_34;
     }
   }
-  else if ( !IPsecAddRecvPacketToBatchingQueue((__int64)v6, v35, v31, *(_DWORD *)(a1 + 44), *(_DWORD *)(v32 + 8)) )
+  else if ( !IPsecAddRecvPacketToBatchingQueue(v6, v35, v31, *(_DWORD *)(a1 + 44), *(_DWORD *)(v32 + 8)) )
   {
     v44 = 3;
     goto LABEL_37;
@@ -344,11 +344,11 @@ LABEL_27:
 LABEL_34:
   if ( v35 == 4 || !v35 )
   {
-    v44 = ShimIpPacketInV4(v67, v66, v32, S_addr, v30, v36, v31, a1, (__int64)v6);
+    v44 = ShimIpPacketInV4(v67, v66, v32, S_addr, v30, v36, v31, a1, v6);
   }
   else if ( v35 == 41 )
   {
-    v44 = ShimIpPacketInV6((__int64)v67, v66, v32, S_addr, v30, v36, v31, a1, (__int64)v6);
+    v44 = ShimIpPacketInV6((__int64)v67, v66, v32, S_addr, v30, v36, v31, a1, v6);
   }
   else
   {

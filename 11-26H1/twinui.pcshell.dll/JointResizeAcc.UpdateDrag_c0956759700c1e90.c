@@ -51,7 +51,7 @@ void __fastcall JointResizeAcc::UpdateDrag(
     {
       v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
              this + 10,
-             &_ImageBase,
+             (HMODULE)&_ImageBase,
              0x7D4u);
       v10 = retaddr;
       if ( v9 >= 0 )

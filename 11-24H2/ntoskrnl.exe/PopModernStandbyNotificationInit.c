@@ -17,25 +17,25 @@ __int64 PopModernStandbyNotificationInit()
   if ( PoRegisterPowerSettingCallback(
          0LL,
          &GUID_GLOBAL_USER_PRESENCE,
-         PopModernStandbyNotificationCallback,
+         (PPOWER_SETTING_CALLBACK)PopModernStandbyNotificationCallback,
          0LL,
          &qword_140F08580) < 0
     || PoRegisterPowerSettingCallback(
          0LL,
          &GUID_CONSOLE_DISPLAY_STATE,
-         PopModernStandbyNotificationCallback,
+         (PPOWER_SETTING_CALLBACK)PopModernStandbyNotificationCallback,
          0LL,
          &qword_140F08588) < 0
     || PoRegisterPowerSettingCallback(
          0LL,
          &GUID_LOW_POWER_EPOCH,
-         PopModernStandbyNotificationCallback,
+         (PPOWER_SETTING_CALLBACK)PopModernStandbyNotificationCallback,
          0LL,
          &qword_140F08590) < 0
     || PoRegisterPowerSettingCallback(
          0LL,
          &GUID_PDC_IDLE_RESILIENCY_ENGAGED,
-         PopModernStandbyNotificationCallback,
+         (PPOWER_SETTING_CALLBACK)PopModernStandbyNotificationCallback,
          0LL,
          &qword_140F08598) < 0 )
   {
@@ -60,5 +60,5 @@ __int64 PopModernStandbyNotificationInit()
       qword_140F08580 = 0LL;
     }
   }
-  return PopReleaseRwLock(&PopModernStandbyStateNotify);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopModernStandbyStateNotify);
 }

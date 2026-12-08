@@ -196,7 +196,7 @@ void __fastcall GamingPosturePositioner::HandleViewRecovery(GamingPosturePositio
           GamingPosturePositioner::HandleApplicationView(
             this,
             (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v36);
-          GamingPosturePositioner::GetRootSwitchableView(v21, (__int64 *)&v40, (__int64)v36);
+          GamingPosturePositioner::GetRootSwitchableView(v21, (__int64 *)&v40, (struct IUnknown *)v36);
           if ( !SHIsSameObject(v40, v6) )
           {
             if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )

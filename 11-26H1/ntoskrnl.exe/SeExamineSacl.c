@@ -106,7 +106,7 @@ LABEL_14:
             v27 = *(_DWORD *)&v17->AceCount;
             if ( ResourceSacl && !v8 )
             {
-              AuthzBasepInitializeResourceClaimsFromSacl((__int64)ResourceSacl, &v29);
+              AuthzBasepInitializeResourceClaimsFromSacl(ResourceSacl, &v29);
               v19 = v26;
               v8 = v29;
             }

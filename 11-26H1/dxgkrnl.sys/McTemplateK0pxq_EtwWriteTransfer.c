@@ -25,17 +25,17 @@ NTSTATUS McTemplateK0pxq_EtwWriteTransfer(REGHANDLE *a1, const EVENT_DESCRIPTOR 
   va_list v9; // [rsp+60h] [rbp-20h]
   __int64 v10; // [rsp+68h] [rbp-18h]
   __int64 v11; // [rsp+A8h] [rbp+28h] BYREF
-  va_list va; // [rsp+A8h] [rbp+28h]
-  __int64 v13; // [rsp+B0h] [rbp+30h] BYREF
-  va_list va1; // [rsp+B0h] [rbp+30h]
+  __int64 v12; // [rsp+B0h] [rbp+30h] BYREF
   va_list va2; // [rsp+B8h] [rbp+38h] BYREF
+  va_list va; // [rsp+A8h] [rbp+28h]
+  va_list va1; // [rsp+B0h] [rbp+30h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v11 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v13 = va_arg(va2, _QWORD);
+  v12 = va_arg(va2, _QWORD);
   v6 = 8LL;
   va_copy(v5, va);
   v8 = 8LL;

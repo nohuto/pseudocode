@@ -510,17 +510,7 @@ LABEL_97:
   v127 = v35;
   PostIrpRoutine = *(POPLOCK_FS_PREPOST_IRP *)(v15 + 16);
   v41 = v152;
-  v42 = NtfsCheckFileForDelete(
-          a1,
-          (__int64)Irp,
-          v152,
-          a8,
-          (__int64)PostIrpRoutine,
-          v35,
-          v144 & 1,
-          (__int64)P,
-          v130,
-          a10);
+  v42 = NtfsCheckFileForDelete(a1, Irp, v152, a8, (__int64)PostIrpRoutine, v35, v144 & 1, (__int64)P, v130, a10);
   if ( v42 < 0 || *(_DWORD *)(*(_QWORD *)(v15 + 16) + 20LL) )
   {
     v74 = 0LL;
@@ -574,7 +564,12 @@ LABEL_118:
         && *(_WORD *)v74 == 1797
         && (FsRtlCurrentBatchOplock(v74 + 11) || FsRtlCurrentOplockH(v74 + 11)) )
       {
-        v101 = FsRtlCheckOplock(v74 + 11, Irp, P, NtfsRenameOplockComplete, NtfsRenameOplockPrePostIrp);
+        v101 = FsRtlCheckOplock(
+                 v74 + 11,
+                 Irp,
+                 P,
+                 (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsRenameOplockComplete,
+                 (POPLOCK_FS_PREPOST_IRP)NtfsRenameOplockPrePostIrp);
         v54 = v101;
         if ( v101 )
         {

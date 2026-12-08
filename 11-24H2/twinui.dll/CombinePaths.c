@@ -44,7 +44,13 @@ __int64 __fastcall CombinePaths(const unsigned __int16 *a1, const unsigned __int
     v10 = -2147418113;
     if ( v9 <= 0x104 )
     {
-      v10 = _AllocStringWorker<CTCoAllocPolicy>(v8, (__int64)a2, a1, v5 + v8, v12, a3);
+      v10 = _AllocStringWorker<CTCoAllocPolicy>(
+              v8,
+              (__int64)a2,
+              a1,
+              (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)(v5 + v8),
+              v12,
+              a3);
       if ( v10 >= 0 )
       {
         v10 = PathCchAppend(*a3, v9, a2);

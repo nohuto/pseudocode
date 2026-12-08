@@ -6,17 +6,17 @@
  *     MiLockAndDecrementShareCount
  */
 
-__int64 __fastcall MiOutSwapFreeSoftWslePxe(__int64 a1, __int64 a2)
+__int64 __fastcall MiOutSwapFreeSoftWslePxe(struct _EPROCESS *a1, __int64 a2)
 {
-  volatile signed __int64 *v2; // rbx
+  volatile signed __int64 *p_ActualWslePages; // rbx
   __int64 result; // rax
 
-  v2 = (volatile signed __int64 *)&unk_140E388F8;
-  if ( (*(_DWORD *)(a1 + 1208) & 0xF) != 1 )
+  p_ActualWslePages = (volatile signed __int64 *)&unk_140E388F8;
+  if ( (a1->Vm.Instance.Flags.EntireFlags & 0xF) != 1 )
   {
-    v2 = (volatile signed __int64 *)(a1 + 1272);
+    p_ActualWslePages = (volatile signed __int64 *)&a1->Vm.Shared.ActualWslePages;
   }
   result = MiLockAndDecrementShareCount(48 * a2 - 0x220000000000LL, 3);
-  _InterlockedDecrement64(v2);
+  _InterlockedDecrement64(p_ActualWslePages);
   return result;
 }

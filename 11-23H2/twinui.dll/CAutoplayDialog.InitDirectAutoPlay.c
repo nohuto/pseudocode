@@ -113,10 +113,10 @@ LABEL_10:
             v6 = v16 == 0 ? 0x8007007A : 0;
             if ( v16 )
             {
-              v6 = SHFormatResMessageArgAlloc(&_ImageBase, 0x26F8u, (WCHAR *)&v24);
+              v6 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26F8u, (WCHAR *)&v24);
               if ( v6 >= 0 )
               {
-                v6 = SHFormatResMessageArgAlloc(&_ImageBase, 0x26BEu, (WCHAR *)&hMem);
+                v6 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26BEu, (WCHAR *)&hMem);
                 if ( v6 >= 0 )
                 {
                   v6 = CAutoPlayHandlerChooser::Init(

@@ -78,7 +78,7 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
   __int64 *v31; // rax
   __int64 v32; // r8
   __int64 *v33; // rax
-  __int64 (__fastcall *v34)(); // [rsp+38h] [rbp-49h] BYREF
+  __int64 v34; // [rsp+38h] [rbp-49h] BYREF
   _QWORD v35[3]; // [rsp+40h] [rbp-41h] BYREF
   __int128 v36; // [rsp+58h] [rbp-29h] BYREF
   __int64 v37[5]; // [rsp+68h] [rbp-19h] BYREF
@@ -230,7 +230,7 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
           v38,
           *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 16));
   v38 = v26;
-  v34 = _remove__Q__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__FirstFrameRendered_SwitcherControlBase_2345_UE_AAAXVEventRegistrationToken_Foundation_Windows___Z;
+  v34 = (__int64)_remove__Q__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__FirstFrameRendered_SwitcherControlBase_2345_UE_AAAXVEventRegistrationToken_Foundation_Windows___Z;
   LODWORD(v35[0]) = 0;
   *(_QWORD *)&v36 = _add__Q__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__FirstFrameRendered_SwitcherControlBase_2345_UE_AAA_AVEventRegistrationToken_Foundation_Windows__PE_AAVRoutedEventHandler_Xaml_UI_Windows___Z;
   DWORD2(v36) = 0;
@@ -257,7 +257,7 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
     v38 = v28;
     *(_QWORD *)&v36 = _remove__Q__IVirtualDesktopBarElementViewModelPublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__VirtualDesktopInvoked_VirtualDesktopBarElementViewModel_2345_UE_AAAXVEventRegistrationToken_Foundation_Windows___Z;
     DWORD2(v36) = 0;
-    v34 = _add__Q__IVirtualDesktopBarElementViewModelPublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__VirtualDesktopInvoked_VirtualDesktopBarElementViewModel_2345_UE_AAA_AVEventRegistrationToken_Foundation_Windows__PE_AAVVirtualDesktopInvokedEventHandler_2345__Z;
+    v34 = (__int64)_add__Q__IVirtualDesktopBarElementViewModelPublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__VirtualDesktopInvoked_VirtualDesktopBarElementViewModel_2345_UE_AAA_AVEventRegistrationToken_Foundation_Windows__PE_AAVVirtualDesktopInvokedEventHandler_2345__Z;
     LODWORD(v35[0]) = 0;
     v29 = (__int64 *)wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler>(
                        (__int64)v37,
@@ -275,14 +275,14 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
     }
   }
   v30 = *((_QWORD *)this + 24);
-  v34 = (__int64 (__fastcall *)())__abi_winrt_ptr_ctor(*((_QWORD *)this + 18));
+  v34 = __abi_winrt_ptr_ctor(*((_QWORD *)this + 18));
   wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>(
     v35,
     *((_QWORD *)this + 2));
   v35[1] = v30;
   if ( *((_QWORD *)this + 22) )
   {
-    v31 = lambda_5b1893e84c025059ea9350e935de1321_::_lambda_5b1893e84c025059ea9350e935de1321_(v37, (__int64 *)&v34);
+    v31 = lambda_5b1893e84c025059ea9350e935de1321_::_lambda_5b1893e84c025059ea9350e935de1321_(v37, &v34);
     winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoChangedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoChangedEventArgs___lambda_5b1893e84c025059ea9350e935de1321___(
       (__int64 *)&v38,
       v31);
@@ -300,7 +300,7 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v38);
     }
   }
-  lambda_5b1893e84c025059ea9350e935de1321_::__lambda_5b1893e84c025059ea9350e935de1321_((__int64 *)&v34);
+  lambda_5b1893e84c025059ea9350e935de1321_::__lambda_5b1893e84c025059ea9350e935de1321_(&v34);
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)&v40);
   if ( v3 )
   {

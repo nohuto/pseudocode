@@ -20,7 +20,7 @@ void __fastcall FxFreeDriverGlobals(_WDF_DRIVER_GLOBALS *DriverGlobals)
   void *v10; // rcx
 
   v1 = DriverGlobals - 8;
-  v2 = KeAcquireSpinLockRaiseToDpc(&qword_1400C7FD0);
+  v2 = KeAcquireSpinLockRaiseToDpc(&FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock);
   Driver = v1->Driver;
   if ( *((_WDF_DRIVER_GLOBALS **)v1->Driver + 1) != v1 || (v4 = *(_WDF_DRIVER_GLOBALS ***)&v1->DriverFlags, *v4 != v1) )
   {
@@ -30,7 +30,7 @@ void __fastcall FxFreeDriverGlobals(_WDF_DRIVER_GLOBALS *DriverGlobals)
   *((_QWORD *)Driver + 1) = v4;
   *(_QWORD *)&v1->DriverFlags = v1;
   v1->Driver = (WDFDRIVER__ *)v1;
-  KeReleaseSpinLock(&qword_1400C7FD0, v2);
+  KeReleaseSpinLock(&FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock, v2);
   v5 = *(_QWORD *)&v1[1].DriverName[16];
   if ( v5 )
   {

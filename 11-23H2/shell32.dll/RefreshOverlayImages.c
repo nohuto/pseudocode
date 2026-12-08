@@ -12,7 +12,7 @@
 __int64 RefreshOverlayImages()
 {
   __int64 result; // rax
-  __int64 v1; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v1; // [rsp+30h] [rbp+8h] BYREF
 
   result = GetIconOverlayManagerImpl(0LL, &v1);
   if ( (int)result >= 0 )
@@ -20,7 +20,7 @@ __int64 RefreshOverlayImages()
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)qword_180828360 + 40LL))(
       qword_180828360,
       g_fLoadExternalOverlays != 0 ? 3 : 0);
-    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+    return (*((__int64 (__fastcall **)(struct IUnknownVtbl *))v1.lpVtbl->QueryInterface + 2))(v1.lpVtbl);
   }
   return result;
 }

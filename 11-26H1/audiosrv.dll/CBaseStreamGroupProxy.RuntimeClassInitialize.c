@@ -63,7 +63,7 @@ __int64 __fastcall CBaseStreamGroupProxy::RuntimeClassInitialize(
       v9,
       &GUID_475d74a7_6824_4b91_89be_33d893b255ed,
       (void **)(a1 + 328));
-    v13 = _AllocString<CTCoAllocPolicy>(v12, v11, *(const wchar_t **)a3, (_QWORD *)(a1 + 56));
+    v13 = _AllocString<CTCoAllocPolicy>(v12, v11, *(const wchar_t **)a3, (IMMDevice *)(a1 + 56));
     v15 = v13;
     if ( v13 >= 0 )
     {
@@ -90,7 +90,7 @@ __int64 __fastcall CBaseStreamGroupProxy::RuntimeClassInitialize(
         *(_QWORD *)(a1 + 96) = v23;
         if ( v23 )
         {
-          AudioPumpDspResourceTokenFromTokenList = TryGetAudioPumpDspResourceTokenFromTokenList(v26, a5);
+          AudioPumpDspResourceTokenFromTokenList = TryGetAudioPumpDspResourceTokenFromTokenList((struct _GUID *)v26, a5);
           v25 = *AudioPumpDspResourceTokenFromTokenList;
           *AudioPumpDspResourceTokenFromTokenList = 0LL;
           v28 = v25;
@@ -107,7 +107,7 @@ __int64 __fastcall CBaseStreamGroupProxy::RuntimeClassInitialize(
             else
             {
               wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-                *(_QWORD **)(a1 + 80),
+                *(struct _GUID **)(a1 + 80),
                 v25);
               *(_QWORD *)(a1 + 80) += 8LL;
             }

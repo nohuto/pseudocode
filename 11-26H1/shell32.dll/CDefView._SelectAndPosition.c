@@ -35,7 +35,7 @@ __int64 __fastcall CDefView::_SelectAndPosition(
   unsigned int v16; // r14d
   int FolderFlags; // eax
   HWND Focus; // rax
-  __int64 v20; // [rsp+30h] [rbp-40h] BYREF
+  IUnknown v20; // [rsp+30h] [rbp-40h] BYREF
   int v21; // [rsp+38h] [rbp-38h]
   int v22; // [rsp+3Ch] [rbp-34h]
   int v23; // [rsp+40h] [rbp-30h] BYREF
@@ -71,10 +71,10 @@ __int64 __fastcall CDefView::_SelectAndPosition(
         && v24[2] != -1 )
       {
         v10 = *((_QWORD *)this + 162);
-        v20 = 0LL;
+        v20.lpVtbl = 0LL;
         v22 = 0;
         v21 = -1;
-        (*(void (__fastcall **)(__int64, struct tagPOINT *, __int64 *))(*(_QWORD *)v10 + 136LL))(v10, a4, &v20);
+        (*(void (__fastcall **)(__int64, struct tagPOINT *, IUnknown *))(*(_QWORD *)v10 + 136LL))(v10, a4, &v20);
         if ( v21 != v24[2] && v21 >= 0 && v21 <= v23 )
         {
           v25 = 0;

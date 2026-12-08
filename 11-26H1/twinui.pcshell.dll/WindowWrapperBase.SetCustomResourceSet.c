@@ -38,7 +38,7 @@ __int64 __fastcall WindowWrapperBase::SetCustomResourceSet(
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 200LL))(v4);
     v5 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-           v11,
+           (HSTRING_HEADER *)v11,
            (__int64)v3,
            (__int64)&v14,
            (__int64)&v15);

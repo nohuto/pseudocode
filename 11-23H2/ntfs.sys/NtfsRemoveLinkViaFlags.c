@@ -31,7 +31,7 @@ void __fastcall NtfsRemoveLinkViaFlags(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
   __int64 v15; // r9
   void *v16; // rcx
   __int64 v17; // rcx
-  unsigned __int16 v18; // ax
+  __int64 v18; // rax
   size_t v19; // [rsp+38h] [rbp-A0h]
   unsigned int *v20[12]; // [rsp+60h] [rbp-78h] BYREF
 
@@ -114,10 +114,10 @@ void __fastcall NtfsRemoveLinkViaFlags(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
   {
     if ( a6 )
     {
-      v18 = 2 * PoolWithTag[64];
+      v18 = (unsigned __int16)(2 * PoolWithTag[64]);
       *(_WORD *)a6 = v18;
       *(_WORD *)(a6 + 2) = v18;
-      memmove(PoolWithTag, PoolWithTag + 66, v18);
+      memmove(PoolWithTag, PoolWithTag + 66, (unsigned __int16)v18);
       *(_QWORD *)(a6 + 8) = PoolWithTag;
     }
     else

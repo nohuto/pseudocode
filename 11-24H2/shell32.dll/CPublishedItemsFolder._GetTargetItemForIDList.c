@@ -31,7 +31,7 @@ __int64 __fastcall CPublishedItemsFolder::_GetTargetItemForIDList(
 {
   unsigned __int16 *v8; // rax
   int PropertyStorageFromIDList; // ebx
-  void **v10; // rdi
+  IUnknown *v10; // rdi
   UINT v11; // ebp
   struct _ITEMID_CHILD **v12; // rbp
   CPublishedItemsFolder *v13; // rcx
@@ -41,16 +41,19 @@ __int64 __fastcall CPublishedItemsFolder::_GetTargetItemForIDList(
   v8 = CItemIDFactory<PUBITEMID,427165698>::_IsValid(&a2->mkid.cb);
   if ( (-(__int64)(v8 != 0LL) & (unsigned __int64)(v8 + 7)) != 0 )
   {
-    v10 = (void **)(this + 27);
+    v10 = (IUnknown *)(this + 27);
     if ( this[27] )
     {
       v11 = ILGetSize(this[28]);
       if ( v11 == ILGetSize(a2) && !memcmp_0(this[28], a2, v11) )
       {
-        return (unsigned int)(**(__int64 (__fastcall ***)(void *, const struct _GUID *, void **))*v10)(*v10, a3, a4);
+        return (*(unsigned int (__fastcall **)(struct IUnknownVtbl *, const struct _GUID *, void **))v10->lpVtbl->QueryInterface)(
+                 v10->lpVtbl,
+                 a3,
+                 a4);
       }
     }
-    SafeRelease<IViewSettings>((__int64 *)this + 27);
+    SafeRelease<IViewSettings>((IUnknown *)this + 27);
     v12 = (struct _ITEMID_CHILD **)(this + 28);
     Pidl_Set((volatile __int64 *)this + 28, 0LL);
     v16 = 0LL;
@@ -60,19 +63,22 @@ __int64 __fastcall CPublishedItemsFolder::_GetTargetItemForIDList(
                                   &v16);
     if ( PropertyStorageFromIDList >= 0 )
     {
-      PropertyStorageFromIDList = CPublishedItemsFolder::_GetItemFromPropStore(v13, v16, v14, v10);
+      PropertyStorageFromIDList = CPublishedItemsFolder::_GetItemFromPropStore(v13, v16, v14, (void **)&v10->lpVtbl);
       if ( PropertyStorageFromIDList >= 0 )
       {
         PropertyStorageFromIDList = SHILCloneFirst(a2, v12);
         if ( PropertyStorageFromIDList < 0 )
         {
-          SafeRelease<IViewSettings>((__int64 *)v10);
+          SafeRelease<IViewSettings>(v10);
         }
       }
       ((void (__fastcall *)(struct INamedPropertyStore *))v16->lpVtbl->Release)(v16);
       if ( PropertyStorageFromIDList >= 0 )
       {
-        return (unsigned int)(**(__int64 (__fastcall ***)(void *, const struct _GUID *, void **))*v10)(*v10, a3, a4);
+        return (*(unsigned int (__fastcall **)(struct IUnknownVtbl *, const struct _GUID *, void **))v10->lpVtbl->QueryInterface)(
+                 v10->lpVtbl,
+                 a3,
+                 a4);
       }
     }
   }

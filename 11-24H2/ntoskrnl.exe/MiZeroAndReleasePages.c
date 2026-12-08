@@ -32,9 +32,9 @@ volatile signed __int32 *__fastcall MiZeroAndReleasePages(__int64 a1, char a2, c
   _QWORD *v8; // rax
   __int64 v9; // rcx
   unsigned int i; // esi
-  __int64 *v11; // rax
-  __int64 v12; // rdi
-  __int64 v13; // rdx
+  unsigned __int64 *v11; // rax
+  unsigned __int64 v12; // rdi
+  unsigned __int64 v13; // rdx
   __int64 v14; // r13
   int v15; // r14d
   unsigned __int64 v16; // rdi
@@ -48,30 +48,27 @@ volatile signed __int32 *__fastcall MiZeroAndReleasePages(__int64 a1, char a2, c
   unsigned __int8 v24; // r15
   int v25; // eax
   _QWORD *v26; // rax
-  __int64 *v27; // rcx
+  unsigned __int64 *v27; // rcx
   unsigned int v28; // ebp
   __int64 v29; // rbx
   unsigned int v30; // eax
   char *PageChains; // rax
-  unsigned int v32; // r10d
-  unsigned int v33; // ebx
-  char v34; // r9
-  unsigned int v35; // eax
-  int v37; // [rsp+30h] [rbp-B8h]
-  unsigned __int8 v38; // [rsp+38h] [rbp-B0h]
-  _QWORD v40[12]; // [rsp+50h] [rbp-98h] BYREF
+  int v32; // eax
+  int v34; // [rsp+30h] [rbp-B8h]
+  unsigned __int8 v35; // [rsp+38h] [rbp-B0h]
+  _QWORD v37[12]; // [rsp+50h] [rbp-98h] BYREF
 
   v4 = a1;
-  memset_0(v40, 0, sizeof(v40));
+  memset_0(v37, 0, sizeof(v37));
   v5 = 1;
   v6 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
-  v38 = CurrentIrql;
+  v35 = CurrentIrql;
   if ( CurrentIrql == 2 || (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) != 0 )
   {
     v5 = 0;
   }
-  v8 = v40;
+  v8 = v37;
   v9 = 4LL;
   do
   {
@@ -86,20 +83,20 @@ volatile signed __int32 *__fastcall MiZeroAndReleasePages(__int64 a1, char a2, c
   {
     while ( 1 )
     {
-      v11 = (__int64 *)(v4 + 24LL * i);
+      v11 = (unsigned __int64 *)(v4 + 24LL * i);
       v12 = *v11;
-      if ( (__int64 *)*v11 == v11 )
+      if ( (unsigned __int64 *)*v11 == v11 )
       {
         break;
       }
-      if ( *(__int64 **)(v12 + 8) != v11 )
+      if ( *(unsigned __int64 **)(v12 + 8) != v11 )
       {
-        goto LABEL_29;
+        goto LABEL_30;
       }
       v13 = *(_QWORD *)v12;
       if ( *(_QWORD *)(*(_QWORD *)v12 + 8LL) != v12 )
       {
-        goto LABEL_29;
+        goto LABEL_30;
       }
       v14 = MiPageSizes[i];
       *v11 = v13;
@@ -107,18 +104,13 @@ volatile signed __int32 *__fastcall MiZeroAndReleasePages(__int64 a1, char a2, c
       --v11[2];
       if ( (HIWORD(*(_DWORD *)(v12 + 32)) & 0xC0) == 0xC0 )
       {
-        MiSetOriginalPtePfnFromFreeList((__int64 *)(v12 + 16));
-        v33 = 16;
-        if ( v34 != 2 )
-        {
-          v33 = v32;
-        }
-        v35 = MiPfnBestZeroAttribute(v12, 1);
-        MiChangePageAttribute(v12, v35, v33);
+        MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v12 + 16));
+        v32 = MiPfnBestZeroAttribute(v12, 1);
+        MiChangePageAttribute(v12, v32);
       }
       if ( v6 )
       {
-        goto LABEL_11;
+        goto LABEL_12;
       }
       if ( v5 )
       {
@@ -129,42 +121,42 @@ volatile signed __int32 *__fastcall MiZeroAndReleasePages(__int64 a1, char a2, c
         if ( PageChains )
         {
           *((_DWORD *)PageChains + 4) = 33;
-LABEL_11:
+LABEL_12:
           MiInsertMdlPageNeedsZero(v6, v12, v14);
-          goto LABEL_12;
+          goto LABEL_13;
         }
         v5 = 0;
       }
       v25 = *(_DWORD *)(v12 + 32);
       if ( i == 3 )
       {
-        MiZeroPhysicalPage(0LL, 0xAAAAAAAAAAAAAAABuLL * ((v12 + 0x220000000000LL) >> 4), 0, BYTE2(v25) >> 6);
+        MiZeroPhysicalPage(0LL, 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v12 + 0x220000000000LL) >> 4), 0, BYTE2(v25) >> 6);
       }
       else
       {
-        MiZeroLargePage(0, v12, i, BYTE2(v25) >> 6, v38 == 2);
+        MiZeroLargePage(0LL, v12, i, BYTE2(v25) >> 6, v35 == 2);
       }
-      v26 = &v40[3 * i];
-      v27 = (__int64 *)v26[1];
+      v26 = &v37[3 * i];
+      v27 = (unsigned __int64 *)v26[1];
       if ( (_QWORD *)*v27 != v26 )
       {
-LABEL_29:
+LABEL_30:
         __fastfail(3u);
       }
       *(_QWORD *)v12 = v26;
       *(_QWORD *)(v12 + 8) = v27;
       *v27 = v12;
       v26[1] = v12;
-      ++v40[3 * i + 2];
-LABEL_12:
+      ++v37[3 * i + 2];
+LABEL_13:
       v4 = a1;
-      CurrentIrql = v38;
+      CurrentIrql = v35;
     }
   }
   if ( v6 )
   {
-    MiProcessPageGroupInfo((__int64)v6, (__int64)v40);
-    CurrentIrql = v38;
+    MiProcessPageGroupInfo((__int64)v6, (__int64)v37);
+    CurrentIrql = v35;
   }
   v15 = a3 & 1;
   v16 = 0LL;
@@ -175,7 +167,7 @@ LABEL_12:
   {
     while ( 1 )
     {
-      result = (volatile signed __int32 *)&v40[3 * v17];
+      result = (volatile signed __int32 *)&v37[3 * v17];
       v21 = *(_QWORD *)result;
       if ( *(volatile signed __int32 **)result == result )
       {
@@ -183,16 +175,16 @@ LABEL_12:
       }
       if ( *(volatile signed __int32 **)(v21 + 8) != result )
       {
-        goto LABEL_29;
+        goto LABEL_30;
       }
       v22 = *(_QWORD *)v21;
       if ( *(_QWORD *)(*(_QWORD *)v21 + 8LL) != v21 )
       {
-        goto LABEL_29;
+        goto LABEL_30;
       }
       *(_QWORD *)result = v22;
       *(_QWORD *)(v22 + 8) = result;
-      --v40[3 * v17 + 2];
+      --v37[3 * v17 + 2];
       if ( v17 == 3 )
       {
         v23 = 1LL;
@@ -223,9 +215,9 @@ LABEL_12:
           v24 = MiLockPageInline(v21);
         }
         MiClearPfnReuseFields(v21);
-        v37 = *(_DWORD *)(v21 + 32);
-        BYTE2(v37) = BYTE2(v37) & 0xF8 | 6;
-        *(_DWORD *)(v21 + 32) = v37;
+        v34 = *(_DWORD *)(v21 + 32);
+        BYTE2(v34) = BYTE2(v34) & 0xF8 | 6;
+        *(_DWORD *)(v21 + 32) = v34;
         MiFreeSmallPageFromMdl(0xAAAAAAAAAAAAAAABuLL * ((v21 + 0x220000000000LL) >> 4), 1, v19, 0LL);
         MiUnlockPage(v21, v24);
       }
@@ -234,7 +226,7 @@ LABEL_12:
         v23 = MiPageSizes[v17];
         MiFreeLargePageMemory(0xAAAAAAAAAAAAAAABuLL * ((v21 + 0x220000000000LL) >> 4), v17, v18 + 5);
       }
-      CurrentIrql = v38;
+      CurrentIrql = v35;
       v16 += v23;
     }
     ++v17;

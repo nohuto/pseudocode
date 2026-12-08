@@ -13,7 +13,7 @@
 __int64 __fastcall IommupHvAttachPasidDeviceDomain(__int64 a1, __int64 a2, __int64 a3, int a4)
 {
   int v4; // esi
-  volatile signed __int64 *v7; // rdi
+  _EX_RUNDOWN_REF *v7; // rdi
   signed __int32 v8; // eax
   int v9; // eax
   __int64 v10; // rcx
@@ -40,7 +40,7 @@ __int64 __fastcall IommupHvAttachPasidDeviceDomain(__int64 a1, __int64 a2, __int
   }
   if ( *(_DWORD *)(a2 + 8) != 1 )
   {
-    v7 = (volatile signed __int64 *)(a2 + 104);
+    v7 = (_EX_RUNDOWN_REF *)(a2 + 104);
     ExAcquirePushLockExclusiveEx((PULONG_PTR)(a2 + 104), 0);
     if ( *(_DWORD *)(a2 + 96) )
     {
@@ -78,7 +78,7 @@ LABEL_9:
       ((void (__fastcall *)(__int64 *))qword_140C62700)(&v12);
     }
 LABEL_10:
-    if ( (_InterlockedExchangeAdd64(v7, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v7, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v7);
     }

@@ -124,7 +124,7 @@ LABEL_12:
       memset_0(&v18[v15], 0, v16 + 4096 - v15);
       PoolTrackTableExpansion = v18;
       PoolTrackTableExpansionSize = (v16 + 4096) / 0x50;
-      ExpInsertPoolTracker(1819242320LL, v16 + 4096, 64LL, v18);
+      ExpInsertPoolTracker(0x6C6F6F50u, v16 + 4096, 64LL, (unsigned __int64)v18);
       KeReleaseInStackQueuedSpinLock(&LockHandle);
       if ( v10 )
       {

@@ -17,8 +17,8 @@ void __fastcall EtwpStackTraceDispatcher(__int64 a1, unsigned int *a2, __int64 a
   unsigned __int8 CurrentIrql; // r13
   char v10; // r12
   struct _KTHREAD *v11; // r14
-  int v12; // ecx
-  int v13; // r15d
+  unsigned int v12; // ecx
+  unsigned int v13; // r15d
   char v14; // al
   unsigned int v15; // r14d
   unsigned __int8 NestingLevel; // cl

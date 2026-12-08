@@ -39,7 +39,7 @@ __int64 __fastcall MiFreeVadRange(
   unsigned __int64 i; // rcx
   char v18; // dl
   int v19; // esi
-  _BYTE *v20; // r14
+  char *v20; // r14
   int v21; // r12d
   int v22; // [rsp+60h] [rbp+8h] BYREF
 

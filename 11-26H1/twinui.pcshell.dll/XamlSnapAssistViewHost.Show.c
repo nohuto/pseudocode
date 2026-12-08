@@ -73,18 +73,18 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
   volatile signed __int32 *v12; // rsi
   char v13; // r8
   struct IImmersiveMonitor *v14; // rdx
-  __int64 *v15; // rax
+  HSTRING_HEADER *v15; // rax
   std::_Ref_count_base *v16; // rsi
-  volatile signed __int32 *v17; // rbx
-  __int64 *v18; // rax
+  IUnknownVtbl *v17; // rbx
+  struct IUnknown *v18; // rax
   const char *v19; // r9
   __int64 v20; // rcx
-  const WCHAR *SnapAssistControl; // rbx
-  __int64 (__fastcall ***v22)(_QWORD, _QWORD, _QWORD); // r15
+  WCHAR *SnapAssistControl; // rbx
+  struct IUnknown *v22; // r15
   __int64 v23; // r12
-  __int64 (__fastcall ***v24)(_QWORD, _QWORD, _QWORD); // rax
-  __int64 v25; // r14
-  const WCHAR *v26; // rbx
+  struct IUnknown *v24; // rax
+  struct IUnknown *v25; // r14
+  struct IUnknown *v26; // rbx
   int v27; // eax
   int v28; // eax
   std::_Ref_count_base *v29; // rbx
@@ -97,39 +97,39 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
   __int64 (__fastcall ***v36)(_QWORD, void *, const WCHAR **); // rcx
   WCHAR *v37; // rbx
   int v38; // eax
-  __int64 QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ; // rsi
-  __int64 v40; // r14
+  struct IUnknown *QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ; // rsi
+  struct IUnknown *v40; // r14
   __int64 v41; // rdx
   __int64 v42; // rcx
   __int64 v43; // r8
   void **v44; // r9
-  __int64 v45; // rbx
-  __int64 v46; // rsi
-  const WCHAR *Instance; // rbx
+  struct IUnknown *v45; // rbx
+  struct IUnknown *v46; // rsi
+  WCHAR *Instance; // rbx
   float RawPixelsPerViewPixelForMonitor; // xmm0_4
   __m128 v49; // xmm6
   __m128 v50; // xmm7
-  const WCHAR *HostInformationForRoot; // rbx
+  WCHAR *HostInformationForRoot; // rbx
   int v52; // eax
   __int64 (__fastcall ***v53)(_QWORD, void *, const WCHAR **); // rcx
   struct IUnknown *v54; // rbx
   int v55; // eax
   WCHAR *v57; // [rsp+40h] [rbp-5F8h] BYREF
-  void (__fastcall *v58)(__int64, __int64, std::_Ref_count_base *, const WCHAR *); // [rsp+48h] [rbp-5F0h] BYREF
+  struct IUnknown v58; // [rsp+48h] [rbp-5F0h] BYREF
   int v59; // [rsp+50h] [rbp-5E8h]
   struct IUnknown *v60; // [rsp+58h] [rbp-5E0h] BYREF
   SnapRectHelpers *v61; // [rsp+60h] [rbp-5D8h] BYREF
   __int64 v62; // [rsp+68h] [rbp-5D0h] BYREF
-  __int64 v63; // [rsp+70h] [rbp-5C8h]
+  void *v63; // [rsp+70h] [rbp-5C8h]
   __int128 v64; // [rsp+78h] [rbp-5C0h] BYREF
-  __int64 (__fastcall ***v65)(_QWORD, _QWORD, _QWORD); // [rsp+88h] [rbp-5B0h]
+  struct IUnknown *v65; // [rsp+88h] [rbp-5B0h]
   std::_Ref_count_base *v66[2]; // [rsp+90h] [rbp-5A8h] BYREF
   WCHAR *v67; // [rsp+A8h] [rbp-590h]
   volatile signed __int32 *v68; // [rsp+C8h] [rbp-570h] BYREF
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+D0h] [rbp-568h]
   __int64 v70; // [rsp+D8h] [rbp-560h]
   char v71; // [rsp+E0h] [rbp-558h]
-  __int64 (__fastcall ***v72)(_QWORD, _QWORD, _QWORD); // [rsp+E8h] [rbp-550h]
+  struct IUnknown *v72; // [rsp+E8h] [rbp-550h]
   LPCRITICAL_SECTION v73; // [rsp+F0h] [rbp-548h]
   int v74; // [rsp+F8h] [rbp-540h]
   _QWORD v75[4]; // [rsp+100h] [rbp-538h] BYREF
@@ -154,7 +154,7 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
          (__int64 **)(a1 + 224),
          &v58);
   NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v6);
-  if ( v58 )
+  if ( v58.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v58);
   }
@@ -169,7 +169,7 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
          (__int64 **)(a1 + 224),
          &v58);
   GenerateCandidateListForTelemetry((char *)v75, v8);
-  if ( v58 )
+  if ( v58.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v58);
   }
@@ -195,7 +195,7 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
   wil::com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_SnapAssistShowTest,SwitcherTip::_tip_SnapAssistShowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_SnapAssistShowTest,SwitcherTip::_tip_SnapAssistShowTest>,wil::err_returncode_policy>(&v68);
   wil::details::ThreadFailureCallbackHolder::~ThreadFailureCallbackHolder((wil::details::ThreadFailureCallbackHolder *)&v66[1]);
   v12 = *tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_SnapAssistShowTest,SwitcherTip::_tip_SnapAssistShowTest>>::ensure_data((volatile signed __int32 **)(a1 + 640));
-  v58 = (void (__fastcall *)(__int64, __int64, std::_Ref_count_base *, const WCHAR *))v12;
+  v58.lpVtbl = (IUnknownVtbl *)v12;
   if ( v12 )
   {
     _InterlockedIncrement(v12 + 70);
@@ -226,43 +226,41 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
   wil::convert_from_abi<winrt::Windows::Internal::Shell::WindowSnapping::ISnapAssistCallback2>(
     (winrt *)&v57,
     *(struct IUnknown **)(a1 + 264));
-  LODWORD(v58) = SnapRectHelpers::ComputeSnapErrorThresholdForMonitor(v61, v14);
-  v15 = std::make_shared<SnapAssistState,winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource &,std::vector<winrt::Windows::Internal::Shell::WindowSnapping::SnapAssistRegion> &,winrt::Windows::Foundation::Rect const &,int,HWND__ * &,HWND__ * &,winrt::Windows::Internal::Shell::WindowSnapping::ISnapAssistCallback2 &>(
-          v66,
-          (_QWORD *)(a1 + 224),
-          (void **)(a1 + 672),
-          &v64,
-          (int *)&v58,
-          (__int64 *)(a1 + 704),
-          (__int64 *)(a1 + 696),
-          &v57);
-  std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 712), v15);
+  LODWORD(v58.lpVtbl) = SnapRectHelpers::ComputeSnapErrorThresholdForMonitor(v61, v14);
+  v15 = (HSTRING_HEADER *)std::make_shared<SnapAssistState,winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource &,std::vector<winrt::Windows::Internal::Shell::WindowSnapping::SnapAssistRegion> &,winrt::Windows::Foundation::Rect const &,int,HWND__ * &,HWND__ * &,winrt::Windows::Internal::Shell::WindowSnapping::ISnapAssistCallback2 &>(
+                            v66,
+                            (_QWORD *)(a1 + 224),
+                            (void **)(a1 + 672),
+                            &v64,
+                            (int *)&v58,
+                            (__int64 *)(a1 + 704),
+                            (__int64 *)(a1 + 696),
+                            &v57);
+  std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(a1 + 712), v15);
   v16 = 0LL;
   if ( v66[1] )
   {
     std::_Ref_count_base::_Decref(v66[1]);
   }
-  v58 = (void (__fastcall *)(__int64, __int64, std::_Ref_count_base *, const WCHAR *))Platform::Details::Heap::Allocate(
-                                                                                        128LL,
-                                                                                        408LL);
-  v17 = (volatile signed __int32 *)GuidedSnapAssistViewController::GuidedSnapAssistViewController(
-                                     (__int64)v58,
-                                     a1 & -(__int64)(v5 != 0LL),
-                                     *(_QWORD *)(a1 + 264),
-                                     *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64))(a1 + 80),
-                                     *(_QWORD *)(a1 + 256),
-                                     (_QWORD *)(a1 + 712));
-  v58 = (void (__fastcall *)(__int64, __int64, std::_Ref_count_base *, const WCHAR *))v17;
-  __abi_winrt_ptr_assign((_QWORD *)(a1 + 232), (unsigned __int64)(v17 + 2) & -(__int64)(v17 != 0LL));
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v17);
-  v18 = (__int64 *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow::XamlExplorerHostWindow(
-                     (winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow *)&v58,
-                     1,
-                     (const struct winrt::Windows::Foundation::Rect *)&v64);
+  v58.lpVtbl = (IUnknownVtbl *)Platform::Details::Heap::Allocate(128LL, 408LL);
+  v17 = (IUnknownVtbl *)GuidedSnapAssistViewController::GuidedSnapAssistViewController(
+                          (__int64)v58.lpVtbl,
+                          a1 & -(__int64)(v5 != 0LL),
+                          *(_QWORD *)(a1 + 264),
+                          *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64))(a1 + 80),
+                          *(_QWORD *)(a1 + 256),
+                          (_QWORD *)(a1 + 712));
+  v58.lpVtbl = v17;
+  __abi_winrt_ptr_assign((_QWORD *)(a1 + 232), (unsigned __int64)&v17->AddRef & -(__int64)(v17 != 0LL));
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v17);
+  v18 = (struct IUnknown *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow::XamlExplorerHostWindow(
+                             (winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow *)&v58,
+                             1,
+                             (const struct winrt::Windows::Foundation::Rect *)&v64);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 288), v18);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v58);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v57);
-  if ( !LoadStringW(&_ImageBase, 0x32D6u, Buffer, 260) )
+  if ( !LoadStringW((HINSTANCE)&_ImageBase, 0x32D6u, Buffer, 260) )
   {
     wil::details::in1diag3::_Throw_GetLastError(
       retaddr,
@@ -294,53 +292,66 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
   winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::WindowTitle(
     (__int64 *)(a1 + 288),
     (__int64 *)v66);
-  SnapAssistControl = (const WCHAR *)XamlSnapAssistViewHost::CreateSnapAssistControl(
-                                       (__int64)v5,
-                                       (float *)&v64,
-                                       v61,
-                                       (int)v60);
-  v57 = (WCHAR *)SnapAssistControl;
-  v22 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))__abi_winrt_ptr_ctor((__int64)SnapAssistControl);
+  SnapAssistControl = (WCHAR *)XamlSnapAssistViewHost::CreateSnapAssistControl(
+                                 (__int64)v5,
+                                 (float *)&v64,
+                                 v61,
+                                 (int)v60);
+  v57 = SnapAssistControl;
+  v22 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)SnapAssistControl);
   v72 = v22;
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)SnapAssistControl);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)SnapAssistControl);
   v23 = *(_QWORD *)(a1 + 232);
-  v58 = *(void (__fastcall **)(__int64, __int64, std::_Ref_count_base *, const WCHAR *))(*(_QWORD *)v23 + 48LL);
-  v24 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get((__int64)v22);
-  v25 = (__int64)v24;
+  v58.lpVtbl = *(IUnknownVtbl **)(*(_QWORD *)v23 + 48LL);
+  v24 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get((__int64)v22);
+  v25 = v24;
   v65 = v24;
   v26 = 0LL;
   v57 = 0LL;
   if ( v24 )
   {
-    v27 = (**v24)(v24, &_uuidof__AUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__, &v57);
+    v27 = ((__int64 (__fastcall *)(struct IUnknown *, void *, WCHAR **))v24->lpVtbl->QueryInterface)(
+            v24,
+            &_uuidof__AUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__,
+            &v57);
     __abi_ThrowIfFailed(v27);
-    v26 = v57;
+    v26 = (struct IUnknown *)v57;
   }
-  v63 = (__int64)v26;
+  v63 = v26;
   v60 = 0LL;
   if ( v22 )
   {
-    v28 = (**v22)(v22, &_uuidof__AVSwitcherControlBase_Switcher_Experiences_ComposableShell_WindowsInternal__, &v60);
+    v28 = ((__int64 (__fastcall *)(struct IUnknown *, void *, struct IUnknown **))v22->lpVtbl->QueryInterface)(
+            v22,
+            &_uuidof__AVSwitcherControlBase_Switcher_Experiences_ComposableShell_WindowsInternal__,
+            &v60);
     __abi_ThrowIfFailed(v28);
     v16 = (std::_Ref_count_base *)v60;
   }
   v66[0] = v16;
-  v58(v23, a1 + 288, v16, v26);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v16);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v26);
+  ((void (__fastcall *)(__int64, __int64, std::_Ref_count_base *, struct IUnknown *))v58.lpVtbl)(
+    v23,
+    a1 + 288,
+    v16,
+    v26);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v16);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v26);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v25);
   v29 = 0LL;
   v57 = 0LL;
   if ( v22 )
   {
-    v30 = (**v22)(v22, &_uuidof__AVSwitcherControlBase_Switcher_Experiences_ComposableShell_WindowsInternal__, &v57);
+    v30 = ((__int64 (__fastcall *)(struct IUnknown *, void *, WCHAR **))v22->lpVtbl->QueryInterface)(
+            v22,
+            &_uuidof__AVSwitcherControlBase_Switcher_Experiences_ComposableShell_WindowsInternal__,
+            &v57);
     __abi_ThrowIfFailed(v30);
     v29 = (std::_Ref_count_base *)v57;
   }
   v66[0] = v29;
   v31 = (__int64 (__fastcall ****)(_QWORD, void *, const WCHAR **))(a1 + 280);
   __abi_winrt_ptr_assign((_QWORD *)(a1 + 280), (__int64)v29);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v29);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v29);
   v32 = *(__int64 (__fastcall ****)(_QWORD, void *, const WCHAR **))(a1 + 280);
   v33 = 0LL;
   v57 = 0LL;
@@ -351,9 +362,9 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
     v33 = (std::_Ref_count_base *)v57;
   }
   v66[0] = v33;
-  v35 = (std::_Ref_count_base *)__abi_winrt_ptr_ctor((__int64)v33);
+  v35 = (std::_Ref_count_base *)__abi_winrt_ptr_ctor((struct IUnknown *)v33);
   v66[0] = v35;
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v33);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v33);
   from_cx<winrt::Windows::UI::Xaml::UIElement>((winrt *)&v62, (struct IUnknown *)v35);
   winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnSearchActivated(
     (__int64 *)(a1 + 288),
@@ -367,24 +378,28 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
     __abi_ThrowIfFailed(v38);
     v37 = v57;
   }
-  v63 = (__int64)v37;
-  QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ = _get__QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ((__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v37);
-  v65 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ;
-  v40 = __abi_winrt_ptr_ctor(QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ);
-  v65 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v40;
+  v63 = v37;
+  QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ = (struct IUnknown *)_get__QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ((__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v37);
+  v65 = QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ;
+  v40 = (struct IUnknown *)__abi_winrt_ptr_ctor(QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ);
+  v65 = v40;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v37);
-  v45 = WindowsInternal::ComposableShell::Experiences::Switcher::HostInformationRegistrar::Current(v42, v41, v43, v44);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v37);
+  v45 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::HostInformationRegistrar::Current(
+                             v42,
+                             v41,
+                             v43,
+                             v44);
   v63 = v45;
-  v46 = __abi_winrt_ptr_ctor(v45);
+  v46 = (struct IUnknown *)__abi_winrt_ptr_ctor(v45);
   v63 = v46;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v45);
-  Instance = (const WCHAR *)WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
-                              v46,
-                              v40);
-  v57 = (WCHAR *)Instance;
+  Instance = (WCHAR *)WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
+                        (__int64)v46,
+                        (__int64)v40);
+  v57 = Instance;
   __abi_winrt_ptr_assign((_QWORD *)(a1 + 648), (__int64)Instance);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)Instance);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)Instance);
   GetWorkAreaSize((float *)&v57, (__int64 *)v61);
   RawPixelsPerViewPixelForMonitor = GetRawPixelsPerViewPixelForMonitor(v61);
   v49 = (__m128)HIDWORD(v57);
@@ -398,15 +413,15 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
   }
   else
   {
-    HostInformationForRoot = (const WCHAR *)WindowsInternal::ComposableShell::Experiences::Switcher::__IHostInformationRegistrarPublicNonVirtuals::GetHostInformationForRoot(
-                                              v46,
-                                              v40);
-    v57 = (WCHAR *)HostInformationForRoot;
-    v52 = (*(__int64 (__fastcall **)(const WCHAR *, unsigned __int64))(*(_QWORD *)HostInformationForRoot + 56LL))(
+    HostInformationForRoot = (WCHAR *)WindowsInternal::ComposableShell::Experiences::Switcher::__IHostInformationRegistrarPublicNonVirtuals::GetHostInformationForRoot(
+                                        (__int64)v46,
+                                        (__int64)v40);
+    v57 = HostInformationForRoot;
+    v52 = (*(__int64 (__fastcall **)(WCHAR *, unsigned __int64))(*(_QWORD *)HostInformationForRoot + 56LL))(
             HostInformationForRoot,
             _mm_unpacklo_ps(v50, v49).m128_u64[0]);
     __abi_ThrowIfFailed(v52);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)HostInformationForRoot);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)HostInformationForRoot);
     v53 = *v31;
     v54 = 0LL;
     v57 = 0LL;
@@ -418,7 +433,7 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
     }
     v60 = v54;
     ApplyTheme(v54);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v54);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v54);
     *(_BYTE *)(a1 + 112) = 1;
     wil::ActivityBase<XamlSwitcherLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<XamlSwitcherLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>(
       (struct wil::details::IFailureCallback *)&v80,
@@ -441,8 +456,8 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, __int64 a2, int a3)
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v62);
     }
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v35);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v22);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v35);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v22);
     if ( v61 )
     {
       (*(void (__fastcall **)(SnapRectHelpers *))(*(_QWORD *)v61 + 16LL))(v61);

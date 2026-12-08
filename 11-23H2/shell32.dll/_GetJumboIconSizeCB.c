@@ -8,5 +8,5 @@
 
 void __fastcall _GetJumboIconSizeCB(struct tagSIZE *a1)
 {
-  GetIconSize(3, (int *)a1);
+  GetIconSize(3, a1);
 }

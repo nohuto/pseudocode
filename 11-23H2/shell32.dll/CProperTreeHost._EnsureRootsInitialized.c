@@ -70,7 +70,7 @@ void __fastcall CProperTreeHost::_EnsureRootsInitialized(CProperTreeHost *this)
   wil::details::in1diag3 *v29; // rcx
   __int64 v30; // rdx
   std::_Ref_count_base *v31[2]; // [rsp+30h] [rbp-50h] BYREF
-  __int128 v32; // [rsp+40h] [rbp-40h] BYREF
+  IID v32; // [rsp+40h] [rbp-40h] BYREF
   __int64 v33; // [rsp+50h] [rbp-30h] BYREF
   struct IShellItem *v34; // [rsp+58h] [rbp-28h] BYREF
   _BYTE v35[8]; // [rsp+60h] [rbp-20h] BYREF
@@ -124,7 +124,7 @@ void __fastcall CProperTreeHost::_EnsureRootsInitialized(CProperTreeHost *this)
                 }
                 v9 = (unsigned int)ShouldNavPaneShowAllFolders() != 0;
                 v10 = tip::tip_test<_tip_NavPaneEnumeration>::ensure_data((_QWORD *)this + 76);
-                std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v31, v10);
+                std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)v31, v10);
                 v11 = v31[0];
                 tip::details::test_common_data<0>::begin_update((__int64)v31[0] + 8);
                 v12 = (__int64)v11 + 201;
@@ -136,7 +136,7 @@ void __fastcall CProperTreeHost::_EnsureRootsInitialized(CProperTreeHost *this)
                 if ( v11 )
                 {
                   tip::details::test_common_data<0>::end_update((__int64)v11 + 8);
-                  std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset(v31);
+                  std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset((tagRECT *)v31);
                 }
                 if ( v31[1] )
                 {
@@ -152,7 +152,7 @@ void __fastcall CProperTreeHost::_EnsureRootsInitialized(CProperTreeHost *this)
                   v13 = (*(int (__fastcall **)(void *, _BYTE *))(*(_QWORD *)ppvOut + 64LL))(ppvOut, v35) >= 0
                      && (v35[0] & 0x20) != 0;
                   v14 = tip::tip_test<_tip_NavPaneEnumeration>::ensure_data((_QWORD *)this + 76);
-                  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v31, v14);
+                  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)v31, v14);
                   v15 = v31[0];
                   tip::details::test_common_data<0>::begin_update((__int64)v31[0] + 8);
                   v16 = (__int64)v15 + 202;
@@ -164,7 +164,7 @@ void __fastcall CProperTreeHost::_EnsureRootsInitialized(CProperTreeHost *this)
                   if ( v15 )
                   {
                     tip::details::test_common_data<0>::end_update((__int64)v15 + 8);
-                    std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset(v31);
+                    std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset((tagRECT *)v31);
                   }
                   if ( v31[1] )
                   {

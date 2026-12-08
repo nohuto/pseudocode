@@ -42,7 +42,7 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::DecodeBase64ToB
   v18 = 0LL;
   v6 = v19;
   v7 = *(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v19 + 104LL);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v18);
   v8 = v7(v6, a1, &v18);
   if ( v8 < 0 )
   {
@@ -90,6 +90,6 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::DecodeBase64ToB
     a2,
     v15);
   wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>(&v22);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
-  return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v19);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v18);
+  return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v19);
 }

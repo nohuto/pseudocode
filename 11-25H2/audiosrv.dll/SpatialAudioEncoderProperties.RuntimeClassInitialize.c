@@ -20,7 +20,7 @@
 
 __int64 __fastcall SpatialAudioEncoderProperties::RuntimeClassInitialize(
         SpatialAudioEncoderProperties *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         int a3)
 {
   _QWORD *v3; // r14
@@ -123,45 +123,45 @@ __int64 __fastcall SpatialAudioEncoderProperties::RuntimeClassInitialize(
                   if ( !v24 )
                   {
                     v8 = 1;
-                    SpatialAudioEncoderProperties::ConfigureMultiChannel(this, a2);
+                    SpatialAudioEncoderProperties::ConfigureMultiChannel(this, (struct _GUID *)a2);
                   }
                 }
                 else
                 {
-                  SpatialAudioEncoderProperties::ConfigureDtsxHdmi(this, a2);
+                  SpatialAudioEncoderProperties::ConfigureDtsxHdmi(this, (struct _GUID *)a2);
                 }
               }
               else
               {
-                SpatialAudioEncoderProperties::ConfigureDtsxTwoSpeaker(this, a2);
+                SpatialAudioEncoderProperties::ConfigureDtsxTwoSpeaker(this, (struct _GUID *)a2);
               }
             }
             else
             {
-              SpatialAudioEncoderProperties::ConfigureDtsxHeadphones(this, a2);
+              SpatialAudioEncoderProperties::ConfigureDtsxHeadphones(this, (struct _GUID *)a2);
             }
           }
           else
           {
             v7 = 1;
-            SpatialAudioEncoderProperties::ConfigureDolbyAtmosTwoSpeaker(this, a2);
+            SpatialAudioEncoderProperties::ConfigureDolbyAtmosTwoSpeaker(this, (struct _GUID *)a2);
           }
         }
         else
         {
           v7 = 1;
-          SpatialAudioEncoderProperties::ConfigureDolbyAtmosHeadphonesEncoder(this, a2);
+          SpatialAudioEncoderProperties::ConfigureDolbyAtmosHeadphonesEncoder(this, (struct _GUID *)a2);
         }
       }
       else
       {
         v7 = 1;
-        SpatialAudioEncoderProperties::ConfigureDolbyAtmosMATEncoder(this, a2);
+        SpatialAudioEncoderProperties::ConfigureDolbyAtmosMATEncoder(this, (struct _GUID *)a2);
       }
     }
     else
     {
-      SpatialAudioEncoderProperties::ConfigureSpatialAudioHrtfEncoder(this, a2);
+      SpatialAudioEncoderProperties::ConfigureSpatialAudioHrtfEncoder(this, (struct _GUID *)a2);
     }
     RegisterForOverrides = SpatialAudioEncoderProperties::QueryRegisterForOverrides(
                              this,

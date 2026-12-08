@@ -23,12 +23,8 @@ unsigned __int64 __fastcall MiObtainRelocationBits(__int64 a1, unsigned __int16 
   unsigned __int64 ClearBitsAndSet; // rax
   unsigned __int64 v10; // rdi
   unsigned __int64 *v11; // rcx
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  bool v16; // zf
-  unsigned __int64 v18; // r15
+  bool v12; // zf
+  unsigned __int64 v14; // r15
   unsigned __int64 started; // rax
 
   CurrentThread = KeGetCurrentThread();
@@ -51,20 +47,20 @@ unsigned __int64 __fastcall MiObtainRelocationBits(__int64 a1, unsigned __int16 
     v11 = *(unsigned __int64 **)(a1 + 8);
     if ( v11 )
     {
-      v18 = RtlFindClearBitsAndSetEx(v11, v5, ClearBitsAndSet);
-      if ( v18 != v10 )
+      v14 = RtlFindClearBitsAndSetEx(v11, v5, ClearBitsAndSet);
+      if ( v14 != v10 )
       {
-        RtlClearBitsEx(*(_QWORD *)a1, v10, v5);
-        if ( v18 != -1LL )
+        RtlClearBitsEx(*(_RTL_BITMAP_EX **)a1, v10, v5);
+        if ( v14 != -1LL )
         {
-          RtlClearBitsEx(*(_QWORD *)(a1 + 8), v18, v5);
+          RtlClearBitsEx(*(_RTL_BITMAP_EX **)(a1 + 8), v14, v5);
         }
         started = MiSelectRelocationStartHint(a1, v5, a3, 1);
         v10 = started;
         if ( started != -1LL )
         {
-          RtlSetBitsEx(*(_QWORD *)a1, started, v5);
-          RtlSetBitsEx(*(_QWORD *)(a1 + 8), v10, v5);
+          RtlSetBitsEx(*(_RTL_BITMAP_EX **)a1, started, v5);
+          RtlSetBitsEx(*(_RTL_BITMAP_EX **)(a1 + 8), v10, v5);
         }
       }
     }
@@ -74,10 +70,10 @@ unsigned __int64 __fastcall MiObtainRelocationBits(__int64 a1, unsigned __int16 
     ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2D8A8);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140E2D8A8);
-  v16 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v16 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v12 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v12 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v13, v12, v14, v15);
+    KiCheckForKernelApcDelivery();
   }
   return v10;
 }

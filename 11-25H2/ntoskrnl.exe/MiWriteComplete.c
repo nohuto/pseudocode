@@ -109,7 +109,7 @@ LONG __fastcall MiWriteComplete(_QWORD *P, int *a2, int a3)
   v61 = *((_DWORD *)P + 11);
   if ( v8 )
   {
-    MiRetardMdl((__int64)v3);
+    MiRetardMdl(v3);
   }
   if ( (v3->MdlFlags & 1) != 0 )
   {
@@ -382,7 +382,7 @@ LABEL_26:
     if ( (P[5] & 1) != 0 )
     {
       CurrentThread = KeGetCurrentThread();
-      MiLockPartitionMappedWriter(v7, (__int64)CurrentThread);
+      MiLockPartitionMappedWriter(v7, CurrentThread);
       v40 = *(_QWORD **)(v7 + 688);
       if ( *v40 != v7 + 680 )
       {
@@ -397,7 +397,7 @@ LABEL_26:
         *(_BYTE *)(v7 + 720) = 0;
         KeSetEvent((PRKEVENT)(v7 + 696), 0, 0);
       }
-      MiUnlockPartitionMappedWriter(v7, (__int64)CurrentThread);
+      MiUnlockPartitionMappedWriter(v7, CurrentThread);
     }
     else
     {

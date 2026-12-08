@@ -36,7 +36,7 @@ __int64 __fastcall AppResizeView::UpdateDropFeedback(__int64 a1, int a2, int a3,
   __int64 v19; // rbx
   int (__fastcall *v20)(__int64, GUID *, __int64 *); // rdi
   __int64 *v21; // rax
-  unsigned int v22; // edi
+  unsigned int lpVtbl; // edi
   int v23; // ebx
   bool v24; // zf
   __int64 v25; // rax
@@ -49,7 +49,7 @@ __int64 __fastcall AppResizeView::UpdateDropFeedback(__int64 a1, int a2, int a3,
   __int64 v33; // [rsp+40h] [rbp-40h] BYREF
   unsigned int v34; // [rsp+48h] [rbp-38h] BYREF
   __int64 (__fastcall ***v35)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-30h] BYREF
-  __int64 v36; // [rsp+58h] [rbp-28h] BYREF
+  struct IUnknown v36; // [rsp+58h] [rbp-28h] BYREF
   struct tagRECT v37; // [rsp+60h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+38h]
 
@@ -120,13 +120,13 @@ LABEL_8:
         Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v31);
         if ( v18(v17, v15, &GUID_f1e97d9c_cb12_4e92_88d4_cfbda2f4f34e, (__int64 *)&v31) >= 0 )
         {
-          v36 = 0LL;
+          v36.lpVtbl = 0LL;
           v19 = (__int64)v31;
           v20 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*v31 + 32);
           v21 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v36);
           if ( v20(v19, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v21) >= 0 )
           {
-            v22 = v36;
+            lpVtbl = (unsigned int)v36.lpVtbl;
             v37 = 0LL;
             v23 = 16;
             if ( a3 == v16 )
@@ -153,12 +153,12 @@ LABEL_8:
             }
             (*(void (__fastcall **)(void *, _QWORD, _QWORD, struct tagRECT *, int))(*(_QWORD *)v32 + 88LL))(
               v32,
-              v22,
+              lpVtbl,
               0LL,
               &v37,
               v23);
           }
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v36);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v36);
         }
         Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v31);
         ++v15;

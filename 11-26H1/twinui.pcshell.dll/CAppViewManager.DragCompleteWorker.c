@@ -75,7 +75,7 @@ __int64 __fastcall CAppViewManager::DragCompleteWorker(
   v47 = a3;
   v42[0] = 0LL;
   v5 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-         v44,
+         (HSTRING_HEADER *)v44,
          (__int64)this,
          (__int64)a2,
          (__int64)v42);

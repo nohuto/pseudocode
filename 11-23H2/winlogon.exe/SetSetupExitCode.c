@@ -22,15 +22,11 @@ void __fastcall SetSetupExitCode(unsigned int *a1)
   }
   if ( !(unsigned int)QuerySetupDWORDValue(L"RespecializeOptional", (LPBYTE)&Data) && Data == 1 && *a1 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x17u,
-        (__int64)&WPP_bfc59072de923c5882e3e7322dd6de84_Traceguids,
-        *a1);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x17u, (__int64)&WPP_bfc59072de923c5882e3e7322dd6de84_Traceguids, *a1);
     }
     *a1 = 0;
   }

@@ -35,7 +35,7 @@ void __fastcall KeDeleteMutant(ULONG_PTR BugCheckParameter2)
   __int64 v13; // rax
   _QWORD *v14; // rcx
   char v15; // cl
-  volatile signed __int32 v17; // [rsp+30h] [rbp-58h]
+  int v17; // [rsp+30h] [rbp-58h]
   struct _KPRCB *CurrentPrcb; // [rsp+90h] [rbp+8h]
   __int64 v19; // [rsp+A0h] [rbp+18h] BYREF
 
@@ -119,7 +119,7 @@ LABEL_23:
     switch ( v15 )
     {
       case 1:
-        if ( (unsigned __int8)KiTryUnwaitThread((__int64)CurrentPrcb, v13, *(unsigned __int16 *)(v13 + 18), &v19) )
+        if ( (unsigned __int8)KiTryUnwaitThread(CurrentPrcb, v13, *(unsigned __int16 *)(v13 + 18), &v19) )
         {
 LABEL_26:
           if ( (*(_DWORD *)(BugCheckParameter2 + 4))-- == 1 )
@@ -138,7 +138,7 @@ LABEL_26:
         KeInsertQueueDpc(*(PRKDPC *)(v13 + 24), (PVOID)BugCheckParameter2, (PVOID)v13);
         break;
       default:
-        KiTryUnwaitThread((__int64)CurrentPrcb, v13, 256LL, 0LL);
+        KiTryUnwaitThread(CurrentPrcb, v13, 256LL, 0LL);
         break;
     }
   }
@@ -146,7 +146,7 @@ LABEL_27:
   _InterlockedAnd((volatile signed __int32 *)BugCheckParameter2, 0xFFFFFF7F);
   KiAcquireReleaseObjectRundownLockExclusive(BugCheckParameter2);
 LABEL_5:
-  KiExitDispatcher((unsigned __int64)CurrentPrcb, 0, 1, 1, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 1, CurrentIrql);
   if ( v4 )
   {
     if ( v3 != (volatile signed __int32 *)CurrentThread )

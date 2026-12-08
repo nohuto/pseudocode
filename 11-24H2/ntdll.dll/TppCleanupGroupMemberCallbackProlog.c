@@ -15,7 +15,7 @@
  *     TppRaiseInvalidParameter
  */
 
-int __fastcall TppCleanupGroupMemberCallbackProlog(__int64 a1, __int64 a2)
+int __fastcall TppCleanupGroupMemberCallbackProlog(__int64 a1, PTP_WAIT a2)
 {
   bool v4; // zf
   __int64 v5; // rsi
@@ -29,14 +29,14 @@ int __fastcall TppCleanupGroupMemberCallbackProlog(__int64 a1, __int64 a2)
   unsigned int ActiveProcessorCount; // eax
   signed __int32 v14; // edx
   signed __int32 v15; // r9d
-  void *v16; // rcx
+  void *SubProcessTag; // rcx
   unsigned __int8 *v17; // rsi
   struct _TEB *v18; // rax
-  void *SubProcessTag; // r8
+  void *v19; // r8
   _DWORD *SharedData; // rdx
   _BYTE *v21; // rdx
   struct _TEB *v22; // rax
-  struct _TEB **v23; // rbx
+  _RTL_WORK_ON_BEHALF_TICKET *p_WorkOnBehalfTicket; // rbx
   void *v24; // rcx
   int WorkerFactoryInformation; // [rsp+20h] [rbp-68h] BYREF
   signed __int64 v27; // [rsp+28h] [rbp-60h]
@@ -45,16 +45,18 @@ int __fastcall TppCleanupGroupMemberCallbackProlog(__int64 a1, __int64 a2)
   int v30; // [rsp+58h] [rbp-30h]
   int v31; // [rsp+5Ch] [rbp-2Ch]
 
-  if ( (unsigned __int64)(*(_QWORD *)(a2 + 96) - 1LL) <= 0xFFFFFFFFFFFFFFFDuLL )
+  if ( (unsigned __int64)&a2->Timer.Work.CleanupGroupMember.ActivationContext[-1].InlineStorageMapEntries[31] + 7 <= 0xFFFFFFFFFFFFFFFDuLL )
   {
     *(_QWORD *)a1 = 72LL;
     *(_DWORD *)(a1 + 8) = 1;
-    RtlActivateActivationContextUnsafeFast(a1, *(_QWORD *)(a2 + 96));
+    RtlActivateActivationContextUnsafeFast(
+      (PTP_CALLBACK_INSTANCE)a1,
+      (__int64)a2->Timer.Work.CleanupGroupMember.ActivationContext);
     *(_BYTE *)(a1 + 76) |= 1u;
   }
   *(_DWORD *)(a1 + 144) |= 0x240u;
   *(_QWORD *)(a1 + 184) = a2;
-  if ( (*(_DWORD *)(a2 + 168) & 3) == 1 )
+  if ( (a2->Timer.Work.CleanupGroupMember.Flags & 3) == 1 )
   {
     v4 = *(_DWORD *)(a1 + 72) == 0;
     WorkerFactoryInformation = 0;
@@ -123,14 +125,14 @@ int __fastcall TppCleanupGroupMemberCallbackProlog(__int64 a1, __int64 a2)
       TppRaiseInvalidParameter();
     }
   }
-  v16 = *(void **)(a2 + 104);
-  if ( v16 )
+  SubProcessTag = a2->Timer.Work.CleanupGroupMember.SubProcessTag;
+  if ( SubProcessTag )
   {
-    *(_QWORD *)(a1 + 80) = v16;
+    *(_QWORD *)(a1 + 80) = SubProcessTag;
     v17 = (_BYTE *)(&SharedUserData + 912);
     v18 = NtCurrentTeb();
-    SubProcessTag = v18->SubProcessTag;
-    v18->SubProcessTag = v16;
+    v19 = v18->SubProcessTag;
+    v18->SubProcessTag = SubProcessTag;
     SharedData = NtCurrentPeb()->SharedData;
     if ( SharedData && *SharedData )
     {
@@ -140,12 +142,12 @@ int __fastcall TppCleanupGroupMemberCallbackProlog(__int64 a1, __int64 a2)
     {
       v21 = (_BYTE *)(&SharedUserData + 912);
     }
-    if ( *v21 && v16 != SubProcessTag )
+    if ( *v21 && SubProcessTag != v19 )
     {
       memset(Fields, 0, sizeof(Fields));
       WORD3(Fields[0]) = 1349;
-      v30 = (int)SubProcessTag;
-      v31 = (int)v16;
+      v30 = (int)v19;
+      v31 = (int)SubProcessTag;
       if ( RtlGetCurrentServiceSessionId() )
       {
         v17 = (unsigned __int8 *)NtCurrentPeb()->SharedData + 566;
@@ -154,21 +156,25 @@ int __fastcall TppCleanupGroupMemberCallbackProlog(__int64 a1, __int64 a2)
     }
   }
   v22 = NtCurrentTeb();
-  v22->ActivityId = *(_GUID *)(a2 + 112);
-  v23 = (struct _TEB **)(a2 + 128);
-  if ( v23 )
+  v22->ActivityId = a2->Timer.Work.CleanupGroupMember.ActivityId;
+  p_WorkOnBehalfTicket = &a2->Timer.Work.CleanupGroupMember.WorkOnBehalfTicket;
+  if ( p_WorkOnBehalfTicket )
   {
-    if ( *(struct _TEB **)NtCurrentTeb()->WorkingOnBehalfTicket == *v23 )
+    if ( *(_QWORD *)NtCurrentTeb()->WorkingOnBehalfTicket == *p_WorkOnBehalfTicket )
     {
 LABEL_28:
-      v22 = *v23;
-      *(_QWORD *)(a1 + 248) = *v23;
+      v22 = (struct _TEB *)*p_WorkOnBehalfTicket;
+      *(_RTL_WORK_ON_BEHALF_TICKET *)(a1 + 248) = *p_WorkOnBehalfTicket;
       return (int)v22;
     }
-    LODWORD(v22) = NtSetInformationThread((HANDLE)0xFFFFFFFFFFFFFFFELL, ThreadWorkOnBehalfTicket, v23, 8u);
+    LODWORD(v22) = NtSetInformationThread(
+                     (HANDLE)0xFFFFFFFFFFFFFFFELL,
+                     ThreadWorkOnBehalfTicket,
+                     p_WorkOnBehalfTicket,
+                     8u);
     if ( (int)v22 >= 0 )
     {
-      *(_QWORD *)NtCurrentTeb()->WorkingOnBehalfTicket = *v23;
+      *(_RTL_WORK_ON_BEHALF_TICKET *)NtCurrentTeb()->WorkingOnBehalfTicket = *p_WorkOnBehalfTicket;
       goto LABEL_28;
     }
   }

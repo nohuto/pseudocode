@@ -52,7 +52,7 @@ LABEL_15:
           ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v3 + 32));
           ExRundownCompleted((PEX_RUNDOWN_REF)(v3 + 32));
         }
-        FsLibCopyUnicodeStringFromCountedString(v3 + 112, a3->Buffer, a3->Length, 0);
+        FsLibCopyUnicodeStringFromCountedString((UNICODE_STRING *)(v3 + 112), a3->Buffer, a3->Length, 0);
       }
       goto LABEL_15;
     }

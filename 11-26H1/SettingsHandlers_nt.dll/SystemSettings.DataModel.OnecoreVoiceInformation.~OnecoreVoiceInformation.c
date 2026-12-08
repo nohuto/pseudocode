@@ -9,6 +9,6 @@
 void __fastcall SystemSettings::DataModel::OnecoreVoiceInformation::~OnecoreVoiceInformation(
         SystemSettings::DataModel::OnecoreVoiceInformation *this)
 {
-  std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>::_Tidy((__int64)this + 48);
+  std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>::_Tidy((_RTL_CRITICAL_SECTION *)((char *)this + 48));
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 8));
 }

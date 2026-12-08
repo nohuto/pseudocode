@@ -121,7 +121,7 @@ void __fastcall UndockedSearchAppExperienceManager::StartFullActivationTest(__in
                    (__int64 *)&v67)
               + 276) = a2;
     tip2::test_data_control<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>::~test_data_control<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>(&v67);
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v6 + 840));
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v6 + 840));
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_53852258>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_53852258>::GetImpl'::`2'::impl) )
   {
@@ -353,7 +353,7 @@ LABEL_25:
   {
     *(_QWORD *)&pftDueTime = -50000000LL;
     ThreadpoolTimer = CreateThreadpoolTimer(
-                        lambda_bc4803cd5c9339c4e5d90d56dde13999_::_lambda_invoker_cdecl_,
+                        (PTP_TIMER_CALLBACK)lambda_bc4803cd5c9339c4e5d90d56dde13999_::_lambda_invoker_cdecl_,
                         (PVOID)v6,
                         0LL);
     wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(

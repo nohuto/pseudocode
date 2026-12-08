@@ -74,7 +74,7 @@ char __fastcall EtwpCovSampCaptureSample(unsigned __int64 a1, unsigned int a2)
           LODWORD(v11) = CurrentThread->Process->FreezeCount + ((*(_DWORD *)&CurrentThread->Process->0 >> 3) & 1);
           if ( !(_DWORD)v11 )
           {
-            LOBYTE(v11) = CurrentThread->SuspendCount;
+            LODWORD(v11) = (unsigned __int8)CurrentThread->SuspendCount;
             if ( !(_BYTE)v11 )
             {
               LODWORD(v11) = EtwpCovSampSafeForUserAddressCapture(0, &v14);

@@ -14,12 +14,12 @@
 signed int *__fastcall winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
         __int64 **a1,
         unsigned int *a2,
-        unsigned int *a3,
+        POINT *a3,
         __int64 *a4)
 {
   __int64 *v4; // rcx
   __int64 v5; // r9
-  __int64 v6; // r8
+  __int64 x; // r8
   __int64 v7; // rdx
   __int64 v8; // rax
   signed int v9; // eax
@@ -29,11 +29,11 @@ signed int *__fastcall winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_
 
   v4 = *a1;
   v5 = *a4;
-  v6 = *a3;
+  x = (unsigned int)a3->x;
   v7 = *a2;
   v8 = *v4;
   v11 = 0;
   v12 = 0LL;
-  v9 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int64, __int64))(v8 + 64))(v4, v7, v6, v5);
+  v9 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int64, __int64))(v8 + 64))(v4, v7, x, v5);
   return winrt::check_hresult(&v13, v9, &v11);
 }

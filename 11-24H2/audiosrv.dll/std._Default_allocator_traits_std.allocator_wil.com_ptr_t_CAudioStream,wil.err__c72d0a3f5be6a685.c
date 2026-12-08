@@ -13,5 +13,7 @@ _QWORD *__fastcall std::_Default_allocator_traits<std::allocator<wil::com_ptr_t<
         _QWORD *a2,
         __int64 *a3)
 {
-  return ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(a2, *a3);
+  return ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+           a2,
+           (struct IAudioEndpointVolumeCallback *)*a3);
 }

@@ -18,8 +18,8 @@
 // Hidden C++ exception states: #wind=2
 char __fastcall VirtualDesktopController::IsTaskGroupSwitchItem(__int64 a1, __int64 *a2)
 {
-  _QWORD **v3; // rcx
-  __int64 (__fastcall *v4)(__int64, _DWORD *, __int64 *); // rax
+  __int64 (__fastcall ***v3)(__int64, GUID *, __int64 *); // rcx
+  __int64 (__fastcall *v4)(__int64, GUID *, __int64 *); // rax
   char v5; // bl
   __int64 v7; // [rsp+40h] [rbp+20h] BYREF
   __int64 *v8; // [rsp+48h] [rbp+28h]
@@ -27,25 +27,25 @@ char __fastcall VirtualDesktopController::IsTaskGroupSwitchItem(__int64 a1, __in
 
   v8 = a2;
   v7 = 0LL;
-  v3 = (_QWORD **)*winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItem<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::Data(
-                     a2,
-                     &v9);
+  v3 = (__int64 (__fastcall ***)(__int64, GUID *, __int64 *))*winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItem<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::Data(
+                                                                a2,
+                                                                &v9);
   if ( !v3 )
   {
     goto LABEL_9;
   }
   v7 = 0LL;
-  v4 = (__int64 (__fastcall *)(__int64, _DWORD *, __int64 *))**v3;
+  v4 = **v3;
   if ( v4 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IObjectProvider,Microsoft::WRL::FtmBase>::QueryInterface )
   {
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IObjectProvider,Microsoft::WRL::FtmBase>::QueryInterface(
       (__int64)v3,
-      winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>,
+      (GUID *)winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>,
       &v7);
   }
   else
   {
-    v4((__int64)v3, winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>, &v7);
+    v4((__int64)v3, (GUID *)winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>, &v7);
   }
   if ( v7 )
   {

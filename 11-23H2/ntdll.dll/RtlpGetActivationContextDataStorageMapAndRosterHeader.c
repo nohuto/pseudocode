@@ -16,7 +16,7 @@
 
 __int64 __fastcall RtlpGetActivationContextDataStorageMapAndRosterHeader(
         int a1,
-        _QWORD *a2,
+        struct _PEB *a2,
         __int64 a3,
         _QWORD *a4,
         volatile signed __int64 *a5,
@@ -26,15 +26,15 @@ __int64 __fastcall RtlpGetActivationContextDataStorageMapAndRosterHeader(
   int v7; // ebx
   _QWORD *v9; // r9
   wchar_t *Buffer; // rdi
-  __int64 v11; // rsi
-  _QWORD *v12; // r14
-  volatile signed __int64 *v13; // r15
-  __int64 v14; // rax
-  volatile signed __int64 v15; // r8
+  char *v11; // rsi
+  const struct _ACTIVATION_CONTEXT_DATA **p_SystemDefaultActivationContextData; // r14
+  volatile signed __int64 *p_SystemAssemblyStorageMap; // r15
+  const struct _ACTIVATION_CONTEXT_DATA *ActivationContextData; // rax
+  __int64 v15; // r8
   __int64 v17; // rax
   int *Heap; // rax
   int *v19; // rdi
-  __int64 v20; // rax
+  const struct _ACTIVATION_CONTEXT_DATA *SystemDefaultActivationContextData; // rax
   unsigned __int16 v21; // r12
   unsigned __int64 v22; // rax
   unsigned __int64 v23; // rbx
@@ -54,8 +54,8 @@ __int64 __fastcall RtlpGetActivationContextDataStorageMapAndRosterHeader(
   v11 = 0LL;
   v28[0] = 0;
   UnicodeString.Buffer = v28;
-  v12 = 0LL;
-  v13 = 0LL;
+  p_SystemDefaultActivationContextData = 0LL;
+  p_SystemAssemblyStorageMap = 0LL;
   if ( (_UNKNOWN *)a3 == &unk_180133648 )
   {
     DbgPrintEx(
@@ -103,13 +103,13 @@ __int64 __fastcall RtlpGetActivationContextDataStorageMapAndRosterHeader(
     }
     if ( (a1 & 3) == 0 )
     {
-      v12 = (_QWORD *)(a3 + 24);
+      p_SystemDefaultActivationContextData = (const struct _ACTIVATION_CONTEXT_DATA **)(a3 + 24);
       v17 = *(_QWORD *)(a3 + 24);
       if ( !v17 )
       {
         return (unsigned int)-1073741595;
       }
-      v11 = v17 + *(unsigned int *)(v17 + 24);
+      v11 = (char *)(v17 + *(unsigned int *)(v17 + 24));
       v15 = a3 + 112;
       goto LABEL_20;
     }
@@ -117,28 +117,28 @@ __int64 __fastcall RtlpGetActivationContextDataStorageMapAndRosterHeader(
   if ( (a1 & 2) != 0 )
   {
 LABEL_36:
-    v12 = a2 + 97;
-    v20 = a2[97];
-    v13 = a2 + 98;
-    if ( !v20 )
+    p_SystemDefaultActivationContextData = &a2->SystemDefaultActivationContextData;
+    SystemDefaultActivationContextData = a2->SystemDefaultActivationContextData;
+    p_SystemAssemblyStorageMap = (volatile signed __int64 *)&a2->SystemAssemblyStorageMap;
+    if ( !SystemDefaultActivationContextData )
     {
       goto LABEL_19;
     }
-    v11 = v20 + *(unsigned int *)(v20 + 24);
+    v11 = (char *)SystemDefaultActivationContextData + SystemDefaultActivationContextData->AssemblyRosterOffset;
     goto LABEL_17;
   }
   if ( !a3 || (a1 & 1) != 0 )
   {
-    v12 = a2 + 95;
-    v14 = a2[95];
-    v13 = a2 + 96;
-    if ( v14 )
+    p_SystemDefaultActivationContextData = &a2->ActivationContextData;
+    ActivationContextData = a2->ActivationContextData;
+    p_SystemAssemblyStorageMap = (volatile signed __int64 *)&a2->ProcessAssemblyStorageMap;
+    if ( ActivationContextData )
     {
-      v11 = v14 + *(unsigned int *)(v14 + 24);
-      if ( !*v13 )
+      v11 = (char *)ActivationContextData + ActivationContextData->AssemblyRosterOffset;
+      if ( !*p_SystemAssemblyStorageMap )
       {
-        v21 = _mm_cvtsi128_si32(*(__m128i *)(a2[4] + 96LL));
-        *(_OWORD *)Src = *(_OWORD *)(a2[4] + 96LL);
+        v21 = _mm_cvtsi128_si32((__m128i)a2->ProcessParameters->ImagePathName);
+        *(_UNICODE_STRING *)Src = a2->ProcessParameters->ImagePathName;
         v22 = v21 + 14LL;
         if ( v22 > 0x208 )
         {
@@ -172,11 +172,11 @@ LABEL_36:
       goto LABEL_17;
     }
 LABEL_19:
-    v15 = *v13;
+    v15 = *p_SystemAssemblyStorageMap;
     v9 = v26;
 LABEL_20:
     *v6 = v15;
-    *a4 = *v12;
+    *a4 = *p_SystemDefaultActivationContextData;
     if ( v9 )
     {
       *v9 = v11;
@@ -184,24 +184,24 @@ LABEL_20:
     goto LABEL_22;
   }
 LABEL_17:
-  if ( !*v12 || *v13 )
+  if ( !*p_SystemDefaultActivationContextData || *p_SystemAssemblyStorageMap )
   {
     goto LABEL_19;
   }
-  if ( *(_DWORD *)(v11 + 8) > 0x1FFFFFFDu )
+  if ( *((_DWORD *)v11 + 2) > 0x1FFFFFFDu )
   {
     v7 = -1073741675;
   }
   else
   {
-    Heap = (int *)RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, 8LL * *(unsigned int *)(v11 + 8) + 16);
+    Heap = (int *)RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, 8LL * *((unsigned int *)v11 + 2) + 16);
     v19 = Heap;
     if ( Heap )
     {
-      v7 = RtlpInitializeAssemblyStorageMap(Heap, *(_DWORD *)(v11 + 8), Heap + 4);
+      v7 = RtlpInitializeAssemblyStorageMap(Heap, *((_DWORD *)v11 + 2), Heap + 4);
       if ( v7 >= 0 )
       {
-        if ( _InterlockedCompareExchange64(v13, (signed __int64)v19, 0LL) )
+        if ( _InterlockedCompareExchange64(p_SystemAssemblyStorageMap, (signed __int64)v19, 0LL) )
         {
           RtlpUninitializeAssemblyStorageMap((__int64)v19);
           RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v19);

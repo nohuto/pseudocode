@@ -68,7 +68,7 @@ __int64 __fastcall DxgkGetPresentStats(__int64 a1, __int64 a2, unsigned int a3, 
   v35[0] = a4;
   v6 = (unsigned int)a1;
   v7 = a2;
-  CurrentProcess = PsGetCurrentProcess(a1, a2);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
   v10 = (struct DXGPROCESS *)ProcessDxgProcess;
   if ( !ProcessDxgProcess || (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) != 0 )

@@ -12,30 +12,31 @@
  *     KeAbPreAcquire
  */
 
-void __fastcall MI_LOCK_RELOCATIONS_EXCLUSIVE(__int64 a1, __int64 a2)
+void __fastcall MI_LOCK_RELOCATIONS_EXCLUSIVE(struct _KTHREAD *a1, __int64 a2)
 {
-  unsigned __int64 *v4; // rdi
-  AutoBoost *v5; // rax
-  void *v6; // rdx
-  AutoBoost *v7; // rbx
+  struct _KLOCK_ENTRIES *v2; // r9
+  unsigned __int64 *v5; // rdi
+  AutoBoost *v6; // rax
+  void *v7; // rdx
+  AutoBoost *v8; // rbx
 
-  --*(_WORD *)(a1 + 486);
-  v4 = (unsigned __int64 *)(a2 + 24);
-  v5 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(a2 + 24), 0LL);
-  v7 = v5;
-  if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
+  --a1->SpecialApcDisable;
+  v5 = (unsigned __int64 *)(a2 + 24);
+  v6 = (AutoBoost *)KeAbPreAcquire(a2 + 24, 0LL, 0LL, v2);
+  v8 = v6;
+  if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v4, v5, (struct _KTHREAD *)v4);
+    ExfAcquirePushLockExclusiveEx(v5, v6, (struct _KTHREAD *)v5);
   }
-  if ( v7 )
+  if ( v8 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v7, v6);
+      AutoBoost::KiAbpPostAcquire(v8, v7);
     }
     else
     {
-      *((_BYTE *)v7 + 10) = 1;
+      *((_BYTE *)v8 + 10) = 1;
     }
   }
   *(_QWORD *)(a2 + 8) = a1;

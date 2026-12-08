@@ -72,7 +72,7 @@ __int64 __fastcall ndisLegacyRequest(_QWORD *a1, struct _NDIS_REQUEST *a2)
       }
       if ( v4 == 1 )
       {
-        ndisMDereferenceOpenUnlocked((__int64)a1, 6u);
+        ndisMDereferenceOpenUnlocked((struct _NDIS_OPEN_BLOCK *)a1, 6u);
       }
       return v13;
     }

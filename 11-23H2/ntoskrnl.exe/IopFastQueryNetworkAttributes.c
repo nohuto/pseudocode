@@ -11,9 +11,15 @@
  *     PsGetCurrentSilo
  */
 
-char __fastcall IopFastQueryNetworkAttributes(__int64 a1, int a2, char a3, int a4, __int64 a5, __int64 a6)
+char __fastcall IopFastQueryNetworkAttributes(
+        POBJECT_ATTRIBUTES a1,
+        int a2,
+        char a3,
+        int a4,
+        PIO_STATUS_BLOCK a5,
+        __int64 a6)
 {
-  int v10; // ebx
+  NTSTATUS v10; // ebx
   HANDLE Handle[2]; // [rsp+40h] [rbp-C0h] BYREF
   _OWORD v13[14]; // [rsp+50h] [rbp-B0h] BYREF
   _BYTE v14[272]; // [rsp+130h] [rbp+30h] BYREF
@@ -35,27 +41,35 @@ char __fastcall IopFastQueryNetworkAttributes(__int64 a1, int a2, char a3, int a
   LOWORD(v13[10]) = 40;
   if ( !a3 )
   {
-    *(_DWORD *)(a1 + 24) |= 0x200u;
+    a1->Attributes |= 0x200u;
   }
   *(_QWORD *)&v13[12] = PsGetCurrentSilo();
-  v10 = ObOpenObjectByNameEx(a1, (__int64)IoFileObjectType, a3, 0LL, a2, (__int64)v13, *(PESILO *)&v13[12], Handle);
+  v10 = ObOpenObjectByNameEx(
+          (__int64)a1,
+          (POBJECT_TYPE)IoFileObjectType,
+          a3,
+          0LL,
+          a2,
+          (__int64)v13,
+          *(PESILO *)&v13[12],
+          Handle);
   if ( *((_QWORD *)&v13[10] + 1) )
   {
     FsRtlpCleanupEcps(*((_ECP_LIST **)&v13[10] + 1));
   }
   if ( LODWORD(v13[2]) == -1096154543 )
   {
-    *(_DWORD *)a5 = v13[1];
-    *(_QWORD *)(a5 + 8) = *((_QWORD *)&v13[1] + 1);
+    a5->Status = v13[1];
+    a5->Information = *((_QWORD *)&v13[1] + 1);
   }
   else
   {
     if ( v10 >= 0 )
     {
       ObCloseHandle(Handle[0], a3);
-      v10 = -1073741788;
+      v10 = STATUS_OBJECT_TYPE_MISMATCH;
     }
-    *(_DWORD *)a5 = v10;
+    a5->Status = v10;
   }
   return 1;
 }

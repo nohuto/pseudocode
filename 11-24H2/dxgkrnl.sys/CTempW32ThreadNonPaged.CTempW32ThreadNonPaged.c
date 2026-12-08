@@ -15,8 +15,6 @@ CTempW32ThreadNonPaged *__fastcall CTempW32ThreadNonPaged::CTempW32ThreadNonPage
 {
   _QWORD *CurrentThreadWin32Thread; // rax
   _QWORD *v3; // rsi
-  __int64 v4; // rdx
-  __int64 v5; // rcx
   __int64 Win32kImportTable; // rax
   __int64 CurrentProcess; // rax
   int ProcessSessionId; // ebx
@@ -31,7 +29,7 @@ CTempW32ThreadNonPaged *__fastcall CTempW32ThreadNonPaged::CTempW32ThreadNonPage
     if ( *CurrentThreadWin32Thread )
     {
       if ( !(unsigned __int8)KeIsAttachedProcess()
-        || (CurrentProcess = PsGetCurrentProcess(v5, v4),
+        || (CurrentProcess = PsGetCurrentProcess(),
             ProcessSessionId = PsGetProcessSessionIdEx(CurrentProcess),
             CurrentThreadProcess = PsGetCurrentThreadProcess(),
             ProcessSessionId == (unsigned int)PsGetProcessSessionIdEx(CurrentThreadProcess)) )

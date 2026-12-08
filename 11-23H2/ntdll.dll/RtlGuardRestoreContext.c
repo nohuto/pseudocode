@@ -50,7 +50,7 @@ LABEL_7:
   {
     if ( ExceptionRecord->ExceptionCode == -1073741785 )
     {
-      if ( (((unsigned __int64)qword_18019C3B8 >> 60) & 3) != 1 )
+      if ( ((unk_18019C3B8 >> 60) & 3) != 1 )
       {
         RtlGuardCheckExceptionHandler((PVOID)ContextRecord->Rip, 0, 0LL);
       }
@@ -64,7 +64,7 @@ LABEL_7:
 LABEL_9:
     __fastfail(0xDu);
   }
-  if ( (((unsigned __int64)qword_18019C3B8 >> 60) & 3) != 1 )
+  if ( ((unk_18019C3B8 >> 60) & 3) != 1 )
   {
     RtlGuardCheckLongJumpTarget(*(PVOID *)(v6 + 80), 0, 0LL);
   }

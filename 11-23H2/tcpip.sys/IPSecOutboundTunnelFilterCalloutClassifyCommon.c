@@ -220,7 +220,7 @@ LABEL_13:
         if ( (v32 & 0x800) == 0 )
         {
 LABEL_33:
-          TunnelEndpointsFromProviderContext = IpSecSetSecurityContext((__int64)a3, (__int64)v9);
+          TunnelEndpointsFromProviderContext = IpSecSetSecurityContext(a3, (__int64)v9);
           if ( !TunnelEndpointsFromProviderContext )
           {
             goto LABEL_13;
@@ -271,7 +271,7 @@ LABEL_37:
     v49 = 0LL;
     GetAddressAndPortsFromInFixedValues((unsigned __int16 *)a1, &v41, &v51, &v49, &v42, &v40);
     v36 = WfpErrorToNtStatus(TunnelEndpointsFromProviderContext);
-    IpsecReportPacketDropToPktMon((__int64)a3, v36, v41, 0, 0, &v51, &v49, v42, v40, 0, -536838132);
+    IpsecReportPacketDropToPktMon(a3, v36, v41, 0, 0, &v51, &v49, v42, v40, 0, -536838132);
   }
   if ( v30 && *(_DWORD *)(v30 + 88) )
   {

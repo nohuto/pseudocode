@@ -116,9 +116,9 @@ LABEL_20:
   {
     *(_DWORD *)a5 = CApplicationManager::GetPLMExemptionStatus((__int64)this, (__int64)a2, v10);
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     v12 = L"(override)";
     if ( !*((_DWORD *)a2 + 160) )

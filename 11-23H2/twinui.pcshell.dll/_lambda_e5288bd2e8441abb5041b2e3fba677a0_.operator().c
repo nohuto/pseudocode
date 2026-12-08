@@ -75,8 +75,8 @@ __int64 __fastcall lambda_e5288bd2e8441abb5041b2e3fba677a0_::operator()(__int64 
   __int64 v43; // [rsp+38h] [rbp-81h] BYREF
   __int64 v44; // [rsp+40h] [rbp-79h] BYREF
   __int64 v45; // [rsp+48h] [rbp-71h] BYREF
-  __int64 v46; // [rsp+50h] [rbp-69h] BYREF
-  __int64 v47; // [rsp+58h] [rbp-61h] BYREF
+  RTL_SRWLOCK v46; // [rsp+50h] [rbp-69h] BYREF
+  RTL_SRWLOCK v47; // [rsp+58h] [rbp-61h] BYREF
   __int64 v48; // [rsp+60h] [rbp-59h] BYREF
   __int64 v49; // [rsp+68h] [rbp-51h] BYREF
   __int64 v50; // [rsp+70h] [rbp-49h] BYREF
@@ -87,28 +87,27 @@ __int64 __fastcall lambda_e5288bd2e8441abb5041b2e3fba677a0_::operator()(__int64 
   __int64 v55; // [rsp+98h] [rbp-21h] BYREF
   _BYTE v56[8]; // [rsp+A0h] [rbp-19h] BYREF
   _BYTE v57[8]; // [rsp+A8h] [rbp-11h] BYREF
-  __int64 v58[2]; // [rsp+B0h] [rbp-9h] BYREF
-  __int64 v59[2]; // [rsp+C0h] [rbp+7h] BYREF
-  __int64 v60[2]; // [rsp+D0h] [rbp+17h] BYREF
-  __int64 v61[6]; // [rsp+E0h] [rbp+27h] BYREF
+  HSTRING_HEADER v58; // [rsp+B0h] [rbp-9h] BYREF
+  __int64 v59[2]; // [rsp+D0h] [rbp+17h] BYREF
+  __int64 v60[6]; // [rsp+E0h] [rbp+27h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+118h] [rbp+5Fh]
-  __int64 *v63; // [rsp+120h] [rbp+67h] BYREF
-  __int64 *v64; // [rsp+128h] [rbp+6Fh] BYREF
-  __int64 v65; // [rsp+130h] [rbp+77h] BYREF
-  __int64 v66; // [rsp+138h] [rbp+7Fh] BYREF
+  __int64 *v62; // [rsp+120h] [rbp+67h] BYREF
+  __int64 *v63; // [rsp+128h] [rbp+6Fh] BYREF
+  __int64 v64; // [rsp+130h] [rbp+77h] BYREF
+  __int64 v65; // [rsp+138h] [rbp+7Fh] BYREF
 
-  LODWORD(v63) = 3;
+  LODWORD(v62) = 3;
   v2 = winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-         (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v66,
-         (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v63);
+         (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v65,
+         (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v62);
   winrt::Windows::Foundation::IUnknown::operator=((winrt::Windows::Foundation::IUnknown *)(*a1 + 352), v2);
-  winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)&v66);
+  winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)&v65);
   v4 = 0LL;
-  v65 = 0LL;
+  v64 = 0LL;
   if ( *a1 )
   {
-    v65 = *a1;
-    winrt::com_ptr<CMultitaskingViewManager>::add_ref(&v65, v3);
+    v64 = *a1;
+    winrt::com_ptr<CMultitaskingViewManager>::add_ref(&v64, v3);
   }
   v5 = (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(*a1 + 352);
   v41 = *a1;
@@ -129,19 +128,19 @@ __int64 __fastcall lambda_e5288bd2e8441abb5041b2e3fba677a0_::operator()(__int64 
   }
   v10 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::ShowRequested(
           v5,
-          v58,
+          (__int64 *)&v58,
           v8,
           v40);
   __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)(*a1 + 360),
     v10);
-  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ(v58);
+  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ(&v58);
   winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)v40);
   v11 = (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(*a1 + 352);
   v43 = *a1;
-  v44 = v65;
+  v44 = v64;
   winrt::com_ptr<CMultitaskingViewManager>::add_ref(&v44, v12);
-  v63 = &v43;
+  v62 = &v43;
   v13 = operator new(32LL);
   v13[1] = v43;
   v16 = v44;
@@ -150,26 +149,26 @@ __int64 __fastcall lambda_e5288bd2e8441abb5041b2e3fba677a0_::operator()(__int64 
   _InterlockedExchangeAdd(&`winrt::get_module_lock'::`2'::s_lock, 1u);
   *((_DWORD *)v13 + 6) = 1;
   *v13 = off_1807C6FE0;
-  v63 = v13;
+  v62 = v13;
   if ( v44 )
   {
     winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(&v44, v14);
   }
   v17 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::DismissRequested(
           v11,
-          v59,
+          (__int64 *)&v58.Reserved.Reserved2[16],
           v15,
-          &v63);
+          &v62);
   __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)(*a1 + 376),
     v17);
-  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ(v59);
-  winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v63);
-  v64 = 0LL;
+  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ((__int64 *)&v58.Reserved.Reserved2[16]);
+  winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v62);
+  v63 = 0LL;
   v18 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 **))(*a1 + 160);
   v19 = **v18;
-  Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v64);
-  v20 = v19(v18, &GUID_ac11cda3_1601_4ad7_a40e_fe2ced187307, &v64);
+  Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v63);
+  v20 = v19(v18, &GUID_ac11cda3_1601_4ad7_a40e_fe2ced187307, &v63);
   if ( v20 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -180,16 +179,16 @@ __int64 __fastcall lambda_e5288bd2e8441abb5041b2e3fba677a0_::operator()(__int64 
       v40[0]);
   }
   v48 = *a1;
-  v22 = v65;
-  v49 = v65;
+  v22 = v64;
+  v49 = v64;
   winrt::com_ptr<CMultitaskingViewManager>::add_ref(&v49, v21);
-  v63 = v64;
+  v62 = v63;
   v23 = winrt::make_TaskViewViewChangeNotificationProxy_IMultitaskingViewVisibilityService____lambda_568cc8b99e08703b6f8e9ab35c61ba24___(
           &v46,
-          (__int64 *)&v63,
+          (__int64 *)&v62,
           &v48);
   winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)(*a1 + 392), v23);
-  if ( v46 )
+  if ( v46.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v46);
   }
@@ -197,18 +196,18 @@ __int64 __fastcall lambda_e5288bd2e8441abb5041b2e3fba677a0_::operator()(__int64 
   {
     winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(&v49, v24);
   }
-  LODWORD(v63) = 2;
+  LODWORD(v62) = 2;
   v25 = winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
           (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v56,
-          (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v63);
+          (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v62);
   winrt::Windows::Foundation::IUnknown::operator=((winrt::Windows::Foundation::IUnknown *)(*a1 + 448), v25);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)v56);
   if ( AreVirtualDesktopsEnabled() )
   {
-    LODWORD(v63) = 7;
+    LODWORD(v62) = 7;
     v26 = winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
             (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v57,
-            (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v63);
+            (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v62);
     winrt::Windows::Foundation::IUnknown::operator=((winrt::Windows::Foundation::IUnknown *)(*a1 + 400), v26);
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)v57);
     v27 = (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(*a1 + 400);
@@ -216,20 +215,20 @@ __int64 __fastcall lambda_e5288bd2e8441abb5041b2e3fba677a0_::operator()(__int64 
     v53 = v22;
     winrt::com_ptr<CMultitaskingViewManager>::add_ref(&v53, v28);
     winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::ShowShellViewRequestedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::ShowShellViewRequestedEventArgs___lambda_d804407e02a26f9f142afc6c9d60f92c___(
-      &v66,
+      &v65,
       &v52);
     v30 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::ShowRequested(
             v27,
-            v60,
+            v59,
             v29,
-            &v66);
+            &v65);
     __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
       (__int64 *)(*a1 + 408),
       v30);
-    __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ(v60);
-    if ( v66 )
+    __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)v59);
+    if ( v65 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v66);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v65);
     }
     v32 = (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(*a1 + 400);
     v54 = *a1;
@@ -240,13 +239,13 @@ __int64 __fastcall lambda_e5288bd2e8441abb5041b2e3fba677a0_::operator()(__int64 
       &v54);
     v34 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::DismissRequested(
             v32,
-            v61,
+            v60,
             v33,
             &v45);
     __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
       (__int64 *)(*a1 + 424),
       v34);
-    __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ(v61);
+    __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ(v60);
     if ( v45 )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v45);
@@ -254,13 +253,13 @@ __int64 __fastcall lambda_e5288bd2e8441abb5041b2e3fba677a0_::operator()(__int64 
     v50 = *a1;
     v51 = v22;
     winrt::com_ptr<CMultitaskingViewManager>::add_ref(&v51, v35);
-    v63 = v64;
+    v62 = v63;
     v36 = winrt::make_VirtualDestopSwitcherViewChangeNotificationProxy_IMultitaskingViewVisibilityService____lambda_9ec3d353ebe123d5bcc6e0dd9d042727___(
             &v47,
-            (__int64 *)&v63,
+            (__int64 *)&v62,
             &v50);
     winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)(*a1 + 440), v36);
-    if ( v47 )
+    if ( v47.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v47);
     }
@@ -269,10 +268,10 @@ __int64 __fastcall lambda_e5288bd2e8441abb5041b2e3fba677a0_::operator()(__int64 
       winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(&v51, v37);
     }
   }
-  result = Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v64);
+  result = Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v63);
   if ( v22 )
   {
-    return winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(&v65, v39);
+    return winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(&v64, v39);
   }
   return result;
 }

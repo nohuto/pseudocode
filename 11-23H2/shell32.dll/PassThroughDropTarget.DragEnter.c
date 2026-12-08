@@ -25,7 +25,7 @@ __int64 __fastcall PassThroughDropTarget::DragEnter(
   signed int v9; // eax
   unsigned int v11; // esi
   int v12; // ebx
-  int v13; // ecx
+  unsigned int v13; // ecx
   __int64 v14; // [rsp+30h] [rbp-78h] BYREF
   _QWORD v15[4]; // [rsp+38h] [rbp-70h] BYREF
   __int64 v16; // [rsp+58h] [rbp-50h] BYREF
@@ -42,7 +42,7 @@ __int64 __fastcall PassThroughDropTarget::DragEnter(
     *a5 = 0;
     return 0LL;
   }
-  wil::com_ptr_t<IDataObject,wil::err_returncode_policy>::operator=((__int64 *)this, (__int64)a2);
+  wil::com_ptr_t<IDataObject,wil::err_returncode_policy>::operator=((__int64 *)this, a2);
   v18 = 0LL;
   if ( ((__int64 (__fastcall *)(struct IDataObject *, GUID *, _QWORD))a2->lpVtbl->QueryInterface)(
          a2,

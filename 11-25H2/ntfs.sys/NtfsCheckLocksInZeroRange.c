@@ -23,7 +23,12 @@ __int64 __fastcall NtfsCheckLocksInZeroRange(
   _IO_STACK_LOCATION *v16; // rdx
   unsigned int v17; // [rsp+30h] [rbp-38h]
 
-  v10 = FsRtlCheckOplock((POPLOCK)(a3 + 88), Irp, Context, NtfsOplockComplete, NtfsPrePostIrp);
+  v10 = FsRtlCheckOplock(
+          (POPLOCK)(a3 + 88),
+          Irp,
+          Context,
+          (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+          (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
   v11 = v10;
   v17 = v10;
   if ( !v10 || v10 == STATUS_OPLOCK_BREAK_IN_PROGRESS )

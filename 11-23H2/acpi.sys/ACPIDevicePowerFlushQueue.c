@@ -21,7 +21,7 @@ __int64 __fastcall ACPIDevicePowerFlushQueue(_QWORD *a1)
   KeInitializeEvent(&Event, SynchronizationEvent, 0);
   v2 = ACPIDeviceInternalSynchronizeRequest(
          a1,
-         (void (__fastcall *)(__int64, __int64, __int64))&ACPIInitPowerRequestCompletion,
+         (void (__fastcall *)(__int64, __int64, __int64))ACPIInitPowerRequestCompletion,
          (__int64)&Event);
   if ( v2 == 259 )
   {

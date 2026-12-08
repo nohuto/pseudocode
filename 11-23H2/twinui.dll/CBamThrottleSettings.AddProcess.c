@@ -30,7 +30,7 @@ __int64 __fastcall CBamThrottleSettings::AddProcess(CBamThrottleSettings *this, 
   void *v26; // [rsp+80h] [rbp-39h]
   int v27; // [rsp+88h] [rbp-31h]
   int v28; // [rsp+8Ch] [rbp-2Dh]
-  int *v29; // [rsp+90h] [rbp-29h]
+  unsigned int *v29; // [rsp+90h] [rbp-29h]
   int v30; // [rsp+98h] [rbp-21h]
   int v31; // [rsp+9Ch] [rbp-1Dh]
   int *v32; // [rsp+A0h] [rbp-19h]
@@ -112,7 +112,7 @@ LABEL_7:
     utl::_HashTable<unsigned long,utl::pair<unsigned long const,CTrackedProcess *>,utl::hash<unsigned long>,utl::equal_to<unsigned long>,utl::allocator<utl::pair<unsigned long const,CTrackedProcess *>>,0>::_InsertImpl<utl::pair<unsigned long,CTrackedProcess *>>(
       (__int64)v4,
       (__int64)&v24,
-      (__int64)&EventDescriptor);
+      &EventDescriptor);
     if ( v24 )
     {
 LABEL_12:
@@ -148,7 +148,7 @@ LABEL_13:
     v38 = &v18;
     v35 = &v19;
     v32 = &v20;
-    v29 = (int *)&v21;
+    v29 = &v21;
     *(_DWORD *)&EventDescriptor.Level = 5;
     v42 = 4;
     v39 = 4;

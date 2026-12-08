@@ -35,7 +35,7 @@ __int64 __fastcall CGlobalLightSet::StartExpressionAnimationHelper(
     {
       v14 = 0LL;
       v6 = **v5;
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v14);
       v7 = v6(v5, &GUID_5a9fe273_44a1_4f95_a422_8fa5116bdb44, &v14);
       v9 = v7;
       if ( v7 < 0 )
@@ -47,7 +47,7 @@ LABEL_7:
           v10,
           (__int64)"clientcore\\windows\\dwm\\udwm\\globallightset.cpp",
           (const char *)(unsigned int)v7);
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v14);
         return v9;
       }
       v7 = CGlobalLightSet::AttachExpressionAnimationToRevealSpotLight(
@@ -60,7 +60,7 @@ LABEL_7:
         v10 = 447LL;
         goto LABEL_7;
       }
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v14);
     }
   }
   return 0LL;

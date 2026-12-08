@@ -36,106 +36,103 @@
 
 __int64 __fastcall DxgkPresentRedirected(ULONG64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
   struct DXGPROCESS *Current; // rdi
-  __int64 v5; // r8
-  struct _D3DKMT_PRESENTHISTORYTOKEN *v6; // r12
-  __int64 v7; // r13
-  __int64 v8; // r15
+  __int64 v3; // rcx
+  __int64 v4; // r8
+  struct _D3DKMT_PRESENTHISTORYTOKEN *v5; // r12
+  __int64 v6; // r13
+  __int64 v7; // r15
   struct DXGGLOBAL *Global; // rax
-  unsigned __int64 *v10; // r14
-  __int64 v11; // rbx
-  unsigned __int64 *v12; // rcx
-  __int64 v13; // rbx
-  __int64 v14; // r8
-  int v15; // edx
-  __int64 v16; // rbx
-  __int64 v17; // r9
-  struct DXGDEVICE *v18; // rbx
-  int v19; // eax
-  int v20; // r14d
-  bool v21; // zf
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  __int64 v24; // r8
-  struct VIDSCH_SUBMIT_DATA_BASE *v26; // r14
-  ULONG64 v27; // rcx
-  unsigned int v28; // r15d
-  __int64 v29; // rdx
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  __int64 v32; // rbx
-  __int64 v33; // r8
-  int v34; // edx
-  __int64 v35; // rbx
-  struct DXGDEVICE *v36; // rax
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // r8
+  unsigned __int64 *v9; // r14
+  __int64 v10; // rbx
+  unsigned __int64 *v11; // rcx
+  __int64 v12; // rbx
+  __int64 v13; // r8
+  int v14; // edx
+  __int64 v15; // rbx
+  __int64 v16; // r9
+  struct DXGDEVICE *v17; // rbx
+  int v18; // eax
+  int v19; // r14d
+  bool v20; // zf
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // r8
+  struct VIDSCH_SUBMIT_DATA_BASE *v25; // r14
+  ULONG64 v26; // rcx
+  unsigned int v27; // r15d
+  __int64 v28; // rdx
+  __int64 v29; // rcx
+  __int64 v30; // r8
+  __int64 v31; // rbx
+  __int64 v32; // r8
+  int v33; // edx
+  __int64 v34; // rbx
+  struct DXGDEVICE *v35; // rax
+  __int64 v36; // rdx
+  __int64 v37; // rcx
+  __int64 v38; // r8
   __int64 CurrentProcess; // rax
-  __int64 v41; // rdx
-  __int64 v42; // rcx
-  __int64 v43; // rax
-  const wchar_t *v44; // r9
+  __int64 v40; // rax
+  const wchar_t *v41; // r9
+  __int64 v42; // rdx
+  __int64 v43; // rcx
+  __int64 v44; // r8
   __int64 v45; // rdx
   __int64 v46; // rcx
   __int64 v47; // r8
-  __int64 v48; // rdx
-  __int64 v49; // rcx
-  __int64 v50; // r8
-  struct DXGDEVICE *v51; // [rsp+60h] [rbp-608h] BYREF
-  int v52; // [rsp+68h] [rbp-600h] BYREF
-  __int64 v53; // [rsp+70h] [rbp-5F8h]
-  __int64 v54; // [rsp+78h] [rbp-5F0h]
-  int *v55; // [rsp+80h] [rbp-5E8h]
-  char v56; // [rsp+88h] [rbp-5E0h]
-  int v57; // [rsp+90h] [rbp-5D8h] BYREF
-  struct DXGDEVICE *v58; // [rsp+98h] [rbp-5D0h] BYREF
-  struct DXGDEVICE *v59; // [rsp+A0h] [rbp-5C8h] BYREF
-  char v60[8]; // [rsp+A8h] [rbp-5C0h] BYREF
-  char v61; // [rsp+B0h] [rbp-5B8h]
-  char v62[8]; // [rsp+C0h] [rbp-5A8h] BYREF
-  __int64 v63; // [rsp+C8h] [rbp-5A0h]
-  char v64; // [rsp+D0h] [rbp-598h]
-  ULONG64 v65; // [rsp+D8h] [rbp-590h]
+  struct DXGDEVICE *v48; // [rsp+60h] [rbp-608h] BYREF
+  int v49; // [rsp+68h] [rbp-600h] BYREF
+  __int64 v50; // [rsp+70h] [rbp-5F8h]
+  ULONG64 v51; // [rsp+78h] [rbp-5F0h]
+  int *v52; // [rsp+80h] [rbp-5E8h]
+  char v53; // [rsp+88h] [rbp-5E0h]
+  int v54; // [rsp+90h] [rbp-5D8h] BYREF
+  struct DXGDEVICE *v55; // [rsp+98h] [rbp-5D0h] BYREF
+  struct DXGDEVICE *v56; // [rsp+A0h] [rbp-5C8h] BYREF
+  char v57[8]; // [rsp+A8h] [rbp-5C0h] BYREF
+  char v58; // [rsp+B0h] [rbp-5B8h]
+  char v59[8]; // [rsp+C0h] [rbp-5A8h] BYREF
+  __int64 v60; // [rsp+C8h] [rbp-5A0h]
+  char v61; // [rsp+D0h] [rbp-598h]
+  ULONG64 v62; // [rsp+D8h] [rbp-590h]
   PVOID Entry[2]; // [rsp+E0h] [rbp-588h] BYREF
-  int v67; // [rsp+F0h] [rbp-578h] BYREF
-  struct _D3DKMT_PRESENTHISTORYTOKEN *v68; // [rsp+F8h] [rbp-570h]
-  char *v69; // [rsp+100h] [rbp-568h]
-  _BYTE *v70; // [rsp+108h] [rbp-560h]
-  ULONG64 v71; // [rsp+110h] [rbp-558h] BYREF
-  int v72; // [rsp+118h] [rbp-550h]
-  int v73; // [rsp+11Ch] [rbp-54Ch]
-  __int64 v74; // [rsp+120h] [rbp-548h]
-  struct DXGDEVICE *v75; // [rsp+128h] [rbp-540h]
-  _BYTE v76[160]; // [rsp+130h] [rbp-538h] BYREF
+  int v64; // [rsp+F0h] [rbp-578h] BYREF
+  struct _D3DKMT_PRESENTHISTORYTOKEN *v65; // [rsp+F8h] [rbp-570h]
+  char *v66; // [rsp+100h] [rbp-568h]
+  _BYTE *v67; // [rsp+108h] [rbp-560h]
+  ULONG64 v68; // [rsp+110h] [rbp-558h] BYREF
+  int v69; // [rsp+118h] [rbp-550h]
+  int v70; // [rsp+11Ch] [rbp-54Ch]
+  __int64 v71; // [rsp+120h] [rbp-548h]
+  struct DXGDEVICE *v72; // [rsp+128h] [rbp-540h]
+  _BYTE v73[160]; // [rsp+130h] [rbp-538h] BYREF
   _BYTE Destination[1120]; // [rsp+1D0h] [rbp-498h] BYREF
 
-  v57 = -1073741823;
+  v54 = -1073741823;
   Current = DXGPROCESS::GetCurrent();
-  v59 = Current;
+  v56 = Current;
   if ( !Current )
   {
-    CurrentProcess = PsGetCurrentProcess(v3, v2);
-    v20 = -1073741811;
+    CurrentProcess = PsGetCurrentProcess();
+    v19 = -1073741811;
     WdLogSingleEntry2(2LL, -1073741811LL, CurrentProcess);
     WdLogGlobalForLineNumber = 1073;
-    v43 = PsGetCurrentProcess(v42, v41);
+    v40 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Presenting from unexpected process 0x%I64x 0x%I64x",
       -1073741811LL,
-      v43,
+      v40,
       0LL,
       0LL,
       0LL);
-    return (unsigned int)v20;
+    return (unsigned int)v19;
   }
   memset(Destination, 0, sizeof(Destination));
-  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode() == 1 )
+  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode(v3) == 1 )
   {
     if ( a1 >= MmUserProbeAddress )
     {
@@ -144,46 +141,46 @@ __int64 __fastcall DxgkPresentRedirected(ULONG64 a1)
     RtlCopyVolatileMemory(Destination, (const volatile void *)a1, 0x460uLL);
     a1 = (ULONG64)Destination;
   }
-  v65 = a1;
-  v53 = 0LL;
-  v52 = 2147;
-  v55 = &v57;
-  v56 = 1;
-  v54 = a1 & -(__int64)(bTracingEnabled != 0);
+  v62 = a1;
+  v50 = 0LL;
+  v49 = 2147;
+  v52 = &v54;
+  v53 = 1;
+  v51 = a1 & -(__int64)(bTracingEnabled != 0);
   if ( (qword_1401694D0 & 2) != 0 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(a1 & -(__int64)(bTracingEnabled != 0), &EventProfilerEnter, v5, 2147);
+    McTemplateK0q_EtwWriteTransfer(a1 & -(__int64)(bTracingEnabled != 0), &EventProfilerEnter, v4, 2147);
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v52, 2147);
-  v6 = (struct _D3DKMT_PRESENTHISTORYTOKEN *)(a1 + 16);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v49, 2147);
+  v5 = (struct _D3DKMT_PRESENTHISTORYTOKEN *)(a1 + 16);
   if ( *(_DWORD *)(a1 + 16) != 9 )
   {
-    v20 = -1073741811;
+    v19 = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
     WdLogGlobalForLineNumber = 1105;
-    v44 = L"Invalid PresentHistoryToken Mode, returning 0x%I64x";
+    v41 = L"Invalid PresentHistoryToken Mode, returning 0x%I64x";
 LABEL_84:
-    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v44, -1073741811LL, 0LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v41, -1073741811LL, 0LL, 0LL, 0LL, 0LL);
     goto LABEL_30;
   }
   if ( *(_DWORD *)(a1 + 1096) )
   {
-    v20 = -1073741811;
+    v19 = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
     WdLogGlobalForLineNumber = 1112;
-    v44 = L"Reserved bits should not be set, returning 0x%I64x";
+    v41 = L"Reserved bits should not be set, returning 0x%I64x";
     goto LABEL_84;
   }
-  v7 = *(unsigned int *)a1;
-  v58 = 0LL;
+  v6 = *(unsigned int *)a1;
+  v55 = 0LL;
   DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE(
-    (DXGDEVICEBYHANDLE *)&v51,
+    (DXGDEVICEBYHANDLE *)&v48,
     *(_DWORD *)(a1 + 4),
     (struct _KTHREAD **)Current,
-    &v58);
-  if ( !v58 )
+    &v55);
+  if ( !v55 )
   {
-    v20 = -1073741811;
+    v19 = -1073741811;
     WdLogSingleEntry2(2LL, *(unsigned int *)(a1 + 4), -1073741811LL);
     WdLogGlobalForLineNumber = 1129;
     DxgkLogInternalTriageEvent(
@@ -196,56 +193,56 @@ LABEL_84:
       0LL,
       0LL,
       0LL);
-    v36 = v51;
-    if ( v51 )
+    v35 = v48;
+    if ( v48 )
     {
 LABEL_63:
-      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v36 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v35 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
       {
-        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v51 + 2), v51);
+        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v48 + 2), v48);
       }
     }
 LABEL_30:
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v52);
-    if ( v56 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v49);
+    if ( v53 )
     {
-      if ( v54 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
+      if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
       {
         McTemplateK0qqxxqq_EtwWriteTransfer(
           (REGHANDLE *)&DxgkControlGuid_Context,
-          v22,
-          v24,
-          *(_DWORD *)v54,
-          *(_DWORD *)(v54 + 56),
-          *(_QWORD *)(v54 + 80),
-          *(_QWORD *)(v54 + 88),
-          *(_DWORD *)(v54 + 1096),
-          *v55);
+          v21,
+          v23,
+          *(_DWORD *)v51,
+          *(_DWORD *)(v51 + 56),
+          *(_QWORD *)(v51 + 80),
+          *(_QWORD *)(v51 + 88),
+          *(_DWORD *)(v51 + 1096),
+          *v52);
       }
     }
-    else if ( v54 && (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
+    else if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
     {
       McTemplateK0qpqqqqpp_EtwWriteTransfer(
         (REGHANDLE *)&DxgkControlGuid_Context,
-        v22,
-        v24,
-        *(_DWORD *)v54,
-        *(_QWORD *)(v54 + 8),
-        *(_DWORD *)(v54 + 16),
-        *(_DWORD *)(v54 + 84),
-        *(_DWORD *)(v54 + 88),
-        *v55,
-        *(_DWORD *)(v54 + 20),
-        *(_DWORD *)(v54 + 24));
+        v21,
+        v23,
+        *(_DWORD *)v51,
+        *(_QWORD *)(v51 + 8),
+        *(_DWORD *)(v51 + 16),
+        *(_DWORD *)(v51 + 84),
+        *(_DWORD *)(v51 + 88),
+        *v52,
+        *(_DWORD *)(v51 + 20),
+        *(_DWORD *)(v51 + 24));
     }
     if ( (qword_1401694D0 & 2) != 0 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v23, &EventProfilerExit, v24, v52);
+      McTemplateK0q_EtwWriteTransfer(v22, &EventProfilerExit, v23, v49);
     }
-    return (unsigned int)v20;
+    return (unsigned int)v19;
   }
-  v8 = *(_QWORD *)(*((_QWORD *)v58 + 2) + 16LL);
-  if ( (*(_DWORD *)(v8 + 3024) & 8) != 0 )
+  v7 = *(_QWORD *)(*((_QWORD *)v55 + 2) + 16LL);
+  if ( (*(_DWORD *)(v7 + 3024) & 8) != 0 )
   {
     WdLogSingleEntry1(2LL, *(unsigned int *)(a1 + 4));
     WdLogGlobalForLineNumber = 1137;
@@ -259,123 +256,123 @@ LABEL_30:
       0LL,
       0LL,
       0LL);
-    if ( v51 && _InterlockedExchangeAdd64((volatile signed __int64 *)v51 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+    if ( v48 && _InterlockedExchangeAdd64((volatile signed __int64 *)v48 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
     {
-      ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v51 + 2), v51);
+      ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v48 + 2), v48);
     }
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v52);
-    if ( v56 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v49);
+    if ( v53 )
     {
-      if ( v54 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
+      if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
       {
         McTemplateK0qqxxqq_EtwWriteTransfer(
           (REGHANDLE *)&DxgkControlGuid_Context,
-          v37,
-          v39,
-          *(_DWORD *)v54,
-          *(_DWORD *)(v54 + 56),
-          *(_QWORD *)(v54 + 80),
-          *(_QWORD *)(v54 + 88),
-          *(_DWORD *)(v54 + 1096),
-          *v55);
+          v36,
+          v38,
+          *(_DWORD *)v51,
+          *(_DWORD *)(v51 + 56),
+          *(_QWORD *)(v51 + 80),
+          *(_QWORD *)(v51 + 88),
+          *(_DWORD *)(v51 + 1096),
+          *v52);
       }
     }
-    else if ( v54 && (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
+    else if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
     {
       McTemplateK0qpqqqqpp_EtwWriteTransfer(
         (REGHANDLE *)&DxgkControlGuid_Context,
-        v37,
-        v39,
-        *(_DWORD *)v54,
-        *(_QWORD *)(v54 + 8),
-        *(_DWORD *)(v54 + 16),
-        *(_DWORD *)(v54 + 84),
-        *(_DWORD *)(v54 + 88),
-        *v55,
-        *(_DWORD *)(v54 + 20),
-        *(_DWORD *)(v54 + 24));
+        v36,
+        v38,
+        *(_DWORD *)v51,
+        *(_QWORD *)(v51 + 8),
+        *(_DWORD *)(v51 + 16),
+        *(_DWORD *)(v51 + 84),
+        *(_DWORD *)(v51 + 88),
+        *v52,
+        *(_DWORD *)(v51 + 20),
+        *(_DWORD *)(v51 + 24));
     }
     if ( (qword_1401694D0 & 2) != 0 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v38, &EventProfilerExit, v39, v52);
+      McTemplateK0q_EtwWriteTransfer(v37, &EventProfilerExit, v38, v49);
     }
     return (unsigned int)-1073741811;
   }
   Global = DXGGLOBAL::GetGlobal();
-  DXGSYNCOBJECTLOCK::DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v60, Global, 0);
-  DXGSYNCOBJECTLOCK::AcquireShared((DXGSYNCOBJECTLOCK *)v60);
-  v10 = (unsigned __int64 *)((char *)Current + 248);
-  v11 = ((unsigned int)v7 >> 6) & 0xFFFFFF;
-  v12 = (unsigned __int64 *)((char *)Current + 248);
-  if ( *(int *)(v8 + 3052) >= 2000 )
+  DXGSYNCOBJECTLOCK::DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v57, Global, 0);
+  DXGSYNCOBJECTLOCK::AcquireShared((DXGSYNCOBJECTLOCK *)v57);
+  v9 = (unsigned __int64 *)((char *)Current + 248);
+  v10 = ((unsigned int)v6 >> 6) & 0xFFFFFF;
+  v11 = (unsigned __int64 *)((char *)Current + 248);
+  if ( *(int *)(v7 + 3052) >= 2000 )
   {
-    DXGPUSHLOCK::AcquireShared(v12);
-    if ( (unsigned int)v11 < *((_DWORD *)Current + 74)
-      && (v13 = 2 * v11,
-          v14 = *((_QWORD *)Current + 35),
-          (((unsigned int)v7 >> 25) & 0x60) == (*(_BYTE *)(v14 + 8 * v13 + 8) & 0x60))
-      && (*(_DWORD *)(v14 + 8 * v13 + 8) & 0x2000) == 0
-      && (v15 = *(_DWORD *)(v14 + 8 * v13 + 8) & 0x1F) != 0 )
+    DXGPUSHLOCK::AcquireShared(v11);
+    if ( (unsigned int)v10 < *((_DWORD *)Current + 74)
+      && (v12 = 2 * v10,
+          v13 = *((_QWORD *)Current + 35),
+          (((unsigned int)v6 >> 25) & 0x60) == (*(_BYTE *)(v13 + 8 * v12 + 8) & 0x60))
+      && (*(_DWORD *)(v13 + 8 * v12 + 8) & 0x2000) == 0
+      && (v14 = *(_DWORD *)(v13 + 8 * v12 + 8) & 0x1F) != 0 )
     {
-      if ( v15 == 11 )
+      if ( v14 == 11 )
       {
-        v16 = *(_QWORD *)(v14 + 8 * v13);
+        v15 = *(_QWORD *)(v13 + 8 * v12);
       }
       else
       {
         WdLogSingleEntry0(2LL);
         WdLogGlobalForLineNumber = 318;
-        v16 = 0LL;
+        v15 = 0LL;
         DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"Handle type mismatch", 318LL, 0LL, 0LL, 0LL, 0LL);
       }
     }
     else
     {
-      v16 = 0LL;
+      v15 = 0LL;
     }
     _InterlockedAdd((volatile signed __int32 *)Current + 66, 0xFFFFFFFF);
-    ExReleasePushLockSharedEx(v10, 0);
+    ExReleasePushLockSharedEx(v9, 0);
     KeLeaveCriticalRegion();
-    if ( v16 )
+    if ( v15 )
     {
       goto LABEL_19;
     }
-    v20 = -1073741811;
-    WdLogSingleEntry2(2LL, v7, -1073741811LL);
+    v19 = -1073741811;
+    WdLogSingleEntry2(2LL, v6, -1073741811LL);
     WdLogGlobalForLineNumber = 1156;
     goto LABEL_60;
   }
-  DXGPUSHLOCK::AcquireShared(v12);
-  if ( (unsigned int)v11 < *((_DWORD *)Current + 74)
-    && (v32 = 2 * v11,
-        v33 = *((_QWORD *)Current + 35),
-        (((unsigned int)v7 >> 25) & 0x60) == (*(_BYTE *)(v33 + 8 * v32 + 8) & 0x60))
-    && (*(_DWORD *)(v33 + 8 * v32 + 8) & 0x2000) == 0
-    && (v34 = *(_DWORD *)(v33 + 8 * v32 + 8) & 0x1F) != 0 )
+  DXGPUSHLOCK::AcquireShared(v11);
+  if ( (unsigned int)v10 < *((_DWORD *)Current + 74)
+    && (v31 = 2 * v10,
+        v32 = *((_QWORD *)Current + 35),
+        (((unsigned int)v6 >> 25) & 0x60) == (*(_BYTE *)(v32 + 8 * v31 + 8) & 0x60))
+    && (*(_DWORD *)(v32 + 8 * v31 + 8) & 0x2000) == 0
+    && (v33 = *(_DWORD *)(v32 + 8 * v31 + 8) & 0x1F) != 0 )
   {
-    if ( v34 == 8 )
+    if ( v33 == 8 )
     {
-      v35 = *(_QWORD *)(v33 + 8 * v32);
+      v34 = *(_QWORD *)(v32 + 8 * v31);
     }
     else
     {
       WdLogSingleEntry0(2LL);
       WdLogGlobalForLineNumber = 318;
-      v35 = 0LL;
+      v34 = 0LL;
       DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"Handle type mismatch", 318LL, 0LL, 0LL, 0LL, 0LL);
     }
   }
   else
   {
-    v35 = 0LL;
+    v34 = 0LL;
   }
   _InterlockedAdd((volatile signed __int32 *)Current + 66, 0xFFFFFFFF);
-  ExReleasePushLockSharedEx(v10, 0);
+  ExReleasePushLockSharedEx(v9, 0);
   KeLeaveCriticalRegion();
-  if ( !v35 )
+  if ( !v34 )
   {
-    v20 = -1073741811;
-    WdLogSingleEntry2(2LL, v7, -1073741811LL);
+    v19 = -1073741811;
+    WdLogSingleEntry2(2LL, v6, -1073741811LL);
     WdLogGlobalForLineNumber = 1166;
 LABEL_60:
     DxgkLogInternalTriageEvent(
@@ -383,172 +380,172 @@ LABEL_60:
       0x40000LL,
       0xFFFFFFFFLL,
       L"Invalid hSyncObj (0x%I64x) specified, returning 0x%I64x",
-      v7,
+      v6,
       -1073741811LL,
       0LL,
       0LL,
       0LL);
-    if ( v61 )
+    if ( v58 )
     {
-      DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v60);
+      DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v57);
     }
-    v36 = v51;
-    if ( !v51 )
+    v35 = v48;
+    if ( !v48 )
     {
       goto LABEL_30;
     }
     goto LABEL_63;
   }
 LABEL_19:
-  _InterlockedIncrement64((volatile signed __int64 *)v58 + 8);
-  v59 = v58;
-  DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v60);
-  v63 = v8;
-  v64 = 0;
-  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v62);
-  if ( *(_DWORD *)(v8 + 200) == 1 )
+  _InterlockedIncrement64((volatile signed __int64 *)v55 + 8);
+  v56 = v55;
+  DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v57);
+  v60 = v7;
+  v61 = 0;
+  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v59);
+  if ( *(_DWORD *)(v7 + 200) == 1 )
   {
-    v18 = v58;
-    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v76, (__int64)v58, 2, v17, 0);
-    v19 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v76, 0LL);
-    v57 = v19;
-    if ( v19 < 0 )
+    v17 = v55;
+    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v73, (__int64)v55, 2, v16, 0);
+    v18 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v73, 0LL);
+    v54 = v18;
+    if ( v18 < 0 )
     {
-      WdLogSingleEntry1(2LL, v19);
+      WdLogSingleEntry1(2LL, v18);
       WdLogGlobalForLineNumber = 1194;
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"Failed to acquire CoreDeviceAccess, returning 0x%I64x",
-        v57,
+        v54,
         0LL,
         0LL,
         0LL,
         0LL);
-      v20 = v57;
-      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v76);
-      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v62);
-      v21 = _InterlockedExchangeAdd64((volatile signed __int64 *)v18 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1;
+      v19 = v54;
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v73);
+      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v59);
+      v20 = _InterlockedExchangeAdd64((volatile signed __int64 *)v17 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1;
       goto LABEL_23;
     }
-    v20 = SubmitPresentHistoryTokenPreparation(
-            (struct DXGADAPTERSTOPRESETLOCKSHARED *)v62,
-            (struct COREDEVICEACCESS *)v76,
-            (struct DXGADAPTER *)v8,
-            v6,
+    v19 = SubmitPresentHistoryTokenPreparation(
+            (struct DXGADAPTERSTOPRESETLOCKSHARED *)v59,
+            (struct COREDEVICEACCESS *)v73,
+            (struct DXGADAPTER *)v7,
+            v5,
             0LL,
             0);
-    v57 = v20;
-    if ( v20 < 0 )
+    v54 = v19;
+    if ( v19 < 0 )
     {
-      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v76);
-      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v62);
-      v21 = _InterlockedExchangeAdd64((volatile signed __int64 *)v18 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1;
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v73);
+      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v59);
+      v20 = _InterlockedExchangeAdd64((volatile signed __int64 *)v17 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1;
 LABEL_23:
-      if ( v21 )
+      if ( v20 )
       {
-        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v58 + 2), v58);
+        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v55 + 2), v55);
       }
-      if ( v61 )
+      if ( v58 )
       {
-        DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v60);
+        DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v57);
       }
-      if ( v51 && _InterlockedExchangeAdd64((volatile signed __int64 *)v51 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+      if ( v48 && _InterlockedExchangeAdd64((volatile signed __int64 *)v48 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
       {
-        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v51 + 2), v51);
+        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v48 + 2), v48);
       }
       goto LABEL_30;
     }
-    v67 = -1073741823;
-    v68 = v6;
-    v69 = v62;
-    v70 = v76;
-    if ( !v6 )
+    v64 = -1073741823;
+    v65 = v5;
+    v66 = v59;
+    v67 = v73;
+    if ( !v5 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 122;
       DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pToken", 122LL, 0LL, 0LL, 0LL, 0LL);
     }
-    CVidSchSubmitData::CVidSchSubmitData((CVidSchSubmitData *)Entry, *(struct ADAPTER_RENDER **)(v8 + 3176), 1);
-    v26 = (struct VIDSCH_SUBMIT_DATA_BASE *)Entry[0];
+    CVidSchSubmitData::CVidSchSubmitData((CVidSchSubmitData *)Entry, *(struct ADAPTER_RENDER **)(v7 + 3176), 1);
+    v25 = (struct VIDSCH_SUBMIT_DATA_BASE *)Entry[0];
     if ( Entry[0] )
     {
       *(_DWORD *)Entry[0] = *(_DWORD *)Entry[0] & 0xFFFCFEDF | 0x10120;
-      v27 = v65;
-      *((_QWORD *)v26 + 59) = *(_QWORD *)(v65 + 8);
-      v73 = 0;
-      v71 = v27;
-      v72 = v7;
-      v74 = v8;
-      v75 = v18;
-      v28 = SubmitPresentHistoryToken(
-              v6,
-              (struct COREDEVICEACCESS *)v76,
-              (struct DXGADAPTERSTOPRESETLOCKSHARED *)v62,
+      v26 = v62;
+      *((_QWORD *)v25 + 59) = *(_QWORD *)(v62 + 8);
+      v70 = 0;
+      v68 = v26;
+      v69 = v6;
+      v71 = v7;
+      v72 = v17;
+      v27 = SubmitPresentHistoryToken(
+              v5,
+              (struct COREDEVICEACCESS *)v73,
+              (struct DXGADAPTERSTOPRESETLOCKSHARED *)v59,
               0LL,
               1,
               0LL,
               0LL,
-              v26,
+              v25,
               0LL,
-              (struct _PRESENT_REDIRECTED_PARAMS *)&v71,
+              (struct _PRESENT_REDIRECTED_PARAMS *)&v68,
               0LL);
-      v57 = v28;
-      v67 = v28;
-      ExFreeToLookasideListEx((PLOOKASIDE_LIST_EX)((char *)Entry[1] + 1424), v26);
-      TOKEN_BINDING_GUARD::~TOKEN_BINDING_GUARD((TOKEN_BINDING_GUARD *)&v67);
-      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v76);
-      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v62);
-      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v18 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+      v54 = v27;
+      v64 = v27;
+      ExFreeToLookasideListEx((PLOOKASIDE_LIST_EX)((char *)Entry[1] + 1424), v25);
+      TOKEN_BINDING_GUARD::~TOKEN_BINDING_GUARD((TOKEN_BINDING_GUARD *)&v64);
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v73);
+      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v59);
+      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v17 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
       {
-        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v58 + 2), v58);
+        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v55 + 2), v55);
       }
-      if ( v61 )
+      if ( v58 )
       {
-        DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v60);
+        DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v57);
       }
-      if ( v51 && _InterlockedExchangeAdd64((volatile signed __int64 *)v51 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+      if ( v48 && _InterlockedExchangeAdd64((volatile signed __int64 *)v48 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
       {
-        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v51 + 2), v51);
+        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v48 + 2), v48);
       }
-      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v52);
-      if ( v56 )
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v49);
+      if ( v53 )
       {
-        if ( v54 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
+        if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
         {
           McTemplateK0qqxxqq_EtwWriteTransfer(
             (REGHANDLE *)&DxgkControlGuid_Context,
-            v29,
-            v31,
-            *(_DWORD *)v54,
-            *(_DWORD *)(v54 + 56),
-            *(_QWORD *)(v54 + 80),
-            *(_QWORD *)(v54 + 88),
-            *(_DWORD *)(v54 + 1096),
-            *v55);
+            v28,
+            v30,
+            *(_DWORD *)v51,
+            *(_DWORD *)(v51 + 56),
+            *(_QWORD *)(v51 + 80),
+            *(_QWORD *)(v51 + 88),
+            *(_DWORD *)(v51 + 1096),
+            *v52);
         }
       }
-      else if ( v54 && (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
+      else if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
       {
         McTemplateK0qpqqqqpp_EtwWriteTransfer(
           (REGHANDLE *)&DxgkControlGuid_Context,
-          v29,
-          v31,
-          *(_DWORD *)v54,
-          *(_QWORD *)(v54 + 8),
-          *(_DWORD *)(v54 + 16),
-          *(_DWORD *)(v54 + 84),
-          *(_DWORD *)(v54 + 88),
-          *v55,
-          *(_DWORD *)(v54 + 20),
-          *(_DWORD *)(v54 + 24));
+          v28,
+          v30,
+          *(_DWORD *)v51,
+          *(_QWORD *)(v51 + 8),
+          *(_DWORD *)(v51 + 16),
+          *(_DWORD *)(v51 + 84),
+          *(_DWORD *)(v51 + 88),
+          *v52,
+          *(_DWORD *)(v51 + 20),
+          *(_DWORD *)(v51 + 24));
       }
       if ( (qword_1401694D0 & 2) != 0 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v30, &EventProfilerExit, v31, v52);
+        McTemplateK0q_EtwWriteTransfer(v29, &EventProfilerExit, v30, v49);
       }
-      return v28;
+      return v27;
     }
     else
     {
@@ -565,104 +562,104 @@ LABEL_23:
         0LL,
         0LL);
       CVidSchSubmitData::~CVidSchSubmitData((CVidSchSubmitData *)Entry);
-      TOKEN_BINDING_GUARD::~TOKEN_BINDING_GUARD((TOKEN_BINDING_GUARD *)&v67);
-      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v76);
-      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v62);
-      ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v59);
-      DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v60);
-      ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v51);
-      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v52);
-      if ( v56 )
+      TOKEN_BINDING_GUARD::~TOKEN_BINDING_GUARD((TOKEN_BINDING_GUARD *)&v64);
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v73);
+      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v59);
+      ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v56);
+      DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v57);
+      ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v48);
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v49);
+      if ( v53 )
       {
-        if ( v54 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
+        if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
         {
           McTemplateK0qqxxqq_EtwWriteTransfer(
             (REGHANDLE *)&DxgkControlGuid_Context,
-            v48,
-            v50,
-            *(_DWORD *)v54,
-            *(_DWORD *)(v54 + 56),
-            *(_QWORD *)(v54 + 80),
-            *(_QWORD *)(v54 + 88),
-            *(_DWORD *)(v54 + 1096),
-            *v55);
+            v45,
+            v47,
+            *(_DWORD *)v51,
+            *(_DWORD *)(v51 + 56),
+            *(_QWORD *)(v51 + 80),
+            *(_QWORD *)(v51 + 88),
+            *(_DWORD *)(v51 + 1096),
+            *v52);
         }
       }
-      else if ( v54 && (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
+      else if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
       {
         McTemplateK0qpqqqqpp_EtwWriteTransfer(
           (REGHANDLE *)&DxgkControlGuid_Context,
-          v48,
-          v50,
-          *(_DWORD *)v54,
-          *(_QWORD *)(v54 + 8),
-          *(_DWORD *)(v54 + 16),
-          *(_DWORD *)(v54 + 84),
-          *(_DWORD *)(v54 + 88),
-          *v55,
-          *(_DWORD *)(v54 + 20),
-          *(_DWORD *)(v54 + 24));
+          v45,
+          v47,
+          *(_DWORD *)v51,
+          *(_QWORD *)(v51 + 8),
+          *(_DWORD *)(v51 + 16),
+          *(_DWORD *)(v51 + 84),
+          *(_DWORD *)(v51 + 88),
+          *v52,
+          *(_DWORD *)(v51 + 20),
+          *(_DWORD *)(v51 + 24));
       }
       if ( (qword_1401694D0 & 2) != 0 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v49, &EventProfilerExit, v50, v52);
+        McTemplateK0q_EtwWriteTransfer(v46, &EventProfilerExit, v47, v49);
       }
       return 3221225495LL;
     }
   }
   else
   {
-    WdLogSingleEntry2(2LL, v8, -1073741823LL);
+    WdLogSingleEntry2(2LL, v7, -1073741823LL);
     WdLogGlobalForLineNumber = 1186;
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"DXGADAPTER: 0x%I64x stopped, returning 0x%I64x",
-      v8,
+      v7,
       -1073741823LL,
       0LL,
       0LL,
       0LL);
-    DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v62);
-    ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v59);
-    DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v60);
-    ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v51);
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v52);
-    if ( v56 )
+    DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v59);
+    ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v56);
+    DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v57);
+    ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v48);
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v49);
+    if ( v53 )
     {
-      if ( v54 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
+      if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
       {
         McTemplateK0qqxxqq_EtwWriteTransfer(
           (REGHANDLE *)&DxgkControlGuid_Context,
-          v45,
-          v47,
-          *(_DWORD *)v54,
-          *(_DWORD *)(v54 + 56),
-          *(_QWORD *)(v54 + 80),
-          *(_QWORD *)(v54 + 88),
-          *(_DWORD *)(v54 + 1096),
-          *v55);
+          v42,
+          v44,
+          *(_DWORD *)v51,
+          *(_DWORD *)(v51 + 56),
+          *(_QWORD *)(v51 + 80),
+          *(_QWORD *)(v51 + 88),
+          *(_DWORD *)(v51 + 1096),
+          *v52);
       }
     }
-    else if ( v54 && (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
+    else if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x80u) != 0LL )
     {
       McTemplateK0qpqqqqpp_EtwWriteTransfer(
         (REGHANDLE *)&DxgkControlGuid_Context,
-        v45,
-        v47,
-        *(_DWORD *)v54,
-        *(_QWORD *)(v54 + 8),
-        *(_DWORD *)(v54 + 16),
-        *(_DWORD *)(v54 + 84),
-        *(_DWORD *)(v54 + 88),
-        *v55,
-        *(_DWORD *)(v54 + 20),
-        *(_DWORD *)(v54 + 24));
+        v42,
+        v44,
+        *(_DWORD *)v51,
+        *(_QWORD *)(v51 + 8),
+        *(_DWORD *)(v51 + 16),
+        *(_DWORD *)(v51 + 84),
+        *(_DWORD *)(v51 + 88),
+        *v52,
+        *(_DWORD *)(v51 + 20),
+        *(_DWORD *)(v51 + 24));
     }
     if ( (qword_1401694D0 & 2) != 0 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v46, &EventProfilerExit, v47, v52);
+      McTemplateK0q_EtwWriteTransfer(v43, &EventProfilerExit, v44, v49);
     }
     return 3221225473LL;
   }

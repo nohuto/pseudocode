@@ -12,16 +12,16 @@
 __int64 __fastcall NtfsMasterIrpSyncCompletionRoutine(__int64 a1, _IRP *a2, __int64 a3)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // r14
-  int Status; // edx
+  NTSTATUS Status; // edx
   __int64 v8; // rcx
-  NTSTATUS v9; // ecx
-  signed int v11; // ebx
+  int v9; // ecx
+  int v11; // ebx
   _WORD *VcbFromDeviceObject; // rax
   int v13; // r8d
 
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   Status = a2->IoStatus.Status;
-  if ( Status == -1073741670 && (*(_DWORD *)a3 & 2) != 0 && CurrentStackLocation->MajorFunction == 3 )
+  if ( Status == STATUS_INSUFFICIENT_RESOURCES && (*(_DWORD *)a3 & 2) != 0 && CurrentStackLocation->MajorFunction == 3 )
   {
     ++NtfsFailedHandedOffPagingReads;
   }

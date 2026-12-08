@@ -25,7 +25,7 @@ __int64 __fastcall IoSetDiskIoAttributionFromThread(__int64 a1, struct _KTHREAD 
   _QWORD *Object; // rdi
   unsigned int v3; // ebx
   int v4; // ebp
-  __int64 Process; // rdx
+  _KPROCESS *Process; // rdx
   _KPROCESS *v8; // rsi
   __int64 v9; // r14
   KIRQL v11; // al
@@ -65,8 +65,8 @@ LABEL_14:
 LABEL_21:
     if ( a2 == KeGetCurrentThread() )
     {
-      Process = (__int64)a2->ApcState.Process;
-      if ( (_KPROCESS *)Process != a2->Process && (int)IopSetDiskIoAttributionFromProcess(a1, Process) >= 0 )
+      Process = a2->ApcState.Process;
+      if ( Process != a2->Process && (int)IopSetDiskIoAttributionFromProcess(a1, (__int64)Process) >= 0 )
       {
         goto LABEL_7;
       }

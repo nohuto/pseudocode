@@ -13,14 +13,14 @@
  *     PpmPerfArbitratorApplyProcessorState
  */
 
-__int64 __fastcall PoSetProcessorQos(__int64 a1, int a2)
+__int64 __fastcall PoSetProcessorQos(struct _KPRCB *a1, int a2)
 {
   __int64 v2; // rdi
   bool v3; // r15
   char v4; // r14
   unsigned __int8 v6; // bp
-  __int64 v7; // rsi
-  int v8; // eax
+  _PROC_PERF_CONSTRAINT *Constraint; // rsi
+  int QosEquivalencyMask; // eax
   bool v9; // zf
   LARGE_INTEGER PerformanceCounter; // r8
   unsigned __int64 v12; // rdx
@@ -34,50 +34,52 @@ __int64 __fastcall PoSetProcessorQos(__int64 a1, int a2)
   v3 = 0;
   v4 = 0;
   v6 = 1;
-  if ( a2 == *(_DWORD *)(a1 + 35392) )
+  if ( a2 == a1->PowerState.RequestedQosClass )
   {
     return 1LL;
   }
-  v7 = *(_QWORD *)(a1 + 35256);
-  if ( v7 && *(_BYTE *)(v7 + 141) )
+  Constraint = a1->PowerState.CheckContext.Constraint;
+  if ( Constraint && Constraint->UseQosUpdateLock )
   {
     v4 = 1;
     v3 = KeDisableInterrupts();
-    KxAcquireSpinLock((PKSPIN_LOCK)(v7 + 144));
+    KxAcquireSpinLock(&Constraint->QosUpdateLock);
   }
-  v8 = *(unsigned __int16 *)(a1 + 35400);
-  if ( _bittest(&v8, v2) )
+  QosEquivalencyMask = a1->PowerState.QosEquivalencyMask;
+  if ( _bittest(&QosEquivalencyMask, v2) )
   {
     goto LABEL_6;
   }
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
-  v12 = PerformanceCounter.QuadPart - *(_QWORD *)(a1 + 35376);
-  if ( !PpmPerfQosHysteresis[7 * v2 + *(int *)(a1 + 35392)] || v12 >= *(_QWORD *)(a1 + 35384) || *(_BYTE *)(a1 + 35342) )
+  v12 = PerformanceCounter.QuadPart - a1->PowerState.LastQosTransitionTime;
+  if ( !PpmPerfQosHysteresis[7 * v2 + (int)a1->PowerState.RequestedQosClass]
+    || v12 >= a1->PowerState.QosTransitionHysteresis
+    || a1->PowerState.LongPriorQosPeriod )
   {
-    v13 = 2LL * *(_QWORD *)(a1 + 35384);
-    *(LARGE_INTEGER *)(a1 + 35376) = PerformanceCounter;
-    *(_BYTE *)(a1 + 35342) = v12 >= v13;
+    v13 = 2 * a1->PowerState.QosTransitionHysteresis;
+    a1->PowerState.LastQosTransitionTime = PerformanceCounter.QuadPart;
+    a1->PowerState.LongPriorQosPeriod = v12 >= v13;
 LABEL_6:
     v9 = PpmPerfVmQosSupported == 0;
-    *(_DWORD *)(a1 + 35392) = v2;
+    a1->PowerState.RequestedQosClass = v2;
     if ( v9 )
     {
       PpmPerfArbitratorApplyProcessorState(a1, 1u, 0);
     }
     else
     {
-      *(_DWORD *)(a1 + 35396) = v2;
+      a1->PowerState.ResolvedQosClass = v2;
       PpmHvSetVirtualProcessorQos(a1, v2);
-      PpmEventVpQosChange(a1);
+      PpmEventVpQosChange((__int64)a1);
     }
-    *(_BYTE *)(a1 + 236) = v2;
+    LOBYTE(a1->PrcbFlags.PrcbFlags) = v2;
     goto LABEL_9;
   }
   v6 = 0;
 LABEL_9:
   if ( v4 )
   {
-    KxReleaseSpinLock((volatile signed __int64 *)(v7 + 144));
+    KxReleaseSpinLock((volatile signed __int64 *)&Constraint->QosUpdateLock);
     if ( v3 )
     {
       CurrentPrcb = KeGetCurrentPrcb();

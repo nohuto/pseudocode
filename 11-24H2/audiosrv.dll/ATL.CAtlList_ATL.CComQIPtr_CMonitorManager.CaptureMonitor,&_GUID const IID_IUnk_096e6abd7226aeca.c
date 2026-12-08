@@ -37,7 +37,9 @@ _QWORD *__fastcall ATL::CAtlList<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,
   }
   v9 = *(_QWORD **)(a1 + 32);
   v10 = *v9;
-  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(v9 + 2, a2);
+  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+    v9 + 2,
+    (struct IAudioEndpointVolumeCallback *)a2);
   *(_QWORD *)(a1 + 32) = v10;
   result = v9;
   *v9 = 0LL;

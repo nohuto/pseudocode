@@ -21,7 +21,7 @@ __int64 __fastcall UwpWindowWrapperBase::get_ExperienceId(UwpWindowWrapperBase *
   v2 = (char *)this - 8;
   (*(void (__fastcall **)(_QWORD, PSRWLOCK *))(**((_QWORD **)this + 34) + 216LL))(*((_QWORD *)this + 34), &SRWLock);
   v3 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v6,
+                     (struct tagRECT *)v6,
                      (__int64)v2,
                      (__int64)&v8);
   v4 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_203093511f95463d7d1c677a7846780f___(v3);

@@ -37,58 +37,56 @@ __int64 __fastcall SubmitPresentHistoryTokenPreparation(
 {
   __int64 v6; // rdi
   __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r8
+  __int64 v12; // r8
   __int64 CurrentProcess; // rax
   unsigned int ProcessSessionId; // eax
-  BOOL v16; // r12d
-  struct _LUID v17; // rbx
+  BOOL v15; // r12d
+  struct _LUID v16; // rbx
+  __int64 v17; // rcx
   __int64 v18; // rcx
-  __int64 v19; // rcx
   int SwapChainBindingStatus; // eax
-  int v21; // ebx
-  __int64 v22; // rbx
+  int v20; // ebx
+  __int64 v21; // rbx
+  __int64 v22; // rcx
   __int64 v23; // rcx
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  __int64 v26; // rdx
-  __int64 v27; // rax
+  __int64 v24; // r8
+  __int64 v25; // rax
   __int64 ProcessDxgProcess; // rax
-  struct DXGPROCESS *v29; // rdi
-  struct DXGPROCESS *v30; // r12
-  struct DXGGLOBAL *v31; // rax
-  struct DXGGLOBAL *v32; // rbx
-  void *v33; // rcx
-  struct _DXGSHAREDSYNCOBJECT *v34; // rdi
+  struct DXGPROCESS *v27; // rdi
+  struct DXGPROCESS *v28; // r12
+  struct DXGGLOBAL *v29; // rax
+  struct DXGGLOBAL *v30; // rbx
+  void *v31; // rcx
+  struct _DXGSHAREDSYNCOBJECT *v32; // rdi
   UINT64 FenceValue; // rax
-  struct DXGADAPTER *v36; // rcx
-  __int64 v38; // rcx
+  struct DXGADAPTER *v34; // rcx
+  __int64 v36; // rcx
+  __int64 v37; // rcx
+  __int64 v38; // r8
   __int64 v39; // rcx
-  __int64 v40; // r8
+  const char *v40; // rdx
   __int64 v41; // rcx
-  const char *v42; // rdx
-  __int64 v43; // rcx
-  NTSTATUS v44; // eax
-  unsigned __int32 v45; // r13d
-  const char *v46; // rdx
-  const char *v47; // rdx
+  NTSTATUS v42; // eax
+  unsigned __int32 v43; // r13d
+  const char *v44; // rdx
+  const char *v45; // rdx
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rbx
   KSPIN_LOCK *Global; // rax
-  const char *v51; // rdx
+  const char *v49; // rdx
   PVOID Object; // [rsp+50h] [rbp-49h] BYREF
   _OBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+58h] [rbp-41h] BYREF
-  struct DXGGLOBAL *v54; // [rsp+60h] [rbp-39h] BYREF
-  char v55; // [rsp+68h] [rbp-31h]
-  int v56; // [rsp+88h] [rbp-11h] BYREF
-  struct _D3DKMT_PRESENTHISTORYTOKEN *v57; // [rsp+90h] [rbp-9h]
-  struct DXGADAPTERSTOPRESETLOCKSHARED *v58; // [rsp+98h] [rbp-1h]
-  struct COREDEVICEACCESS *v59; // [rsp+A0h] [rbp+7h]
-  PVOID v60; // [rsp+F0h] [rbp+57h] BYREF
-  PVOID v61; // [rsp+F8h] [rbp+5Fh]
-  struct DXGADAPTER *v62; // [rsp+100h] [rbp+67h]
+  struct DXGGLOBAL *v52; // [rsp+60h] [rbp-39h] BYREF
+  char v53; // [rsp+68h] [rbp-31h]
+  int v54; // [rsp+88h] [rbp-11h] BYREF
+  struct _D3DKMT_PRESENTHISTORYTOKEN *v55; // [rsp+90h] [rbp-9h]
+  struct DXGADAPTERSTOPRESETLOCKSHARED *v56; // [rsp+98h] [rbp-1h]
+  struct COREDEVICEACCESS *v57; // [rsp+A0h] [rbp+7h]
+  PVOID v58; // [rsp+F0h] [rbp+57h] BYREF
+  PVOID v59; // [rsp+F8h] [rbp+5Fh]
+  struct DXGADAPTER *v60; // [rsp+100h] [rbp+67h]
 
-  v62 = a3;
+  v60 = a3;
   v6 = *((_QWORD *)a3 + 397);
   if ( v6 != -976 && *(struct _KTHREAD **)(v6 + 984) == KeGetCurrentThread() )
   {
@@ -108,23 +106,23 @@ __int64 __fastcall SubmitPresentHistoryTokenPreparation(
   KeEnterCriticalRegion();
   if ( !ExTryAcquirePushLockSharedEx((PULONG_PTR)(v6 + 976), 0) )
   {
-    DXGPUSHLOCK::LogEvent((DXGPUSHLOCK *)(v6 + 976), v11, v13);
+    DXGPUSHLOCK::LogEvent((DXGPUSHLOCK *)(v6 + 976), v11, v12);
     ExAcquirePushLockSharedEx((PULONG_PTR)(v6 + 976), 0);
   }
   _InterlockedIncrement((volatile signed __int32 *)(v6 + 992));
-  CurrentProcess = PsGetCurrentProcess(v12, v11);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessSessionId = PsGetProcessSessionId(CurrentProcess);
-  v16 = ProcessSessionId < *(_DWORD *)(v6 + 1008) && *(_QWORD *)(*(_QWORD *)(v6 + 1016) + 8LL * ProcessSessionId);
+  v15 = ProcessSessionId < *(_DWORD *)(v6 + 1008) && *(_QWORD *)(*(_QWORD *)(v6 + 1016) + 8LL * ProcessSessionId);
   _InterlockedDecrement((volatile signed __int32 *)(v6 + 992));
   ExReleasePushLockSharedEx((PULONG_PTR)(v6 + 976), 0);
   KeLeaveCriticalRegion();
-  v17 = *(struct _LUID *)((char *)a3 + 412);
+  v16 = *(struct _LUID *)((char *)a3 + 412);
   if ( *((_BYTE *)this + 16) )
   {
-    v18 = *((_QWORD *)this + 1) + 136LL;
+    v17 = *((_QWORD *)this + 1) + 136LL;
     *((_BYTE *)this + 16) = 0;
-    _InterlockedDecrement((volatile signed __int32 *)(v18 + 16));
-    ExReleasePushLockSharedEx((PULONG_PTR)v18, 0);
+    _InterlockedDecrement((volatile signed __int32 *)(v17 + 16));
+    ExReleasePushLockSharedEx((PULONG_PTR)v17, 0);
     KeLeaveCriticalRegion();
     DXGADAPTER::ReleaseReference(*((DXGADAPTER **)this + 1));
   }
@@ -133,11 +131,11 @@ __int64 __fastcall SubmitPresentHistoryTokenPreparation(
     WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)a2 + 8, 0LL, 0LL);
     WdLogGlobalForLineNumber = 7802;
   }
-  v19 = *((_QWORD *)a2 + 3);
+  v18 = *((_QWORD *)a2 + 3);
   *((_BYTE *)a2 + 32) = 0;
-  if ( KeGetCurrentThread() != *(struct _KTHREAD **)(v19 + 184) )
+  if ( KeGetCurrentThread() != *(struct _KTHREAD **)(v18 + 184) )
   {
-    DXGADAPTER::ReleaseCoreResource((PERESOURCE *)v19, *((const char **)a2 + 5));
+    DXGADAPTER::ReleaseCoreResource((PERESOURCE *)v18, *((const char **)a2 + 5));
   }
   *((_QWORD *)a2 + 5) = 0LL;
   if ( *((_BYTE *)a2 + 144) )
@@ -147,19 +145,19 @@ __int64 __fastcall SubmitPresentHistoryTokenPreparation(
       WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)a2 + 72, 0LL, 0LL);
       WdLogGlobalForLineNumber = 7802;
     }
-    v43 = *((_QWORD *)a2 + 11);
+    v41 = *((_QWORD *)a2 + 11);
     *((_BYTE *)a2 + 96) = 0;
-    if ( KeGetCurrentThread() != *(struct _KTHREAD **)(v43 + 184) )
+    if ( KeGetCurrentThread() != *(struct _KTHREAD **)(v41 + 184) )
     {
-      DXGADAPTER::ReleaseCoreResource((PERESOURCE *)v43, *((const char **)a2 + 13));
+      DXGADAPTER::ReleaseCoreResource((PERESOURCE *)v41, *((const char **)a2 + 13));
     }
     *((_QWORD *)a2 + 13) = 0LL;
   }
   if ( !Handle )
   {
 LABEL_17:
-    SwapChainBindingStatus = DxgkQuerySwapChainBindingStatus(v16, v17, a4);
-    v21 = SwapChainBindingStatus;
+    SwapChainBindingStatus = DxgkQuerySwapChainBindingStatus(v15, v16, a4);
+    v20 = SwapChainBindingStatus;
     if ( SwapChainBindingStatus < 0 )
     {
       if ( SwapChainBindingStatus != -1071775733 && SwapChainBindingStatus != -1071775730 )
@@ -169,10 +167,10 @@ LABEL_17:
       }
       goto LABEL_70;
     }
-    v56 = -1073741823;
-    v57 = a4;
-    v58 = this;
-    v59 = a2;
+    v54 = -1073741823;
+    v55 = a4;
+    v56 = this;
+    v57 = a2;
     if ( !a4 )
     {
       WdLogSingleEntry0(1LL);
@@ -182,11 +180,11 @@ LABEL_17:
     if ( !*((_BYTE *)this + 16) )
     {
       _InterlockedIncrement64((volatile signed __int64 *)(*((_QWORD *)this + 1) + 24LL));
-      v22 = *((_QWORD *)this + 1);
+      v21 = *((_QWORD *)this + 1);
       *(_QWORD *)this = -1LL;
       KeEnterCriticalRegion();
-      ExAcquirePushLockSharedEx((PULONG_PTR)(v22 + 136), 0);
-      _InterlockedIncrement((volatile signed __int32 *)(v22 + 152));
+      ExAcquirePushLockSharedEx((PULONG_PTR)(v21 + 136), 0);
+      _InterlockedIncrement((volatile signed __int32 *)(v21 + 152));
       *((_BYTE *)this + 16) = 1;
     }
     if ( *((_BYTE *)a2 + 144) )
@@ -196,14 +194,14 @@ LABEL_17:
         WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)a2 + 72, 0LL, 0LL);
         WdLogGlobalForLineNumber = 7687;
       }
-      v38 = *((_QWORD *)a2 + 11);
-      if ( KeGetCurrentThread() != *(struct _KTHREAD **)(v38 + 184) )
+      v36 = *((_QWORD *)a2 + 11);
+      if ( KeGetCurrentThread() != *(struct _KTHREAD **)(v36 + 184) )
       {
-        if ( !KeReadStateEvent((PRKEVENT)(v38 + 48)) )
+        if ( !KeReadStateEvent((PRKEVENT)(v36 + 48)) )
         {
           if ( bTracingEnabled && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
           {
-            McTemplateK0q_EtwWriteTransfer(v39, &EventBlockThread, v40, 72);
+            McTemplateK0q_EtwWriteTransfer(v37, &EventBlockThread, v38, 72);
           }
           KeWaitForSingleObject((PVOID)(*((_QWORD *)a2 + 11) + 48LL), Executive, 0, 0, 0LL);
         }
@@ -218,11 +216,11 @@ LABEL_17:
           WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)a2 + 72, 0LL, 0LL);
           WdLogGlobalForLineNumber = 7802;
         }
-        v41 = *((_QWORD *)a2 + 11);
+        v39 = *((_QWORD *)a2 + 11);
         *((_BYTE *)a2 + 96) = 0;
-        if ( KeGetCurrentThread() != *(struct _KTHREAD **)(v41 + 184) )
+        if ( KeGetCurrentThread() != *(struct _KTHREAD **)(v39 + 184) )
         {
-          DXGADAPTER::ReleaseCoreResource((PERESOURCE *)v41, *((const char **)a2 + 13));
+          DXGADAPTER::ReleaseCoreResource((PERESOURCE *)v39, *((const char **)a2 + 13));
         }
         *((_QWORD *)a2 + 13) = 0LL;
         goto LABEL_58;
@@ -233,14 +231,14 @@ LABEL_17:
       WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)a2 + 8, 0LL, 0LL);
       WdLogGlobalForLineNumber = 7687;
     }
-    v23 = *((_QWORD *)a2 + 3);
-    if ( KeGetCurrentThread() != *(struct _KTHREAD **)(v23 + 184) )
+    v22 = *((_QWORD *)a2 + 3);
+    if ( KeGetCurrentThread() != *(struct _KTHREAD **)(v22 + 184) )
     {
-      if ( !KeReadStateEvent((PRKEVENT)(v23 + 48)) )
+      if ( !KeReadStateEvent((PRKEVENT)(v22 + 48)) )
       {
         if ( bTracingEnabled && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
         {
-          McTemplateK0q_EtwWriteTransfer(v24, &EventBlockThread, v25, 72);
+          McTemplateK0q_EtwWriteTransfer(v23, &EventBlockThread, v24, 72);
         }
         KeWaitForSingleObject((PVOID)(*((_QWORD *)a2 + 3) + 48LL), Executive, 0, 0, 0LL);
       }
@@ -248,8 +246,7 @@ LABEL_17:
     }
     *((_QWORD *)a2 + 5) = 0LL;
     *((_BYTE *)a2 + 32) = 1;
-    v26 = *(unsigned int *)(*((_QWORD *)a2 + 17) + 608LL);
-    if ( (_DWORD)v26 != 1 )
+    if ( *(_DWORD *)(*((_QWORD *)a2 + 17) + 608LL) != 1 )
     {
       COREACCESS::Release((struct COREDEVICEACCESS *)((char *)a2 + 8));
       if ( *((_BYTE *)a2 + 144) )
@@ -269,25 +266,25 @@ LABEL_58:
         0LL,
         0LL,
         0LL);
-      COREDEVICEACCESS::AcquireSharedUncheck(a2, v42);
-      TOKEN_BINDING_GUARD::~TOKEN_BINDING_GUARD((TOKEN_BINDING_GUARD *)&v56);
+      COREDEVICEACCESS::AcquireSharedUncheck(a2, v40);
+      TOKEN_BINDING_GUARD::~TOKEN_BINDING_GUARD((TOKEN_BINDING_GUARD *)&v54);
       return 3221226166LL;
     }
-    v21 = 0;
+    v20 = 0;
     if ( a4->Model != D3DKMT_PM_REDIRECTED_FLIP || !*((_QWORD *)&a4->Token.SurfaceComplete + 16) )
     {
-      return (unsigned int)v21;
+      return (unsigned int)v20;
     }
-    v27 = PsGetCurrentProcess(v23, v26);
-    ProcessDxgProcess = PsGetProcessDxgProcess(v27);
-    v29 = (struct DXGPROCESS *)ProcessDxgProcess;
+    v25 = PsGetCurrentProcess();
+    ProcessDxgProcess = PsGetProcessDxgProcess(v25);
+    v27 = (struct DXGPROCESS *)ProcessDxgProcess;
     if ( !ProcessDxgProcess || (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) != 0 )
     {
       Current = DXGTHREAD::GetCurrent();
       if ( Current )
       {
-        v30 = (struct DXGPROCESS *)*((_QWORD *)Current + 3);
-        if ( v30 )
+        v28 = (struct DXGPROCESS *)*((_QWORD *)Current + 3);
+        if ( v28 )
         {
           goto LABEL_34;
         }
@@ -296,8 +293,8 @@ LABEL_58:
       {
         CurrentThread = KeGetCurrentThread();
         Global = (KSPIN_LOCK *)DXGGLOBAL::GetGlobal();
-        v30 = DXGGLOBAL::SearchDxgThreadList(Global, CurrentThread);
-        if ( v30 )
+        v28 = DXGGLOBAL::SearchDxgThreadList(Global, CurrentThread);
+        if ( v28 )
         {
           goto LABEL_34;
         }
@@ -315,20 +312,20 @@ LABEL_58:
           0LL);
       }
     }
-    v30 = v29;
+    v28 = v27;
 LABEL_34:
     HandleInformation = 0LL;
-    v31 = DXGGLOBAL::GetGlobal();
-    v54 = v31;
-    v55 = 0;
-    if ( !v31 )
+    v29 = DXGGLOBAL::GetGlobal();
+    v52 = v29;
+    v53 = 0;
+    if ( !v29 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 3066;
       DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_pGlobal != NULL", 3066LL, 0LL, 0LL, 0LL, 0LL);
-      v31 = 0LL;
+      v29 = 0LL;
     }
-    if ( ExIsResourceAcquiredSharedLite(*((PERESOURCE *)v31 + 75)) )
+    if ( ExIsResourceAcquiredSharedLite(*((PERESOURCE *)v29 + 75)) )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 3071;
@@ -343,97 +340,97 @@ LABEL_34:
         0LL,
         0LL);
     }
-    v32 = v54;
+    v30 = v52;
     KeEnterCriticalRegion();
-    ExAcquireResourceSharedLite(*((PERESOURCE *)v32 + 75), 1u);
-    v33 = (void *)*((_QWORD *)&a4->Token.SurfaceComplete + 16);
-    v55 = 1;
+    ExAcquireResourceSharedLite(*((PERESOURCE *)v30 + 75), 1u);
+    v31 = (void *)*((_QWORD *)&a4->Token.SurfaceComplete + 16);
+    v53 = 1;
     Object = 0LL;
-    v21 = ObReferenceObjectByHandle(v33, 0x20000u, g_pDxgkSharedSyncObjectType, 1, &Object, &HandleInformation);
-    if ( v21 < 0 )
+    v20 = ObReferenceObjectByHandle(v31, 0x20000u, g_pDxgkSharedSyncObjectType, 1, &Object, &HandleInformation);
+    if ( v20 < 0 )
     {
       WdLogSingleEntry1(3LL, *((_QWORD *)&a4->Token.SurfaceComplete + 16));
       WdLogGlobalForLineNumber = 930;
     }
     else
     {
-      v34 = (struct _DXGSHAREDSYNCOBJECT *)Object;
+      v32 = (struct _DXGSHAREDSYNCOBJECT *)Object;
       FenceValue = *(_QWORD *)(*(_QWORD *)Object + 120LL);
       if ( FenceValue <= a4->Token.Flip.FenceValue )
       {
         FenceValue = a4->Token.Flip.FenceValue;
       }
-      v36 = v62;
+      v34 = v60;
       *(_QWORD *)(*(_QWORD *)Object + 120LL) = FenceValue;
       *((_QWORD *)&a4->Token.SurfaceComplete + 16) = 0LL;
-      if ( *((_BYTE *)v36 + 209) )
+      if ( *((_BYTE *)v34 + 209) )
       {
-        v21 = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSetRedirectedFlipFenceValue(
-                (struct DXGADAPTER *)((char *)v36 + 4712),
-                v30,
-                v34,
+        v20 = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSetRedirectedFlipFenceValue(
+                (struct DXGADAPTER *)((char *)v34 + 4712),
+                v28,
+                v32,
                 a4->Token.Flip.FenceValue);
-        if ( v21 < 0 )
+        if ( v20 < 0 )
         {
-          ObfDereferenceObject(v34);
-          if ( v55 )
+          ObfDereferenceObject(v32);
+          if ( v53 )
           {
-            DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)&v54);
+            DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)&v52);
           }
-          TOKEN_BINDING_GUARD::~TOKEN_BINDING_GUARD((TOKEN_BINDING_GUARD *)&v56);
-          return (unsigned int)v21;
+          TOKEN_BINDING_GUARD::~TOKEN_BINDING_GUARD((TOKEN_BINDING_GUARD *)&v54);
+          return (unsigned int)v20;
         }
       }
-      ObfDereferenceObject(v34);
+      ObfDereferenceObject(v32);
     }
-    if ( v55 )
+    if ( v53 )
     {
-      v55 = 0;
-      ExReleaseResourceLite(*((PERESOURCE *)v54 + 75));
+      v53 = 0;
+      ExReleaseResourceLite(*((PERESOURCE *)v52 + 75));
       KeLeaveCriticalRegion();
     }
-    if ( v21 >= 0 )
+    if ( v20 >= 0 )
     {
-      return (unsigned int)v21;
+      return (unsigned int)v20;
     }
     DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED(this);
     COREDEVICEACCESS::Release(a2);
     DxgkCancelSwapChainBinding(a4);
 LABEL_70:
     DXGADAPTERSTOPRESETLOCKSHARED::Acquire(this);
-    COREDEVICEACCESS::AcquireSharedUncheck(a2, v46);
-    return (unsigned int)v21;
+    COREDEVICEACCESS::AcquireSharedUncheck(a2, v44);
+    return (unsigned int)v20;
   }
-  v60 = 0LL;
-  v44 = ObReferenceObjectByHandle((HANDLE)Handle, 2u, (POBJECT_TYPE)ExSemaphoreObjectType, 1, &v60, 0LL);
-  v45 = v44;
-  v61 = v60;
-  if ( v44 < 0 )
+  v58 = 0LL;
+  v42 = ObReferenceObjectByHandle((HANDLE)Handle, 2u, (POBJECT_TYPE)ExSemaphoreObjectType, 1, &v58, 0LL);
+  v43 = v42;
+  v59 = v58;
+  if ( v42 < 0 )
   {
-    WdLogSingleEntry1(4LL, v44);
+    WdLogSingleEntry1(4LL, v42);
     WdLogGlobalForLineNumber = 817;
     DXGADAPTERSTOPRESETLOCKSHARED::Acquire(this);
-    COREDEVICEACCESS::AcquireSharedUncheck(a2, v47);
-    return v45;
+    COREDEVICEACCESS::AcquireSharedUncheck(a2, v45);
+    return v43;
   }
   else
   {
     if ( !a6 )
     {
       Handle = -20000000LL;
-      KeWaitForSingleObject(v60, Executive, 0, 1u, (PLARGE_INTEGER)&Handle);
+      KeWaitForSingleObject(v58, Executive, 0, 1u, (PLARGE_INTEGER)&Handle);
 LABEL_68:
-      ObfDereferenceObject(v61);
+      ObfDereferenceObject(v59);
       goto LABEL_17;
     }
     Handle = 0LL;
-    if ( KeWaitForSingleObject(v60, Executive, 0, 1u, (PLARGE_INTEGER)&Handle) != STATUS_TIMEOUT )
+    if ( KeWaitForSingleObject(v58, Executive, 0, 1u, (PLARGE_INTEGER)&Handle) != STATUS_TIMEOUT )
     {
       goto LABEL_68;
     }
-    ObfDereferenceObject(v61);
+    ObfDereferenceObject(v59);
     DXGADAPTERSTOPRESETLOCKSHARED::Acquire(this);
-    COREDEVICEACCESS::AcquireSharedUncheck(a2, v51);
+    COREDEVICEACCESS::AcquireSharedUncheck(a2, v49);
     return 3223191810LL;
   }
 }

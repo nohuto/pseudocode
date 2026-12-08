@@ -39,7 +39,7 @@ __int64 __fastcall RtlRemoveDynamicEHContinuationTarget(__int64 *a1, unsigned __
   {
     return 3221226021LL;
   }
-  RtlAvlRemoveNode(a1, (__int64)v2);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)a1, (__int64)v2);
   ExFreePoolWithTag(v2, 0);
   return 0LL;
 }

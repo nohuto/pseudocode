@@ -44,7 +44,7 @@ __int64 __fastcall PsSetProcessTelemetryAppState(PEPROCESS Process, int a2)
     v5 = *((_QWORD *)&v13 + 1);
     v6 = 0;
     v7 = *((_QWORD *)&v13 + 1) - (unsigned __int64)Process[3].SchedulingGroup - v14;
-    PspLockProcessExclusive((__int64)Process, (__int64)CurrentThread);
+    PspLockProcessExclusive((__int64)Process, CurrentThread);
     ReadyTime = Process[3].ReadyTime;
     v9 = v13;
     v10 = ReadyTime >> 61;

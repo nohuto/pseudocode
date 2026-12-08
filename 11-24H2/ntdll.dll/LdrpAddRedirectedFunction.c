@@ -37,7 +37,7 @@ __int64 __fastcall LdrpAddRedirectedFunction(__int64 a1, int a2)
   __int64 v18; // rax
   int v20; // [rsp+28h] [rbp-E0h] BYREF
   __int128 v21; // [rsp+30h] [rbp-D8h] BYREF
-  UNICODE_STRING v22; // [rsp+40h] [rbp-C8h] BYREF
+  __m128i v22; // [rsp+40h] [rbp-C8h] BYREF
   _STRING DestinationString_8; // [rsp+50h] [rbp-B8h] BYREF
   __m128i v24; // [rsp+68h] [rbp-A0h] BYREF
   _WORD v25[128]; // [rsp+78h] [rbp-90h] BYREF
@@ -66,15 +66,15 @@ __int64 __fastcall LdrpAddRedirectedFunction(__int64 a1, int a2)
       if ( inited >= 0 )
       {
         v6 = v24;
-        v22 = (UNICODE_STRING)v24;
+        v22 = v24;
         if ( (v20 & 0x20) == 0 )
         {
-          LdrpGetBaseNameFromFullName((__int64)&v22, (__int64)&v22);
-          v6 = (__m128i)v22;
+          LdrpGetBaseNameFromFullName((UNICODE_STRING *)&v22, (UNICODE_STRING *)&v22);
+          v6 = v22;
         }
         *((_QWORD *)&v21 + 1) = *(_QWORD *)(a1 + 8);
         LODWORD(v21) = LdrpHashAsciizString(*((char **)&v21 + 1));
-        v7 = LdrpHashUnicodeString(&v22.Length);
+        v7 = LdrpHashUnicodeString((unsigned __int16 *)&v22);
         Root = (__int64)LdrpRedirectionTree.Root;
         DWORD1(v21) = v7;
         if ( (*(_BYTE *)&LdrpRedirectionTree.0 & 1) != 0 )
@@ -121,7 +121,7 @@ __int64 __fastcall LdrpAddRedirectedFunction(__int64 a1, int a2)
             inited = -1073739509;
             goto LABEL_43;
           }
-          v6 = (__m128i)v22;
+          v6 = v22;
         }
         Heap = (char *)RtlAllocateHeap(LdrpHeap, NtdllBaseTag + 0x40000, (unsigned __int16)_mm_cvtsi128_si32(v6) + 74LL);
         v13 = (_RTL_BALANCED_NODE *)Heap;

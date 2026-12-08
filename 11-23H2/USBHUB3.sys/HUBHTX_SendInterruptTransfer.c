@@ -90,7 +90,7 @@ NTSTATUS __fastcall HUBHTX_SendInterruptTransfer(__int64 a1)
     WdfDriverGlobals,
     v1,
     v18);
-  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(), __int64))(WdfFunctions_01015 + 2080))(
+  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(__int64, __int64, __int64, __int64), __int64))(WdfFunctions_01015 + 2080))(
     WdfDriverGlobals,
     v1,
     HUBHTX_SendInterruptTransferComplete,

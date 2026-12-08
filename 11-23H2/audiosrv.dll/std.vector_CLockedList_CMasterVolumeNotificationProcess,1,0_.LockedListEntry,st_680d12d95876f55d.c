@@ -7,7 +7,7 @@
  */
 
 _DWORD *__fastcall std::vector<CLockedList<CMasterVolumeNotificationProcess,1,0>::LockedListEntry,std::allocator<CLockedList<CMasterVolumeNotificationProcess,1,0>::LockedListEntry>>::emplace_back<CMasterVolumeNotificationProcess &,int>(
-        __int64 a1,
+        _RTL_CRITICAL_SECTION *a1,
         _DWORD *a2,
         int *a3)
 {
@@ -15,8 +15,8 @@ _DWORD *__fastcall std::vector<CLockedList<CMasterVolumeNotificationProcess,1,0>
   _DWORD *result; // rax
   int v6; // r8d
 
-  v4 = *(_QWORD *)(a1 + 8);
-  if ( v4 == *(_QWORD *)(a1 + 16) )
+  v4 = *(_QWORD *)&a1->LockCount;
+  if ( (HANDLE)v4 == a1->OwningThread )
   {
     return std::vector<CLockedList<CMasterVolumeNotificationProcess,1,0>::LockedListEntry,std::allocator<CLockedList<CMasterVolumeNotificationProcess,1,0>::LockedListEntry>>::_Emplace_reallocate<CMasterVolumeNotificationProcess &,int>(
              (char **)a1,
@@ -27,7 +27,7 @@ _DWORD *__fastcall std::vector<CLockedList<CMasterVolumeNotificationProcess,1,0>
   v6 = *a3;
   *(_DWORD *)v4 = *a2;
   *(_DWORD *)(v4 + 4) = v6;
-  result = *(_DWORD **)(a1 + 8);
-  *(_QWORD *)(a1 + 8) = result + 2;
+  result = *(_DWORD **)&a1->LockCount;
+  *(_QWORD *)&a1->LockCount = result + 2;
   return result;
 }

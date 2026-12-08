@@ -49,7 +49,7 @@ LABEL_9:
     }
     v11 = CcReferenceSharedCacheMapFileObject(a2);
     v12 = *(_QWORD *)(v11 + 24);
-    ObFastDereferenceObjectDeferDelete((signed __int64 *)(a2 + 96), v11, 0x63536343u);
+    ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(a2 + 96), v11, 0x63536343u);
     v13 = ((*(_QWORD *)(a2 + 8) & 0xFFFLL) != 0) + (*(__int64 *)(a2 + 8) >> 12);
     if ( v13 >= ((*(__int64 *)(a1 + 16) >> 12) & 0xFFFFFFFFFFFFFFC0uLL) + 64 )
     {

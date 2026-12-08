@@ -10,17 +10,17 @@
  *     RtlpInterlockedPopEntrySList
  */
 
-__int64 __fastcall CmpComputeComponentHashes(__int16 *a1, __int16 *a2, __int64 a3)
+__int64 __fastcall CmpComputeComponentHashes(UNICODE_STRING *a1, __int16 *a2, __int64 a3)
 {
-  __int16 v3; // di
+  unsigned __int16 Length; // di
   int v5; // r8d
   unsigned __int16 v6; // bx
-  __int16 v7; // r12
-  unsigned __int16 *v8; // r14
+  unsigned __int16 MaximumLength; // r12
+  wchar_t *Buffer; // r14
   char v9; // cl
   __int16 v10; // bp
-  __int16 v11; // ax
-  unsigned __int16 *v12; // r15
+  unsigned __int16 v11; // ax
+  wchar_t *v12; // r15
   __int16 v13; // bp
   __int64 v14; // r11
   __int64 v15; // rdi
@@ -34,7 +34,7 @@ __int64 __fastcall CmpComputeComponentHashes(__int16 *a1, __int16 *a2, __int64 a
   __int64 v24; // rax
   int v25; // r10d
   __int64 v26; // rcx
-  __int16 v27; // r13
+  unsigned __int16 v27; // r13
   __int64 v28; // rax
   __int64 v29; // rcx
   _GENERAL_LOOKASIDE *v30; // r15
@@ -54,27 +54,27 @@ __int64 __fastcall CmpComputeComponentHashes(__int16 *a1, __int16 *a2, __int64 a
   struct _KPRCB *v44; // [rsp+70h] [rbp+8h]
   struct _KPRCB *CurrentPrcb; // [rsp+70h] [rbp+8h]
   _GENERAL_LOOKASIDE *v46; // [rsp+70h] [rbp+8h]
-  __int16 v48; // [rsp+88h] [rbp+20h]
+  unsigned __int16 v48; // [rsp+88h] [rbp+20h]
 
-  v3 = *a1;
-  if ( !*a1 )
+  Length = a1->Length;
+  if ( !a1->Length )
   {
     *a2 = 0;
     return 0LL;
   }
-  v5 = *((_DWORD *)a1 + 1);
-  v6 = *a1;
-  v7 = a1[1];
-  v8 = (unsigned __int16 *)*((_QWORD *)a1 + 1);
+  v5 = *(_DWORD *)(&a1->MaximumLength + 1);
+  v6 = a1->Length;
+  MaximumLength = a1->MaximumLength;
+  Buffer = a1->Buffer;
   v9 = 0;
   v10 = 0;
   v40 = v5;
-  v11 = v7;
+  v11 = MaximumLength;
   v43 = 0;
-  v12 = v8;
+  v12 = Buffer;
 LABEL_3:
   v48 = v11;
-  while ( v3 )
+  while ( Length )
   {
     if ( v10 >= 32 )
     {
@@ -83,7 +83,7 @@ LABEL_3:
     if ( *v12 != 92 )
     {
       ++v12;
-      v3 -= 2;
+      Length -= 2;
       v11 -= 2;
       goto LABEL_3;
     }
@@ -112,7 +112,7 @@ LABEL_3:
       *(_QWORD *)(a3 + 160) = v35;
       v43 = 1;
     }
-    v20 = v6 - v3;
+    v20 = v6 - Length;
     v21 = v10 - 1;
     v22 = v21;
     v23 = v10 - 9;
@@ -123,7 +123,7 @@ LABEL_3:
       *(_WORD *)(v33 + 8 * v34 + 96) = v20;
       *(_WORD *)(v33 + 8 * v34 + 98) = v20;
       *(_DWORD *)(v33 + 8 * v34 + 100) = v5;
-      *(_QWORD *)(v33 + 8 * v34 + 104) = v8;
+      *(_QWORD *)(v33 + 8 * v34 + 104) = Buffer;
     }
     else
     {
@@ -131,14 +131,14 @@ LABEL_3:
       *(_WORD *)(a3 + 8 * v24 + 32) = v20;
       *(_WORD *)(a3 + 8 * v24 + 34) = v20;
       *(_DWORD *)(a3 + 8 * v24 + 36) = v5;
-      *(_QWORD *)(a3 + 8 * v24 + 40) = v8;
+      *(_QWORD *)(a3 + 8 * v24 + 40) = Buffer;
     }
     v25 = 0;
     if ( v20 >= 2u )
     {
       do
       {
-        LODWORD(v38) = *v8;
+        LODWORD(v38) = *Buffer;
         if ( (unsigned int)v38 >= 0x61 )
         {
           if ( (unsigned int)v38 > 0x7A )
@@ -161,7 +161,7 @@ LABEL_3:
             LOWORD(v38) = v38 - 32;
           }
         }
-        ++v8;
+        ++Buffer;
         v20 -= 2;
         v25 = (unsigned __int16)v38 + 37 * v25;
       }
@@ -191,15 +191,15 @@ LABEL_3:
       }
       ++v12;
       v27 -= 2;
-      v3 -= 2;
+      Length -= 2;
     }
-    while ( v3 );
+    while ( Length );
     v9 = v43;
-    v7 = v27;
+    MaximumLength = v27;
     v48 = v27;
     v11 = v27;
-    v6 = v3;
-    v8 = v12;
+    v6 = Length;
+    Buffer = v12;
   }
   v13 = v10 + 1;
   if ( v13 > 8 && !v9 )
@@ -247,24 +247,24 @@ LABEL_31:
     v28 = *(_QWORD *)(a3 + 160);
     v29 = 2 * (v16 + 6LL);
     *(_WORD *)(v28 + 8 * v29) = v6;
-    *(_WORD *)(v28 + 8 * v29 + 2) = v7;
+    *(_WORD *)(v28 + 8 * v29 + 2) = MaximumLength;
     *(_DWORD *)(v28 + 8 * v29 + 4) = v5;
-    *(_QWORD *)(v28 + 8 * v29 + 8) = v8;
+    *(_QWORD *)(v28 + 8 * v29 + 8) = Buffer;
   }
   else
   {
     v17 = 2 * (v14 + 2);
     *(_WORD *)(a3 + 8 * v17) = v6;
-    *(_WORD *)(a3 + 8 * v17 + 2) = v7;
+    *(_WORD *)(a3 + 8 * v17 + 2) = MaximumLength;
     *(_DWORD *)(a3 + 8 * v17 + 4) = v5;
-    *(_QWORD *)(a3 + 8 * v17 + 8) = v8;
+    *(_QWORD *)(a3 + 8 * v17 + 8) = Buffer;
   }
   v18 = 0;
   if ( v6 >= 2u )
   {
     do
     {
-      LODWORD(v36) = *v8;
+      LODWORD(v36) = *Buffer;
       if ( (unsigned int)v36 >= 0x61 )
       {
         if ( (unsigned int)v36 > 0x7A )
@@ -287,7 +287,7 @@ LABEL_31:
           LOWORD(v36) = v36 - 32;
         }
       }
-      ++v8;
+      ++Buffer;
       v6 -= 2;
       v18 = (unsigned __int16)v36 + 37 * v18;
     }

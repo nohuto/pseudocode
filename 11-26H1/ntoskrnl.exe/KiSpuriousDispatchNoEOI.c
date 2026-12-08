@@ -37,11 +37,11 @@ void __fastcall KiSpuriousDispatchNoEOI(__int64 a1, __int64 a2, __int64 a3, __in
     __writecr8(0xFuLL);
   }
   *(_BYTE *)(v5 - 87) = CurrentIrql;
-  KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 0);
+  KiStartInterruptCycleAccumulation(KeGetCurrentPrcb(), 0);
   _enable();
   ++*(_DWORD *)(v6 + 116);
   _disable();
-  if ( KiEndInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), *(_BYTE *)(v5 - 87)) )
+  if ( KiEndInterruptCycleAccumulation(KeGetCurrentPrcb(), *(_BYTE *)(v5 - 87)) )
   {
     KiDpcInterruptBypass();
   }
@@ -107,7 +107,7 @@ void __fastcall KiSpuriousDispatchNoEOI(__int64 a1, __int64 a2, __int64 a3, __in
     v10 = KeGetCurrentThread();
     if ( (v10->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v10);
+      KiCopyCounters(v10);
     }
     if ( *(_WORD *)(v5 + 128) )
     {

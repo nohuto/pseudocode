@@ -30,5 +30,5 @@ __int64 PopThermalTraceRundownEvents()
         *((_BYTE *)i + 73));
     }
   }
-  return PopReleaseRwLock(&PopPolicyDeviceLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
 }

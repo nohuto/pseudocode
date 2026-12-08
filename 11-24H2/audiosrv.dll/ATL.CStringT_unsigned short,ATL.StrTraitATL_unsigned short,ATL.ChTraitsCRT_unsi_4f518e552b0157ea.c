@@ -42,8 +42,8 @@ const void *ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::Ch
   unsigned int v17; // [rsp+20h] [rbp-68h]
   wchar_t *Format[12]; // [rsp+28h] [rbp-60h] BYREF
   __int64 ArgList; // [rsp+A0h] [rbp+18h] BYREF
-  va_list ArgLista; // [rsp+A0h] [rbp+18h]
   va_list va1; // [rsp+A8h] [rbp+20h] BYREF
+  va_list ArgLista; // [rsp+A0h] [rbp+18h]
 
   va_start(va1, a2);
   va_start(ArgLista, a2);

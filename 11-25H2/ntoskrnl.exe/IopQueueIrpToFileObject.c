@@ -12,40 +12,40 @@
  *     ObfReferenceObjectWithTag
  */
 
-char __fastcall IopQueueIrpToFileObject(__int64 a1, __int64 a2, char a3)
+char __fastcall IopQueueIrpToFileObject(PIRP a1, struct _FILE_OBJECT *a2, char a3)
 {
-  KSPIN_LOCK *v3; // rsi
+  KSPIN_LOCK *p_IrpListLock; // rsi
   KIRQL v7; // al
   KIRQL v8; // bp
-  __int64 *v9; // rbx
-  _QWORD *v10; // rcx
-  __int64 v11; // rax
+  LIST_ENTRY *p_IrpList; // rbx
+  LIST_ENTRY *p_ThreadListEntry; // rcx
+  struct _LIST_ENTRY *Flink; // rax
   struct _KTHREAD *CurrentThread; // r15
   _KPROCESS *Process; // r14
-  signed __int64 v15; // rax
+  signed __int64 QuadPart; // rax
   signed __int64 v16; // r9
 
-  v3 = (KSPIN_LOCK *)(a2 + 184);
-  v7 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a2 + 184));
+  p_IrpListLock = &a2->IrpListLock;
+  v7 = KeAcquireSpinLockRaiseToDpc(&a2->IrpListLock);
   v8 = v7;
-  if ( (*(_DWORD *)(a2 + 80) & 0x400) != 0 || a3 && !*(_QWORD *)(a2 + 176) )
+  if ( (a2->Flags & 0x400) != 0 || a3 && !a2->CompletionContext )
   {
-    KeReleaseSpinLock(v3, v7);
+    KeReleaseSpinLock(p_IrpListLock, v7);
     return 0;
   }
   else
   {
-    v9 = (__int64 *)(a2 + 192);
-    v10 = (_QWORD *)(a1 + 32);
-    v11 = *v9;
-    if ( *(__int64 **)(*v9 + 8) != v9 )
+    p_IrpList = &a2->IrpList;
+    p_ThreadListEntry = &a1->ThreadListEntry;
+    Flink = p_IrpList->Flink;
+    if ( p_IrpList->Flink->Blink != p_IrpList )
     {
       __fastfail(3u);
     }
-    *v10 = v11;
-    *(_QWORD *)(a1 + 40) = v9;
-    *(_QWORD *)(v11 + 8) = v10;
-    *v9 = (__int64)v10;
+    p_ThreadListEntry->Flink = Flink;
+    a1->ThreadListEntry.Blink = p_IrpList;
+    Flink->Blink = p_ThreadListEntry;
+    p_IrpList->Flink = p_ThreadListEntry;
     CurrentThread = KeGetCurrentThread();
     Process = CurrentThread->ApcState.Process;
     if ( CurrentThread->ApcStateIndex == 1 )
@@ -57,19 +57,19 @@ char __fastcall IopQueueIrpToFileObject(__int64 a1, __int64 a2, char a3)
       ObFastReferenceObjectLocked(&CurrentThread[1].SchedulerApc.SystemArgument2, 0x70436F49u);
     }
     ObfReferenceObjectWithTag(CurrentThread, 'tlfD');
-    *(_DWORD *)(a1 + 16) |= 0x2000u;
-    *(_QWORD *)(a1 + 88) = Process;
-    v15 = *(_QWORD *)(a1 + 88);
+    a1->Flags |= 0x2000u;
+    a1->Overlay.AllocationSize.QuadPart = (LONGLONG)Process;
+    QuadPart = a1->Overlay.AllocationSize.QuadPart;
     do
     {
-      v16 = v15;
-      v15 = _InterlockedCompareExchange64(
-              (volatile signed __int64 *)(a1 + 88),
-              v15 & 0xFFFFFFFFFFFFFFF9uLL | ((v15 & 6) + 2),
-              v15);
+      v16 = QuadPart;
+      QuadPart = _InterlockedCompareExchange64(
+                   (volatile signed __int64 *)&a1->Overlay,
+                   QuadPart & 0xFFFFFFFFFFFFFFF9uLL | ((QuadPart & 6) + 2),
+                   QuadPart);
     }
-    while ( v16 != v15 );
-    KeReleaseSpinLock(v3, v8);
+    while ( v16 != QuadPart );
+    KeReleaseSpinLock(p_IrpListLock, v8);
     return 1;
   }
 }

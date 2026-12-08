@@ -28,16 +28,16 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall Platform::Details::IWeakReferenceSource::GetWeakReference(__int64 a1)
+__int64 __fastcall Platform::Details::IWeakReferenceSource::GetWeakReference(__int64 a1, __int64 a2)
 {
-  int v1; // eax
-  __int64 v2; // rbx
-  CWin32ApplicationView *v4; // [rsp+30h] [rbp+8h] BYREF
+  int v2; // eax
+  __int64 v3; // rbx
+  struct IUnknown *v5; // [rsp+30h] [rbp+8h] BYREF
 
-  v4 = 0LL;
-  v1 = (*(__int64 (__fastcall **)(__int64, CWin32ApplicationView **))(*(_QWORD *)a1 + 24LL))(a1, &v4);
-  __abi_ThrowIfFailed(v1);
-  v2 = __abi_winrt_ptr_ctor((__int64)v4);
-  __abi_winrt_ptr_dtor(v4);
-  return v2;
+  v5 = 0LL;
+  v2 = (*(__int64 (__fastcall **)(__int64, struct IUnknown **))(*(_QWORD *)a1 + 24LL))(a1, &v5);
+  __abi_ThrowIfFailed(v2);
+  v3 = __abi_winrt_ptr_ctor(v5);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v5);
+  return v3;
 }

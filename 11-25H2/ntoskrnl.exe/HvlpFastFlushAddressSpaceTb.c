@@ -14,7 +14,7 @@
  *     RtlGetSystemTimePrecise
  */
 
-__int64 __fastcall HvlpFastFlushAddressSpaceTb(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall HvlpFastFlushAddressSpaceTb(__int64 a1, volatile _KAFFINITY_EX *a2, char a3)
 {
   __int64 v3; // r10
   int v4; // r9d
@@ -25,14 +25,13 @@ __int64 __fastcall HvlpFastFlushAddressSpaceTb(__int64 a1, __int64 a2, char a3)
   unsigned int v9; // r8d
   __int64 v11; // rcx
   __int64 v12; // rax
-  __int64 v13; // [rsp+30h] [rbp-9h] BYREF
-  __int64 v14; // [rsp+38h] [rbp-1h]
-  __int128 v15; // [rsp+40h] [rbp+7h] BYREF
-  __int128 v16; // [rsp+50h] [rbp+17h]
-  __int64 v17[2]; // [rsp+60h] [rbp+27h] BYREF
-  unsigned __int64 v18; // [rsp+70h] [rbp+37h]
+  struct _LIST_ENTRY v13; // [rsp+30h] [rbp-9h] BYREF
+  __int128 v14; // [rsp+40h] [rbp+7h] BYREF
+  __int128 v15; // [rsp+50h] [rbp+17h]
+  __int64 v16[2]; // [rsp+60h] [rbp+27h] BYREF
+  unsigned __int64 v17; // [rsp+70h] [rbp+37h]
 
-  v14 = 2LL;
+  v13.Blink = (struct _LIST_ENTRY *)2;
   v3 = a1;
   v4 = (a3 == 0 ? 4 : 0) | 2;
   if ( a1 )
@@ -41,24 +40,24 @@ __int64 __fastcall HvlpFastFlushAddressSpaceTb(__int64 a1, __int64 a2, char a3)
   }
   if ( a2 )
   {
-    v18 = HvlpAffinityToVirtualAffinity(*(_QWORD *)(a2 + 8));
+    v17 = HvlpAffinityToVirtualAffinity(a2->Bitmap[0]);
   }
   else
   {
     v5 = v4 | 1;
-    v18 = 0LL;
+    v17 = 0LL;
   }
-  v17[1] = v5;
-  v17[0] = v3;
-  LODWORD(v14) = 65538;
+  v16[1] = v5;
+  v16[0] = v3;
+  LODWORD(v13.Blink) = 65538;
+  v14 = 0LL;
   v15 = 0LL;
-  v16 = 0LL;
   if ( (BYTE4(xmmword_140FC7B50) & 0x10) == 0 )
   {
     v6 = 0;
     goto LABEL_7;
   }
-  LODWORD(v13) = 0;
+  LODWORD(v13.Flink) = 0;
   v8 = 0;
   v6 = 1;
   if ( qword_140FD0C80 )
@@ -82,38 +81,38 @@ __int64 __fastcall HvlpFastFlushAddressSpaceTb(__int64 a1, __int64 a2, char a3)
   {
     LOBYTE(v8) = 30;
   }
-  *(LARGE_INTEGER *)&v15 = KeQueryPerformanceCounter(0LL);
+  *(LARGE_INTEGER *)&v14 = KeQueryPerformanceCounter(0LL);
 LABEL_18:
   if ( (v8 & 4) != 0 )
   {
-    *((_QWORD *)&v15 + 1) = RtlGetSystemTimePrecise();
+    *((_QWORD *)&v14 + 1) = RtlGetSystemTimePrecise();
+  }
+  else
+  {
+    *((_QWORD *)&v14 + 1) = 0LL;
+  }
+  if ( (v8 & 8) != 0 )
+  {
+    *(_QWORD *)&v15 = __rdtsc();
+  }
+  else
+  {
+    *(_QWORD *)&v15 = 0LL;
+  }
+  if ( (v8 & 0x10) != 0 )
+  {
+    *((_QWORD *)&v15 + 1) = EtwpGetHostPerfCounter();
   }
   else
   {
     *((_QWORD *)&v15 + 1) = 0LL;
   }
-  if ( (v8 & 8) != 0 )
-  {
-    *(_QWORD *)&v16 = __rdtsc();
-  }
-  else
-  {
-    *(_QWORD *)&v16 = 0LL;
-  }
-  if ( (v8 & 0x10) != 0 )
-  {
-    *((_QWORD *)&v16 + 1) = EtwpGetHostPerfCounter();
-  }
-  else
-  {
-    *((_QWORD *)&v16 + 1) = 0LL;
-  }
 LABEL_7:
-  result = HvcallpExtendedFastHypercall(v14, v17, 24LL);
+  result = HvcallpExtendedFastHypercall((__int64)v13.Blink, v16, 24LL);
   if ( v6 )
   {
-    v13 = 0x100000002LL;
-    return EtwTraceTimedEvent(3954, -1610612720, (unsigned int)&v13, 8, 5246466, (__int64)&v15);
+    v13.Flink = (struct _LIST_ENTRY *)0x100000002LL;
+    EtwTraceTimedEvent(3954, 0xA0000010, &v13, 8, 5246466, (__int64)&v14);
   }
   return result;
 }

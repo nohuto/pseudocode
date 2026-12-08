@@ -26,104 +26,105 @@ winrt::impl::implements_delegate_base **__fastcall winrt::Windows::Internal::She
         RTL_SRWLOCK *a1,
         winrt::impl::implements_delegate_base **a2,
         __int64 a3,
-        winrt::impl::implements_delegate_base **a4)
+        winrt::impl::implements_delegate_base **a4,
+        __int64 a5)
 {
-  RTL_SRWLOCK *v8; // r14
-  winrt::impl::implements_delegate_base *v9; // rcx
-  signed int v10; // eax
-  __int64 v11; // r8
+  RTL_SRWLOCK *v9; // r14
+  winrt::impl::implements_delegate_base *v10; // rcx
+  signed int v11; // eax
   __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  RTL_SRWLOCK *v17; // rdi
-  __int64 v18; // r8
-  __int64 v19; // r9
+  __int64 v13; // r8
+  __int64 v14; // r9
+  __int64 v15; // rdx
+  __int64 v16; // r8
+  __int64 v17; // r9
+  RTL_SRWLOCK *v18; // rdi
+  __int64 v19; // r8
+  __int64 v20; // r9
   HWND TabProxyWindowOwnerWindow; // r12
   HWND TabProxyWindowHwnd; // rax
-  _BYTE v23[24]; // [rsp+20h] [rbp-60h] BYREF
-  __int64 v24; // [rsp+40h] [rbp-40h] BYREF
-  RTL_SRWLOCK *v25; // [rsp+48h] [rbp-38h] BYREF
-  __int128 v26; // [rsp+60h] [rbp-20h] BYREF
+  _BYTE v24[24]; // [rsp+20h] [rbp-60h] BYREF
+  __int64 v25; // [rsp+40h] [rbp-40h] BYREF
+  RTL_SRWLOCK *v26; // [rsp+48h] [rbp-38h] BYREF
+  __int128 v27; // [rsp+60h] [rbp-20h] BYREF
 
-  v24 = a3;
-  v8 = a1 + 82;
+  v25 = a3;
+  v9 = a1 + 82;
   AcquireSRWLockExclusive(a1 + 82);
-  v25 = v8;
+  v26 = v9;
   if ( (PVOID)*std::_Hash<std::_Umap_traits<unsigned __int64,winrt::Windows::Internal::Shell::implementation::WindowData,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64>>,std::allocator<std::pair<unsigned __int64 const,winrt::Windows::Internal::Shell::implementation::WindowData>>,0>>::find<void>(
                  &a1[83].Ptr,
-                 v23,
-                 &v24) == a1[84].Ptr
-    || (*(_QWORD *)v23 = 0LL,
-        winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))a4, v23)) )
+                 v24,
+                 &v25) == a1[84].Ptr
+    || (*(_QWORD *)v24 = 0LL,
+        winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))a4, v24)) )
   {
     *a2 = 0LL;
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v25);
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v26);
   }
   else
   {
-    v26 = 0LL;
-    v9 = *a4;
-    *(_DWORD *)v23 = 0;
-    *(_OWORD *)&v23[8] = 0LL;
-    v10 = (*(__int64 (__fastcall **)(winrt::impl::implements_delegate_base *, __int128 *))(*(_QWORD *)v9 + 48LL))(
-            v9,
-            &v26);
-    if ( v10 < 0 )
+    v27 = 0LL;
+    v10 = *a4;
+    *(_DWORD *)v24 = 0;
+    *(_OWORD *)&v24[8] = 0LL;
+    v11 = (*(__int64 (__fastcall **)(winrt::impl::implements_delegate_base *, __int128 *))(*(_QWORD *)v10 + 48LL))(
+            v10,
+            &v27);
+    if ( v11 < 0 )
     {
-      winrt::throw_hresult(v10, (unsigned int *)v23, v11);
+      winrt::throw_hresult(v11, (unsigned int *)v24, v12);
     }
-    *(_OWORD *)v23 = v26;
-    if ( winrt::Windows::Internal::Shell::implementation::WindowTabHost::ActivateTab(a1, a3, (__m128i *)v23) )
+    *(_OWORD *)v24 = v27;
+    if ( winrt::Windows::Internal::Shell::implementation::WindowTabHost::ActivateTab(a1, a3, (__m128i *)v24) )
     {
-      LOBYTE(v12) = 3;
+      LOBYTE(v13) = 3;
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_WTMPublic>::ReportUsage(
         (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_WTMPublic>::GetImpl'::`2'::impl,
         1u,
-        v12,
-        v13);
+        v13,
+        v14);
       winrt::Windows::Internal::Shell::implementation::WindowTabHost::SyncAllAppWindows(
         (winrt::Windows::Internal::Shell::implementation::WindowTabHost *)a1,
-        v14,
         v15,
-        v16);
+        v16,
+        v17);
     }
-    v17 = (RTL_SRWLOCK *)std::unordered_map<unsigned __int64,winrt::Windows::Internal::Shell::implementation::WindowData>::at(
+    v18 = (RTL_SRWLOCK *)std::unordered_map<unsigned __int64,winrt::Windows::Internal::Shell::implementation::WindowData>::at(
                            &a1[83].Ptr,
-                           &v24);
-    *(_OWORD *)v23 = v26;
-    if ( winrt::Windows::Internal::Shell::implementation::WindowData::TabProxyWindowExists(v17, v23) )
+                           &v25);
+    *(_OWORD *)v24 = v27;
+    if ( winrt::Windows::Internal::Shell::implementation::WindowData::TabProxyWindowExists(v18, v24) )
     {
-      LOBYTE(v18) = 3;
+      LOBYTE(v19) = 3;
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_WTMPublic>::ReportUsage(
         (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_WTMPublic>::GetImpl'::`2'::impl,
         1u,
-        v18,
-        v19);
-      *(_OWORD *)v23 = v26;
+        v19,
+        v20);
+      *(_OWORD *)v24 = v27;
       TabProxyWindowOwnerWindow = (HWND)winrt::Windows::Internal::Shell::implementation::WindowData::GetTabProxyWindowOwnerWindow(
-                                          v17,
-                                          v23);
+                                          v18,
+                                          v24);
       if ( TabProxyWindowOwnerWindow == GetForegroundWindow() )
       {
-        *(_OWORD *)v23 = v26;
+        *(_OWORD *)v24 = v27;
         TabProxyWindowHwnd = (HWND)winrt::Windows::Internal::Shell::implementation::WindowData::GetTabProxyWindowHwnd(
-                                     v17,
-                                     v23);
+                                     v18,
+                                     v24);
         winrt::Windows::Internal::Shell::implementation::WindowTabHost::UpdateActivationTimestamps(
           (winrt::Windows::Internal::Shell::implementation::WindowTabHost *)a1,
           TabProxyWindowHwnd,
           TabProxyWindowOwnerWindow);
       }
-      *(_OWORD *)v23 = v26;
-      winrt::Windows::Internal::Shell::implementation::WindowData::HideTabProxyWindowFromAltTab(v17, v23);
+      *(_OWORD *)v24 = v27;
+      winrt::Windows::Internal::Shell::implementation::WindowData::HideTabProxyWindowFromAltTab(v18, v24);
     }
     *a2 = *a4;
     winrt::Windows::Foundation::IUnknown::add_ref(a2);
-    if ( v8 )
+    if ( v9 )
     {
-      ReleaseSRWLockExclusive(v8);
+      ReleaseSRWLockExclusive(v9);
     }
   }
   return a2;

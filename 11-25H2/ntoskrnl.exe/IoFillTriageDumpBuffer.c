@@ -28,7 +28,7 @@ __int64 __fastcall IoFillTriageDumpBuffer(
         int a4,
         int *a5,
         __int64 a6,
-        void *Src,
+        _KTHREAD *Src,
         int LoadedDriverInfo,
         int a9,
         unsigned int a10,
@@ -47,12 +47,12 @@ __int64 __fastcall IoFillTriageDumpBuffer(
   unsigned __int64 v23; // r12
   unsigned int v24; // esi
   int v25; // ebp
-  unsigned __int64 v26; // rdi
-  unsigned __int64 v27; // r12
-  unsigned __int64 v28; // r14
+  _BYTE *v26; // rdi
+  _BYTE *StackLimit; // r12
+  _BYTE *StackBase; // r14
   char *DpcStack; // rax
   char *v30; // r15
-  unsigned __int64 v31; // rax
+  _BYTE *v31; // rax
   unsigned int v32; // r14d
   int MaxValidMemorySize; // eax
   unsigned __int64 *v34; // rdi
@@ -75,7 +75,7 @@ __int64 __fastcall IoFillTriageDumpBuffer(
   __int64 v51; // rax
   __int64 v52; // rax
   bool v53; // cc
-  void *v54; // r12
+  _KTHREAD *v54; // r12
   __int64 v55; // rax
   __int64 v56; // rcx
   size_t v57; // r8
@@ -178,23 +178,23 @@ __int64 __fastcall IoFillTriageDumpBuffer(
       v24 += 1944;
     }
   }
-  if ( (v15 & 0x20) != 0 && (*((_DWORD *)Src + 30) & 0x20000) != 0 )
+  if ( (v15 & 0x20) != 0 && (*((_DWORD *)&Src->0 + 1) & 0x20000) != 0 )
   {
-    v26 = *(_QWORD *)(v20 + 152);
-    v27 = *((_QWORD *)Src + 6);
-    v28 = *((_QWORD *)Src + 7);
-    if ( v27 > v26 || v26 >= v28 )
+    v26 = *(_BYTE **)(v20 + 152);
+    StackLimit = Src->StackLimit;
+    StackBase = Src->StackBase;
+    if ( StackLimit > v26 || v26 >= StackBase )
     {
-      v26 = *((_QWORD *)Src + 6);
+      v26 = Src->StackLimit;
       if ( (KeGetPcr()->Prcb.DpcRequestSummary & 1) != 0 && Src != KeGetCurrentPrcb()->IdleThread )
       {
         DpcStack = (char *)KeGetPcr()->Prcb.DpcStack;
         v30 = DpcStack + 80;
         if ( IopIsAddressRangeValid((__int64)DpcStack, 80LL) )
         {
-          v31 = *((_QWORD *)v30 - 2);
+          v31 = (_BYTE *)*((_QWORD *)v30 - 2);
           v15 = v64;
-          if ( v27 <= v31 && v31 < v28 )
+          if ( StackLimit <= v31 && v31 < StackBase )
           {
             v26 = v31;
           }
@@ -205,15 +205,15 @@ __int64 __fastcall IoFillTriageDumpBuffer(
         }
       }
     }
-    if ( v28 - v26 >= 0x7FFF )
+    if ( (unsigned __int64)(StackBase - v26) >= 0x7FFF )
     {
       v32 = 0x7FFF;
     }
     else
     {
-      v32 = v28 - v26;
+      v32 = (_DWORD)StackBase - (_DWORD)v26;
     }
-    MaxValidMemorySize = IopGetMaxValidMemorySize(v26, v32);
+    MaxValidMemorySize = IopGetMaxValidMemorySize((__int64)v26, v32);
     v16 = v63;
     v23 = (unsigned int)v22;
     if ( MaxValidMemorySize )
@@ -228,7 +228,7 @@ __int64 __fastcall IoFillTriageDumpBuffer(
         v24 = (v24 + MaxValidMemorySize + 7) & 0xFFFFFFF8;
         *((_DWORD *)a2 + 11) = MaxValidMemorySize;
         v25 |= 0x20u;
-        a2[9] = v26;
+        a2[9] = (unsigned __int64)v26;
       }
     }
   }
@@ -378,7 +378,7 @@ LABEL_69:
     v54 = Src;
     if ( v53 )
     {
-      memmove((char *)v34 + (unsigned int)v52, *((const void **)Src + 23), 0x840uLL);
+      memmove((char *)v34 + (unsigned int)v52, Src->ApcState.Process, 0x840uLL);
     }
   }
   else

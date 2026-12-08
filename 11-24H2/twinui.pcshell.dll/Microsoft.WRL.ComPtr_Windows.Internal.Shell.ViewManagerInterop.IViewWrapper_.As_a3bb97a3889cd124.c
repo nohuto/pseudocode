@@ -57,11 +57,11 @@ __int64 __fastcall Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerI
              (int *)&GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e,
              (__int64)a2);
   }
-  if ( v4 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+  if ( (char *)v4 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
   {
     return Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>>(
              (__int64)v3,
-             (int *)&GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e,
+             &GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e,
              a2);
   }
   return v4((__int64)v3, (int *)&GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e, (__int64)a2);

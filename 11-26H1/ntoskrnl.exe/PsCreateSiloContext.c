@@ -15,7 +15,7 @@ NTSTATUS PsCreateSiloContext(
         SILO_CONTEXT_CLEANUP_CALLBACK ContextCleanupCallback,
         PVOID *ReturnedSiloContext)
 {
-  _DWORD *v8; // rdx
+  POBJECT_TYPE *v8; // rdx
   NTSTATUS v9; // r8d
   void *v10; // rdx
   __int64 v11; // rax
@@ -37,7 +37,7 @@ NTSTATUS PsCreateSiloContext(
     {
       return STATUS_INVALID_PARAMETER;
     }
-    v8 = (_DWORD *)PsSiloContextNonPagedType;
+    v8 = PsSiloContextNonPagedType;
   }
   v18 = 256;
   v9 = ObCreateObjectEx(0, v8, 0LL, 0, v16, Size, 0, 0, &v17, &v18);

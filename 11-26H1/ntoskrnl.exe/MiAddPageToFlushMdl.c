@@ -25,8 +25,8 @@ __int64 __fastcall MiAddPageToFlushMdl(__int64 a1, ULONG_PTR a2, __int64 a3, int
   int i; // edx
   __int64 v13; // r13
   __int64 v14; // r12
-  char v15; // r14
-  __int64 v16; // r9
+  __int64 v15; // r14
+  char v16; // r9
   struct _KPRCB *CurrentPrcb; // rdx
   signed __int32 CachedResidentAvailable; // eax
   signed __int32 v19; // ett
@@ -43,7 +43,7 @@ __int64 __fastcall MiAddPageToFlushMdl(__int64 a1, ULONG_PTR a2, __int64 a3, int
   signed __int32 v31; // eax
   __int128 v32[5]; // [rsp+30h] [rbp-58h] BYREF
   __int64 retaddr; // [rsp+88h] [rbp+0h]
-  unsigned int v34; // [rsp+B0h] [rbp+28h]
+  char v34; // [rsp+B0h] [rbp+28h]
 
   v5 = 0;
   v10 = 0;
@@ -51,7 +51,7 @@ __int64 __fastcall MiAddPageToFlushMdl(__int64 a1, ULONG_PTR a2, __int64 a3, int
   if ( !*(_DWORD *)(a1 + 40) )
   {
     v10 = 2;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       if ( _interlockedbittestandset((volatile signed __int32 *)(a3 + 72), 0x1Fu) )
       {
@@ -80,7 +80,7 @@ __int64 __fastcall MiAddPageToFlushMdl(__int64 a1, ULONG_PTR a2, __int64 a3, int
       ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented((int *)(a3 + 72), 0xFFu);
     }
     ++*(_DWORD *)(a3 + 76);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *(_DWORD *)(a3 + 72) = 0;
     }
@@ -99,12 +99,12 @@ __int64 __fastcall MiAddPageToFlushMdl(__int64 a1, ULONG_PTR a2, __int64 a3, int
   v15 = (*(_QWORD *)(a2 + 16) & 0x400) != 0;
   if ( v10 )
   {
-    v15 = ((*(_QWORD *)(a2 + 16) & 0x400LL) != 0) + 2;
+    LOBYTE(v15) = ((*(_QWORD *)(a2 + 16) & 0x400LL) != 0) + 2;
   }
-  v16 = 4LL;
+  v16 = 4;
   if ( (v15 & 2) == 0 )
   {
-    v16 = 8LL;
+    v16 = 8;
   }
   v34 = v16;
   if ( (ULONG_PTR *)v14 == &MiSystemPartition )
@@ -134,7 +134,7 @@ __int64 __fastcall MiAddPageToFlushMdl(__int64 a1, ULONG_PTR a2, __int64 a3, int
   }
   v16 = v34;
 LABEL_26:
-  if ( (v15 & 1) != 0 && !(unsigned int)MiChargeCommit(v14, 1LL, (unsigned int)v16, v16) )
+  if ( (v15 & 1) != 0 && !(unsigned int)MiChargeCommit((ULONG_PTR *)v14, 1uLL, v16) )
   {
     if ( (ULONG_PTR *)v14 != &MiSystemPartition )
     {

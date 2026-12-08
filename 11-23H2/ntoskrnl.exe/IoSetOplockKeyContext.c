@@ -11,7 +11,7 @@
  *     IopSetTypeSpecificFoExtension
  */
 
-__int64 __fastcall IoSetOplockKeyContext(__int64 a1, __int128 *a2, unsigned __int16 a3)
+__int64 __fastcall IoSetOplockKeyContext(PFILE_OBJECT a1, __int128 *a2, unsigned __int16 a3)
 {
   int v4; // edi
   __int64 result; // rax
@@ -28,7 +28,7 @@ __int64 __fastcall IoSetOplockKeyContext(__int64 a1, __int128 *a2, unsigned __in
   {
     return 3221225485LL;
   }
-  if ( *(_QWORD *)(a1 + 208) )
+  if ( a1->FileObjectExtension )
   {
     IopGetFileObjectExtension(a1, 6, &v11);
   }

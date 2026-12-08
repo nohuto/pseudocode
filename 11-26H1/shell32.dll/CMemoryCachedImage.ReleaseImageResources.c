@@ -36,6 +36,6 @@ void __fastcall CMemoryCachedImage::ReleaseImageResources(CMemoryCachedImage *th
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
     }
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
   *((_QWORD *)this + 72) = 0LL;
 }

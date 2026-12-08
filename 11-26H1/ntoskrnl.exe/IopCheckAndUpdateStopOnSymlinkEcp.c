@@ -18,10 +18,10 @@ bool __fastcall IopCheckAndUpdateStopOnSymlinkEcp(__int64 a1, int a2, __int64 a3
   v4 = (__int64 *)(a1 + 8);
   for ( i = *(__int64 **)(a1 + 8); i != v4; i = (__int64 *)*i )
   {
-    v6 = i[2] - ECP_TYPE_IO_STOP_ON_SYMLINK_FILTER_GUID;
+    v6 = i[2] - *(_QWORD *)&ECP_TYPE_IO_STOP_ON_SYMLINK_FILTER_GUID.Data1;
     if ( !v6 )
     {
-      v6 = i[3] - 0x66146AC37E57B687LL;
+      v6 = i[3] - *(_QWORD *)ECP_TYPE_IO_STOP_ON_SYMLINK_FILTER_GUID.Data4;
     }
     if ( !v6 )
     {

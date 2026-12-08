@@ -39,11 +39,11 @@ __int64 __fastcall CPPIAllUpViewService_CreateInstance(
     *a3 = 0LL;
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>,IPPIAllUpViewService,IPPIAllUpViewInvoker>::CanCastTo(
                   (__int64)v11,
-                  (__int64)&GUID_6df90204_2291_4c35_98cd_722f8a0cad7e,
+                  &GUID_6df90204_2291_4c35_98cd_722f8a0cad7e,
                   a3);
     if ( CanCastTo >= 0 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
       goto LABEL_4;
     }
     v8 = 83LL;

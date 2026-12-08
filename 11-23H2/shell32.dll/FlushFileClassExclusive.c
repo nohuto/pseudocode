@@ -11,27 +11,26 @@
 
 void __fastcall FlushFileClassExclusive()
 {
-  __int64 v0; // rdx
-  __int64 v1; // rcx
-  CByteHashTable **v2; // rax
-  __int64 v3; // rdx
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // rdx
-  void *v7; // rcx
-  _QWORD v8[2]; // [rsp+20h] [rbp-28h] BYREF
+  CByteHashTable **v0; // rax
+  __int64 v1; // rdx
+  void *v2; // rcx
+  _QWORD v3[2]; // [rsp+20h] [rbp-28h] BYREF
 
-  if ( *(_QWORD *)((__int64 (*)(void))Global_WindowsStorage_Untyped_pFileClassCacheTable)() )
+  if ( *(_QWORD *)Global_WindowsStorage_Untyped_pFileClassCacheTable() )
   {
-    v8[1] = 0LL;
-    v8[0] = lambda_fbd10868381b78c0a7e6bedf920b44a2_::_lambda_invoker_cdecl_;
-    v2 = (CByteHashTable **)Global_WindowsStorage_Untyped_pFileClassCacheTable(v1, v0);
-    CByteHashTable::_RemoveCallback(*v2, v3, CHashTableOfStructs<FILECLASSENTRY>::s_DestroyCallback, v8);
-    v7 = *(void **)Global_WindowsStorage_Untyped_pFileClassCacheTable(v5, v4);
-    if ( v7 )
+    v3[1] = 0LL;
+    v3[0] = lambda_fbd10868381b78c0a7e6bedf920b44a2_::_lambda_invoker_cdecl_;
+    v0 = (CByteHashTable **)Global_WindowsStorage_Untyped_pFileClassCacheTable();
+    CByteHashTable::_RemoveCallback(
+      *v0,
+      v1,
+      (void (*)(unsigned __int8 *, unsigned int, void *))CHashTableOfStructs<FILECLASSENTRY>::s_DestroyCallback,
+      v3);
+    v2 = *(void **)Global_WindowsStorage_Untyped_pFileClassCacheTable();
+    if ( v2 )
     {
-      CHashTableOfStructs<HandlerClsidAndFlags>::`scalar deleting destructor'(v7);
+      CHashTableOfStructs<HandlerClsidAndFlags>::`scalar deleting destructor'(v2);
     }
-    *(_QWORD *)Global_WindowsStorage_Untyped_pFileClassCacheTable(v7, v6) = 0LL;
+    *(_QWORD *)Global_WindowsStorage_Untyped_pFileClassCacheTable() = 0LL;
   }
 }

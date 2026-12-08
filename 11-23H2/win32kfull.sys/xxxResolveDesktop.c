@@ -47,7 +47,7 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
   PUNICODE_STRING v32; // rsi
   __int64 v33; // rdx
   NTSTATUS v34; // eax
-  UNICODE_STRING v35; // xmm1
+  __m128i v35; // xmm1
   __int16 v36; // cx
   unsigned __int64 v37; // xmm0_8
   _WORD *i; // rdx
@@ -180,10 +180,10 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
     }
     if ( a2 && a2->Length )
     {
-      v35 = *a2;
-      Source = v35;
-      v36 = (unsigned __int16)_mm_cvtsi128_si32((__m128i)v35) >> 1;
-      v37 = _mm_srli_si128((__m128i)v35, 8).m128i_u64[0];
+      v35 = *(__m128i *)a2;
+      Source = (UNICODE_STRING)v35;
+      v36 = (unsigned __int16)_mm_cvtsi128_si32(v35) >> 1;
+      v37 = _mm_srli_si128(v35, 8).m128i_u64[0];
       for ( i = (_WORD *)v37; v36; --v36 )
       {
         if ( *i == 92 )
@@ -213,7 +213,7 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
       }
       else
       {
-        DestinationString = v35;
+        DestinationString = (UNICODE_STRING)v35;
         v15 = 1;
         v51 = 1;
       }

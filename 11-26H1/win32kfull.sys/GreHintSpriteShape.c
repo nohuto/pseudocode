@@ -81,111 +81,117 @@ __int64 __fastcall GreHintSpriteShape(HDEV a1, Gre::Base *a2, __int64 a3, __int6
   HDEV v60; // rdx
   HDEV v61; // rdx
   struct Gre::Base::SESSION_GLOBALS *v62; // rax
-  _DWORD *v63; // rcx
-  int v64; // ecx
-  __int64 v65; // r14
-  int v66; // esi
-  unsigned int v67; // edx
-  __int64 v68; // rbx
-  __int64 v69; // rdi
-  int v70; // r15d
-  void *v71; // rax
+  __int64 v63; // r8
+  __int64 v64; // r9
+  _DWORD *v65; // rcx
+  int v66; // ecx
+  __int64 v67; // r14
+  int v68; // esi
+  int v69; // r15d
+  unsigned int v70; // edx
+  __int64 v71; // rcx
+  __int64 v72; // rbx
+  __int64 v73; // rdi
+  int v74; // eax
+  __int64 v75; // rdx
+  int v76; // r15d
+  void *v77; // rax
   int updated; // eax
-  int v73; // [rsp+60h] [rbp-A0h]
-  int v74; // [rsp+64h] [rbp-9Ch]
-  int v75; // [rsp+68h] [rbp-98h]
-  int v76; // [rsp+6Ch] [rbp-94h]
-  int v77; // [rsp+70h] [rbp-90h]
-  unsigned int *v81; // [rsp+90h] [rbp-70h]
-  _OWORD v82[2]; // [rsp+98h] [rbp-68h] BYREF
-  __int64 v83; // [rsp+B8h] [rbp-48h]
-  _OWORD v84[2]; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v85; // [rsp+E0h] [rbp-20h]
-  int v86; // [rsp+E8h] [rbp-18h]
-  HDEV v87; // [rsp+F0h] [rbp-10h]
-  char v88[8]; // [rsp+F8h] [rbp-8h] BYREF
-  __int64 v89; // [rsp+100h] [rbp+0h] BYREF
-  _OWORD v90[2]; // [rsp+108h] [rbp+8h] BYREF
-  struct SFMLOGICALSURFACE *v91; // [rsp+128h] [rbp+28h]
-  int v92; // [rsp+130h] [rbp+30h]
-  HDEV v93; // [rsp+138h] [rbp+38h] BYREF
-  char v94[8]; // [rsp+140h] [rbp+40h] BYREF
-  __int64 v95; // [rsp+148h] [rbp+48h]
-  char v96; // [rsp+150h] [rbp+50h]
-  __int128 v97; // [rsp+160h] [rbp+60h] BYREF
-  __int128 v98; // [rsp+170h] [rbp+70h]
-  __int128 v99; // [rsp+180h] [rbp+80h]
-  __int128 v100; // [rsp+190h] [rbp+90h]
-  __int128 v101; // [rsp+1A0h] [rbp+A0h]
-  __int128 v102; // [rsp+1B0h] [rbp+B0h]
-  __int128 v103; // [rsp+1C0h] [rbp+C0h]
-  __int128 v104; // [rsp+1D0h] [rbp+D0h]
-  __int64 v105; // [rsp+1E0h] [rbp+E0h]
+  int v79; // [rsp+60h] [rbp-A0h]
+  int v80; // [rsp+64h] [rbp-9Ch]
+  int v81; // [rsp+68h] [rbp-98h]
+  int v82; // [rsp+6Ch] [rbp-94h]
+  int v83; // [rsp+70h] [rbp-90h]
+  unsigned int *v87; // [rsp+90h] [rbp-70h]
+  _OWORD v88[2]; // [rsp+98h] [rbp-68h] BYREF
+  __int64 v89; // [rsp+B8h] [rbp-48h]
+  _OWORD v90[2]; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v91; // [rsp+E0h] [rbp-20h]
+  int v92; // [rsp+E8h] [rbp-18h]
+  HDEV v93; // [rsp+F0h] [rbp-10h]
+  char v94[8]; // [rsp+F8h] [rbp-8h] BYREF
+  __int64 v95; // [rsp+100h] [rbp+0h] BYREF
+  _OWORD v96[2]; // [rsp+108h] [rbp+8h] BYREF
+  struct SFMLOGICALSURFACE *v97; // [rsp+128h] [rbp+28h]
+  int v98; // [rsp+130h] [rbp+30h]
+  HDEV v99; // [rsp+138h] [rbp+38h] BYREF
+  char v100[8]; // [rsp+140h] [rbp+40h] BYREF
+  __int64 v101; // [rsp+148h] [rbp+48h]
+  char v102; // [rsp+150h] [rbp+50h]
+  __int128 v103; // [rsp+160h] [rbp+60h] BYREF
+  __int128 v104; // [rsp+170h] [rbp+70h]
+  __int128 v105; // [rsp+180h] [rbp+80h]
+  __int128 v106; // [rsp+190h] [rbp+90h]
+  __int128 v107; // [rsp+1A0h] [rbp+A0h]
+  __int128 v108; // [rsp+1B0h] [rbp+B0h]
+  __int128 v109; // [rsp+1C0h] [rbp+C0h]
+  __int128 v110; // [rsp+1D0h] [rbp+D0h]
+  __int64 v111; // [rsp+1E0h] [rbp+E0h]
 
   v7 = a5;
   v8 = (HSURF)a3;
   v9 = a1;
-  v87 = a1;
+  v93 = a1;
   v10 = 1;
-  v77 = 1;
-  v74 = 0;
+  v83 = 1;
+  v80 = 0;
   v11 = 0;
   v12 = 0LL;
-  memset(v90, 0, sizeof(v90));
+  memset(v96, 0, sizeof(v96));
   PushThreadGuardedObject(
-    (__int64)v90,
-    (__int64)v90,
+    (__int64)v96,
+    (__int64)v96,
     (__int64)UnexpectedThreadTerminationHandler<SFMLOGICALSURFACEREF>::OnUnexpectedThreadTerminationStatic);
-  v91 = 0LL;
-  v92 = 0;
+  v97 = 0LL;
+  v98 = 0;
   v14 = Gre::Base::Globals(v13);
-  SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v89, v14);
+  SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v95, v14);
   LOBYTE(v15) = a7 != 0;
-  NEEDGRELOCK::vLock((__int64)v88, v15);
+  NEEDGRELOCK::vLock((__int64)v94, v15);
   if ( !a6 || !IsDwmActive(v16) )
   {
     goto LABEL_26;
   }
-  v93 = v9;
-  DWMSPRITELOCK::DWMSPRITELOCK((DWMSPRITELOCK *)v94, v17, 0, 0);
+  v99 = v9;
+  DWMSPRITELOCK::DWMSPRITELOCK((DWMSPRITELOCK *)v100, v17, 0, 0);
   v18 = *(_QWORD *)v14;
-  v96 = 0;
-  v95 = v18 + 520;
+  v102 = 0;
+  v101 = v18 + 520;
   GreAcquireSemaphoreInternal(v18 + 520);
   GrepAcquireLockValidate<7>();
   if ( !IsDwmActive(v19) )
   {
     goto LABEL_25;
   }
-  v77 = 0;
-  memset(v82, 0, sizeof(v82));
+  v83 = 0;
+  memset(v88, 0, sizeof(v88));
   PushThreadGuardedObject(
-    (__int64)v82,
-    (__int64)v82,
+    (__int64)v88,
+    (__int64)v88,
     (__int64)UnexpectedThreadTerminationHandler<DWMSPRITEREF>::OnUnexpectedThreadTerminationStatic);
-  v83 = 0LL;
+  v89 = 0LL;
   v20 = DWMSPRITEREF::hspLookupWindow(a2);
   v22 = Gre::Base::Globals(v21);
   if ( v20 )
   {
     LOBYTE(v23) = 15;
     v24 = HmgLock((__int64)v22, v20, v23, 0LL);
-    v83 = v24;
+    v89 = v24;
   }
   else
   {
-    v24 = v83;
+    v24 = v89;
   }
   if ( v24 )
   {
     v25 = *(_QWORD *)(v24 + 152);
-    memset(v84, 0, sizeof(v84));
+    memset(v90, 0, sizeof(v90));
     PushThreadGuardedObject(
-      (__int64)v84,
-      (__int64)v84,
+      (__int64)v90,
+      (__int64)v90,
       (__int64)UnexpectedThreadTerminationHandler<SFMLOGICALSURFACEREF>::OnUnexpectedThreadTerminationStatic);
-    v85 = 0LL;
-    v86 = 1;
+    v91 = 0LL;
+    v92 = 1;
     if ( v25 )
     {
       v28 = *(_QWORD *)v25;
@@ -193,7 +199,7 @@ __int64 __fastcall GreHintSpriteShape(HDEV a1, Gre::Base *a2, __int64 a3, __int6
       {
         v29 = Gre::Base::Globals(v27);
         LOBYTE(v30) = 18;
-        v85 = HmgLock((__int64)v29, v28, v30, 0LL);
+        v91 = HmgLock((__int64)v29, v28, v30, 0LL);
       }
     }
     v31 = *(_QWORD *)(v25 + 184);
@@ -206,35 +212,35 @@ __int64 __fastcall GreHintSpriteShape(HDEV a1, Gre::Base *a2, __int64 a3, __int6
         *(_QWORD *)(v31 + 320) = a3;
         *(_QWORD *)(v31 + 304) = v9;
         v40 = *(_OWORD *)(a4 + 16);
-        v97 = *(_OWORD *)a4;
+        v103 = *(_OWORD *)a4;
         v41 = *(_OWORD *)(a4 + 32);
-        v98 = v40;
+        v104 = v40;
         v42 = *(_OWORD *)(a4 + 48);
-        v99 = v41;
+        v105 = v41;
         v43 = *(_OWORD *)(a4 + 64);
-        v100 = v42;
+        v106 = v42;
         v44 = *(_OWORD *)(a4 + 80);
-        v101 = v43;
+        v107 = v43;
         v45 = *(_OWORD *)(a4 + 96);
-        v102 = v44;
-        v103 = v45;
+        v108 = v44;
+        v109 = v45;
         v46 = *(_QWORD *)(a4 + 128);
-        v104 = *(_OWORD *)(a4 + 112);
-        v105 = v46;
-        v47 = v98;
-        *(_OWORD *)(v31 + 328) = v97;
-        v48 = v99;
+        v110 = *(_OWORD *)(a4 + 112);
+        v111 = v46;
+        v47 = v104;
+        *(_OWORD *)(v31 + 328) = v103;
+        v48 = v105;
         *(_OWORD *)(v31 + 344) = v47;
-        v49 = v100;
+        v49 = v106;
         *(_OWORD *)(v31 + 360) = v48;
-        v50 = v101;
+        v50 = v107;
         *(_OWORD *)(v31 + 376) = v49;
-        v51 = v102;
+        v51 = v108;
         *(_OWORD *)(v31 + 392) = v50;
-        v52 = v103;
+        v52 = v109;
         *(_OWORD *)(v31 + 408) = v51;
-        v53 = v104;
-        v54 = v105;
+        v53 = v110;
+        v54 = v111;
         *(_OWORD *)(v31 + 424) = v52;
         *(_OWORD *)(v31 + 440) = v53;
         *(_QWORD *)(v31 + 456) = v54;
@@ -244,19 +250,19 @@ __int64 __fastcall GreHintSpriteShape(HDEV a1, Gre::Base *a2, __int64 a3, __int6
         if ( (v55 & 0x2000000) == 0 )
         {
           *(_DWORD *)(v31 + 88) = v55 | 0x2000000;
-          _InterlockedAdd((volatile signed __int32 *)(*(_QWORD *)(W32GetSessionState() + 96) + 4824LL), 1u);
+          _InterlockedAdd((volatile signed __int32 *)(*(_QWORD *)(W32GetSessionState(0x2000000LL) + 96) + 4824LL), 1u);
         }
         W32PIDLOCK::vUnlockSingleThread(v31 + 248);
-        SFMLOGICALSURFACEREF_vDestructor((__int64)v84);
-        PopThreadGuardedObject((__int64)v84);
-        if ( v83 )
+        SFMLOGICALSURFACEREF_vDestructor((__int64)v90);
+        PopThreadGuardedObject((__int64)v90);
+        if ( v89 )
         {
-          _InterlockedDecrement16((volatile signed __int16 *)(v83 + 12));
+          _InterlockedDecrement16((volatile signed __int16 *)(v89 + 12));
         }
 LABEL_35:
-        v83 = 0LL;
-        PopThreadGuardedObject((__int64)v82);
-        ENTER_DWM_CRIT_COMMON::~ENTER_DWM_CRIT_COMMON((ENTER_DWM_CRIT_COMMON *)&v93);
+        v89 = 0LL;
+        PopThreadGuardedObject((__int64)v88);
+        ENTER_DWM_CRIT_COMMON::~ENTER_DWM_CRIT_COMMON((ENTER_DWM_CRIT_COMMON *)&v99);
         goto LABEL_28;
       }
       W32PIDLOCK::vUnlockSingleThread(v31 + 248);
@@ -264,25 +270,25 @@ LABEL_35:
     }
     if ( *(_QWORD *)(v25 + 184) || (*(_DWORD *)(v25 + 244) & 1) != 0 )
     {
-      ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)&v97);
+      ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)&v103);
       HLSURFClone = SFMLOGICALSURFACE::CreateHLSURFClone(v9, (struct SFMLOGICALSURFACE *)v25, 0, v7 & 2, 1);
       if ( HLSURFClone )
       {
         v58 = Gre::Base::Globals(v56);
         LOBYTE(v59) = 18;
-        v91 = (struct SFMLOGICALSURFACE *)HmgLock((__int64)v58, HLSURFClone, v59, 0LL);
+        v97 = (struct SFMLOGICALSURFACE *)HmgLock((__int64)v58, HLSURFClone, v59, 0LL);
       }
-      ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)&v97);
-      v32 = v91;
-      if ( !v91 )
+      ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)&v103);
+      v32 = v97;
+      if ( !v97 )
       {
         if ( a3 )
         {
-          SFMLOGICALSURFACEREF_vDestructor((__int64)v84);
-          PopThreadGuardedObject((__int64)v84);
-          if ( v83 )
+          SFMLOGICALSURFACEREF_vDestructor((__int64)v90);
+          PopThreadGuardedObject((__int64)v90);
+          if ( v89 )
           {
-            _InterlockedDecrement16((volatile signed __int16 *)(v83 + 12));
+            _InterlockedDecrement16((volatile signed __int16 *)(v89 + 12));
           }
           v10 = 0;
           goto LABEL_35;
@@ -290,7 +296,7 @@ LABEL_35:
         v32 = (struct SFMLOGICALSURFACE *)v25;
         SFMLOGICALSURFACE::SetShape((SFMLOGICALSURFACE *)v25, v9, 0LL);
         v33 = (unsigned int *)(v25 + 252);
-        v81 = v33;
+        v87 = v33;
         v34 = v33;
         goto LABEL_15;
       }
@@ -302,7 +308,7 @@ LABEL_35:
       v32 = (struct SFMLOGICALSURFACE *)v25;
     }
     v33 = (unsigned int *)((char *)v32 + 252);
-    v81 = (unsigned int *)((char *)v32 + 252);
+    v87 = (unsigned int *)((char *)v32 + 252);
     v34 = (unsigned int *)((char *)v32 + 252);
     if ( a3 )
     {
@@ -312,9 +318,9 @@ LABEL_35:
       *v33 |= 8u;
       if ( (*(_DWORD *)(v12 + 92) & 0x800) != 0 )
       {
-        v76 = *(_DWORD *)(v12 + 640);
+        v82 = *(_DWORD *)(v12 + 640);
         *(_DWORD *)(v24 + 136) = *(_DWORD *)(v12 + 636);
-        *(_DWORD *)(v24 + 140) = v76;
+        *(_DWORD *)(v24 + 140) = v82;
         *(_DWORD *)(v24 + 144) |= 0x20u;
       }
       else
@@ -343,38 +349,42 @@ LABEL_16:
       {
         v62 = Gre::Base::Globals(v35);
         SFMLOGICALSURFACE::StartSfmStateTracking(v32, v9, *((struct SfmState **)v62 + 543));
-        v63 = (_DWORD *)*((_QWORD *)v32 + 23);
-        if ( v63 )
+        v65 = (_DWORD *)*((_QWORD *)v32 + 23);
+        if ( v65 )
         {
-          v73 = v63[8];
-          v75 = v63[9];
-          if ( (v63[23] & 1) != 0 )
+          v79 = v65[8];
+          v81 = v65[9];
+          if ( (v65[23] & 1) != 0 )
           {
-            v74 = 2;
+            v80 = 2;
           }
-          else if ( (v63[22] & 0x800) != 0 )
+          else if ( (v65[22] & 0x800) != 0 )
           {
-            v74 = 1;
+            v80 = 1;
           }
         }
         else
         {
-          v74 = 0;
-          v73 = 0;
-          v75 = 0;
+          v80 = 0;
+          v79 = 0;
+          v81 = 0;
         }
-        v64 = *(_DWORD *)(v24 + 144);
-        v65 = *(_QWORD *)(v24 + 104);
-        v66 = *(_DWORD *)(v24 + 124);
+        v66 = *(_DWORD *)(v24 + 144);
+        v67 = *(_QWORD *)(v24 + 104);
+        v68 = *(_DWORD *)(v24 + 124);
+        v69 = v66 & 0x40 | (4 * (v66 & 0xE));
         *(_QWORD *)(v24 + 104) = 0LL;
-        v67 = *v33;
-        v68 = *(_QWORD *)v32;
-        v69 = *(_QWORD *)v24;
-        v70 = v67 & 0xC | v64 & 1 | (2 * (v67 & 1 | v64 & 0x40 | (4 * (v64 & 0xE))));
-        v71 = (void *)UserReferenceDwmApiPort();
-        updated = DwmAsyncUpdateSprite(v71, v69, v68, v70, v24 + 72, (__int128 *)a4, v74, v73, v75, v66 >= 1, v65);
-        v9 = v87;
-        *v81 &= ~8u;
+        v70 = *v33;
+        v71 = v66 & 1;
+        v72 = *(_QWORD *)v32;
+        v73 = *(_QWORD *)v24;
+        v74 = v70 & 1;
+        v75 = v70 & 0xC;
+        v76 = v75 | v71 | (2 * (v74 | v69));
+        v77 = (void *)UserReferenceDwmApiPort(v71, v75, v63, v64);
+        updated = DwmAsyncUpdateSprite(v77, v73, v72, v76, v24 + 72, (__int128 *)a4, v80, v79, v81, v68 >= 1, v67);
+        v9 = v93;
+        *v87 &= ~8u;
         v11 = updated >= 0;
       }
       else
@@ -385,11 +395,11 @@ LABEL_16:
       {
         CheckAndProcessWindowResizeComplete((struct DWMSPRITE *)v24, 0, 0LL);
       }
-      SFMLOGICALSURFACEREF_vDestructor((__int64)v84);
-      PopThreadGuardedObject((__int64)v84);
-      if ( v83 )
+      SFMLOGICALSURFACEREF_vDestructor((__int64)v90);
+      PopThreadGuardedObject((__int64)v90);
+      if ( v89 )
       {
-        _InterlockedDecrement16((volatile signed __int16 *)(v83 + 12));
+        _InterlockedDecrement16((volatile signed __int16 *)(v89 + 12));
       }
       goto LABEL_24;
     }
@@ -398,21 +408,21 @@ LABEL_15:
     goto LABEL_16;
   }
 LABEL_24:
-  v83 = 0LL;
-  PopThreadGuardedObject((__int64)v82);
+  v89 = 0LL;
+  PopThreadGuardedObject((__int64)v88);
   v8 = (HSURF)a3;
 LABEL_25:
-  ENTER_DWM_CRIT_COMMON::~ENTER_DWM_CRIT_COMMON((ENTER_DWM_CRIT_COMMON *)&v93);
-  if ( v77 )
+  ENTER_DWM_CRIT_COMMON::~ENTER_DWM_CRIT_COMMON((ENTER_DWM_CRIT_COMMON *)&v99);
+  if ( v83 )
   {
 LABEL_26:
     v11 = GdiHintSpriteShape(v9, (HWND)a2, v8, 0, 0);
   }
   v10 = v11;
 LABEL_28:
-  NEEDGRELOCK::vUnlock((__int64)v88);
-  GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v89);
-  SFMLOGICALSURFACEREF_vDestructor((__int64)v90);
-  PopThreadGuardedObject((__int64)v90);
+  NEEDGRELOCK::vUnlock((__int64)v94);
+  GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v95);
+  SFMLOGICALSURFACEREF_vDestructor((__int64)v96);
+  PopThreadGuardedObject((__int64)v96);
   return v10;
 }

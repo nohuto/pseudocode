@@ -26,7 +26,7 @@ char __fastcall ExAcquireFastResourceSharedStarveExclusive(__int64 *BugCheckPara
   ULONG_PTR v12; // r9
   char v13; // al
   char v14; // r15
-  ULONG_PTR v15; // r9
+  __int64 *v15; // r9
   int v16; // ecx
   unsigned __int64 v17; // r14
   _KLOCK_ENTRY *v18; // rbp
@@ -84,12 +84,12 @@ char __fastcall ExAcquireFastResourceSharedStarveExclusive(__int64 *BugCheckPara
   v14 = v6;
   if ( (v13 & 2) == 0 )
   {
-    v15 = *(_QWORD *)(a2 + 24);
+    v15 = *(__int64 **)(a2 + 24);
     if ( v15 )
     {
-      if ( (__int64 *)v15 != BugCheckParameter2 )
+      if ( v15 != BugCheckParameter2 )
       {
-        KeBugCheckEx(0x1C6u, 2uLL, a2, v15, 0LL);
+        KeBugCheckEx(0x1C6u, 2uLL, a2, (ULONG_PTR)v15, 0LL);
       }
     }
   }

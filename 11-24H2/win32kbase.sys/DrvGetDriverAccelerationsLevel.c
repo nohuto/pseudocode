@@ -21,14 +21,15 @@ __int64 __fastcall DrvGetDriverAccelerationsLevel(struct tagGRAPHICS_DEVICE *a1)
   __int64 v9; // rdx
   __int64 v10; // rcx
   __int64 v11; // r8
-  __int64 v12; // rbx
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r8
+  __int64 v12; // rcx
+  __int64 v13; // rbx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // r9
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // r8
   ULONG Length; // [rsp+30h] [rbp-59h] BYREF
   UNICODE_STRING DestinationString; // [rsp+38h] [rbp-51h] BYREF
   _DWORD KeyValueInformation[20]; // [rsp+50h] [rbp-39h] BYREF
@@ -49,8 +50,8 @@ __int64 __fastcall DrvGetDriverAccelerationsLevel(struct tagGRAPHICS_DEVICE *a1)
         || (v8 = *(_QWORD *)(W32GetSessionState(v2) + 88),
             !(unsigned int)UserIsRemoteAndNotDisconnectConnection(v10, v9, v11))
         || !*(_QWORD *)(v8 + 2936)
-        || (v12 = *(_QWORD *)(W32GetUserGdiSessionState() + 40), PsGetCurrentProcess(v14, v13, v15, v16) == v12)
-        || UserIsCurrentProcessDwm(v18, v17, v19) )
+        || (v13 = *(_QWORD *)(W32GetUserGdiSessionState(v12) + 40), PsGetCurrentProcess(v15, v14, v16, v17) == v13)
+        || UserIsCurrentProcessDwm(v19, v18, v20) )
       {
         RegistryHandleFromDeviceMap = DrvGetRegistryHandleFromDeviceMap((unsigned __int16 *)a1, 0, 0LL, 0LL, 0, 0LL);
         if ( RegistryHandleFromDeviceMap )

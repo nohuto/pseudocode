@@ -20,15 +20,15 @@
  *     NtOfsWaitForNewLength
  */
 
-__int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
+__int64 __fastcall NtfsReadUsnJournal(__int64 a1, _IRP *a2, char a3, char a4)
 {
   _IRP *v5; // r13
   __int64 v6; // rdi
-  __int64 v7; // r15
-  __int64 v8; // rdx
-  __int64 v9; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // r15
+  PFILE_OBJECT FileObject; // rdx
+  PVOID FsContext; // rcx
   __int64 v10; // rsi
-  __int64 v11; // rdx
+  unsigned __int8 *FsContext2; // rdx
   int v12; // eax
   __int16 v13; // r15
   unsigned __int16 *v14; // rbx
@@ -38,13 +38,13 @@ __int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
   __int64 *v19; // r9
   int v20; // edx
   __int64 v21; // rbx
-  __int64 *v22; // rdx
-  __int128 *v23; // rax
-  __int64 v24; // rax
-  unsigned __int16 v25; // cx
-  unsigned __int16 v26; // dx
+  PNAMED_PIPE_CREATE_PARAMETERS *p_Parameters; // rdx
+  PNAMED_PIPE_CREATE_PARAMETERS Parameters; // rax
+  PNAMED_PIPE_CREATE_PARAMETERS v24; // rax
+  unsigned __int16 NamedPipeType; // cx
+  unsigned __int16 NamedPipeType_high; // dx
   unsigned int v27; // r8d
-  unsigned int v28; // eax
+  unsigned int Length; // eax
   _WORD *v29; // r13
   __int64 v30; // rcx
   __int64 v31; // rdx
@@ -99,16 +99,16 @@ __int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
   _WORD *v81; // [rsp+110h] [rbp-98h]
   __int64 v82; // [rsp+118h] [rbp-90h]
   __int64 v83; // [rsp+120h] [rbp-88h]
-  _DWORD *v84; // [rsp+128h] [rbp-80h]
-  _QWORD *v85; // [rsp+130h] [rbp-78h]
+  ULONG *p_Options; // [rsp+128h] [rbp-80h]
+  PNAMED_PIPE_CREATE_PARAMETERS *v85; // [rsp+130h] [rbp-78h]
   __int64 v86; // [rsp+138h] [rbp-70h]
   __int64 i; // [rsp+140h] [rbp-68h]
   __int128 v88; // [rsp+148h] [rbp-60h] BYREF
   __int128 v89; // [rsp+158h] [rbp-50h] BYREF
   __int128 v90; // [rsp+168h] [rbp-40h]
 
-  v5 = (_IRP *)a2;
-  v69 = a2;
+  v5 = a2;
+  v69 = (__int64)a2;
   v6 = a1;
   v83 = a1;
   v58 = 0;
@@ -119,25 +119,23 @@ __int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
   v59 = 0;
   v60 = 0;
   v61 = 0;
-  v7 = *(_QWORD *)(a2 + 184);
-  v8 = *(_QWORD *)(v7 + 48);
-  v9 = *(_QWORD *)(v8 + 24);
-  if ( v9 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = FileObject->FsContext;
+  if ( FsContext )
   {
-    v10 = *(_QWORD *)(v9 + 184);
+    v10 = *((_QWORD *)FsContext + 23);
     v82 = v10;
-    v11 = *(_QWORD *)(v8 + 32);
-    v71 = *(__int64 **)(v9 + 176);
+    FsContext2 = (unsigned __int8 *)FileObject->FsContext2;
+    v71 = (__int64 *)*((_QWORD *)FsContext + 22);
     v12 = *(_DWORD *)(v10 + 4);
-    if ( (v12 & 1) == 0 && (!v11 || *(_BYTE *)(v11 + 88) != 4 || (v12 & 2) == 0) )
+    if ( (v12 & 1) == 0 && (!FsContext2 || FsContext2[88] != 4 || (v12 & 2) == 0) )
     {
-      NtfsRaiseStatusInternal(v6, -1073741202, 0, 0, 0LL);
-      NtfsRaiseStatusInternal(v6, 0, 0, 0, 2819088LL);
-      JUMPOUT(0x1C00ED0DCLL);
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)v6, 0xC000026E, 0LL, 0LL, 0LL);
     }
-    if ( v11 )
+    if ( FsContext2 )
     {
-      v68 = *(unsigned __int8 *)(v11 + 88);
+      v68 = FsContext2[88];
     }
     else
     {
@@ -148,19 +146,21 @@ __int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
   {
     v10 = 0LL;
     v82 = 0LL;
-    v11 = 0LL;
+    FsContext2 = 0LL;
     v71 = 0LL;
     v68 = 1;
   }
   if ( !a4
-    && (!v11 || !_bittest16((const signed __int16 *)(v11 + 104), 9u) && (v5->RequestorMode || *(_BYTE *)(v7 + 1) != 4)) )
+    && (!FsContext2
+     || !_bittest16((const signed __int16 *)FsContext2 + 52, 9u)
+     && (v5->RequestorMode || CurrentStackLocation->MinorFunction != 4)) )
   {
     if ( (!v6 || (*(_DWORD *)(v6 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x20) != 0 )
     {
-      if ( v11 )
+      if ( FsContext2 )
       {
-        v13 = *(_WORD *)(v11 + 104);
+        v13 = *((_WORD *)FsContext2 + 52);
       }
       else
       {
@@ -173,7 +173,7 @@ __int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
         v16 = 0;
       }
       v86 = v15 + 32;
-      v14 = (unsigned __int16 *)((v11 + 16) & -(__int64)(v11 != 0));
+      v14 = (unsigned __int16 *)((unsigned __int64)(FsContext2 + 16) & -(__int64)(FsContext2 != 0LL));
       McTemplateU0pdpwwpiwd_EtwWriteTransfer(
         *v14 >> 1,
         &usnsup_c353,
@@ -185,7 +185,7 @@ __int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
         v16 >> 1,
         v15 + 32,
         (char)v71,
-        *(_QWORD *)(*(_QWORD *)(v9 + 176) + 8LL),
+        *(_QWORD *)(*((_QWORD *)FsContext + 22) + 8LL),
         *v14 >> 1,
         *((_QWORD *)v14 + 1),
         v13);
@@ -212,7 +212,7 @@ __int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
     v63 = (*(_BYTE *)(v6 + 12) & 1) != 0;
   }
   Bcb = 0LL;
-  v19 = (__int64 *)NtfsMapUserBuffer((__int64)v5, 16);
+  v19 = (__int64 *)NtfsMapUserBuffer(v5, 16);
   v71 = v19;
   v20 = *(_DWORD *)(v6 + 12);
   v72 = (v20 & 1) == 0;
@@ -221,15 +221,18 @@ __int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
   {
     if ( a3 )
     {
-      ProbeForRead(*(volatile void **)(v7 + 32), *(unsigned int *)(v7 + 16), 4u);
+      ProbeForRead(
+        CurrentStackLocation->Parameters.CreatePipe.Parameters,
+        CurrentStackLocation->Parameters.Create.Options,
+        4u);
       v19 = v71;
     }
     if ( !v5->MdlAddress )
     {
-      ProbeForWrite(v19, *(unsigned int *)(v7 + 8), 4u);
+      ProbeForWrite(v19, CurrentStackLocation->Parameters.Read.Length, 4u);
     }
   }
-  else if ( *(_QWORD *)(v7 + 32) != ((*(_QWORD *)(v7 + 32) + 3LL) & 0xFFFFFFFFFFFFFFFCuLL)
+  else if ( CurrentStackLocation->Parameters.CreatePipe.Parameters != (PNAMED_PIPE_CREATE_PARAMETERS)(((unsigned __int64)&CurrentStackLocation->Parameters.CreatePipe.Parameters->NamedPipeType + 3) & 0xFFFFFFFFFFFFFFFCuLL)
          || !v5->MdlAddress && v19 != (__int64 *)(((unsigned __int64)v19 + 3) & 0xFFFFFFFFFFFFFFFCuLL) )
   {
     if ( NtfsStatusDebugFlags )
@@ -262,8 +265,8 @@ __int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
     v58 = -1073741128;
     goto LABEL_172;
   }
-  v84 = (_DWORD *)(v7 + 16);
-  if ( *(_DWORD *)(v7 + 16) < 0x28u )
+  p_Options = &CurrentStackLocation->Parameters.Create.Options;
+  if ( CurrentStackLocation->Parameters.Create.Options < 0x28 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -272,20 +275,20 @@ __int64 __fastcall NtfsReadUsnJournal(__int64 a1, __int64 a2, char a3, char a4)
     v58 = -1073741592;
     goto LABEL_172;
   }
-  v22 = (__int64 *)(v7 + 32);
-  v85 = (_QWORD *)(v7 + 32);
-  v23 = *(__int128 **)(v7 + 32);
-  v88 = *v23;
-  v89 = v23[1];
-  *(_QWORD *)&v90 = *((_QWORD *)v23 + 4);
-  if ( *(_DWORD *)(v7 + 16) >= 0x30u )
+  p_Parameters = &CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  v85 = &CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  Parameters = CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  v88 = *(_OWORD *)&Parameters->NamedPipeType;
+  v89 = *(_OWORD *)&Parameters->InboundQuota;
+  *(_QWORD *)&v90 = *(_QWORD *)&Parameters->TimeoutSpecified;
+  if ( CurrentStackLocation->Parameters.Create.Options >= 0x30 )
   {
-    v24 = *v22;
-    v25 = *(_WORD *)(*v22 + 40);
-    WORD4(v90) = v25;
-    v26 = *(_WORD *)(v24 + 42);
-    WORD5(v90) = v26;
-    if ( v25 > v26 )
+    v24 = *p_Parameters;
+    NamedPipeType = (*p_Parameters)[1].NamedPipeType;
+    WORD4(v90) = NamedPipeType;
+    NamedPipeType_high = HIWORD(v24[1].NamedPipeType);
+    WORD5(v90) = NamedPipeType_high;
+    if ( NamedPipeType > NamedPipeType_high )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -296,7 +299,7 @@ LABEL_170:
       }
       goto LABEL_171;
     }
-    if ( v25 > 3u || v26 < 2u )
+    if ( NamedPipeType > 3u || NamedPipeType_high < 2u )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -317,8 +320,8 @@ LABEL_171:
     }
     goto LABEL_171;
   }
-  v28 = *(_DWORD *)(v7 + 8);
-  if ( v28 < 8 )
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  if ( Length < 8 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -327,7 +330,7 @@ LABEL_171:
     v58 = -1073741789;
     goto LABEL_172;
   }
-  v65 = v28 - 8;
+  v65 = Length - 8;
   v29 = v71 + 1;
   v81 = v71 + 1;
   v70 = 8;
@@ -413,7 +416,16 @@ LABEL_161:
       if ( !v63 || v69 != *(_QWORD *)(v6 + 104) )
       {
         v21 = v62;
-        v58 = NtfsHoldIrpForNewLength(v6, v62, (_IRP *)v69, v88 + *((_QWORD *)&v89 + 1), a4, Buffer, &v88, v85, v84);
+        v58 = NtfsHoldIrpForNewLength(
+                v6,
+                v62,
+                (_IRP *)v69,
+                v88 + *((_QWORD *)&v89 + 1),
+                a4,
+                Buffer,
+                &v88,
+                v85,
+                p_Options);
         if ( v58 == 259 )
         {
           v60 = 0;

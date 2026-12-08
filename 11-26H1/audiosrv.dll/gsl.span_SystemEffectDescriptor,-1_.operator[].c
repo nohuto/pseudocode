@@ -20,13 +20,13 @@
  *     <none>
  */
 
-__int64 __fastcall gsl::span<SystemEffectDescriptor,-1>::operator[](unsigned __int64 *a1, unsigned __int64 a2)
+__int64 __fastcall gsl::span<SystemEffectDescriptor,-1>::operator[](_RTL_CRITICAL_SECTION *a1, unsigned __int64 a2)
 {
-  if ( a2 >= *a1 )
+  if ( (PRTL_CRITICAL_SECTION_DEBUG)a2 >= a1->DebugInfo )
   {
-    _o_terminate();
+    _o_terminate(a1, a2);
     __debugbreak();
     JUMPOUT(0x180040B58LL);
   }
-  return a1[1] + 96 * a2;
+  return *(_QWORD *)&a1->LockCount + 96 * a2;
 }

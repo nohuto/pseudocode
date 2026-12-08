@@ -9,54 +9,54 @@
  *     KiIsIsolationUnitIdleByHandle
  */
 
-__int64 __fastcall KiPopulateTrivialProcessorSelectionResult(unsigned __int64 *a1, __int64 a2, __int64 a3)
+__int64 __fastcall KiPopulateTrivialProcessorSelectionResult(unsigned __int64 *a1, __int64 a2, struct _KPRCB *a3)
 {
   unsigned int v5; // r12d
   unsigned int v6; // edx
   unsigned int v7; // ebx
-  _BYTE *v8; // rax
-  unsigned int v9; // ecx
-  __int64 *v10; // r14
+  _KCORE_CONTROL_BLOCK *CoreControlBlock; // rax
+  unsigned int ProcessorCount; // ecx
+  struct _KPRCB **Prcbs; // r14
   __int64 v11; // rbp
-  __int64 v12; // rdi
+  struct _KPRCB *v12; // rdi
   unsigned int v13; // esi
   __int64 result; // rax
-  __int64 v15; // [rsp+50h] [rbp+8h] BYREF
+  struct _KPRCB *v15; // [rsp+50h] [rbp+8h] BYREF
 
   v5 = (*(_DWORD *)(a2 + 120) >> 1) & 1;
   v6 = v5;
-  v7 = **(unsigned __int8 **)(a3 + 56);
+  v7 = (unsigned int)a3->PriorityState->0;
   v15 = a3;
   if ( v5 < v7 >> 7 )
   {
     v6 = v7 >> 7;
   }
-  *a1 = v6 | a3 & 0xFFFFFFFFFFFFFFFEuLL;
+  *a1 = v6 | (unsigned __int64)a3 & 0xFFFFFFFFFFFFFFFEuLL;
   if ( v6 )
   {
     if ( v6 != 1 )
     {
       goto LABEL_10;
     }
-    v8 = *(_BYTE **)(a3 + 36440);
-    v9 = (unsigned __int8)*v8;
-    v10 = (__int64 *)(v8 + 8);
-    if ( !*v8 )
+    CoreControlBlock = a3->CoreControlBlock;
+    ProcessorCount = CoreControlBlock->ProcessorCount;
+    Prcbs = CoreControlBlock->Prcbs;
+    if ( !CoreControlBlock->ProcessorCount )
     {
       goto LABEL_10;
     }
   }
   else
   {
-    v10 = &v15;
-    v9 = 1;
+    Prcbs = &v15;
+    ProcessorCount = 1;
   }
-  v11 = v9;
+  v11 = ProcessorCount;
   do
   {
-    v12 = *v10;
+    v12 = *Prcbs;
     v13 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(v12 + 48), 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&v12->PrcbLock, 0LL) )
     {
       do
       {
@@ -71,16 +71,16 @@ __int64 __fastcall KiPopulateTrivialProcessorSelectionResult(unsigned __int64 *a
           _mm_pause();
         }
       }
-      while ( *(_QWORD *)(v12 + 48) );
+      while ( v12->PrcbLock );
     }
-    ++v10;
+    ++Prcbs;
     --v11;
   }
   while ( v11 );
 LABEL_10:
-  if ( ((**(_BYTE **)(a3 + 56) ^ v7) & 0x80u) != 0 )
+  if ( ((*(_BYTE *)&a3->PriorityState->0 ^ v7) & 0x80u) != 0 )
   {
-    KiAcquirePrcbLocksForPreemptionAttemptSlowPath(a3, v5, a1);
+    KiAcquirePrcbLocksForPreemptionAttemptSlowPath((__int64)a3, v5, a1);
   }
   result = KiIsIsolationUnitIdleByHandle(a1);
   a1[1] = (unsigned int)result;

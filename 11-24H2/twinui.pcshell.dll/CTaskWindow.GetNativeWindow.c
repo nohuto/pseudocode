@@ -16,8 +16,8 @@
 __int64 __fastcall CTaskWindow::GetNativeWindow(CTaskWindow *this)
 {
   __int64 v1; // rbx
-  __int64 (__fastcall ***v2)(__int64, int *, __int64); // rcx
-  __int64 (__fastcall *v3)(__int64, int *, __int64); // rax
+  _QWORD **v2; // rcx
+  void (__fastcall *v3)(_QWORD **, GUID *, UwpWindowWrapperBase **); // rax
   __int64 (__fastcall *v4)(UwpWindowWrapperBase *, unsigned int *); // rax
   int ClientWindow; // eax
   UwpWindowWrapperBase *v6; // rcx
@@ -28,25 +28,25 @@ __int64 __fastcall CTaskWindow::GetNativeWindow(CTaskWindow *this)
   if ( !v1 )
   {
     v9 = 0LL;
-    v2 = (__int64 (__fastcall ***)(__int64, int *, __int64))*((_QWORD *)this + 6);
-    v3 = **v2;
-    if ( v3 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+    v2 = (_QWORD **)*((_QWORD *)this + 6);
+    v3 = (void (__fastcall *)(_QWORD **, GUID *, UwpWindowWrapperBase **))**v2;
+    if ( (char *)v3 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
         (__int64)v2,
         (int *)&GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e,
         (__int64)&v9);
     }
-    else if ( v3 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+    else if ( (char *)v3 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
     {
       Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>>(
         (__int64)v2,
-        (int *)&GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e,
+        &GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e,
         &v9);
     }
     else
     {
-      v3((__int64)v2, (int *)&GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e, (__int64)&v9);
+      v3(v2, &GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e, &v9);
     }
     v8 = 0;
     v4 = *(__int64 (__fastcall **)(UwpWindowWrapperBase *, unsigned int *))(*(_QWORD *)v9 + 48LL);

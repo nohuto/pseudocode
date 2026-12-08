@@ -158,11 +158,17 @@ LABEL_15:
           &v31,
           (struct D2D_RECT_F *)a4);
         v30 = D2DMatrixHelper::TransformEdgeFlags_AxisAlignedPreserving((D2DMatrixHelper *)a3, &v31.dx, v29);
-        return ClipRectAndEdgeFlags(a1, *(_DWORD *)(a1 + 16), (__int64)&v31, v30, (_OWORD *)a1, (_DWORD *)(a1 + 16));
+        return ClipRectAndEdgeFlags(a1, *(_DWORD *)(a1 + 16), &v31, v30, (_OWORD *)a1, (_DWORD *)(a1 + 16));
       }
       else
       {
-        return ClipRectAndEdgeFlags(a1, *(_DWORD *)(a1 + 16), (__int64)a2, a3, (_OWORD *)a1, (_DWORD *)(a1 + 16));
+        return ClipRectAndEdgeFlags(
+                 a1,
+                 *(_DWORD *)(a1 + 16),
+                 (struct D2D_MATRIX_3X2_F *)a2,
+                 a3,
+                 (_OWORD *)a1,
+                 (_DWORD *)(a1 + 16));
       }
     }
   }

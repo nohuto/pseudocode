@@ -88,7 +88,7 @@ void __fastcall ndisWdfDevicePowerOn(struct _NDIS_MINIPORT_BLOCK *a1)
       a1->NetLuid.Value,
       v16);
   }
-  ndisWdfMiniportUpdatePowerState((__int64)a1, PowerDeviceD0);
+  ndisWdfMiniportUpdatePowerState(a1, PowerDeviceD0);
   KeSetEvent(&a1->OpenReadyEvent.Event, 0, 0);
   NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(a1, NewIrql);
   ndisMRestoreOpenHandlers(a1, 4u);
@@ -120,7 +120,7 @@ void __fastcall ndisWdfDevicePowerOn(struct _NDIS_MINIPORT_BLOCK *a1)
       v16,
       v17);
   }
-  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)&a1->MiniportOwner);
+  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(&a1->MiniportOwner);
   v21 = 0LL;
   *(_OWORD *)&PerformanceFrequency[0].LowPart = 0LL;
   if ( (unsigned int)Feature_NdisTelemetrySummer26__private_IsEnabledDeviceUsageNoInline() )

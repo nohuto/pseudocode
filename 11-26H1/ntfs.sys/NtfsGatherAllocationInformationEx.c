@@ -32,7 +32,7 @@ void __fastcall NtfsGatherAllocationInformationEx(__int64 **a1, __int64 a2, _QWO
   v6 = 0;
   if ( (*(_DWORD *)(a2 + 4504) & 0x20) != 0 )
   {
-    NtfsAcquireSharedFcb((__int64)a1, *(_QWORD *)(*(_QWORD *)(a2 + 136) + 184LL), *(_QWORD *)(a2 + 136), 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(a2 + 136) + 184LL), *(_QWORD *)(a2 + 136), 0);
     v6 = 1;
   }
   NtfsAcquireExclusiveScbEx(a1, *(_QWORD *)(a2 + 72), 0);

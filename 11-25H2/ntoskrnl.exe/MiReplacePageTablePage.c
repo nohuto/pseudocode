@@ -57,7 +57,7 @@ unsigned __int64 __fastcall MiReplacePageTablePage(unsigned __int64 a1)
   unsigned __int64 v35; // rcx
   __int64 v36; // rbx
   int v37; // r11d
-  __int64 v38; // rcx
+  unsigned __int64 v38; // rcx
   unsigned int v39; // ebx
   unsigned int v40; // ebx
   unsigned __int64 v41; // rcx
@@ -118,7 +118,7 @@ unsigned __int64 __fastcall MiReplacePageTablePage(unsigned __int64 a1)
     v43 = 0;
   }
   v9 = v3;
-  UltraMapping = MiGetUltraMapping(*(_QWORD *)(a1 + 16) + 96LL, 3LL, 1LL, 4LL);
+  UltraMapping = MiGetUltraMapping(*(_QWORD *)(a1 + 16) + 96LL, 3, 1LL, 4);
   v10 = (ULONG_PTR *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   v49 = v10;
   ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(4, 48 * v5 - 0x220000000000LL);

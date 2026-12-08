@@ -16,36 +16,36 @@
  *     <none>
  */
 
-__int64 __fastcall PnpDetermineResourceListSize(int *a1)
+__int64 __fastcall PnpDetermineResourceListSize(PCM_RESOURCE_LIST a1)
 {
   unsigned int i; // edx
-  int v3; // r8d
-  _DWORD *v4; // r9
-  int v5; // r11d
-  _DWORD *v6; // rcx
+  ULONG Count; // r8d
+  CM_FULL_RESOURCE_DESCRIPTOR *List; // r9
+  ULONG v5; // r11d
+  CM_PARTIAL_RESOURCE_DESCRIPTOR *PartialDescriptors; // rcx
   unsigned int j; // r10d
   __int64 v8; // rax
 
   if ( a1 )
   {
-    v3 = *a1;
-    v4 = a1 + 1;
-    for ( i = 4; v3; --v3 )
+    Count = a1->Count;
+    List = a1->List;
+    for ( i = 4; Count; --Count )
     {
-      v5 = v4[3];
-      v6 = v4 + 4;
+      v5 = List->PartialResourceList.Count;
+      PartialDescriptors = List->PartialResourceList.PartialDescriptors;
       for ( j = 16; v5; --v5 )
       {
         v8 = 20LL;
-        if ( *(_BYTE *)v6 == 5 )
+        if ( PartialDescriptors->Type == 5 )
         {
-          v8 = (unsigned int)(v6[1] + 20);
+          v8 = PartialDescriptors->u.Generic.Start.LowPart + 20;
         }
         j += v8;
-        v6 = (_DWORD *)((char *)v6 + v8);
+        PartialDescriptors = (CM_PARTIAL_RESOURCE_DESCRIPTOR *)((char *)PartialDescriptors + v8);
       }
       i += j;
-      v4 = (_DWORD *)((char *)v4 + j);
+      List = (CM_FULL_RESOURCE_DESCRIPTOR *)((char *)List + j);
     }
   }
   else

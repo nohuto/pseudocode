@@ -120,44 +120,43 @@ void __fastcall FreeWindow_Phase3(struct tagWND *a1, __int64 a2, _QWORD *a3)
   __int64 v71; // rbx
   __int64 v72; // rdx
   __int64 v73; // rdx
-  __int64 v74; // rcx
-  _DWORD *v75; // rax
-  _DWORD *v76; // rcx
-  _DWORD *v77; // rax
-  _DWORD *v78; // rcx
-  __int64 v79; // rax
-  __int64 v80; // rsi
+  _DWORD *v74; // rax
+  _DWORD *v75; // rcx
+  _DWORD *v76; // rax
+  _DWORD *v77; // rcx
+  __int64 v78; // rax
+  __int64 v79; // rsi
+  __int64 v80; // rdx
   __int64 v81; // rdx
-  __int64 v82; // rdx
-  __int64 v83; // rbx
-  __int64 v84; // rdx
-  __int64 v85; // rcx
-  __int64 v86; // rax
-  __int64 v87; // rdx
-  __int64 v88; // rcx
-  __int64 v89; // rax
-  void *v90; // rcx
-  __int64 v91; // rdx
-  __int64 v92; // rcx
-  __int64 v93; // rbx
-  void *v94; // rax
-  __int64 v95; // rdx
-  __int64 v96; // rax
-  __int64 v97; // rcx
-  _QWORD *v98; // rsi
+  __int64 v82; // rbx
+  __int64 v83; // rdx
+  __int64 v84; // rcx
+  __int64 v85; // rax
+  __int64 v86; // rdx
+  __int64 v87; // rcx
+  __int64 v88; // rax
+  void *v89; // rcx
+  __int64 v90; // rdx
+  __int64 v91; // rcx
+  __int64 v92; // rbx
+  void *v93; // rax
+  __int64 v94; // rdx
+  __int64 v95; // rax
+  __int64 v96; // rcx
+  _QWORD *v97; // rsi
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v100; // rax
+  __int64 v99; // rax
   __int64 *ClassPtr; // rax
-  __int64 v102; // rcx
-  __int128 v103; // [rsp+58h] [rbp-9h] BYREF
-  _BYTE v104[8]; // [rsp+68h] [rbp+7h] BYREF
-  __int64 v105; // [rsp+70h] [rbp+Fh]
-  _QWORD v106[2]; // [rsp+78h] [rbp+17h] BYREF
-  __int64 v107; // [rsp+88h] [rbp+27h]
+  __int64 v101; // rcx
+  __int128 v102; // [rsp+58h] [rbp-9h] BYREF
+  _BYTE v103[8]; // [rsp+68h] [rbp+7h] BYREF
+  __int64 v104; // [rsp+70h] [rbp+Fh]
+  _QWORD v105[2]; // [rsp+78h] [rbp+17h] BYREF
+  __int64 v106; // [rsp+88h] [rbp+27h]
 
-  v104[0] = 0;
-  v105 = 0LL;
-  AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v104);
+  v103[0] = 0;
+  v104 = 0LL;
+  AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v103);
   HandleFullWindowDestruction((__int64)a1);
   if ( a1 == *(struct tagWND **)(W32GetUserSessionState(v7, v6) + 37440) )
   {
@@ -335,8 +334,8 @@ void __fastcall FreeWindow_Phase3(struct tagWND *a1, __int64 a2, _QWORD *a3)
   }
   else
   {
-    v103 = *(_OWORD *)LockPointer(v106, (__int64)a1 + 104, (__int64)v63);
-    HMAssignmentLock((__int64)&v103, 1LL);
+    v102 = *(_OWORD *)LockPointer(v105, (__int64)a1 + 104, (__int64)v63);
+    HMAssignmentLock((__int64)&v102, 1LL);
   }
   *(_QWORD *)(*((_QWORD *)a1 + 5) + 56LL) = 0LL;
   HMAssignmentUnlock((__int64)a1 + 112);
@@ -386,25 +385,25 @@ void __fastcall FreeWindow_Phase3(struct tagWND *a1, __int64 a2, _QWORD *a3)
     FreeClientOnWindowDestruction((__int64)a1, v72);
     if ( (unsigned int)HMMarkObjectDestroy((__int64)a1) )
     {
-      v75 = (_DWORD *)*((_QWORD *)a1 + 36);
-      if ( v75 )
+      v74 = (_DWORD *)*((_QWORD *)a1 + 36);
+      if ( v74 )
       {
-        --*v75;
-        v76 = (_DWORD *)*((_QWORD *)a1 + 36);
-        if ( !*v76 )
+        --*v74;
+        v75 = (_DWORD *)*((_QWORD *)a1 + 36);
+        if ( !*v75 )
         {
-          Win32FreePool(v76);
+          Win32FreePool(v75);
         }
         *((_QWORD *)a1 + 36) = 0LL;
       }
-      v77 = (_DWORD *)*((_QWORD *)a1 + 37);
-      if ( v77 )
+      v76 = (_DWORD *)*((_QWORD *)a1 + 37);
+      if ( v76 )
       {
-        --*v77;
-        v78 = (_DWORD *)*((_QWORD *)a1 + 37);
-        if ( !*v78 )
+        --*v76;
+        v77 = (_DWORD *)*((_QWORD *)a1 + 37);
+        if ( !*v77 )
         {
-          Win32FreePool(v78);
+          Win32FreePool(v77);
         }
         *((_QWORD *)a1 + 37) = 0LL;
       }
@@ -421,89 +420,89 @@ void __fastcall FreeWindow_Phase3(struct tagWND *a1, __int64 a2, _QWORD *a3)
       {
         MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTelAssert", 0x20000, 5478);
       }
-      v79 = safe_cast_fnid_to_PMENUWND((__int64)a1);
-      v80 = v79;
-      if ( v79 )
+      v78 = safe_cast_fnid_to_PMENUWND((__int64)a1);
+      v79 = v78;
+      if ( v78 )
       {
-        v81 = *(_QWORD *)(v79 + 16);
-        if ( v81 )
+        v80 = *(_QWORD *)(v78 + 16);
+        if ( v80 )
         {
-          SmartObjStackRefBase<tagPOPUPMENU>::Init(&v103, v81);
-          v82 = *(_QWORD *)v103;
-          if ( (**(_DWORD **)v103 & 0x20000000) != 0 )
+          SmartObjStackRefBase<tagPOPUPMENU>::Init(&v102, v80);
+          v81 = *(_QWORD *)v102;
+          if ( (**(_DWORD **)v102 & 0x20000000) != 0 )
           {
-            **(_DWORD **)v103 &= ~0x40000000u;
+            **(_DWORD **)v102 &= ~0x40000000u;
           }
           else
           {
-            v83 = *(_QWORD *)v103;
-            if ( v83 == W32GetUserSessionState(v103, v82) + 53304 )
+            v82 = *(_QWORD *)v102;
+            if ( v82 == W32GetUserSessionState(v102, v81) + 53304 )
             {
-              v86 = W32GetUserSessionState(v85, v84);
-              *(_DWORD *)(v86 + 54352) &= ~0x800000u;
-              v89 = W32GetUserSessionState(v88, v87);
-              NullifyLookasideRef(*(_QWORD *)(v89 + 53392));
+              v85 = W32GetUserSessionState(v84, v83);
+              *(_DWORD *)(v85 + 54352) &= ~0x800000u;
+              v88 = W32GetUserSessionState(v87, v86);
+              NullifyLookasideRef(*(_QWORD *)(v88 + 53392));
             }
             else
             {
-              FreeIsolatedTypeAndClearStackReferences<tagPOPUPMENU,NSInstrumentation::CTypeIsolation<24576,96>>(*(__int64 **)v103);
-              *(_QWORD *)(v80 + 16) = 0LL;
+              FreeIsolatedTypeAndClearStackReferences<tagPOPUPMENU,NSInstrumentation::CTypeIsolation<24576,96>>(*(__int64 **)v102);
+              *(_QWORD *)(v79 + 16) = 0LL;
             }
           }
-          SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)&v103, v82);
+          SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)&v102, v81);
         }
       }
-      v90 = (void *)*((_QWORD *)a1 + 35);
-      if ( v90 )
+      v89 = (void *)*((_QWORD *)a1 + 35);
+      if ( v89 )
       {
-        Win32FreePool(v90);
+        Win32FreePool(v89);
         *((_QWORD *)a1 + 35) = 0LL;
       }
       *(_DWORD *)(*((_QWORD *)a1 + 5) + 248LL) = 0;
       --*(_DWORD *)(a2 + 952);
       if ( (unsigned int)IsWindowDesktopComposed((__int64)a1) )
       {
-        v93 = *(_QWORD *)a1;
-        v94 = (void *)ReferenceDwmApiPort(v92, v91);
-        DwmAsyncChildDestroy(v94, v93);
+        v92 = *(_QWORD *)a1;
+        v93 = (void *)ReferenceDwmApiPort(v91, v90);
+        DwmAsyncChildDestroy(v93, v92);
       }
       *(_QWORD *)(*((_QWORD *)a1 + 5) + 48LL) = 0LL;
       HMAssignmentUnlock((__int64)a1 + 104);
-      Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(v106, *((void **)a1 + 3));
+      Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(v105, *((void **)a1 + 3));
       tagObjLock::LockUnInitializeThreadCreator((__int64)a1 + 56);
       HMFreeObject((__int64)a1);
-      if ( v107 != -1 )
+      if ( v106 != -1 )
       {
-        PopAndFreeW32ThreadLock(v106, v95);
-        v107 = -1LL;
+        PopAndFreeW32ThreadLock(v105, v94);
+        v106 = -1LL;
       }
     }
     else
     {
       *(_QWORD *)(*((_QWORD *)a1 + 5) + 120LL) = 0LL;
-      v96 = *((_QWORD *)a1 + 3);
-      if ( v96 )
+      v95 = *((_QWORD *)a1 + 3);
+      if ( v95 )
       {
-        v97 = *(_QWORD *)(*(_QWORD *)(v96 + 40) + 56LL);
-        v98 = *(_QWORD **)(*(_QWORD *)(v97 + 16) + 464LL);
+        v96 = *(_QWORD *)(*(_QWORD *)(v95 + 40) + 56LL);
+        v97 = *(_QWORD **)(*(_QWORD *)(v96 + 16) + 464LL);
       }
       else
       {
-        CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v74);
-        v98 = (_QWORD *)CurrentProcessWin32Process;
+        CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
+        v97 = (_QWORD *)CurrentProcessWin32Process;
         if ( CurrentProcessWin32Process )
         {
-          v97 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-          v98 = (_QWORD *)(v97 & CurrentProcessWin32Process);
+          v96 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
+          v97 = (_QWORD *)(v96 & CurrentProcessWin32Process);
         }
       }
-      v100 = W32GetUserSessionState(v97, v73);
+      v99 = W32GetUserSessionState(v96, v73);
       ClassPtr = GetClassPtr(
-                   (_QWORD *)*(unsigned __int16 *)(*(_QWORD *)(v100 + 21056) + 910LL),
-                   v98,
+                   (_QWORD *)*(unsigned __int16 *)(*(_QWORD *)(v99 + 21056) + 910LL),
+                   v97,
                    (__int64)hModuleWin);
       tagWND::SharedMixedObjectPointerFieldpcls<tagCLS>::operator=((_QWORD *)a1 + 17, *ClassPtr);
-      ++*(_DWORD *)(*(_QWORD *)v102 + 72LL);
+      ++*(_DWORD *)(*(_QWORD *)v101 + 72LL);
       SetOrClrWF(1, a1, 0x204u, 1);
       SetOrClrWF(0, a1, 0x220u, 1);
       SetOrClrWF(0, a1, 0xFC0u, 1);
@@ -515,5 +514,5 @@ void __fastcall FreeWindow_Phase3(struct tagWND *a1, __int64 a2, _QWORD *a3)
       }
     }
   }
-  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v104);
+  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v103);
 }

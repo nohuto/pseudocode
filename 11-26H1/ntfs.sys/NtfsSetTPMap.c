@@ -25,7 +25,7 @@ __int64 __fastcall NtfsSetTPMap(__int64 a1, __int64 a2, __int64 a3, char a4)
   __int64 v8; // rsi
   signed int v9; // ebx
   __int64 v10; // r13
-  _LIST_ENTRY *v11; // rbx
+  unsigned __int64 v11; // rbx
   __int64 v12; // r15
   unsigned __int64 v13; // r8
   __int64 v14; // r9
@@ -73,19 +73,19 @@ __int64 __fastcall NtfsSetTPMap(__int64 a1, __int64 a2, __int64 a3, char a4)
   }
   while ( v10 > 0 )
   {
-    v11 = (_LIST_ENTRY *)(v6 << *(_BYTE *)(v8 + 488));
+    v11 = v6 << *(_BYTE *)(v8 + 488);
     v12 = v5 << *(_BYTE *)(v8 + 488);
     v13 = *(_QWORD *)(v8 + 8184);
-    if ( (unsigned __int64)v11 < v13 )
+    if ( v11 < v13 )
     {
       v14 = 0LL;
     }
     else
     {
-      v14 = (v13 != 0) + (unsigned int)(((unsigned __int64)v11 - v13) / *(_QWORD *)(v8 + 8152));
+      v14 = (v13 != 0) + (unsigned int)((v11 - v13) / *(_QWORD *)(v8 + 8152));
     }
     *(_QWORD *)StartingIndex = v14;
-    v15 = (unsigned __int64)&v11[-1].Blink + v12 + 7;
+    v15 = v12 + v11 - 1;
     if ( v15 < v13 )
     {
       v16 = 0LL;
@@ -145,7 +145,7 @@ LABEL_11:
     *(_DWORD *)(&v21->Size + 1) = -2147483636;
     *(&v21->Flags + 1) = 32;
     v21->AssociatedIrp.IrpCount = 16;
-    v21->ThreadListEntry.Flink = v11;
+    v21->ThreadListEntry.Flink = (_LIST_ENTRY *)v11;
     v21->ThreadListEntry.Blink = (_LIST_ENTRY *)v12;
     KeInitializeEvent(&Event, NotificationEvent, 0);
     v9 = NtfsDeviceIoControlAsync3(
@@ -153,7 +153,7 @@ LABEL_11:
            *(_DEVICE_OBJECT **)(v8 + 224),
            v8,
            v22,
-           (IO_COMPLETION_ROUTINE *)&NtfsDsmMapOrAllocationCompletionRoutine,
+           (IO_COMPLETION_ROUTINE *)NtfsDsmMapOrAllocationCompletionRoutine,
            &Event,
            Entry,
            0x30u,

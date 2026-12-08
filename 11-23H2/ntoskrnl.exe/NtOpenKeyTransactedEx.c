@@ -57,13 +57,7 @@ NTSTATUS NtOpenKeyTransactedEx(
   if ( v14 >= 0 )
   {
 LABEL_4:
-    v12 = CmOpenKey(
-            KeyHandle,
-            DesiredAccess,
-            (__int64)ObjectAttributes,
-            OpenOptions,
-            v11,
-            KeGetCurrentThread()->PreviousMode);
+    v12 = CmOpenKey(KeyHandle, DesiredAccess, ObjectAttributes, OpenOptions, v11, KeGetCurrentThread()->PreviousMode);
   }
 LABEL_5:
   if ( v11 )

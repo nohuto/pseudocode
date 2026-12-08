@@ -86,7 +86,10 @@ __int64 __fastcall EtwpTrackProviderBinaryKm(__int64 a1, __int64 a2, char a3)
       v16 = *(_QWORD *)(a1 + 32);
       if ( *(_DWORD *)(v14 + v16 + 128) )
       {
-        v17 = EtwpAcquireLoggerContextByLoggerId(*(_QWORD *)(v16 + 648), *(unsigned __int16 *)(v14 + v16 + 134), 0);
+        v17 = EtwpAcquireLoggerContextByLoggerId(
+                *(struct _ETW_SILODRIVERSTATE **)(v16 + 648),
+                *(unsigned __int16 *)(v14 + v16 + 134),
+                0);
         v18 = v17;
         if ( v17 )
         {
@@ -100,7 +103,10 @@ __int64 __fastcall EtwpTrackProviderBinaryKm(__int64 a1, __int64 a2, char a3)
       {
         if ( *(_DWORD *)(v20 + v14 + 128) )
         {
-          v21 = EtwpAcquireLoggerContextByLoggerId(*(_QWORD *)(v19 + 648), *(unsigned __int16 *)(v14 + v19 + 134), 0);
+          v21 = EtwpAcquireLoggerContextByLoggerId(
+                  *(struct _ETW_SILODRIVERSTATE **)(v19 + 648),
+                  *(unsigned __int16 *)(v14 + v19 + 134),
+                  0);
           v22 = v21;
           if ( v21 )
           {

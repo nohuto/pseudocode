@@ -82,7 +82,7 @@ __int64 __fastcall GreStretchDIBitsInternalImpl(
   unsigned int v41; // r9d
   unsigned int v42; // eax
   unsigned __int64 v43; // rdx
-  int v44; // r8d
+  unsigned int v44; // r8d
   unsigned __int64 v45; // rdx
   DC *v46; // r9
   unsigned int v47; // r15d
@@ -166,8 +166,8 @@ __int64 __fastcall GreStretchDIBitsInternalImpl(
   __int128 v125; // [rsp+B8h] [rbp-48h] BYREF
   __int128 v126; // [rsp+C8h] [rbp-38h]
   int v127; // [rsp+D8h] [rbp-28h]
-  int v128; // [rsp+DCh] [rbp-24h]
-  int v129; // [rsp+E0h] [rbp-20h]
+  unsigned int v128; // [rsp+DCh] [rbp-24h]
+  unsigned int v129; // [rsp+E0h] [rbp-20h]
   int v130; // [rsp+E4h] [rbp-1Ch]
   int v131; // [rsp+E8h] [rbp-18h]
   int v132; // [rsp+ECh] [rbp-14h]

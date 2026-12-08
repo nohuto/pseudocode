@@ -81,7 +81,7 @@ __int64 __fastcall EtwpCreateUmReplyObject(ULONG_PTR BugCheckParameter2, PHANDLE
       EtwpReplyListHead = (__int64)v9;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&EtwpReplyListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&EtwpReplyListLock);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EtwpReplyListLock);
       }
       KeAbPostRelease((ULONG_PTR)&EtwpReplyListLock);
       v11 = (char *)Object + 16;

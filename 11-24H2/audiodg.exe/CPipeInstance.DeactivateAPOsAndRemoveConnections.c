@@ -34,15 +34,11 @@ void __fastcall CPipeInstance::DeactivateAPOsAndRemoveConnections(CPipeInstance 
   struct _GUID v16; // [rsp+30h] [rbp-128h] BYREF
   _BYTE v17[240]; // [rsp+40h] [rbp-118h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x26u,
-      (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x26u, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids, this);
   }
   if ( *((_DWORD *)this + 29) )
   {

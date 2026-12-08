@@ -10,7 +10,7 @@
 
 void __fastcall SetLCITEM(struct IItem *a1, int a2, struct tagLCITEM *a3)
 {
-  SafeRelease<IUpdatableItemSet>((__int64 *)a3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)a3);
   *((_DWORD *)a3 + 2) = -1;
   *(_QWORD *)a3 = a1;
   if ( a1 )

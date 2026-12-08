@@ -4261,7 +4261,7 @@ LABEL_72:
   }
   lpMem = 0LL;
   dword_1800E34B8 = v1304;
-  ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+  ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
   if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
   {
     goto LABEL_1219;

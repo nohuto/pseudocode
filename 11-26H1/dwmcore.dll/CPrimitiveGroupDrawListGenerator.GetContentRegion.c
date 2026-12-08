@@ -32,7 +32,7 @@ const struct CRegion *__fastcall CPrimitiveGroupDrawListGenerator::GetContentReg
   struct tagRECT v15; // [rsp+30h] [rbp-48h] BYREF
   int v16[4]; // [rsp+40h] [rbp-38h] BYREF
   _BYTE v17[8]; // [rsp+50h] [rbp-28h] BYREF
-  __int64 v18; // [rsp+58h] [rbp-20h]
+  struct D2D_RECT_F *v18; // [rsp+58h] [rbp-20h]
 
   if ( !*((_QWORD *)this + 12) )
   {

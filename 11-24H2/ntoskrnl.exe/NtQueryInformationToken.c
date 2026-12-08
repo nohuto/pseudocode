@@ -1150,7 +1150,7 @@ LABEL_288:
       --v105->KernelApcDisable;
       v15 = (unsigned int *)Object;
       ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-      SepCopyTokenIntegrity((__int64)v15, (__int64)&Src);
+      SepCopyTokenIntegrity((__int64)v15, &Src);
       v106 = (unsigned __int8 *)Src.Sid;
       v107 = 4 * *((unsigned __int8 *)Src.Sid + 1) + 24;
       *v12 = v107;

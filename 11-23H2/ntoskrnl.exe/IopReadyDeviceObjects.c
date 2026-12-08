@@ -7,14 +7,14 @@
  *     <none>
  */
 
-__int64 __fastcall IopReadyDeviceObjects(__int64 a1)
+__int64 __fastcall IopReadyDeviceObjects(struct _DRIVER_OBJECT *a1)
 {
   __int64 result; // rax
   _UNKNOWN *retaddr; // [rsp+0h] [rbp+0h] BYREF
 
-  result = *(_QWORD *)(a1 + 8);
+  result = (__int64)a1->DeviceObject;
   _InterlockedOr((volatile signed __int32 *)&retaddr, 0);
-  *(_DWORD *)(a1 + 16) |= 0x10u;
+  a1->Flags |= 0x10u;
   while ( result )
   {
     *(_DWORD *)(result + 48) &= ~0x80u;

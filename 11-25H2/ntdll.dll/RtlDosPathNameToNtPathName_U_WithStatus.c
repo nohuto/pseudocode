@@ -27,7 +27,7 @@ NTSTATUS RtlDosPathNameToNtPathName_U_WithStatus(
              &NtFileName->Length,
              0LL,
              (__int64 *)FilePart,
-             (__int64)RelativeName);
+             RelativeName);
   }
   v7 = wcslen(DosFileName);
   if ( v7 <= 0x7FFE )
@@ -41,7 +41,7 @@ NTSTATUS RtlDosPathNameToNtPathName_U_WithStatus(
              &NtFileName->Length,
              0LL,
              (__int64 *)FilePart,
-             (__int64)RelativeName);
+             RelativeName);
   }
   return STATUS_NAME_TOO_LONG;
 }

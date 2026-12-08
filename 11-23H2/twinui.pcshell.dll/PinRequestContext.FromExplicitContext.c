@@ -20,8 +20,8 @@ void ***__fastcall PinRequestContext::FromExplicitContext(void ***a1, __int64 a2
   void **v6; // rcx
   void *v7; // rbx
   void *v8; // rcx
-  __int64 v9; // rsi
-  __int64 v10; // r14
+  void *v9; // rsi
+  void *v10; // r14
   __int64 v11; // rcx
   _DWORD *v12; // rcx
   __int64 v13; // r8
@@ -74,16 +74,16 @@ void ***__fastcall PinRequestContext::FromExplicitContext(void ***a1, __int64 a2
   }
   PinRequestContext::UpdateRequestorBestAvailableAppId(*a1);
   *((_BYTE *)*a1 + 40) = 1;
-  v9 = (__int64)**a1;
-  v10 = (__int64)(*a1)[4];
+  v9 = **a1;
+  v10 = (*a1)[4];
   v12 = (_DWORD *)wil::details::static_lazy<PinManagerTelemetry>::get(
                     v11,
                     (void (__cdecl *)())_lambda_0da5e8ba5c2e2fa19b2167a51cfd1f3e_::_lambda_invoker_cdecl_)[1];
   if ( *v12 > 5u )
   {
     pv = (LPVOID)0x1000000;
-    v19 = v9;
-    v18 = v10;
+    v19 = (__int64)v9;
+    v18 = (__int64)v10;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
       (__int64)v12,
       (unsigned __int8 *)dword_1808771E1,

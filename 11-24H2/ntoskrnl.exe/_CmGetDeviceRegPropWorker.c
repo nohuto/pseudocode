@@ -27,18 +27,18 @@ __int64 __fastcall CmGetDeviceRegPropWorker(
         int *a7,
         __int16 a8)
 {
-  wchar_t *v10; // r10
-  NTSTATUS inited; // edi
+  unsigned __int16 *v10; // r10
+  int inited; // edi
   ULONG v13; // edx
-  wchar_t *v14; // rsi
+  NTSTRSAFE_PWSTR v14; // rsi
   unsigned int v15; // r12d
   const WCHAR *v16; // r8
   __int64 (__fastcall *v17)(__int64, void *, const WCHAR *, int *, _WORD *, ULONG *, bool *); // rax
-  HANDLE v18; // rdx
-  NTSTATUS v19; // eax
+  void *v18; // rdx
+  int v19; // eax
   int v20; // ecx
-  int v22; // r8d
-  NTSTATUS DeviceRegProp; // eax
+  char *v22; // r8
+  int DeviceRegProp; // eax
   int InstallerClassRegProp; // eax
   int v25; // eax
   wchar_t *v26; // rax
@@ -51,18 +51,17 @@ __int64 __fastcall CmGetDeviceRegPropWorker(
   size_t *pcbRemaining; // [rsp+28h] [rbp-D8h]
   ULONG dwFlags; // [rsp+30h] [rbp-D0h]
   unsigned int cbDest; // [rsp+60h] [rbp-A0h]
-  ULONG cbDest_4; // [rsp+64h] [rbp-9Ch] BYREF
+  unsigned int cbDest_4; // [rsp+64h] [rbp-9Ch] BYREF
   int v37; // [rsp+68h] [rbp-98h] BYREF
   int *v38; // [rsp+70h] [rbp-90h]
   HANDLE Handle; // [rsp+78h] [rbp-88h] BYREF
   STRSAFE_PCNZWCH pszSrc; // [rsp+80h] [rbp-80h]
   int v41; // [rsp+88h] [rbp-78h] BYREF
   UNICODE_STRING DestinationString; // [rsp+90h] [rbp-70h] BYREF
-  _BYTE v43[76]; // [rsp+A0h] [rbp-60h] BYREF
-  __int16 v44; // [rsp+ECh] [rbp-14h]
+  wchar_t v43[40]; // [rsp+A0h] [rbp-60h] BYREF
 
   v38 = a5;
-  v10 = (wchar_t *)a2;
+  v10 = (unsigned __int16 *)a2;
   inited = 0;
   pszSrc = a2;
   Handle = 0LL;
@@ -151,13 +150,13 @@ __int64 __fastcall CmGetDeviceRegPropWorker(
 LABEL_10:
   if ( !a3 )
   {
-    inited = CmOpenDeviceRegKey((_DWORD)a1, (_DWORD)v10, 16, 0, 33554433, 0, (__int64)&Handle, 0LL);
+    inited = CmOpenDeviceRegKey(a1, v10, 16, 0, 33554433, 0, (__int64)&Handle, 0LL);
     if ( inited < 0 )
     {
       goto LABEL_29;
     }
     v13 = cbDest;
-    v10 = (wchar_t *)pszSrc;
+    v10 = (unsigned __int16 *)pszSrc;
   }
   switch ( a4 )
   {
@@ -185,7 +184,7 @@ LABEL_14:
         case 0x20u:
         case 0x22u:
         case 0x23u:
-          inited = STATUS_PROPSET_NOT_FOUND;
+          inited = -1073741264;
           goto LABEL_29;
         case 2u:
           v16 = L"CompatibleIDs";
@@ -248,29 +247,21 @@ LABEL_14:
           return 3221226032LL;
       }
     case 8:
-      v22 = (int)Handle;
+      v22 = (char *)Handle;
       cbDest_4 = 78;
       if ( a3 )
       {
-        v22 = (int)a3;
+        v22 = a3;
       }
-      DeviceRegProp = CmGetDeviceRegProp(
-                        (_DWORD)a1,
-                        (_DWORD)v10,
-                        v22,
-                        9,
-                        (__int64)&v37,
-                        (__int64)v43,
-                        (__int64)&cbDest_4,
-                        0);
+      DeviceRegProp = CmGetDeviceRegProp(a1, v10, v22, 9, &v37, v43, (int *)&cbDest_4, 0);
       inited = DeviceRegProp;
-      if ( DeviceRegProp == STATUS_BUFFER_TOO_SMALL )
+      if ( DeviceRegProp == -1073741789 )
       {
-        inited = STATUS_INTERNAL_ERROR;
+        inited = -1073741595;
       }
       else if ( !DeviceRegProp )
       {
-        v44 = 0;
+        v43[38] = 0;
         ppszDestEnda = (NTSTRSAFE_PWSTR *)v38;
         *a7 = cbDest;
         InstallerClassRegProp = CmGetInstallerClassRegProp((__int64)a1, (__int64)v43, 0LL, 8, ppszDestEnda, v14, a7);
@@ -289,7 +280,7 @@ LABEL_14:
         v29 = (unsigned int)*a7;
         if ( cbDest < (unsigned int)v29 )
         {
-          inited = STATUS_BUFFER_TOO_SMALL;
+          inited = -1073741789;
         }
         else
         {
@@ -298,7 +289,7 @@ LABEL_14:
       }
       else
       {
-        inited = STATUS_INVALID_PARAMETER;
+        inited = -1073741811;
       }
       break;
     case 36:
@@ -327,7 +318,7 @@ LABEL_42:
         if ( InstallerClassRegProp == -1073741772 )
         {
 LABEL_43:
-          inited = STATUS_NOT_FOUND;
+          inited = -1073741275;
         }
       }
       break;
@@ -353,7 +344,7 @@ LABEL_43:
             inited = v25;
             if ( v25 == -2147483643 )
             {
-              inited = STATUS_BUFFER_TOO_SMALL;
+              inited = -1073741789;
             }
             else
             {
@@ -370,7 +361,7 @@ LABEL_43:
             *v38 = MapCmDevicePropertyToRegType(a4);
             goto LABEL_29;
           }
-          inited = STATUS_NOT_IMPLEMENTED;
+          inited = -1073741822;
           break;
         default:
           switch ( a4 )
@@ -403,11 +394,11 @@ LABEL_17:
           {
             v19 = guard_dispatch_icall_no_overrides(a1);
           }
-          if ( v19 == STATUS_OBJECT_NAME_NOT_FOUND || v19 == STATUS_KEY_DELETED )
+          if ( v19 == -1073741772 || v19 == -1073741444 )
           {
             goto LABEL_43;
           }
-          if ( (int)(v19 + 0x80000000) >= 0 && v19 != STATUS_BUFFER_TOO_SMALL )
+          if ( (int)(v19 + 0x80000000) >= 0 && v19 != -1073741789 )
           {
             inited = v19;
             goto LABEL_29;
@@ -417,7 +408,7 @@ LABEL_17:
           {
             if ( cbDest_4 < 2 )
             {
-              inited = STATUS_NOT_FOUND;
+              inited = -1073741275;
               goto LABEL_29;
             }
           }
@@ -436,7 +427,7 @@ LABEL_17:
           *v38 = v20;
           if ( v19 || !cbDest )
           {
-            inited = STATUS_BUFFER_TOO_SMALL;
+            inited = -1073741789;
           }
           goto LABEL_29;
       }

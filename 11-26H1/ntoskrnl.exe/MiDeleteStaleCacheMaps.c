@@ -244,7 +244,7 @@ LABEL_18:
             v48 = 0;
             v41 = v25;
           }
-          RtlAvlRemoveNode((__int64 *)((char *)&MiState + v8 + 39104), (__int64)v11);
+          RtlAvlRemoveNode((struct _LIST_ENTRY *)((char *)&MiState + v8 + 39104), (__int64)v11);
           if ( MiIsPageInIoHugeRangeTransition(v11[3]) )
           {
             _InterlockedDecrement64((volatile signed __int64 *)((char *)&MiState + v8 + 39120));

@@ -11,7 +11,7 @@
 int SystemSettings::DataModel::_dynamic_initializer_for__c_modifierKeyOptions160KeyJapaneseLayout__()
 {
   std::wstring::wstring(
-    (__int64)&unk_180385230,
+    (__int64)byte_180385230,
     L"SystemSettings_Accessibility_Narrator_ModifierKey_106JapaneseKeyboard_NonConvert");
   dword_180385250 = 1;
   byte_180385254 = 0;
@@ -28,5 +28,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_modifierKeyOptions160
     L"SystemSettings_Accessibility_Narrator_ModifierKey_106JapaneseKeyboard_Convert");
   dword_1803852C8 = 4;
   byte_1803852CC = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_modifierKeyOptions160KeyJapaneseLayout__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_modifierKeyOptions160KeyJapaneseLayout__);
 }

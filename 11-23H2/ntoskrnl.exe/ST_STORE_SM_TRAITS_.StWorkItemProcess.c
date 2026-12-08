@@ -50,7 +50,7 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StWorkItemProcess(_QWORD *a1, unsigned _
   unsigned int v18; // edx
   unsigned int Stats; // eax
   __int64 v20; // rcx
-  __int64 v21; // rdi
+  _QWORD *v21; // rdi
   __int64 v22; // rcx
   int v23; // eax
   int v24; // eax
@@ -231,42 +231,42 @@ LABEL_44:
     v16 = -1073741811;
     goto LABEL_65;
   }
-  v21 = (__int64)(a1 + 10);
-  v22 = v21;
+  v21 = a1 + 10;
+  v22 = (__int64)v21;
   v23 = *(_DWORD *)(v3 + 8) & 7;
   if ( v23 )
   {
     if ( v23 == 1 )
     {
-      ST_STORE<SM_TRAITS>::StDmInvalidateCurrentRegions(v21);
+      ST_STORE<SM_TRAITS>::StDmInvalidateCurrentRegions((__int64)v21);
     }
     else if ( v23 == 3 )
     {
-      v24 = ST_STORE<SM_TRAITS>::StDmCheckForCompaction(v21, 0);
+      v24 = ST_STORE<SM_TRAITS>::StDmCheckForCompaction((__int64)v21, 0);
       if ( v24 )
       {
-        ST_STORE<SM_TRAITS>::StQueueCompaction(v21, v24);
+        ST_STORE<SM_TRAITS>::StQueueCompaction((__int64)v21, v24);
       }
     }
     else
     {
       while ( (unsigned int)ST_STORE<SM_TRAITS>::StDmCheckForCompaction(v22, 1) == 2 )
       {
-        v25 = *(_BYTE *)(v21 + 1904);
-        *(_BYTE *)(v21 + 1904) = v25 | 3;
-        v26 = ST_STORE<SM_TRAITS>::StCompactionPerformInMem(v21, 0);
-        *(_BYTE *)(v21 + 1904) ^= (*(_BYTE *)(v21 + 1904) ^ v25) & 3;
+        v25 = *((_BYTE *)v21 + 1904);
+        *((_BYTE *)v21 + 1904) = v25 | 3;
+        v26 = ST_STORE<SM_TRAITS>::StCompactionPerformInMem((__int64)v21, 0);
+        *((_BYTE *)v21 + 1904) ^= (*((_BYTE *)v21 + 1904) ^ v25) & 3;
         if ( v26 < 0 )
         {
           break;
         }
-        v22 = v21;
+        v22 = (__int64)v21;
       }
     }
   }
   else
   {
-    ST_STORE<SM_TRAITS>::StDmEtaRefresh(v21);
+    ST_STORE<SM_TRAITS>::StDmEtaRefresh((__int64)v21);
   }
   return 0;
 }

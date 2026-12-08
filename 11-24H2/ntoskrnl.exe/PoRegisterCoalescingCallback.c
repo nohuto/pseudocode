@@ -33,7 +33,7 @@ __int64 __fastcall PoRegisterCoalescingCallback(
   Pool2[3].Count = a1;
   Pool2->Count = 0LL;
   LOBYTE(Pool2[4].Count) = a2 != 0;
-  if ( !ExCompareExchangeCallBack((signed __int64 *)&Pool2[8], Pool2, 0LL) )
+  if ( !ExCompareExchangeCallBack(Pool2 + 8, Pool2, 0LL) )
   {
     return 3221225485LL;
   }
@@ -48,7 +48,7 @@ __int64 __fastcall PoRegisterCoalescingCallback(
   v11->Count = (unsigned __int64)&PopCoalRegistrationList;
   *v10 = v11;
   off_140E07518 = &Pool2[6];
-  PopReleaseRwLock(&PopCoalRegistrationListLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopCoalRegistrationListLock);
   result = 0LL;
   *a3 = Pool2;
   return result;

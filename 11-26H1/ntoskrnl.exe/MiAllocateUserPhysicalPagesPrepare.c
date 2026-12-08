@@ -196,7 +196,7 @@ LABEL_33:
     v19 = a6;
   }
   *(_QWORD *)(v10 + 40) = v19;
-  v24 = MiPageChainCount(v19);
+  v24 = MiPageChainCount((_KPROCESS *)v19);
   v27 = v24;
   if ( (*(_DWORD *)(v19 + 8) & 4) != 0 )
   {
@@ -240,7 +240,7 @@ LABEL_59:
     *(_DWORD *)v10 |= 2u;
   }
   *(_QWORD *)(v10 + 16) = v15;
-  AweInfoPartition = MiGetAweInfoPartition(v19);
+  AweInfoPartition = MiGetAweInfoPartition((_KPROCESS *)v19);
   v34 = MiReadHighestPhysicalPage(AweInfoPartition, v32, v33) + 1;
   if ( *(_QWORD *)(v23 + 784) )
   {
@@ -259,7 +259,7 @@ LABEL_59:
   }
   else
   {
-    IdealNodeNumberThread = (unsigned __int16)KeGetIdealNodeNumberThread((__int64)CurrentThread);
+    IdealNodeNumberThread = (unsigned __int16)KeGetIdealNodeNumberThread(CurrentThread);
   }
   v39 = v45;
   *(_DWORD *)(v10 + 136) = IdealNodeNumberThread;

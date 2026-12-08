@@ -7,7 +7,7 @@
  *     ?GetSystemDiacriticSensitivity@@YAHXZ
  */
 
-__int64 __fastcall GenerateSortKeyForMatching(void *a1, int a2, int a3, __int64 a4)
+__int64 __fastcall GenerateSortKeyForMatching(void *a1, int a2, int a3, PROPVARIANT *a4)
 {
   unsigned int v8; // ebx
   int cchDest; // esi
@@ -21,8 +21,8 @@ __int64 __fastcall GenerateSortKeyForMatching(void *a1, int a2, int a3, __int64 
   LPWSTR lpDestStr[11]; // [rsp+30h] [rbp-58h] BYREF
 
   lpDestStr[0] = 0LL;
-  *(_OWORD *)a4 = 0LL;
-  *(_QWORD *)(a4 + 16) = 0LL;
+  *(_OWORD *)&a4->vt = 0LL;
+  a4->bstrblobVal.pData = 0LL;
   if ( a3 == 3 )
   {
     v8 = 1;
@@ -76,8 +76,8 @@ LABEL_4:
   {
     return 0;
   }
-  *(_WORD *)a4 = 65;
-  *(_DWORD *)(a4 + 8) = cchDest;
-  *(_QWORD *)(a4 + 16) = v10;
+  a4->vt = 65;
+  a4->lVal = cchDest;
+  a4->bstrblobVal.pData = (BYTE *)v10;
   return v8;
 }

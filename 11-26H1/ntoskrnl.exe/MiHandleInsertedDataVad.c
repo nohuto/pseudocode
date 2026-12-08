@@ -22,9 +22,9 @@
 __int64 __fastcall MiHandleInsertedDataVad(__int64 *a1)
 {
   struct _KTHREAD *CurrentThread; // r15
-  volatile signed __int32 *v3; // r10
+  __int64 v3; // r10
   __int64 v4; // rsi
-  ULONG_PTR v5; // r14
+  __int64 v5; // r14
   __int64 v6; // r13
   __int64 v7; // rcx
   _QWORD *v8; // r8
@@ -52,12 +52,12 @@ __int64 __fastcall MiHandleInsertedDataVad(__int64 *a1)
   __int64 v31; // [rsp+90h] [rbp+8h] BYREF
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (volatile signed __int32 *)a1[3];
+  v3 = a1[3];
   v4 = *a1;
   v5 = a1[13];
   v6 = *(_QWORD *)(*a1 + 88);
   v7 = *(_QWORD *)v3;
-  if ( !*((_QWORD *)v3 + 8) && !*(_QWORD *)(v7 + 56) )
+  if ( !*(_QWORD *)(v3 + 64) && !*(_QWORD *)(v7 + 56) )
   {
     *(_QWORD *)(v7 + 56) = a1[15];
   }
@@ -121,11 +121,11 @@ __int64 __fastcall MiHandleInsertedDataVad(__int64 *a1)
     }
   }
 LABEL_26:
-  if ( ((*((_DWORD *)a1 + 8) - 4) & 0xFFFFFFFD) == 0 && *((_QWORD *)v3 + 8) )
+  if ( ((*((_DWORD *)a1 + 8) - 4) & 0xFFFFFFFD) == 0 && *(_QWORD *)(v3 + 64) )
   {
-    _InterlockedIncrement(v3 + 23);
+    _InterlockedIncrement((volatile signed __int32 *)(v3 + 92));
   }
-  if ( (PerfGlobalGroupMask & 0x8000) != 0 )
+  if ( (PerfGlobalGroupMask[0] & 0x8000) != 0 )
   {
     memset(v30, 0, 48);
     if ( (MiReadVadFlags(v5) & 0x1C) != 4 )

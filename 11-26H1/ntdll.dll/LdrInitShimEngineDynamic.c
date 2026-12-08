@@ -52,7 +52,7 @@ __int64 __fastcall LdrInitShimEngineDynamic(PVOID DllHandle, __int64 a2)
   }
   else
   {
-    LdrpPinModule((__int64)Entry);
+    LdrpPinModule(Entry);
     ShimEngine = LdrpLoadShimEngine(*(PCWSTR *)(a2 + 8));
   }
   LOBYTE(v6) = -ShimEngine;

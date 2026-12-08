@@ -202,7 +202,7 @@ __int64 __fastcall CDefaultDeviceManager::GetDefaultEndpoint(
                   else
                   {
 LABEL_24:
-                    if ( (unsigned int)IsAvoidAsDefault((__int64)v29, v36, v5) )
+                    if ( (unsigned int)IsAvoidAsDefault(v29, v36, v5) )
                     {
                       CoTaskMemFree(pv);
                       pv = 0LL;

@@ -12,20 +12,20 @@
 char __fastcall DesktopIconLayoutTelemetry::SpotlightLaunched<bool,bool,long,bool,bool &,bool &,unsigned int,bool,bool,unsigned int>(
         _BYTE *a1,
         char *a2,
-        int *a3,
+        tagPOINT *a3,
         char *a4,
         char *a5,
         char *a6,
         int *a7,
         char *a8,
         char *a9,
-        int *a10)
+        tagPOINT *a10)
 {
   const struct _tlgProvider_t *v14; // rax
   __int64 v15; // r8
   __int64 v16; // r9
   __int64 v17; // r10
-  int v18; // edx
+  LONG x; // edx
   char v19; // cl
   char v21; // [rsp+88h] [rbp+7h] BYREF
   char v22; // [rsp+89h] [rbp+8h] BYREF
@@ -34,9 +34,9 @@ char __fastcall DesktopIconLayoutTelemetry::SpotlightLaunched<bool,bool,long,boo
   char v25; // [rsp+8Ch] [rbp+Bh] BYREF
   char v26; // [rsp+8Dh] [rbp+Ch] BYREF
   _BYTE v27[2]; // [rsp+8Eh] [rbp+Dh] BYREF
-  int v28; // [rsp+90h] [rbp+Fh] BYREF
+  LONG v28; // [rsp+90h] [rbp+Fh] BYREF
   int v29; // [rsp+94h] [rbp+13h] BYREF
-  int v30; // [rsp+98h] [rbp+17h] BYREF
+  LONG v30; // [rsp+98h] [rbp+17h] BYREF
   __int64 v31; // [rsp+A0h] [rbp+1Fh] BYREF
 
   v14 = DesktopIconLayoutLogging::Provider((__int64)a1);
@@ -46,15 +46,15 @@ char __fastcall DesktopIconLayoutTelemetry::SpotlightLaunched<bool,bool,long,boo
     if ( (_BYTE)v14 )
     {
       v31 = 50331648LL;
-      v18 = *a10;
+      x = a10->x;
       v21 = *a9;
-      v28 = v18;
+      v28 = x;
       v22 = *a8;
       v29 = *a7;
       v23 = *a6;
       v19 = *a5;
       v25 = *a4;
-      v30 = *a3;
+      v30 = a3->x;
       v26 = *a2;
       v27[0] = *a1;
       v24 = v19;

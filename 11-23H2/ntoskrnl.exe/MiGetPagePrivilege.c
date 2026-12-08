@@ -113,7 +113,7 @@ __int64 __fastcall MiGetPagePrivilege(ULONG_PTR BugCheckParameter2, int a2, unsi
                 SchedulerAssist[5] &= v25;
                 if ( v26 )
                 {
-                  KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                  KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                 }
               }
             }

@@ -24,11 +24,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchProviderA
   HRESULT v5; // eax
   int v6; // eax
   int v7; // eax
-  __int64 v8; // [rsp+20h] [rbp-50h] BYREF
-  __int64 v9; // [rsp+28h] [rbp-48h] BYREF
-  PCWSTR sourceString; // [rsp+30h] [rbp-40h] BYREF
-  UINT32 length[2]; // [rsp+38h] [rbp-38h]
-  __int64 v12; // [rsp+40h] [rbp-30h]
+  RTL_SRWLOCK v8; // [rsp+20h] [rbp-50h] BYREF
+  RTL_SRWLOCK v9; // [rsp+28h] [rbp-48h] BYREF
+  PROPVARIANT sourceString; // [rsp+30h] [rbp-40h] BYREF
   HSTRING string; // [rsp+48h] [rbp-28h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+50h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+8h]
@@ -38,12 +36,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchProviderA
     winrt::hresult_illegal_method_call::hresult_illegal_method_call((winrt::hresult_illegal_method_call *)&sourceString);
     throw (winrt::hresult_illegal_method_call *)&sourceString;
   }
-  sourceString = 0LL;
-  *(_QWORD *)length = 0LL;
-  v12 = 0LL;
+  memset(&sourceString, 0, sizeof(sourceString));
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
          (__int64)&sourceString,
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          14002LL);
   if ( v4 < 0 )
   {
@@ -52,10 +48,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchProviderA
       114LL,
       (__int64)"pcshell\\twinui\\cloudpc\\lib\\switchprovideractivator.cpp",
       (const char *)(unsigned int)v4,
-      v8);
+      (int)v8.Ptr);
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(&sourceString);
-  v5 = WindowsCreateStringReference(sourceString, length[0], &hstringHeader, &string);
+  v5 = WindowsCreateStringReference(*(PCWSTR *)&sourceString.vt, sourceString.ulVal, &hstringHeader, &string);
   if ( v5 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -63,10 +59,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchProviderA
       118LL,
       (__int64)"pcshell\\twinui\\cloudpc\\lib\\switchprovideractivator.cpp",
       (const char *)(unsigned int)v5,
-      v8);
+      (int)v8.Ptr);
   }
-  v9 = 0LL;
-  v6 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 6))(
+  v9.Ptr = 0LL;
+  v6 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))this + 6))(
          *((_QWORD *)this + 6),
          &GUID_53f5ca0b_158f_4124_900c_057158060b27,
          &v9);
@@ -77,10 +73,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchProviderA
       121LL,
       (__int64)"pcshell\\twinui\\cloudpc\\lib\\switchprovideractivator.cpp",
       (const char *)(unsigned int)v6,
-      v8);
+      (int)v8.Ptr);
   }
-  v8 = 0LL;
-  v7 = (*(__int64 (__fastcall **)(__int64, HSTRING, __int64 *))(*(_QWORD *)v9 + 152LL))(v9, string, &v8);
+  v8.Ptr = 0LL;
+  v7 = (*(__int64 (__fastcall **)(PVOID, HSTRING, RTL_SRWLOCK *))(*(_QWORD *)v9.Ptr + 152LL))(v9.Ptr, string, &v8);
   if ( v7 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -88,17 +84,17 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchProviderA
       124LL,
       (__int64)"pcshell\\twinui\\cloudpc\\lib\\switchprovideractivator.cpp",
       (const char *)(unsigned int)v7,
-      v8);
+      (int)v8.Ptr);
   }
   winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Add(
     *((PSRWLOCK *)this + 7),
     (__int64 *)a2,
     &v8);
-  if ( v8 )
+  if ( v8.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v8);
   }
-  if ( v9 )
+  if ( v9.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v9);
   }

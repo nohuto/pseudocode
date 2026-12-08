@@ -158,11 +158,11 @@ LABEL_17:
 LABEL_13:
     if ( v6 )
     {
-      IPSecDestroyOutboundSessionContextEx(v6);
+      IPSecDestroyOutboundSessionContextEx((char *)v6, 1);
     }
     goto LABEL_17;
   }
-  result = IpSecSetSecurityContext(a2, (__int64)v6);
+  result = IpSecSetSecurityContext((NET_BUFFER_LIST *)a2, (__int64)v6);
   v5 = result;
   if ( result )
   {

@@ -136,7 +136,7 @@ __int64 __fastcall VIDMM_PAGE_DIRECTORY::EvictPageDirectory(
           v27 = *(VIDMM_PAGE_DIRECTORY **)(v20 + v21);
           if ( v27 )
           {
-            VIDMM_PAGE_DIRECTORY::EvictPageDirectory(v27, v6, v16, 1u, a5);
+            VIDMM_PAGE_DIRECTORY::EvictPageDirectory(v27, v6, v16, 1, a5);
           }
         }
         *(_QWORD *)(v18 + *((_QWORD *)this + 6)) = 0LL;

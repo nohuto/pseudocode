@@ -38,8 +38,8 @@
 __int64 __fastcall CGITRegistrationList::Register(RTL_SRWLOCK *this, struct IUnknown *a2, unsigned int *a3)
 {
   RTL_SRWLOCK *v6; // r15
-  RTL_SRWLOCK v7; // rbx
-  RTL_SRWLOCK v8; // rbx
+  PVOID Ptr; // rbx
+  _QWORD *v8; // rbx
   char *v9; // rax
   _QWORD **v10; // rdi
   _QWORD *v11; // r14
@@ -47,29 +47,29 @@ __int64 __fastcall CGITRegistrationList::Register(RTL_SRWLOCK *this, struct IUnk
   HRESULT v13; // ebx
   __int64 (__fastcall *v14)(__int64, GUID *, __int64 *); // rax
   HRESULT v15; // eax
-  PVOID Ptr; // r9
+  PVOID v16; // r9
   unsigned __int64 v17; // r8
   unsigned __int64 v18; // r9
   unsigned __int64 v19; // rdi
   unsigned __int64 v20; // rbx
-  __int64 v21; // rcx
+  void *v21; // rcx
   _QWORD *v22; // rdx
   __int64 v23; // rcx
   char *v25; // rax
   char *v26; // r14
   unsigned __int64 v27; // rax
-  LPVOID v28; // rdi
+  void *v28; // rdi
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+38h]
   __int64 v30; // [rsp+70h] [rbp+40h] BYREF
   LPVOID ppv; // [rsp+80h] [rbp+50h] BYREF
-  RTL_SRWLOCK v32; // [rsp+88h] [rbp+58h] BYREF
+  PVOID v32; // [rsp+88h] [rbp+58h] BYREF
 
   *a3 = 0;
   v6 = this + 1;
   WINRT_IMPL_AcquireSRWLockExclusive(this + 1);
-  v7.Ptr = this->Ptr;
+  Ptr = this->Ptr;
   ReleaseSRWLockExclusive_0(v6);
-  if ( v7.Ptr )
+  if ( Ptr )
   {
     goto LABEL_2;
   }
@@ -84,7 +84,7 @@ __int64 __fastcall CGITRegistrationList::Register(RTL_SRWLOCK *this, struct IUnk
       if ( ppv )
       {
         (*(void (__fastcall **)(LPVOID))(*(_QWORD *)ppv + 8LL))(ppv);
-        v32.Ptr = this->Ptr;
+        v32 = this->Ptr;
         this->Ptr = v28;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
       }
@@ -95,7 +95,7 @@ __int64 __fastcall CGITRegistrationList::Register(RTL_SRWLOCK *this, struct IUnk
   if ( v13 >= 0 )
   {
 LABEL_2:
-    v8.Ptr = this->Ptr;
+    v8 = this->Ptr;
     v30 = 0LL;
     v9 = (char *)operator new(64LL, (const struct std::nothrow_t *)&std::nothrow);
     v10 = (_QWORD **)v9;
@@ -115,11 +115,11 @@ LABEL_2:
       *v11 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IGITCookieObject,Microsoft::WRL::FtmBase>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
       *((_DWORD *)v10 + 12) = 0;
       v10[7] = 0LL;
-      if ( v8.Ptr )
+      if ( v8 )
       {
-        (*(void (__fastcall **)(RTL_SRWLOCK))(*(_QWORD *)v8.Ptr + 8LL))(v8);
+        (*(void (__fastcall **)(_QWORD *))(*v8 + 8LL))(v8);
         ppv = v10[7];
-        v10[7] = v8.Ptr;
+        v10[7] = v8;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
       }
       v12 = (*(__int64 (__fastcall **)(_QWORD *, struct IUnknown *, GUID *, _QWORD **))(*v10[7] + 24LL))(
@@ -147,7 +147,7 @@ LABEL_2:
       else
       {
         v14 = (__int64 (__fastcall *)(__int64, GUID *, __int64 *))**v10;
-        if ( (char *)v14 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IGITCookieObject,Microsoft::WRL::FtmBase>::QueryInterface )
+        if ( v14 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IGITCookieObject,Microsoft::WRL::FtmBase>::QueryInterface )
         {
           v15 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IGITCookieObject,Microsoft::WRL::FtmBase>::QueryInterface(
                   (__int64)v10,
@@ -171,11 +171,11 @@ LABEL_2:
         {
           WINRT_IMPL_AcquireSRWLockExclusive(v6);
           v13 = 0;
-          Ptr = this[3].Ptr;
+          v16 = this[3].Ptr;
           v17 = (unsigned __int64)this[5].Ptr;
-          if ( Ptr == (PVOID)v17 )
+          if ( v16 == (PVOID)v17 )
           {
-            v18 = (unsigned __int64)Ptr + 1;
+            v18 = (unsigned __int64)v16 + 1;
             v13 = -2147024774;
             if ( v18 <= 0xFFFFFFFE )
             {
@@ -239,9 +239,9 @@ LABEL_29:
             }
           }
 LABEL_26:
-          v21 = (__int64)this[3].Ptr + 1;
-          this[3].Ptr = (PVOID)v21;
-          v22 = (char *)this[2].Ptr + 8 * v21 - 8;
+          v21 = (char *)this[3].Ptr + 1;
+          this[3].Ptr = v21;
+          v22 = (char *)this[2].Ptr + 8 * (_QWORD)v21 - 8;
           if ( v22 )
           {
             *v22 = v30;

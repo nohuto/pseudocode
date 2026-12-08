@@ -48,7 +48,7 @@ __int64 __fastcall RecreateRedirectionBitmap(struct _POINTL **a1, LONG a2, int a
   bool v24; // zf
   LONG x; // r13d
   struct _POINTL *v26; // rcx
-  HWND v27; // rbx
+  struct _POINTL *v27; // rbx
   __int64 v28; // rax
   __int64 v29; // r9
   struct _POINTL v31; // [rsp+40h] [rbp-89h] BYREF
@@ -130,7 +130,7 @@ LABEL_5:
     if ( v24 )
     {
       v26 = a1[5];
-      v27 = (HWND)*a1;
+      v27 = *a1;
       v35 = v26[11];
       v40.right = v36.bmWidth;
       v40.bottom = v36.bmHeight;
@@ -138,7 +138,7 @@ LABEL_5:
       v31.x = -v31.x;
       v31.y = -v33;
       v28 = W32GetUserSessionState(v26, v23);
-      GreAdjustSpriteDirtyAccum(*(Gre::Base **)(*(_QWORD *)(v28 + 58104) + 40LL), v27, &v40, v29, &v31, &v35);
+      GreAdjustSpriteDirtyAccum(*(Gre::Base **)(*(_QWORD *)(v28 + 58104) + 40LL), (HWND)v27, &v40, v29, &v31, &v35);
     }
   }
   else

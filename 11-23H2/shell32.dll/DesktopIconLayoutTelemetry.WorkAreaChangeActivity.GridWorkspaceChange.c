@@ -35,8 +35,8 @@ void __fastcall DesktopIconLayoutTelemetry::WorkAreaChangeActivity::GridWorkspac
   int v22; // [rsp+A4h] [rbp-7Ch] BYREF
   int v23; // [rsp+A8h] [rbp-78h] BYREF
   int v24; // [rsp+ACh] [rbp-74h] BYREF
-  int v25; // [rsp+B0h] [rbp-70h] BYREF
-  int v26; // [rsp+B4h] [rbp-6Ch] BYREF
+  unsigned int v25; // [rsp+B0h] [rbp-70h] BYREF
+  unsigned int v26; // [rsp+B4h] [rbp-6Ch] BYREF
   unsigned int v27; // [rsp+B8h] [rbp-68h] BYREF
   int v28; // [rsp+BCh] [rbp-64h] BYREF
   __int64 v29; // [rsp+C0h] [rbp-60h] BYREF

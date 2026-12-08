@@ -42,7 +42,7 @@ __int64 __fastcall DxgkCreateAllocationInternal(
   bool v4; // r12
   struct DXGPROCESS *Current; // r14
   char CurrentThreadPreviousMode; // si
-  struct _D3DKMT_CREATEALLOCATION *v7; // rdx
+  const volatile void *v7; // rdx
   struct DXGDEVICE *v8; // rsi
   char Flags; // cl
   __int64 v10; // rcx
@@ -174,7 +174,7 @@ LABEL_60:
     v7 = a1;
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
-      v7 = (struct _D3DKMT_CREATEALLOCATION *)MmUserProbeAddress;
+      v7 = (const volatile void *)MmUserProbeAddress;
     }
     RtlCopyVolatileMemory(&Destination, v7, 0x48uLL);
   }

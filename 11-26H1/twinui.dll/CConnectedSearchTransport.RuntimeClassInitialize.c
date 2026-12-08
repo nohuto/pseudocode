@@ -24,7 +24,7 @@ __int64 __fastcall CConnectedSearchTransport::RuntimeClassInitialize(CConnectedS
     || (result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                    (LPVOID *)this + 5,
                    (__int64)L".windowssearch.com",
-                   0xFFFFFFFFFFFFFFFFuLL),
+                   (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL),
         (int)result >= 0) )
   {
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 64);

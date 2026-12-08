@@ -127,7 +127,7 @@ __int64 __fastcall CTransitionVisualController::CreateAnimationComponent(
   int v70; // eax
   const struct tagRECT *v71; // r9
   CTransitionVisualController **v72; // rax
-  __int64 v73; // rdx
+  struct CWindowData *v73; // rdx
   const struct tagRECT *v74; // r8
   signed __int32 v75; // eax
   CBaseObject *v76; // rcx
@@ -138,8 +138,8 @@ __int64 __fastcall CTransitionVisualController::CreateAnimationComponent(
   signed __int32 v81; // eax
   __int64 v82; // rcx
   char v83; // r8
-  __int64 v84; // r9
-  __int64 v85; // rdx
+  CVisual *v84; // r9
+  struct CWindowData *v85; // rdx
   struct tagRECT *v86; // r9
   char v87; // r8
   struct CVisual *v88; // rdx
@@ -169,7 +169,7 @@ __int64 __fastcall CTransitionVisualController::CreateAnimationComponent(
   struct tagRECT v112; // [rsp+C8h] [rbp-40h] BYREF
   struct tagRECT v113; // [rsp+D8h] [rbp-30h] BYREF
   struct CTransitionWindowSnapshot *v114; // [rsp+E8h] [rbp-20h] BYREF
-  int *v115; // [rsp+F0h] [rbp-18h]
+  struct CStoryboard *v115; // [rsp+F0h] [rbp-18h]
   CBaseObject *v116; // [rsp+F8h] [rbp-10h] BYREF
   unsigned __int64 v117; // [rsp+100h] [rbp-8h] BYREF
   struct tagRECT v118; // [rsp+108h] [rbp+0h] BYREF
@@ -178,7 +178,7 @@ __int64 __fastcall CTransitionVisualController::CreateAnimationComponent(
   v101 = a3;
   v106 = a1;
   v107 = a5;
-  v115 = (int *)a6;
+  v115 = a6;
   v103 = a8;
   v111 = a11;
   v95 = 0LL;
@@ -505,22 +505,28 @@ LABEL_62:
     {
       v70 = v69;
     }
-    v84 = (__int64)v38;
+    v84 = v38;
     if ( !v38 )
     {
-      v84 = (__int64)WindowDataByHwnd + 48;
+      v84 = (struct CWindowData *)((char *)WindowDataByHwnd + 48);
     }
     if ( v17 )
     {
-      v85 = *(_QWORD *)(v32 + 24);
+      v85 = *(struct CWindowData **)(v32 + 24);
     }
     else
     {
-      v85 = (__int64)WindowDataByHwnd;
+      v85 = WindowDataByHwnd;
     }
     v41 = v105;
     v40 = v95;
-    if ( (int)CTransitionVisualController::GetIconicThumbnailRepresentation((__int64)&v116, v85, v105, v84, v70, &v116) >= 0 )
+    if ( (int)CTransitionVisualController::GetIconicThumbnailRepresentation(
+                (__int64)&v116,
+                (__int64)v85,
+                v105,
+                (__int64)v84,
+                v70,
+                &v116) >= 0 )
     {
       v76 = v116;
       v104 = (struct tagPOINT)v116;
@@ -546,15 +552,15 @@ LABEL_222:
     {
       v72 = (CTransitionVisualController **)*((_QWORD *)WindowDataByHwnd + 67);
       v36 = *v72;
-      v73 = *((_QWORD *)*v72 + 3);
+      v73 = (struct CWindowData *)*((_QWORD *)*v72 + 3);
     }
     else
     {
-      v73 = (__int64)WindowDataByHwnd;
+      v73 = WindowDataByHwnd;
     }
     if ( (int)CTransitionVisualController::GetSurfaceFromThumbnail(
                 (__int64)v36,
-                v73,
+                (__int64)v73,
                 *((_DWORD *)WindowDataByHwnd + 186),
                 v71,
                 v93,
@@ -927,14 +933,14 @@ LABEL_111:
 LABEL_132:
       v64 = v101;
 LABEL_133:
-      v65 = v115;
+      v65 = (int *)v115;
       if ( (Microsoft_Windows_Dwm_UdwmEnableBits & 1) != 0 )
       {
         McTemplateU0pddddddd_EtwEventWriteTransfer(
           v63,
           v62,
           *((_QWORD *)WindowDataByHwnd + 5),
-          v115[18],
+          *((_DWORD *)v115 + 18),
           v64,
           v100,
           v118.left,

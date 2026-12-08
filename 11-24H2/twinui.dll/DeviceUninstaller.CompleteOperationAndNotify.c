@@ -28,13 +28,13 @@ void __fastcall DeviceUninstaller::CompleteOperationAndNotify(DeviceUninstaller 
   v11 = 0LL;
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 48));
   v12 = v2;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v9 = a2;
     WPP_SF_Sd(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0x15u,
       &WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids,
       *((const wchar_t **)this + 11),
@@ -57,13 +57,13 @@ void __fastcall DeviceUninstaller::CompleteOperationAndNotify(DeviceUninstaller 
   (*(void (__fastcall **)(DeviceUninstaller *))(*(_QWORD *)this + 24LL))(this);
   if ( v7 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
       LODWORD(v8) = a2;
       WPP_SF_Sd(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
+        WPP_GLOBAL_Control[2].Logger,
         0x16u,
         &WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids,
         *((const wchar_t **)this + 11),

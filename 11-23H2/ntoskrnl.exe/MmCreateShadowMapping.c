@@ -113,7 +113,7 @@ __int64 __fastcall MmCreateShadowMapping(unsigned __int64 PteAddress, __int64 a2
   v19 = _InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65AA0, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v19 & 2) != 0 && (v19 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65AA0);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65AA0);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C65AA0);
   v20 = CurrentThread->SpecialApcDisable++ == -1;

@@ -21,13 +21,13 @@ _QWORD *__fastcall CreativeFramework::CommonHelper::SettingsContainer::CreateCon
   int v8; // eax
   int v10; // [rsp+20h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v12; // [rsp+50h] [rbp+8h] BYREF
+  HSTRING_HEADER v12; // [rsp+50h] [rbp+8h] BYREF
 
-  v12 = 0LL;
+  v12.Reserved.Reserved1 = 0LL;
   v6 = *(__int64 **)(a1 + 8);
   v7 = *v6;
-  v12 = 0LL;
-  v8 = (*(__int64 (__fastcall **)(__int64 *, __int64, _QWORD, __int64 *))(v7 + 80))(v6, a3, a4 ^ 1u, &v12);
+  v12.Reserved.Reserved1 = 0LL;
+  v8 = (*(__int64 (__fastcall **)(__int64 *, __int64, _QWORD, HSTRING_HEADER *))(v7 + 80))(v6, a3, a4 ^ 1u, &v12);
   if ( v8 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -37,7 +37,7 @@ _QWORD *__fastcall CreativeFramework::CommonHelper::SettingsContainer::CreateCon
       (const char *)(unsigned int)v8,
       v10);
   }
-  CreativeFramework::CommonHelper::MakeSettingsContainer(a2, v12);
+  CreativeFramework::CommonHelper::MakeSettingsContainer(a2, (__int64)v12.Reserved.Reserved1);
   *(_BYTE *)(a1 + 32) = 1;
   wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v12);
   return a2;

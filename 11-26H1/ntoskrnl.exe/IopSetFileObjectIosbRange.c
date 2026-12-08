@@ -22,11 +22,11 @@
  *     RtlInsertElementGenericTableAvl
  */
 
-__int64 __fastcall IopSetFileObjectIosbRange(__int64 a1, __int64 a2)
+__int64 __fastcall IopSetFileObjectIosbRange(PFILE_OBJECT a1, IRP *a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  char **v3; // r12
-  __int64 v4; // rdi
+  struct _IRP *MasterIrp; // r12
+  __int64 MdlAddress_low; // rdi
   _QWORD *i; // rsi
   _QWORD *v7; // r14
   PMDL Mdl; // r13
@@ -43,7 +43,7 @@ __int64 __fastcall IopSetFileObjectIosbRange(__int64 a1, __int64 a2)
   char v19; // al
   ULONG v20; // r8d
   _QWORD *v21; // rax
-  __int64 v22; // rdx
+  _QWORD *FileObjectExtension; // rdx
   _QWORD *v23; // rdx
   _QWORD *j; // rcx
   signed __int64 v25; // rax
@@ -66,10 +66,10 @@ __int64 __fastcall IopSetFileObjectIosbRange(__int64 a1, __int64 a2)
   NewElement[0] = 0;
   Buffer[0] = 0LL;
   CurrentThread = KeGetCurrentThread();
-  v3 = *(char ***)(a2 + 24);
-  v4 = *((unsigned int *)v3 + 2);
-  Length[0] = v4;
-  if ( !(_DWORD)v4 )
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  MdlAddress_low = LODWORD(MasterIrp->MdlAddress);
+  Length[0] = MdlAddress_low;
+  if ( !(_DWORD)MdlAddress_low )
   {
     return 3221225485LL;
   }
@@ -81,7 +81,7 @@ __int64 __fastcall IopSetFileObjectIosbRange(__int64 a1, __int64 a2)
   Process = CurrentThread->ApcState.Process;
   Object = Process;
   v36 = Process;
-  v10 = *v3;
+  v10 = *(char **)&MasterIrp->Type;
   ExAcquireFastMutex(&IoStatusBlockRangeTableLock);
   *(_QWORD *)&Buffer[0] = Process;
   inserted = RtlInsertElementGenericTableAvl(&IoStatusBlockRangeTable, Buffer, 0x10u, NewElement);
@@ -117,12 +117,12 @@ LABEL_57:
     }
     goto LABEL_67;
   }
-  v31 = v4;
+  v31 = MdlAddress_low;
   v35 = v10;
   v41 = NewElement[0];
   if ( !NewElement[0] )
   {
-    for ( i = (_QWORD *)inserted[1]; i && ((char *)i[1] != v10 || (char *)i[2] != &v10[v4]); i = (_QWORD *)i[5] )
+    for ( i = (_QWORD *)inserted[1]; i && ((char *)i[1] != v10 || (char *)i[2] != &v10[MdlAddress_low]); i = (_QWORD *)i[5] )
     {
       ;
     }
@@ -163,7 +163,7 @@ LABEL_19:
     {
       goto LABEL_22;
     }
-    v12 = MmProbeAndLockPagesEx(Mdl, (MM_PROBE_AND_LOCK_FLAGS)(*(_BYTE *)(a2 + 64) & 1 | 2LL));
+    v12 = MmProbeAndLockPagesEx(Mdl, (MM_PROBE_AND_LOCK_FLAGS)(a2->RequestorMode & 1 | 2LL));
     if ( v12 < 0 )
     {
 LABEL_53:
@@ -187,7 +187,7 @@ LABEL_53:
     }
     Pool2[3] = Mdl;
     Pool2[1] = v10;
-    LODWORD(v4) = Length[0];
+    LODWORD(MdlAddress_low) = Length[0];
     Pool2[2] = &v10[Length[0]];
     *(_DWORD *)Pool2 = 1;
     Pool2[5] = 0LL;
@@ -206,7 +206,7 @@ LABEL_55:
     goto LABEL_56;
   }
   *v21 = v10;
-  v21[1] = &v10[(unsigned int)v4];
+  v21[1] = &v10[(unsigned int)MdlAddress_low];
   v21[3] = &v10[i[4] - i[1]];
   v21[2] = i[3];
   v21[5] = 0LL;
@@ -220,8 +220,8 @@ LABEL_55:
   v12 = IopSetTypeSpecificFoExtension((__int64)v32, 2u, (signed __int64)v7);
   if ( v12 == -1073741823 )
   {
-    v22 = *(_QWORD *)(a1 + 208);
-    v23 = v22 ? *(_QWORD **)(v22 + 24) : 0LL;
+    FileObjectExtension = a1->FileObjectExtension;
+    v23 = FileObjectExtension ? (_QWORD *)FileObjectExtension[3] : 0LL;
     if ( (PVOID)v7[4] == Process )
     {
       for ( j = v23; j; j = (_QWORD *)j[5] )

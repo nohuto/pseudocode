@@ -9,23 +9,23 @@
  *     IopQueueThreadIrp
  */
 
-char __fastcall IopQueueIrpForServiceTail(__int64 a1, __int64 a2, char a3)
+char __fastcall IopQueueIrpForServiceTail(PIRP a1, struct _FILE_OBJECT *a2, char a3)
 {
-  int v5; // ecx
+  ULONG Flags; // ecx
   int v6; // eax
   char v7; // r8
   char result; // al
   __int64 FileObjectExtension; // rdi
   bool i; // zf
-  unsigned __int64 v11; // rcx
+  PIO_STATUS_BLOCK UserIosb; // rcx
 
-  v5 = *(_DWORD *)(a1 + 16);
-  v6 = v5 & 0x200000;
-  if ( (a3 || *(_QWORD *)(a1 + 88)) && !v6 )
+  Flags = a1->Flags;
+  v6 = Flags & 0x200000;
+  if ( (a3 || a1->Overlay.AllocationSize.QuadPart) && !v6 )
   {
-    if ( (*(_DWORD *)(a2 + 80) & 2) != 0 )
+    if ( (a2->Flags & 2) != 0 )
     {
-      *(_BYTE *)(a1 + 71) |= 2u;
+      a1->AllocationFlags |= 2u;
     }
     return IopQueueThreadIrp(a1);
   }
@@ -35,22 +35,24 @@ char __fastcall IopQueueIrpForServiceTail(__int64 a1, __int64 a2, char a3)
   }
   else
   {
-    if ( !*(_QWORD *)(a1 + 96) || *(_QWORD *)(a1 + 80) || !*(_QWORD *)(a2 + 176) )
+    if ( !a1->Overlay.AsynchronousParameters.UserApcContext || a1->UserEvent || !a2->CompletionContext )
     {
-      if ( (v5 & 0x10) == 0 && !*(_QWORD *)(a2 + 176) && *(_QWORD *)(a2 + 208) )
+      if ( (Flags & 0x10) == 0 && !a2->CompletionContext && a2->FileObjectExtension )
       {
         FileObjectExtension = IopGetFileObjectExtension(a2, 2, 0LL);
         for ( i = FileObjectExtension == 0; !i; i = FileObjectExtension == 0 )
         {
-          v11 = *(_QWORD *)(a1 + 72);
-          if ( v11 >= *(_QWORD *)FileObjectExtension
-            && v11 + 16 <= *(_QWORD *)(FileObjectExtension + 8)
+          UserIosb = a1->UserIosb;
+          if ( (unsigned __int64)UserIosb >= *(_QWORD *)FileObjectExtension
+            && (unsigned __int64)&UserIosb[1] <= *(_QWORD *)(FileObjectExtension + 8)
             && *(_KPROCESS **)(FileObjectExtension + 32) == KeGetCurrentThread()->ApcState.Process )
           {
-            result = IopQueueIrpToFileObject(a1, a2, 0);
+            result = IopQueueIrpToFileObject((__int64)a1, (__int64)a2, 0);
             if ( result )
             {
-              *(_QWORD *)(a1 + 72) += *(_QWORD *)(FileObjectExtension + 24) - *(_QWORD *)FileObjectExtension;
+              a1->UserIosb = (PIO_STATUS_BLOCK)((char *)a1->UserIosb
+                                              + *(_QWORD *)(FileObjectExtension + 24)
+                                              - *(_QWORD *)FileObjectExtension);
               return result;
             }
           }
@@ -61,7 +63,7 @@ char __fastcall IopQueueIrpForServiceTail(__int64 a1, __int64 a2, char a3)
     }
     v7 = 1;
   }
-  result = IopQueueIrpToFileObject(a1, a2, v7);
+  result = IopQueueIrpToFileObject((__int64)a1, (__int64)a2, v7);
   if ( !result )
   {
     return IopQueueThreadIrp(a1);

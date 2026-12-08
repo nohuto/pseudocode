@@ -93,7 +93,7 @@ void __fastcall CMetadataExtractorWorkItem::_ExtractNullSelection(CMetadataExtra
       }
       ((void (__fastcall *)(struct IPropertyStore *))v7->lpVtbl->Release)(v7);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v8);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v8);
     (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
   }
 }

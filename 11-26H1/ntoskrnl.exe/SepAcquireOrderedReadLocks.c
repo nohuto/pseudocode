@@ -14,12 +14,12 @@
 BOOLEAN __fastcall SepAcquireOrderedReadLocks(unsigned __int64 a1, unsigned __int64 a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  ULONG_PTR v5; // rcx
-  char v6; // dl
+  _ERESOURCE *v5; // rcx
+  UCHAR ReservedLowFlags; // dl
   struct _KTHREAD *v7; // rax
   struct _KTHREAD *v9; // rax
-  __int64 v10; // rcx
-  char v11; // dl
+  _ERESOURCE *v10; // rcx
+  UCHAR v11; // dl
   unsigned __int8 CurrentIrql; // dl
   struct _KTHREAD *v13; // r8
   unsigned __int8 v14; // dl
@@ -34,13 +34,13 @@ BOOLEAN __fastcall SepAcquireOrderedReadLocks(unsigned __int64 a1, unsigned __in
     --v7->KernelApcDisable;
     return ExAcquireResourceSharedLite(*(PERESOURCE *)(a1 + 48), 1u);
   }
-  v5 = *(_QWORD *)(a1 + 48);
-  v6 = *(_BYTE *)(v5 + 26);
-  if ( (v6 & 0x41) == 1 )
+  v5 = *(_ERESOURCE **)(a1 + 48);
+  ReservedLowFlags = v5->ReservedLowFlags;
+  if ( (ReservedLowFlags & 0x41) == 1 )
   {
-    KeBugCheckEx(0x1C6u, 0xFuLL, v5, 0LL, 0LL);
+    KeBugCheckEx(0x1C6u, 0xFuLL, (ULONG_PTR)v5, 0LL, 0LL);
   }
-  if ( (v6 & 1) != 0 )
+  if ( (ReservedLowFlags & 1) != 0 )
   {
     CurrentIrql = KeGetCurrentIrql();
     v13 = KeGetCurrentThread();
@@ -58,7 +58,7 @@ LABEL_29:
       KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
     }
   }
-  if ( (*(_BYTE *)(v5 + 26) & 1) != 0 )
+  if ( (v5->ReservedLowFlags & 1) != 0 )
   {
     ExpFastResourceLegacyAcquireShared((__int64 *)v5, 1);
   }
@@ -68,8 +68,8 @@ LABEL_29:
   }
   v9 = KeGetCurrentThread();
   --v9->KernelApcDisable;
-  v10 = *(_QWORD *)(a2 + 48);
-  v11 = *(_BYTE *)(v10 + 26);
+  v10 = *(_ERESOURCE **)(a2 + 48);
+  v11 = v10->ReservedLowFlags;
   if ( (v11 & 0x41) == 1 )
   {
     KeBugCheckEx(0x1C6u, 0xFuLL, *(_QWORD *)(a2 + 48), 0LL, 0LL);
@@ -94,7 +94,7 @@ LABEL_20:
     goto LABEL_29;
   }
 LABEL_6:
-  if ( (*(_BYTE *)(v10 + 26) & 1) != 0 )
+  if ( (v10->ReservedLowFlags & 1) != 0 )
   {
     return ExpFastResourceLegacyAcquireShared((__int64 *)v10, 1);
   }

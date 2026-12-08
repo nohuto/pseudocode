@@ -149,7 +149,10 @@ NTSTATUS __stdcall NtLockFile(
     }
     v18[72] = 1;
     v21 = (struct _FILE_OBJECT *)Object;
-    result = IopSetLockOperationProcess((__int64)Object, (__int64)KeGetCurrentThread()->ApcState.Process, 0);
+    result = IopSetLockOperationProcess(
+               (struct _FILE_OBJECT *)Object,
+               (__int64)KeGetCurrentThread()->ApcState.Process,
+               0);
     if ( result >= 0 )
     {
       if ( Event )
@@ -174,7 +177,7 @@ NTSTATUS __stdcall NtLockFile(
           *(_OWORD *)IoStatus = 0LL;
           if ( (MmVerifierData & 0x10) != 0 && MmIsDriverVerifying(DriverObject) )
           {
-            v26 = VfFastIoSnapState((__int64)DriverObject);
+            v26 = VfFastIoSnapState(DriverObject);
           }
           else
           {
@@ -279,7 +282,7 @@ NTSTATUS __stdcall NtLockFile(
       {
         v29 = 1;
 LABEL_41:
-        IopResetEvent((__int64)v21);
+        IopResetEvent(v21);
         Irp = IopAllocateIrpExReturn((__int64)RelatedDeviceObject, RelatedDeviceObject->StackSize, v29 ^ 1u);
         v31 = (IRP *)Irp;
         KeyContext = Irp;

@@ -24,7 +24,7 @@ __int64 __fastcall PciWaitOnDeviceCrs(__int64 a1)
   unsigned int v13; // r9d
   __int16 v14; // cx
   __int64 v15; // rdi
-  unsigned int v16; // edx
+  __int64 v16; // rdx
   ULONG64 v17; // rax
   unsigned int v18; // eax
   unsigned int v19; // ebp
@@ -116,7 +116,7 @@ __int64 __fastcall PciWaitOnDeviceCrs(__int64 a1)
         v16 = v13 % PciCfgAccessLogSize;
         *(_DWORD *)(v4 + 36) = v13 + 1;
         v40 = v16;
-        v15 = *(_QWORD *)(v4 + 40) + 48LL * v16;
+        v15 = *(_QWORD *)(v4 + 40) + 48LL * (unsigned int)v16;
         *(_WORD *)(v15 + 6) = v14;
         *(_DWORD *)v15 = 3;
         *(_DWORD *)(v15 + 10) = 0x20000;

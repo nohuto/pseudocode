@@ -24,7 +24,7 @@ __int64 __fastcall UwpWindowWrapperBase::SetPosition(UwpWindowWrapperBase *this,
   __int64 result; // rax
   int v11; // [rsp+20h] [rbp-48h]
   APTTYPEQUALIFIER pAptQualifier; // [rsp+30h] [rbp-38h] BYREF
-  _QWORD v13[6]; // [rsp+38h] [rbp-30h] BYREF
+  struct tagRECT v13[3]; // [rsp+38h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
   const struct tagRECT *v15; // [rsp+78h] [rbp+10h] BYREF
   APTTYPE pAptType; // [rsp+80h] [rbp+18h] BYREF
@@ -88,7 +88,7 @@ __int64 __fastcall UwpWindowWrapperBase::SetPosition(UwpWindowWrapperBase *this,
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xE7,
-                           (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindowwrapperbase.cpp",
+                           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindowwrapperbase.cpp",
                            v9);
   }
   return result;

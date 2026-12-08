@@ -103,7 +103,7 @@ void __fastcall FsRtlReleaseHeaderMutex(__int64 a1, volatile signed __int32 *a2)
     switch ( v21 )
     {
       case 1:
-        if ( (unsigned __int8)KiTryUnwaitThread((__int64)CurrentPrcb, v13, *(unsigned __int16 *)(v13 + 18), &v27) )
+        if ( (unsigned __int8)KiTryUnwaitThread(CurrentPrcb, v13, *(unsigned __int16 *)(v13 + 18), &v27) )
         {
           goto LABEL_16;
         }
@@ -123,7 +123,7 @@ LABEL_16:
         KeInsertQueueDpc(*(PRKDPC *)(v13 + 24), (PVOID)(v2 + 24), (PVOID)v13);
         break;
       default:
-        KiTryUnwaitThread((__int64)CurrentPrcb, v13, 256LL, 0LL);
+        KiTryUnwaitThread(CurrentPrcb, v13, 256LL, 0LL);
         break;
     }
   }
@@ -137,7 +137,7 @@ LABEL_17:
       KeAbPreWakeupThread((__int64)&Next[-27], v2);
     }
   }
-  KiExitDispatcher((unsigned __int64)CurrentPrcb, 0, 1, 1, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 1, CurrentIrql);
 LABEL_19:
   if ( KiIrqlFlags )
   {

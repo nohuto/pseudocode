@@ -21,10 +21,10 @@ PVOID __stdcall RtlInsertElementGenericTableFullAvl(
   size_t v7; // rsi
   __int64 v10; // rax
   char *v11; // rdi
-  _BYTE *v12; // rcx
-  _BYTE *v13; // r8
+  _RTL_BALANCED_LINKS *v12; // rcx
+  __int64 v13; // r8
   char v14; // dl
-  char v15; // al
+  char Balance; // al
 
   v7 = BufferSize;
   if ( SearchResult == TableFoundNode )
@@ -50,8 +50,8 @@ LABEL_16:
       ++Table->NumberGenericTableElements;
       if ( SearchResult )
       {
-        v12 = NodeOrParent;
-        v13 = (_BYTE *)v10;
+        v12 = (_RTL_BALANCED_LINKS *)NodeOrParent;
+        v13 = v10;
         if ( SearchResult == TableInsertAsLeft )
         {
           *((_QWORD *)NodeOrParent + 1) = v10;
@@ -65,26 +65,26 @@ LABEL_16:
         while ( 1 )
         {
           v14 = -1;
-          v15 = v12[24];
-          if ( *(_BYTE **)(*(_QWORD *)v13 + 8LL) != v13 )
+          Balance = v12->Balance;
+          if ( *(_QWORD *)(*(_QWORD *)v13 + 8LL) != v13 )
           {
             v14 = 1;
           }
-          if ( v15 )
+          if ( Balance )
           {
             break;
           }
-          v12[24] = v14;
-          v13 = v12;
-          v12 = *(_BYTE **)v12;
+          v12->Balance = v14;
+          v13 = (__int64)v12;
+          v12 = v12->Parent;
         }
-        if ( v15 == v14 )
+        if ( Balance == v14 )
         {
-          RebalanceNode((__int64)v12);
+          RebalanceNode(v12);
         }
         else
         {
-          v12[24] = 0;
+          v12->Balance = 0;
           if ( !Table->BalancedRoot.Balance )
           {
             ++Table->DepthOfTree;

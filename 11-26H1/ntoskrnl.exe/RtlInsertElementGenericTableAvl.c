@@ -117,7 +117,7 @@ LABEL_10:
       }
       if ( Balance == v15 )
       {
-        RebalanceNode((__int64)i);
+        RebalanceNode(i);
       }
       else
       {

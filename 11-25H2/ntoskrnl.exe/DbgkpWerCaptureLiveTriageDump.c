@@ -32,7 +32,7 @@ __int64 __fastcall DbgkpWerCaptureLiveTriageDump(__int64 a1)
   {
     RtlCaptureContext(&ContextRecord);
     v4 = KeCapturePersistentThreadState(
-           (__int64)&ContextRecord,
+           &ContextRecord,
            0LL,
            *(_DWORD *)(a1 + 32),
            *(_QWORD *)(a1 + 40),

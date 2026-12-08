@@ -37,7 +37,7 @@ __int64 __fastcall CPCSettingsFolder::CallBack(
   unsigned __int16 *v15; // rax
   int v16; // edi
   SHELLEXECUTEINFOW pExecInfo; // [rsp+30h] [rbp-91h] BYREF
-  __int64 v19; // [rsp+A0h] [rbp-21h] BYREF
+  struct IPropertyStore *v19; // [rsp+A0h] [rbp-21h] BYREF
   const WCHAR *v20; // [rsp+A8h] [rbp-19h] BYREF
   __int64 v21; // [rsp+B0h] [rbp-11h]
   __int64 v22; // [rsp+B8h] [rbp-9h]
@@ -80,7 +80,7 @@ __int64 __fastcall CPCSettingsFolder::CallBack(
           if ( (-(__int64)(v15 != 0LL) & (unsigned __int64)(v15 + 7)) != 0 )
           {
             v19 = 0LL;
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
             PropertyStorageFromIDList = CItemIDFactory<PCSETTINGIDL,2226236028>::GetPropertyStorageFromIDList(
                                           v14,
                                           (__int64)&GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
@@ -114,7 +114,7 @@ __int64 __fastcall CPCSettingsFolder::CallBack(
               }
               Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v20);
             }
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
           }
           else
           {

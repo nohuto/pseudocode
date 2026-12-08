@@ -28,10 +28,10 @@
  *     NtfsTelemetryBucketizeFileLevelTrimSize
  */
 
-__int64 __fastcall NtfsFileLevelTrim(_LIST_ENTRY *a1, __int64 a2)
+__int64 __fastcall NtfsFileLevelTrim(_LIST_ENTRY *a1, PIRP a2)
 {
-  _IRP *v2; // rdi
-  __int64 v3; // r13
+  PIRP v2; // rdi
+  _IO_STACK_LOCATION *CurrentStackLocation; // r13
   __int64 v4; // rsi
   __int64 v5; // r14
   __int64 v6; // r15
@@ -41,7 +41,7 @@ __int64 __fastcall NtfsFileLevelTrim(_LIST_ENTRY *a1, __int64 a2)
   int v10; // ecx
   unsigned int v11; // ebx
   unsigned int v12; // r8d
-  unsigned int v14; // edx
+  unsigned int Options; // edx
   ULONG *MasterIrp; // r14
   ULONG v16; // eax
   unsigned __int64 v17; // rcx
@@ -153,10 +153,10 @@ __int64 __fastcall NtfsFileLevelTrim(_LIST_ENTRY *a1, __int64 a2)
   _BYTE *v124; // [rsp+198h] [rbp+20h]
 
   Context = a1;
-  v2 = (_IRP *)a2;
-  v3 = *(_QWORD *)(a2 + 184);
-  v123 = v3;
-  FileObject = *(PVOID *)(v3 + 48);
+  v2 = a2;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v123 = (__int64)CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
   Entry = 0LL;
   v106 = 0LL;
   v105 = 0LL;
@@ -307,8 +307,8 @@ LABEL_312:
     v9 = 1209087;
     goto LABEL_312;
   }
-  v14 = *(_DWORD *)(v3 + 16);
-  if ( v14 < 0x18 )
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  if ( Options < 0x18 )
   {
     ++*(_QWORD *)(v6 + 9720);
     v8 = -1073741811;
@@ -327,7 +327,10 @@ LABEL_312:
   MasterIrp = (ULONG *)v2->AssociatedIrp.MasterIrp;
   v113 = MasterIrp;
   v16 = MasterIrp[1];
-  if ( !v16 || (v17 = 16LL * (v16 - 1), v17 > 0xFFFFFFFF) || (int)v17 + 24 < (unsigned int)v17 || v14 < (int)v17 + 24 )
+  if ( !v16
+    || (v17 = 16LL * (v16 - 1), v17 > 0xFFFFFFFF)
+    || (int)v17 + 24 < (unsigned int)v17
+    || Options < (int)v17 + 24 )
   {
     ++*(_QWORD *)(v6 + 9720);
     v8 = -1073741811;
@@ -343,7 +346,7 @@ LABEL_312:
     v9 = 1209125;
     goto LABEL_312;
   }
-  if ( (unsigned int)(*(_DWORD *)(v3 + 8) - 1) <= 2 )
+  if ( CurrentStackLocation->Parameters.Read.Length - 1 <= 2 )
   {
     ++*(_QWORD *)(v6 + 9720);
     v8 = -1073741811;
@@ -521,7 +524,7 @@ LABEL_98:
           v2,
           0,
           Context,
-          NtfsOplockComplete,
+          (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
           (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
   v30 = v34;
   if ( v34 < 0 )
@@ -875,7 +878,7 @@ LABEL_216:
           *((_DWORD *)Src + 4) = v73;
           NtfsReleaseRangeInternal(&v72[8 * v73 + 6]);
         }
-        v2 = (_IRP *)a2;
+        v2 = a2;
         v33 = *(_QWORD *)v100;
         v37 = v98;
         v38 = v113;
@@ -1148,7 +1151,7 @@ LABEL_295:
   }
   if ( *((_QWORD *)v19 + 2) )
   {
-    *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
+    a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   }
   if ( (v91 & 1) != 0 )
   {

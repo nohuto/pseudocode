@@ -24,7 +24,7 @@ __int64 __fastcall xxxTouchTargetWindow(
   int v12; // edi
   unsigned __int8 v13; // r8
   unsigned int v14; // ecx
-  unsigned int v15; // eax
+  int v15; // eax
   __int64 UserSessionState; // rax
   unsigned int Prop; // eax
   __int64 v19; // r8

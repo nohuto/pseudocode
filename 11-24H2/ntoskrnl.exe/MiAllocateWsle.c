@@ -65,10 +65,10 @@ __int64 __fastcall MiAllocateWsle(
   char v22; // bl
   int v23; // edx
   struct _KPRCB *CurrentPrcb; // r15
-  unsigned __int64 v25; // rdx
+  ULONG_PTR v25; // rdx
   ULONG_PTR v26; // rbx
   int v27; // ecx
-  unsigned __int64 v28; // rax
+  ULONG_PTR v28; // rax
   char v29; // al
   char v30; // r9
   int v32; // eax
@@ -517,7 +517,7 @@ LABEL_45:
     }
     MiAddWorkingSetEntries(a1, v8, 1uLL, v30);
   }
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x8000001) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x8000001) != 0 )
   {
     MiLogAllocateWsleEvent(BugCheckParameter2, v7 & 0xF, v8);
   }

@@ -47,7 +47,7 @@ __int64 __fastcall ExpNtUpdateWnfStateData(
 {
   struct _KTHREAD *CurrentThread; // rax
   char PreviousMode; // r12
-  __int64 v11; // rsi
+  unsigned int *v11; // rsi
   __int64 v12; // rbx
   unsigned __int64 v13; // rbx
   __int64 v14; // r8
@@ -130,7 +130,7 @@ __int64 __fastcall ExpNtUpdateWnfStateData(
   *(_OWORD *)Object = 0LL;
   v74 = a4;
   Destination = 0LL;
-  v11 = 0x7FFFFFFF0000LL;
+  v11 = (unsigned int *)0x7FFFFFFF0000LL;
   if ( PreviousMode )
   {
     v19 = 0x7FFFFFFF0000LL;
@@ -207,10 +207,10 @@ LABEL_35:
       {
         if ( (unsigned __int64)Src < 0x7FFFFFFF0000LL )
         {
-          v11 = (__int64)Src;
+          v11 = Src;
         }
-        v21 = *(_DWORD *)v11;
-        LODWORD(Object[1]) = *(_DWORD *)v11;
+        v21 = *v11;
+        LODWORD(Object[1]) = *v11;
       }
       else
       {

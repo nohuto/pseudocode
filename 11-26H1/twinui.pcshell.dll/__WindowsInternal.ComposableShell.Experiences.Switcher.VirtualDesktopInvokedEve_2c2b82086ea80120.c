@@ -10,5 +10,5 @@ __int64 __fastcall _WindowsInternal::ComposableShell::Experiences::Switcher::Vir
         __int64 a1,
         __int64 a2)
 {
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(*(_QWORD *)(a2 + 80));
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(*(struct IUnknown **)(a2 + 80));
 }

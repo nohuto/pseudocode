@@ -32,20 +32,20 @@ __int64 UwpWindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, ...
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+18h]
   const WCHAR *v19; // [rsp+90h] [rbp+20h] BYREF
   __int64 v20; // [rsp+A8h] [rbp+38h] BYREF
-  va_list va; // [rsp+A8h] [rbp+38h]
-  __int64 v22; // [rsp+B0h] [rbp+40h] BYREF
-  va_list va1; // [rsp+B0h] [rbp+40h]
-  __int64 v24; // [rsp+B8h] [rbp+48h]
-  __int64 v25; // [rsp+C0h] [rbp+50h]
-  __int64 v26; // [rsp+C8h] [rbp+58h] BYREF
-  va_list va2; // [rsp+C8h] [rbp+58h]
-  const WCHAR *v28; // [rsp+D0h] [rbp+60h] BYREF
-  va_list va3; // [rsp+D0h] [rbp+60h]
-  __int64 v30; // [rsp+D8h] [rbp+68h] BYREF
-  va_list va4; // [rsp+D8h] [rbp+68h]
-  const WCHAR *v32; // [rsp+E0h] [rbp+70h] BYREF
-  va_list va5; // [rsp+E0h] [rbp+70h]
+  __int64 v21; // [rsp+B0h] [rbp+40h] BYREF
+  __int64 v22; // [rsp+B8h] [rbp+48h]
+  struct IUnknown *v23; // [rsp+C0h] [rbp+50h]
+  __int64 v24; // [rsp+C8h] [rbp+58h] BYREF
+  const WCHAR *v25; // [rsp+D0h] [rbp+60h] BYREF
+  __int64 v26; // [rsp+D8h] [rbp+68h] BYREF
+  const WCHAR *v27; // [rsp+E0h] [rbp+70h] BYREF
   va_list va6; // [rsp+E8h] [rbp+78h] BYREF
+  va_list va; // [rsp+A8h] [rbp+38h]
+  va_list va1; // [rsp+B0h] [rbp+40h]
+  va_list va2; // [rsp+C8h] [rbp+58h]
+  va_list va3; // [rsp+D0h] [rbp+60h]
+  va_list va4; // [rsp+D8h] [rbp+68h]
+  va_list va5; // [rsp+E0h] [rbp+70h]
 
   va_start(va6, a3);
   va_start(va5, a3);
@@ -56,17 +56,17 @@ __int64 UwpWindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, ...
   va_start(va, a3);
   v20 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
+  v21 = va_arg(va2, _QWORD);
   v22 = va_arg(va2, _QWORD);
-  v24 = va_arg(va2, _QWORD);
-  v25 = va_arg(va2, _QWORD);
+  v23 = va_arg(va2, struct IUnknown *);
   va_copy(va3, va2);
-  v26 = va_arg(va3, _QWORD);
+  v24 = va_arg(va3, _QWORD);
   va_copy(va4, va3);
-  v28 = va_arg(va4, const WCHAR *);
+  v25 = va_arg(va4, const WCHAR *);
   va_copy(va5, va4);
-  v30 = va_arg(va5, _QWORD);
+  v26 = va_arg(va5, _QWORD);
   va_copy(va6, va5);
-  v32 = va_arg(va6, const WCHAR *);
+  v27 = va_arg(va6, const WCHAR *);
   (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 224LL))(a2);
   RmActivityImportanceInitialize(a1 + 252);
   v6 = *(_QWORD *)(a1 + 112);
@@ -79,15 +79,15 @@ __int64 UwpWindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, ...
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
   }
-  *(_DWORD *)(a1 + 328) = v22;
-  *(_DWORD *)(a1 + 352) = v24;
+  *(_DWORD *)(a1 + 328) = v21;
+  *(_DWORD *)(a1 + 352) = v22;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 128),
-    v25);
-  *(_QWORD *)(a1 + 552) = v32;
+    v23);
+  *(_QWORD *)(a1 + 552) = v27;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 280),
-    a2);
+    (struct IUnknown *)a2);
   v7 = Windows::Internal::String::Initialize<unsigned short const *>((HSTRING *)(a1 + 320), (const WCHAR **)va3);
   if ( v7 < 0 )
   {
@@ -102,9 +102,9 @@ __int64 UwpWindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, ...
     (const WCHAR **)va5,
     a1);
   v17[0] = off_180761C08;
-  v17[1] = v32;
+  v17[1] = v27;
   v17[7] = v17;
-  v32 = (const WCHAR *)v17;
+  v27 = (const WCHAR *)v17;
   std::function<void (bool)>::operator=(a1 + 384, (__int64)v17);
   std::function<bool (std::pair<std::shared_ptr<PinOperationContext>,std::chrono::time_point<std::chrono::steady_clock,std::chrono::duration<__int64,std::ratio<1,1000000000>>>> const &)>::~function<bool (std::pair<std::shared_ptr<PinOperationContext>,std::chrono::time_point<std::chrono::steady_clock,std::chrono::duration<__int64,std::ratio<1,1000000000>>>> const &)>(
     (__int64)v17,
@@ -129,7 +129,7 @@ __int64 UwpWindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, ...
       (const char *)(unsigned int)v12,
       v16);
   }
-  v32 = (const WCHAR *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)(a1 + 16) + 280LL))(a1 + 16);
+  v27 = (const WCHAR *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)(a1 + 16) + 280LL))(a1 + 16);
   v19 = (const WCHAR *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)(a1 + 16) + 272LL))(a1 + 16);
   v13 = (int *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)(a1 + 16) + 288LL))(a1 + 16, (__int64 *)va1);
   ViewManagerInteropTraceLogging::ViewWrapperCreated<unsigned int,unsigned short const *,unsigned short const *>(

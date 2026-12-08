@@ -434,7 +434,7 @@ LABEL_83:
       if ( (int)TaskbarPinHelper::GetTaskbarPinnableItem((TaskbarPinHelper *)punk, &v64, v38) >= 0 )
       {
         Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&punk);
-        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v64);
+        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v64);
         punk = (IUnknown *)v64.lpVtbl;
       }
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v64);

@@ -57,7 +57,7 @@ __int64 __fastcall TxfStartRm(_DWORD *a1, ULONGLONG a2, _DWORD *a3, char *a4)
   char *v11; // r15
   _CLFS_MGMT_CLIENT_REGISTRATION *PoolWithTag; // rax
   UNICODE_STRING *v14; // r15
-  USHORT v15; // ax
+  __int64 v15; // rax
   PUNICODE_STRING v16; // r15
   WCHAR *v17; // rax
   __int64 v18; // rdx
@@ -284,10 +284,10 @@ __int64 __fastcall TxfStartRm(_DWORD *a1, ULONGLONG a2, _DWORD *a3, char *a4)
   puszLogFileName = v14 + 1;
   RtlInitUnicodeString(v14 + 3, L"%BLF%\\$TxfLogContainer");
   RtlInitUnicodeString(v14 + 4, L"\\??\\log:");
-  v15 = v14[4].Length + 530;
+  v15 = (unsigned __int16)(v14[4].Length + 530);
   v16 = puszLogFileName;
   puszLogFileName->MaximumLength = v15;
-  v17 = (WCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v15, '0fxT');
+  v17 = (WCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned __int16)v15, '0fxT');
   v16->Buffer = v17;
   memset(v17, 0, v16->MaximumLength);
   if ( _InterlockedCompareExchange((volatile signed __int32 *)(v7 + 132), 4, 4) == 3 )
@@ -384,7 +384,7 @@ LABEL_497:
   KeResetEvent((PRKEVENT)(v8 + 6440));
   ExReleaseFastMutexUnsafe((PFAST_MUTEX)(v8 + 6256));
   v139 = 1;
-  NtfsAcquireSharedFcb((__int64)a1, Internal, 0LL, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, Internal, 0LL, 0);
   v138 = 1;
   memset(v171, 0, 56);
   if ( TxfReadTxfDataAttribute((__int64)a1, Internal, (__int64)v171) )
@@ -619,7 +619,7 @@ LABEL_497:
     }
     v137 = 0;
   }
-  NtfsAcquireExclusiveVcb((__int64)a1, v8, 1);
+  NtfsAcquireExclusiveVcb((GUID *)a1, v8, 1);
   *v150 = 1;
   if ( (*(_DWORD *)(v8 + 4) & 0x8000823) != 1 )
   {

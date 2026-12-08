@@ -27,7 +27,7 @@ void __fastcall PopThermalCsEntry(char a1)
   {
     PopThermalStandbyEndTracking(0LL);
   }
-  PopReleaseRwLock(&PopSystemThermalInfo);
+  PopReleaseRwLock((UNICODE_STRING *)&PopSystemThermalInfo);
   if ( _InterlockedIncrement(&dword_140F0BF88) == 1 )
   {
     ExQueueWorkItem(&stru_140F0BF68, DelayedWorkQueue);

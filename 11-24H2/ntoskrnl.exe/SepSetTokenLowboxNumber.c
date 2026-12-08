@@ -81,7 +81,7 @@ __int64 __fastcall SepSetTokenLowboxNumber(__int64 a1, __int64 a2)
       }
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)&LowboxSessionMapLock, 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(&LowboxSessionMapLock);
+        ExfReleasePushLockShared((signed __int64 *)&LowboxSessionMapLock);
       }
       KeAbPostRelease((ULONG_PTR)&LowboxSessionMapLock);
       KeLeaveCriticalRegion();
@@ -187,7 +187,7 @@ LABEL_14:
 LABEL_16:
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&LowboxSessionMapLock, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(&LowboxSessionMapLock);
+      ExfReleasePushLockShared((signed __int64 *)&LowboxSessionMapLock);
     }
 LABEL_20:
     KeAbPostRelease((ULONG_PTR)&LowboxSessionMapLock);

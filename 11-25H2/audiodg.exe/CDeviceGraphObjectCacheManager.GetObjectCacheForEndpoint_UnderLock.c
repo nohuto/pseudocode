@@ -20,14 +20,14 @@ struct IDeviceGraphObjectCache *__fastcall CDeviceGraphObjectCacheManager::GetOb
   unsigned __int16 *i; // rbx
   unsigned __int16 *v8; // rbx
   int v9; // eax
-  int (__fastcall ***v10)(_QWORD, _QWORD, _QWORD); // rsi
-  int (__fastcall *v11)(_QWORD, GUID *, __int64 *); // rdi
-  __int64 v12; // rdi
-  int (__fastcall ***v13)(_QWORD, _QWORD, _QWORD); // rcx
+  IUnknownVtbl *lpVtbl; // rsi
+  int (__fastcall *v11)(IUnknownVtbl *, GUID *, struct IUnknown *); // rdi
+  struct IDeviceGraphObjectCache *v12; // rdi
+  IUnknownVtbl *v13; // rcx
   unsigned __int16 *v14; // rax
   int v15; // ecx
-  int (__fastcall ***v16)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp+30h] BYREF
-  __int64 v17; // [rsp+58h] [rbp+38h] BYREF
+  struct IUnknown v16; // [rsp+50h] [rbp+30h] BYREF
+  struct IUnknown v17; // [rsp+58h] [rbp+38h] BYREF
   unsigned __int16 *v18; // [rsp+60h] [rbp+40h]
 
   v2 = a2;
@@ -93,40 +93,40 @@ LABEL_25:
     v4,
     v3,
     v2);
-  v16 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v16);
-  v9 = (*(__int64 (__fastcall **)(unsigned __int16 *, GUID *, _QWORD))(*(_QWORD *)v8 + 24LL))(
+  v16.lpVtbl = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v16);
+  v9 = (*(__int64 (__fastcall **)(unsigned __int16 *, GUID *, struct IUnknown *))(*(_QWORD *)v8 + 24LL))(
          v8,
          &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
          &v16);
-  v10 = (int (__fastcall ***)(_QWORD, _QWORD, _QWORD))v16;
-  if ( v9 < 0 || !v16 )
+  lpVtbl = v16.lpVtbl;
+  if ( v9 < 0 || !v16.lpVtbl )
   {
 LABEL_28:
-    if ( v10 )
+    if ( lpVtbl )
     {
-      v16 = 0LL;
-      ((void (__fastcall *)(int (__fastcall ***)(_QWORD, _QWORD, _QWORD)))(*v10)[2])(v10);
+      v16.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
     }
     goto LABEL_25;
   }
-  v17 = 0LL;
-  v11 = **v16;
+  v17.lpVtbl = 0LL;
+  v11 = *(int (__fastcall **)(IUnknownVtbl *, GUID *, struct IUnknown *))v16.lpVtbl->QueryInterface;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
-  if ( v11(v10, &GUID_78173c1a_c536_449b_8ed3_f5cb523cfed0, &v17) < 0 )
+  if ( v11(lpVtbl, &GUID_78173c1a_c536_449b_8ed3_f5cb523cfed0, &v17) < 0 )
   {
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
-    v10 = (int (__fastcall ***)(_QWORD, _QWORD, _QWORD))v16;
+    lpVtbl = v16.lpVtbl;
     goto LABEL_28;
   }
-  v12 = v17;
-  v17 = 0LL;
-  v13 = (int (__fastcall ***)(_QWORD, _QWORD, _QWORD))v16;
-  if ( v16 )
+  v12 = (struct IDeviceGraphObjectCache *)v17.lpVtbl;
+  v17.lpVtbl = 0LL;
+  v13 = v16.lpVtbl;
+  if ( v16.lpVtbl )
   {
-    v16 = 0LL;
-    ((void (__fastcall *)(int (__fastcall ***)(_QWORD, _QWORD, _QWORD)))(*v13)[2])(v13);
+    v16.lpVtbl = 0LL;
+    (*((void (__fastcall **)(IUnknownVtbl *))v13->QueryInterface + 2))(v13);
   }
   (*(void (__fastcall **)(unsigned __int16 *))(*(_QWORD *)v8 + 16LL))(v8);
-  return (struct IDeviceGraphObjectCache *)v12;
+  return v12;
 }

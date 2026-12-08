@@ -40,13 +40,13 @@
 __int64 __fastcall HalpDmaAllocateMapRegisters(__int64 a1, ULONG a2)
 {
   __int64 v3; // rsi
-  unsigned int v4; // edi
+  ULONG v4; // edi
   int v5; // eax
   __int64 v6; // rcx
   ULONG v7; // eax
   _QWORD *v8; // r14
   _QWORD *v9; // rcx
-  unsigned int v10; // edx
+  ULONG v10; // edx
   _KLOCK_QUEUE_HANDLE *p_LockHandle; // rcx
   __int64 result; // rax
   __int64 v13; // r15
@@ -62,7 +62,7 @@ __int64 __fastcall HalpDmaAllocateMapRegisters(__int64 a1, ULONG a2)
   __int64 v23; // rcx
   ULONG v24; // edi
   _QWORD *v25; // rax
-  unsigned int v26; // ecx
+  ULONG v26; // ecx
   _QWORD *v27; // rdx
   __int64 v28; // rcx
   ULONG v29; // edi
@@ -74,7 +74,7 @@ __int64 __fastcall HalpDmaAllocateMapRegisters(__int64 a1, ULONG a2)
   PHYSICAL_ADDRESS PhysicalAddress; // rax
   __int64 TranslationEntries; // rax
   unsigned int k; // ebx
-  unsigned int i; // r15d
+  ULONG i; // r15d
   _QWORD *v39; // rbx
   ULONG ClearBitsAndSet; // edi
   __int64 v41; // rdi
@@ -103,7 +103,7 @@ __int64 __fastcall HalpDmaAllocateMapRegisters(__int64 a1, ULONG a2)
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+88h] [rbp-21h] BYREF
   _KLOCK_QUEUE_HANDLE v65; // [rsp+A0h] [rbp-9h] BYREF
   _KLOCK_QUEUE_HANDLE v66; // [rsp+B8h] [rbp+Fh] BYREF
-  unsigned int v67; // [rsp+110h] [rbp+67h] BYREF
+  ULONG v67; // [rsp+110h] [rbp+67h] BYREF
   int v68; // [rsp+120h] [rbp+77h] BYREF
   PHYSICAL_ADDRESS v69; // [rsp+128h] [rbp+7Fh] BYREF
 

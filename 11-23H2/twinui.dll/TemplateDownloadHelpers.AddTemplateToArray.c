@@ -29,7 +29,7 @@ __int64 __fastcall TemplateDownloadHelpers::AddTemplateToArray(
   __int64 v10; // [rsp+28h] [rbp-18h]
   __int64 v11; // [rsp+30h] [rbp-10h]
   LPCWCH v12; // [rsp+70h] [rbp+30h] BYREF
-  unsigned __int64 v13; // [rsp+78h] [rbp+38h] BYREF
+  LPCWCH v13; // [rsp+78h] [rbp+38h] BYREF
 
   v9 = 0LL;
   v10 = 0LL;
@@ -41,11 +41,11 @@ __int64 __fastcall TemplateDownloadHelpers::AddTemplateToArray(
                0xFFFFFFFFFFFFFFFFuLL);
   if ( inserted >= 0 )
   {
-    v13 = (unsigned __int64)a2;
+    v13 = a2;
     if ( (unsigned int)CTSimpleFixedArray<unsigned short *,CSimpleArrayCaseInsensitiveOrdinalStringCompareHelper>::BinarySearchEx<CSimpleArrayCaseInsensitiveOrdinalStringCompareHelper>(
                          this,
                          v5,
-                         (LPCWCH *)&v13,
+                         &v13,
                          (unsigned __int64 *)&v12) == -2147319765 )
     {
       v12 = v9;
@@ -53,11 +53,11 @@ __int64 __fastcall TemplateDownloadHelpers::AddTemplateToArray(
         this,
         v7,
         &v12,
-        &v13);
+        (unsigned __int64 *)&v13);
       inserted = CTSimpleArray<unsigned short *,4294967294,CTPolicyCoTaskMem<unsigned short *>,CSimpleArrayCaseInsensitiveOrdinalStringCompareHelper,CSimpleArrayStandardMergeHelper<unsigned short *>>::_InsertAt<unsigned short * &&>(
                    this,
                    &v12,
-                   v13);
+                   (unsigned __int64)v13);
       if ( inserted >= 0 )
       {
         v9 = 0LL;

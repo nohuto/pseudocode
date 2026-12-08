@@ -50,31 +50,31 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-__int64 __fastcall MiLockWorkingSetExclusive(__int64 a1)
+__int64 __fastcall MiLockWorkingSetExclusive(_MMSUPPORT_FULL *a1)
 {
-  LONG **v1; // rbx
-  LONG *v2; // rbx
+  _MMSUPPORT_SHARED *p_Shared; // rbx
+  LONG *WorkingSetLockArray; // rbx
   KIRQL v3; // bp
   int *v4; // rbx
   __int64 v5; // rsi
   unsigned int v6; // edi
   int i; // edx
 
-  if ( (*(_DWORD *)(a1 + 184) & 0xF) == 1 )
+  if ( (a1->Instance.Flags.EntireFlags & 0xF) == 1 )
   {
-    v1 = (LONG **)&unk_140E389C0;
+    p_Shared = (_MMSUPPORT_SHARED *)&unk_140E389C0;
   }
   else
   {
-    v1 = (LONG **)(a1 + 192);
+    p_Shared = &a1->Shared;
   }
-  v2 = *v1;
-  v3 = ExAcquireSpinLockExclusive(v2);
-  v4 = v2 + 16;
+  WorkingSetLockArray = (LONG *)p_Shared->WorkingSetLockArray;
+  v3 = ExAcquireSpinLockExclusive(WorkingSetLockArray);
+  v4 = WorkingSetLockArray + 16;
   v5 = 3LL;
   do
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v6 = 0;
       if ( _interlockedbittestandset(v4, 0x1Fu) )

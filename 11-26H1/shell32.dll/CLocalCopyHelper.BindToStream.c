@@ -33,7 +33,7 @@ __int64 __fastcall CLocalCopyHelper::BindToStream(__int64 a1, char a2, IBindCtx 
     v7 = IStream_Reset(*a4);
     if ( v7 < 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)a4);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)a4);
     }
   }
   return (unsigned int)v7;

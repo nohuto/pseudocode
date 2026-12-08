@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<WindowManagementEv
   WindowManagementEvents *v2; // rax
   WindowManagementEvents *v3; // rbx
   int CanCastTo; // edi
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v7; // r9
   WindowManagementEvents *v8; // [rsp+40h] [rbp+8h] BYREF
   WindowManagementEvents *v9; // [rsp+48h] [rbp+10h] BYREF

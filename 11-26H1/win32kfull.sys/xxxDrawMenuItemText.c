@@ -32,7 +32,7 @@ void __fastcall xxxDrawMenuItemText(
   ULONG_PTR v12; // rax
   __int64 v13; // rdx
   unsigned __int16 *SourceString; // rbx
-  __int64 v15; // rcx
+  __int64 *v15; // rcx
   __int64 v16; // rcx
   __int64 v17; // rdx
   __int64 v18; // rcx
@@ -94,12 +94,12 @@ LABEL_17:
     goto LABEL_13;
   }
   xxxClientExtTextOutW(a3, a4, a5, 0, 0LL, SourceString, v22);
-  v15 = (__int64)a1[2];
+  v15 = a1[2];
   if ( !v15 )
   {
-    v15 = **a1;
+    v15 = (__int64 *)**a1;
   }
-  if ( MNIspItemValid(v15, a2) )
+  if ( MNIspItemValid((__int64)v15, a2) )
   {
     if ( (unsigned int)Feature_2497680696__private_IsEnabledDeviceUsageNoInline() )
     {

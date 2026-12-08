@@ -21,10 +21,10 @@ __int64 __fastcall LdrpApplyPatchImage(__int64 a1)
   bool v5; // al
   int v6; // r8d
   _QWORD *v7; // rsi
-  int ProcedureAddress; // ebx
+  signed int ProcedureAddress; // ebx
   int v9; // edx
-  int v11; // eax
-  int v12; // eax
+  signed int v11; // eax
+  signed int v12; // eax
   __int128 HotPatchInformation; // [rsp+30h] [rbp-50h] BYREF
   __int128 v14; // [rsp+40h] [rbp-40h]
   PVOID BaseAddress; // [rsp+50h] [rbp-30h] BYREF
@@ -87,7 +87,12 @@ __int64 __fastcall LdrpApplyPatchImage(__int64 a1)
       ProcedureAddress = v12;
       if ( v12 < 0 )
       {
-        LdrpLogEtwHotPatchStatus(LdrpImageEntry + 88, (_DWORD)v7, a1 + 72, v12, 6);
+        LdrpLogEtwHotPatchStatus(
+          (unsigned __int16 *)(LdrpImageEntry + 88),
+          (__int64)v7,
+          (unsigned __int16 *)(a1 + 72),
+          v12,
+          6);
         __fastfail(0x44u);
       }
       goto LABEL_13;
@@ -97,7 +102,12 @@ __int64 __fastcall LdrpApplyPatchImage(__int64 a1)
     ProcedureAddress = v11;
     if ( v11 < 0 )
     {
-      LdrpLogEtwHotPatchStatus(LdrpImageEntry + 88, (_DWORD)v7, a1 + 72, v11, 7);
+      LdrpLogEtwHotPatchStatus(
+        (unsigned __int16 *)(LdrpImageEntry + 88),
+        (__int64)v7,
+        (unsigned __int16 *)(a1 + 72),
+        v11,
+        7);
       __fastfail(0x44u);
     }
     *((_DWORD *)v7 + 76) = 4;
@@ -124,7 +134,12 @@ LABEL_11:
     *(_DWORD *)(a1 + 304) = 4;
   }
 LABEL_26:
-  LdrpLogEtwHotPatchStatus(LdrpImageEntry + 88, (_DWORD)v7, a1 + 72, ProcedureAddress, 4);
+  LdrpLogEtwHotPatchStatus(
+    (unsigned __int16 *)(LdrpImageEntry + 88),
+    (__int64)v7,
+    (unsigned __int16 *)(a1 + 72),
+    ProcedureAddress,
+    4);
 LABEL_14:
   if ( v7 )
   {

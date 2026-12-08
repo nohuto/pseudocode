@@ -23,7 +23,7 @@ __int64 __fastcall IPSecStartTimerSa(
   int v10; // esi
   int v11; // edi
   __int64 v12; // rcx
-  _LIST_ENTRY *v13; // rdx
+  KSPIN_LOCK *v13; // rdx
   __int64 started; // rbx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-38h] BYREF
 
@@ -31,14 +31,14 @@ __int64 __fastcall IPSecStartTimerSa(
   v10 = 0;
   v11 = 0;
   KeAcquireInStackQueuedSpinLock(a5 + 62, &LockHandle);
-  v13 = (_LIST_ENTRY *)a5;
+  v13 = a5;
   if ( (a1 & (_DWORD)a5[63]) == 0 )
   {
     IPSecRefOffloadParams(v12, (volatile signed __int32 *)a5);
-    v13 = (_LIST_ENTRY *)a5;
+    v13 = a5;
     v10 = 1;
   }
-  started = WfpStartTimer(a3, a4, v13, dword_14022CE80, Timer);
+  started = WfpStartTimer(a3, a4, (_LIST_ENTRY *)v13, dword_14022CE80, Timer);
   if ( !started )
   {
     v11 = 1;
@@ -49,7 +49,7 @@ __int64 __fastcall IPSecStartTimerSa(
   {
     if ( v10 && !v11 )
     {
-      IPSecDeRefSa(a2, &a5);
+      IPSecDeRefSa(a2, (volatile signed __int32 **)&a5);
     }
     WfpReportErrorIPSec(started, "IPSecStartTimerSa", 3576LL);
   }

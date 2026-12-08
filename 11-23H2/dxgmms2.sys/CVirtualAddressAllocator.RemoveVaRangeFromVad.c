@@ -35,6 +35,7 @@ void __fastcall CVirtualAddressAllocator::RemoveVaRangeFromVad(
   char **v21; // rax
   __int64 v22; // rcx
   char **v23; // rax
+  __int64 v24; // r8
 
   p_Blink = &a2[-1].Blink;
   Blink = a2[-1].Blink;
@@ -141,6 +142,6 @@ LABEL_22:
   VIDMM_MAPPED_VA_RANGE::ReleaseVaRangeReference((VIDMM_MAPPED_VA_RANGE *)p_Blink);
   if ( a3 && ((__int64)Blink[4].Blink & 0xF) == 3 && !HIDWORD(Blink[4].Blink) )
   {
-    CVirtualAddressAllocator::FreeVadVirtualAddressRangeInternal(this, (struct VIDMM_VAD *)Blink);
+    CVirtualAddressAllocator::FreeVadVirtualAddressRangeInternal(this, (struct VIDMM_VAD *)Blink, v24);
   }
 }

@@ -31,7 +31,7 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
   PVOID v14; // rax
   __int32 v15; // ecx
   __int64 v16; // rbx
-  char *AnyMultiplexedVm; // rax
+  _KPROCESS *AnyMultiplexedVm; // rax
   __int64 v18; // rdx
   __int32 v19; // ecx
   __int64 v20; // rdx
@@ -46,7 +46,7 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
   unsigned __int64 v29; // [rsp+70h] [rbp-90h]
   _DWORD v30[2]; // [rsp+80h] [rbp-80h] BYREF
   char v31; // [rsp+89h] [rbp-77h]
-  char *v32; // [rsp+A0h] [rbp-60h]
+  _KPROCESS *v32; // [rsp+A0h] [rbp-60h]
   unsigned __int64 v33; // [rsp+A8h] [rbp-58h]
   unsigned __int64 v34; // [rsp+B0h] [rbp-50h]
   __int64 (__fastcall *v35)(__int64 *, volatile signed __int64 *, int); // [rsp+128h] [rbp+28h]
@@ -107,12 +107,12 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
       memset_0(v30, 0, 0xC0uLL);
       v35 = MiProtectDriverSectionPte;
       v36 = &v25;
-      AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
+      AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
       v34 = v29;
       v32 = AnyMultiplexedVm;
       v33 = v13;
       v30[0] = 23;
-      v31 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+      v31 = MiLockWorkingSetShared(AnyMultiplexedVm);
       MiWalkPageTables((__int64)v30);
       LOBYTE(v18) = v31;
       MiUnlockWorkingSetShared((__int64)v32, v18);
@@ -137,7 +137,7 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
         v25.m256i_i64[0] = 1LL;
         v25.m256i_i32[6] = v19;
         *(_OWORD *)&v25.m256i_u64[1] = (unsigned __int64)v8;
-        v31 = MiLockWorkingSetShared((__int64)v32);
+        v31 = MiLockWorkingSetShared(v32);
         MiWalkPageTables((__int64)v30);
         LOBYTE(v20) = v31;
         MiUnlockWorkingSetShared((__int64)v32, v20);
@@ -147,7 +147,7 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
           v25.m256i_i64[0] = 2LL;
           v25.m256i_i64[3] = 0LL;
           *(_OWORD *)&v25.m256i_u64[1] = (unsigned __int64)v8;
-          v31 = MiLockWorkingSetShared((__int64)v32);
+          v31 = MiLockWorkingSetShared(v32);
           MiWalkPageTables((__int64)v30);
           LOBYTE(v21) = v31;
           MiUnlockWorkingSetShared((__int64)v32, v21);
@@ -161,7 +161,7 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
         v25.m256i_i64[0] = 3LL;
         v25.m256i_i32[6] = v22;
         *(_OWORD *)&v25.m256i_u64[1] = (unsigned __int64)v8;
-        v31 = MiLockWorkingSetShared((__int64)v32);
+        v31 = MiLockWorkingSetShared(v32);
         MiWalkPageTables((__int64)v30);
         LOBYTE(v23) = v31;
         MiUnlockWorkingSetShared((__int64)v32, v23);

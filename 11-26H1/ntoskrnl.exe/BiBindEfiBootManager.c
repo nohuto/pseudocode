@@ -92,7 +92,7 @@ LABEL_32:
   v19 = BiCreateObject(
           (unsigned __int64)BcdStoreHandle,
           (__int64)&GUID_FIRMWARE_BOOTMGR,
-          (unsigned int *)&v29,
+          (PBCD_OBJECT_DESCRIPTION)&v29,
           0LL,
           &BcdObjectHandle);
   v7 = BcdObjectHandle;

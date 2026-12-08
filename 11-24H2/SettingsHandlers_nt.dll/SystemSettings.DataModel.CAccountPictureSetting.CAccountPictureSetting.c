@@ -51,7 +51,7 @@ SystemSettings::DataModel::CAccountPictureSetting *__fastcall SystemSettings::Da
   }
   *((_DWORD *)this + 74) = 1;
   *((_QWORD *)this + 36) = CreateThreadpoolTimer(
-                             SystemSettings::DataModel::CAccountPictureSetting::s_TimerCallback,
+                             (PTP_TIMER_CALLBACK)SystemSettings::DataModel::CAccountPictureSetting::s_TimerCallback,
                              this,
                              0LL);
   SystemSettings::DataModel::CAccountPictureSetting::_StartTimer(this);

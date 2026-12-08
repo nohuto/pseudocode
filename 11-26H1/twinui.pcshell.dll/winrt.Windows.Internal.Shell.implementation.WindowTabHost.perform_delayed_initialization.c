@@ -21,7 +21,7 @@
 void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::perform_delayed_initialization(
         winrt::Windows::Internal::Shell::implementation::WindowTabHost *this)
 {
-  __int64 *v2; // rax
+  struct IUnknown *v2; // rax
   _QWORD *v3; // rdi
   unsigned int v4; // eax
   enum AsyncStatus v5; // edx
@@ -33,12 +33,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   signed int v11; // eax
   unsigned int v12; // [rsp+20h] [rbp-28h] BYREF
   __int128 v13; // [rsp+28h] [rbp-20h]
-  __int64 v14; // [rsp+70h] [rbp+28h] BYREF
-  __int64 v15; // [rsp+78h] [rbp+30h] BYREF
-  __int64 (__fastcall ***v16)(_QWORD, void *, __int64 *); // [rsp+80h] [rbp+38h] BYREF
+  struct IUnknown v14; // [rsp+70h] [rbp+28h] BYREF
+  IUnknownVtbl *v15; // [rsp+78h] [rbp+30h] BYREF
+  __int64 (__fastcall ***v16)(_QWORD, void *, IUnknownVtbl **); // [rsp+80h] [rbp+38h] BYREF
   __int64 v17; // [rsp+88h] [rbp+40h] BYREF
 
-  LODWORD(v14) = 0;
+  LODWORD(v14.lpVtbl) = 0;
   if ( *((_QWORD *)this + 12) )
   {
     if ( *((_DWORD *)this + 62) )
@@ -46,7 +46,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
       winrt::Windows::Internal::Shell::implementation::WindowTabHost::UpdateAltTabFilterSetting((RTL_SRWLOCK *)this - 6);
     }
     winrt::Windows::Internal::Shell::implementation::WindowTabHost::InitializeDataAsync((__int64)this - 48, &v14);
-    v2 = winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataModel::Current(&v14);
+    v2 = (struct IUnknown *)winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataModel::Current(&v14);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 69, v2);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
     v3 = winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataSourceAdapter::CreateInstanceAsync(&v17);
@@ -59,7 +59,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     }
     winrt::impl::check_status_canceled((winrt::impl *)v4, v5);
     v16 = 0LL;
-    LODWORD(v14) = 4;
+    LODWORD(v14.lpVtbl) = 4;
     v6 = (__int64 (__fastcall ***)(_QWORD, __int64 *, __int64 *))*v3;
     v12 = 0;
     v13 = 0LL;
@@ -77,11 +77,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
               &winrt::impl::guid_v<winrt::Windows::Internal::ComposableShell::Multitasking::IDataSourceAdapter>,
               &v15);
       winrt::check_hresult((signed int *)&v14, v11, &v12);
-      v14 = v15;
+      v14.lpVtbl = v15;
     }
     else
     {
-      v14 = 0LL;
+      v14.lpVtbl = 0LL;
     }
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 70, &v14);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);

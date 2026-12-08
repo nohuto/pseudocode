@@ -53,8 +53,8 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlAllUpVi
   ApplicationViewHelpers *v18; // [rsp+40h] [rbp-49h] BYREF
   LPVOID pv[3]; // [rsp+48h] [rbp-41h] BYREF
   _BYTE v20[64]; // [rsp+60h] [rbp-29h] BYREF
-  __int128 v21; // [rsp+A0h] [rbp+17h] BYREF
-  __int128 v22; // [rsp+B0h] [rbp+27h] BYREF
+  struct tagRECT v21; // [rsp+A0h] [rbp+17h] BYREF
+  struct tagRECT v22; // [rsp+B0h] [rbp+27h] BYREF
 
   v4 = 0;
   LODWORD(v14) = 0;
@@ -115,7 +115,7 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlAllUpVi
     {
       from_cx<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>((winrt *)&v21, a2);
       v9 = winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItem<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::Data(
-             (__int64 *)&v21,
+             (__int64 *)&v21.left,
              &v14);
       winrt::Windows::Foundation::IUnknown::as<winrt::Windows::Internal::Shell::TaskGroups::TaskGroup>(
         (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v9,

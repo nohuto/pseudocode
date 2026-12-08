@@ -88,7 +88,7 @@ void __fastcall ExFreeHeapPool(ULONG_PTR BugCheckParameter1)
   ULONG_PTR v41; // rdx
   char v42; // r10
   ULONG_PTR v43; // r8
-  ULONG_PTR v44; // r8
+  __int64 v44; // r8
   char v45; // r11
   unsigned __int64 v46; // rdi
   __int64 *v47; // rsi
@@ -239,7 +239,7 @@ void __fastcall ExFreeHeapPool(ULONG_PTR BugCheckParameter1)
   __int128 v193; // [rsp+88h] [rbp-21h]
   __int128 v194; // [rsp+98h] [rbp-11h] BYREF
   __int128 v195; // [rsp+A8h] [rbp-1h]
-  void *retaddr; // [rsp+108h] [rbp+5Fh]
+  __int64 retaddr; // [rsp+108h] [rbp+5Fh]
   ULONG_PTR v197; // [rsp+110h] [rbp+67h] BYREF
   __int64 v198; // [rsp+118h] [rbp+6Fh] BYREF
   char v199; // [rsp+120h] [rbp+77h] BYREF
@@ -272,7 +272,7 @@ LABEL_3:
   }
   v194 = 0LL;
   v195 = 0LL;
-  RtlpHpVaMgrCtxQuery((__int64)&unk_140E687D8, v2, (__int64)&v194);
+  RtlpHpVaMgrCtxQuery((__int64)dword_140E687D8, v2, (__int64)&v194);
   v5 = *(_QWORD *)v195;
 LABEL_4:
   v198 = v5;
@@ -282,7 +282,7 @@ LABEL_4:
   }
   if ( ExpSpecialAllocations )
   {
-    for ( i = &qword_140EEF0C0; (__int64)i < (__int64)qword_140EEF0E0; ++i )
+    for ( i = qword_140EEF0C0; (__int64)i < (__int64)qword_140EEF0E0; ++i )
     {
       if ( v5 == *i )
       {
@@ -347,7 +347,7 @@ LABEL_4:
         {
           __debugbreak();
         }
-        if ( (BYTE4(PerfGlobalGroupMask) & 0x41) != 0
+        if ( (BYTE4(PerfGlobalGroupMask[0]) & 0x41) != 0
           && (int)ExpPoolFlagsToPoolType(v177, v177 & 0x10, &v187, &v197, &v199) >= 0 )
         {
           v165 = v187;
@@ -524,7 +524,7 @@ LABEL_105:
               }
               if ( ObpTraceFlags )
               {
-                ObpPushStackInfo((_DWORD)v104 - 48);
+                ObpPushStackInfo((__int64)&v104[-1].ExtendedFeatureDisableMask, 0, 1u, v101);
               }
               v118 = _InterlockedExchangeAdd64(
                        (volatile signed __int64 *)&v104[-1].ExtendedFeatureDisableMask,
@@ -626,7 +626,7 @@ LABEL_105:
     {
       KiRaiseIrqlProcessIrqlFlags(v92, 2);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       _m_prefetchw(&ExpLargePoolTableLock);
       v130 = ExpLargePoolTableLock & 0x7FFFFFFF;
@@ -689,7 +689,7 @@ LABEL_120:
     _InterlockedDecrement(&ExpPoolBigEntriesInUse);
     *((_QWORD *)v95 + 3) = 0LL;
     _InterlockedIncrement64((volatile signed __int64 *)v95);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       _InterlockedAnd(&ExpLargePoolTableLock, 0xBFFFFFFF);
       _InterlockedDecrement(&ExpLargePoolTableLock);
@@ -783,7 +783,7 @@ LABEL_120:
       }
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v123 - 48);
+        ObpPushStackInfo(v123 - 48, 0, 1u, v10);
       }
       v151 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v123 - 48), 0xFFFFFFFFFFFFFFFFuLL);
       v119 = v151 <= 1;
@@ -842,8 +842,8 @@ LABEL_120:
   {
     __debugbreak();
   }
-  v19 = DWORD1(PerfGlobalGroupMask);
-  if ( (BYTE4(PerfGlobalGroupMask) & 0x41) != 0 )
+  v19 = DWORD1(PerfGlobalGroupMask[0]);
+  if ( (BYTE4(PerfGlobalGroupMask[0]) & 0x41) != 0 )
   {
     v19 = ExpPoolFlagsToPoolType(v186, v186 & 0x10, &v188, &v198, v184);
     if ( (int)v19 >= 0 )
@@ -885,7 +885,7 @@ LABEL_120:
           KiRaiseIrqlProcessIrqlFlags(v26, 2);
         }
         LockHandle.OldIrql = v26;
-        if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
         {
           v27 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&ExpTaggedPoolLock, (__int64)&LockHandle);
           if ( v27 )
@@ -1190,7 +1190,7 @@ LABEL_56:
               *((_BYTE *)v47 + v63 + 92) = 1;
               if ( !(BYTE1(**(_QWORD **)(*v47 + 56)) == 1 ? ExpHpGCScheduledNonPaged : ExpHpGCScheduledPaged) )
               {
-                RtlpHpEnvCompactionSchedule(*(_QWORD *)(*v47 + 56));
+                RtlpHpEnvCompactionSchedule(*(_QWORD **)(*v47 + 56));
               }
             }
             if ( BYTE6(v186) == 1 )
@@ -1233,7 +1233,7 @@ LABEL_56:
       }
       v124 = v44 & *(_QWORD *)v39;
       v189[0] = 0;
-      v125 = (_WORD *)(v124 + ((__int64)(v44 - v124) >> 5 << v42));
+      v125 = (_WORD *)(v124 + ((v44 - v124) >> 5 << v42));
       if ( (v45 & 3) == 3 )
       {
         if ( (_WORD *)v7 == v125 )
@@ -1278,7 +1278,7 @@ LABEL_56:
             return;
           }
 LABEL_184:
-          RtlpHpSegPageRangeShrink(v39, v44);
+          RtlpHpSegPageRangeShrink(v39, v44, v44);
           return;
         }
       }

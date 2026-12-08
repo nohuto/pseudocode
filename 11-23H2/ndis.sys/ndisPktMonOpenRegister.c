@@ -16,7 +16,7 @@
 __int64 __fastcall ndisPktMonOpenRegister(__int64 a1)
 {
   __int64 v1; // rdx
-  _QWORD *v2; // rbp
+  _PKTMON_COMPONENT_CONTEXT *v2; // rbp
   __int64 v4; // rax
   unsigned int v5; // ebx
   unsigned __int16 v6; // r9
@@ -29,14 +29,19 @@ __int64 __fastcall ndisPktMonOpenRegister(__int64 a1)
   int v14; // [rsp+60h] [rbp-28h]
 
   v1 = *(_QWORD *)(a1 + 24);
-  v2 = (_QWORD *)(a1 + 920);
+  v2 = (_PKTMON_COMPONENT_CONTEXT *)(a1 + 920);
   v14 = *(_DWORD *)L"r";
   v12[1] = &v13;
   v4 = *(_QWORD *)(a1 + 16);
   v13 = *(_QWORD *)L"Lower";
   v12[0] = 786442LL;
   v11[0] = 1;
-  v5 = PktMonClientComponentRegister(a1 + 920, v1 + 808, v1 + 72, 4u, *(_DWORD *)(v4 + 464));
+  v5 = PktMonClientComponentRegister(
+         (_PKTMON_COMPONENT_CONTEXT *)(a1 + 920),
+         v1 + 808,
+         v1 + 72,
+         4u,
+         *(_DWORD *)(v4 + 464));
   if ( v5 )
   {
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
@@ -55,7 +60,7 @@ LABEL_4:
   }
   else
   {
-    v5 = PktMonClientSetCompProperty((__int64)v2, 9, (__int64)v11, 1u);
+    v5 = PktMonClientSetCompProperty(v2, 9, (__int64)v11, 1u);
     if ( v5 )
     {
       if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED )
@@ -65,7 +70,7 @@ LABEL_4:
       v6 = 11;
       goto LABEL_4;
     }
-    v5 = PktMonClientSetCompProperty((__int64)v2, 2, *(_QWORD *)(a1 + 16) + 4056LL, 4u);
+    v5 = PktMonClientSetCompProperty(v2, 2, *(_QWORD *)(a1 + 16) + 4056LL, 4u);
     if ( v5 )
     {
       if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED )
@@ -80,7 +85,7 @@ LABEL_4:
     {
       while ( 1 )
       {
-        v5 = PktMonClientSetCompProperty((__int64)v2, 7, a1 + 2 * (v10 + 126LL), 2u);
+        v5 = PktMonClientSetCompProperty(v2, 7, a1 + 2 * (v10 + 126LL), 2u);
         if ( v5 )
         {
           break;

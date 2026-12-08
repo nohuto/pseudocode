@@ -8,12 +8,12 @@
  *     ObQueryNameString
  */
 
-NTSTATUS __fastcall IopGetFileVolumeNameInformation(void *a1, __int64 a2, _DWORD *a3, int a4)
+NTSTATUS __fastcall IopGetFileVolumeNameInformation(void *a1, PIO_STATUS_BLOCK a2, _DWORD *a3, int a4)
 {
   unsigned int v6; // ebx
   NTSTATUS result; // eax
   unsigned int Length; // esi
-  unsigned int v9; // ebx
+  NTSTATUS v9; // ebx
   ULONG ReturnLength[4]; // [rsp+20h] [rbp-248h] BYREF
   _OBJECT_NAME_INFORMATION ObjectNameInfo; // [rsp+30h] [rbp-238h] BYREF
 
@@ -22,8 +22,8 @@ NTSTATUS __fastcall IopGetFileVolumeNameInformation(void *a1, __int64 a2, _DWORD
   result = ObQueryNameString(a1, &ObjectNameInfo, 0x200u, ReturnLength);
   if ( result < 0 )
   {
-    *(_DWORD *)a2 = result;
-    *(_QWORD *)(a2 + 8) = 0LL;
+    a2->Status = result;
+    a2->Information = 0LL;
   }
   else
   {
@@ -35,8 +35,8 @@ NTSTATUS __fastcall IopGetFileVolumeNameInformation(void *a1, __int64 a2, _DWORD
     v9 = v6 < ObjectNameInfo.Name.Length ? 0x80000005 : 0;
     *a3 = ObjectNameInfo.Name.Length;
     memmove(a3 + 1, ObjectNameInfo.Name.Buffer, Length);
-    *(_DWORD *)a2 = v9;
-    *(_QWORD *)(a2 + 8) = Length + 4;
+    a2->Status = v9;
+    a2->Information = Length + 4;
     return v9;
   }
   return result;

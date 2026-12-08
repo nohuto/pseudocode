@@ -89,18 +89,18 @@ NTSTATUS __fastcall NtfsCommitCurrentTransaction(__int64 a1)
     {
       QuadPart = NtfsWriteLog(
                    a1,
-                   *(_QWORD *)(v2 + 48),
-                   0,
+                   *(_CC_FILE_SIZES **)(v2 + 48),
+                   0LL,
                    27,
                    0LL,
                    0,
                    1,
-                   (__int64)&NtfsLarge0,
+                   (unsigned __int64 *)&NtfsLarge0.QuadPart,
                    0,
                    0LL,
                    *(_DWORD *)(a1 + 24),
                    *(int *)(a1 + 24) >> 2,
-                   0);
+                   0).QuadPart;
     }
     ExAcquireResourceExclusiveLite((PERESOURCE)(v2 + 1064), 1u);
     v5 = *(unsigned __int16 **)(v2 + 1272);

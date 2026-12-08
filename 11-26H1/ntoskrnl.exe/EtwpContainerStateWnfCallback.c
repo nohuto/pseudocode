@@ -15,12 +15,12 @@ __int64 EtwpContainerStateWnfCallback()
   if ( !*(_DWORD *)(EtwpHostSiloState + 4432) )
   {
     EtwpQueryPartitionRegistryInformation(
-      (_OWORD *)(EtwpHostSiloState + 4448),
+      (GUID *)(EtwpHostSiloState + 4448),
       (PVOID *)(EtwpHostSiloState + 4488),
       (_WORD *)(EtwpHostSiloState + 4496),
       (_DWORD *)(EtwpHostSiloState + 4500),
       (_QWORD *)(EtwpHostSiloState + 4480),
-      (_OWORD *)(EtwpHostSiloState + 4464));
+      (GUID *)(EtwpHostSiloState + 4464));
     ExQueueWorkItem(*(PWORK_QUEUE_ITEM *)(v0 + 4440), NormalWorkQueue);
     *(_DWORD *)(v0 + 4432) = 1;
   }

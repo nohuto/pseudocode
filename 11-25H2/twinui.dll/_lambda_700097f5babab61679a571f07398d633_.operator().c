@@ -97,7 +97,7 @@ __int64 __fastcall lambda_700097f5babab61679a571f07398d633_::operator()(__int64 
         {
           v10 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::InitializeResMessage(
                   (__int64)sourceString,
-                  &_ImageBase,
+                  (HINSTANCE)&_ImageBase,
                   v8,
                   StringRawBuffer);
         }

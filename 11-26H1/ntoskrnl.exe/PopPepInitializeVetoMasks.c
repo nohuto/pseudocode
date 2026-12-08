@@ -38,14 +38,14 @@ void __fastcall PopPepInitializeVetoMasks(__int64 a1, unsigned int a2)
   unsigned int j; // eax
   unsigned int v18; // edx
   unsigned int v19; // edi
-  int *v20; // rsi
+  unsigned int *v20; // rsi
   int v21; // r15d
   unsigned int v22; // r8d
   unsigned int v23; // edx
   __int64 v24; // rax
   int v25; // eax
   __int64 v26; // rax
-  int v27; // esi
+  unsigned int v27; // esi
   char v28; // r15
   __int64 v29; // rax
   __int64 v30; // r13
@@ -158,7 +158,7 @@ void __fastcall PopPepInitializeVetoMasks(__int64 a1, unsigned int a2)
       {
 LABEL_33:
         v19 = 0;
-        v20 = &v55;
+        v20 = (unsigned int *)&v55;
         v21 = 1;
         while ( v19 < a2 )
         {

@@ -28,9 +28,9 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::PenMenuSyste
   float *v12; // rdi
   float *v13; // rsi
   __int64 result; // rax
-  __int128 v15; // [rsp+20h] [rbp-38h] BYREF
+  RECT v15; // [rsp+20h] [rbp-38h] BYREF
   __int128 v16; // [rsp+30h] [rbp-28h] BYREF
-  __int128 v17; // [rsp+40h] [rbp-18h] BYREF
+  RECT v17; // [rsp+40h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
   __int64 v19; // [rsp+60h] [rbp+8h] BYREF
 
@@ -64,7 +64,7 @@ LABEL_8:
       winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::DynamicSafeWorkArea(
         &v19,
         &v15);
-      v9 = *((float *)&v15 + 3) + *((float *)&v15 + 1);
+      v9 = *(float *)&v15.bottom + *(float *)&v15.top;
       v10 = *((float *)&v16 + 3);
     }
     else

@@ -19,7 +19,7 @@ BOOL NtUserDrawAnimatedRects(HWND WindowHandle, int idAni, const RECT *lprcFrom,
   __int64 v12; // rdx
   struct tagRECT v14; // [rsp+30h] [rbp-38h] BYREF
   struct tagRECT v15; // [rsp+40h] [rbp-28h] BYREF
-  __int128 BugCheckParameter3; // [rsp+50h] [rbp-18h] BYREF
+  struct tagRECT BugCheckParameter3; // [rsp+50h] [rbp-18h] BYREF
 
   EnterCrit(0LL, 0LL);
   v8 = 0;
@@ -39,7 +39,7 @@ BOOL NtUserDrawAnimatedRects(HWND WindowHandle, int idAni, const RECT *lprcFrom,
   v14 = (struct tagRECT)*UmpDetail::ReadFromUser<tagRECT>(&BugCheckParameter3, (volatile void *)lprcTo);
   Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(&BugCheckParameter3, (__int64)v11);
   v8 = xxxDrawAnimatedRects(v11, idAni, &v15, &v14);
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)&BugCheckParameter3, v12);
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)&BugCheckParameter3.left, v12);
 LABEL_6:
   UserSessionSwitchLeaveCrit(v10, v9);
   return v8;

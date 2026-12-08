@@ -8,7 +8,7 @@
  */
 
 void __fastcall ndisPublishSleepStudyNicAutoPowerSaverCustomData(
-        __int64 a1,
+        struct _NDIS_MINIPORT_BLOCK *a1,
         __int64 a2,
         const struct _GUID *a3,
         unsigned __int64 a4,
@@ -25,8 +25,7 @@ void __fastcall ndisPublishSleepStudyNicAutoPowerSaverCustomData(
 
   v8 = 0LL;
   v12 = 0LL;
-  v13 = (unsigned __int64)(*(_QWORD *)(*(_QWORD *)(a1 + 4456) + 816LL) + 5000LL)
-      * (unsigned __int128)0x346DC5D63886594BuLL;
+  v13 = (unsigned __int64)(*((_QWORD *)a1->AoAc + 102) + 5000LL) * (unsigned __int128)0x346DC5D63886594BuLL;
   v14 = 100 * a6;
   v15 = *((_QWORD *)&v13 + 1) >> 11;
   if ( a4 )

@@ -55,7 +55,7 @@ void __fastcall IoUnregisterPriorityCallback(__int64 a1)
         ExReleaseRundownProtection_0(v7);
         goto LABEL_15;
       }
-      if ( ExCompareExchangeCallBack(&IopUpdatePriorityCallbackRoutine[v4], 0LL, (__int64)v6) )
+      if ( ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&IopUpdatePriorityCallbackRoutine[v4], 0LL, (__int64)v6) )
       {
         break;
       }

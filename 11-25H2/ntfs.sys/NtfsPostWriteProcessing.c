@@ -14,43 +14,43 @@
 int __fastcall NtfsPostWriteProcessing(
         __int64 a1,
         _DWORD *a2,
-        __int64 a3,
+        PIRP a3,
         __int64 a4,
         LARGE_INTEGER a5,
         __int64 a6,
         _BYTE *a7,
         char a8)
 {
-  __int64 v11; // rdi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdi
   int result; // eax
   char v13; // al
   LARGE_INTEGER v14; // r13
   __int64 v15; // r12
   __int64 v16; // rcx
   LARGE_INTEGER v17; // rcx
-  _FILE_OBJECT *v18; // rdx
+  _FILE_OBJECT *FileObject; // rdx
   PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
-  signed __int64 v20; // r8
+  signed __int64 QuadPart; // r8
   signed __int64 v21; // r9
   signed __int64 v22; // r10
   signed __int64 v23; // r8
   signed __int64 v24; // rdx
   signed __int64 v25; // r10
   __int64 v26; // rcx
-  __int64 QuadPart; // rax
+  LARGE_INTEGER FileSize; // rax
   _CC_FILE_SIZES v28; // [rsp+38h] [rbp-60h] BYREF
 
-  v11 = *(_QWORD *)(a3 + 184);
+  CurrentStackLocation = a3->Tail.Overlay.CurrentStackLocation;
   result = 0;
   memset(&v28, 0, sizeof(v28));
-  if ( *(int *)(a3 + 48) >= 0 )
+  if ( a3->IoStatus.Status >= 0 )
   {
     if ( (a7[1] & 1) == 0 )
     {
       result = NtfsUpdateFileTimestampsForModification(
-                 *(_QWORD *)(v11 + 48),
+                 CurrentStackLocation->FileObject,
                  *(_QWORD *)(a4 + 184),
-                 *(_QWORD *)(*(_QWORD *)(v11 + 48) + 32LL));
+                 (__int64)CurrentStackLocation->FileObject->FsContext2);
     }
     if ( a8 )
     {
@@ -87,17 +87,17 @@ LABEL_8:
           goto LABEL_8;
         }
       }
-      NtfsUpdateScbFromFileObject(*(_QWORD *)(v11 + 48), a4, 0);
+      NtfsUpdateScbFromFileObject(CurrentStackLocation->FileObject, a4, 0);
       v28 = *(_CC_FILE_SIZES *)(a4 + 24);
       v15 = a6;
       if ( (*a2 & 2) == 0 )
       {
-        QuadPart = v28.FileSize.QuadPart;
+        FileSize = v28.FileSize;
         if ( a6 > *(_QWORD *)(a4 + 32) )
         {
-          QuadPart = a6;
+          FileSize.QuadPart = a6;
         }
-        v28.FileSize.QuadPart = QuadPart;
+        v28.FileSize = FileSize;
       }
       v14 = a5;
       v28.ValidDataLength = a5;
@@ -144,43 +144,43 @@ LABEL_21:
           *(LARGE_INTEGER *)(a4 + 464) = v14;
           goto LABEL_21;
         }
-        v20 = *(_QWORD *)(a4 + 32);
+        QuadPart = *(_QWORD *)(a4 + 32);
         if ( (*(_DWORD *)(a4 + 200) & 0x200) != 0 )
         {
           v17 = *(LARGE_INTEGER *)(a4 + 32);
-          v20 = v17.QuadPart;
+          QuadPart = v17.QuadPart;
         }
         if ( (*(_DWORD *)(a4 + 200) & 0x20000) == 0 )
         {
           goto LABEL_29;
         }
         v22 = *(_QWORD *)(a4 + 464);
-        if ( v22 < v20 )
+        if ( v22 < QuadPart )
         {
           goto LABEL_49;
         }
-        v17.QuadPart = v20;
-        if ( *(_QWORD *)(a4 + 40) > v20 )
+        v17.QuadPart = QuadPart;
+        if ( *(_QWORD *)(a4 + 40) > QuadPart )
         {
-          if ( !*(_QWORD *)(*(_QWORD *)(a4 + 288) + 16LL) || v20 == 0x7FFFFFFFFFFFFFFFLL )
+          if ( !*(_QWORD *)(*(_QWORD *)(a4 + 288) + 16LL) || QuadPart == 0x7FFFFFFFFFFFFFFFLL )
           {
 LABEL_49:
             v17 = *(LARGE_INTEGER *)(a4 + 32);
             *(LARGE_INTEGER *)(a4 + 464) = v17;
             goto LABEL_29;
           }
-          if ( (__int64)((v20 + 4095) & 0xFFFFFFFFFFFFF000uLL) < v22 )
+          if ( (__int64)((QuadPart + 4095) & 0xFFFFFFFFFFFFF000uLL) < v22 )
           {
             v26 = *(_QWORD *)(a4 + 32);
             *(_QWORD *)(a4 + 464) = (v26 + 4095) & 0xFFFFFFFFFFFFF000uLL;
             *(_QWORD *)(a4 + 40) = v26;
 LABEL_22:
             v28 = *(_CC_FILE_SIZES *)(a4 + 24);
-            v18 = *(_FILE_OBJECT **)(v11 + 48);
-            SectionObjectPointer = v18->SectionObjectPointer;
+            FileObject = CurrentStackLocation->FileObject;
+            SectionObjectPointer = FileObject->SectionObjectPointer;
             if ( SectionObjectPointer && SectionObjectPointer->SharedCacheMap && (*a7 & 2) != 0 )
             {
-              NtfsSetBothCacheSizes(a1, v18, &v28, a4);
+              NtfsSetBothCacheSizes(a1, FileObject, &v28, a4);
             }
             return FsRtlReleaseHeaderMutex(a4 + 120, a4 + 160);
           }

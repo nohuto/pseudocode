@@ -41,15 +41,13 @@ __int64 __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
   volatile signed __int32 *v13; // rax
   unsigned __int64 v14; // rcx
   unsigned __int64 v15; // rax
-  __int64 v16; // rdx
-  struct _KPRCB *v17; // rcx
-  _DWORD *v18; // r8
-  __int64 v19; // rdx
-  int v20; // ett
-  __int128 v21; // [rsp+20h] [rbp-D8h] BYREF
+  struct _KPRCB *v16; // rcx
+  _DWORD *v17; // r8
+  int v18; // ett
+  __int128 v19; // [rsp+20h] [rbp-D8h] BYREF
   unsigned __int64 Rip; // [rsp+30h] [rbp-C8h]
 
-  memset_0(&v21, 0, 0x98uLL);
+  memset_0(&v19, 0, 0x98uLL);
   if ( KiFreezeExecutionLock
     || KiFreezeLockBackup
     || (result = (unsigned int)KiBugCheckActive, (KiBugCheckActive & 3) != 0) )
@@ -68,7 +66,7 @@ __int64 __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
     }
     CurrentPrcb = KeGetCurrentPrcb();
     KeSaveSupervisorState((__int64)CurrentPrcb->ExtendedSupervisorState, KeEnabledSupervisorXStateFeatures | 0x100);
-    KiStartDebugAccumulation((__int64)CurrentPrcb);
+    KiStartDebugAccumulation(CurrentPrcb);
     CurrentPrcb->IpiFrozen = 2;
     LOBYTE(v9) = 1;
     guard_dispatch_icall_no_overrides(v9, 0LL);
@@ -79,7 +77,7 @@ __int64 __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
     else
     {
       RtlCaptureContext(CurrentPrcb->Context);
-      KiSaveProcessorControlState((__int64)&CurrentPrcb->ProcessorState, v10);
+      KiSaveProcessorControlState(&CurrentPrcb->ProcessorState, v10);
     }
     SchedulerAssist = (volatile signed __int32 *)CurrentPrcb->SchedulerAssist;
     if ( SchedulerAssist )
@@ -91,13 +89,13 @@ __int64 __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
     {
       if ( CurrentPrcb == (struct _KPRCB *)KiDebuggerOwner )
       {
-        memset_0(&v21, 0, 0x98uLL);
-        LODWORD(v21) = -2147483641;
-        *((_QWORD *)&v21 + 1) = &v21;
+        memset_0(&v19, 0, 0x98uLL);
+        LODWORD(v19) = -2147483641;
+        *((_QWORD *)&v19 + 1) = &v19;
         Rip = CurrentPrcb->Context->Rip;
-        if ( (unsigned __int8)KdpReportExceptionStateChange(&v21, (char *)CurrentPrcb->Context, 0) != 3 )
+        if ( (unsigned __int8)KdpReportExceptionStateChange(&v19, (char *)CurrentPrcb->Context, 0) != 3 )
         {
-          KiSetDebuggerOwner(KiFreezeOwner);
+          KiSetDebuggerOwner((struct _KPRCB *)KiFreezeOwner);
         }
       }
       KiCheckStall((__int64)CurrentPrcb, 1);
@@ -115,7 +113,7 @@ __int64 __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
     }
     else
     {
-      KiRestoreProcessorControlState((__int64)&CurrentPrcb->ProcessorState);
+      KiRestoreProcessorControlState(&CurrentPrcb->ProcessorState);
     }
     v14 = __readcr4();
     if ( (v14 & 0x20080) != 0 )
@@ -129,34 +127,31 @@ __int64 __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
       __writecr3(v15);
     }
     CurrentPrcb->IpiFrozen = 0;
-    KiEndDebugAccumulation((__int64)CurrentPrcb);
+    KiEndDebugAccumulation(CurrentPrcb);
     KeRestoreSupervisorState((__int64)CurrentPrcb->ExtendedSupervisorState, KeEnabledSupervisorXStateFeatures | 0x100);
     if ( KiIrqlFlags )
     {
-      LOBYTE(v16) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v16);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);
     if ( v6 )
     {
-      v17 = KeGetCurrentPrcb();
-      v18 = v17->SchedulerAssist;
-      if ( v18 )
+      v16 = KeGetCurrentPrcb();
+      v17 = v16->SchedulerAssist;
+      if ( v17 )
       {
-        _m_prefetchw(v18);
-        LODWORD(result) = *v18;
+        _m_prefetchw(v17);
+        LODWORD(result) = *v17;
         do
         {
-          v19 = (unsigned int)result;
-          LODWORD(v19) = result & 0xFFDFFFFF;
-          v20 = result;
-          result = (unsigned int)_InterlockedCompareExchange(v18, result & 0xFFDFFFFF, result);
+          v18 = result;
+          result = (unsigned int)_InterlockedCompareExchange(v17, result & 0xFFDFFFFF, result);
         }
-        while ( v20 != (_DWORD)result );
+        while ( v18 != (_DWORD)result );
         if ( (result & 0x200000) != 0 )
         {
-          result = KiRemoveSystemWorkPriorityKick(v17, v19, v18);
+          KiRemoveSystemWorkPriorityKick((__int64)v16);
         }
       }
       _enable();

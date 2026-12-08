@@ -9,23 +9,23 @@
 
 __int64 __fastcall BindCtx_CreateWithObjectParam_1(IBindCtx *a1, CDummyUnknown *a2, __int64 *a3)
 {
-  int BindCtx; // ebx
+  int v5; // ebx
   LPBC v6; // rcx
-  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+  LPBC v8; // [rsp+30h] [rbp+8h] BYREF
 
-  v8 = (__int64)a1;
+  v8 = a1;
   *a3 = 0LL;
-  BindCtx = CreateBindCtx(0, (LPBC *)&v8);
-  if ( BindCtx >= 0 )
+  v5 = CreateBindCtx(0, &v8);
+  if ( v5 >= 0 )
   {
-    BindCtx = BindCtx_AddObjectParam_1(v8, (__int64)L"StreamedFileDataRequestSync", a2);
-    if ( BindCtx >= 0 )
+    v5 = BindCtx_AddObjectParam_1(v8, (__int64)L"StreamedFileDataRequestSync", a2);
+    if ( v5 >= 0 )
     {
-      v6 = (LPBC)v8;
-      *a3 = v8;
+      v6 = v8;
+      *a3 = (__int64)v8;
       ((void (__fastcall *)(LPBC))v6->lpVtbl->AddRef)(v6);
     }
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+    ((void (__fastcall *)(LPBC))v8->lpVtbl->Release)(v8);
   }
-  return (unsigned int)BindCtx;
+  return (unsigned int)v5;
 }

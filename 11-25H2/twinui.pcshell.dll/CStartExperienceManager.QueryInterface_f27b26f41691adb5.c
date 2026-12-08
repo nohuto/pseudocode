@@ -17,6 +17,6 @@ __int64 __fastcall CStartExperienceManager::QueryInterface(__int64 this, _DWORD 
 {
   return Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CWRLObjectWithSite,Windows::Internal::Shell::Experience::IStartExperienceManager,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,IDWMStoryboardListener,IInputHostLayoutChanges>>(
            this,
-           a2,
+           (GUID *)a2,
            a3);
 }

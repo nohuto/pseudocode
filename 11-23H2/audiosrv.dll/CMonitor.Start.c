@@ -26,7 +26,7 @@
 __int64 __fastcall CMonitor::Start(CMonitor *this)
 {
   HRESULT v2; // ebx
-  CAudioSessionManager *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   int v4; // r9d
   __int64 v6; // rcx
   LPVOID v7; // r9
@@ -43,15 +43,11 @@ __int64 __fastcall CMonitor::Start(CMonitor *this)
   ATL::CCritSecLock::Lock(&lpCriticalSection);
   v2 = 0;
   v3 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x2Au,
-      (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x2Au, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, this);
     v3 = WPP_GLOBAL_Control;
   }
   v4 = *((_DWORD *)this + 14);
@@ -59,11 +55,11 @@ __int64 __fastcall CMonitor::Start(CMonitor *this)
   {
     if ( *((_BYTE *)this + 61) && CMonitor::GetPowerStatus(this, (unsigned __int8 *)&v11) && (v11 & 0xFD) == 0 )
     {
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Bu, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Bu, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids);
       }
     }
     else
@@ -120,14 +116,11 @@ __int64 __fastcall CMonitor::Start(CMonitor *this)
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&ppv);
         if ( v2 >= 0 )
         {
-          if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
-            WPP_SF_(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0x2Du,
-              (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids);
+            WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Du, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids);
           }
           *((_DWORD *)this + 14) = 3;
           v2 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 11) + 80LL))(*((_QWORD *)this + 11));
@@ -135,26 +128,22 @@ __int64 __fastcall CMonitor::Start(CMonitor *this)
             || (v2 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 18) + 80LL))(*((_QWORD *)this + 18)),
                 v2 < 0) )
           {
-            if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+              && WPP_GLOBAL_Control->Level >= 2u )
             {
-              WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
-                0x2Fu,
-                (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
-                v2);
+              WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x2Fu, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, v2);
             }
             CMonitor::Stop(this);
           }
         }
         goto LABEL_46;
       }
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Cu, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Cu, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids);
       }
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v13);
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v14);
@@ -163,11 +152,9 @@ __int64 __fastcall CMonitor::Start(CMonitor *this)
     ATL::CCritSecLock::~CCritSecLock(&lpCriticalSection);
     return 1LL;
   }
-  if ( v3 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)v3 + 7) & 0x800000) != 0
-    && *((_BYTE *)v3 + 25) >= 4u )
+  if ( v3 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v3->Flags[0] & 0x800000) != 0 && v3->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)v3 + 2), 0x2Eu, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, v4);
+    WPP_SF_d(v3->Logger, 0x2Eu, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, v4);
   }
 LABEL_46:
   if ( v10 )

@@ -30,7 +30,7 @@ __int64 __fastcall CListViewHost::OnInvokeVerb(CListViewHost *this, unsigned int
         &v7,
         a3);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v7);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v7);
     DWORD2(v7) = -1;
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v6);
   }

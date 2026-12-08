@@ -24,9 +24,9 @@ __int64 __fastcall CImmersiveApp::GetWindowsInternal(_QWORD *a1, unsigned int a2
   unsigned __int64 v11; // rdi
   Microsoft::WRL::FtmBase *v12; // rax
   Microsoft::WRL::FtmBase *v13; // rbx
-  __int64 v14; // rbx
-  __int64 v15; // rcx
-  __int64 v16; // rcx
+  IUnknownVtbl *lpVtbl; // rbx
+  IUnknownVtbl *v15; // rcx
+  IUnknownVtbl *v16; // rcx
   char v17; // al
   unsigned __int64 v18; // r8
   __int64 v19; // rdx
@@ -39,8 +39,8 @@ __int64 __fastcall CImmersiveApp::GetWindowsInternal(_QWORD *a1, unsigned int a2
   __int64 v26; // r14
   Microsoft::WRL::FtmBase *v27; // rax
   Microsoft::WRL::FtmBase *v28; // rbx
-  __int64 v29; // rbx
-  __int64 v30; // rcx
+  IUnknownVtbl *v29; // rbx
+  IUnknownVtbl *v30; // rcx
   __int64 v31; // rax
   __int64 v32; // rax
   struct ITaskWindow *v33; // rcx
@@ -55,12 +55,12 @@ __int64 __fastcall CImmersiveApp::GetWindowsInternal(_QWORD *a1, unsigned int a2
   __int64 v43; // rax
   __int64 *v44; // rax
   const struct _GUID *v45; // rdx
-  __int64 v46; // rdx
+  IUnknownVtbl *v46; // rdx
   struct ITaskWindow *v47; // [rsp+20h] [rbp-50h] BYREF
-  __int64 v48; // [rsp+28h] [rbp-48h] BYREF
-  __int64 v49; // [rsp+30h] [rbp-40h] BYREF
+  IUnknownVtbl *v48; // [rsp+28h] [rbp-48h] BYREF
+  struct IUnknown v49; // [rsp+30h] [rbp-40h] BYREF
   void *v50; // [rsp+38h] [rbp-38h] BYREF
-  unsigned __int64 v51; // [rsp+40h] [rbp-30h] BYREF
+  struct IUnknown v51; // [rsp+40h] [rbp-30h] BYREF
   unsigned __int64 v52; // [rsp+48h] [rbp-28h] BYREF
   HWND v53; // [rsp+50h] [rbp-20h] BYREF
   __int64 v54; // [rsp+58h] [rbp-18h] BYREF
@@ -120,16 +120,18 @@ __int64 __fastcall CImmersiveApp::GetWindowsInternal(_QWORD *a1, unsigned int a2
     if ( a2 == 4 || a2 == 5 )
     {
       v10 = 0;
-      v51 = 0LL;
-      Instance = (*(__int64 (__fastcall **)(_QWORD *, unsigned __int64 *))(*a1 + 496LL))(a1, &v51);
+      v51.lpVtbl = 0LL;
+      Instance = (*(__int64 (__fastcall **)(_QWORD *, struct IUnknown *))(*a1 + 496LL))(a1, &v51);
       if ( Instance >= 0 )
       {
         v52 = 0LL;
-        Instance = (*(__int64 (__fastcall **)(unsigned __int64, unsigned __int64 *))(*(_QWORD *)v51 + 24LL))(v51, &v52);
+        Instance = (*((__int64 (__fastcall **)(IUnknownVtbl *, unsigned __int64 *))v51.lpVtbl->QueryInterface + 3))(
+                     v51.lpVtbl,
+                     &v52);
         if ( Instance >= 0 )
         {
           v11 = v52;
-          v49 = 0LL;
+          v49.lpVtbl = 0LL;
           v12 = (Microsoft::WRL::FtmBase *)operator new(56LL, (const struct std::nothrow_t *)&std::nothrow);
           v13 = v12;
           if ( v12 )
@@ -146,7 +148,7 @@ __int64 __fastcall CImmersiveApp::GetWindowsInternal(_QWORD *a1, unsigned int a2
             *(_QWORD *)v13 = &CImmersiveApplicationWindow::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IImmersiveApplicationWindow>>'};
             *((_QWORD *)v13 + 4) = &CImmersiveApplicationWindow::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveApplicationWindow>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IImmersiveApplicationWindow>>'};
             *((_QWORD *)v13 + 6) = v11;
-            Instance = (**(__int64 (__fastcall ***)(Microsoft::WRL::FtmBase *, GUID *, __int64 *))v13)(
+            Instance = (**(__int64 (__fastcall ***)(Microsoft::WRL::FtmBase *, GUID *, struct IUnknown *))v13)(
                          v13,
                          &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891,
                          &v49);
@@ -162,19 +164,19 @@ __int64 __fastcall CImmersiveApp::GetWindowsInternal(_QWORD *a1, unsigned int a2
           }
           if ( Instance >= 0 )
           {
-            v14 = v49;
-            v49 = 0LL;
+            lpVtbl = v49.lpVtbl;
+            v49.lpVtbl = 0LL;
             if ( v48 )
             {
-              (*(void (__fastcall **)(__int64))(*(_QWORD *)v48 + 16LL))(v48);
+              (*((void (__fastcall **)(IUnknownVtbl *))v48->QueryInterface + 2))(v48);
             }
-            v48 = v14;
+            v48 = lpVtbl;
           }
-          v15 = v49;
-          if ( v49 )
+          v15 = v49.lpVtbl;
+          if ( v49.lpVtbl )
           {
-            v49 = 0LL;
-            (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+            v49.lpVtbl = 0LL;
+            (*((void (__fastcall **)(IUnknownVtbl *))v15->QueryInterface + 2))(v15);
           }
         }
       }
@@ -184,11 +186,11 @@ __int64 __fastcall CImmersiveApp::GetWindowsInternal(_QWORD *a1, unsigned int a2
         a2 = 0;
         v10 = 1;
       }
-      v16 = v51;
-      if ( v51 )
+      v16 = v51.lpVtbl;
+      if ( v51.lpVtbl )
       {
-        v51 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
+        v51.lpVtbl = 0LL;
+        (*((void (__fastcall **)(IUnknownVtbl *))v16->QueryInterface + 2))(v16);
       }
     }
     goto LABEL_30;
@@ -205,14 +207,14 @@ __int64 __fastcall CImmersiveApp::GetWindowsInternal(_QWORD *a1, unsigned int a2
   }
   if ( v43 )
   {
-    v51 = 0LL;
-    v44 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v51);
+    v51.lpVtbl = 0LL;
+    v44 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v51);
     Instance = CImmersiveApplicationWindow_CreateInstance(v42, v45, (void **)v44);
     if ( Instance >= 0 )
     {
-      v46 = v51;
-      v51 = 0LL;
-      Microsoft::WRL::ComPtr<PositionerPriority>::Attach(&v48, v46);
+      v46 = v51.lpVtbl;
+      v51.lpVtbl = 0LL;
+      Microsoft::WRL::ComPtr<PositionerPriority>::Attach((__int64 *)&v48, (__int64)v46);
       v10 = 0;
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v51);
@@ -220,10 +222,10 @@ LABEL_30:
     if ( v10 )
     {
       v17 = 1;
-      v51 = a1[43];
+      v51.lpVtbl = (IUnknownVtbl *)a1[43];
       v18 = 0LL;
       v52 = 0LL;
-      if ( v51 )
+      if ( v51.lpVtbl )
       {
         v19 = *(_QWORD *)GUID_3232bb1b_301e_409e_af1c_6d15fcc0ffee.Data4;
         v20 = *(_QWORD *)&GUID_3232bb1b_301e_409e_af1c_6d15fcc0ffee.Data1;
@@ -249,7 +251,7 @@ LABEL_30:
             }
             if ( v24 )
             {
-              v49 = 0LL;
+              v49.lpVtbl = 0LL;
               v25 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v49);
               v26 = (*(__int64 (__fastcall **)(struct ITaskWindow *))(*(_QWORD *)v21 + 32LL))(v21);
               *v25 = 0LL;
@@ -287,25 +289,27 @@ LABEL_30:
               {
                 if ( v50 )
                 {
-                  Instance = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)v50 + 40LL))(v50, v49);
+                  Instance = (*(__int64 (__fastcall **)(void *, IUnknownVtbl *))(*(_QWORD *)v50 + 40LL))(
+                               v50,
+                               v49.lpVtbl);
                 }
                 else
                 {
-                  v29 = v49;
-                  v49 = 0LL;
+                  v29 = v49.lpVtbl;
+                  v49.lpVtbl = 0LL;
                   if ( v48 )
                   {
-                    (*(void (__fastcall **)(__int64))(*(_QWORD *)v48 + 16LL))(v48);
+                    (*((void (__fastcall **)(IUnknownVtbl *))v48->QueryInterface + 2))(v48);
                   }
                   v48 = v29;
                   v22 = 0;
                 }
               }
-              v30 = v49;
-              if ( v49 )
+              v30 = v49.lpVtbl;
+              if ( v49.lpVtbl )
               {
-                v49 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v30 + 16LL))(v30);
+                v49.lpVtbl = 0LL;
+                (*((void (__fastcall **)(IUnknownVtbl *))v30->QueryInterface + 2))(v30);
               }
               if ( v22 && Instance >= 0 )
               {
@@ -339,7 +343,7 @@ LABEL_30:
 LABEL_54:
           v18 = v52 + 1;
           v52 = v18;
-          if ( v18 >= v51 )
+          if ( v18 >= (unsigned __int64)v51.lpVtbl )
           {
             goto LABEL_55;
           }
@@ -405,7 +409,7 @@ LABEL_63:
         Instance = -2147019873;
         goto LABEL_64;
       }
-      Instance = (**(__int64 (__fastcall ***)(__int64, _QWORD *, _QWORD *))v48)(v48, a3, a4);
+      Instance = (*(__int64 (__fastcall **)(IUnknownVtbl *, _QWORD *, _QWORD *))v48->QueryInterface)(v48, a3, a4);
     }
   }
   else
@@ -419,7 +423,7 @@ LABEL_64:
     v47 = 0LL;
     (*(void (__fastcall **)(struct ITaskWindow *))(*(_QWORD *)v33 + 16LL))(v33);
   }
-  v34 = v48;
+  v34 = (__int64)v48;
   if ( v48 )
   {
     v48 = 0LL;

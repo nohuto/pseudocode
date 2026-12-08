@@ -27,33 +27,27 @@ __int64 __fastcall DXGSWAPCHAIN::SetMetaDataInternal(
   __int64 v11; // rbx
   unsigned int v12; // eax
   size_t v13; // r14
-  __int64 v14; // rbx
-  void *v15; // r14
+  char *v14; // rbx
+  char *v15; // r14
   size_t v16; // rbx
   __int64 v18; // rax
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  unsigned int v24; // ebx
-  PVOID v25; // rax
-  PVOID v26; // r15
-  int v27; // eax
-  PVOID v28; // rax
+  __int64 v19; // rax
+  __int64 v20; // rdx
+  __int64 v21; // r8
+  unsigned int v22; // ebx
+  PVOID v23; // rax
+  PVOID v24; // r15
+  int v25; // eax
+  PVOID v26; // rax
   __int64 CurrentProcess; // rax
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // rax
-  __int64 v33; // rax
-  __int64 v34; // rdx
-  __int64 v35; // rcx
-  __int64 v36; // rax
-  __int64 v37; // rdx
-  __int64 v38; // r8
-  int *v40; // [rsp+90h] [rbp+18h]
+  __int64 v28; // rax
+  __int64 v29; // rax
+  __int64 v30; // rax
+  __int64 v31; // rdx
+  __int64 v32; // r8
+  int *v34; // [rsp+90h] [rbp+18h]
 
-  v40 = a3;
+  v34 = a3;
   v8 = a4;
   v10 = this;
   if ( this[3] != KeGetCurrentThread() )
@@ -61,20 +55,20 @@ __int64 __fastcall DXGSWAPCHAIN::SetMetaDataInternal(
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 3796;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_SwapChainLock.IsOwner()", 3796LL, 0LL, 0LL, 0LL, 0LL);
-    a3 = v40;
+    a3 = v34;
   }
   if ( !(_DWORD)Size )
   {
-    CurrentProcess = PsGetCurrentProcess(this, a2);
+    CurrentProcess = PsGetCurrentProcess();
     WdLogSingleEntry1(2LL, CurrentProcess);
     WdLogGlobalForLineNumber = 3801;
-    v32 = PsGetCurrentProcess(v31, v30);
+    v28 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"SetMetaDataInternal caller (0x%I64x) passed in buffer size of zero",
-      v32,
+      v28,
       0LL,
       0LL,
       0LL,
@@ -83,21 +77,21 @@ __int64 __fastcall DXGSWAPCHAIN::SetMetaDataInternal(
   }
   if ( v8 + (unsigned int)Size < v8 )
   {
-    v33 = PsGetCurrentProcess(this, a2);
-    WdLogSingleEntry1(2LL, v33);
+    v29 = PsGetCurrentProcess();
+    WdLogSingleEntry1(2LL, v29);
     WdLogGlobalForLineNumber = 3809;
-    v36 = PsGetCurrentProcess(v35, v34);
+    v30 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"SetMetaDataInternal caller (0x%I64x) overflow when calc used size",
-      v36,
+      v30,
       0LL,
       0LL,
       0LL,
       0LL);
-    DXGSWAPCHAIN::MarkAbandoned(v10, v37, v38);
+    DXGSWAPCHAIN::MarkAbandoned(v10, v31, v32);
     return 3221225485LL;
   }
   v11 = v8 + (unsigned int)Size;
@@ -108,24 +102,24 @@ __int64 __fastcall DXGSWAPCHAIN::SetMetaDataInternal(
   }
   if ( (unsigned int)v11 > 0x2000 )
   {
-    v18 = PsGetCurrentProcess(this, a2);
+    v18 = PsGetCurrentProcess();
     WdLogSingleEntry3(2LL, v18, v11, 0x2000LL);
     WdLogGlobalForLineNumber = 3818;
-    v21 = PsGetCurrentProcess(v20, v19);
+    v19 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"SetMetaDataInternal caller (0x%I64x) provided metadata of size 0x%I64x which is bigger than max 0x%I64x",
-      v21,
+      v19,
       v11,
       0x2000LL,
       0LL,
       0LL);
-    v24 = -1073741811;
+    v22 = -1073741811;
 LABEL_25:
-    DXGSWAPCHAIN::MarkAbandoned(v10, v22, v23);
-    return v24;
+    DXGSWAPCHAIN::MarkAbandoned(v10, v20, v21);
+    return v22;
   }
   if ( *((_DWORD *)a2 + 3) >= (unsigned int)v11 )
   {
@@ -136,11 +130,11 @@ LABEL_25:
   if ( *a3 )
   {
     v13 = (unsigned int)v11;
-    v28 = operator new[]((unsigned int)v11, 0x674D444Fu, POOL_FLAG_PAGED);
-    v26 = v28;
-    if ( v28 )
+    v26 = operator new[]((unsigned int)v11, 0x674D444Fu, POOL_FLAG_PAGED);
+    v24 = v26;
+    if ( v26 )
     {
-      memmove(v28, *(const void **)a2, *((unsigned int *)a2 + 2));
+      memmove(v26, *(const void **)a2, *((unsigned int *)a2 + 2));
       DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*(void **)a2);
       goto LABEL_31;
     }
@@ -152,24 +146,24 @@ LABEL_25:
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*(void **)a2);
   }
   v13 = (unsigned int)v11;
-  v25 = operator new[]((unsigned int)v11, 0x674D444Fu, POOL_FLAG_PAGED);
-  v26 = v25;
-  if ( !v25 )
+  v23 = operator new[]((unsigned int)v11, 0x674D444Fu, POOL_FLAG_PAGED);
+  v24 = v23;
+  if ( !v23 )
   {
 LABEL_34:
-    v26 = 0LL;
+    v24 = 0LL;
     goto LABEL_31;
   }
-  memset(v25, 0, (unsigned int)v11);
+  memset(v23, 0, (unsigned int)v11);
 LABEL_31:
-  *(_QWORD *)a2 = v26;
-  v27 = v26 != 0LL ? v11 : 0;
-  *((_DWORD *)a2 + 2) = v27;
-  *((_DWORD *)a2 + 3) = v27;
+  *(_QWORD *)a2 = v24;
+  v25 = v24 != 0LL ? v11 : 0;
+  *((_DWORD *)a2 + 2) = v25;
+  *((_DWORD *)a2 + 3) = v25;
   v8 = a4;
-  a3 = v40;
+  a3 = v34;
 LABEL_10:
-  v14 = *(_QWORD *)a2;
+  v14 = *(char **)a2;
   if ( !*(_QWORD *)a2 )
   {
     WdLogSingleEntry1(6LL, v13);
@@ -184,7 +178,7 @@ LABEL_10:
       0LL,
       0LL,
       0LL);
-    v24 = -1073741801;
+    v22 = -1073741801;
     v10 = this;
     goto LABEL_25;
   }
@@ -192,7 +186,7 @@ LABEL_10:
   {
     memset(*(void **)a2, 0, v13);
   }
-  v15 = (void *)(v14 + v8);
+  v15 = &v14[v8];
   if ( a8 == 1 )
   {
     v16 = (unsigned int)Size;
@@ -207,7 +201,7 @@ LABEL_10:
     v16 = (unsigned int)Size;
     memmove(v15, Src, (unsigned int)Size);
   }
-  *v40 = 1;
+  *v34 = 1;
   *((_DWORD *)a7 + 5) = Size;
   *((_QWORD *)a7 + 1) = a2;
   *((_DWORD *)a7 + 4) = v8;

@@ -44,7 +44,7 @@ __int64 __fastcall EPATHOBJ_bStrokeAndOrFill(
         XFORMOBJ *a4,
         unsigned int a5)
 {
-  __int64 v6; // r9
+  POINTL *v6; // r9
   unsigned int v10; // r13d
   POINTL *v11; // rdx
   unsigned int v12; // r8d
@@ -108,8 +108,8 @@ __int64 __fastcall EPATHOBJ_bStrokeAndOrFill(
   CLIPOBJ v71; // [rsp+1A0h] [rbp+A0h] BYREF
 
   pxo = a4;
-  v6 = (__int64)this[2];
-  rclBounds.m128i_i64[0] = v6;
+  v6 = this[2];
+  rclBounds.m128i_i64[0] = (__int64)v6;
   v10 = 0;
   v65 = a1;
   v56 = 0;
@@ -120,12 +120,12 @@ __int64 __fastcall EPATHOBJ_bStrokeAndOrFill(
   }
   v11 = *this;
   v12 = a5 & 0xFFFFFFFE;
-  if ( *(_QWORD *)&v11[18] != *(_QWORD *)(v6 + 176) )
+  if ( *(_QWORD *)&v11[18] != *(_QWORD *)&v6[22] )
   {
     v12 = a5;
   }
   v13 = v12 & 0xFFFFFFFD;
-  if ( *(_QWORD *)&v11[17] != *(_QWORD *)(v6 + 160) )
+  if ( *(_QWORD *)&v11[17] != *(_QWORD *)&v6[20] )
   {
     v13 = v12;
   }

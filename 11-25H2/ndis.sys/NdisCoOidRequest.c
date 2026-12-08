@@ -167,7 +167,7 @@ LABEL_31:
     }
     if ( v10 )
     {
-      Status = ndisCoOidRequestToRequest(&v23, v24, v26, v25, (__int64)v9);
+      Status = ndisCoOidRequestToRequest(&v23, v24, v26, v25, v9);
     }
     else
     {

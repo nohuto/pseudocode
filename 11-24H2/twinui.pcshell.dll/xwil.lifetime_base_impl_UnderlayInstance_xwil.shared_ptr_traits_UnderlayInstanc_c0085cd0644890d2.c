@@ -19,7 +19,7 @@ void __fastcall xwil::lifetime_base_impl_UnderlayInstance_xwil::shared_ptr_trait
         __int64 a2,
         __int64 a3)
 {
-  HINSTANCE__ *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
   __int64 v4; // rdi
   __int64 v5; // rcx
   __int64 v6; // rax

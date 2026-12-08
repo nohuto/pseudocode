@@ -16,7 +16,7 @@ __int64 __fastcall TcpTcbReassemblyFreeNetBufferList(_QWORD *a1, __int64 a2, uns
   do
   {
     v5 = (_QWORD *)*a1;
-    NetioRestoreNetBufferList((__int64)a1);
+    NetioRestoreNetBufferList((PNET_BUFFER_LIST)a1);
     v6 = *(_MDL **)(a1[1] + 32LL);
     if ( v6 )
     {

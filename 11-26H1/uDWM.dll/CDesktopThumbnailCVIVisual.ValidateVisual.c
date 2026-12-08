@@ -37,7 +37,7 @@ __int64 __fastcall CDesktopThumbnailCVIVisual::ValidateVisual(CDesktopThumbnailC
   unsigned int v21; // ebx
   struct D2D_MATRIX_3X2_F v22; // [rsp+20h] [rbp-60h] BYREF
   struct D2D_MATRIX_3X2_F v23; // [rsp+38h] [rbp-48h] BYREF
-  int v24; // [rsp+50h] [rbp-30h] BYREF
+  struct tagPOINT v24; // [rsp+50h] [rbp-30h] BYREF
   struct tagRECT v25; // [rsp+58h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
 
@@ -83,7 +83,7 @@ __int64 __fastcall CDesktopThumbnailCVIVisual::ValidateVisual(CDesktopThumbnailC
                 v11 = *(float *)&v10;
               }
               v22.m22 = v11;
-              IntersectRectT<D2D_POINTANDSIZE_L>(&v23, (int *)&v22, &v25.left);
+              IntersectRectT<D2D_POINTANDSIZE_L>(&v23, &v22, &v25.left);
               m22_low = LODWORD(v23.m22);
               m21 = v23.m21;
               m12 = v23.m12;

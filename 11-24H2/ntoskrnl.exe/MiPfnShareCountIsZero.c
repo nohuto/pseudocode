@@ -36,7 +36,7 @@ __int64 __fastcall MiPfnShareCountIsZero(ULONG_PTR a1, __int64 a2)
   {
     v5 = *(_QWORD *)(a1 + 16) >> 5;
     v6 = ((unsigned int)*(_QWORD *)(a1 + 8) >> 3) & 0x1FF;
-    v7 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(a1 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL);
+    v7 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(a1 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000);
     v8 = (*(_QWORD *)(v7 + 8 * v6) >> 12) & 0xFFFFFFFFFFLL;
     if ( 48 * v8 - 0x220000000000LL != a1 )
     {
@@ -82,7 +82,7 @@ __int64 __fastcall MiPfnShareCountIsZero(ULONG_PTR a1, __int64 a2)
           MiReleasePageFileInfo(*((_QWORD *)qword_140E30108 + ((*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL)), v17, 1);
         }
       }
-      MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4));
+      MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4), 2);
       return 4LL;
     }
     v12 = MI_READ_PTE_LOCK_FREE(a1 + 16);

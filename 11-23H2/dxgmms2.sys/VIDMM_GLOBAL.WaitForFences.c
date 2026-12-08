@@ -29,10 +29,10 @@ void __fastcall VIDMM_GLOBAL::WaitForFences(
         const unsigned __int64 *a5)
 {
   const unsigned __int64 *v5; // rsi
-  struct _VIDSCH_SYNC_OBJECT **v6; // rax
+  _BYTE *v6; // rax
   unsigned int v7; // ebx
   unsigned int v9; // r14d
-  const unsigned __int64 *v10; // r15
+  unsigned __int64 *v10; // r15
   char v11; // r12
   unsigned int v12; // edi
   unsigned __int64 *v13; // rbx
@@ -61,7 +61,7 @@ void __fastcall VIDMM_GLOBAL::WaitForFences(
   __int64 v36; // [rsp+38h] [rbp-C8h]
   PRKEVENT Event; // [rsp+50h] [rbp-B0h] BYREF
   unsigned int v38; // [rsp+58h] [rbp-A8h]
-  struct _VIDSCH_SYNC_OBJECT **v39; // [rsp+60h] [rbp-A0h]
+  _BYTE *v39; // [rsp+60h] [rbp-A0h]
   PVOID P; // [rsp+68h] [rbp-98h] BYREF
   _BYTE v41[16]; // [rsp+70h] [rbp-90h] BYREF
   unsigned int v42; // [rsp+80h] [rbp-80h]
@@ -82,7 +82,7 @@ void __fastcall VIDMM_GLOBAL::WaitForFences(
   Event = 0LL;
   v43 = a3;
   v9 = a4;
-  v10 = a3;
+  v10 = (unsigned __int64 *)a3;
   v39 = a2;
   v11 = 1;
   while ( 1 )
@@ -149,9 +149,9 @@ LABEL_31:
       }
       while ( v20 );
     }
-    v6 = (struct _VIDSCH_SYNC_OBJECT **)P;
-    v10 = (const unsigned __int64 *)v48;
-    v39 = (struct _VIDSCH_SYNC_OBJECT **)P;
+    v6 = P;
+    v10 = (unsigned __int64 *)v48;
+    v39 = P;
 LABEL_4:
     v12 = 0;
     if ( !v9 )
@@ -161,8 +161,8 @@ LABEL_9:
       NonPagedPoolZeroedArray<_VIDSCH_SYNC_OBJECT *,2,945908054>::~NonPagedPoolZeroedArray<_VIDSCH_SYNC_OBJECT *,2,945908054>((__int64)&v48);
       return;
     }
-    v13 = (unsigned __int64 *)v10;
-    v14 = (char *)v6 - (char *)v10;
+    v13 = v10;
+    v14 = v6 - (_BYTE *)v10;
     while ( 1 )
     {
       v15 = *(unsigned __int64 *)((char *)v13 + v14);

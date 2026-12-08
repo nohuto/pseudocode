@@ -30,7 +30,12 @@
  *     PnpDetermineResourceListSize
  */
 
-__int64 __fastcall IopLegacyResourceAllocation(int a1, __int64 a2, __int64 a3, __int64 a4, const void **a5)
+__int64 __fastcall IopLegacyResourceAllocation(
+        int a1,
+        __int64 a2,
+        PDEVICE_OBJECT a3,
+        PIO_RESOURCE_REQUIREMENTS_LIST a4,
+        const void **a5)
 {
   struct _KTHREAD *CurrentThread; // rax
   int v6; // r14d
@@ -38,9 +43,9 @@ __int64 __fastcall IopLegacyResourceAllocation(int a1, __int64 a2, __int64 a3, _
   PDEVICE_OBJECT v10; // rsi
   _QWORD *v11; // rbx
   int RootEnumeratedDeviceObject; // edi
-  void *v13; // rcx
+  PVOID DeviceNode; // rcx
   __int64 v14; // rsi
-  int DeviceNode; // eax
+  int v16; // eax
   _QWORD *v17; // r14
   _QWORD *v18; // rax
   __int64 v19; // rcx
@@ -49,13 +54,13 @@ __int64 __fastcall IopLegacyResourceAllocation(int a1, __int64 a2, __int64 a3, _
   __int64 v22; // r9
   __int64 v23; // r10
   __int64 v24; // r11
-  PDEVICE_OBJECT v25; // rcx
+  struct _DEVICE_OBJECT *v25; // rcx
   const void **v26; // rsi
-  _DWORD *v27; // rcx
+  struct _CM_RESOURCE_LIST *v27; // rcx
   SIZE_T v28; // r12
   PVOID Pool2; // r14
-  _DWORD *v30; // rax
-  void *v31; // rbx
+  struct _CM_RESOURCE_LIST *v30; // rax
+  struct _CM_RESOURCE_LIST *v31; // rbx
   ULONG v32; // eax
   PDEVICE_OBJECT DeviceObject[2]; // [rsp+30h] [rbp-50h] BYREF
   _QWORD v34[8]; // [rsp+40h] [rbp-40h] BYREF
@@ -71,31 +76,31 @@ __int64 __fastcall IopLegacyResourceAllocation(int a1, __int64 a2, __int64 a3, _
   RootEnumeratedDeviceObject = -1073741823;
   if ( a3 )
   {
-    v13 = *(void **)(*(_QWORD *)(a3 + 312) + 40LL);
-    v37 = v13;
-    if ( v13 )
+    DeviceNode = a3->DeviceObjectExtension->DeviceNode;
+    v37 = DeviceNode;
+    if ( DeviceNode )
     {
-      v10 = (PDEVICE_OBJECT)a3;
-      v11 = v13;
+      v10 = a3;
+      v11 = DeviceNode;
 LABEL_4:
       RootEnumeratedDeviceObject = 0;
       goto LABEL_6;
     }
-    if ( (*(_DWORD *)(a3 + 48) & 0x1000) == 0 )
+    if ( (a3->Flags & 0x1000) == 0 )
     {
-      DeviceNode = PipAllocateDeviceNode(a3, (__int64)&v37);
+      v16 = PipAllocateDeviceNode(a3, (__int64)&v37);
       v17 = v37;
-      RootEnumeratedDeviceObject = DeviceNode;
+      RootEnumeratedDeviceObject = v16;
       if ( v37 )
       {
-        if ( DeviceNode == -1073740946 )
+        if ( v16 == -1073740946 )
         {
           IopDestroyDeviceNode(v37);
           goto LABEL_15;
         }
         PipSetDevNodeFlags((__int64)v37, 0x20000);
         RootEnumeratedDeviceObject = 0;
-        v10 = (PDEVICE_OBJECT)a3;
+        v10 = a3;
         v11 = v17;
       }
       else
@@ -149,7 +154,7 @@ LABEL_4:
       v10 = DeviceObject[0];
       v25 = DeviceObject[0];
       DeviceObject[0]->Flags |= 0x1000u;
-      RootEnumeratedDeviceObject = PipAllocateDeviceNode((__int64)v25, (__int64)&v37);
+      RootEnumeratedDeviceObject = PipAllocateDeviceNode(v25, (__int64)&v37);
       if ( RootEnumeratedDeviceObject == -1073740946 || (v11 = v37) == 0LL )
       {
         IoDeleteDevice(v10);
@@ -184,9 +189,9 @@ LABEL_8:
   }
   else if ( a4 )
   {
-    if ( *(_DWORD *)(a4 + 4) == -1 )
+    if ( a4->InterfaceType == InterfaceTypeUndefined )
     {
-      *(_DWORD *)(a4 + 4) = 1;
+      a4->InterfaceType = Isa;
     }
     v11[2] = IopRootDeviceNode;
   }
@@ -207,10 +212,10 @@ LABEL_9:
     if ( SLODWORD(v34[7]) >= 0 )
     {
       v26 = a5;
-      v27 = (_DWORD *)v34[5];
+      v27 = (struct _CM_RESOURCE_LIST *)v34[5];
       if ( *a5 )
       {
-        v27 = *a5;
+        v27 = (struct _CM_RESOURCE_LIST *)*a5;
       }
       v28 = (unsigned int)PnpDetermineResourceListSize(v27);
       Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v28, '  pP');
@@ -240,15 +245,15 @@ LABEL_9:
       IopReleaseResources((__int64)v11);
       RootEnumeratedDeviceObject = -1073741670;
     }
-    IopRemoveLegacyDeviceNode(a3, v11);
+    IopRemoveLegacyDeviceNode((__int64)a3, v11);
     goto LABEL_15;
   }
   v14 = v11[66];
-  IopRemoveLegacyDeviceNode(a3, v11);
+  IopRemoveLegacyDeviceNode((__int64)a3, v11);
 LABEL_11:
   if ( v14 )
   {
-    v30 = IopCombineLegacyResources(v14);
+    v30 = (struct _CM_RESOURCE_LIST *)IopCombineLegacyResources(v14);
     v31 = v30;
     if ( v30 )
     {

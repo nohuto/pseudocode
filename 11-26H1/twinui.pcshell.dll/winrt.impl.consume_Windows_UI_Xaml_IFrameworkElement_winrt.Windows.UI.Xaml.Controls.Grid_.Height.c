@@ -10,8 +10,9 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height(
-        __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *))
+void winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height(
+        __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
+        ...)
 {
   __int64 (__fastcall ***v1)(_QWORD, void *, __int64 *); // rcx
   signed int v2; // eax

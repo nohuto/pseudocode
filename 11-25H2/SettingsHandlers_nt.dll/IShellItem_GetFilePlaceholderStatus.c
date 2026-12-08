@@ -60,7 +60,7 @@ LABEL_7:
       v11 = PKEY_FilePlaceholderStatus;
       AsUInt32With = wil::PropertyStoreHelperBase<IPropertyStore>::GetAsUInt32WithDefault<_tagpropertykey>(
                        &v13,
-                       (__int128 *)&v11,
+                       &v11,
                        v7,
                        a2);
       v8 = AsUInt32With;

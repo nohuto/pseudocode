@@ -17,7 +17,7 @@ void __fastcall CDragVisual::_OnClick(HWND *this, struct tagPOINT a2)
 
   v4 = a2;
   CDragVisual::_ClearVisualFeedback((CDragVisual *)this);
-  Geometry::CPoint::ClientToScreen(&v3, this[19], (LONG *)&v4);
+  Geometry::CPoint::ClientToScreen(&v3, this[19], &v4);
   if ( !*((_BYTE *)this + 326) && Geometry::CRect::Contains((Geometry::CRect *)(this + 24), &v3) )
   {
     (*(void (__fastcall **)(HWND, struct tagPOINT))(*(_QWORD *)this[17] + 56LL))(this[17], v3);

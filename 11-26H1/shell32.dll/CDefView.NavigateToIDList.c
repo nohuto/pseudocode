@@ -19,7 +19,7 @@
 __int64 __fastcall CDefView::NavigateToIDList(CDefView *this, const ITEMIDLIST *a2)
 {
   int v2; // r14d
-  HRESULT v5; // ebx
+  int v5; // ebx
   IUnknown *v7; // rcx
   struct IUnknown *v8; // rbx
   __int64 v9; // rcx
@@ -89,7 +89,7 @@ __int64 __fastcall CDefView::NavigateToIDList(CDefView *this, const ITEMIDLIST *
     {
       return (unsigned int)-2147024882;
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 96);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 96);
     v5 = SHCreateItemFromIDList(a2, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)this + 96);
     if ( v5 >= 0 )
     {

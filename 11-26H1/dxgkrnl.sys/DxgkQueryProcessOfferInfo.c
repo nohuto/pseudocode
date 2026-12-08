@@ -23,7 +23,7 @@ __int64 __fastcall DxgkQueryProcessOfferInfo(unsigned int *Source)
 
   Destination = 0LL;
   v6 = 0LL;
-  ULongFromUser = RtlReadULongFromUser(Source);
+  ULongFromUser = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)Source);
   if ( ULongFromUser >= 0x20 )
   {
     if ( ULongFromUser > 0x20 )

@@ -27,7 +27,7 @@ _DWORD *__fastcall UndoPass(_LIST_ENTRY *a1, __int64 a2)
   __int64 *v10; // rsi
   unsigned __int16 *v11; // rdx
   unsigned int v12; // ecx
-  __int64 v13; // rbx
+  _DWORD *v13; // rbx
   _IO_STATUS_BLOCK IoStatus; // [rsp+30h] [rbp-18h] BYREF
 
   v2 = (_ERESOURCE *)(a2 + 1064);
@@ -55,9 +55,9 @@ _DWORD *__fastcall UndoPass(_LIST_ENTRY *a1, __int64 a2)
       ExReleaseResourceLite(v2);
     }
   }
-  for ( result = NtfsGetFirstRestartTable(a2 + 832); ; result = NtfsGetNextRestartTable(a2 + 832, v13) )
+  for ( result = NtfsGetFirstRestartTable(a2 + 832); ; result = NtfsGetNextRestartTable(a2 + 832, (__int64)v13) )
   {
-    v13 = (__int64)result;
+    v13 = result;
     if ( !result )
     {
       break;
@@ -77,7 +77,7 @@ _DWORD *__fastcall UndoPass(_LIST_ENTRY *a1, __int64 a2)
         NtfsPurgeFileRecordCache((__int64)a1);
         NtfsAcquireScbForLazyWrite((__int64)v10, 1u);
         CcFlushCache((PSECTION_OBJECT_POINTERS)(v10[35] + 16), 0LL, 0, &IoStatus);
-        NtfsReleaseScbFromLazyWrite(v10);
+        NtfsReleaseScbFromLazyWrite((__int64)v10);
         NtfsNormalizeAndCleanupTransaction((__int64)a1, (NTSTATUS *)&IoStatus.0);
         if ( !NtfsPurgeCacheSection((__int64)a1, v10, 0LL, 0, 0) )
         {

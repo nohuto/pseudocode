@@ -26,7 +26,7 @@ void __fastcall TabletModeCoverWindow::OnPointerUp(TabletModeCoverWindow *this)
   {
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-    v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v9);
+    v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v9);
     v3 = IUnknown_QueryService(
            *v2,
            &GUID_880b26f8_9197_43d0_8045_8702d0d72000,

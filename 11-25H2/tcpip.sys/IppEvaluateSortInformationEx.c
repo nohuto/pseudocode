@@ -46,7 +46,7 @@ void __fastcall IppEvaluateSortInformationEx(
   unsigned int v26; // ecx
   __int64 v27; // r8
   __int64 v28; // rdx
-  unsigned int S_addr; // [rsp+60h] [rbp-29h] BYREF
+  ULONG S_addr; // [rsp+60h] [rbp-29h] BYREF
   int v30; // [rsp+64h] [rbp-25h] BYREF
   unsigned int v31; // [rsp+68h] [rbp-21h]
   PVOID P; // [rsp+70h] [rbp-19h] BYREF

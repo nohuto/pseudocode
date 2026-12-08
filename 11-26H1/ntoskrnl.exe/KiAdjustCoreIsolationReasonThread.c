@@ -22,7 +22,7 @@ char __fastcall KiAdjustCoreIsolationReasonThread(struct _KTHREAD *a1, char a2, 
   char v9; // al
   char v10; // r12
   volatile unsigned __int8 v11; // dl
-  BOOL v12; // esi
+  _BOOL8 v12; // rsi
   unsigned int v13; // eax
   struct _KPRCB *CurrentPrcb; // rbp
   unsigned __int64 v15; // rcx
@@ -34,9 +34,9 @@ char __fastcall KiAdjustCoreIsolationReasonThread(struct _KTHREAD *a1, char a2, 
   struct _KPRCB *v22[2]; // [rsp+20h] [rbp-58h] BYREF
   __int128 v23; // [rsp+30h] [rbp-48h]
   __int64 v24; // [rsp+40h] [rbp-38h]
-  unsigned int v25; // [rsp+90h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v25; // [rsp+90h] [rbp+18h] BYREF
 
-  v25 = 0;
+  v25.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
@@ -61,7 +61,7 @@ char __fastcall KiAdjustCoreIsolationReasonThread(struct _KTHREAD *a1, char a2, 
     *(_OWORD *)v22 = 0LL;
     v24 = 0LL;
     v23 = 0LL;
-    v13 = KiAcquireThreadStateLockForWrite((__int64)a1, (__int64 *)v22);
+    v13 = KiAcquireThreadStateLockForWrite((__int64)a1, (struct _EVENT_DATA_DESCRIPTOR *)v22);
     CurrentPrcb = KeGetCurrentPrcb();
     if ( v13 >= 2
       && (v13 == 2 || v13 == 3)
@@ -69,7 +69,7 @@ char __fastcall KiAdjustCoreIsolationReasonThread(struct _KTHREAD *a1, char a2, 
     {
       StaticRescheduleContext = CurrentPrcb->StaticRescheduleContext;
       memset_0(StaticRescheduleContext, 0, sizeof(struct _KI_RESCHEDULE_CONTEXT));
-      KiStartRescheduleContext((__int64)StaticRescheduleContext, &v22[1], (__int64)a1);
+      KiStartRescheduleContext(StaticRescheduleContext, &v22[1], (__int64)a1);
       KiSetThreadIsolationWidthUnsafe((__int64)a1, v12);
       if ( KiAdjustRescheduleContextForIsolationWidthChange(StaticRescheduleContext, v20, a1, v12) )
       {
@@ -101,7 +101,7 @@ char __fastcall KiAdjustCoreIsolationReasonThread(struct _KTHREAD *a1, char a2, 
           0LL,
           0LL);
       }
-      KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+      KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
     }
   }
   return v10;

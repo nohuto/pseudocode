@@ -22,8 +22,8 @@
 // Hidden C++ exception states: #wind=2
 void __fastcall CopilotHotkeyManager::InvokeSearch(CopilotHotkeyManager *this)
 {
-  __int64 *v2; // rdi
-  __int64 *v3; // rax
+  RTL_SRWLOCK *v2; // rdi
+  struct IUnknown *v3; // rax
   __int64 v4; // rdx
   __int64 *v5; // rax
   __int64 v6[4]; // [rsp+30h] [rbp-20h] BYREF
@@ -31,17 +31,17 @@ void __fastcall CopilotHotkeyManager::InvokeSearch(CopilotHotkeyManager *this)
   int v8; // [rsp+78h] [rbp+28h] BYREF
   __int64 (__fastcall **v9)(__int64, __int64 *, __int64 *); // [rsp+80h] [rbp+30h] BYREF
 
-  v2 = (__int64 *)((char *)this + 144);
+  v2 = (RTL_SRWLOCK *)((char *)this + 144);
   if ( !*((_QWORD *)this + 18) )
   {
     LODWORD(v7) = 1;
-    v3 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                      (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v8,
-                      (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v7);
+    v3 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                              (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v8,
+                              (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v7);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v2, v3);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
   }
-  if ( (unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::Visibility(v2) == 1 )
+  if ( (unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::Visibility((__int64 *)v2) == 1 )
   {
     winrt::WindowsUdk::UI::Shell::ShowShellViewOptions::ShowShellViewOptions(&v9);
     winrt::param::hstring::hstring((winrt::param::hstring *)v6, L"QuerySource=HWCoPilot");

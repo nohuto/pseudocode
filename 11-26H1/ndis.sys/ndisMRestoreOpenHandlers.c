@@ -22,11 +22,11 @@ void __fastcall ndisMRestoreOpenHandlers(struct _NDIS_MINIPORT_BLOCK *a1, unsign
   _NDIS_OPEN_BLOCK *j; // rax
   LPGUID MessageGuid; // [rsp+20h] [rbp-28h]
   __int64 v9; // [rsp+30h] [rbp-18h]
-  char v10[4]; // [rsp+30h] [rbp-18h]
+  int v10; // [rsp+30h] [rbp-18h]
 
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    *(_DWORD *)v10 = a2;
+    v10 = a2;
     WPP_RECORDER_SF_qL(
       WPP_GLOBAL_Control->AutoLogContext,
       4u,
@@ -34,7 +34,7 @@ void __fastcall ndisMRestoreOpenHandlers(struct _NDIS_MINIPORT_BLOCK *a1, unsign
       0x59u,
       (LPGUID)&WPP_25b834d1ac3037e5d4b0474774a88db6_Traceguids,
       a1,
-      *(_DWORD *)v10);
+      v10);
   }
   if ( ndisMiniportXStateClearFlag(a1, a2) )
   {

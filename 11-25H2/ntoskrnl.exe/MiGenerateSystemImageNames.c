@@ -24,9 +24,9 @@ __int64 __fastcall MiGenerateSystemImageNames(
   unsigned __int16 v13; // cx
   unsigned __int16 v14; // ax
   unsigned __int16 v15; // cx
-  __int64 Pool; // rax
+  wchar_t *Pool; // rax
 
-  result = MiGetBaseNameFromImageFileName(a1, (__int64)a4);
+  result = MiGetBaseNameFromImageFileName(a1, a4);
   if ( (int)result >= 0 )
   {
     *Source = *v11;
@@ -50,8 +50,8 @@ __int64 __fastcall MiGenerateSystemImageNames(
         return 3221225626LL;
       }
       Destination->MaximumLength = v15;
-      Pool = MiAllocatePool(0x100uLL, v15);
-      Destination->Buffer = (wchar_t *)Pool;
+      Pool = (wchar_t *)MiAllocatePool(0x100uLL, v15, 1682730317);
+      Destination->Buffer = Pool;
       if ( !Pool )
       {
         return 3221225626LL;

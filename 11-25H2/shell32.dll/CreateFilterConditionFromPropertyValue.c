@@ -16,7 +16,12 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CreateFilterConditionFromPropertyValue(__int64 a1, __int64 a2, __int64 a3, IID *a4, void **a5)
+__int64 __fastcall CreateFilterConditionFromPropertyValue(
+        __int64 a1,
+        struct IUnknown *a2,
+        __int64 a3,
+        IID *a4,
+        void **a5)
 {
   int Instance; // edi
   const unsigned __int16 *v9; // rdx
@@ -37,11 +42,14 @@ __int64 __fastcall CreateFilterConditionFromPropertyValue(__int64 a1, __int64 a2
   PROPVARIANT pvar; // [rsp+98h] [rbp+7h] BYREF
 
   memset(&v23, 0, sizeof(v23));
-  Instance = (*(__int64 (__fastcall **)(__int64, struct _tagpropertykey *))(*(_QWORD *)a1 + 24LL))(a1, &v23);
+  Instance = (*(__int64 (__fastcall **)(__int64, struct _tagpropertykey *, __int64))(*(_QWORD *)a1 + 24LL))(
+               a1,
+               &v23,
+               a3);
   if ( Instance >= 0 )
   {
     memset(&v24, 0, sizeof(v24));
-    Instance = (*(__int64 (__fastcall **)(__int64, PROPVARIANT *))(*(_QWORD *)a2 + 40LL))(a2, &v24);
+    Instance = ((__int64 (__fastcall *)(struct IUnknown *, PROPVARIANT *))a2->lpVtbl[1].Release)(a2, &v24);
     if ( Instance >= 0 )
     {
       pv = 0LL;
@@ -57,7 +65,7 @@ LABEL_30:
         return (unsigned int)Instance;
       }
       v20 = 0LL;
-      if ( (**(int (__fastcall ***)(__int64, GUID *, struct IFilterCondition **))a2)(
+      if ( ((__int64 (__fastcall *)(struct IUnknown *, GUID *, struct IFilterCondition **))a2->lpVtbl->QueryInterface)(
              a2,
              &GUID_ad4ae633_00bf_4bb6_b527_91a0e28a6c78,
              &v20) < 0 )

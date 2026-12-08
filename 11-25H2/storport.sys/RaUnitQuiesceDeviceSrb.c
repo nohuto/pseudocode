@@ -52,7 +52,7 @@ __int64 __fastcall RaUnitQuiesceDeviceSrb(__int64 a1, __int64 a2)
     *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
     IoQueueWorkItem(
       *(PIO_WORKITEM *)(a1 + 1976),
-      RaidUnitQuiesceDeviceWorkRoutine,
+      (PIO_WORKITEM_ROUTINE)RaidUnitQuiesceDeviceWorkRoutine,
       CriticalWorkQueue,
       (PVOID)(a1 + 1976));
     return 259;

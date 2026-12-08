@@ -21,7 +21,7 @@ void __fastcall TxfRemoveLink(__int64 a1, __int64 a2, __int64 a3, unsigned __int
   __int16 v10; // ax
   const void **v11; // rax
   unsigned __int16 v12; // ax
-  unsigned __int64 v13; // rdx
+  unsigned __int16 *v13; // rdx
   unsigned __int16 *v14; // r8
   char v15; // r14
   unsigned __int16 *v16; // rbx
@@ -77,10 +77,10 @@ void __fastcall TxfRemoveLink(__int64 a1, __int64 a2, __int64 a3, unsigned __int
   TxfSwitchToAlternateNameForTxfLoggingOnRemoveLink(a1, (__int64)v33, a2, v9, v11, a3);
   NtfsRemoveLink(a1, a2, *(_QWORD *)(a3 + 24), (const void **)(a3 + 72), (__int64)a4, a5);
   v12 = a4[8];
-  v13 = (unsigned __int64)(a4 + 8);
+  v13 = a4 + 8;
   if ( v12 )
   {
-    v13 = (unsigned __int64)a4;
+    v13 = a4;
   }
   v14 = a4;
   if ( v12 )
@@ -92,7 +92,7 @@ void __fastcall TxfRemoveLink(__int64 a1, __int64 a2, __int64 a3, unsigned __int
   {
     v15 = 0;
   }
-  v16 = (unsigned __int16 *)(v13 & -(__int64)(*(_WORD *)v13 != 0));
+  v16 = (unsigned __int16 *)((unsigned __int64)v13 & -(__int64)(*v13 != 0));
   SnappedDupInfo = TxfGetSnappedDupInfo(a2);
   TxfInsertNamesIntoParentIsoTree(
     a1,

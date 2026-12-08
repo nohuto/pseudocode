@@ -150,8 +150,9 @@ LABEL_30:
                 v29 = 12;
                 goto LABEL_29;
               }
-              if ( VersionInformation.dwMajorVersion > 6
-                || VersionInformation.dwMajorVersion == 6 && VersionInformation.dwMinorVersion >= 2 )
+              if ( FxLibraryGlobals.OsVersionInfo.dwMajorVersion > 6
+                || FxLibraryGlobals.OsVersionInfo.dwMajorVersion == 6
+                && FxLibraryGlobals.OsVersionInfo.dwMinorVersion >= 2 )
               {
                 v8 = 3;
                 deviceDescription.DmaAddressWidth = Config->AddressWidthOverride;

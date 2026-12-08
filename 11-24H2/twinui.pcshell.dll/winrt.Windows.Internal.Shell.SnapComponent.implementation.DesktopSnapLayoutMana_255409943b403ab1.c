@@ -21,7 +21,7 @@ winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayou
 {
   _OWORD *v3; // r9
   __int64 *v4; // rax
-  __int64 *v5; // rax
+  struct IUnknown *v5; // rax
   LPVOID v7; // [rsp+20h] [rbp-30h] BYREF
   _QWORD v8[2]; // [rsp+28h] [rbp-28h] BYREF
   IID v9; // [rsp+38h] [rbp-18h] BYREF
@@ -43,18 +43,18 @@ winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayou
   *((_DWORD *)this + 30) = 1;
   v9 = CLSID_ImmersiveShell;
   v4 = (__int64 *)winrt::create_instance<IServiceProvider>(&v7, &v9);
-  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 7, v4);
+  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 7, v4);
   if ( v7 )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v7);
   }
   v7 = (LPVOID)*((_QWORD *)this + 7);
-  v5 = winrt::capture<winrt::Windows::Internal::Shell::SnapComponent::ImmersiveShellThreadDispatcher,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,winrt::guid const &>(
-         v8,
-         (__int64 (__fastcall *)(__int64, __int64, __int128 *, __int64 *))IUnknown_QueryService,
-         (__int64 *)&v7,
-         (__int64)&winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcher>);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 11, v5);
+  v5 = (struct IUnknown *)winrt::capture<winrt::Windows::Internal::Shell::SnapComponent::ImmersiveShellThreadDispatcher,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,winrt::guid const &>(
+                            v8,
+                            (__int64 (__fastcall *)(__int64, __int64, __int128 *, __int64 *))IUnknown_QueryService,
+                            (__int64 *)&v7,
+                            (__int64)&winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcher>);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 11, v5);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v8);
   return this;
 }

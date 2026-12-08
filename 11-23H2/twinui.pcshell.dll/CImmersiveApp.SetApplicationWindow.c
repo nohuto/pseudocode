@@ -43,9 +43,9 @@ __int64 __fastcall CImmersiveApp::SetApplicationWindow(__int64 a1, HWND a2, int 
     (CImmersiveAppTelemetry::SetApplicationWindow *)v16,
     *(const unsigned __int16 **)(a1 + 472));
   v9 = 1;
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_Sdq(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, v8, *(const wchar_t **)(a1 + 472), *(_DWORD *)(a1 + 480), a2);
+    WPP_SF_Sdq(WPP_GLOBAL_Control->Logger, 0xAu, v8, *(const wchar_t **)(a1 + 472), *(_DWORD *)(a1 + 480), a2);
   }
   if ( *(_BYTE *)(a1 + 616) )
   {
@@ -57,11 +57,11 @@ __int64 __fastcall CImmersiveApp::SetApplicationWindow(__int64 a1, HWND a2, int 
   if ( a2 != ApplicationWindow
     || CImmersiveApp::CImmersiveWindowCollection::IsApplicationWindowGhost((CImmersiveApp::CImmersiveWindowCollection *)(a1 + 176)) )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
       LODWORD(v15) = *(_DWORD *)(a1 + 480);
       WPP_SF_Sd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xBu,
         &WPP_21483cb93caf3869011edf58ac3ef240_Traceguids,
         *(const wchar_t **)(a1 + 472),

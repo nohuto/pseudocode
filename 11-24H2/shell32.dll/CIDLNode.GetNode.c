@@ -18,7 +18,7 @@ __int64 __fastcall CIDLNode::GetNode(CIDLNode *this, int a2, ITEMIDLIST *a3, str
 {
   ITEMIDLIST *v7; // rsi
   int inited; // ebx
-  _QWORD *v10; // r9
+  CIDLNode **v10; // r9
   __int64 Kid; // rdi
   char *v12; // rax
   LPITEMIDLIST v13; // rax
@@ -87,7 +87,7 @@ LABEL_14:
 LABEL_13:
     ++*(_DWORD *)(Kid + 8);
     v7 = (ITEMIDLIST *)((char *)v7 + v7->mkid.cb);
-    inited = CIDLNode::GetNode((CIDLNode *)(Kid + 8), a2, (const struct _ITEMIDLIST_RELATIVE *)v7, a4, a5);
+    inited = CIDLNode::GetNode((CIDLNode *)(Kid + 8), a2, v7, a4, a5);
     goto LABEL_14;
   }
 LABEL_16:

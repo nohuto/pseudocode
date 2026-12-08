@@ -7,52 +7,51 @@
  *     <none>
  */
 
-__int64 __fastcall RtlpCopyLegacyContextArm64(__int64 a1, __int64 a2, int a3, __int64 a4)
+__int64 __fastcall RtlpCopyLegacyContextArm64(__int64 a1, PCONTEXT a2, int a3, PCONTEXT a4)
 {
   int v4; // r10d
   __int64 v5; // r11
-  _OWORD *v6; // rcx
+  M128A *v6; // rcx
   __int64 v7; // r8
-  _OWORD *v8; // rax
-  __int128 v9; // xmm1
-  _OWORD *v10; // rax
-  _OWORD *v11; // rcx
-  __int128 v12; // xmm1
+  M128A *v8; // rax
+  M128A v9; // xmm1
+  M128A *v10; // rax
+  M128A *v11; // rcx
+  M128A v12; // xmm1
   __int64 result; // rax
 
-  *(_DWORD *)a2 = a3 & 0x67FFFFFF;
+  LODWORD(a2->P1Home) = a3 & 0x67FFFFFF;
   if ( (a3 & 0x40000000) != 0 )
   {
-    *(_DWORD *)a2 = *(_DWORD *)a4 ^ (a3 ^ *(_DWORD *)a4) & 0x67FFFFFF;
+    LODWORD(a2->P1Home) = LODWORD(a4->P1Home) ^ (a3 ^ LODWORD(a4->P1Home)) & 0x67FFFFFF;
   }
   if ( (a3 & 0x400001) == 0x400001 )
   {
-    *(_QWORD *)(a2 + 264) = *(_QWORD *)(a4 + 264);
-    *(_QWORD *)(a2 + 256) = *(_QWORD *)(a4 + 256);
-    *(_DWORD *)(a2 + 4) = *(_DWORD *)(a4 + 4);
-    *(_QWORD *)(a2 + 240) = *(_QWORD *)(a4 + 240);
-    *(_QWORD *)(a2 + 248) = *(_QWORD *)(a4 + 248);
+    *(_OWORD *)&a2->FltSave.ControlWord = *(_OWORD *)&a4->FltSave.ControlWord;
+    HIDWORD(a2->P1Home) = HIDWORD(a4->P1Home);
+    a2->R15 = a4->R15;
+    a2->Rip = a4->Rip;
   }
   if ( (a3 & 0x400002) == 0x400002 )
   {
-    *(_OWORD *)(a2 + 8) = *(_OWORD *)(a4 + 8);
-    *(_OWORD *)(a2 + 24) = *(_OWORD *)(a4 + 24);
-    *(_OWORD *)(a2 + 40) = *(_OWORD *)(a4 + 40);
-    *(_OWORD *)(a2 + 56) = *(_OWORD *)(a4 + 56);
-    *(_OWORD *)(a2 + 72) = *(_OWORD *)(a4 + 72);
-    *(_OWORD *)(a2 + 88) = *(_OWORD *)(a4 + 88);
-    *(_OWORD *)(a2 + 104) = *(_OWORD *)(a4 + 104);
-    *(_OWORD *)(a2 + 120) = *(_OWORD *)(a4 + 120);
-    *(_OWORD *)(a2 + 136) = *(_OWORD *)(a4 + 136);
-    *(_OWORD *)(a2 + 160) = *(_OWORD *)(a4 + 160);
-    *(_OWORD *)(a2 + 176) = *(_OWORD *)(a4 + 176);
-    *(_OWORD *)(a2 + 192) = *(_OWORD *)(a4 + 192);
-    *(_OWORD *)(a2 + 208) = *(_OWORD *)(a4 + 208);
-    *(_OWORD *)(a2 + 224) = *(_OWORD *)(a4 + 224);
+    *(_OWORD *)&a2->P2Home = *(_OWORD *)&a4->P2Home;
+    *(_OWORD *)&a2->P4Home = *(_OWORD *)&a4->P4Home;
+    *(_OWORD *)&a2->P6Home = *(_OWORD *)&a4->P6Home;
+    *(_OWORD *)&a2->SegCs = *(_OWORD *)&a4->SegCs;
+    *(_OWORD *)&a2->Dr0 = *(_OWORD *)&a4->Dr0;
+    *(_OWORD *)&a2->Dr2 = *(_OWORD *)&a4->Dr2;
+    *(_OWORD *)&a2->Dr6 = *(_OWORD *)&a4->Dr6;
+    *(_OWORD *)&a2->Rax = *(_OWORD *)&a4->Rax;
+    *(_OWORD *)&a2->Rdx = *(_OWORD *)&a4->Rdx;
+    *(_OWORD *)&a2->Rbp = *(_OWORD *)&a4->Rbp;
+    *(_OWORD *)&a2->Rdi = *(_OWORD *)&a4->Rdi;
+    *(_OWORD *)&a2->R9 = *(_OWORD *)&a4->R9;
+    *(_OWORD *)&a2->R11 = *(_OWORD *)&a4->R11;
+    *(_OWORD *)&a2->R13 = *(_OWORD *)&a4->R13;
   }
   if ( (a3 & 0x400010) == 0x400010 )
   {
-    *(_QWORD *)(a2 + 152) = *(_QWORD *)(a4 + 152);
+    a2->Rsp = a4->Rsp;
   }
   v4 = a3 | 0x4000C0;
   if ( (a3 & 0x400004) != 0x400004 )
@@ -64,11 +63,11 @@ __int64 __fastcall RtlpCopyLegacyContextArm64(__int64 a1, __int64 a2, int a3, __
     v5 = 2LL;
     if ( (v4 & 0x400040) == 0x400040 )
     {
-      v6 = (_OWORD *)(a4 + 272);
-      *(_DWORD *)(a2 + 784) = *(_DWORD *)(a4 + 784);
+      v6 = &a4->Header[1];
+      LODWORD(a2->VectorRegister[1].Low) = a4->VectorRegister[1].Low;
       v7 = 2LL;
-      *(_DWORD *)(a2 + 788) = *(_DWORD *)(a4 + 788);
-      v8 = (_OWORD *)(a2 + 272);
+      HIDWORD(a2->VectorRegister[1].Low) = HIDWORD(a4->VectorRegister[1].Low);
+      v8 = &a2->Header[1];
       do
       {
         *v8 = *v6;
@@ -81,15 +80,15 @@ __int64 __fastcall RtlpCopyLegacyContextArm64(__int64 a1, __int64 a2, int a3, __
         v8 += 8;
         v9 = v6[7];
         v6 += 8;
-        *(v8 - 1) = v9;
+        v8[-1] = v9;
         --v7;
       }
       while ( v7 );
     }
     if ( (v4 & 0x400080) == 0x400080 )
     {
-      v10 = (_OWORD *)(a2 + 528);
-      v11 = (_OWORD *)(a4 + 528);
+      v10 = &a2->FltSave.XmmRegisters[7];
+      v11 = &a4->FltSave.XmmRegisters[7];
       do
       {
         *v10 = *v11;
@@ -102,7 +101,7 @@ __int64 __fastcall RtlpCopyLegacyContextArm64(__int64 a1, __int64 a2, int a3, __
         v10 += 8;
         v12 = v11[7];
         v11 += 8;
-        *(v10 - 1) = v12;
+        v10[-1] = v12;
         --v5;
       }
       while ( v5 );
@@ -111,15 +110,15 @@ __int64 __fastcall RtlpCopyLegacyContextArm64(__int64 a1, __int64 a2, int a3, __
   result = 4194312LL;
   if ( (v4 & 0x400008) == 0x400008 )
   {
-    *(_OWORD *)(a2 + 824) = *(_OWORD *)(a4 + 824);
-    *(_OWORD *)(a2 + 840) = *(_OWORD *)(a4 + 840);
-    *(_OWORD *)(a2 + 856) = *(_OWORD *)(a4 + 856);
-    *(_OWORD *)(a2 + 872) = *(_OWORD *)(a4 + 872);
-    *(_OWORD *)(a2 + 792) = *(_OWORD *)(a4 + 792);
-    *(_OWORD *)(a2 + 808) = *(_OWORD *)(a4 + 808);
-    *(_OWORD *)(a2 + 896) = *(_OWORD *)(a4 + 896);
-    result = *(_QWORD *)(a4 + 888);
-    *(_QWORD *)(a2 + 888) = result;
+    *(_OWORD *)&a2->VectorRegister[3].High = *(_OWORD *)&a4->VectorRegister[3].High;
+    *(_OWORD *)&a2->VectorRegister[4].High = *(_OWORD *)&a4->VectorRegister[4].High;
+    *(_OWORD *)&a2->VectorRegister[5].High = *(_OWORD *)&a4->VectorRegister[5].High;
+    *(_OWORD *)&a2->VectorRegister[6].High = *(_OWORD *)&a4->VectorRegister[6].High;
+    *(_OWORD *)&a2->VectorRegister[1].High = *(_OWORD *)&a4->VectorRegister[1].High;
+    *(_OWORD *)&a2->VectorRegister[2].High = *(_OWORD *)&a4->VectorRegister[2].High;
+    a2->VectorRegister[8] = a4->VectorRegister[8];
+    result = a4->VectorRegister[7].High;
+    a2->VectorRegister[7].High = result;
   }
   return result;
 }

@@ -27,12 +27,12 @@ __int64 __fastcall GamingOverlayExperienceManager::UpdateOverlayDisplayModeShare
   int v10; // esi
   const char *v11; // r9
   __int64 result; // rax
-  GamingOverlayExperienceManager *v13; // [rsp+30h] [rbp-28h] BYREF
+  RTL_SRWLOCK **v13; // [rsp+30h] [rbp-28h] BYREF
   volatile signed __int32 *v14; // [rsp+38h] [rbp-20h] BYREF
-  GamingOverlayExperienceManager *v15; // [rsp+40h] [rbp-18h] BYREF
+  RTL_SRWLOCK **v15; // [rsp+40h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
-  v15 = (GamingOverlayExperienceManager *)this;
+  v15 = this;
   Microsoft::WRL::ComPtr<GamingOverlayExperienceManager>::InternalAddRef((__int64 *)&v15, a2);
   v3 = GamingOverlayExperienceManager::DetermineCurrentDisplayMode((__int64)this);
   try
@@ -49,7 +49,7 @@ __int64 __fastcall GamingOverlayExperienceManager::UpdateOverlayDisplayModeShare
         }
       }
     }
-    v13 = (GamingOverlayExperienceManager *)this;
+    v13 = this;
     Microsoft::WRL::ComPtr<GamingOverlayExperienceManager>::InternalAddRef((__int64 *)&v13, v4);
     v6 = *((_DWORD *)this + 397);
     v7 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_2fcb939f024f62df7319afe135c2c7bb_____lambda_2fcb939f024f62df7319afe135c2c7bb___(

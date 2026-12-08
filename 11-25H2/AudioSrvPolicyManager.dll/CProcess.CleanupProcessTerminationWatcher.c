@@ -19,12 +19,12 @@ __int64 __fastcall CProcess::CleanupProcessTerminationWatcher(CProcess *this, in
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 408));
   if ( *((_QWORD *)this + 56) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x2Fu,
         &WPP_779210261cfa344ddffcdd5800459f11_Traceguids,
         *((_DWORD *)this + 40));

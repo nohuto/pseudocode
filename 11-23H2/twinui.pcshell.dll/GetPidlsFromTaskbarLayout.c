@@ -147,7 +147,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
   __int64 *v78; // rax
   struct IShellItem **v79; // r8
   __int64 *v80; // rdi
-  __int64 v81; // rcx
+  IUnknown *v81; // rcx
   __int64 (__fastcall *v82)(__int64, HSTRING *); // rdi
   HSTRING *v83; // rax
   int v84; // eax
@@ -490,13 +490,13 @@ LABEL_88:
         if ( (int)TaskbarPinHelper::GetTaskbarPinnableItem((TaskbarPinHelper *)punk, (struct IShellItem *)v78, v79) >= 0 )
         {
           v80 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IShellItem>>((__int64 *)&punk);
-          v81 = (__int64)v113;
+          v81 = v113;
           if ( v113 )
           {
             ((void (__fastcall *)(IUnknown *))v113->lpVtbl->AddRef)(v113);
-            v81 = (__int64)v113;
+            v81 = v113;
           }
-          *v80 = v81;
+          *v80 = (__int64)v81;
           v20 = 0LL;
         }
         Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v113);
@@ -573,7 +573,7 @@ LABEL_87:
           && wil::com_ptr_t<IApplicationViewCollection,wil::err_exception_policy>::operator bool(&v102)
           && wil::com_ptr_t<IApplicationViewCollection,wil::err_exception_policy>::operator bool(&v103)
           && !ShouldAddEnterprisePinToOutput(
-                (__int64)v113,
+                v113,
                 (const struct _ITEMIDLIST **)&ppidl,
                 v102,
                 v103,

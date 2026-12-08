@@ -13,57 +13,57 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall s_apmSetVolumeGroupGainScalarForId(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall s_apmSetVolumeGroupGainScalarForId(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  _TP_TIMER **v5; // rax
-  _TP_TIMER **v6; // rsi
+  _TP_TIMER **v6; // rax
+  _TP_TIMER **v7; // rsi
   __int64 pftDueTime; // rbx
-  unsigned int v8; // edi
-  struct AudioSrvTelemetryProvider *v9; // rax
-  int v10; // eax
-  unsigned int v11; // ebx
-  __int64 v13; // [rsp+30h] [rbp-28h] BYREF
-  void *v14; // [rsp+38h] [rbp-20h] BYREF
+  unsigned int v9; // edi
+  struct AudioSrvTelemetryProvider *v10; // rax
+  int v11; // eax
+  unsigned int v12; // ebx
+  __int64 v14; // [rsp+30h] [rbp-28h] BYREF
+  void *v15; // [rsp+38h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
-  v14 = 0LL;
-  v5 = (_TP_TIMER **)operator new(0x38uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v6 = v5;
-  if ( v5 )
+  v15 = 0LL;
+  v6 = (_TP_TIMER **)operator new(0x38uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v7 = v6;
+  if ( v6 )
   {
     pftDueTime = (__int64)g_AudioHealthMonitor;
-    v8 = g_AudioSrvWatchDogTimerInMs;
-    v9 = AudioSrvTelemetryProvider::Instance();
-    v5 = CWatchdogTimer<1>::CWatchdogTimer<1>(
-           v6,
-           *((_TP_TIMER **)v9 + 1),
-           v8,
+    v9 = g_AudioSrvWatchDogTimerInMs;
+    v10 = AudioSrvTelemetryProvider::Instance();
+    v6 = CWatchdogTimer<1>::CWatchdogTimer<1>(
+           v7,
+           *((_TP_TIMER **)v10 + 1),
+           v9,
            (_TP_TIMER *)L"s_apmSetVolumeGroupGainScalarForId",
            pftDueTime);
   }
-  std::unique_ptr<CWatchdogTimer<1>>::reset(&v14, v5);
-  v13 = 0LL;
+  std::unique_ptr<CWatchdogTimer<1>>::reset(&v15, v6);
+  v14 = 0LL;
   if ( (**(int (__fastcall ***)(struct IAudioPolicyManager *, GUID *, __int64 *))g_PolicyManager)(
          g_PolicyManager,
          &GUID_7cd77114_b031_4a63_bf09_9fd46c7629d0,
-         &v13) < 0 )
+         &v14) < 0 )
   {
-    v11 = 0;
+    v12 = 0;
   }
   else
   {
-    v10 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v13 + 48LL))(v13, a2, a3);
-    v11 = v10;
-    if ( v10 < 0 )
+    v11 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v14 + 48LL))(v14, a2, a3);
+    v12 = v11;
+    if ( v11 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         817LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\playbackmanagerrpc.cpp",
-        (const char *)(unsigned int)v10);
+        (const char *)(unsigned int)v11);
     }
   }
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v13);
-  std::unique_ptr<CWatchdogTimer<1>>::~unique_ptr<CWatchdogTimer<1>>(&v14);
-  return v11;
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v14);
+  std::unique_ptr<CWatchdogTimer<1>>::~unique_ptr<CWatchdogTimer<1>>(&v15);
+  return v12;
 }

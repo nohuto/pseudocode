@@ -18,7 +18,7 @@ void __fastcall DXGADAPTER::PresentDisplayOnlyRecoveryWorker(struct _TDR_RECOVER
   __int64 v1; // rbx
   struct _LUID *v3; // rdx
   __int64 v4; // r8
-  void *v5; // rdi
+  _DEVICE_OBJECT *v5; // rdi
   __int64 v6; // r8
   __int64 v7; // [rsp+20h] [rbp-28h]
   char v8; // [rsp+50h] [rbp+8h] BYREF
@@ -52,7 +52,7 @@ void __fastcall DXGADAPTER::PresentDisplayOnlyRecoveryWorker(struct _TDR_RECOVER
   }
   if ( *(_QWORD *)(v1 + 168) )
   {
-    v5 = *(void **)(v1 + 216);
+    v5 = *(_DEVICE_OBJECT **)(v1 + 216);
     if ( v5 )
     {
       ObfReferenceObject(*(PVOID *)(v1 + 216));
@@ -70,7 +70,7 @@ void __fastcall DXGADAPTER::PresentDisplayOnlyRecoveryWorker(struct _TDR_RECOVER
     {
       if ( (*(_DWORD *)(v1 + 436) & 4) == 0 )
       {
-        DxgkInvalidateDeviceState((__int64)v5);
+        DxgkInvalidateDeviceState(v5);
       }
       ObfDereferenceObject(v5);
     }

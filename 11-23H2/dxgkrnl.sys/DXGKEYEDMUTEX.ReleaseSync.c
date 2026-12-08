@@ -35,7 +35,7 @@ __int64 __fastcall DXGKEYEDMUTEX::ReleaseSync(
   __int64 v18; // rcx
   struct DXGPROCESS *Current; // rax
   char v20; // si
-  DXGKEYEDMUTEX *i; // rax
+  void **i; // rax
   _KEVENT *v22; // rcx
   _BYTE v23[16]; // [rsp+50h] [rbp-18h] BYREF
 
@@ -115,10 +115,10 @@ LABEL_13:
   else
   {
     v20 = 0;
-    for ( i = (DXGKEYEDMUTEX *)this[12]; i != (DXGKEYEDMUTEX *)(this + 12); i = *(DXGKEYEDMUTEX **)i )
+    for ( i = (void **)this[12]; i != this + 12; i = (void **)*i )
     {
-      v22 = (_KEVENT *)((char *)i - 64);
-      if ( *((_QWORD *)i - 8) == a3 )
+      v22 = (_KEVENT *)(i - 8);
+      if ( *(i - 8) == (void *)a3 )
       {
         v20 = 1;
         *((_DWORD *)this + 14) = 2;

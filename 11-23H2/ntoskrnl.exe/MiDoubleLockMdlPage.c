@@ -36,7 +36,7 @@ __int64 __fastcall MiDoubleLockMdlPage(__int64 a1)
       SchedulerAssist[5] &= v8;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

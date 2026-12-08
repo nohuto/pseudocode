@@ -19,7 +19,7 @@ __int16 __fastcall RaCheckAllMiniportSystemThreadsExit(__int64 a1)
   __int64 v7; // r8
   __int64 v8; // r11
   const wchar_t *v9; // rcx
-  __int128 v11; // [rsp+50h] [rbp-38h] BYREF
+  UNICODE_STRING v11; // [rsp+50h] [rbp-38h] BYREF
   __int128 v12; // [rsp+60h] [rbp-28h] BYREF
 
   v1 = _InterlockedCompareExchange((volatile signed __int32 *)(a1 + 5928), 0, 0);
@@ -33,7 +33,7 @@ __int16 __fastcall RaCheckAllMiniportSystemThreadsExit(__int64 a1)
       v5 = *(_QWORD *)(a1 + 16);
       v12 = v3;
       v11 = 0LL;
-      LOWORD(v1) = RaidDriverGetName(v5, (__int64)&v11);
+      LOWORD(v1) = RaidDriverGetName(v5, &v11);
       if ( (byte_1C0093A07 & 1) != 0 )
       {
         v9 = (const wchar_t *)&unk_1C0082788;
@@ -47,7 +47,7 @@ __int16 __fastcall RaCheckAllMiniportSystemThreadsExit(__int64 a1)
                        v7,
                        *(_DWORD *)(v8 + 56),
                        (__int64)&v12,
-                       *((const wchar_t **)&v11 + 1),
+                       v11.Buffer,
                        v9,
                        *(_DWORD *)(v8 + 5924),
                        v2);

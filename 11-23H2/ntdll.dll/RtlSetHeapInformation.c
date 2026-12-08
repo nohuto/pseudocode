@@ -211,7 +211,7 @@ LABEL_9:
   {
     return STATUS_INVALID_PARAMETER;
   }
-  result = RtlRunOnceExecuteOnce(&RtlpHpTagInitVar, RtlpHpTagRunOnceInit, &RtlpHpTagContext, 0LL);
+  result = RtlRunOnceExecuteOnce(&RtlpHpTagInitVar, (PRTL_RUN_ONCE_INIT_FN)RtlpHpTagRunOnceInit, &RtlpHpTagContext, 0LL);
   if ( result >= 0 )
   {
     RtlpHpHeapFeatures |= 2u;

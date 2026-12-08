@@ -13,8 +13,8 @@
 __int64 __fastcall CD2DBitmap::Create(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
-        __int64 a4,
+        struct ID3D11Texture2D *a3,
+        D3D11_TEXTURE2D_DESC *a4,
         __int128 *a5,
         int a6,
         int a7,
@@ -47,16 +47,16 @@ __int64 __fastcall CD2DBitmap::Create(
     *(_QWORD *)(v14 + 104) = a3;
     if ( a3 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)a3 + 8LL))(a3);
+      ((void (__fastcall *)(struct ID3D11Texture2D *))a3->lpVtbl->AddRef)(a3);
     }
     v13[14] = 0LL;
     v13[15] = 0LL;
     v13[16] = 0LL;
     v13[17] = 0LL;
-    *((_OWORD *)v13 + 9) = *(_OWORD *)a4;
-    *((_OWORD *)v13 + 10) = *(_OWORD *)(a4 + 16);
-    v13[22] = *(CD2DResourceManager **)(a4 + 32);
-    *((_DWORD *)v13 + 46) = *(_DWORD *)(a4 + 40);
+    *((_OWORD *)v13 + 9) = *(_OWORD *)&a4->Width;
+    *((_OWORD *)v13 + 10) = *(_OWORD *)&a4->Format;
+    v13[22] = *(CD2DResourceManager **)&a4->BindFlags;
+    *((_DWORD *)v13 + 46) = a4->MiscFlags;
     v13[29] = 0LL;
     v15 = *a5;
     v16 = a5[1];

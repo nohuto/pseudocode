@@ -34,7 +34,7 @@ __int64 __fastcall CImmersiveApp::GetBehaviorFlagsInternal(
   else
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
-    v5 = (struct IUnknown **)CWRLObjectWithGITSite::SiteUnk(this - 64, &v12);
+    v5 = (struct IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(this - 64), &v12);
     v4 = IAMPrivate_QueryObject(
            *v5,
            (const struct _GUID *)&SID_ImmersiveApplicationManagerPriv,

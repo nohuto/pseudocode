@@ -61,7 +61,7 @@ __int64 __fastcall ObCreateSiloRootDirectory(PESILO Silo, int a2)
   DirectoryHandle = 0LL;
   ReturnedSiloContext = 0LL;
   memset(&ObjectAttributes, 0, 44);
-  if ( (a2 & 0xFFFFFFF8) != 0 || (a2 & 6) == 4 || !PsIsJobParentImmutable((__int64)Silo) )
+  if ( (a2 & 0xFFFFFFF8) != 0 || (a2 & 6) == 4 || !PsIsJobParentImmutable(Silo) )
   {
     return 3221225485LL;
   }
@@ -74,7 +74,7 @@ __int64 __fastcall ObCreateSiloRootDirectory(PESILO Silo, int a2)
   v14 = PsAttachSiloToCurrentThread(v13);
   *(_QWORD *)&String.Length = 1441792LL;
   String.Buffer = (wchar_t *)&v27;
-  SiloIdentifier = PsGetSiloIdentifier((__int64)Silo);
+  SiloIdentifier = PsGetSiloIdentifier(Silo);
   SilosRootDirectory = RtlIntegerToUnicodeString(SiloIdentifier, 0xAu, &String);
   if ( SilosRootDirectory >= 0 )
   {
@@ -109,7 +109,7 @@ __int64 __fastcall ObCreateSiloRootDirectory(PESILO Silo, int a2)
                                    Silo,
                                    0x10u,
                                    PagedPool,
-                                   ObpDirectoryTeardownCallback,
+                                   (SILO_CONTEXT_CLEANUP_CALLBACK)ObpDirectoryTeardownCallback,
                                    &ReturnedSiloContext);
             if ( SilosRootDirectory < 0 )
             {
@@ -125,7 +125,7 @@ __int64 __fastcall ObCreateSiloRootDirectory(PESILO Silo, int a2)
               if ( SilosRootDirectory >= 0 )
               {
                 SilosRootDirectory = PsInsertPermanentSiloContextEx(
-                                       (__int64)Silo,
+                                       Silo,
                                        PsObjectDirectorySiloContextSlot,
                                        (__int64)v3,
                                        1);

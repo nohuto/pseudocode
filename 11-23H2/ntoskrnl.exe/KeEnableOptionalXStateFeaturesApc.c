@@ -10,17 +10,17 @@
 
 void __fastcall KeEnableOptionalXStateFeaturesApc(__int64 a1)
 {
-  __int64 v1; // rdi
+  struct _KTHREAD *v1; // rdi
   void *v2; // r8
   __int64 v4; // rdx
   ULONG_PTR v5; // rcx
   char v6; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 112);
+  v1 = *(struct _KTHREAD **)(a1 + 112);
   v2 = *(void **)(a1 + 88);
   v4 = *(_QWORD *)(a1 + 104);
   v6 = 0;
-  if ( (int)KxEnableOptionalXStateFeatures(v1, v4, v2, &v6) < 0 || !v6 )
+  if ( (int)KxEnableOptionalXStateFeatures((__int64)v1, v4, v2, &v6) < 0 || !v6 )
   {
     v5 = *(_QWORD *)(a1 + 96);
     if ( v5 )

@@ -27,7 +27,7 @@ __int64 __fastcall CActivationBasedAppAndGlomCollection::PositionNewCreatedApp(
         __int64 (__fastcall ***a3)(_QWORD, GUID *, __int64 *))
 {
   __int64 (__fastcall ***v3)(_QWORD, GUID *, __int64 *); // r13
-  __int64 *v4; // r14
+  __int64 *lpVtbl; // r14
   CActivationBasedAppAndGlomCollection *v5; // r15
   __int64 (__fastcall ***v6)(_QWORD, GUID *, _QWORD **); // rdi
   struct CActivationBasedAppAndGlomCollection::CGlomCollection *v7; // rsi
@@ -46,10 +46,10 @@ __int64 __fastcall CActivationBasedAppAndGlomCollection::PositionNewCreatedApp(
   __int64 (__fastcall *v21)(_QWORD, GUID *, __int64 *); // rbx
   __int64 *v22; // rax
   int v23; // eax
-  __int64 v24; // rcx
+  IUnknownVtbl *v24; // rcx
   _QWORD *v25; // rcx
   __int64 v26; // rcx
-  __int64 v27; // rcx
+  IUnknownVtbl *v27; // rcx
   char *v28; // r14
   _QWORD *v29; // r15
   char *v30; // r13
@@ -57,19 +57,19 @@ __int64 __fastcall CActivationBasedAppAndGlomCollection::PositionNewCreatedApp(
   __int64 v32; // rdi
   struct CActivationBasedAppAndGlomCollection::CGlomCollection *v33; // [rsp+20h] [rbp-48h] BYREF
   unsigned __int64 v34; // [rsp+28h] [rbp-40h] BYREF
-  __int64 *v35; // [rsp+30h] [rbp-38h] BYREF
+  IUnknownVtbl *v35; // [rsp+30h] [rbp-38h] BYREF
   LPVOID pv[2]; // [rsp+38h] [rbp-30h] BYREF
   __int128 v37; // [rsp+48h] [rbp-20h]
   int v38; // [rsp+58h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+40h]
-  __int64 *v41; // [rsp+B8h] [rbp+50h] BYREF
+  struct IUnknown v41; // [rsp+B8h] [rbp+50h] BYREF
   __int64 (__fastcall ***v42)(_QWORD, GUID *, __int64 *); // [rsp+C0h] [rbp+58h]
   _QWORD *v43; // [rsp+C8h] [rbp+60h] BYREF
 
   v42 = a3;
-  v41 = a2;
+  v41.lpVtbl = (IUnknownVtbl *)a2;
   v3 = a3;
-  v4 = a2;
+  lpVtbl = a2;
   v5 = this;
   v6 = (__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD **))*a2;
   v7 = 0LL;
@@ -162,16 +162,16 @@ LABEL_41:
   {
     goto LABEL_18;
   }
-  v4 = v41;
+  lpVtbl = (__int64 *)v41.lpVtbl;
   v5 = this;
   v3 = v42;
 LABEL_10:
   v14 = CTSimpleArray<Microsoft::WRL::ComPtr<IImmersiveApplicationInternal>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IImmersiveApplicationInternal>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IImmersiveApplicationInternal>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IImmersiveApplicationInternal>>>::_InsertAt<Microsoft::WRL::ComPtr<IImmersiveApplicationInternal> const &>(
           v7,
-          v4,
+          lpVtbl,
           *((_QWORD *)v7 + 1));
   if ( v14 >= 0
-    && (v15 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*v4 + 160LL))(*v4), v15 >= *((_DWORD *)v7 + 8)) )
+    && (v15 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*lpVtbl + 160LL))(*lpVtbl), v15 >= *((_DWORD *)v7 + 8)) )
   {
     *((_DWORD *)v7 + 8) = v15 + 1;
   }
@@ -199,7 +199,7 @@ LABEL_18:
     v18 = (__int64 *)(*((_QWORD *)v5 + 1) + 8 * v17);
     if ( v18 )
     {
-      *v18 = *v4;
+      *v18 = *lpVtbl;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v18);
     }
   }
@@ -212,15 +212,15 @@ LABEL_18:
   }
   v43 = 0LL;
   v14 = Microsoft::WRL::ComPtr<IImmersiveApplicationInternal>::As<IImmersiveApplication>(
-          (__int64 (__fastcall ****)(__int64, GUID *, __int64 *))v4,
+          (__int64 (__fastcall ****)(__int64, GUID *, __int64 *))lpVtbl,
           (__int64 *)&v43);
   if ( v14 >= 0 )
   {
-    v41 = 0LL;
+    v41.lpVtbl = 0LL;
     if ( v3 )
     {
       v21 = **v3;
-      v22 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v41);
+      v22 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v41);
       v23 = v21(v3, &GUID_00000000_0000_0000_c000_000000000046, v22);
       v14 = v23;
       if ( v23 < 0 )
@@ -230,11 +230,11 @@ LABEL_18:
           387LL,
           (__int64)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
           (const char *)(unsigned int)v23);
-        v24 = (__int64)v41;
-        if ( v41 )
+        v24 = v41.lpVtbl;
+        if ( v41.lpVtbl )
         {
-          v41 = 0LL;
-          (*(void (__fastcall **)(__int64))(*(_QWORD *)v24 + 16LL))(v24);
+          v41.lpVtbl = 0LL;
+          (*((void (__fastcall **)(IUnknownVtbl *))v24->QueryInterface + 2))(v24);
         }
         v25 = v43;
         if ( v43 )
@@ -247,16 +247,16 @@ LABEL_18:
     }
     v34 = (unsigned __int64)v43;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v34);
-    v35 = v41;
+    v35 = v41.lpVtbl;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v35);
     v14 = CIAMGlobals::QueueViewManagementTask<_lambda_e3476b40c3599fe2d8be82ea48422b91_>(v26, &v34);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v35);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v34);
-    v27 = (__int64)v41;
-    if ( v41 )
+    v27 = v41.lpVtbl;
+    if ( v41.lpVtbl )
     {
-      v41 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v27 + 16LL))(v27);
+      v41.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))v27->QueryInterface + 2))(v27);
     }
   }
   v19 = v43;

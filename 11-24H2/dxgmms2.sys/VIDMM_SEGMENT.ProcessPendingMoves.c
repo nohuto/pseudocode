@@ -100,7 +100,7 @@ void __fastcall VIDMM_SEGMENT::ProcessPendingMoves(VIDMM_SEGMENT *this)
       v12 = (*(_DWORD *)(v11 + 344 * v9 + 16) & 8) != 0;
       if ( (*(_DWORD *)(v11 + 344 * v9 + 16) & 8) != 0 )
       {
-        VIDMM_GLOBAL::FlushPagingBufferInternal(v10, v9, 0, 0LL, 0LL, 0, 0);
+        VIDMM_GLOBAL::FlushPagingBufferInternal(v10, v9, 0LL, 0LL, 0LL, 0, 0);
         VIDMM_GLOBAL::WaitForAllPagingEnginesIdle(*((VIDMM_GLOBAL **)this + 3), *((unsigned __int16 *)this + 210), v13);
         *(_BYTE *)(*((_QWORD *)this + 3) + 40941LL) = 1;
       }
@@ -120,7 +120,7 @@ void __fastcall VIDMM_SEGMENT::ProcessPendingMoves(VIDMM_SEGMENT *this)
         VIDMM_GLOBAL::FlushPagingBufferInternal(
           *((VIDMM_GLOBAL **)this + 3),
           *((unsigned __int16 *)this + 210),
-          0,
+          0LL,
           0LL,
           0LL,
           0,

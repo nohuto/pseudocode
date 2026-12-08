@@ -16,7 +16,7 @@
  *     NtOfsUpdateRecord
  */
 
-void __fastcall NtfsUpdateQuotaDefaults(_LIST_ENTRY *a1, __int64 a2, __int64 a3)
+void __fastcall NtfsUpdateQuotaDefaults(_LIST_ENTRY *a1, __int64 a2, _IRP *a3)
 {
   __int64 v6; // rsi
   int v7; // eax
@@ -90,12 +90,12 @@ void __fastcall NtfsUpdateQuotaDefaults(_LIST_ENTRY *a1, __int64 a2, __int64 a3)
     NtfsRaiseStatusInternal((__int64)a1, 0xC0000266, 0LL, *(_QWORD *)(v6 + 184), 2758026LL);
   }
   memmove(&v27, Src, (unsigned int)Size);
-  *((_QWORD *)&v28 + 1) = *(_QWORD *)(a3 + 24);
-  *(_QWORD *)&v29 = *(_QWORD *)(a3 + 32);
+  *((_QWORD *)&v28 + 1) = a3->AssociatedIrp.MasterIrp;
+  *(_QWORD *)&v29 = a3->ThreadListEntry.Flink;
   *(_QWORD *)&v28 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-  if ( (*(_DWORD *)(a3 + 40) & 3) != 0 )
+  if ( ((__int64)a3->ThreadListEntry.Blink & 3) != 0 )
   {
-    if ( (*(_DWORD *)(a3 + 40) & 3) == 1 )
+    if ( ((__int64)a3->ThreadListEntry.Blink & 3) == 1 )
     {
       v8 = *(_DWORD *)(a2 + 4504) & 0xFFFFFFDF;
       *(_DWORD *)(a2 + 4504) = v8;
@@ -103,7 +103,7 @@ void __fastcall NtfsUpdateQuotaDefaults(_LIST_ENTRY *a1, __int64 a2, __int64 a3)
     }
     else
     {
-      if ( (*(_DWORD *)(a3 + 40) & 3) != 2 )
+      if ( ((__int64)a3->ThreadListEntry.Blink & 3) != 2 )
       {
         goto LABEL_17;
       }
@@ -125,12 +125,12 @@ LABEL_17:
   }
   v10 = v9 & 0xFFFFFE7F;
   *(_DWORD *)(a2 + 4504) = v10;
-  if ( (*(_DWORD *)(a3 + 40) & 0x10) != 0 )
+  if ( ((__int64)a3->ThreadListEntry.Blink & 0x10) != 0 )
   {
     v10 |= 0x80u;
     *(_DWORD *)(a2 + 4504) = v10;
   }
-  if ( (*(_DWORD *)(a3 + 40) & 0x20) != 0 )
+  if ( ((__int64)a3->ThreadListEntry.Blink & 0x20) != 0 )
   {
     v10 |= 0x100u;
     *(_DWORD *)(a2 + 4504) = v10;

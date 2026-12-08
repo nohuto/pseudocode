@@ -14,7 +14,7 @@ CFrameTask *__fastcall CFrameTask::CFrameTask(CFrameTask *this, struct IStream *
 {
   __int64 *v6; // rbx
   struct IStream *v8; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+58h] [rbp+10h] BYREF
+  struct _GUID v9; // [rsp+58h] [rbp+10h] BYREF
 
   IPropertyStore::IPropertyStore((IPropertyStore *)this);
   IPropertyStore::IPropertyStore((IPropertyStore *)this + 1);

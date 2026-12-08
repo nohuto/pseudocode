@@ -19,7 +19,7 @@ char __fastcall NtfsFastUnlockSingle(
         ULONG Key,
         __int64 a6)
 {
-  NTSTATUS *v7; // rbx
+  _DWORD *v7; // rbx
   char v8; // si
   _BYTE *FsContext2; // rax
   PVOID FsContext; // rbx
@@ -34,7 +34,7 @@ char __fastcall NtfsFastUnlockSingle(
   char v19; // al
   _ERESOURCE *v21; // rcx
   GUID *v22; // [rsp+48h] [rbp-2B0h] BYREF
-  NTSTATUS *v23; // [rsp+50h] [rbp-2A8h]
+  _DWORD *v23; // [rsp+50h] [rbp-2A8h]
   PEPROCESS ProcessId; // [rsp+58h] [rbp-2A0h]
   PLARGE_INTEGER Length; // [rsp+60h] [rbp-298h]
   LARGE_INTEGER *FileOffset; // [rsp+68h] [rbp-290h]
@@ -44,8 +44,8 @@ char __fastcall NtfsFastUnlockSingle(
   ProcessId = a4;
   Length = a3;
   FileOffset = a2;
-  v7 = (NTSTATUS *)a6;
-  v23 = (NTSTATUS *)a6;
+  v7 = (_DWORD *)a6;
+  v23 = (_DWORD *)a6;
   memset(v28, 0, 0x228uLL);
   v22 = (GUID *)v28;
   v8 = 0;
@@ -158,6 +158,6 @@ char __fastcall NtfsFastUnlockSingle(
   {
     NtfsStatusTraceAndDebugInternal(0LL, 0xC000000D, 0x1501B7u);
   }
-  *v7 = STATUS_INVALID_PARAMETER;
+  *v7 = -1073741811;
   return 1;
 }

@@ -136,7 +136,7 @@ LABEL_3:
           0,
           0LL,
           0LL,
-          (_OWORD *)Scb + 41);
+          (UNICODE_STRING *)Scb + 41);
       }
       ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)(*((_QWORD *)Scb + 66) + 64LL) + 136LL), 1u);
       v20 = 1;

@@ -13,14 +13,14 @@
 bool __fastcall ExEnableHandleExceptions(__int64 a1, char a2)
 {
   struct _KTHREAD *CurrentThread; // r14
-  volatile signed __int64 *v3; // rbp
+  _EX_RUNDOWN_REF *v3; // rbp
   __int64 v6; // rcx
-  char v7; // cl
+  __int64 v7; // rcx
   bool v8; // di
   int v10; // eax
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (volatile signed __int64 *)(a1 + 56);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 56);
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 56), 0);
   v6 = *(_QWORD *)(a1 + 96);
@@ -38,7 +38,7 @@ bool __fastcall ExEnableHandleExceptions(__int64 a1, char a2)
   }
   else
   {
-    v7 = *(_BYTE *)(a1 + 44);
+    v7 = *(unsigned __int8 *)(a1 + 44);
     if ( (v7 & 2) == 0 )
     {
       *(_BYTE *)(a1 + 44) = v7 & 0xFD | (a2 != 0 ? 2 : 0);
@@ -49,7 +49,7 @@ LABEL_4:
   }
   v8 = a2 != 0;
 LABEL_5:
-  if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v3);
   }

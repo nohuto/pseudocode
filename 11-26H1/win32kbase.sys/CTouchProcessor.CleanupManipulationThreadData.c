@@ -35,10 +35,10 @@ void __fastcall CTouchProcessor::CleanupManipulationThreadData(PERESOURCE *this)
   unsigned int v1; // r15d
   int v3; // r12d
   __int64 v4; // rcx
-  PERESOURCE *v5; // r13
-  __int64 v6; // rdi
+  PERESOURCE Blink; // r13
+  __int64 p_SpinLock; // rdi
   char *v7; // rax
-  unsigned int v8; // ecx
+  unsigned int ExclusiveWaiters; // ecx
   char *v9; // r14
   __int64 v10; // rbx
   __int64 v11; // rdx
@@ -67,7 +67,7 @@ void __fastcall CTouchProcessor::CleanupManipulationThreadData(PERESOURCE *this)
   int v34; // [rsp+50h] [rbp-B8h]
   unsigned int *Buffer; // [rsp+58h] [rbp-B0h]
   int v36; // [rsp+68h] [rbp-A0h]
-  PERESOURCE *v37; // [rsp+70h] [rbp-98h]
+  _ERESOURCE *v37; // [rsp+70h] [rbp-98h]
   _QWORD v38[2]; // [rsp+78h] [rbp-90h] BYREF
   __int64 v39; // [rsp+88h] [rbp-80h]
   _QWORD v40[2]; // [rsp+90h] [rbp-78h] BYREF
@@ -83,22 +83,22 @@ void __fastcall CTouchProcessor::CleanupManipulationThreadData(PERESOURCE *this)
   v33 = 0;
   v3 = 0;
   CInpLockGuardExclusiveIfNeeded::CInpLockGuardExclusiveIfNeeded((CInpLockGuardExclusiveIfNeeded *)v45, this + 4, 0LL);
-  v5 = (PERESOURCE *)this[7];
-  v37 = v5;
-  while ( v5 != this + 6 )
+  Blink = this[7];
+  v37 = Blink;
+  while ( Blink != (PERESOURCE)(this + 6) )
   {
-    v6 = (__int64)(v5 - 1);
-    CTouchProcessor::ReferenceFrameInt(v4, (__int64)(v5 - 1));
+    p_SpinLock = (__int64)&Blink[-1].SpinLock;
+    CTouchProcessor::ReferenceFrameInt(v4, (__int64)&Blink[-1].SpinLock);
     v34 = 0;
-    Buffer = (unsigned int *)Win32AllocPoolZInitImpl(256LL, 4LL * *((unsigned int *)v5 + 10), 1851878741LL);
-    v7 = (char *)Win32AllocPoolZInitImpl(256LL, 4LL * *((unsigned int *)v5 + 10), 1851878741LL);
-    v8 = *((_DWORD *)v5 + 10);
+    Buffer = (unsigned int *)Win32AllocPoolZInitImpl(256LL, 4LL * LODWORD(Blink->ExclusiveWaiters), 1851878741LL);
+    v7 = (char *)Win32AllocPoolZInitImpl(256LL, 4LL * LODWORD(Blink->ExclusiveWaiters), 1851878741LL);
+    ExclusiveWaiters = (unsigned int)Blink->ExclusiveWaiters;
     v9 = v7;
-    if ( v8 )
+    if ( ExclusiveWaiters )
     {
       do
       {
-        v10 = *(_QWORD *)(v6 + 240) + 480LL * v1;
+        v10 = *(_QWORD *)(p_SpinLock + 240) + 480LL * v1;
         memset(v43, 0, 113);
         if ( (unsigned int)CPointerInfoNode::IsValid((CPointerInfoNode *)v10)
           && CPointerInfoNode::IsForManipulationThread(v12)
@@ -110,7 +110,7 @@ void __fastcall CTouchProcessor::CleanupManipulationThreadData(PERESOURCE *this)
                                                                   this,
                                                                   v46,
                                                                   v10,
-                                                                  (const struct CPointerInputFrame *)v6),
+                                                                  (const struct CPointerInputFrame *)p_SpinLock),
                 CInputDest::CInputDest((CInputDest *)v47, PrevMTNodeTarget),
                 v3 |= 1u,
                 v15 = CInputDest::operator=((CInputDest *)v43, (CInputDest *)v47),
@@ -143,11 +143,11 @@ void __fastcall CTouchProcessor::CleanupManipulationThreadData(PERESOURCE *this)
                 (CTouchProcessor *)this,
                 *(_WORD *)(v10 + 172),
                 1,
-                (const struct CPointerInputFrame *)v6,
+                (const struct CPointerInputFrame *)p_SpinLock,
                 v1,
                 (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24);
             }
-            CTouchProcessor::FreePointerInfoNodeInt((__int64)this, v6, v1);
+            CTouchProcessor::FreePointerInfoNodeInt((__int64)this, p_SpinLock, v1);
             CTouchProcessor::CheckFreeOnDeparture(this, *(_WORD *)(v10 + 172));
           }
           else
@@ -165,11 +165,11 @@ void __fastcall CTouchProcessor::CleanupManipulationThreadData(PERESOURCE *this)
           }
         }
         CInputDest::~CInputDest((CInputDest *)v43, v11, v13);
-        v8 = *(_DWORD *)(v6 + 48);
+        ExclusiveWaiters = *(_DWORD *)(p_SpinLock + 48);
         ++v1;
       }
-      while ( v1 < v8 );
-      v5 = v37;
+      while ( v1 < ExclusiveWaiters );
+      Blink = v37;
       v33 = v3;
     }
     v20 = Buffer;
@@ -181,17 +181,17 @@ void __fastcall CTouchProcessor::CleanupManipulationThreadData(PERESOURCE *this)
       if ( v9 )
       {
         v22 = 0;
-        if ( v8 )
+        if ( ExclusiveWaiters )
         {
           do
           {
             if ( *(_DWORD *)&v9[4 * v22] )
             {
-              v23 = *(_QWORD *)(v6 + 240);
+              v23 = *(_QWORD *)(p_SpinLock + 240);
               v24 = 0;
               v25 = v22;
               v26 = *(_QWORD *)(480LL * v22 + v23 + 192);
-              if ( v22 >= v8 )
+              if ( v22 >= ExclusiveWaiters )
               {
                 goto LABEL_34;
               }
@@ -202,11 +202,11 @@ void __fastcall CTouchProcessor::CleanupManipulationThreadData(PERESOURCE *this)
                   v27 = v24++;
                   v20[v27] = *(unsigned __int16 *)(480LL * v25 + v23 + 172);
                   *(_DWORD *)&v9[4 * v25] = 0;
-                  v23 = *(_QWORD *)(v6 + 240);
+                  v23 = *(_QWORD *)(p_SpinLock + 240);
                 }
                 ++v25;
               }
-              while ( v25 < *(_DWORD *)(v6 + 48) );
+              while ( v25 < *(_DWORD *)(p_SpinLock + 48) );
               if ( !v24 )
               {
 LABEL_34:
@@ -226,18 +226,18 @@ LABEL_34:
               v38[0] = *((_QWORD *)v30 + 47);
               *((_QWORD *)v30 + 47) = v38;
               v39 = (__int64)CTouchProcessor::DereferencePointerInputFrame;
-              v38[1] = v6;
+              v38[1] = p_SpinLock;
               CInpUnlockGuardExclusive::CInpUnlockGuardExclusive(
                 (CInpUnlockGuardExclusive *)v44,
                 (struct CEResourceLock *)(this + 4),
                 0LL);
               CTouchProcessor::SetManipulationInputTarget(
                 this,
-                *(_DWORD *)(v6 + 40),
+                *(_DWORD *)(p_SpinLock + 40),
                 v24,
                 Buffer,
                 0LL,
-                (struct TELEMETRY_POINTER_FRAME_TIMES *)(v6 + 72),
+                (struct TELEMETRY_POINTER_FRAME_TIMES *)(p_SpinLock + 72),
                 0);
               CInpUnlockGuardExclusive::~CInpUnlockGuardExclusive(v44);
               *((_QWORD *)PtiCurrent() + 47) = v38[0];
@@ -250,11 +250,11 @@ LABEL_34:
               v36 += v24;
               *((_QWORD *)v31 + 47) = v42[0];
             }
-            v8 = *(_DWORD *)(v6 + 48);
+            ExclusiveWaiters = *(_DWORD *)(p_SpinLock + 48);
             ++v22;
           }
-          while ( v22 < v8 );
-          v5 = v37;
+          while ( v22 < ExclusiveWaiters );
+          Blink = v37;
           v1 = 0;
           v3 = v33;
         }
@@ -269,9 +269,9 @@ LABEL_34:
     {
       GreDeleteFastMutex(v9);
     }
-    v5 = (PERESOURCE *)v5[1];
-    v37 = v5;
-    CTouchProcessor::UnreferenceFrameInt(this, v6);
+    Blink = (PERESOURCE)Blink->SystemResourcesList.Blink;
+    v37 = Blink;
+    CTouchProcessor::UnreferenceFrameInt(this, p_SpinLock);
   }
   CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded(v45);
 }

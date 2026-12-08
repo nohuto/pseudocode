@@ -49,7 +49,7 @@ __int64 __fastcall CPropertyButton::_SetIcon(
     ATL::AtlComPtrAssign(&v19, a4);
   }
   memset(&pvar, 0, sizeof(pvar));
-  PropertyValue = GetPropertyValue((__int64)a2, (__int64)v19, (__int64)&pvar);
+  PropertyValue = GetPropertyValue(a2, (__int64)v19, &pvar);
   if ( PropertyValue < 0 )
   {
     goto LABEL_14;

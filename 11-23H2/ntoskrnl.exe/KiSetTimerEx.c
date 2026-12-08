@@ -70,8 +70,8 @@ __int64 __fastcall KiSetTimerEx(__int64 a1, __int64 a2, int a3, char a4, __int64
   char *v17; // rcx
   _DWORD *SchedulerAssist; // r8
   __int64 v20; // r9
-  volatile signed __int32 v21; // [rsp+30h] [rbp-48h]
-  char v22; // [rsp+A0h] [rbp+28h]
+  int v21; // [rsp+30h] [rbp-48h]
+  unsigned __int8 v22; // [rsp+A0h] [rbp+28h]
 
   v10 = KiWaitNever ^ __ROR8__(a1 ^ _byteswap_uint64(KiWaitAlways ^ a5), KiWaitNever);
   CurrentIrql = KeGetCurrentIrql();
@@ -91,7 +91,7 @@ __int64 __fastcall KiSetTimerEx(__int64 a1, __int64 a2, int a3, char a4, __int64
     SchedulerAssist[5] |= v20;
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v13 = KiCancelTimer(a1, 0);
+  v13 = KiCancelTimer((PKTIMER)a1, 0);
   v14 = 0LL;
   v15 = v13;
   v16 = 1;
@@ -114,7 +114,7 @@ __int64 __fastcall KiSetTimerEx(__int64 a1, __int64 a2, int a3, char a4, __int64
       *(_DWORD *)a1 = v21;
       *(_QWORD *)(a1 + 24) = v14;
 LABEL_20:
-      KiTimerWaitTest((__int64)CurrentPrcb, a1, 0LL);
+      KiTimerWaitTest(CurrentPrcb, (PKTIMER)a1, 0LL);
       goto LABEL_10;
     }
     a4 |= 1u;
@@ -129,19 +129,19 @@ LABEL_20:
   BYTE2(v21) = (unsigned __int64)&v17[*(_QWORD *)&SharedUserData.InterruptTime.LowPart - a2] >> 18;
   *(_DWORD *)a1 = v21;
   *(_DWORD *)(a1 + 4) = (_DWORD)v14;
-  if ( !KiInsertTimerTable((__int64)CurrentPrcb, a1, a5, BYTE2(v21), v14) )
+  if ( !KiInsertTimerTable(CurrentPrcb, (PKTIMER)a1, (PKDPC)a5, BYTE2(v21), v14) )
   {
     goto LABEL_20;
   }
-  if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+  if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {
-    KiTraceSetTimer(a1, a5, 0);
+    KiTraceSetTimer((PKTIMER)a1, a5, 0);
   }
   else
   {
     _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
   }
 LABEL_10:
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, v22);
+  KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, v22);
   return v15;
 }

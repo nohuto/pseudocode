@@ -68,11 +68,10 @@ LABEL_7:
           CImmersiveApp::CImmersiveWindowCollection::QueueAyncPositionReconciliation(this);
         }
       }
-      if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_Sdql(
-          *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+          WPP_GLOBAL_Control->Logger,
           v7,
           v8,
           *(const wchar_t **)(*((_QWORD *)this + 19) + 576LL),

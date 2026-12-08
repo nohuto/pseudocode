@@ -40,7 +40,7 @@ __int64 __fastcall CMultitaskingViewServiceProvider::SubscribeToServices(
 
   QueryService = a2->lpVtbl->QueryService;
   v5 = (_QWORD *)((char *)this + 200);
-  v6 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 25);
+  v6 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 25);
   v7 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))QueryService)(
          a2,
          &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,

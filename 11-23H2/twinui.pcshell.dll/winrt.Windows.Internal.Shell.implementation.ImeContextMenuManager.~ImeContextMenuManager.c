@@ -21,7 +21,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ImeContextMenuM
   }
   if ( *((_QWORD *)this + 12) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 12);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 12);
   }
   winrt::immersive_shell_component::~immersive_shell_component((winrt::Windows::Internal::Shell::implementation::ImeContextMenuManager *)((char *)this + 8));
 }

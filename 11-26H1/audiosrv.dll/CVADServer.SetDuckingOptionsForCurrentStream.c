@@ -76,8 +76,8 @@ LABEL_5:
     {
       v26 = a2;
       v27 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v28 + 40LL))(v28);
-      v23 = (const wchar_t *)(*(__int64 (__fastcall **)(__int64))(*((_QWORD *)this[3].LockSemaphore + 1) + 64LL))((__int64)this[3].LockSemaphore + 8);
-      *(_QWORD *)v24 = (*(__int64 (__fastcall **)(__int64))(*((_QWORD *)this[4].OwningThread + 1) + 80LL))((__int64)this[4].OwningThread + 8);
+      v23 = (const wchar_t *)(*(__int64 (__fastcall **)(char *))(*((_QWORD *)this[3].LockSemaphore + 1) + 64LL))((char *)this[3].LockSemaphore + 8);
+      *(_QWORD *)v24 = (*(__int64 (__fastcall **)(char *))(*((_QWORD *)this[4].OwningThread + 1) + 80LL))((char *)this[4].OwningThread + 8);
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>>(
         (__int64)v10,
         byte_1801B910F,

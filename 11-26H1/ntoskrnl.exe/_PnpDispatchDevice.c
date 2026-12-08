@@ -24,7 +24,7 @@ __int64 __fastcall PnpDispatchDevice(_QWORD *a1, wchar_t *a2, __int64 a3, int a4
   _DWORD *v10; // r11
   int v11; // r12d
   unsigned int v12; // r13d
-  __int64 v13; // rdi
+  DEVPROPKEY *v13; // rdi
   __int64 v14; // rax
   unsigned int *v15; // r14
   bool v16; // zf
@@ -53,7 +53,7 @@ __int64 __fastcall PnpDispatchDevice(_QWORD *a1, wchar_t *a2, __int64 a3, int a4
     v10 = *(_DWORD **)(a5 + 24);
     v11 = *(_DWORD *)(a5 + 56);
     v12 = *(_DWORD *)(a5 + 40);
-    v13 = *(_QWORD *)(a5 + 16);
+    v13 = *(DEVPROPKEY **)(a5 + 16);
     v14 = *(_QWORD *)(a5 + 8);
     v15 = *(unsigned int **)(a5 + 48);
     v30 = v9;
@@ -66,12 +66,12 @@ __int64 __fastcall PnpDispatchDevice(_QWORD *a1, wchar_t *a2, __int64 a3, int a4
       for ( i = 0; i < 0x21; ++i )
       {
         v20 = (__int64)*(&CmDeviceRegPropMap + 3 * i);
-        if ( *(_DWORD *)(v13 + 16) == *(_DWORD *)(v20 + 16) )
+        if ( v13->pid == *(_DWORD *)(v20 + 16) )
         {
-          v21 = *(_QWORD *)v13 - *(_QWORD *)v20;
-          if ( *(_QWORD *)v13 == *(_QWORD *)v20 )
+          v21 = *(_QWORD *)&v13->fmtid.Data1 - *(_QWORD *)v20;
+          if ( *(_QWORD *)&v13->fmtid.Data1 == *(_QWORD *)v20 )
           {
-            v21 = *(_QWORD *)(v13 + 8) - *(_QWORD *)(v20 + 8);
+            v21 = *(_QWORD *)v13->fmtid.Data4 - *(_QWORD *)(v20 + 8);
           }
           if ( !v21 )
           {
@@ -102,12 +102,12 @@ __int64 __fastcall PnpDispatchDevice(_QWORD *a1, wchar_t *a2, __int64 a3, int a4
           goto LABEL_27;
         }
         v23 = (__int64)*(&off_140BE58C0 + 4 * j);
-        if ( *(_DWORD *)(v13 + 16) == *(_DWORD *)(v23 + 16) )
+        if ( v13->pid == *(_DWORD *)(v23 + 16) )
         {
-          v26 = *(_QWORD *)v13 - *(_QWORD *)v23;
-          if ( *(_QWORD *)v13 == *(_QWORD *)v23 )
+          v26 = *(_QWORD *)&v13->fmtid.Data1 - *(_QWORD *)v23;
+          if ( *(_QWORD *)&v13->fmtid.Data1 == *(_QWORD *)v23 )
           {
-            v26 = *(_QWORD *)(v13 + 8) - *(_QWORD *)(v23 + 8);
+            v26 = *(_QWORD *)v13->fmtid.Data4 - *(_QWORD *)(v23 + 8);
           }
           if ( !v26 )
           {
@@ -130,12 +130,12 @@ LABEL_27:
         while ( v7 < 0x1C )
         {
           v24 = (__int64)*(&off_140BE7D20 + 2 * v7);
-          if ( *(_DWORD *)(v13 + 16) == *(_DWORD *)(v24 + 16) )
+          if ( v13->pid == *(_DWORD *)(v24 + 16) )
           {
-            v25 = *(_QWORD *)v13 - *(_QWORD *)v24;
-            if ( *(_QWORD *)v13 == *(_QWORD *)v24 )
+            v25 = *(_QWORD *)&v13->fmtid.Data1 - *(_QWORD *)v24;
+            if ( *(_QWORD *)&v13->fmtid.Data1 == *(_QWORD *)v24 )
             {
-              v25 = *(_QWORD *)(v13 + 8) - *(_QWORD *)(v24 + 8);
+              v25 = *(_QWORD *)v13->fmtid.Data4 - *(_QWORD *)(v24 + 8);
             }
             if ( !v25 )
             {
@@ -143,7 +143,7 @@ LABEL_27:
                                                   a1,
                                                   a2,
                                                   v29,
-                                                  (_DWORD *)v13,
+                                                  v13,
                                                   v31,
                                                   v30,
                                                   v12,

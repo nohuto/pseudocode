@@ -52,7 +52,7 @@ LABEL_19:
     }
     else
     {
-      if ( NtfsSetCancelRoutine(a5, (__int64)NtfsCancelReadUsnJournal, v12, 0) )
+      if ( NtfsSetCancelRoutine((_IRP *)a5, (__int64)NtfsCancelReadUsnJournal, v12, 0) )
       {
         v14 = *(__int64 **)(a1 + 600);
         if ( *v14 != a1 + 592 )

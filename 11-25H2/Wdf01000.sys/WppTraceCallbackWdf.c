@@ -51,7 +51,7 @@ __int64 __fastcall WppTraceCallbackWdf(
           v11[49] = Level;
         }
         TraceInformation = WmiQueryTraceInformation(TraceEnableFlagsClass, v11 + 52, 4u, (PULONG)&Size, Buffer);
-        if ( (*(_DWORD *)&word_1400C7D74 & 0x200000) != 0 )
+        if ( (WPP_GLOBAL_WDF_Control[0].Control.Flags[0] & 0x200000) != 0 )
         {
           FxIFRReplay(*((_QWORD *)v11 + 4));
         }

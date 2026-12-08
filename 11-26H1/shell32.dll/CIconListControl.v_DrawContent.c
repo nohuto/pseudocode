@@ -24,7 +24,7 @@ __int64 __fastcall CIconListControl::v_DrawContent(
         int a4,
         int a5)
 {
-  HDC v6; // r12
+  WCHAR *v6; // r12
   CIconListControl *v7; // rdi
   const char *v8; // r9
   int v9; // ebx
@@ -65,7 +65,7 @@ __int64 __fastcall CIconListControl::v_DrawContent(
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+57h]
 
   v42 = a4;
-  v6 = (HDC)a2;
+  v6 = (WCHAR *)a2;
   lpchText = a2;
   v7 = this;
   *(_QWORD *)&rcDst.left = this;
@@ -165,17 +165,17 @@ LABEL_11:
       {
         rcDst.left += v15;
       }
-      DrawTextFlags = CPropertyControlBase::v_GetDrawTextFlags(v7, v42, a5, v6);
+      DrawTextFlags = CPropertyControlBase::v_GetDrawTextFlags(v7, v42, a5, (HDC)v6);
       v34 = DrawTextFlags;
       if ( (*((_DWORD *)v7 + 36) & 0x100) != 0 )
       {
-        LODWORD(v36) = GetTextColor(v6);
+        LODWORD(v36) = GetTextColor((HDC)v6);
         LODWORD(format) = v34;
         DUIDrawShadowText((__int64)v6, (__int64)v16, 0xFFFFFFFFLL, (__int64)&rcDst, format, v36);
       }
       else
       {
-        DrawTextW(v6, v16, -1, &rcDst, DrawTextFlags);
+        DrawTextW((HDC)v6, v16, -1, &rcDst, DrawTextFlags);
       }
       if ( a5 )
       {
@@ -276,7 +276,7 @@ LABEL_13:
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v43);
 LABEL_45:
-    v6 = (HDC)lpchText;
+    v6 = (WCHAR *)lpchText;
     goto LABEL_11;
   }
   wil::details::in1diag3::Return_Hr(

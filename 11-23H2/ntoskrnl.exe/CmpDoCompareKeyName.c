@@ -22,7 +22,7 @@ __int64 __fastcall CmpDoCompareKeyName(ULONG_PTR a1, const UNICODE_STRING *a2, _
   unsigned __int64 CellPaged; // rax
   unsigned __int8 *v9; // r11
   unsigned __int16 v10; // r10
-  unsigned __int16 *Buffer; // rbx
+  wchar_t *Buffer; // rbx
   unsigned __int16 v12; // r9
   unsigned __int16 v13; // di
   unsigned int v14; // esi
@@ -119,7 +119,7 @@ __int64 __fastcall CmpDoCompareKeyName(ULONG_PTR a1, const UNICODE_STRING *a2, _
     String2.Buffer = (wchar_t *)(CellPaged + 76);
     if ( a3 )
     {
-      v15 = -(int)CmpCompareCompressedName((__int64)&String2, *(unsigned __int8 **)(a3 + 8), *(_WORD *)a3, 0);
+      v15 = -(int)CmpCompareCompressedName(&String2, *(unsigned __int8 **)(a3 + 8), *(_WORD *)a3, 0);
       goto LABEL_14;
     }
     v17 = RtlCompareUnicodeString(a2, &String2, 1u);

@@ -25,7 +25,7 @@ __int64 __fastcall GetPathFromLinkFile(const struct _GUID *a1, PWSTR *ppszName, 
   __int64 v8; // rax
   int v9; // ebx
   const char *v10; // r9
-  LPCITEMIDLIST v11; // rax
+  ITEMIDLIST *v11; // rax
   __int64 v12; // rax
   int v13; // ebx
   HRESULT v14; // eax
@@ -81,7 +81,7 @@ LABEL_5:
         v26 + 268,
         0xFFFFFFFFFFFFFFFFuLL,
         v10);
-      v11 = pidl;
+      v11 = (ITEMIDLIST *)pidl;
       pidl = 0LL;
       *ppszName = &v11->mkid.cb;
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&pidl);

@@ -18,7 +18,7 @@ __int64 __fastcall CPenProcess::Init(CPenProcess *this, const struct CPenProcess
   __int64 v10; // r9
   const WCHAR *v11; // rdi
   int v12; // esi
-  struct _GUID *v13; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v13; // rcx
   HANDLE v14; // rax
   HANDLE v16; // rax
   __int64 v17; // rdx
@@ -73,9 +73,10 @@ __int64 __fastcall CPenProcess::Init(CPenProcess *this, const struct CPenProcess
   }
   v12 = *((_DWORD *)a3 + 3);
   v13 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
-    WPP_SF_slSS(*(_QWORD *)&WPP_GLOBAL_Control[1].Data1, v8, v9, v10, v12, v7, v6);
+    WPP_SF_slSS(WPP_GLOBAL_Control->Logger, v8, v9, v10, v12, v7, v6);
   }
   if ( (unsigned int)dword_1800491A8 > 5
     && (qword_1800491B8 & 0x4000000) != 0
@@ -164,10 +165,11 @@ __int64 __fastcall CPenProcess::Init(CPenProcess *this, const struct CPenProcess
   {
     return 0LL;
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xBu,
       (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
       "PENSERVICE_CPenProcess::Init");

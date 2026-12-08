@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CTrayClockFlyoutEx
   CTrayClockFlyoutExperienceManager *v4; // rax
   int CanCastTo; // edi
   CTrayClockFlyoutExperienceManager *v6; // rbx
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   _DWORD *v8; // rdx
   CTrayClockFlyoutExperienceManager *v10; // [rsp+30h] [rbp+8h] BYREF
   CTrayClockFlyoutExperienceManager *v11; // [rsp+40h] [rbp+18h] BYREF

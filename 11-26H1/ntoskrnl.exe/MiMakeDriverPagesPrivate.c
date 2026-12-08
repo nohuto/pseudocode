@@ -32,7 +32,7 @@ __int64 __fastcall MiMakeDriverPagesPrivate(__int64 a1, unsigned __int64 *a2, un
   unsigned __int64 *v10; // rbp
   __int64 DriverPage; // r15
   unsigned __int64 v12; // r14
-  unsigned __int64 v13; // rdx
+  __int64 v13; // rdx
   char v14; // si
   int v15; // r8d
   int v16; // r13d
@@ -73,7 +73,7 @@ __int64 __fastcall MiMakeDriverPagesPrivate(__int64 a1, unsigned __int64 *a2, un
   DriverPage = -1LL;
   v31 = 0LL;
   v12 = 0LL;
-  v14 = MiLockWorkingSetShared((__int64)&unk_140E371C0);
+  v14 = MiLockWorkingSetShared((_KPROCESS *)&unk_140E371C0);
   v36 = v14;
   v15 = a4 & 1;
   v27 = v15;
@@ -152,9 +152,9 @@ LABEL_43:
 LABEL_38:
           MiUnlockPageTableInternal((__int64)&unk_140E371C0, v12);
           LOBYTE(v23) = v36;
-          MiUnlockWorkingSetShared(&unk_140E371C0, v23);
+          MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v23);
           DriverPage = MiAllocateDriverPage(v32, v22 & 0x1F, 0);
-          MiLockWorkingSetShared((__int64)&unk_140E371C0);
+          MiLockWorkingSetShared((_KPROCESS *)&unk_140E371C0);
           MiLockPageTableInternal((__int64)&unk_140E371C0, v12, 0);
           if ( DriverPage == -1 )
           {
@@ -192,14 +192,14 @@ LABEL_14:
       }
       MiUnlockPageTableInternal((__int64)&unk_140E371C0, v12);
       LOBYTE(v18) = v14;
-      MiUnlockWorkingSetShared(&unk_140E371C0, v18);
-      v19 = MmAccessFault(0, (__int64)((_QWORD)v9 << 25) >> 16);
+      MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v18);
+      v19 = MmAccessFault(0LL, (__int64)((_QWORD)v9 << 25) >> 16, 0, 0LL);
       v20 = v19;
       if ( v19 < 0 && (v9 == a2 || !v28) )
       {
         KeBugCheckEx(0x1Au, 0x101BuLL, (__int64)((_QWORD)v9 << 25) >> 16, v17, v19);
       }
-      MiLockWorkingSetShared((__int64)&unk_140E371C0);
+      MiLockWorkingSetShared((_KPROCESS *)&unk_140E371C0);
       if ( v20 < 0 )
       {
         v12 = 0LL;
@@ -221,7 +221,7 @@ LABEL_20:
     MiUnlockPageTableInternal((__int64)&unk_140E371C0, v12);
   }
   LOBYTE(v13) = v14;
-  MiUnlockWorkingSetShared(&unk_140E371C0, v13);
+  MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v13);
   if ( DriverPage != -1 )
   {
     MiReleaseFreshPage(48 * DriverPage - 0x220000000000LL);

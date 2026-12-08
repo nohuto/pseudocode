@@ -28,7 +28,7 @@ void __fastcall PASSIVE_DELAYED_WORK::DpcCallback(
         }
         IoQueueWorkItemEx(
           *((PIO_WORKITEM *)DeferredContext + 16),
-          PASSIVE_DELAYED_WORK::WorkItemCallback,
+          (PIO_WORKITEM_ROUTINE_EX)PASSIVE_DELAYED_WORK::WorkItemCallback,
           DelayedWorkQueue,
           DeferredContext);
       }

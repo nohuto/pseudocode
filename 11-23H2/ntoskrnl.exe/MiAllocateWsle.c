@@ -119,7 +119,7 @@ __int64 __fastcall MiAllocateWsle(
   v12 = a6;
   if ( (a6 & 1) != 0 )
   {
-    MiProcessWsInSwapFault(a1, a3, v10, &a5);
+    MiProcessWsInSwapFault(a1, (__int64)a3, v10, &a5);
     a4 = v61;
   }
   CurrentThread = KeGetCurrentThread();

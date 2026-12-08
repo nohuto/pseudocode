@@ -21,8 +21,7 @@ char *__fastcall NtfsGetDelayedAllocation(_LIST_ENTRY *a1)
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC000009A, 0x1219Cu);
     }
-    NtfsRaiseStatusInternal((_DWORD)a1, -1073741670, 0, 0, 74140LL);
-    JUMPOUT(0x1402D9469LL);
+    NtfsRaiseStatusInternal(a1, 0xC000009A, 0LL, 0LL, 74140LL);
   }
   memset(v2, 0, 0x60uLL);
   FsRtlInitializeBaseMcbEx((PBASE_MCB)v3, PoolType, 1u);

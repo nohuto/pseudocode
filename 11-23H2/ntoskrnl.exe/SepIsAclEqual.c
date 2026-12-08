@@ -7,11 +7,11 @@
  *     RtlCompareMemory
  */
 
-char __fastcall SepIsAclEqual(_WORD *a1, _WORD *a2)
+char __fastcall SepIsAclEqual(ACL *a1, PACL a2)
 {
   if ( a1 )
   {
-    if ( !a2 || a1[1] != a2[1] || RtlCompareMemory(a1, a2, (unsigned __int16)a1[1]) != (unsigned __int16)a1[1] )
+    if ( !a2 || a1->AclSize != a2->AclSize || RtlCompareMemory(a1, a2, a1->AclSize) != a1->AclSize )
     {
       return 0;
     }

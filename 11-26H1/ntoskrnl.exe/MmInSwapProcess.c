@@ -28,9 +28,9 @@ char __fastcall MmInSwapProcess(unsigned __int16 *Object)
   __int64 v7; // rsi
   unsigned __int64 v8; // rdi
   bool v9; // zf
-  __int64 v10; // rcx
+  _KGATE *v10; // rcx
   LONG *v11; // rcx
-  unsigned int v12; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+70h] [rbp+8h] BYREF
 
   if ( (*((_DWORD *)Object + 125) & 0x80u) != 0 )
   {
@@ -47,7 +47,7 @@ char __fastcall MmInSwapProcess(unsigned __int16 *Object)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v4);
     }
     v7 = 48 * v5 - 0x220000000000LL;
-    v12 = 0;
+    v12.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
     {
       do
@@ -84,7 +84,7 @@ char __fastcall MmInSwapProcess(unsigned __int16 *Object)
     ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E36440);
     ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v3 + 21384));
     MiReturnWsToExpansionList((__int64)(Object + 512), 1);
-    v10 = *(_QWORD *)(*((_QWORD *)Object + 130) + 72LL);
+    v10 = *(_KGATE **)(*((_QWORD *)Object + 130) + 72LL);
     if ( v10 )
     {
       KeSignalGate(v10, 1);

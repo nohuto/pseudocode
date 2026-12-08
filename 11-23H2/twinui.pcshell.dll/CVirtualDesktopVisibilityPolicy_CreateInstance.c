@@ -18,7 +18,7 @@ __int64 __fastcall CVirtualDesktopVisibilityPolicy_CreateInstance(
 {
   int v4; // eax
   int v5; // ebx
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   CVirtualDesktopVisibilityPolicy *v7; // rcx
   unsigned __int64 v9; // r9
   __int64 v10; // rdx

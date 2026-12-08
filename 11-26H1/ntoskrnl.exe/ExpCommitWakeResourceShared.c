@@ -28,7 +28,6 @@ __int64 __fastcall ExpCommitWakeResourceShared(
 {
   __int64 result; // rax
   volatile signed __int32 *v6; // rdi
-  int v7; // ebp
   char v9; // bl
   unsigned __int8 CurrentIrql; // r13
   volatile signed __int32 *v11; // r12
@@ -44,17 +43,16 @@ __int64 __fastcall ExpCommitWakeResourceShared(
   char v21; // dl
   int v22; // eax
   int v23; // edi
-  int v24; // eax
+  signed int v24; // eax
   __int64 v25; // rdx
   __int64 v26; // [rsp+30h] [rbp-68h]
   volatile signed __int32 *v27; // [rsp+38h] [rbp-60h]
-  char v28; // [rsp+40h] [rbp-58h]
+  unsigned __int8 v28; // [rsp+40h] [rbp-58h]
   struct _KPRCB *CurrentPrcb; // [rsp+A8h] [rbp+10h]
   unsigned __int16 v30; // [rsp+C0h] [rbp+28h]
 
   result = 5LL;
   v6 = *a2;
-  v7 = a4;
   if ( (a5 & 2) == 0 )
   {
     result = 1LL;
@@ -88,8 +86,7 @@ __int64 __fastcall ExpCommitWakeResourceShared(
         AutoBoost::KiAbpConvertWaiterToOwner(
           *(AutoBoost **)(v25 - 48LL * (*(_BYTE *)(v25 + 36) & 0x7F) - 16),
           (struct _KTHREAD *)v25,
-          (struct AutoBoost::_AB_THREAD_ENTRY *)1,
-          a4);
+          (struct AutoBoost::_AB_THREAD_ENTRY *)1);
       }
       else
       {
@@ -172,7 +169,7 @@ __int64 __fastcall ExpCommitWakeResourceShared(
           goto LABEL_28;
         case 2:
           *(_BYTE *)(v15 + 17) = 5;
-          KiInsertQueueInternal(*(_QWORD *)(v15 + 24), (_QWORD *)v15);
+          KiInsertQueueInternal(*(_QWORD *)(v15 + 24), (LIST_ENTRY *)v15);
 LABEL_28:
           v22 = *((_DWORD *)v11 + 7) - 1;
           *((_DWORD *)v11 + 7) = v22;
@@ -205,20 +202,20 @@ LABEL_29:
     break;
   }
   v23 = 1;
-  v24 = KiRemoveBoostThread(CurrentPrcb, (__int64)CurrentPrcb->CurrentThread);
-  if ( v7 )
+  v24 = KiRemoveBoostThread(CurrentPrcb, CurrentPrcb->CurrentThread);
+  if ( a4 )
   {
     v23 = 2;
-    if ( v24 > v7 )
+    if ( v24 > (int)a4 )
     {
-      v7 = v24;
+      a4 = v24;
     }
   }
   if ( (v9 & 2) != 0 && v23 == 1 )
   {
-    v7 = 1;
+    a4 = 1;
   }
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, v23, v7, v28);
+  KiExitDispatcher(CurrentPrcb, 0LL, v23, a4, v28);
   result = 0LL;
   *a2 = 0LL;
   return result;

@@ -24,7 +24,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CMountPoint::_EventProc(char *lpThreadParameter, __int64 a2, __int64 a3)
 {
-  const unsigned __int16 *v4; // rdi
+  char *v4; // rdi
   unsigned int v5; // eax
   unsigned int v6; // eax
   unsigned int v7; // eax
@@ -51,7 +51,7 @@ __int64 __fastcall CMountPoint::_EventProc(char *lpThreadParameter, __int64 a2, 
       1u,
       &v21);
   }
-  v4 = &pszStart;
+  v4 = (char *)&pszStart;
   v5 = *((_DWORD *)lpThreadParameter + 1);
   if ( v5 <= 0x40 )
   {
@@ -60,7 +60,7 @@ __int64 __fastcall CMountPoint::_EventProc(char *lpThreadParameter, __int64 a2, 
       v6 = v5 - 1;
       if ( !v6 || (v7 = v6 - 1) == 0 )
       {
-        v4 = (const unsigned __int16 *)(lpThreadParameter + 94);
+        v4 = lpThreadParameter + 94;
         goto LABEL_12;
       }
       v8 = v7 - 2;
@@ -69,7 +69,7 @@ __int64 __fastcall CMountPoint::_EventProc(char *lpThreadParameter, __int64 a2, 
         v9 = v8 - 4;
         if ( !v9 )
         {
-          v4 = (const unsigned __int16 *)(lpThreadParameter + 532);
+          v4 = lpThreadParameter + 532;
           goto LABEL_12;
         }
         v10 = v9 - 8;
@@ -85,7 +85,7 @@ __int64 __fastcall CMountPoint::_EventProc(char *lpThreadParameter, __int64 a2, 
       goto LABEL_32;
     }
 LABEL_11:
-    v4 = (const unsigned __int16 *)(lpThreadParameter + 16);
+    v4 = lpThreadParameter + 16;
     goto LABEL_12;
   }
   if ( v5 == 128 )
@@ -95,7 +95,7 @@ LABEL_11:
   if ( v5 == 256 || v5 == 512 || v5 == 2048 || v5 == 4096 )
   {
 LABEL_32:
-    v4 = (const unsigned __int16 *)(lpThreadParameter + 12);
+    v4 = lpThreadParameter + 12;
   }
 LABEL_12:
   v11 = Global_WindowsStorage_Untyped_MountPoint(lpThreadParameter);
@@ -104,7 +104,11 @@ LABEL_12:
     wil::details::static_lazy<FileExplorerTelemetry>::get(
       v13,
       (void (__cdecl *)())_lambda_a0871f4b3064dc2dd0e20915b0e7aa0d_::_lambda_invoker_cdecl_);
-    FileExplorerTelemetry::HardwareEvent_(v14, *((_DWORD *)lpThreadParameter + 1), *(_DWORD *)(v11 + 1124), v4);
+    FileExplorerTelemetry::HardwareEvent_(
+      v14,
+      *((_DWORD *)lpThreadParameter + 1),
+      *(_DWORD *)(v11 + 1124),
+      (const unsigned __int16 *)v4);
   }
   if ( *(_DWORD *)(Global_WindowsStorage_Untyped_MountPoint(v13) + 1124) )
   {

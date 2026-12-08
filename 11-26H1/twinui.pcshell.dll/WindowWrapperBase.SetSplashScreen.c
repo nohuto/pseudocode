@@ -14,6 +14,6 @@ __int64 __fastcall WindowWrapperBase::SetSplashScreen(
   (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 33) + 216LL))(*((_QWORD *)this + 33));
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 34,
-    (__int64)a2);
+    (struct IUnknown *)a2);
   return 0LL;
 }

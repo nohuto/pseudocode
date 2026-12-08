@@ -29,7 +29,7 @@ __int64 __fastcall CmpCopySyncTree(ULONG_PTR a1, ULONG a2, ULONG_PTR a3, ULONG a
     Pool->PrivilegeCount = a2;
     Pool->Control = a4;
     Pool->Privilege[0].Luid.LowPart = 0;
-    v12 = CmpCopySyncTree2((__int64)Pool, 512LL, 0LL, a1, a3, a5, a6);
+    v12 = CmpCopySyncTree2(Pool, 512LL, 0LL, a1, a3, a5, a6);
     CmSiFreeMemory(v11);
   }
   else

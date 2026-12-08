@@ -58,7 +58,7 @@ __int64 __fastcall RtlpComputeMergedAcl2(
     {
       LOBYTE(v18) = *a3;
     }
-    v25 = RtlpCopyAces((__int64)a3, a7, 2, 16, 1, a5, a6, a5, a6, 1, 0, a8, &v30, (__int64)v13);
+    v25 = RtlpCopyAces((__int64)a3, a7, 2, 16, 1, a5, a6, a5, a6, 1, 0, a8, &v30, v13);
     goto LABEL_20;
   }
   if ( (a2 & 0x1000) != 0 )
@@ -75,7 +75,7 @@ __int64 __fastcall RtlpComputeMergedAcl2(
     {
       LOBYTE(v18) = *a3;
     }
-    v25 = RtlpCopyAces((__int64)a3, a7, 2, 0, 1, a5, a6, a5, a6, 1, 1, a8, &v30, (__int64)v13);
+    v25 = RtlpCopyAces((__int64)a3, a7, 2, 0, 1, a5, a6, a5, a6, 1, 1, a8, &v30, v13);
 LABEL_20:
     v22 = 0;
     if ( v25 != -1073741789 )
@@ -104,7 +104,7 @@ LABEL_20:
   {
     v18 = *a3;
   }
-  v21 = RtlpCopyAces((__int64)a3, a7, 1, 0, 1, a5, a6, a5, a6, 1, 0, a8, &v30, (__int64)v13);
+  v21 = RtlpCopyAces((__int64)a3, a7, 1, 0, 1, a5, a6, a5, a6, 1, 0, a8, &v30, v13);
   v22 = 0;
   if ( v21 != -1073741789 )
   {
@@ -128,7 +128,7 @@ LABEL_11:
       LOBYTE(v23) = v18;
     }
     LOBYTE(v18) = v23;
-    result = RtlpCopyAces((__int64)a1, a7, 0, 0, 0, 0LL, 0LL, 0LL, 0LL, 1, 0, v20, v28, (__int64)v13);
+    result = RtlpCopyAces((__int64)a1, a7, 0, 0, 0, 0LL, 0LL, 0LL, 0LL, 1, 0, v20, v28, v13);
     if ( (_DWORD)result == -1073741789 )
     {
       v16 = 1;

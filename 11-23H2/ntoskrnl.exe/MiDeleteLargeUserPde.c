@@ -22,7 +22,7 @@ void __fastcall MiDeleteLargeUserPde(__int64 a1, unsigned __int64 a2, int a3)
   __int64 v4; // rdi
   int v7; // ecx
   __int64 v8; // rax
-  volatile unsigned __int64 v9; // rbx
+  unsigned __int64 v9; // rbx
   unsigned __int64 v10; // r13
   __int64 v11; // rbx
   unsigned __int64 v12; // r12

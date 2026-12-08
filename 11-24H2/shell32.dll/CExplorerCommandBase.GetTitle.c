@@ -36,8 +36,8 @@ __int64 __fastcall CExplorerCommandBase::GetTitle(
   }
   v7 = 0LL;
   v8 = 0;
-  Resource = FindResourceExW(&_ImageBase, (LPCWSTR)6, (LPCWSTR)(unsigned __int16)((v4 >> 4) + 1), 0);
-  if ( !Resource || (v10 = LoadResource(&_ImageBase, Resource)) == 0LL )
+  Resource = FindResourceExW((HMODULE)&_ImageBase, (LPCWSTR)6, (LPCWSTR)(unsigned __int16)((v4 >> 4) + 1), 0);
+  if ( !Resource || (v10 = LoadResource((HMODULE)&_ImageBase, Resource)) == 0LL )
   {
     ErrorError = HRESULTFromLastErrorError();
     goto LABEL_17;

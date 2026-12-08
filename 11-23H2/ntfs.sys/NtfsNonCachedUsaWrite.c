@@ -56,18 +56,18 @@ __int64 NtfsNonCachedUsaWrite(_KTHREAD *a1, _IRP *a2, __int64 a3, ...)
   __int64 v46; // [rsp+78h] [rbp-50h]
   _IO_STATUS_BLOCK IoStatus; // [rsp+80h] [rbp-48h] BYREF
   LARGE_INTEGER FileOffset; // [rsp+E8h] [rbp+20h] BYREF
-  va_list FileOffseta; // [rsp+E8h] [rbp+20h]
-  __int64 v52; // [rsp+F0h] [rbp+28h]
+  __int64 v51; // [rsp+F0h] [rbp+28h]
   va_list va1; // [rsp+F8h] [rbp+30h] BYREF
+  va_list FileOffseta; // [rsp+E8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(FileOffseta, a3);
   FileOffset.QuadPart = va_arg(va1, _QWORD);
-  v52 = va_arg(va1, _QWORD);
+  v51 = va_arg(va1, _QWORD);
   v5 = *(_QWORD *)(*(_QWORD *)(a3 + 176) + 96LL);
   v46 = v5;
-  v6 = (unsigned int)v52;
-  LODWORD(BytesRead) = v52;
+  v6 = (unsigned int)v51;
+  LODWORD(BytesRead) = v51;
   v39 = 0;
   v7 = 0;
   v37 = 0;
@@ -98,7 +98,7 @@ __int64 NtfsNonCachedUsaWrite(_KTHREAD *a1, _IRP *a2, __int64 a3, ...)
         IoStatus = 0LL;
         if ( (*(_DWORD *)(v5 + 24) & 0x400000) == 0 )
         {
-          v16 = NtfsMapUserBufferNoRaise((__int64)a2, 32);
+          v16 = NtfsMapUserBufferNoRaise(a2, 32);
           v44 = v16;
           if ( v16 )
           {

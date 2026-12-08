@@ -58,7 +58,9 @@ PVOID *__fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<win
       *((_DWORD *)a1->Ptr + 1),
       (__int64 *)v12 + 1);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v8 + *((unsigned int *)v8 + 1), a3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+    (__int64 *)v8 + *((unsigned int *)v8 + 1),
+    (struct IUnknown *)a3);
   *a2 = *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
            v9,
            (PVOID *)&v14,
@@ -66,7 +68,7 @@ PVOID *__fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<win
   _Platform_AcquireSRWLockExclusive(a1 + 1);
   v10 = std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider,bool>>>,winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider,bool>>>>(
           (__int64 *)&v15,
-          (__int64 *)a1,
+          a1,
           (__int64 *)&v12);
   winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::Point>>>::operator=(
     &v13,

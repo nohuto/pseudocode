@@ -18,111 +18,112 @@ __int64 __fastcall EtwpDemuxPrivateTraceHandle(unsigned int a1, unsigned __int16
 {
   __int64 v7; // r14
   struct _KTHREAD *CurrentThread; // rax
-  AutoBoost *v9; // rax
-  void *v10; // rdx
-  AutoBoost *v11; // rbx
-  bool v12; // zf
-  __int64 v13; // rbx
-  int v14; // edi
-  int v15; // eax
-  __int64 v16; // rax
-  __int64 **v17; // rbx
+  struct _KLOCK_ENTRIES *v9; // r9
+  AutoBoost *v10; // rax
+  void *v11; // rdx
+  AutoBoost *v12; // rbx
+  bool v13; // zf
+  __int64 v14; // rbx
+  int v15; // edi
+  int v16; // eax
+  __int64 v17; // rax
+  __int64 **v18; // rbx
   __int64 *i; // rax
-  unsigned int v19; // ebx
-  unsigned __int64 v20; // rax
-  signed __int64 v21; // r8
-  __int64 v22; // rtt
-  unsigned int v23; // [rsp+68h] [rbp+10h] BYREF
+  unsigned int v20; // ebx
+  unsigned __int64 v21; // rax
+  signed __int64 v22; // r8
+  __int64 v23; // rtt
+  unsigned int v24; // [rsp+68h] [rbp+10h] BYREF
 
   if ( a2 >= 0x40u )
   {
     v7 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v9 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v7 + 4368), 0LL);
-    v11 = v9;
+    v10 = (AutoBoost *)KeAbPreAcquire(v7 + 4368, 0LL, 0LL, v9);
+    v12 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 4368), 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v7 + 4368), v9, (struct _KTHREAD *)(v7 + 4368));
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v7 + 4368), v10, (struct _KTHREAD *)(v7 + 4368));
     }
-    if ( v11 )
+    if ( v12 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        AutoBoost::KiAbpPostAcquire(v11, v10);
+        AutoBoost::KiAbpPostAcquire(v12, v11);
       }
       else
       {
-        *((_BYTE *)v11 + 10) = 1;
+        *((_BYTE *)v12 + 10) = 1;
       }
     }
-    v12 = (*(_BYTE *)(v7 + 4360) & 1) == 0;
-    v13 = *(_QWORD *)(v7 + 4352);
-    v23 = a1;
-    if ( !v12 && v13 )
+    v13 = (*(_BYTE *)(v7 + 4360) & 1) == 0;
+    v14 = *(_QWORD *)(v7 + 4352);
+    v24 = a1;
+    if ( !v13 && v14 )
     {
-      v13 ^= v7 + 4352;
+      v14 ^= v7 + 4352;
     }
-    v14 = *(_BYTE *)(v7 + 4360) & 1;
-    if ( v13 )
+    v15 = *(_BYTE *)(v7 + 4360) & 1;
+    if ( v14 )
     {
       do
       {
-        v15 = PidNodeCompare(&v23, v13);
-        if ( v15 >= 0 )
+        v16 = PidNodeCompare(&v24, v14);
+        if ( v16 >= 0 )
         {
-          if ( v15 <= 0 )
+          if ( v16 <= 0 )
           {
             break;
           }
-          v16 = *(_QWORD *)(v13 + 8);
+          v17 = *(_QWORD *)(v14 + 8);
         }
         else
         {
-          v16 = *(_QWORD *)v13;
+          v17 = *(_QWORD *)v14;
         }
-        if ( v14 && v16 )
+        if ( v15 && v17 )
         {
-          v13 ^= v16;
+          v14 ^= v17;
         }
         else
         {
-          v13 = v16;
+          v14 = v17;
         }
       }
-      while ( v13 );
-      if ( v13 )
+      while ( v14 );
+      if ( v14 )
       {
-        v17 = (__int64 **)(v13 + 32);
-        for ( i = *v17; i != (__int64 *)v17; i = (__int64 *)*i )
+        v18 = (__int64 **)(v14 + 32);
+        for ( i = *v18; i != (__int64 *)v18; i = (__int64 *)*i )
         {
           if ( *((_WORD *)i + 9) == a2 )
           {
-            v19 = 0;
+            v20 = 0;
             *a3 = *((_WORD *)i + 8);
             goto LABEL_29;
           }
         }
       }
     }
-    v19 = -1073741162;
+    v20 = -1073741162;
 LABEL_29:
     _m_prefetchw((const void *)(v7 + 4368));
-    v20 = *(_QWORD *)(v7 + 4368);
-    v21 = v20 - 16;
-    if ( v20 >> 4 <= 1 )
+    v21 = *(_QWORD *)(v7 + 4368);
+    v22 = v21 - 16;
+    if ( v21 >> 4 <= 1 )
     {
-      v21 = 0LL;
+      v22 = 0LL;
     }
-    if ( (v20 & 2) != 0
-      || (v22 = *(_QWORD *)(v7 + 4368),
-          v22 != _InterlockedCompareExchange64((volatile signed __int64 *)(v7 + 4368), v21, v20)) )
+    if ( (v21 & 2) != 0
+      || (v23 = *(_QWORD *)(v7 + 4368),
+          v23 != _InterlockedCompareExchange64((volatile signed __int64 *)(v7 + 4368), v22, v21)) )
     {
-      ExfReleasePushLock((_QWORD *)(v7 + 4368));
+      ExfReleasePushLock((struct _LIST_ENTRY *)(v7 + 4368));
     }
     KeAbPostRelease(v7 + 4368);
     KeLeaveCriticalRegion();
-    return v19;
+    return v20;
   }
   else
   {

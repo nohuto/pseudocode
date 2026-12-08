@@ -34,7 +34,7 @@ void __fastcall TouchEdgeGestureProcessor::Initialize(__int64 a1, __int64 a2, __
   __int64 v11; // r8
   __int64 v12; // r9
   __int64 *v13; // rax
-  __int64 *v14; // rax
+  struct IUnknown *v14; // rax
   __int64 v15; // r8
   __int64 v16; // r9
   _DWORD *v17; // rax
@@ -80,10 +80,10 @@ void __fastcall TouchEdgeGestureProcessor::Initialize(__int64 a1, __int64 a2, __
   {
     std::function<bool (void)>::operator=(a1 + 24, a3);
     v13 = winrt::Windows::UI::Internal::Input::InputSite::GetForCurrentProcess(&v23);
-    v14 = (__int64 *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
-                       (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v22,
-                       v13);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 104), v14);
+    v14 = (struct IUnknown *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
+                               (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v22,
+                               v13);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 104), v14);
     if ( v22 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v22);

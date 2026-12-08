@@ -32,7 +32,7 @@
  *     RtlGetInterruptTimePrecise
  */
 
-void __fastcall KeClockInterruptNotify(__int64 a1, unsigned __int8 a2, unsigned int a3)
+void __fastcall KeClockInterruptNotify(_KTRAP_FRAME *a1, unsigned __int8 a2, unsigned int a3)
 {
   char v3; // r15
   struct _KPRCB *CurrentPrcb; // rdi
@@ -402,7 +402,7 @@ LABEL_31:
     v19 = (__int64)&CurrentPrcb->ClockTimerState.ClockTickTraces[ClockTickTraceIndex];
     CurrentPrcb->ClockTimerState.ClockTickTraceIndex = ((_BYTE)ClockTickTraceIndex + 1) & 0xF;
     *(_QWORD *)(v19 + 8) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
-    v20 = *(_BYTE *)(a1 + 368) & 1;
+    v20 = a1->SegCs & 1;
     if ( !CurrentPrcb->ClockOwner )
     {
       if ( KiSerializeTimerExpiration || !KiClockTimerPerCpuTickScheduling )
@@ -441,7 +441,7 @@ LABEL_31:
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
         }
         v28 = v69;
-        KiSetClockTimerKTimerDeadlines((__int64)CurrentPrcb, v69, 0);
+        KiSetClockTimerKTimerDeadlines(CurrentPrcb, v69, 0);
         if ( KiIrqlFlags )
         {
           KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

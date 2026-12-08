@@ -112,7 +112,7 @@ LABEL_4:
           {
             break;
           }
-          if ( (unsigned __int8)KiTryUnwaitThread((__int64)CurrentPrcb, v11, *(unsigned __int16 *)(v11 + 18), 0LL) )
+          if ( (unsigned __int8)KiTryUnwaitThread(CurrentPrcb, v11, *(unsigned __int16 *)(v11 + 18), 0LL) )
           {
 LABEL_16:
             if ( (*(_DWORD *)(v5 + 4))-- == 1 )
@@ -135,12 +135,12 @@ LABEL_16:
         }
         else
         {
-          KiTryUnwaitThread((__int64)CurrentPrcb, v11, 256LL, 0LL);
+          KiTryUnwaitThread(CurrentPrcb, v11, 256LL, 0LL);
         }
       }
     }
 LABEL_17:
     _InterlockedAnd((volatile signed __int32 *)v5, 0xFFFFFF7F);
-    KiExitDispatcher((unsigned __int64)CurrentPrcb, 0, 1, 1, CurrentIrql);
+    KiExitDispatcher(CurrentPrcb, 0, 1, 1, CurrentIrql);
   }
 }

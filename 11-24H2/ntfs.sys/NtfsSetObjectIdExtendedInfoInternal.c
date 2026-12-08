@@ -41,7 +41,7 @@ __int64 __fastcall NtfsSetObjectIdExtendedInfoInternal(_LIST_ENTRY *a1, __int64 
   memset(v26, 0, sizeof(v26));
   v23 = 0;
   v20[1] = 0;
-  ObjectIdInternal = NtfsGetObjectIdInternal(a1, a2, 0, v26);
+  ObjectIdInternal = NtfsGetObjectIdInternal(a1, a2, 0, (_IRP *)v26);
   v9 = ObjectIdInternal;
   if ( ObjectIdInternal )
   {

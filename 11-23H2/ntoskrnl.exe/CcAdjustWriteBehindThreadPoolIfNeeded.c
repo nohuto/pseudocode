@@ -70,7 +70,7 @@ LABEL_14:
     CcAdjustWriteBehindThreadPool(v9, v8);
   }
 LABEL_17:
-  result = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  result = (unsigned int)KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -87,7 +87,7 @@ LABEL_17:
       SchedulerAssist[5] &= result;
       if ( v14 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

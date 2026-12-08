@@ -20,7 +20,7 @@ WCHAR RtlAnsiCharToUnicodeChar(PUCHAR *SourceCharacter)
   WCHAR *p_UnicodeStringDestination; // r8
   ULONG v8; // r10d
   const CHAR *v9; // r9
-  __int128 *v10; // rdx
+  __m512 *v10; // rdx
   __int64 v11; // r9
   __int64 v12; // r8
   WCHAR *v13; // rdx
@@ -90,7 +90,7 @@ LABEL_4:
     p_UnicodeStringDestination = &UnicodeStringDestination;
     v8 = UTF8StringByteCount;
     v9 = v4;
-    v10 = (__int128 *)(v6 + 1064);
+    v10 = (__m512 *)(v6 + 1064);
     if ( v6 == (char *)-1064LL )
     {
 LABEL_15:
@@ -98,13 +98,13 @@ LABEL_15:
       goto LABEL_11;
     }
   }
-  if ( *(_WORD *)v10 == 0xFDE9 )
+  if ( LOWORD(v10->m512_f32[0]) == 0xFDE9 )
   {
     goto LABEL_15;
   }
-  if ( *((_WORD *)v10 + 6) )
+  if ( LOWORD(v10->m512_f32[3]) )
   {
-    v17 = *((_QWORD *)v10 + 7);
+    v17 = *(_QWORD *)&v10->m512_f32[14];
     while ( v8 )
     {
       --v2;
@@ -126,7 +126,7 @@ LABEL_15:
       }
       else
       {
-        *p_UnicodeStringDestination = *(_WORD *)(v18 + *((_QWORD *)v10 + 4));
+        *p_UnicodeStringDestination = *(_WORD *)(v18 + *(_QWORD *)&v10->m512_f32[8]);
       }
       ++p_UnicodeStringDestination;
       ++v9;
@@ -138,7 +138,7 @@ LABEL_15:
   }
   else
   {
-    v11 = *((_QWORD *)v10 + 4);
+    v11 = *(_QWORD *)&v10->m512_f32[8];
     v12 = UTF8StringByteCount;
     v13 = &UnicodeStringDestination;
     if ( UTF8StringByteCount > 1 )

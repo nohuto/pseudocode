@@ -20,7 +20,7 @@
 __int64 __fastcall MiCoalesceFreeSmallPages(unsigned __int64 a1, char a2)
 {
   unsigned __int64 v2; // rdi
-  __int64 v3; // rbp
+  unsigned __int64 v3; // rbp
   int v4; // r8d
   char *v5; // rbx
   int v6; // r9d
@@ -38,7 +38,7 @@ __int64 __fastcall MiCoalesceFreeSmallPages(unsigned __int64 a1, char a2)
   int j; // r10d
   int v20; // edx
   ULONG_PTR v21; // r10
-  __int64 v22; // r9
+  unsigned __int64 v22; // r9
   __int64 v23; // r11
   unsigned __int64 v24; // rbx
   int v25; // r11d
@@ -47,7 +47,7 @@ __int64 __fastcall MiCoalesceFreeSmallPages(unsigned __int64 a1, char a2)
   __int64 v28; // rax
   unsigned __int64 DemandZeroPte; // rax
   __int64 v30; // rax
-  __int64 v31; // rax
+  unsigned __int64 v31; // rax
   signed __int64 v32; // rax
   unsigned __int64 v33; // rdx
   signed __int64 v34; // rtt
@@ -87,12 +87,12 @@ __int64 __fastcall MiCoalesceFreeSmallPages(unsigned __int64 a1, char a2)
   int v68; // [rsp+44h] [rbp-B4h]
   unsigned __int16 v69; // [rsp+48h] [rbp-B0h]
   unsigned int v70; // [rsp+48h] [rbp-B0h]
-  __int64 v71; // [rsp+50h] [rbp-A8h]
+  unsigned __int64 v71; // [rsp+50h] [rbp-A8h]
   __int64 v72; // [rsp+58h] [rbp-A0h]
   unsigned int v73; // [rsp+60h] [rbp-98h]
   unsigned __int64 v74; // [rsp+68h] [rbp-90h]
   unsigned __int16 *v75; // [rsp+70h] [rbp-88h]
-  __int64 v76; // [rsp+78h] [rbp-80h]
+  unsigned __int64 v76; // [rsp+78h] [rbp-80h]
   __m128i si128; // [rsp+80h] [rbp-78h] BYREF
   __m128i v78; // [rsp+90h] [rbp-68h] BYREF
   __m128i v79; // [rsp+A0h] [rbp-58h] BYREF
@@ -540,7 +540,7 @@ LABEL_113:
     }
     v58 += 48LL;
   }
-  MiInsertPageInFreeOrZeroedList(v2, (unsigned int)(v68 != 0) + 1);
+  MiInsertPageInFreeOrZeroedList(v2, (v68 != 0) + 1);
   if ( v11 != v76 )
   {
     _InterlockedAnd64((volatile signed __int64 *)(v11 - 0x21FFFFFFFFE8LL), 0x7FFFFFFFFFFFFFFFuLL);

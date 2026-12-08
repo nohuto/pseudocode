@@ -12,13 +12,13 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-__int64 __fastcall KiInitiateGenericCallDpc(__int64 a1, PKDEFERRED_ROUTINE *a2)
+__int64 __fastcall KiInitiateGenericCallDpc(struct _KPRCB *a1, PKDEFERRED_ROUTINE *a2)
 {
   ULONG ActiveProcessorCount; // eax
-  __int64 *v5; // rdi
+  struct _KPRCB **v5; // rdi
   __int64 v6; // rsi
-  __int64 v7; // rdx
-  _KDPC *v8; // rcx
+  struct _KPRCB *v7; // rdx
+  _KDPC *p_CallDpc; // rcx
   unsigned int v9; // ebx
   __int64 result; // rax
   ULONG SystemArgument1; // [rsp+50h] [rbp+8h] BYREF
@@ -31,24 +31,24 @@ __int64 __fastcall KiInitiateGenericCallDpc(__int64 a1, PKDEFERRED_ROUTINE *a2)
   SystemArgument2 = ActiveProcessorCount;
   if ( ActiveProcessorCount )
   {
-    v5 = KiProcessorBlock;
+    v5 = (struct _KPRCB **)KiProcessorBlock;
     v6 = ActiveProcessorCount;
     do
     {
       v7 = *v5;
-      v8 = (_KDPC *)(*v5 + 33632);
-      v8->DeferredRoutine = *a2;
-      v8->DeferredContext = a2[1];
+      p_CallDpc = &(*v5)->CallDpc;
+      p_CallDpc->DeferredRoutine = *a2;
+      p_CallDpc->DeferredContext = a2[1];
       if ( v7 != a1 )
       {
-        KeInsertQueueDpc(v8, &SystemArgument1, &SystemArgument2);
+        KeInsertQueueDpc(p_CallDpc, &SystemArgument1, &SystemArgument2);
       }
       ++v5;
       --v6;
     }
     while ( v6 );
   }
-  guard_dispatch_icall_no_overrides(a1 + 33632);
+  guard_dispatch_icall_no_overrides(&a1->CallDpc);
   v9 = 0;
   while ( 1 )
   {

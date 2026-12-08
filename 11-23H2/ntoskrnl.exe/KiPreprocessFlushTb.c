@@ -75,7 +75,7 @@ LABEL_9:
   CurrentThread = CurrentPrcb->CurrentThread;
   *a5 = CurrentIrql;
   if ( (unsigned int)KiAffinityContainsProcessorsOtherThanSelf(
-                       (__int64)CurrentPrcb,
+                       CurrentPrcb,
                        &CurrentThread->ApcState.Process->ActiveProcessors.Count) )
   {
     v12 = *a5;
@@ -91,7 +91,7 @@ LABEL_9:
         v16[5] &= v15;
         if ( v17 )
         {
-          KiRemoveSystemWorkPriorityKick(v14);
+          KiRemoveSystemWorkPriorityKick((__int64)v14);
         }
       }
     }

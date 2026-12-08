@@ -20,7 +20,7 @@ bool __fastcall Microsoft::WRL::AsyncBase_Windows::Foundation::IAsyncActionCompl
   v2 = 0;
   if ( !_InterlockedCompareExchange((volatile signed __int32 *)(a1 + 52), a2, 0) )
   {
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 40));
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 40));
     GetRestrictedErrorInfo(a1 + 40);
     v2 = Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Foundation::Collections::IVectorView<Windows::Services::TargetedContent::Internal::TargetedContentTriggerInternal *> *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TransitionToState(
            a1,

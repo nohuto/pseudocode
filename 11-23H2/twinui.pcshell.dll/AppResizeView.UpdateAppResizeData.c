@@ -13,7 +13,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall AppResizeView::UpdateAppResizeData(__int64 a1, int *a2, char a3)
+__int64 __fastcall AppResizeView::UpdateAppResizeData(__int64 a1, struct tagPOINT *a2, char a3)
 {
   char v3; // si
   int updated; // edi
@@ -21,8 +21,8 @@ __int64 __fastcall AppResizeView::UpdateAppResizeData(__int64 a1, int *a2, char 
   char v10; // di
   int inited; // eax
   unsigned int v12; // ebx
-  int v13; // ecx
-  int v14; // eax
+  LONG x; // ecx
+  LONG y; // eax
   bool v15; // cc
   char v16; // bp
   __int64 v17; // rcx
@@ -51,27 +51,27 @@ LABEL_4:
   v10 = 1;
   if ( (a3 & 1) == 0 )
   {
-    v13 = *(_DWORD *)(a1 + 108) - 1;
-    if ( v13 >= *a2 )
+    x = *(_DWORD *)(a1 + 108) - 1;
+    if ( x >= a2->x )
     {
-      v13 = *a2;
+      x = a2->x;
     }
-    if ( *(_DWORD *)(a1 + 100) > v13 )
+    if ( *(_DWORD *)(a1 + 100) > x )
     {
-      v13 = *(_DWORD *)(a1 + 100);
+      x = *(_DWORD *)(a1 + 100);
     }
-    v14 = *(_DWORD *)(a1 + 112) - 1;
-    v15 = v14 < a2[1];
-    LODWORD(v18) = v13;
+    y = *(_DWORD *)(a1 + 112) - 1;
+    v15 = y < a2->y;
+    LODWORD(v18) = x;
     if ( !v15 )
     {
-      v14 = a2[1];
+      y = a2->y;
     }
-    if ( *(_DWORD *)(a1 + 104) > v14 )
+    if ( *(_DWORD *)(a1 + 104) > y )
     {
-      v14 = *(_DWORD *)(a1 + 104);
+      y = *(_DWORD *)(a1 + 104);
     }
-    HIDWORD(v18) = v14;
+    HIDWORD(v18) = y;
     if ( (a3 & 4) != 0 )
     {
       v16 = 1;
@@ -79,7 +79,7 @@ LABEL_4:
     else
     {
       v16 = 0;
-      if ( v13 == *(_DWORD *)(a1 + 140) && v14 == *(_DWORD *)(a1 + 144) )
+      if ( x == *(_DWORD *)(a1 + 140) && y == *(_DWORD *)(a1 + 144) )
       {
         return 0LL;
       }

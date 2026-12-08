@@ -102,10 +102,10 @@ LABEL_19:
     if ( v7 )
     {
       Microsoft::WRL::Wrappers::SRWLock::LockExclusive(v14, a1 + 1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v16, (char *)a1);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v16, a1);
       Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
         (volatile signed __int32 **)a1,
-        (char *)&v15);
+        (RTL_SRWLOCK *)&v15);
       if ( v14[0] )
       {
         ReleaseSRWLockExclusive(v14[0]);

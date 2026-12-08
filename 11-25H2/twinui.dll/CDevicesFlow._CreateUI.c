@@ -120,17 +120,11 @@ __int64 __fastcall CDevicesFlow::_CreateUI(
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v20);
       }
     }
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_dqq(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
-        0xBu,
-        &WPP_a707f3632dfe3a7c36a176f097ed4503_Traceguids,
-        v14,
-        a2,
-        a3);
+      WPP_SF_dqq(WPP_GLOBAL_Control[2].Logger, 0xBu, &WPP_a707f3632dfe3a7c36a176f097ed4503_Traceguids, v14, a2, a3);
     }
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v21);

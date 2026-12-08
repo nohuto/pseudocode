@@ -14,43 +14,44 @@
 
 volatile signed __int32 *__fastcall ExReferenceHandleDebugInfo(__int64 a1)
 {
+  struct _KLOCK_ENTRIES *v1; // r9
   struct _KTHREAD *CurrentThread; // rbp
-  unsigned __int64 *v3; // rbx
-  AutoBoost *v4; // rax
-  void *v5; // rdx
-  AutoBoost *v6; // rdi
-  volatile signed __int32 *v7; // rdi
+  unsigned __int64 *v4; // rbx
+  AutoBoost *v5; // rax
+  void *v6; // rdx
+  AutoBoost *v7; // rdi
+  volatile signed __int32 *v8; // rdi
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = (unsigned __int64 *)(a1 + 56);
-  v4 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(a1 + 56), 0LL);
-  v6 = v4;
-  if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
+  v4 = (unsigned __int64 *)(a1 + 56);
+  v5 = (AutoBoost *)KeAbPreAcquire(a1 + 56, 0LL, 0LL, v1);
+  v7 = v5;
+  if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v3, v4, (struct _KTHREAD *)v3);
+    ExfAcquirePushLockExclusiveEx(v4, v5, (struct _KTHREAD *)v4);
   }
-  if ( v6 )
+  if ( v7 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v6, v5);
+      AutoBoost::KiAbpPostAcquire(v7, v6);
     }
     else
     {
-      *((_BYTE *)v6 + 10) = 1;
+      *((_BYTE *)v7 + 10) = 1;
     }
   }
-  v7 = *(volatile signed __int32 **)(a1 + 96);
-  if ( v7 )
+  v8 = *(volatile signed __int32 **)(a1 + 96);
+  if ( v8 )
   {
-    _InterlockedIncrement(v7);
+    _InterlockedIncrement(v8);
   }
-  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v3);
+    ExfTryToWakePushLock((volatile signed __int64 *)v4);
   }
-  KeAbPostRelease((ULONG_PTR)v3);
+  KeAbPostRelease((ULONG_PTR)v4);
   KeLeaveCriticalRegionThread((__int64)CurrentThread);
-  return v7;
+  return v8;
 }

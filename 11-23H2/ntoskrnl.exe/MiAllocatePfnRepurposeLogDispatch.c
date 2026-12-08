@@ -61,7 +61,7 @@ LABEL_13:
     goto LABEL_13;
   }
 LABEL_6:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   if ( v2 )
   {
     ExFreePoolWithTag(v2, 0);

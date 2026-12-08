@@ -23,10 +23,10 @@ __int64 __fastcall CAccessibilityDock::GetAvailableSize(
         unsigned int *a4)
 {
   __int64 v8; // r8
-  HRESULT Service; // ebx
+  int Service; // ebx
   __int64 *v10; // rax
   IUnknown *v11; // rcx
-  ULONG v12; // edx
+  unsigned int v12; // edx
   unsigned int v13; // eax
   enum DEVICE_SCALE_FACTOR v15; // [rsp+30h] [rbp-D0h] BYREF
   IUnknown *punk; // [rsp+38h] [rbp-C8h] BYREF

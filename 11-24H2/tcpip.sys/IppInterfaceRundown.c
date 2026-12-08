@@ -40,7 +40,7 @@ _QWORD *IppInterfaceRundown()
   PVOID *v18; // rsi
   _QWORD *v19; // rsi
   _QWORD *ii; // rdi
-  __int64 v21; // rbx
+  _QWORD *v21; // rbx
   int v22; // [rsp+60h] [rbp-41h]
   KIRQL v23; // [rsp+A8h] [rbp+7h] BYREF
   KIRQL v24[7]; // [rsp+A9h] [rbp+8h] BYREF
@@ -151,15 +151,15 @@ _QWORD *IppInterfaceRundown()
       for ( m = 0LL; ; m = &v27 )
       {
         result = IppGetNextInterface((__int64)&Ipv6Global, m);
-        v21 = (__int64)result;
+        v21 = result;
         if ( !result )
         {
           break;
         }
         v27 = result[2];
         *((_BYTE *)result + 396) ^= (*((_BYTE *)result + 396) ^ (2 * TcpipEvaluateNlFilter(*(_DWORD *)*result))) & 2;
-        RtlAcquireReadLock((volatile signed __int32 *)(v21 + 376), &v23);
-        NextSubInterfaceOnInterface = IppGetNextSubInterfaceOnInterface(v21, 0LL, 0LL);
+        RtlAcquireReadLock((volatile signed __int32 *)v21 + 94, &v23);
+        NextSubInterfaceOnInterface = IppGetNextSubInterfaceOnInterface((__int64)v21, 0LL, 0LL);
         if ( NextSubInterfaceOnInterface )
         {
           v14 = *(_QWORD *)(NextSubInterfaceOnInterface[5] + 16LL);
@@ -169,63 +169,61 @@ _QWORD *IppInterfaceRundown()
         {
           LOBYTE(v14) = 0;
         }
-        RtlReleaseReadLock(v21 + 376, v23);
+        RtlReleaseReadLock((__int64)(v21 + 47), v23);
         v25 = 0LL;
-        if ( v21 != -592 && *(_DWORD *)(v21 + 608) )
+        if ( v21 != (_QWORD *)-592LL && *((_DWORD *)v21 + 152) )
         {
-          for ( n = 0LL;
-                (int)IppGetNextAddress((volatile signed __int32 *)v21, n, (PVOID **)(v21 + 592), &v25) >= 0;
-                n = &v28 )
+          for ( n = 0LL; (int)IppGetNextAddress((volatile signed __int32 *)v21, n, (PVOID **)v21 + 74, &v25) >= 0; n = &v28 )
           {
             v18 = v25;
             if ( dword_140229424
-              && (!TcpipTraceFiltersExist || (*(_BYTE *)(v21 + 396) & 2) != 0)
+              && (!TcpipTraceFiltersExist || (*((_BYTE *)v21 + 396) & 2) != 0)
               && (unk_1402339C6 & 0x20) != 0 )
             {
               McTemplateK0qxqqqbr4qqxqqqqxqqq_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
-                *(_QWORD *)v21,
-                *(_QWORD *)(v21 + 48),
-                *(_DWORD *)(v21 + 8),
+                *v21,
+                v21[6],
+                *((_DWORD *)v21 + 2),
                 v14,
                 6,
                 0,
                 *((unsigned __int16 *)off_1402222C0 + 3),
                 *(_QWORD *)v25[2],
-                *(_DWORD *)(*(_QWORD *)(v21 + 48) + 20LL),
-                **(_DWORD **)v21,
+                *(_DWORD *)(v21[6] + 20LL),
+                *(_DWORD *)*v21,
                 v22,
-                *(_DWORD *)(v21 + 56),
-                *(_DWORD *)(v21 + 400),
-                *(_DWORD *)(v21 + 40) != 0,
-                *(_DWORD *)(v21 + 404),
-                *(_QWORD *)(v21 + 392),
-                *(_DWORD *)(v21 + 1004),
-                *(_DWORD *)(v21 + 368),
-                *(_DWORD *)(v21 + 1012));
+                *((_DWORD *)v21 + 14),
+                *((_DWORD *)v21 + 100),
+                *((_DWORD *)v21 + 10) != 0,
+                *((_DWORD *)v21 + 101),
+                v21[49],
+                *((_DWORD *)v21 + 251),
+                *((_DWORD *)v21 + 92),
+                *((_DWORD *)v21 + 253));
             }
             v28 = *(_OWORD *)*(_QWORD *)v18[2];
             IppDereferenceLocalAddress((__int64)v18);
           }
         }
-        v19 = *(_QWORD **)(v21 + 96);
+        v19 = (_QWORD *)v21[12];
         for ( ii = (_QWORD *)*v19; ii != v19; ii = (_QWORD *)*ii )
         {
           if ( dword_140229424
-            && (!TcpipTraceFiltersExist || (*(_BYTE *)(v21 + 396) & 2) != 0)
+            && (!TcpipTraceFiltersExist || (*((_BYTE *)v21 + 396) & 2) != 0)
             && (unk_1402339C6 & 0x20) != 0 )
           {
             McTemplateK0qqqz_EtwWriteTransfer(
               MICROSOFT_TCPIP_PROVIDER_Context,
               v15,
               v16,
-              *(_DWORD *)(v21 + 8),
-              **(_DWORD **)v21,
+              *((_DWORD *)v21 + 2),
+              *(_DWORD *)*v21,
               23,
               (const wchar_t *)(ii[2] + 28LL));
           }
         }
-        IppDereferenceInterface((PVOID)v21);
+        IppDereferenceInterface(v21);
       }
     }
   }

@@ -14,12 +14,12 @@
 __int64 __fastcall MiCreateVadEventBitmap(__int64 a1, __int64 a2, unsigned __int64 a3, int a4)
 {
   ULONG_PTR v8; // rsi
-  unsigned __int64 *Pool; // rbx
+  _SLIST_ENTRY *Pool; // rbx
   int v11; // esi
   __int64 v12; // rcx
 
   v8 = 8 * ((a3 >> 6) + ((a3 & 0x3F) != 0) + 11LL);
-  Pool = (unsigned __int64 *)MiAllocatePool(0x40uLL, v8, 2004315469);
+  Pool = (_SLIST_ENTRY *)MiAllocatePool(0x40uLL, v8, 2004315469);
   if ( !Pool )
   {
     return 3221225626LL;
@@ -27,21 +27,21 @@ __int64 __fastcall MiCreateVadEventBitmap(__int64 a1, __int64 a2, unsigned __int
   v11 = PsChargeProcessNonPagedPoolQuota(a1, v8);
   if ( v11 >= 0 )
   {
-    *((_DWORD *)Pool + 20) = a4;
+    LODWORD(Pool[5].Next) = a4;
     if ( a4 == 64 )
     {
-      v12 = 1LL;
+      v12 = 8LL;
     }
     else
     {
-      v12 = 2LL;
+      v12 = 16LL;
       if ( a4 == 256 )
       {
-        v12 = 7LL;
+        v12 = 56LL;
       }
     }
-    Pool[v12] = a3;
-    Pool[v12 + 1] = (unsigned __int64)(Pool + 11);
+    *(_SLIST_ENTRY **)((char *)&Pool->Next + v12) = (_SLIST_ENTRY *)a3;
+    *(char **)((char *)&Pool->Next + v12 + 8) = (char *)Pool + 88;
     MiInsertVadEvent(a2, Pool, 1);
     return 0LL;
   }

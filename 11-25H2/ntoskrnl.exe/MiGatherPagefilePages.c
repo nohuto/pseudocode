@@ -590,7 +590,7 @@ LABEL_42:
   v41 = (struct _MDL *)(a1 + 104);
   if ( _bittest16((const signed __int16 *)(v1 + 172), 0xBu) )
   {
-    MiTransferMemoryPagefileData(v1, (__int64)v41, *(_QWORD *)(a1 + 88) >> 12, 0);
+    MiTransferMemoryPagefileData(v1, v41, *(_QWORD *)(a1 + 88) >> 12, 0);
     *v40 = 0;
     *(_QWORD *)(a1 + 32) = *(unsigned int *)(a1 + 144);
     CurrentIrql = KeGetCurrentIrql();

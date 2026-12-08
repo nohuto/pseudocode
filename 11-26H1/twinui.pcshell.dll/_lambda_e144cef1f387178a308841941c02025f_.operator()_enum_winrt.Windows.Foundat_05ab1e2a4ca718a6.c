@@ -41,18 +41,18 @@ void __fastcall lambda_e144cef1f387178a308841941c02025f_::operator()_enum_winrt:
   __int64 v17; // [rsp+40h] [rbp-19h] BYREF
   _BYTE v18[96]; // [rsp+50h] [rbp-9h] BYREF
   volatile signed __int32 *v19; // [rsp+C0h] [rbp+67h] BYREF
-  __int64 v20; // [rsp+D0h] [rbp+77h] BYREF
+  struct IUnknown v20; // [rsp+D0h] [rbp+77h] BYREF
 
-  v20 = a3;
+  v20.lpVtbl = (IUnknownVtbl *)a3;
   v5 = (volatile signed __int32 **)(a1 + 3);
   tip2::tip_test<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>::watch_errors(
     (volatile signed __int32 **)a1 + 3,
     (__int64)v18);
-  LOBYTE(v20) = winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<bool>,bool>::GetResults(a2);
+  LOBYTE(v20.lpVtbl) = winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<bool>,bool>::GetResults(a2);
   *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>::operator->(
                 v5,
                 &v19)
-  + 290) = v20;
+  + 290) = v20.lpVtbl;
   tip2::test_data_control<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>::~test_data_control<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>(&v19);
   TouchEdgeGestureTelemetry::StartAnimationResult<bool &>((char *)&v20);
   v6 = (__int64 **)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(

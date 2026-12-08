@@ -24,7 +24,7 @@ NTSTATUS __fastcall HUBUCX_GetRootHub20PortsInfoUsingUCXIoctl(__int64 a1)
   unsigned int v13; // r9d
   __int64 v14; // rcx
   _QWORD *v15; // rdx
-  int v16; // esi
+  NTSTATUS v16; // esi
   NTSTATUS result; // eax
   int v18; // [rsp+28h] [rbp-51h]
   char v19[8]; // [rsp+28h] [rbp-51h]
@@ -188,7 +188,7 @@ LABEL_10:
     v11 = 47;
     goto LABEL_10;
   }
-  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, unsigned __int64, __int64 (__fastcall *)(), __int64))(WdfFunctions_01015 + 2080))(
+  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, unsigned __int64, __int64 (__fastcall *)(__int64, __int64, __int64, __int64), __int64))(WdfFunctions_01015 + 2080))(
     WdfDriverGlobals,
     v24,
     HUBUCX_GetRootHub20PortsInfoUsingUCXIoctlComplete,

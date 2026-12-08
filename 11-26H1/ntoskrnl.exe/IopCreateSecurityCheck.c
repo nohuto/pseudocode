@@ -24,11 +24,11 @@ BOOLEAN __fastcall IopCreateSecurityCheck(
         PACCESS_MASK GrantedAccess,
         PUNICODE_STRING AbsoluteObjectName,
         PUNICODE_STRING ObjectTypeName,
-        __int64 a10,
+        struct _KTHREAD *a10,
         char a11)
 {
   int v11; // ebx
-  __int64 v16; // r13
+  struct _KTHREAD *v16; // r13
   PACCESS_MASK v17; // rsi
   BOOLEAN v18; // bp
   int v20; // eax
@@ -45,7 +45,7 @@ BOOLEAN __fastcall IopCreateSecurityCheck(
     }
   }
   v16 = a10;
-  --*(_WORD *)(a10 + 484);
+  --a10->KernelApcDisable;
   ExAcquireResourceSharedLite(&IopSecurityResource, 1u);
   SeLockSubjectContext(&a3->SubjectSecurityContext);
   v17 = GrantedAccess;
@@ -89,6 +89,6 @@ BOOLEAN __fastcall IopCreateSecurityCheck(
   }
   SeUnlockSubjectContext(&a3->SubjectSecurityContext);
   ExReleaseResourceLite(&IopSecurityResource);
-  KeLeaveCriticalRegionThread(v16);
+  KeLeaveCriticalRegionThread((__int64)v16);
   return v18;
 }

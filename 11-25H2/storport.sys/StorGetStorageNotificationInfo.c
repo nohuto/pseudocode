@@ -27,7 +27,7 @@ __int64 __fastcall StorGetStorageNotificationInfo(__int64 a1, _IRP *a2, _QWORD *
   {
     return 3221225485LL;
   }
-  EventNotificationContext = StorGetEventNotificationContext(a1);
+  EventNotificationContext = StorGetEventNotificationContext((PDEVICE_OBJECT)a1);
   if ( !EventNotificationContext )
   {
     return 3221225485LL;

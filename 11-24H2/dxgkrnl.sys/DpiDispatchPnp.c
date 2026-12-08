@@ -21,10 +21,10 @@ __int64 __fastcall DpiDispatchPnp(struct _DEVICE_OBJECT *a1, _IRP *Tag)
   char *DeviceExtension; // rsi
   _IO_REMOVE_LOCK *v9; // r15
   NTSTATUS v10; // eax
-  unsigned int v11; // edi
+  unsigned __int32 v11; // edi
   __int64 (__fastcall *v12)(struct _DEVICE_OBJECT *, _IRP *); // r8
   UCHAR MinorFunction; // si
-  unsigned int v14; // eax
+  unsigned __int32 v14; // eax
   __int64 v15; // r8
   __int64 RemlockSize; // [rsp+20h] [rbp-F8h]
   _BYTE v18[80]; // [rsp+40h] [rbp-D8h] BYREF
@@ -37,7 +37,7 @@ __int64 __fastcall DpiDispatchPnp(struct _DEVICE_OBJECT *a1, _IRP *Tag)
   v2 = 0;
   if ( bTracingEnabled )
   {
-    EtwStackLocation = LoadEtwStackLocation(v18, (__int64)Tag);
+    EtwStackLocation = LoadEtwStackLocation(v18, Tag);
     v19 = *(_OWORD *)EtwStackLocation;
     v20 = *((_OWORD *)EtwStackLocation + 1);
     v21 = *((_OWORD *)EtwStackLocation + 2);
@@ -75,7 +75,7 @@ LABEL_19:
     }
     if ( *((_DWORD *)DeviceExtension + 4) == 1953656900 && *((_DWORD *)DeviceExtension + 5) == 6 )
     {
-      v11 = DpiGdoDispatchGdiPnp((__int64)a1, (__int64)Tag);
+      v11 = DpiGdoDispatchGdiPnp(a1, Tag);
     }
     goto LABEL_19;
   }

@@ -91,7 +91,7 @@ __int64 __fastcall CDUIViewFrame::SetLayoutDefinition(
     McGenEventWrite_EtwEventWriteTransfer((__int64)this, &ExplorerTemplates_ChangeNotify_Start, a3, 1u, &v51);
   }
   v5 = 0;
-  DisableAnimations();
+  DisableAnimations(this, a2, a3);
   SendMessageW(*((HWND *)this + 10), 0xBu, 0LL, 0LL);
   v49 = *((_QWORD *)this + 14);
   v50 = 0;
@@ -249,7 +249,7 @@ LABEL_37:
     LOBYTE(v29) = 1;
     DirectUI::Element::DestroyAll(*((_QWORD *)this + 14), v29);
     *((_QWORD *)this + 17) = 0LL;
-    SafeRelease<IViewSettings>((__int64 *)this + 33);
+    SafeRelease<IViewSettings>((IUnknown *)this + 33);
     v30 = *((_QWORD *)this + 27);
     *((_QWORD *)this + 27) = 0LL;
     *((_QWORD *)this + 28) = v30;

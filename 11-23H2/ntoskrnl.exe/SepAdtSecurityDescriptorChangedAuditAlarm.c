@@ -16,7 +16,7 @@
  */
 
 void __fastcall SepAdtSecurityDescriptorChangedAuditAlarm(
-        __int64 *a1,
+        struct _SECURITY_SUBJECT_CONTEXT *a1,
         unsigned __int16 *a2,
         unsigned __int16 *a3,
         unsigned __int16 *a4,
@@ -32,7 +32,7 @@ void __fastcall SepAdtSecurityDescriptorChangedAuditAlarm(
   int v16; // edx
   int v17; // edx
   int v18; // eax
-  __int64 v19; // rax
+  _QWORD *ClientToken; // rax
   int v20; // eax
   int v21; // eax
   bool IsKernelHandle; // al
@@ -89,16 +89,16 @@ void __fastcall SepAdtSecurityDescriptorChangedAuditAlarm(
     LODWORD(Src[7]) = 1;
     HIDWORD(Src[7]) = v17;
     HIDWORD(Src[3]) = 4 * v18 + 8;
-    v19 = *a1;
+    ClientToken = a1->ClientToken;
     Src[10] = a2;
     Src[11] = 0x800000005LL;
-    if ( v19 )
+    if ( ClientToken )
     {
-      Src[12] = *(_QWORD *)(v19 + 24);
+      Src[12] = ClientToken[3];
     }
     else
     {
-      Src[12] = *(_QWORD *)(a1[2] + 24);
+      Src[12] = *((_QWORD *)a1->PrimaryToken + 3);
     }
     v20 = *a3 + 16;
     LODWORD(Src[15]) = 1;

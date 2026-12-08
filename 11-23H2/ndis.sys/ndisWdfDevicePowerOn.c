@@ -118,7 +118,7 @@ void __fastcall ndisWdfDevicePowerOn(struct _NDIS_MINIPORT_BLOCK *a1)
       1,
       1);
   }
-  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)&a1->MiniportOwner);
+  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(&a1->MiniportOwner);
   ndisIssueNetEventSetPowerEvent(a1, PowerDeviceD0, 0);
   ndisNotifyDevicePowerStateChange(a1, NdisDeviceStateD0);
   if ( (a1->PnPFlags & 0x10000000) != 0 && (a1->Flags & 0x20000000) != 0 )

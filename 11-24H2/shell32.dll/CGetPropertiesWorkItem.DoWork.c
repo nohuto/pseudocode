@@ -92,9 +92,7 @@ LABEL_18:
       LODWORD(v12.Ptr) = 2;
       v10[0] = 0;
     }
-    StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
-      v10,
-      (int *)&v12);
+    StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(v10, &v12);
   }
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
   {

@@ -23,7 +23,7 @@ char __fastcall COcclusionContext::NodeIntersectsOcclusionRegion(
   unsigned int v9; // eax
   __m128 v10; // xmm2
   int v11; // eax
-  char *v12; // rcx
+  __m128 *v12; // rcx
   __int64 v13; // rdx
   __int64 v14; // r8
   __int64 v15; // r9
@@ -60,7 +60,7 @@ char __fastcall COcclusionContext::NodeIntersectsOcclusionRegion(
   float v47; // [rsp+30h] [rbp-D0h]
   float v48; // [rsp+30h] [rbp-D0h]
   float v49; // [rsp+30h] [rbp-D0h]
-  __m128i X; // [rsp+38h] [rbp-C8h] BYREF
+  __m128 X; // [rsp+38h] [rbp-C8h] BYREF
   __int64 v51; // [rsp+48h] [rbp-B8h]
   _DWORD *v52; // [rsp+50h] [rbp-B0h]
   _DWORD v53[18]; // [rsp+58h] [rbp-A8h] BYREF
@@ -93,48 +93,48 @@ char __fastcall COcclusionContext::NodeIntersectsOcclusionRegion(
   v11 = *((_DWORD *)this + 8);
   v51 = 0LL;
   X = 0LL;
-  v12 = v11 ? (char *)this[3] + 68 * (unsigned int)(v11 - 1) : (char *)&CMILMatrix::Identity;
-  CMILMatrix::Transform3DBoundsHelper<1>((__int64)v12, v54.m128_f32, (float *)X.m128i_i32);
-  v16 = (__m128i)X.m128i_u32[2];
-  v17 = (__m128i)X.m128i_u32[0];
-  if ( *(float *)&X.m128i_i32[2] <= *(float *)X.m128i_i32 )
+  v12 = v11 ? (__m128 *)((char *)this[3] + 68 * (unsigned int)(v11 - 1)) : (__m128 *)&CMILMatrix::Identity;
+  CMILMatrix::Transform3DBoundsHelper<1>((__int64)v12, v54.m128_f32, X.m128_f32);
+  v16 = (__m128i)X.m128_u32[2];
+  v17 = (__m128i)X.m128_u32[0];
+  if ( X.m128_f32[2] <= X.m128_f32[0] )
   {
     goto LABEL_62;
   }
-  v18 = (__m128i)X.m128i_u32[3];
-  v19 = (__m128i)X.m128i_u32[1];
-  if ( *(float *)&X.m128i_i32[3] <= *(float *)&X.m128i_i32[1] )
+  v18 = (__m128i)X.m128_u32[3];
+  v19 = (__m128i)X.m128_u32[1];
+  if ( X.m128_f32[3] <= X.m128_f32[1] )
   {
     goto LABEL_62;
   }
   v20 = *((_DWORD *)this + 32);
   if ( v20 )
   {
-    X = (__m128i)this[15][v20 - 1];
-    v21 = X;
-    if ( *(float *)v17.m128i_i32 > *(float *)X.m128i_i32 )
+    X = this[15][v20 - 1];
+    v21 = (__m128i)X;
+    if ( *(float *)v17.m128i_i32 > X.m128_f32[0] )
     {
       v21 = v17;
     }
-    v10 = (__m128)X.m128i_u32[1];
-    v22 = *(float *)&X.m128i_i32[1];
-    if ( *(float *)v19.m128i_i32 > *(float *)&X.m128i_i32[1] )
+    v10 = (__m128)X.m128_u32[1];
+    v22 = X.m128_f32[1];
+    if ( *(float *)v19.m128i_i32 > X.m128_f32[1] )
     {
       v10 = (__m128)v19;
       v22 = *(float *)v19.m128i_i32;
     }
-    v23 = *(float *)&X.m128i_i32[2];
-    v24 = (__m128i)X.m128i_u32[2];
-    v25 = (__m128i)X.m128i_u32[2];
-    if ( *(float *)&X.m128i_i32[2] > *(float *)v16.m128i_i32 )
+    v23 = X.m128_f32[2];
+    v24 = (__m128i)X.m128_u32[2];
+    v25 = (__m128i)X.m128_u32[2];
+    if ( X.m128_f32[2] > *(float *)v16.m128i_i32 )
     {
       v23 = *(float *)v16.m128i_i32;
       v24 = v16;
       v25 = v16;
     }
-    v26 = (__m128i)X.m128i_u32[3];
+    v26 = (__m128i)X.m128_u32[3];
     v16 = v24;
-    if ( *(float *)&X.m128i_i32[3] > *(float *)v18.m128i_i32 )
+    if ( X.m128_f32[3] > *(float *)v18.m128i_i32 )
     {
       v26 = v18;
       v16 = v25;
@@ -150,11 +150,11 @@ char __fastcall COcclusionContext::NodeIntersectsOcclusionRegion(
     {
       v18 = v26;
     }
-    X.m128i_i64[0] = __PAIR64__(v10.m128_u32[0], v21.m128i_u32[0]);
+    X.m128_u64[0] = __PAIR64__(v10.m128_u32[0], v21.m128i_u32[0]);
     v17 = v21;
     v19 = (__m128i)v10;
   }
-  X.m128i_i64[1] = __PAIR64__(v18.m128i_u32[0], v16.m128i_u32[0]);
+  X.m128_u64[1] = __PAIR64__(v18.m128i_u32[0], v16.m128i_u32[0]);
   if ( *(float *)v16.m128i_i32 <= *(float *)v17.m128i_i32 || *(float *)v18.m128i_i32 <= *(float *)v19.m128i_i32 )
   {
     goto LABEL_62;
@@ -176,7 +176,7 @@ char __fastcall COcclusionContext::NodeIntersectsOcclusionRegion(
   }
   else
   {
-    this[159][*((unsigned int *)this + 320)] = (__m128)X;
+    this[159][*((unsigned int *)this + 320)] = X;
     v27 = *((_DWORD *)this + 323);
     if ( v27 <= ++*((_DWORD *)this + 320) )
     {

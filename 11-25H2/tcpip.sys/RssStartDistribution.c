@@ -12,7 +12,7 @@ __int64 RssStartDistribution()
 {
   int BitMap; // ebx
   __int64 v1; // rdx
-  PVOID v2; // rdx
+  RTL_BITMAP *v2; // rdx
   unsigned int i; // edi
   unsigned __int16 v4; // cx
   unsigned int v5; // ebx
@@ -53,13 +53,13 @@ __int64 RssStartDistribution()
         qword_14022D9A8 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 4LL * (unsigned int)RssMaxProcessorCount, 'pssR');
         if ( qword_14022D9A8 )
         {
-          BitMap = RssAllocateBitMap((__int64)&BitMapHeader, v1, 0x70737352u);
+          BitMap = RssAllocateBitMap(&BitMapHeader, v1, 0x70737352u);
           if ( BitMap < 0 )
           {
             goto LABEL_32;
           }
           qword_14022D8F8 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 16LL * (unsigned __int16)word_14022D69C, 'pssR');
-          v2 = qword_14022D8F8;
+          v2 = (RTL_BITMAP *)qword_14022D8F8;
           if ( qword_14022D8F8 )
           {
             for ( i = 0; ; ++i )
@@ -69,12 +69,12 @@ __int64 RssStartDistribution()
               {
                 break;
               }
-              BitMap = RssAllocateBitMap((__int64)v2 + 16 * i, (__int64)v2, 0x70737352u);
+              BitMap = RssAllocateBitMap(&v2[i], (__int64)v2, 0x70737352u);
               if ( BitMap < 0 )
               {
                 goto LABEL_32;
               }
-              v2 = qword_14022D8F8;
+              v2 = (RTL_BITMAP *)qword_14022D8F8;
             }
             v5 = 0;
             if ( RssActiveProcessorCount )

@@ -31,5 +31,5 @@ __int64 PopClearTransitionCheckpoints()
     *(_QWORD *)(v1 + 8) = &PopTransitionCheckpoints;
     ExFreePoolWithTag(v0, 'PCKP');
   }
-  return PopReleaseRwLock(&PopTransitionCheckpointLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopTransitionCheckpointLock);
 }

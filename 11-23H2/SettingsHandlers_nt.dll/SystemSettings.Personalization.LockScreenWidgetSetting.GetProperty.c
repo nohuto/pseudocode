@@ -509,7 +509,7 @@ LABEL_134:
           *((float *)&v73 + 1) = FLOAT_462_0;
         }
         winrt::Windows::UI::ViewManagement::UISettings::UISettings(&v77);
-        v23 = (winrt::impl::consume_Windows_UI_ViewManagement_IUISettings2<winrt::Windows::UI::ViewManagement::UISettings>::TextScaleFactor((__int64 *)&v77)
+        v23 = (winrt::impl::consume_Windows_UI_ViewManagement_IUISettings2<winrt::Windows::UI::ViewManagement::UISettings>::TextScaleFactor(&v77)
              - 1.0)
             * 0.5
             + 1.0;

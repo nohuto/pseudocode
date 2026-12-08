@@ -8,11 +8,11 @@
  *     RtlpDeCommitQueryDebugInfo
  */
 
-__int64 __fastcall AVrfpQueryProcessVerifierOptions(_QWORD *a1)
+__int64 __fastcall AVrfpQueryProcessVerifierOptions(PRTL_DEBUG_INFORMATION a1)
 {
   int v3; // r10d
   char *DebugInfo; // rax
-  __int64 v5; // rbx
+  _RTL_PROCESS_VERIFIER_OPTIONS *v5; // rbx
   unsigned int v6; // ecx
   unsigned int v7; // [rsp+38h] [rbp+10h] BYREF
   unsigned int v8; // [rsp+40h] [rbp+18h] BYREF
@@ -26,7 +26,7 @@ __int64 __fastcall AVrfpQueryProcessVerifierOptions(_QWORD *a1)
   if ( v3 == -1073741820 )
   {
     DebugInfo = RtlpCommitQueryDebugInfo(a1, v7);
-    v5 = (__int64)DebugInfo;
+    v5 = (_RTL_PROCESS_VERIFIER_OPTIONS *)DebugInfo;
     if ( DebugInfo )
     {
       v6 = v7;
@@ -36,11 +36,11 @@ __int64 __fastcall AVrfpQueryProcessVerifierOptions(_QWORD *a1)
       v3 = ((__int64 (__fastcall *)(_QWORD, unsigned int *, char *))qword_1801812E8)(0LL, &v8, DebugInfo);
       if ( v3 >= 0 )
       {
-        a1[18] = v5;
+        a1->VerifierOptions = v5;
       }
       else
       {
-        RtlpDeCommitQueryDebugInfo((__int64)a1, v5, v7);
+        RtlpDeCommitQueryDebugInfo(a1, (__int64)v5, v7);
       }
     }
     else

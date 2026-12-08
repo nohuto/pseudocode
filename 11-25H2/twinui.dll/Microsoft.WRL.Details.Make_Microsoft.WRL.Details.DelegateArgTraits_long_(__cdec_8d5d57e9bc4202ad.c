@@ -11,7 +11,7 @@
 
 __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IDataTransferBrokerFetchHandler::___void__noexcept_::DelegateInvokeHelper_IDataTransferBrokerFetchHandler__lambda_b0b00bc5e89a884dcd0ae52fe8f23c0b___1___lambda_b0b00bc5e89a884dcd0ae52fe8f23c0b___(
         __int64 *a1,
-        _QWORD *a2)
+        _EVENT_DATA_DESCRIPTOR *a2)
 {
   void *v4; // rax
   _QWORD *v5; // rbx
@@ -25,7 +25,7 @@ __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::Deleg
   if ( v4 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IDataTransferBrokerFetchHandler>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IDataTransferBrokerFetchHandler>((__int64)v4);
-    v5[2] = *a2;
+    v5[2] = a2->Ptr;
     *v5 = off_1804033F0;
     if ( *a1 )
     {

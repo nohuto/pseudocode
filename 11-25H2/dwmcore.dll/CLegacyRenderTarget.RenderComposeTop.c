@@ -101,7 +101,7 @@ __int64 __fastcall CLegacyRenderTarget::RenderComposeTop(
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v19, 0x546u, 0LL);
       return v4;
     }
-    v20 = (__m128 *)(*(__int64 (__fastcall **)(__int8 *))(this[5].m128i_i64[1] + 64))(&this[5].m128i_i8[8]);
+    v20 = (__m128 *)(*(__int64 (__fastcall **)(unsigned __int64 *))(this[5].m128i_i64[1] + 64))(&this[5].m128i_u64[1]);
     v21 = CComposeTop::RenderWorker((__int64)a3, a2, v20, a3[2], &v38);
     v4 = v21;
     if ( v21 >= 0 )
@@ -152,7 +152,7 @@ __int64 __fastcall CLegacyRenderTarget::RenderComposeTop(
       (*(void (__fastcall **)(__int64, __m128 *))(*(_QWORD *)v29 + 112LL))(v29, &v42);
       this[2095].m128i_i8[0] = 1;
       CTargetDirtyBase<8>::AddTightDeviceDirtyRect((__int64)this[1926].m128i_i64, (unsigned int *)&v38, v26);
-      v30 = (*(__int64 (__fastcall **)(__int8 *))(this[5].m128i_i64[1] + 64))(&this[5].m128i_i8[8]);
+      v30 = (*(__int64 (__fastcall **)(unsigned __int64 *))(this[5].m128i_i64[1] + 64))(&this[5].m128i_u64[1]);
       v31 = *(__m128 *)(v30 + 16);
       v40[0] = *(__m128 *)v30;
       v32 = *(__m128 *)(v30 + 32);
@@ -185,7 +185,7 @@ LABEL_35:
     return v4;
   }
   TreeBounds = CMonitorTransform::GetTreeBounds((__int64)&this[1905].m128i_i64[1], (__int64)a2, (__int64)a3);
-  v10 = (__m128 *)(*(__int64 (__fastcall **)(__int8 *))(this[5].m128i_i64[1] + 64))(&this[5].m128i_i8[8]);
+  v10 = (__m128 *)(*(__int64 (__fastcall **)(unsigned __int64 *))(this[5].m128i_i64[1] + 64))(&this[5].m128i_u64[1]);
   v11 = CComposeTop::FullRender((CComposeTop *)a3, a2, v10, TreeBounds);
   v4 = v11;
   if ( v11 < 0 )

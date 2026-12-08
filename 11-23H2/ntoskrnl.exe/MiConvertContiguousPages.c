@@ -25,10 +25,10 @@ __int64 __fastcall MiConvertContiguousPages(unsigned __int64 *a1, __int64 a2, in
   unsigned __int64 v15; // rax
   unsigned __int64 v16; // r9
   unsigned __int64 *v17; // r10
-  unsigned __int64 v18; // rcx
-  unsigned __int64 v19; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v18; // rcx
+  _SLIST_ENTRY v19; // [rsp+50h] [rbp+8h] BYREF
 
-  v19 = 0LL;
+  v19.Next = 0LL;
   v5 = 1;
   MiSetOriginalPtePfnFromFreeList(&v19);
   v6 = 0LL;
@@ -63,7 +63,7 @@ __int64 __fastcall MiConvertContiguousPages(unsigned __int64 *a1, __int64 a2, in
       }
       else
       {
-        v13 = v19 & -(__int64)v11;
+        v13 = (__int64)v19.Next & -(__int64)v11;
         a1[2] = v13;
         if ( IsFreeZeroPfnCold )
         {
@@ -80,7 +80,7 @@ __int64 __fastcall MiConvertContiguousPages(unsigned __int64 *a1, __int64 a2, in
       {
         v16 = *v6;
         v17 = (unsigned __int64 *)v6[2];
-        v18 = v19 & -(__int64)((*v6 & 1) != 0);
+        v18 = (__int64)v19.Next & -(__int64)((*v6 & 1) != 0);
         v6[2] = v18;
         if ( (v16 & 2) != 0 )
         {

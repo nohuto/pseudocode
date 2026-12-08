@@ -11,7 +11,7 @@
  *     _UpgradeDispModeFlags
  */
 
-__int64 __fastcall MODE_UNION_LIST::AddUniqueMode(MODE_UNION_LIST *this, struct _D3DKMT_DISPLAYMODE *a2)
+__int64 __fastcall MODE_UNION_LIST::AddUniqueMode(MODE_UNION_LIST *this, const struct _D3DKMT_DISPLAYMODE *a2)
 {
   unsigned int v2; // ebx
   struct _D3DKMT_DISPLAYMODE *v5; // rax
@@ -29,7 +29,7 @@ __int64 __fastcall MODE_UNION_LIST::AddUniqueMode(MODE_UNION_LIST *this, struct 
     }
     else
     {
-      UpgradeDispModeFlags((__int64)v5, (__int64)a2);
+      UpgradeDispModeFlags(v5, (__int64)a2);
     }
   }
   else

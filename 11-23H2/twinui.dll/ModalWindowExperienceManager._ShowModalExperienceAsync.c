@@ -67,8 +67,8 @@ __int64 __fastcall ModalWindowExperienceManager::_ShowModalExperienceAsync(
         unsigned __int64 a7)
 {
   HWND v7; // r14
-  ModalExperienceDialog *v8; // r15
-  ModalWindowExperienceManager *v9; // r13
+  struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v8; // r15
+  const unsigned __int16 **v9; // r13
   const unsigned __int16 *v10; // rbx
   ViewInfo *v11; // rax
   ViewInfoAuto *v12; // rbx
@@ -123,7 +123,7 @@ __int64 __fastcall ModalWindowExperienceManager::_ShowModalExperienceAsync(
   __int64 v62; // rdx
   HSTRING_HEADER *v63; // rax
   struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v64; // rbx
-  __int64 (__fastcall *v65)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, ModalWindowExperienceManager **); // rdi
+  __int64 (__fastcall *v65)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, const unsigned __int16 ***); // rdi
   int v66; // eax
   __int64 v67; // rdx
   __int64 v68; // rcx
@@ -166,14 +166,14 @@ __int64 __fastcall ModalWindowExperienceManager::_ShowModalExperienceAsync(
   __int64 v106; // [rsp+40h] [rbp-3D8h] BYREF
   _BYTE v107[8]; // [rsp+48h] [rbp-3D0h] BYREF
   __int64 v108; // [rsp+50h] [rbp-3C8h] BYREF
-  ModalExperienceDialog *v109; // [rsp+58h] [rbp-3C0h] BYREF
+  struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v109; // [rsp+58h] [rbp-3C0h] BYREF
   char v110; // [rsp+60h] [rbp-3B8h] BYREF
   char v111; // [rsp+61h] [rbp-3B7h]
   struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v112; // [rsp+68h] [rbp-3B0h] BYREF
   struct ViewInfo *v113[2]; // [rsp+70h] [rbp-3A8h] BYREF
   __int64 v114; // [rsp+80h] [rbp-398h] BYREF
   __int64 v115; // [rsp+88h] [rbp-390h] BYREF
-  ModalWindowExperienceManager *v116; // [rsp+90h] [rbp-388h] BYREF
+  const unsigned __int16 **v116; // [rsp+90h] [rbp-388h] BYREF
   __int128 v117; // [rsp+98h] [rbp-380h] BYREF
   char v118; // [rsp+A8h] [rbp-370h]
   struct IUnknown **v119; // [rsp+B0h] [rbp-368h] BYREF
@@ -188,7 +188,7 @@ __int64 __fastcall ModalWindowExperienceManager::_ShowModalExperienceAsync(
   int v128; // [rsp+E4h] [rbp-334h]
   __int64 v129; // [rsp+E8h] [rbp-330h]
   unsigned __int64 v130; // [rsp+F0h] [rbp-328h]
-  ViewInfo *v131; // [rsp+F8h] [rbp-320h] BYREF
+  void *v131; // [rsp+F8h] [rbp-320h] BYREF
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+100h] [rbp-318h] BYREF
   volatile int *v133; // [rsp+108h] [rbp-310h]
   __int128 v134; // [rsp+110h] [rbp-308h]
@@ -215,8 +215,8 @@ __int64 __fastcall ModalWindowExperienceManager::_ShowModalExperienceAsync(
   v123 = a4;
   v7 = (HWND)a3;
   v8 = a2;
-  v9 = (ModalWindowExperienceManager *)this;
-  v116 = (ModalWindowExperienceManager *)this;
+  v9 = this;
+  v116 = this;
   v133 = (volatile int *)this;
   v120 = a2;
   v112 = a2;
@@ -304,7 +304,7 @@ LABEL_15:
     goto LABEL_15;
   }
   v106 = 0LL;
-  wil::EnterCriticalSection(&lpCriticalSection, (_RTL_CRITICAL_SECTION *)((char *)v9 + 336));
+  wil::EnterCriticalSection(&lpCriticalSection, (_RTL_CRITICAL_SECTION *)(v9 + 42));
   Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>::operator=(&v106, (__int64 *)v9 + 56);
   try
   {
@@ -427,7 +427,7 @@ LABEL_32:
     if ( v31 >= 0 )
     {
       *((_BYTE *)v113[0] + 108) = 1;
-      v31 = ModalWindowExperienceManager::_RegisterForHookService(v9);
+      v31 = ModalWindowExperienceManager::_RegisterForHookService((ModalWindowExperienceManager *)v9);
       v32 = retaddr;
       if ( v31 >= 0 )
       {
@@ -472,7 +472,7 @@ LABEL_49:
   v109 = v8;
   if ( v112 )
   {
-    (*(void (__fastcall **)(ModalExperienceDialog *))(*(_QWORD *)v8 + 8LL))(v8);
+    (*(void (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *))(*(_QWORD *)v8 + 8LL))(v8);
   }
   v108 = 0LL;
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions>::As<Windows::Foundation::Collections::IPropertySet>(
@@ -621,7 +621,7 @@ LABEL_74:
     Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>(&v114);
   }
   v52 = ModalWindowExperienceManager::_ChangeExperiencePropertiesForView(
-          v9,
+          (ModalWindowExperienceManager *)v9,
           (struct IApplicationFrameWrapper **)v113[0],
           v8,
           1);
@@ -736,7 +736,7 @@ LABEL_94:
     }
     v116 = 0LL;
     v64 = v112;
-    v65 = *(__int64 (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, ModalWindowExperienceManager **))(*(_QWORD *)v112 + 144LL);
+    v65 = *(__int64 (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, const unsigned __int16 ***))(*(_QWORD *)v112 + 144LL);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v116);
     v66 = v65(v64, &v116);
     v13 = v66;
@@ -752,17 +752,14 @@ LABEL_103:
       Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)&v116);
       goto LABEL_94;
     }
-    v66 = (*(__int64 (__fastcall **)(ModalWindowExperienceManager *, __int64, __int64))(*(_QWORD *)v116 + 48LL))(
-            v116,
-            1LL,
-            1LL);
+    v66 = (*((__int64 (__fastcall **)(const unsigned __int16 **, __int64, __int64))*v116 + 6))(v116, 1LL, 1LL);
     v13 = v66;
     if ( v66 < 0 )
     {
       v67 = 1699LL;
       goto LABEL_103;
     }
-    v66 = (*(__int64 (__fastcall **)(ModalWindowExperienceManager *, _QWORD))(*(_QWORD *)v116 + 32LL))(v116, 0LL);
+    v66 = (*((__int64 (__fastcall **)(const unsigned __int16 **, _QWORD))*v116 + 4))(v116, 0LL);
     v13 = v66;
     if ( v66 < 0 )
     {
@@ -772,11 +769,16 @@ LABEL_103:
     Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)&v116);
     Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)&v112);
   }
-  if ( (*(int (__fastcall **)(ModalExperienceDialog *, unsigned int *))(*(_QWORD *)v8 + 120LL))(v8, &v127) >= 0 && v127 )
+  if ( (*(int (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, unsigned int *))(*(_QWORD *)v8 + 120LL))(
+         v8,
+         &v127) >= 0
+    && v127 )
   {
     ModalWindowExperienceManager::_KeepAppAlive(v68, (__int64)v113[0], v127);
   }
-  if ( (*(int (__fastcall **)(ModalExperienceDialog *, char *))(*(_QWORD *)v8 + 136LL))(v8, &v110) < 0
+  if ( (*(int (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, char *))(*(_QWORD *)v8 + 136LL))(
+         v8,
+         &v110) < 0
     || (v69 = 1, !v110) )
   {
     v69 = 0;
@@ -819,7 +821,9 @@ LABEL_103:
     3u,
     v76);
   v107[0] = 0;
-  (*(void (__fastcall **)(ModalExperienceDialog *, _BYTE *))(*(_QWORD *)v8 + 152LL))(v8, v107);
+  (*(void (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, _BYTE *))(*(_QWORD *)v8 + 152LL))(
+    v8,
+    v107);
   v80 = v107[0] != 0;
   v121 = v80;
   if ( v111 )

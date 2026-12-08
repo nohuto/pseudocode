@@ -36,14 +36,14 @@ __int64 __fastcall HOSTVMMONITORMAPPING::AddMapping(
   int SourceConnectedToTargetInClientVidPn; // r15d
   int v7; // ebx
   unsigned int v8; // r12d
-  _QWORD *v9; // rax
-  PVOID v10; // rsi
+  HOSTVMMONITORMAPPING **v9; // rax
+  HOSTVMMONITORMAPPING **v10; // rsi
   HOSTVMMONITORMAPPING *v11; // r9
   unsigned int v12; // edx
   char v13; // r8
   HOSTVMMONITORMAPPING *v14; // rcx
   struct DXGADAPTER *v15; // r14
-  KSPIN_LOCK v16; // rax
+  HOSTVMMONITORMAPPING *v16; // rax
   __int64 v17; // rdx
   __int64 v18; // rcx
   __int64 v19; // r8
@@ -119,7 +119,7 @@ LABEL_44:
     WdLogGlobalForLineNumber = 355;
     goto LABEL_44;
   }
-  v9 = operator new(0x60uLL, 0x4B677844u, POOL_FLAG_NON_PAGED);
+  v9 = (HOSTVMMONITORMAPPING **)operator new(0x60uLL, 0x4B677844u, POOL_FLAG_NON_PAGED);
   v10 = v9;
   if ( !v9 )
   {
@@ -171,14 +171,14 @@ LABEL_44:
       *((_OWORD *)v10 + 1) = *(_OWORD *)a2;
       *((_OWORD *)v10 + 2) = *((_OWORD *)a2 + 1);
       *((_OWORD *)v10 + 3) = *((_OWORD *)a2 + 2);
-      v16 = *(_QWORD *)this;
+      v16 = *(HOSTVMMONITORMAPPING **)this;
       if ( *(HOSTVMMONITORMAPPING **)(*(_QWORD *)this + 8LL) != this )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)v10 = v16;
-      *((_QWORD *)v10 + 1) = this;
-      *(_QWORD *)(v16 + 8) = v10;
+      *v10 = v16;
+      v10[1] = this;
+      *((_QWORD *)v16 + 1) = v10;
       *(_QWORD *)this = v10;
     }
     v7 = SourceConnectedToTargetInClientVidPn;
@@ -187,8 +187,8 @@ LABEL_44:
       v29 = *((_OWORD *)v10 + 1);
       v30 = *((_OWORD *)v10 + 2);
       v31 = *((_OWORD *)v10 + 3);
-      DXGADAPTER_REFERENCE::Assign((DXGADAPTER **)v10 + 9, v15);
-      if ( *((_QWORD *)v10 + 6) )
+      DXGADAPTER_REFERENCE::Assign(v10 + 9, v15);
+      if ( v10[6] )
       {
         DXGADAPTER::IncrementVSyncWaiter(v15, v8);
       }
@@ -197,7 +197,7 @@ LABEL_44:
   DXGAUTOSPINLOCK::~DXGAUTOSPINLOCK((DXGAUTOSPINLOCK *)v32);
   if ( v7 < 0 )
   {
-    HOST_VMMONITOR_MAPPING_ENTRY::`scalar deleting destructor'((DXGADAPTER **)v10);
+    HOST_VMMONITOR_MAPPING_ENTRY::`scalar deleting destructor'(v10);
   }
   DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v27);
   if ( v7 >= 0 && (_QWORD)v31 )

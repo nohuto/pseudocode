@@ -106,7 +106,7 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   }
   KeInitializeApc(
     a1 + 648,
-    a1,
+    (struct _KTHREAD *)a1,
     0,
     (__int64)xHalTimerWatchdogStop,
     (__int64)xHalTimerWatchdogStop,
@@ -224,7 +224,15 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
       KiInitializeContextThread(a1, a2);
     }
     *(_DWORD *)(a1 + 1100) = (*v7 & 0x400) == 0 ? 0xAAAAAAAA : 0;
-    KeInitializeApc(a1 + 1824, a1, 0, (__int64)xHalTimerWatchdogStop, 0LL, (__int64)KiUpdateTebApc, 0, a1);
+    KeInitializeApc(
+      a1 + 1824,
+      (struct _KTHREAD *)a1,
+      0,
+      (__int64)xHalTimerWatchdogStop,
+      0LL,
+      (__int64)KiUpdateTebApc,
+      0,
+      a1);
     KernelStack = 0;
   }
 LABEL_25:

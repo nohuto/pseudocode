@@ -239,7 +239,7 @@ LABEL_6:
   *(_OWORD *)&v125[0].unused = PKEY_Tile_Background;
   As = wil::PropertyStoreHelperBase<IPropertyStore>::GetAsUInt32<_tagpropertykey>(
          &v108,
-         (__int128 *)&v125[0].unused,
+         (PROPERTYKEY *)v125,
          (ULONG *)a3 + 3);
   v9 = As;
   if ( As < 0 )

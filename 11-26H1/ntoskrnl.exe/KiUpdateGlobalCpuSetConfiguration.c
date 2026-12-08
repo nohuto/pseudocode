@@ -30,7 +30,7 @@ __int64 __fastcall KiUpdateGlobalCpuSetConfiguration(__int64 *a1)
   struct _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // rdi
   struct _KPRCB *v4; // rsi
   __int64 CurrentThread; // rbx
-  int v6; // r13d
+  unsigned int Value; // r13d
   char v7; // r14
   __int64 v8; // rcx
   char v9; // r9
@@ -42,7 +42,7 @@ __int64 __fastcall KiUpdateGlobalCpuSetConfiguration(__int64 *a1)
   __int64 *v15; // r8
   __int64 v17; // rcx
   char v18; // al
-  char v19; // al
+  int v19; // eax
   __int64 v20; // rcx
   struct _KI_RESCHEDULE_CONTEXT_ENTRY *v21; // r9
   unsigned __int8 AllCompareThreadStateFlags; // dl
@@ -62,7 +62,7 @@ __int64 __fastcall KiUpdateGlobalCpuSetConfiguration(__int64 *a1)
   __int64 j; // rsi
   _KTHREAD *NextThread; // rax
   char v39; // [rsp+88h] [rbp+50h]
-  int v40; // [rsp+90h] [rbp+58h] BYREF
+  _KSCHEDULING_GROUP_POLICY v40; // [rsp+90h] [rbp+58h] BYREF
   __int64 v41; // [rsp+98h] [rbp+60h] BYREF
 
   CurrentPrcb = KeGetCurrentPrcb();
@@ -78,7 +78,7 @@ __int64 __fastcall KiUpdateGlobalCpuSetConfiguration(__int64 *a1)
     v4->IdleThread->AffinityVersion = KiCpuSetSequence;
     while ( 1 )
     {
-      KiAcquirePrcbLocksForIsolationUnit((__int64)v4, 1, &v41);
+      KiAcquirePrcbLocksForIsolationUnit(v4, 1, &v41);
       CurrentThread = (__int64)v4->CurrentThread;
       if ( !_interlockedbittestandset64((volatile signed __int32 *)(CurrentThread + 64), 0LL) )
       {
@@ -86,16 +86,16 @@ __int64 __fastcall KiUpdateGlobalCpuSetConfiguration(__int64 *a1)
       }
       _InterlockedAdd16((volatile signed __int16 *)(CurrentThread + 868), 1u);
       KiReleasePrcbLocksForIsolationUnit(&v41);
-      v40 = 0;
+      v40.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(CurrentThread + 64), 0LL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v40);
+          KeYieldProcessorEx(&v40);
         }
         while ( *(_QWORD *)(CurrentThread + 64) );
       }
-      KiAcquirePrcbLocksForIsolationUnit((__int64)v4, 1, &v41);
+      KiAcquirePrcbLocksForIsolationUnit(v4, 1, &v41);
       _InterlockedDecrement16((volatile signed __int16 *)(CurrentThread + 868));
       if ( (_KTHREAD *)CurrentThread == v4->CurrentThread )
       {
@@ -104,11 +104,11 @@ __int64 __fastcall KiUpdateGlobalCpuSetConfiguration(__int64 *a1)
       KiReleasePrcbLocksForIsolationUnit(&v41);
       *(_QWORD *)(CurrentThread + 64) = 0LL;
     }
-    KiStartRescheduleContext((__int64)StaticRescheduleContext, &v41, CurrentThread);
-    v40 = *(_DWORD *)(CurrentThread + 588);
-    v6 = v40;
+    KiStartRescheduleContext(StaticRescheduleContext, &v41, CurrentThread);
+    v40.Value = *(_DWORD *)(CurrentThread + 588);
+    Value = v40.Value;
     v7 = 0;
-    if ( !KiIsThreadStateControlledByProcessor(CurrentThread, (__int64)v4) )
+    if ( !KiIsThreadStateControlledByProcessor(CurrentThread, v4) )
     {
       goto LABEL_9;
     }
@@ -117,20 +117,20 @@ __int64 __fastcall KiUpdateGlobalCpuSetConfiguration(__int64 *a1)
       goto LABEL_9;
     }
     v18 = KiComputeThreadAffinity(v17);
-    v6 = *(_DWORD *)(CurrentThread + 588);
+    Value = *(_DWORD *)(CurrentThread + 588);
     v39 = v18 & ((WORD2(PerfGlobalGroupMask[0]) & 0x1000) != 0);
     if ( (unsigned int)KeCheckProcessorAffinityEx(*(unsigned __int16 **)(CurrentThread + 576), v4->Number) )
     {
       goto LABEL_9;
     }
-    v19 = *(_BYTE *)(CurrentThread + 388);
-    if ( v19 == 2 )
+    v19 = *(unsigned __int8 *)(CurrentThread + 388);
+    if ( (_BYTE)v19 == 2 )
     {
       _interlockedbittestandset((volatile signed __int32 *)(CurrentThread + 120), 0xCu);
     }
-    else if ( v19 != 3 )
+    else if ( (_BYTE)v19 != 3 )
     {
-      if ( v19 == 5 )
+      if ( (_BYTE)v19 == 5 )
       {
         *(_BYTE *)(CurrentThread + 112) |= 8u;
       }
@@ -210,7 +210,7 @@ LABEL_36:
     }
     v9 = 0;
 LABEL_12:
-    v10 = (xmmword_140FC1C10 & 0x8000000) != 0 && v40 != v6;
+    v10 = (xmmword_140FC1C10 & 0x8000000) != 0 && v40.Value != Value;
     if ( v39 || v10 )
     {
       _InterlockedAdd16((volatile signed __int16 *)(CurrentThread + 868), 1u);
@@ -262,7 +262,7 @@ LABEL_18:
 LABEL_54:
         if ( (xmmword_140FC1C10 & 0x8000000) != 0 )
         {
-          EtwTraceIdealProcessor(CurrentThread, 0x546u, v40, v6);
+          EtwTraceIdealProcessor(CurrentThread, 0x546u, v40.Value, Value);
         }
       }
       _InterlockedDecrement16((volatile signed __int16 *)(CurrentThread + 868));
@@ -275,5 +275,5 @@ LABEL_54:
 LABEL_23:
     v2 = (unsigned int)(v2 + 1);
   }
-  return KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+  return KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
 }

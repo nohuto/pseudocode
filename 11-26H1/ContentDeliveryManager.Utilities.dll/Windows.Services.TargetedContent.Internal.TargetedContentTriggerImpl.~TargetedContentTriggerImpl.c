@@ -12,7 +12,7 @@ void __fastcall Windows::Services::TargetedContent::Internal::TargetedContentTri
 {
   volatile int *v2; // rdx
 
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 24);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)this + 8);
   WindowsDeleteString(*((HSTRING *)this + 22));
   *((_QWORD *)this + 22) = 0LL;
   WindowsDeleteString(*((HSTRING *)this + 19));

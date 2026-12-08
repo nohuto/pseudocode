@@ -15,18 +15,18 @@
  *     ObReferenceObjectByHandle
  */
 
-int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, __int64 a2, __int64 a3, struct _FILE_OBJECT *a4)
+int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, IRP *a2, __int64 a3, struct _FILE_OBJECT *a4)
 {
   bool v4; // zf
   ACCESS_MASK v8; // edi
   HANDLE v10; // rsi
   int result; // eax
   void *v12; // rcx
-  __int64 v13; // r15
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // r15
   char v14; // al
   char v15; // cl
   PVOID *FileObjectExtension; // rax
-  __int64 v17; // rcx
+  struct _FILE_OBJECT *v17; // rcx
   _QWORD *v18; // r8
   NTSTATUS v19; // ebx
   struct _FILE_OBJECT *v20; // rdi
@@ -88,21 +88,21 @@ int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, __int64 a2, __int64 a3, str
       Handle = v10;
     }
   }
-  v13 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v27[0] = *(_WORD *)(a3 + 16);
   v27[1] = v27[0];
   v29 = a3 + 20;
   v14 = ~(unsigned __int8)(a4->Flags >> 11);
   ObjectAttributes.Length = 48;
   ObjectAttributes.RootDirectory = v10;
-  v15 = ~*(_BYTE *)(v13 - 70);
+  v15 = ~CurrentStackLocation[-1].Flags;
   v26 = 1LL;
   ObjectAttributes.ObjectName = (PUNICODE_STRING)v27;
   ObjectAttributes.Attributes = v14 & 0x40 | ((v15 & 1) << 10) | 0x200;
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
   DriverContext.Size = 40;
   memset(&DriverContext.Size + 1, 0, 22);
-  FileObjectExtension = (PVOID *)IopGetFileObjectExtension((__int64)a4, 1, 0LL);
+  FileObjectExtension = (PVOID *)IopGetFileObjectExtension(a4, 1, 0LL);
   if ( FileObjectExtension )
   {
     DriverContext.DeviceObjectHint = *FileObjectExtension;
@@ -122,7 +122,7 @@ int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, __int64 a2, __int64 a3, str
           0,
           CreateFileTypeNone,
           0LL,
-          ((*(_BYTE *)(v13 - 70) & 1) == 0) | 0x104,
+          ((CurrentStackLocation[-1].Flags & 1) == 0) | 0x104,
           &DriverContext);
   if ( v19 >= 0 )
   {
@@ -139,7 +139,7 @@ int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, __int64 a2, __int64 a3, str
       RelatedDeviceObject = IoGetRelatedDeviceObject(a4);
       if ( IoGetRelatedDeviceObject(v20) == RelatedDeviceObject )
       {
-        *(_QWORD *)(v13 - 48) = v20;
+        CurrentStackLocation[-1].Parameters.Read.ByteOffset.QuadPart = (LONGLONG)v20;
         v19 = 0;
         *a1 = FileHandle;
       }

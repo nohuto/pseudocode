@@ -6,18 +6,18 @@
  *     KiFlushReadyLists
  */
 
-__int64 __fastcall KiFlushPrcbReadyLists(__int64 a1, __int64 *a2)
+__int64 __fastcall KiFlushPrcbReadyLists(struct _KPRCB *a1, __int64 *a2)
 {
   __int64 result; // rax
 
-  KiFlushReadyLists(a1 + 33856, (unsigned int *)(a1 + 33752), a2, *(_QWORD *)(a1 + 36424));
+  KiFlushReadyLists((__int64)a1->DispatcherReadyListHead, &a1->ReadySummary, a2, a1->SharedReadyQueue);
   result = 0LL;
-  *(_DWORD *)(a1 + 34420) = 0;
-  *(_QWORD *)(a1 + 34424) = 0LL;
-  if ( !*(_QWORD *)(a1 + 33840) )
+  a1->ReadyThreadCount = 0;
+  a1->ReadyQueueExpectedRunTime = 0LL;
+  if ( !a1->ScbQueue.Root )
   {
-    result = *(_QWORD *)(a1 + 192);
-    _InterlockedAnd64((volatile signed __int64 *)(result + 384), ~*(_QWORD *)(a1 + 200));
+    result = (__int64)a1->SchedulerSubNode;
+    _InterlockedAnd64((volatile signed __int64 *)(result + 384), ~a1->GroupSetMember);
   }
   return result;
 }

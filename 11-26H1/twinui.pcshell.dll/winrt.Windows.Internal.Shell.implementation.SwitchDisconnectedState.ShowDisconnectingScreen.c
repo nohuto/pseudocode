@@ -34,10 +34,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchDisconnec
   __int64 v10; // [rsp+58h] [rbp-1h] BYREF
   __int64 v11; // [rsp+60h] [rbp+7h] BYREF
   _QWORD v12[9]; // [rsp+68h] [rbp+Fh] BYREF
-  RTL_SRWLOCK *v13; // [rsp+C0h] [rbp+67h] BYREF
+  POINT v13; // [rsp+C0h] [rbp+67h] BYREF
   _FILETIME v14; // [rsp+C8h] [rbp+6Fh] BYREF
   int v15; // [rsp+D0h] [rbp+77h] BYREF
-  volatile signed __int32 *v16; // [rsp+D8h] [rbp+7Fh] BYREF
+  struct IUnknown v16; // [rsp+D8h] [rbp+7Fh] BYREF
 
   v13 = 0LL;
   v3 = MonitorFromPoint(0LL, 1u);
@@ -45,13 +45,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchDisconnec
     `wil::Feature<__WilFeatureTraits_Feature_W365Switch_Disconnect_and_Signout>::GetImpl'::`2'::impl,
     1u,
     v4);
-  LODWORD(v13) = 0;
+  v13.x = 0;
   v5 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen(*a2, &v11);
   winrt::param::hstring::hstring((winrt::param::hstring *)v12, &pvData);
   v9 = 300000000LL;
   v14.dwLowDateTime = 3;
   v6 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-         (__int64 *)*a2,
+         (RTL_SRWLOCK *)*a2,
          &v10);
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
     (__int64 **)v6,
@@ -65,15 +65,15 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchDisconnec
     v12,
     (__int64)v3,
     1,
-    (int *)&v13);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v16);
+    &v13);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v16);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v11);
   v7 = (RTL_SRWLOCK *)*a2;
   v8 = winrt::clock::now(&v14);
-  wil::AcquireSRWLockExclusive(&v13, v7 + 2);
+  wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v13, v7 + 2);
   v7[5].Ptr = (PVOID)*v8;
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v13);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)&v13);
   winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenId(
     (RTL_SRWLOCK *)*a2,
     (const struct winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::TransitionScreenId *)&v15);

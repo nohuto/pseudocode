@@ -12,5 +12,5 @@ _QWORD *__fastcall wistd::__function::__func__lambda_383a1ad20d5032ad96979058c69
 {
   return wistd::__function::__func__lambda_383a1ad20d5032ad96979058c699feb6__void___cdecl_unsigned_long_const____::__func__lambda_383a1ad20d5032ad96979058c699feb6__void___cdecl_unsigned_long_const____(
            a2,
-           (_QWORD *)(a1 + 8));
+           (HSTRING_HEADER *)(a1 + 8));
 }

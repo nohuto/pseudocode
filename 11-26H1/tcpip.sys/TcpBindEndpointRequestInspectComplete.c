@@ -37,7 +37,7 @@
 
 void __fastcall TcpBindEndpointRequestInspectComplete(char *P, int a2, char a3, char *a4, __int64 a5)
 {
-  SOCKADDR_IN6_LH *p_a6; // rdi
+  const SOCKADDR_IN6 *p_a6; // rdi
   int v6; // esi
   __int64 v8; // rbx
   __int64 v9; // r12
@@ -138,7 +138,7 @@ void __fastcall TcpBindEndpointRequestInspectComplete(char *P, int a2, char a3, 
   unsigned __int128 v104; // [rsp+A0h] [rbp-21h] BYREF
   SOCKADDR_IN6_LH a6; // [rsp+B0h] [rbp-11h] BYREF
 
-  p_a6 = (SOCKADDR_IN6_LH *)a4;
+  p_a6 = (const SOCKADDR_IN6 *)a4;
   v6 = a2;
   memset(&a6, 0, sizeof(a6));
   if ( a2 < 0 )
@@ -159,7 +159,7 @@ void __fastcall TcpBindEndpointRequestInspectComplete(char *P, int a2, char a3, 
     }
     else
     {
-      p_a6 = (SOCKADDR_IN6_LH *)(P + 52);
+      p_a6 = (const SOCKADDR_IN6 *)(P + 52);
     }
   }
   v9 = 8LL;

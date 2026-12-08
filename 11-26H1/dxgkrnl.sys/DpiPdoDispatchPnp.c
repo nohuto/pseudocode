@@ -23,7 +23,7 @@ __int64 __fastcall DpiPdoDispatchPnp(PDEVICE_OBJECT Pdo, _IRP *Tag)
   char *DeviceExtension; // rbx
   __int64 MinorFunction; // rdx
   __int64 (__fastcall *v7)(PDEVICE_OBJECT, _IRP *); // rax
-  int Status; // edi
+  NTSTATUS Status; // edi
   __int64 v10; // r13
   __int64 v11; // rdi
   int v12; // eax
@@ -77,14 +77,14 @@ __int64 __fastcall DpiPdoDispatchPnp(PDEVICE_OBJECT Pdo, _IRP *Tag)
       v29 = *((_DWORD *)DeviceExtension + 126);
       v26 = 0;
       v30 = 0;
-      if ( !*(_QWORD *)(v11 + 256) || (int)DpiAcquireCoreSyncAccessSafe((__int64)Pdo, 1) < 0 )
+      if ( !*(_QWORD *)(v11 + 256) || (int)DpiAcquireCoreSyncAccessSafe(Pdo, 1) < 0 )
       {
         goto LABEL_13;
       }
       DxgkAcquireAdapterDdiSync(*(_QWORD *)(v10 + 4032), 1);
       Status = DpiDxgkDdiQueryInterface(v11, *((_QWORD *)DeviceExtension + 6), &SecurityContext);
       DxgkReleaseAdapterDdiSync(*(DXGADAPTER **)(v10 + 4032));
-      DpiReleaseCoreSyncAccessSafe((__int64)Pdo, 1, v13);
+      DpiReleaseCoreSyncAccessSafe(Pdo, 1, v13);
       if ( Status >= 0 )
       {
         CurrentStackLocation->Parameters.WMI.ProviderId = (ULONG_PTR)SecurityContext;
@@ -95,7 +95,7 @@ __int64 __fastcall DpiPdoDispatchPnp(PDEVICE_OBJECT Pdo, _IRP *Tag)
         goto LABEL_5;
       }
 LABEL_4:
-      if ( Status != -1073741637 )
+      if ( Status != STATUS_NOT_SUPPORTED )
       {
         goto LABEL_5;
       }
@@ -120,7 +120,7 @@ LABEL_13:
       case 2:
         if ( *((_DWORD *)DeviceExtension + 60) == 2 )
         {
-          DpiPdoHandleStopDevice((__int64)Pdo);
+          DpiPdoHandleStopDevice(Pdo);
         }
         v17 = (_IO_REMOVE_LOCK *)(DeviceExtension + 64);
         if ( DeviceExtension[509] )
@@ -209,7 +209,7 @@ LABEL_50:
       Status = 0;
       goto LABEL_5;
     case 0x16:
-      Status = -1073741823;
+      Status = STATUS_UNSUCCESSFUL;
       goto LABEL_5;
     case 0x17:
       KeEnterCriticalRegion();
@@ -257,7 +257,7 @@ LABEL_50:
     }
     goto LABEL_13;
   }
-  Status = DpiAcquireCoreSyncAccessSafe((__int64)Pdo, 1);
+  Status = DpiAcquireCoreSyncAccessSafe(Pdo, 1);
   if ( Status < 0 )
   {
     goto LABEL_4;
@@ -272,7 +272,7 @@ LABEL_50:
   }
   MonitorNotifyDeviceNodeReady(*(PERESOURCE **)(v10 + 4032), *((_DWORD *)DeviceExtension + 126), Pdo);
   DeviceExtension[944] = 1;
-  DpiReleaseCoreSyncAccessSafe((__int64)Pdo, 1, v21);
+  DpiReleaseCoreSyncAccessSafe(Pdo, 1, v21);
   if ( IsInternalVideoOutput(*(enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)(*((_QWORD *)DeviceExtension + 117) + 4LL)) )
   {
     DpiPdoEnableDisableConnectSound(Pdo, v22);

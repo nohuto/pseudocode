@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall TouchTargetingSnapToSegment(__int64 a1, __int64 a2, __int64 a3, _DWORD *a4)
+__int64 __fastcall TouchTargetingSnapToSegment(__int64 a1, __int64 a2, __int64 a3, POINT *a4)
 {
   int v5; // r12d
   int v6; // r15d
@@ -32,15 +32,15 @@ __int64 __fastcall TouchTargetingSnapToSegment(__int64 a1, __int64 a2, __int64 a
     if ( v10 < v12 + v9 )
     {
       v13 = v5 * v8 - (__int64)(v6 * v7);
-      *a4 = (v9 * (int)a3 - v13 * v5) / v9;
-      a4[1] = (v9 * HIDWORD(a3) + v13 * v6) / v9;
+      a4->x = (v9 * (int)a3 - v13 * v5) / v9;
+      a4->y = (v9 * HIDWORD(a3) + v13 * v6) / v9;
       return v11;
     }
-    *(_QWORD *)a4 = a2;
+    *a4 = (POINT)a2;
   }
   else
   {
-    *(_QWORD *)a4 = a1;
+    *a4 = (POINT)a1;
   }
   return 0;
 }

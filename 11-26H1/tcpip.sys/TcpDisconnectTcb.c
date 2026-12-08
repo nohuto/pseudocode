@@ -34,9 +34,9 @@ __int64 __fastcall TcpDisconnectTcb(LARGE_INTEGER *SpinLock, __int64 a2, char a3
   ULONG v11; // ecx
   PVOID Pool2; // rax
   unsigned int v13; // edi
-  KSPIN_LOCK v14; // rdx
+  __int64 v14; // rdx
   __int64 v15; // rcx
-  int v16; // r9d
+  ULONG v16; // r9d
   ULONG v17; // eax
   unsigned __int64 MicrosecondCount; // rax
   __int64 v19; // rdx
@@ -244,7 +244,7 @@ LABEL_56:
         {
 LABEL_17:
           v16 = SpinLock[14].LowPart;
-          if ( (unsigned int)(v16 - 3) > 1 )
+          if ( v16 - 3 > 1 )
           {
             if ( v16 != 7 )
             {

@@ -35,7 +35,7 @@ __int64 __fastcall CommitLibraryChanges(IUnknown *punk, __int64 a2, struct IShel
                  (void **)&v11);
     if ( Instance >= 0 )
     {
-      SetLibraryPinState((__int64)v11, 1);
+      SetLibraryPinState((struct IUnknown *)v11, 1);
       v7 = (struct IShellItem **)(a2 + 24);
       goto LABEL_5;
     }

@@ -114,7 +114,7 @@ __int64 __fastcall MiMergeCopyExtents(_QWORD *a1, __int64 a2, __int64 a3, unsign
       v25 = (__int64)&v9[12 * j + 2];
       if ( *(_QWORD *)(v25 + 32) != 0x8000000000000000uLL )
       {
-        RtlAvlRemoveNode(&qword_140E2DA10, v25);
+        RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E2DA10, v25);
       }
     }
   }

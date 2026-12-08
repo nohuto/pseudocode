@@ -34,7 +34,7 @@ __int64 __fastcall MiMakeZeroedPageTablesEx(__int64 a1, __int64 a2, int a3, int 
   int v11; // ecx
   __int64 v12; // rsi
   unsigned __int64 v13; // r14
-  unsigned __int16 *AnyMultiplexedVm; // rdi
+  _KPROCESS *AnyMultiplexedVm; // rdi
   __int64 v15; // rax
   int v16; // ecx
   unsigned int v17; // r15d
@@ -51,11 +51,11 @@ __int64 __fastcall MiMakeZeroedPageTablesEx(__int64 a1, __int64 a2, int a3, int 
   int v32; // [rsp+60h] [rbp-A0h] BYREF
   unsigned int v33; // [rsp+64h] [rbp-9Ch]
   char v34; // [rsp+69h] [rbp-97h]
-  unsigned __int16 *v35; // [rsp+80h] [rbp-80h]
+  _KPROCESS *v35; // [rsp+80h] [rbp-80h]
   unsigned __int64 v36; // [rsp+88h] [rbp-78h]
   __int64 v37; // [rsp+90h] [rbp-70h]
-  __int64 (__fastcall *v38)(); // [rsp+108h] [rbp+8h]
-  __int64 (__fastcall *v39)(); // [rsp+110h] [rbp+10h]
+  __int64 (__fastcall *v38)(__int64, unsigned __int64 *, int); // [rsp+108h] [rbp+8h]
+  __int64 (__fastcall *v39)(__int64); // [rsp+110h] [rbp+10h]
   _QWORD *v40; // [rsp+118h] [rbp+18h]
   _QWORD v41[15]; // [rsp+120h] [rbp+20h] BYREF
   unsigned int v42; // [rsp+198h] [rbp+98h]
@@ -112,12 +112,12 @@ LABEL_7:
   v13 = a1 << 25 >> 16;
   v31 = v12;
   v42 = a4;
-  AnyMultiplexedVm = (unsigned __int16 *)MiSystemVaTypeToVm(a4);
+  AnyMultiplexedVm = (_KPROCESS *)MiSystemVaTypeToVm(a4);
   if ( !AnyMultiplexedVm )
   {
-    AnyMultiplexedVm = (unsigned __int16 *)MiGetAnyMultiplexedVm(6);
+    AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(6);
   }
-  v28 = *((_QWORD *)qword_140E2EF88 + AnyMultiplexedVm[87]);
+  v28 = *((_QWORD *)qword_140E2EF88 + HIWORD(AnyMultiplexedVm->ActiveGroupPadding[0]));
   v41[12] = v28;
   v15 = -1LL;
   v44 = a3;
@@ -194,11 +194,11 @@ LABEL_7:
   }
   else
   {
-    v34 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+    v34 = MiLockWorkingSetShared(AnyMultiplexedVm);
   }
   MiWalkPageTables((__int64)&v32);
   LOBYTE(v22) = v34;
-  MiUnlockWorkingSetShared(AnyMultiplexedVm, v22);
+  MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v22);
   if ( (a3 & 0x40) != 0 && v42 != 1 )
   {
     MiUpdateChargedWsles((__int64)AnyMultiplexedVm, v41[14]);
@@ -210,7 +210,7 @@ LABEL_7:
   }
   if ( (a3 & 0x200) == 0 )
   {
-    MiDeleteSystemPageTables((_DWORD)AnyMultiplexedVm, a4, v13, v31, 0);
+    MiDeleteSystemPageTables((__int64)AnyMultiplexedVm, a4, v13, v31, 0);
   }
   return 0LL;
 }

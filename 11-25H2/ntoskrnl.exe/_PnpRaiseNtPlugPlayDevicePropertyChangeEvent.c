@@ -30,15 +30,15 @@ char __fastcall PnpRaiseNtPlugPlayDevicePropertyChangeEvent(__int64 a1, unsigned
 {
   __int64 v3; // rbx
   void (__fastcall *v4)(__int64, unsigned __int16 *, int, int, __int64); // rax
-  __int64 v6; // rsi
+  const DEVPROPKEY *v6; // rsi
   int v7; // eax
 
   v3 = *(_QWORD *)&PiPnpRtlCtx;
   LOBYTE(v4) = a3 - 1;
   if ( (unsigned int)(a3 - 1) <= 0x1D )
   {
-    v6 = qword_14000C5D0[a3];
-    v7 = CmMapPropertyKeyToRegProp(a1, v6);
+    v6 = (const DEVPROPKEY *)qword_14000C5D0[a3];
+    v7 = CmMapPropertyKeyToRegProp(a1, (__int64)v6);
     if ( v7 )
     {
       LOBYTE(v4) = CmRaisePropertyChangeEvent(v3, a2, 1u, 0LL, v7);

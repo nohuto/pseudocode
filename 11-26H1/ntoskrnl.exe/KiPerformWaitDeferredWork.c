@@ -146,7 +146,7 @@ __int64 __fastcall KiPerformWaitDeferredWork(
 LABEL_29:
       if ( v17 < *(char *)(BugCheckParameter1 + 195) )
       {
-        KiSetPriorityThread(BugCheckParameter1, a4, v17);
+        KiSetPriorityThread((struct _KTHREAD *)BugCheckParameter1, a4, v17);
       }
     }
   }

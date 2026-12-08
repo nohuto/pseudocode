@@ -19,7 +19,7 @@ __int64 __fastcall SleepstudyHelper_RegisterPdoWithParentPdo(
   __int64 *v5; // rdi
   int v7; // eax
   int v8; // ebx
-  PKSPIN_LOCK v9; // rax
+  KSPIN_LOCK *v9; // rax
   UNICODE_STRING *v11; // [rsp+20h] [rbp-28h] BYREF
   UNICODE_STRING v12; // [rsp+28h] [rbp-20h] BYREF
   PKSPIN_LOCK v13; // [rsp+50h] [rbp+8h] BYREF
@@ -62,7 +62,7 @@ LABEL_16:
   }
   if ( v8 == -1073741637 )
   {
-    v9 = (PKSPIN_LOCK)&SleepstudyHelperUnsupportedHandle;
+    v9 = (KSPIN_LOCK *)&SleepstudyHelperUnsupportedHandle;
     v8 = 0;
     goto LABEL_16;
   }

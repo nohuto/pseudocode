@@ -15,7 +15,7 @@ unsigned __int64 __fastcall EtwpDisableTraceProviders(__int16 a1)
 {
   _RTL_SRWLOCK *v2; // rcx
   unsigned __int64 result; // rax
-  __int64 v4; // rbx
+  unsigned __int64 v4; // rbx
   __int64 i; // rcx
   char v6; // di
   __int64 j; // rcx

@@ -63,9 +63,9 @@ __int64 __fastcall lambda_cff75257ec3e3e5c99abce1cd1b4144f_::operator()(CAudioSe
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+78h]
 
   v4 = 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     v5 = (GUID **)a1[1];
     v6 = &GUID_00000000_0000_0000_0000_000000000000;
@@ -73,7 +73,7 @@ __int64 __fastcall lambda_cff75257ec3e3e5c99abce1cd1b4144f_::operator()(CAudioSe
     {
       v6 = *v5;
     }
-    WPP_SF_S_guid_(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)v6, a3, *((const wchar_t **)*a1 + 82), (__int64)v6);
+    WPP_SF_S_guid_(WPP_GLOBAL_Control->Logger, (__int64)v6, a3, *((const wchar_t **)*a1 + 82), (__int64)v6);
   }
   LOBYTE(v34) = 0;
   v35 = 1.0;
@@ -149,11 +149,11 @@ __int64 __fastcall lambda_cff75257ec3e3e5c99abce1cd1b4144f_::operator()(CAudioSe
   v19 = (_RTL_CRITICAL_SECTION *)((char *)*a1 + 736);
   EnterCriticalSection(v19);
   v36 = (__int64)v19;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_Sg(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x40u, v20, *((const wchar_t **)*a1 + 82), *((float *)*a1 + 194));
+    WPP_SF_Sg(WPP_GLOBAL_Control->Logger, 0x40u, v20, *((const wchar_t **)*a1 + 82), *((float *)*a1 + 194));
   }
   v21 = *((_DWORD *)*a1 + 194);
   v22 = *((_DWORD *)*a1 + 195);
@@ -189,12 +189,12 @@ __int64 __fastcall lambda_cff75257ec3e3e5c99abce1cd1b4144f_::operator()(CAudioSe
     v26,
     (void (__fastcall ***)(_QWORD, void **))&v39);
 LABEL_30:
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x41u,
       (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids,
       *((const wchar_t **)*a1 + 82));

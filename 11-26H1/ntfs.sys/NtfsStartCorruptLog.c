@@ -38,16 +38,16 @@ __int64 __fastcall NtfsStartCorruptLog(__int64 a1, __int64 a2, char a3)
   unsigned __int64 v24; // r11
   unsigned __int64 v25; // r12
   unsigned __int64 v26; // rax
-  BOOL v27; // eax
+  _BOOL8 v27; // rax
   __int64 v28; // r10
   __int64 v29; // r9
   unsigned __int64 v30; // rax
-  BOOL v31; // eax
+  _BOOL8 v31; // rax
   __int64 v32; // r10
   __int64 v33; // r9
   unsigned __int64 v34; // rax
-  BOOL v35; // eax
-  BOOL v36; // eax
+  _BOOL8 v35; // rax
+  _BOOL8 v36; // rax
   unsigned int v38; // [rsp+30h] [rbp-98h]
   PVOID Bcb; // [rsp+38h] [rbp-90h] BYREF
   int v40; // [rsp+40h] [rbp-88h]
@@ -220,7 +220,7 @@ LABEL_48:
           {
             goto LABEL_57;
           }
-          v31 = 0;
+          LODWORD(v31) = 0;
         }
         else
         {
@@ -255,7 +255,7 @@ LABEL_66:
               {
                 goto LABEL_22;
               }
-              v36 = 0;
+              LODWORD(v36) = 0;
             }
             else
             {
@@ -269,7 +269,7 @@ LABEL_66:
             }
             goto LABEL_75;
           }
-          v35 = 0;
+          LODWORD(v35) = 0;
         }
         else
         {
@@ -283,7 +283,7 @@ LABEL_66:
         }
         goto LABEL_66;
       }
-      v27 = 0;
+      LODWORD(v27) = 0;
     }
     else
     {

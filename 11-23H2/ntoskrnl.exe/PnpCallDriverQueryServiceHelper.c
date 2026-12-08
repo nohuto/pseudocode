@@ -27,7 +27,7 @@ __int64 __fastcall PnpCallDriverQueryServiceHelper(
   char v10; // r15
   void *v11; // rdi
   const wchar_t *v12; // rsi
-  int v15; // ecx
+  ULONG v15; // ecx
   unsigned int v17; // r13d
   __int64 *v18; // r8
   int ObjectProperty; // eax
@@ -41,7 +41,7 @@ __int64 __fastcall PnpCallDriverQueryServiceHelper(
   unsigned int v28; // edi
   unsigned int v29; // edx
   SIZE_T v30; // rdx
-  __int64 *Pool2; // rax
+  PVOID Pool2; // rax
   int InstallerClassRegProp; // eax
   __int64 v33; // [rsp+28h] [rbp-48h]
   int v34; // [rsp+60h] [rbp-10h] BYREF
@@ -87,7 +87,7 @@ __int64 __fastcall PnpCallDriverQueryServiceHelper(
     ExFreePoolWithTag(*a1, 0);
     v30 = ulMinuend;
     *a2 = ulMinuend;
-    Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_PAGED, v30, 'nepP');
+    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v30, 'nepP');
     *a1 = Pool2;
     if ( !Pool2 )
     {
@@ -103,7 +103,7 @@ __int64 __fastcall PnpCallDriverQueryServiceHelper(
               0LL,
               a4,
               v35,
-              Pool2,
+              (__int64 *)Pool2,
               ulMinuend,
               &ulMinuend,
               0);

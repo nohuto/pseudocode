@@ -6,12 +6,12 @@
  *     <none>
  */
 
-__int64 __fastcall RaUnitAtaPassThroughMarshalResults(__int64 a1, unsigned __int16 *a2, char a3, __int64 a4)
+__int64 __fastcall RaUnitAtaPassThroughMarshalResults(__int64 a1, unsigned __int16 *a2, char a3, _IO_STATUS_BLOCK *a4)
 {
   _BYTE *v4; // r11
   unsigned __int8 v5; // bl
   int v9; // eax
-  char v10; // al
+  __int64 v10; // rax
   char v11; // cl
   _BYTE *v12; // r8
   unsigned __int8 v13; // r9
@@ -113,7 +113,7 @@ LABEL_3:
     *((_QWORD *)a2 + 5) = 0LL;
     *((_QWORD *)a2 + 4) = 0LL;
     v10 = *v4 & 0x7F;
-    if ( v10 == 114 || v10 == 115 )
+    if ( (_BYTE)v10 == 114 || (_BYTE)v10 == 115 )
     {
       v11 = 0;
       if ( v5 )
@@ -221,7 +221,7 @@ LABEL_28:
   {
     result = *a2;
   }
-  *(_QWORD *)(a4 + 8) = result;
-  *(_DWORD *)a4 = 0;
+  a4->Information = result;
+  a4->Status = 0;
   return result;
 }

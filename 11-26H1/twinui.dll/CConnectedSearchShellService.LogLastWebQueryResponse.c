@@ -43,7 +43,7 @@ __int64 __fastcall CConnectedSearchShellService::LogLastWebQueryResponse(RTL_SRW
     v9 = -1LL;
     Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)&pstm, (RTL_SRWLOCK *)v6 + 2);
     ActiveSRVImpressionData = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                                (__int64 *)v3 + 34,
+                                (RTL_SRWLOCK *)v3 + 34,
                                 &pv);
     Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock((RTL_SRWLOCK **)&pstm);
     if ( ActiveSRVImpressionData >= 0

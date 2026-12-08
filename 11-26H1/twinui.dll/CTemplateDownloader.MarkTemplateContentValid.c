@@ -42,7 +42,7 @@ __int64 __fastcall CTemplateDownloader::MarkTemplateContentValid(RTL_SRWLOCK *th
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)&v11,
            (__int64)a2,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v5 >= 0 )
     {
       v15[1] = v12;

@@ -41,7 +41,7 @@ __int64 *__fastcall Microsoft::WRL::Details::Make<CTempAppVisualArray,>(__int64 
     if ( *a1 )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IVirtualDesktopPersistence>::Release(
-        *a1,
+        (struct _GUID *)*a1,
         v4);
     }
     v6 = 0LL;

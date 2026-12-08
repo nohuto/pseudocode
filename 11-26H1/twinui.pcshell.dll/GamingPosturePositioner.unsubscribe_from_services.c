@@ -35,7 +35,7 @@ void __fastcall GamingPosturePositioner::unsubscribe_from_services(
   __int64 v6; // rcx
   _BYTE v7[96]; // [rsp+20h] [rbp-B8h] BYREF
   _BYTE v8[88]; // [rsp+80h] [rbp-58h] BYREF
-  __int64 v9; // [rsp+E0h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+E0h] [rbp+8h] BYREF
 
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
   {
@@ -76,11 +76,11 @@ void __fastcall GamingPosturePositioner::unsubscribe_from_services(
   wil::com_ptr_t<IImmersiveAppCrusher,wil::err_exception_policy>::reset((__int64 *)this + 17);
   wil::com_ptr_t<IImmersiveAppCrusher,wil::err_exception_policy>::reset((__int64 *)this + 18);
   wil::com_ptr_t<IImmersiveAppCrusher,wil::err_exception_policy>::reset((__int64 *)this + 19);
-  v9 = 0LL;
+  v9.lpVtbl = 0LL;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 104, &v9);
-  if ( v9 )
+  if ( v9.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v9);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v9);
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_59118310>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_59118310>::GetImpl'::`2'::impl) )
   {

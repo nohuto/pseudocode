@@ -36,7 +36,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::Collections:
   if ( a1->Ptr )
   {
     v12.Ptr = a1->Ptr;
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((__int64 *)&v12, v7);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef(&v12, v7);
     v5 = v8;
   }
   if ( v6 )

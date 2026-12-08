@@ -46,54 +46,53 @@ void __stdcall SeOpenObjectAuditAlarmWithTransaction(
   PACCESS_TOKEN ClientToken; // rsi
   char *AuxData; // r12
   BOOLEAN v15; // bl
-  char v16; // r10
+  char v16; // r8
+  char v17; // r10
   unsigned __int8 i; // al
-  char v18; // al
-  UNICODE_STRING *v19; // r15
-  PVOID v20; // rsi
-  int *v21; // rcx
-  __int16 v22; // ax
-  ACCESS_MASK v23; // r15d
-  __int16 v24; // cx
-  ACL *v25; // rdx
-  ACL *v26; // rcx
-  __int16 v27; // ax
-  ACL *v28; // r14
-  __int64 v29; // rbx
-  __int16 v30; // ax
-  char *v31; // rcx
-  __int64 v32; // rax
+  char v19; // al
+  UNICODE_STRING *v20; // r15
+  PVOID v21; // rsi
+  int *v22; // rcx
+  __int16 v23; // ax
+  ACCESS_MASK v24; // r15d
+  __int16 v25; // cx
+  ACL *v26; // rdx
+  ACL *v27; // rcx
+  __int16 v28; // ax
+  ACL *v29; // r14
+  __int64 v30; // rbx
+  __int16 v31; // ax
+  char *v32; // rcx
   __int64 v33; // rax
   __int64 v34; // rax
   __int64 v35; // rax
-  UNICODE_STRING *v36; // r14
-  PVOID v37; // rsi
+  __int64 v36; // rax
+  UNICODE_STRING *v37; // r14
+  PVOID v38; // rsi
   wchar_t *Buffer; // rcx
   wchar_t *Pool2; // rax
-  wchar_t *v40; // rcx
-  wchar_t *v41; // rax
-  int v42; // eax
-  __int128 *v43; // rax
-  __int64 v44; // rdx
-  ACL *v45; // rcx
-  BOOLEAN v46; // al
+  wchar_t *v41; // rcx
+  wchar_t *v42; // rax
+  int v43; // eax
+  __int128 *v44; // rax
+  __int64 v45; // rdx
+  ACL *v46; // rcx
+  BOOLEAN v47; // al
   BOOLEAN GenerateAudit; // [rsp+A8h] [rbp-49h] BYREF
   BOOLEAN GenerateAlarm; // [rsp+A9h] [rbp-48h] BYREF
-  BOOLEAN v49[2]; // [rsp+AAh] [rbp-47h] BYREF
-  unsigned __int16 v50[2]; // [rsp+ACh] [rbp-45h] BYREF
-  PVOID v51; // [rsp+B0h] [rbp-41h] BYREF
+  BOOLEAN v50[2]; // [rsp+AAh] [rbp-47h] BYREF
+  unsigned __int16 v51[2]; // [rsp+ACh] [rbp-45h] BYREF
+  PVOID v52; // [rsp+B0h] [rbp-41h] BYREF
   PCUNICODE_STRING SourceString; // [rsp+B8h] [rbp-39h]
   PVOID P; // [rsp+C0h] [rbp-31h] BYREF
-  UNICODE_STRING *v54; // [rsp+C8h] [rbp-29h]
-  PUNICODE_STRING v57; // [rsp+138h] [rbp+47h]
+  UNICODE_STRING *v55; // [rsp+C8h] [rbp-29h]
 
-  v57 = AbsoluteObjectName;
   v10 = 0;
   P = 0LL;
-  v51 = 0LL;
+  v52 = 0LL;
   SourceString = 0LL;
-  v54 = 0LL;
-  v50[0] = 999;
+  v55 = 0LL;
+  v51[0] = 999;
   GenerateAudit = 0;
   GenerateAlarm = 0;
   if ( !AccessMode )
@@ -117,23 +116,14 @@ void __stdcall SeOpenObjectAuditAlarmWithTransaction(
            AccessGranted == 0,
            &AccessState->SubjectSecurityContext,
            1,
-           v50) )
+           v51) )
     {
-      v22 = *((_WORD *)SecurityDescriptor + 1);
-      v23 = AccessState->RemainingDesiredAccess | AccessState->PreviouslyGrantedAccess;
-      v24 = v22 & 0x8000;
-      if ( (v22 & 0x10) != 0 )
+      v23 = *((_WORD *)SecurityDescriptor + 1);
+      v24 = AccessState->RemainingDesiredAccess | AccessState->PreviouslyGrantedAccess;
+      v25 = v23 & 0x8000;
+      if ( (v23 & 0x10) != 0 )
       {
-        if ( v24 )
-        {
-          v33 = *((unsigned int *)SecurityDescriptor + 3);
-          v25 = (_DWORD)v33 ? (ACL *)((char *)SecurityDescriptor + v33) : 0LL;
-        }
-        else
-        {
-          v25 = (ACL *)*((_QWORD *)SecurityDescriptor + 3);
-        }
-        if ( v24 )
+        if ( v25 )
         {
           v34 = *((unsigned int *)SecurityDescriptor + 3);
           v26 = (_DWORD)v34 ? (ACL *)((char *)SecurityDescriptor + v34) : 0LL;
@@ -142,61 +132,70 @@ void __stdcall SeOpenObjectAuditAlarmWithTransaction(
         {
           v26 = (ACL *)*((_QWORD *)SecurityDescriptor + 3);
         }
-      }
-      else
-      {
-        v25 = 0LL;
-        v26 = 0LL;
-      }
-      SeExamineSacl(v26, v25, ClientToken, v23, AccessGranted, &GenerateAudit, &GenerateAlarm);
-      v27 = *((_WORD *)SecurityDescriptor + 1);
-      if ( (v27 & 0x10) != 0 )
-      {
-        if ( v27 >= 0 )
+        if ( v25 )
         {
-          v28 = (ACL *)*((_QWORD *)SecurityDescriptor + 3);
+          v35 = *((unsigned int *)SecurityDescriptor + 3);
+          v27 = (_DWORD)v35 ? (ACL *)((char *)SecurityDescriptor + v35) : 0LL;
         }
         else
         {
-          v32 = *((unsigned int *)SecurityDescriptor + 3);
-          v28 = (_DWORD)v32 ? (ACL *)((char *)SecurityDescriptor + v32) : 0LL;
+          v27 = (ACL *)*((_QWORD *)SecurityDescriptor + 3);
         }
       }
       else
       {
-        v28 = 0LL;
+        v26 = 0LL;
+        v27 = 0LL;
+      }
+      SeExamineSacl(v27, v26, ClientToken, v24, AccessGranted, &GenerateAudit, &GenerateAlarm);
+      v28 = *((_WORD *)SecurityDescriptor + 1);
+      if ( (v28 & 0x10) != 0 )
+      {
+        if ( v28 >= 0 )
+        {
+          v29 = (ACL *)*((_QWORD *)SecurityDescriptor + 3);
+        }
+        else
+        {
+          v33 = *((unsigned int *)SecurityDescriptor + 3);
+          v29 = (_DWORD)v33 ? (ACL *)((char *)SecurityDescriptor + v33) : 0LL;
+        }
+      }
+      else
+      {
+        v29 = 0LL;
       }
       if ( GenerateAudit )
       {
         goto LABEL_39;
       }
       SepRmAcquireGlobalSaclReadLock();
-      v29 = SepRmGlobalSaclHead;
+      v30 = SepRmGlobalSaclHead;
       if ( SepRmGlobalSaclHead )
       {
-        while ( v29 )
+        while ( v30 )
         {
           if ( !RtlCompareUnicodeStrings(
                   ObjectTypeName->Buffer,
                   (unsigned __int64)ObjectTypeName->Length >> 1,
-                  *(PCWCH *)(v29 + 16),
-                  (unsigned __int64)*(unsigned __int16 *)(v29 + 8) >> 1,
+                  *(PCWCH *)(v30 + 16),
+                  (unsigned __int64)*(unsigned __int16 *)(v30 + 8) >> 1,
                   0) )
           {
-            v45 = *(ACL **)(v29 + 24);
+            v46 = *(ACL **)(v30 + 24);
             v15 = AccessGranted;
-            if ( v45 )
+            if ( v46 )
             {
               AccessMode = 0;
-              v49[0] = 0;
-              SeExamineSacl(v45, v28, ClientToken, v23, AccessGranted, (PBOOLEAN)&AccessMode, v49);
+              v50[0] = 0;
+              SeExamineSacl(v46, v29, ClientToken, v24, AccessGranted, (PBOOLEAN)&AccessMode, v50);
               GenerateAudit = AccessMode != 0;
-              v46 = GenerateAlarm || v49[0];
-              GenerateAlarm = v46;
+              v47 = GenerateAlarm || v50[0];
+              GenerateAlarm = v47;
             }
             goto LABEL_38;
           }
-          v29 = *(_QWORD *)v29;
+          v30 = *(_QWORD *)v30;
         }
       }
       v15 = AccessGranted;
@@ -209,51 +208,51 @@ LABEL_39:
         *GenerateOnClose = 1;
         if ( v15 )
         {
-          v30 = *((_WORD *)SecurityDescriptor + 1);
-          if ( (v30 & 0x10) != 0 )
+          v31 = *((_WORD *)SecurityDescriptor + 1);
+          if ( (v31 & 0x10) != 0 )
           {
-            if ( v30 >= 0 )
+            if ( v31 >= 0 )
             {
-              v31 = (char *)*((_QWORD *)SecurityDescriptor + 3);
+              v32 = (char *)*((_QWORD *)SecurityDescriptor + 3);
             }
             else
             {
-              v35 = *((unsigned int *)SecurityDescriptor + 3);
-              if ( (_DWORD)v35 )
+              v36 = *((unsigned int *)SecurityDescriptor + 3);
+              if ( (_DWORD)v36 )
               {
-                v31 = (char *)SecurityDescriptor + v35;
+                v32 = (char *)SecurityDescriptor + v36;
               }
               else
               {
-                v31 = 0LL;
+                v32 = 0LL;
               }
             }
           }
           else
           {
-            v31 = 0LL;
+            v32 = 0LL;
           }
-          SeMaximumAuditMask((__int64)v31, v23, (__int64)ClientToken, (_DWORD *)AuxData + 7);
-          SeMaximumAuditMaskFromGlobalSacl(ObjectTypeName, v23, ClientToken, (PACCESS_MASK)AuxData + 7);
+          SeMaximumAuditMask((__int64)v32, v24, (__int64)ClientToken, (_DWORD *)AuxData + 7);
+          SeMaximumAuditMaskFromGlobalSacl(ObjectTypeName, v24, ClientToken, (PACCESS_MASK)AuxData + 7);
           v15 = AccessGranted;
         }
       }
     }
-    AbsoluteObjectName = (PUNICODE_STRING)(v15 == 0);
+    v16 = v15 == 0;
     if ( (AccessState->OriginalDesiredAccess & 0x2000000) != 0 )
     {
-      AbsoluteObjectName = (PUNICODE_STRING)1;
+      v16 = 1;
     }
-    v16 = 0;
+    v17 = 0;
     if ( (AccessState->OriginalDesiredAccess & 0x2000000) == 0 )
     {
-      v16 = v15;
+      v17 = v15;
     }
     for ( i = 0; ; ++i )
     {
       if ( i >= 0x20u )
       {
-        v18 = 0;
+        v19 = 0;
         goto LABEL_15;
       }
       if ( *((int *)AccessState->AuxData + i + 22) < 0 )
@@ -261,9 +260,9 @@ LABEL_39:
         break;
       }
     }
-    v18 = SepAdtAuditThisEventWithContext(0x82u, v16, (char)AbsoluteObjectName, &AccessState->SubjectSecurityContext);
+    v19 = SepAdtAuditThisEventWithContext(0x82u, v17, v16, &AccessState->SubjectSecurityContext);
 LABEL_15:
-    AuxData[216] = v18;
+    AuxData[216] = v19;
     if ( GenerateAudit )
     {
       goto LABEL_16;
@@ -272,10 +271,10 @@ LABEL_15:
   }
   if ( v15 )
   {
-    v21 = *(int **)AuxData;
+    v22 = *(int **)AuxData;
     if ( *(_QWORD *)AuxData )
     {
-      if ( *v21 && SepAdtAuditPrivilegeUseWithContext((unsigned int *)v21, v15, 0, p_SubjectSecurityContext, v50) )
+      if ( *v22 && SepAdtAuditPrivilegeUseWithContext((unsigned int *)v22, v15, 0, p_SubjectSecurityContext, v51) )
       {
         AccessState->AuditPrivileges = 1;
         goto LABEL_16;
@@ -294,42 +293,42 @@ LABEL_16:
     return;
   }
 LABEL_17:
-  v19 = v57;
-  if ( v57 && v57->Length )
+  v20 = AbsoluteObjectName;
+  if ( AbsoluteObjectName && AbsoluteObjectName->Length )
   {
-    v20 = Object;
+    v21 = Object;
   }
   else
   {
-    v20 = Object;
+    v21 = Object;
     if ( Object )
     {
-      v10 = SepQueryNameString(Object, &P, AbsoluteObjectName);
+      v10 = SepQueryNameString((struct _FILE_OBJECT *)Object, &P);
       if ( v10 < 0 )
       {
-        v37 = v51;
+        v38 = v52;
         goto LABEL_85;
       }
-      v19 = (UNICODE_STRING *)SourceString;
+      v20 = (UNICODE_STRING *)SourceString;
       if ( P && *((_WORD *)P + 1) != (_WORD)SourceString )
       {
-        v19 = (UNICODE_STRING *)P;
+        v20 = (UNICODE_STRING *)P;
       }
     }
     else
     {
-      v19 = 0LL;
+      v20 = 0LL;
     }
   }
   if ( ObjectTypeName && ObjectTypeName->Length )
   {
-    v36 = ObjectTypeName;
+    v37 = ObjectTypeName;
 LABEL_71:
-    v37 = v51;
+    v38 = v52;
 LABEL_72:
     if ( v15 )
     {
-      if ( v19 )
+      if ( v20 )
       {
         Buffer = AccessState->ObjectName.Buffer;
         if ( Buffer )
@@ -337,28 +336,28 @@ LABEL_72:
           ExFreePoolWithTag(Buffer, 0);
           *(_DWORD *)&AccessState->ObjectName.Length = 0;
         }
-        Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v19->MaximumLength, '  eS');
+        Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v20->MaximumLength, '  eS');
         AccessState->ObjectName.Buffer = Pool2;
         if ( Pool2 )
         {
-          AccessState->ObjectName.MaximumLength = v19->MaximumLength;
-          RtlCopyUnicodeString(&AccessState->ObjectName, v19);
+          AccessState->ObjectName.MaximumLength = v20->MaximumLength;
+          RtlCopyUnicodeString(&AccessState->ObjectName, v20);
         }
       }
-      if ( v36 )
+      if ( v37 )
       {
-        v40 = AccessState->ObjectTypeName.Buffer;
-        if ( v40 )
-        {
-          ExFreePoolWithTag(v40, 0);
-          *(_DWORD *)&AccessState->ObjectTypeName.Length = 0;
-        }
-        v41 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v36->MaximumLength, '  eS');
-        AccessState->ObjectTypeName.Buffer = v41;
+        v41 = AccessState->ObjectTypeName.Buffer;
         if ( v41 )
         {
-          AccessState->ObjectTypeName.MaximumLength = v36->MaximumLength;
-          RtlCopyUnicodeString(&AccessState->ObjectTypeName, v36);
+          ExFreePoolWithTag(v41, 0);
+          *(_DWORD *)&AccessState->ObjectTypeName.Length = 0;
+        }
+        v42 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v37->MaximumLength, '  eS');
+        AccessState->ObjectTypeName.Buffer = v42;
+        if ( v42 )
+        {
+          AccessState->ObjectTypeName.MaximumLength = v37->MaximumLength;
+          RtlCopyUnicodeString(&AccessState->ObjectTypeName, v37);
         }
       }
       if ( TransactionId )
@@ -368,17 +367,17 @@ LABEL_72:
     }
     else
     {
-      v43 = (__int128 *)TransactionId;
+      v44 = (__int128 *)TransactionId;
       if ( !TransactionId )
       {
-        v43 = (__int128 *)(AuxData + 32);
+        v44 = (__int128 *)(AuxData + 32);
       }
       SepAdtOpenObjectAuditAlarm(
-        v50[0],
+        v51[0],
         &SeSubsystemName,
         0LL,
-        &v36->Length,
-        &v19->Length,
+        &v37->Length,
+        &v20->Length,
         (__int16 *)SecurityDescriptor,
         (_QWORD *)AccessState->SubjectSecurityContext.ClientToken,
         (_QWORD *)AccessState->SubjectSecurityContext.PrimaryToken,
@@ -391,38 +390,38 @@ LABEL_72:
         0LL,
         0,
         0LL,
-        v43,
+        v44,
         (__int64)AccessState);
       SepAdtStagingEvent(
-        v50[0],
-        v44,
+        v51[0],
+        v45,
         0LL,
-        (PCWCH *)v36,
-        &v19->Length,
+        (PCWCH *)v37,
+        &v20->Length,
         (__int64)AccessState->SubjectSecurityContext.ClientToken,
         (__int64)AccessState->SubjectSecurityContext.PrimaryToken,
         AccessState->OriginalDesiredAccess,
         AccessState->PreviouslyGrantedAccess,
         0,
         0LL,
-        (__int64)AccessState);
+        AccessState);
     }
     goto LABEL_85;
   }
-  if ( !v20 )
+  if ( !v21 )
   {
-    v36 = v54;
+    v37 = v55;
     goto LABEL_71;
   }
-  v42 = SepQueryTypeString((__int64)v20, &v51);
-  v37 = v51;
-  v10 = v42;
-  if ( v42 >= 0 )
+  v43 = SepQueryTypeString((__int64)v21, &v52);
+  v38 = v52;
+  v10 = v43;
+  if ( v43 >= 0 )
   {
-    v36 = v54;
-    if ( v51 )
+    v37 = v55;
+    if ( v52 )
     {
-      v36 = (UNICODE_STRING *)v51;
+      v37 = (UNICODE_STRING *)v52;
     }
     goto LABEL_72;
   }
@@ -431,9 +430,9 @@ LABEL_85:
   {
     ExFreePoolWithTag(P, 0);
   }
-  if ( v37 )
+  if ( v38 )
   {
-    ExFreePoolWithTag(v37, 0);
+    ExFreePoolWithTag(v38, 0);
   }
   if ( v10 < 0 )
   {

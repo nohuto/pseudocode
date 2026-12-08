@@ -43,7 +43,7 @@ void __fastcall CDefView::FireViewFinishedDisplayingEvent(CDefView *this)
 
   v17 = GUID_NULL;
   ItemNamespaceCLSID = GetItemNamespaceCLSID(*((struct IShellItem **)this + 102), &v17);
-  v13[0] = IListControl_GetItemCount(*((_QWORD *)this + 162), 0LL);
+  v13[0] = IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 162), 0LL);
   TelemetryCorrelationVectorServiceProvider::ToString(&pv, *((IUnknown **)this + 18));
   *(_QWORD *)&v14.Data1 = pv;
   FileExplorerTelemetry::UIItemsView_ItemsViewFinishedDisplaying<_ITEMIDLIST_ABSOLUTE * &,_GUID &,unsigned int &,char *,long &>(

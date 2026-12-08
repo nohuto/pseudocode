@@ -12,7 +12,7 @@
  */
 
 __int64 __fastcall PiDrvDbResolveSystemFilePath(
-        __int16 *a1,
+        UNICODE_STRING *a1,
         char a2,
         const UNICODE_STRING *a3,
         const UNICODE_STRING *a4,
@@ -27,7 +27,7 @@ __int64 __fastcall PiDrvDbResolveSystemFilePath(
   PWCHAR SystemFilePathToken; // rax
   PWCHAR v14; // rax
   PWCHAR v15; // rax
-  __int16 v16; // r8
+  unsigned __int16 v16; // r8
   unsigned __int16 v17; // r15
   wchar_t *v18; // r14
   unsigned __int16 v19; // r8
@@ -66,7 +66,7 @@ __int64 __fastcall PiDrvDbResolveSystemFilePath(
     v27 = RtlEqualUnicodeString(String1, v6, 1u) != 0;
   }
   Destination->Length = 0;
-  Source = *(UNICODE_STRING *)a1;
+  Source = *a1;
   Destinationa = (PUNICODE_STRING)_mm_srli_si128((__m128i)Source, 8).m128i_u64[0];
   if ( !Destinationa->Length )
   {
@@ -129,12 +129,12 @@ __int64 __fastcall PiDrvDbResolveSystemFilePath(
       break;
     }
 LABEL_30:
-    v16 = *a1;
+    v16 = a1->Length;
     v17 = 2 * (((char *)v12 - (char *)Destinationa) >> 1);
     v18 = &v12[(unsigned __int64)Length >> 1];
     Source.Length = v17;
     v31.Buffer = v18;
-    v19 = v16 - 2 * ((__int64)((unsigned int)v12 + 2 * (Length >> 1) - *((_DWORD *)a1 + 2)) >> 1);
+    v19 = v16 - 2 * ((__int64)((unsigned int)v12 + 2 * (Length >> 1) - LODWORD(a1->Buffer)) >> 1);
     v20 = v19;
     v31.Length = v19;
     v31.MaximumLength = v19 + 2;

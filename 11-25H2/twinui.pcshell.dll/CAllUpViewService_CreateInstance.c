@@ -36,7 +36,7 @@ __int64 __fastcall CAllUpViewService_CreateInstance(
   {
     v8 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IAllUpViewService,IEdgeUiTouchInvocation,IAllUpViewInvoker>>(
            (__int64)v12,
-           (__int64)&GUID_f36737f7_ff9b_4661_a1c9_82f572069857,
+           &GUID_f36737f7_ff9b_4661_a1c9_82f572069857,
            a3);
     v5 = v8;
     if ( v8 < 0 )

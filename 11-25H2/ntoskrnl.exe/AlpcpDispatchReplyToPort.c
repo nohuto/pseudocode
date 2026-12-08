@@ -123,7 +123,7 @@ LABEL_8:
     v24 = v10 - 16;
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v10 - 16), 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(v10 - 16);
+      ExfReleasePushLockShared((signed __int64 *)(v10 - 16));
     }
     v25 = v24;
 LABEL_51:
@@ -236,7 +236,7 @@ LABEL_51:
 LABEL_53:
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v31 - 16), 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(v31 - 16);
+        ExfReleasePushLockShared((signed __int64 *)(v31 - 16));
       }
       v25 = v31 - 16;
       goto LABEL_51;
@@ -249,7 +249,7 @@ LABEL_61:
   v26 = v10 - 16;
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v10 - 16), 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v10 - 16);
+    ExfReleasePushLockShared((signed __int64 *)(v10 - 16));
   }
   KeAbPostRelease(v26);
   AlpcpUnlockMessage(v1);

@@ -16,7 +16,7 @@
 PVOID __fastcall UserRtlAllocMem(SIZE_T NumberOfBytes)
 {
   NSInstrumentation::CLeakTrackingAllocator *v1; // rdi
-  SIZE_T v2; // rbx
+  unsigned __int64 v2; // rbx
   int v3; // eax
   __int64 Pool2; // rbx
   _QWORD *v5; // rax

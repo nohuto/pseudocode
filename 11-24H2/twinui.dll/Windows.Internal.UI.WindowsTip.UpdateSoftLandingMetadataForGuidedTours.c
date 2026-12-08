@@ -104,7 +104,7 @@ LABEL_7:
       (__int64)a2,
       (__int64)a3,
       a4,
-      (unsigned int *)a5,
+      a5,
       (unsigned __int16 *)a6,
       v29);
     v17 = winrt::hstring::c_str((winrt::hstring *)&v30);
@@ -180,7 +180,7 @@ LABEL_7:
   }
   catch ( ... )
   {
-    LODWORD(v28) = *(_DWORD *)winrt::to_hresult(&v28);
+    LODWORD(v28) = *winrt::to_hresult(&v28);
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v26);
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v27);
     return (unsigned int)v28;

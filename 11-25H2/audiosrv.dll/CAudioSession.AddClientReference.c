@@ -13,11 +13,11 @@ __int64 __fastcall CAudioSession::AddClientReference(CAudioSession *this, char a
   {
     _InterlockedIncrement((volatile signed __int32 *)this + 83);
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_qdd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Bu, (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids);
+    WPP_SF_qdd(WPP_GLOBAL_Control->Logger, 0x3Bu, (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids);
   }
   return 0LL;
 }

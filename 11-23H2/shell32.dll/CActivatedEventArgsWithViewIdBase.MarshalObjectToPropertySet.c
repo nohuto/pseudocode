@@ -85,7 +85,9 @@ __int64 __fastcall CActivatedEventArgsWithViewIdBase::MarshalObjectToPropertySet
     v52 = 0LL;
     v55 = 0LL;
     v7 = *v6;
-    v8 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v52, &v56);
+    v8 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                       (__int64)&v52,
+                       (struct _GUID *)&v56);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IMap<HSTRING__ *,IInspectable *>>::InternalRelease(v8);
     v9 = v7((struct Windows::Foundation::Collections::IPropertySet *)a2, &GUID_1b0d3570_0877_5ec2_8a2c_3b9539506aca, v8);
     v5 = v9;
@@ -103,7 +105,9 @@ LABEL_37:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IMap<HSTRING__ *,IInspectable *>>::InternalRelease((__int64 *)&v52);
       return v5;
     }
-    v11 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v55, &v56);
+    v11 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                        (__int64)&v55,
+                        (struct _GUID *)&v56);
     v58 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
@@ -155,7 +159,9 @@ LABEL_13:
     v15 = v55;
     v50 = 0LL;
     v16 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v55 + 80LL);
-    v17 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v50, &v56);
+    v17 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                        (__int64)&v50,
+                        (struct _GUID *)&v56);
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v17);
     v18 = v16(v15, v53, v17);
     v5 = v18;
@@ -209,7 +215,9 @@ LABEL_19:
     v28 = v55;
     v51 = 0LL;
     v29 = *(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v55 + 104LL);
-    v30 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v51, &v56);
+    v30 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                        (__int64)&v51,
+                        (struct _GUID *)&v56);
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v30);
     v31 = v29(v28, v59, v30);
     v5 = v31;
@@ -234,7 +242,7 @@ LABEL_19:
         v38 = *(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v55 + 136LL);
         v39 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
                             (__int64)&v54,
-                            &v56);
+                            (struct _GUID *)&v56);
         Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v39);
         LOBYTE(v40) = v60;
         v41 = v38(v37, v40, v39);

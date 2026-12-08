@@ -140,7 +140,7 @@ __int64 __fastcall PciPopulateBarRequirements(__int64 a1, unsigned int a2, __int
   }
   else
   {
-    NullResourceRequirement(a4);
+    NullResourceRequirement((_IO_RESOURCE_DESCRIPTOR *)a4);
     v9 = 1;
   }
   v31 = 16LL * v9;

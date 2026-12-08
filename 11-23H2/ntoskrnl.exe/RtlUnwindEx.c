@@ -47,7 +47,7 @@ void RtlUnwindEx(
   PCONTEXT v17; // rbx
   unsigned __int64 v18; // r15
   DWORD64 v19; // r13
-  unsigned int *v20; // r9
+  _CONTEXT_EX *v20; // r9
   NTSTATUS v21; // eax
   BOOL *v22; // r8
   unsigned __int64 v23; // rbx
@@ -185,7 +185,7 @@ LABEL_68:
             ImageBase,
             v18,
             v20,
-            (__int64)v16,
+            (PCONTEXT)v16,
             0LL,
             &HandlerData,
             (__int64 *)&BugCheckParameter1,

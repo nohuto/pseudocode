@@ -40,16 +40,16 @@ char __fastcall KiInsertQueueInternal(__int64 a1, __int64 *a2)
   }
   CurrentPrcb = KeGetCurrentPrcb();
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)a2, IsThreadRunning);
   }
   KiAcquireKobjectLockSafe((volatile signed __int32 *)a1);
   if ( (_QWORD *)*v2 == v2
     || *(_DWORD *)(a1 + 40) >= *(_DWORD *)(a1 + 44)
     || *(_QWORD *)(CurrentThread + 232) == a1 && *(_BYTE *)(CurrentThread + 643) == 15
-    || (LOBYTE(v8) = KiWakeQueueWaiter((__int64)CurrentPrcb, a1, (__int64)a2), !(_BYTE)v8) )
+    || (LOBYTE(v8) = KiWakeQueueWaiter(CurrentPrcb, (PRKQUEUE)a1, (__int64)a2), !(_BYTE)v8) )
   {
     v11 = *(_DWORD *)(a1 + 4);
     *(_DWORD *)(a1 + 4) = v11 + 1;
@@ -65,7 +65,7 @@ char __fastcall KiInsertQueueInternal(__int64 a1, __int64 *a2)
     *(_QWORD *)(a1 + 32) = a2;
     if ( !v11 && (_QWORD *)*v2 != v2 )
     {
-      LOBYTE(v8) = KiWakeOtherQueueWaiters(CurrentPrcb, a1);
+      LOBYTE(v8) = KiWakeOtherQueueWaiters((__int64)CurrentPrcb, a1);
     }
   }
   else

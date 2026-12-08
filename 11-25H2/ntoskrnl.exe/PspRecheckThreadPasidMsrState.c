@@ -25,7 +25,15 @@ __int64 __fastcall PspRecheckThreadPasidMsrState(__int64 a1, __int64 a2)
       Pool2[12] = a2;
       Pool2[13] = Pool2;
       *(_DWORD *)Pool2 = 1;
-      KeInitializeApc((__int64)(Pool2 + 1), a2, 0, (__int64)ExSvmUpdateThreadPasidMsrApc, 0LL, 0LL, 0, 0LL);
+      KeInitializeApc(
+        (__int64)(Pool2 + 1),
+        (struct _KTHREAD *)a2,
+        0,
+        (__int64)ExSvmUpdateThreadPasidMsrApc,
+        0LL,
+        0LL,
+        0,
+        0LL);
       KeInsertQueueApc(v6, 0LL, 0LL);
     }
     else

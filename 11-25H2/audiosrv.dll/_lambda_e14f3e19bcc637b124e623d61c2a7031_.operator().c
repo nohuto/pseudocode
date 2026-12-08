@@ -44,7 +44,7 @@ __int64 __fastcall lambda_e14f3e19bcc637b124e623d61c2a7031_::operator()(int *a1,
   __int64 v30; // r9
   __int64 v31; // rax
   __int64 v32; // rdx
-  __int64 v33; // rax
+  struct _GUID *v33; // rax
   __int64 v34; // r8
   __int64 v35; // r9
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
@@ -169,9 +169,9 @@ LABEL_7:
       }
     }
   }
-  v33 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
-          (unsigned __int64 *)(*((_QWORD *)a1 + 3) + 1712LL),
-          *a1);
+  v33 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                          (unsigned __int64 *)(*((_QWORD *)a1 + 3) + 1712LL),
+                          *a1);
   if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
                         v33,
                         &GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf) )

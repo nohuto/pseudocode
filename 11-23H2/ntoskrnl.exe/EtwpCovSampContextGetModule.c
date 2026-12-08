@@ -637,7 +637,7 @@ LABEL_114:
     *(_QWORD *)(a1 + 1184) = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 1176), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 1176));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 1176));
     }
     KeAbPostRelease(a1 + 1176);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -653,7 +653,7 @@ LABEL_131:
     *(_QWORD *)(a1 + 1184) = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 1176), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 1176));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 1176));
     }
     KeAbPostRelease(a1 + 1176);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

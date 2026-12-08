@@ -31,13 +31,13 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
   unsigned int v10; // eax
   __int64 v11; // rdi
   int v12; // ebx
-  __int64 (__fastcall ***v13)(_QWORD, _QWORD, _QWORD); // rsi
-  __int64 (__fastcall *v14)(_QWORD, GUID *, HSTRING *); // rdi
+  HSTRING v13; // rsi
+  __int64 (__fastcall *v14)(HSTRING, GUID *, HSTRING *); // rdi
   __int64 (__fastcall **v15)(_QWORD, GUID *, _DWORD **); // rax
   __int64 (__fastcall *v16)(_QWORD, GUID *, _DWORD **); // rbx
-  __int64 v17; // rbx
-  __int64 (__fastcall *v18)(__int64, HSTRING *); // rsi
-  const unsigned __int16 *v20[4]; // [rsp+30h] [rbp-48h] BYREF
+  _DWORD *v17; // rbx
+  __int64 (__fastcall *v18)(_DWORD *, HSTRING *); // rsi
+  HSTRING_HEADER v20; // [rsp+30h] [rbp-48h] BYREF
 
   v5 = a5;
   *a5 = 0;
@@ -48,16 +48,16 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
           (const WCHAR **)&(&off_180403BC0)[3 * v10]);
   if ( v12 >= 0 )
   {
-    memset(v20, 0, 24);
+    memset(&v20, 0, sizeof(v20));
     v12 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::InitializeResMessage(
-            (__int64)v20,
-            &_ImageBase,
+            (__int64)&v20,
+            (HINSTANCE)&_ImageBase,
             (unsigned int)dword_180403BC8[2 * v11]);
     if ( v12 >= 0 )
     {
       v12 = Microsoft::WRL::Wrappers::HString::Set<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>>(
               this + 10,
-              v20);
+              (const unsigned __int16 **)&v20);
       if ( v12 >= 0 )
       {
         v12 = Microsoft::WRL::Wrappers::HString::Set<unsigned short const *>(
@@ -69,8 +69,8 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
           v12 = Microsoft::WRL::Details::MakeAndInitialize<CTypedBindableObservableVector<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem,Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem,1,0>,Windows::Foundation::Collections::IObservableVector<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *>,>(this + 13);
           if ( v12 >= 0 )
           {
-            v13 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))this[13];
-            v14 = (__int64 (__fastcall *)(_QWORD, GUID *, HSTRING *))**v13;
+            v13 = this[13];
+            v14 = **(__int64 (__fastcall ***)(HSTRING, GUID *, HSTRING *))v13;
             Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 12);
             v12 = v14(v13, &GUID_df409b2d_378f_5f4c_9189_52489d1f7a8f, this + 12);
             if ( v12 >= 0 )
@@ -82,8 +82,8 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
               v12 = v16(a2, &GUID_1d3db207_7ad5_4376_ad5b_56474fa7cc68, &a5);
               if ( v12 >= 0 )
               {
-                v17 = (__int64)a5;
-                v18 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)a5 + 32LL);
+                v17 = a5;
+                v18 = *(__int64 (__fastcall **)(_DWORD *, HSTRING *))(*(_QWORD *)a5 + 32LL);
                 Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 15);
                 v12 = v18(v17, this + 15);
                 if ( (int)(v12 + 0x80000000) < 0 || v12 == -2147023727 )
@@ -116,7 +116,7 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
         }
       }
     }
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v20);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v20);
   }
   return (unsigned int)v12;
 }

@@ -21,7 +21,7 @@ void __fastcall SwitchItemThumbnailElement::InvalidateThumbnailVisual(SwitchItem
   wil::details::in1diag3 *v5; // rcx
   __int64 v6; // rdx
   __int64 *v7; // rax
-  __int64 v8[2]; // [rsp+20h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v8; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
   __int64 v10; // [rsp+50h] [rbp+20h] BYREF
   __int64 v11; // [rsp+58h] [rbp+28h] BYREF
@@ -47,11 +47,11 @@ void __fastcall SwitchItemThumbnailElement::InvalidateThumbnailVisual(SwitchItem
       {
         v11 = *((_QWORD *)this + 30);
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v11);
-        DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v8, &v11, (__int64)&GUID_NULL, 0LL);
+        DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v8, &v11, (__int64)&GUID_NULL, 0LL);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 74);
         (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v10 + 80LL))(v10, &v12);
-        DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v8);
+        DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v8);
         goto LABEL_8;
       }
       v6 = 345LL;

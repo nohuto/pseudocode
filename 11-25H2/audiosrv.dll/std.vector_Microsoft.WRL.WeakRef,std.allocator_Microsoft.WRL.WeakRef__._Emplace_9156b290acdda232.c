@@ -32,8 +32,8 @@ __int64 *__fastcall std::vector<Microsoft::WRL::WeakRef>::_Emplace_reallocate<Mi
   __int64 *v12; // r13
   __int64 *v13; // r14
   __int64 v14; // rcx
-  __int64 *v15; // r9
-  __int64 *v16; // r8
+  char *v15; // r9
+  char *v16; // r8
   __int64 *v17; // rcx
   __int64 v18; // rcx
   __int64 v19; // r8
@@ -78,10 +78,10 @@ __int64 *__fastcall std::vector<Microsoft::WRL::WeakRef>::_Emplace_reallocate<Mi
     v12,
     a3);
   v27 = v12;
-  v15 = *(__int64 **)(a1 + 8);
-  v16 = *(__int64 **)a1;
+  v15 = *(char **)(a1 + 8);
+  v16 = *(char **)a1;
   v17 = v11;
-  if ( v4 == v15 )
+  if ( v4 == (__int64 *)v15 )
   {
     while ( 1 )
     {
@@ -93,21 +93,21 @@ __int64 *__fastcall std::vector<Microsoft::WRL::WeakRef>::_Emplace_reallocate<Mi
       std::_Default_allocator_traits<std::allocator<Microsoft::WRL::ComPtr<ISaDeviceProxy>>>::construct<Microsoft::WRL::ComPtr<ISaDeviceProxy>,Microsoft::WRL::ComPtr<ISaDeviceProxy>>(
         (__int64)v17,
         v17,
-        v16);
+        (__int64 *)v16);
       v17 = (__int64 *)(v20 + 8);
-      v16 = (__int64 *)(v21 + 8);
+      v16 = (char *)(v21 + 8);
     }
   }
   else
   {
-    while ( v16 != v4 )
+    while ( v16 != (char *)v4 )
     {
       std::_Default_allocator_traits<std::allocator<Microsoft::WRL::ComPtr<ISaDeviceProxy>>>::construct<Microsoft::WRL::ComPtr<ISaDeviceProxy>,Microsoft::WRL::ComPtr<ISaDeviceProxy>>(
         (__int64)v17,
         v17,
-        v16);
+        (__int64 *)v16);
       v17 = (__int64 *)(v18 + 8);
-      v16 = (__int64 *)(v19 + 8);
+      v16 = (char *)(v19 + 8);
     }
     std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(v17, v17);
     v27 = v11;

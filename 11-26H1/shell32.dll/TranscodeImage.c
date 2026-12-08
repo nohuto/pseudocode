@@ -66,7 +66,7 @@ __int64 __fastcall TranscodeImage(
   IWICBitmapSource *pISrc; // [rsp+88h] [rbp-80h] BYREF
   unsigned int v40; // [rsp+90h] [rbp-78h] BYREF
   struct IUnknown *v41; // [rsp+98h] [rbp-70h] BYREF
-  int v42; // [rsp+A0h] [rbp-68h] BYREF
+  unsigned int v42; // [rsp+A0h] [rbp-68h] BYREF
   struct IWICImagingFactory *ppv; // [rsp+A8h] [rbp-60h] BYREF
   __int64 v44; // [rsp+B0h] [rbp-58h] BYREF
   struct IWICBitmapSource *v45; // [rsp+B8h] [rbp-50h] BYREF
@@ -238,7 +238,7 @@ LABEL_27:
   v42 = 0;
   if ( Instance >= 0 )
   {
-    Instance = ((__int64 (__fastcall *)(struct IWICBitmapSource *, unsigned int *, int *))v11->lpVtbl->GetSize)(
+    Instance = ((__int64 (__fastcall *)(struct IWICBitmapSource *, unsigned int *, unsigned int *))v11->lpVtbl->GetSize)(
                  v11,
                  &v40,
                  &v42);
@@ -262,8 +262,8 @@ LABEL_27:
         v17 = v40;
         v15 = v42;
         v18 = (int)fmax(
-                     (double)(int)ppIDst * ((double)(int)v40 / (double)v42),
-                     (double)(int)ppIDst / ((double)(int)v40 / (double)v42));
+                     (double)(int)ppIDst * ((double)(int)v40 / (double)(int)v42),
+                     (double)(int)ppIDst / ((double)(int)v40 / (double)(int)v42));
         if ( (unsigned int)v41 > v18 )
         {
           v18 = (unsigned int)v41;
@@ -421,7 +421,7 @@ LABEL_85:
       if ( DefaultDevice >= 0 )
       {
         v41 = 0LL;
-        DefaultDevice = HDRToneMap((__int64)&v57, (__int64 *)ppv, &v48, (__int64)ppIDst, 80.0, (__int64 *)&v41);
+        DefaultDevice = HDRToneMap((__int64)&v57, (__int64 *)ppv, &v48, ppIDst, 80.0, (__int64 *)&v41);
         if ( DefaultDevice >= 0 )
         {
           ATL::AtlComPtrAssign((struct IUnknown **)&v46, v41);

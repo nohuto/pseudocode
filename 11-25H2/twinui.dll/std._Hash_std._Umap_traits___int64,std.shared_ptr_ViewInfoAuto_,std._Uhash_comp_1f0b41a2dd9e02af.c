@@ -17,7 +17,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfoAuto>,std::_Uhash_compare<__int64,std::hash<__int64>,std::equal_to<__int64>>,std::allocator<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>,0>>::emplace<__int64 &,std::shared_ptr<ViewInfoAuto> &>(
         float *a1,
-        __int64 a2,
+        HSTRING_HEADER *a2,
         _QWORD *a3,
         _QWORD *a4)
 {
@@ -31,7 +31,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfo
   float v15; // xmm1_4
   __int64 v16; // rax
   unsigned __int64 v17; // rax
-  _QWORD *v19; // [rsp+20h] [rbp-38h] BYREF
+  float *v19; // [rsp+20h] [rbp-38h] BYREF
   _QWORD *v20; // [rsp+28h] [rbp-30h]
   __int64 v21[5]; // [rsp+30h] [rbp-28h] BYREF
 
@@ -45,8 +45,8 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfo
     v8);
   if ( v21[1] )
   {
-    *(_QWORD *)a2 = v21[1];
-    *(_BYTE *)(a2 + 8) = 0;
+    a2->Reserved.Reserved1 = (PVOID)v21[1];
+    a2->Reserved.Reserved2[8] = 0;
   }
   else
   {
@@ -97,13 +97,13 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfo
                                     v8);
     }
     v20 = 0LL;
-    *(_QWORD *)a2 = std::_Hash<std::_Umap_traits<std::wstring,Microsoft::WRL::ComPtr<IWICBitmap>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,Microsoft::WRL::ComPtr<IWICBitmap>>>,0>>::_Insert_new_node_before(
-                      a1,
-                      v8,
-                      v21[0],
-                      v11);
-    *(_BYTE *)(a2 + 8) = 1;
+    a2->Reserved.Reserved1 = std::_Hash<std::_Umap_traits<std::wstring,Microsoft::WRL::ComPtr<IWICBitmap>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,Microsoft::WRL::ComPtr<IWICBitmap>>>,0>>::_Insert_new_node_before(
+                               a1,
+                               v8,
+                               v21[0],
+                               v11);
+    a2->Reserved.Reserved2[8] = 1;
     std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>,void *>>>((__int64)&v19);
   }
-  return a2;
+  return (__int64)a2;
 }

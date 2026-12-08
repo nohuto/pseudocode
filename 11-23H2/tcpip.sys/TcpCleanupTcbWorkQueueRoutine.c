@@ -38,8 +38,8 @@
 
 void __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1)
 {
-  __int64 v2; // rsi
-  __int64 (__fastcall *v3)(PVOID); // rdx
+  _QWORD *v2; // rsi
+  __int64 v3; // rdx
   __int64 v4; // rcx
   __int64 v5; // rbx
   __int64 *v6; // rdi
@@ -53,7 +53,7 @@ void __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1)
   __int64 v14; // rdi
   __int64 v15; // r9
   __int64 v16; // rax
-  __int64 (__fastcall *v17)(); // rax
+  void (__fastcall *v17)(__int64 *); // rax
   __int64 v18; // r8
   void (__fastcall *v19)(_DWORD *); // rax
   void (__fastcall *v20)(_QWORD, _QWORD); // rax
@@ -68,12 +68,12 @@ void __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1)
   __int64 v29; // rax
   _QWORD *v30; // rdi
   __int64 v31; // rax
-  __int64 (__fastcall *v32)(); // rax
+  __int64 (__fastcall *v32)(__int64 *); // rax
   _QWORD *v33; // rcx
   __int64 v34; // r8
   __int64 v35; // rbx
   char *v36; // rbx
-  __int64 (__fastcall *v37)(PVOID); // rax
+  void (__fastcall *v37)(PVOID); // rax
   void *v38; // rcx
   void *v39; // rcx
   __int64 v40; // rcx
@@ -114,24 +114,24 @@ void __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1)
 
   do
   {
-    v2 = (__int64)(a1 - 88);
+    v2 = a1 - 88;
     a1 = (_QWORD *)*a1;
-    v3 = IpNlpCleanupSessionInfo;
-    if ( (*(_DWORD *)(v2 + 116) & 0x20000000) == 0 )
+    v3 = (__int64)IpNlpCleanupSessionInfo;
+    if ( (*((_DWORD *)v2 + 29) & 0x20000000) == 0 )
     {
       MicrosoftTelemetryAssertTriggeredMsgKM((__int64)"TCB was cleaned up without being closed");
-      v3 = IpNlpCleanupSessionInfo;
+      v3 = (__int64)IpNlpCleanupSessionInfo;
     }
-    if ( (*(_DWORD *)(v2 + 116) & 1) == 0 )
+    if ( (*((_DWORD *)v2 + 29) & 1) == 0 )
     {
-      v4 = *(_QWORD *)(v2 + 832);
+      v4 = v2[104];
       if ( v4 )
       {
         TcpDereferenceListener(v4);
-        v3 = IpNlpCleanupSessionInfo;
+        v3 = (__int64)IpNlpCleanupSessionInfo;
       }
     }
-    v5 = *(_QWORD *)(v2 + 912);
+    v5 = v2[114];
     if ( !v5 )
     {
       goto LABEL_33;
@@ -303,12 +303,12 @@ LABEL_186:
     {
       WfpAlepEndpointCleanupWorkQueueRoutine((_QWORD *)(v5 + 616));
     }
-    v3 = IpNlpCleanupSessionInfo;
+    v3 = (__int64)IpNlpCleanupSessionInfo;
 LABEL_33:
-    v14 = *(_QWORD *)(v2 + 920);
+    v14 = v2[115];
     if ( v14 )
     {
-      v37 = *(__int64 (__fastcall **)(PVOID))(*(_QWORD *)(*(_QWORD *)(v2 + 16) + 48LL) + 264LL);
+      v37 = *(void (__fastcall **)(PVOID))(*(_QWORD *)(v2[2] + 48LL) + 264LL);
       if ( v37 == IpNlpCleanupSessionInfo )
       {
         if ( *(_QWORD *)v14 )
@@ -362,17 +362,15 @@ LABEL_33:
       }
       else
       {
-        ((void (__fastcall *)(_QWORD, __int64 (__fastcall *)(PVOID)))v37)(
-          *(_QWORD *)(v2 + 920),
-          IpNlpCleanupSessionInfo);
+        ((void (__fastcall *)(_QWORD, void (__fastcall *)(PVOID)))v37)(v2[115], IpNlpCleanupSessionInfo);
       }
     }
-    if ( (*(_BYTE *)(v2 + 814) & 4) != 0 )
+    if ( (*((_BYTE *)v2 + 814) & 4) != 0 )
     {
-      v48 = *(_QWORD *)(v2 + 24);
+      v48 = v2[3];
       if ( v48 )
       {
-        v49 = *(_QWORD *)(v2 + 16);
+        v49 = v2[2];
         memset(v73, 0, 0x68uLL);
         v50 = *(_QWORD *)(v49 + 48);
         v73[0] = v48;
@@ -389,21 +387,17 @@ LABEL_33:
         }
       }
     }
-    v15 = *(_QWORD *)(v2 + 24);
+    v15 = v2[3];
     if ( v15 )
     {
-      v16 = *(_QWORD *)(v2 + 16);
+      v16 = v2[2];
       v67[1] = 0LL;
       v67[0] = v15;
-      v17 = *(__int64 (__fastcall **)())(*(_QWORD *)(v16 + 48) + 72LL);
+      v17 = *(void (__fastcall **)(__int64 *))(*(_QWORD *)(v16 + 48) + 72LL);
       if ( v17 == IpNlpLeavePath )
       {
-        v3 = (__int64 (__fastcall *)(PVOID))((*(_QWORD *)&SharedUserData.InterruptTime.LowPart
-                                            / 0x2710uLL
-                                            * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64);
-        *(_DWORD *)(v67[0] + 84LL) = ((unsigned __int64)v3
-                                    + ((*(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL
-                                      - (unsigned __int64)v3) >> 1)) >> 8;
+        v3 = (*(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64;
+        *(_DWORD *)(v67[0] + 84LL) = (v3 + ((*(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL - v3) >> 1)) >> 8;
         if ( !*(_DWORD *)(v15 + 80) )
         {
           KeBugCheck(0x1Cu);
@@ -415,18 +409,18 @@ LABEL_33:
       }
       else
       {
-        ((void (__fastcall *)(_QWORD *, __int64 (__fastcall *)(PVOID)))v17)(v67, v3);
+        ((void (__fastcall *)(_QWORD *, __int64))v17)(v67, v3);
       }
     }
-    v18 = *(_QWORD *)(v2 + 928);
+    v18 = v2[116];
     if ( v18 )
     {
-      v19 = *(void (__fastcall **)(_DWORD *))(*(_QWORD *)(*(_QWORD *)(v2 + 16) + 48LL) + 128LL);
+      v19 = *(void (__fastcall **)(_DWORD *))(*(_QWORD *)(v2[2] + 48LL) + 128LL);
       if ( v19 == IpNlpDereferenceNextHop )
       {
         if ( *(_DWORD *)v18 == 1634496585 )
         {
-          IppDereferenceLocalAddress(*(_QWORD *)(v2 + 928));
+          IppDereferenceLocalAddress(v2[116]);
         }
         else if ( *(_DWORD *)v18 == 1701736521 )
         {
@@ -448,93 +442,93 @@ LABEL_183:
       }
       else
       {
-        ((void (__fastcall *)(_QWORD, __int64 (__fastcall *)(PVOID)))v19)(*(_QWORD *)(v2 + 928), v3);
+        ((void (__fastcall *)(_QWORD, __int64))v19)(v2[116], v3);
       }
     }
-    v20 = *(void (__fastcall **)(_QWORD, _QWORD))(v2 + 672);
+    v20 = (void (__fastcall *)(_QWORD, _QWORD))v2[84];
     if ( v20 )
     {
-      v20(*(_QWORD *)(v2 + 680), 0LL);
+      v20(v2[85], 0LL);
     }
-    v21 = *(void **)(v2 + 384);
+    v21 = (void *)v2[48];
     if ( v21 )
     {
       ExFreePoolWithTag(v21, 0);
     }
-    v22 = *(void **)(v2 + 664);
+    v22 = (void *)v2[83];
     if ( v22 )
     {
       ExFreePoolWithTag(v22, 0);
     }
-    v23 = *(PVOID **)(v2 + 936);
+    v23 = (PVOID *)v2[117];
     if ( v23 )
     {
-      if ( (*(_BYTE *)(v2 + 784) & 1) != 0 )
+      if ( (v2[98] & 1) != 0 )
       {
         _InterlockedDecrement(&TcpEstatsDataCount);
-        ExFreePoolWithTag(**(PVOID **)(v2 + 936), 0);
-        v23 = *(PVOID **)(v2 + 936);
+        ExFreePoolWithTag(*(PVOID *)v2[117], 0);
+        v23 = (PVOID *)v2[117];
       }
-      if ( (*(_BYTE *)(v2 + 784) & 4) != 0 )
+      if ( (v2[98] & 4) != 0 )
       {
         ExFreePoolWithTag(v23[1], 0);
-        v23 = *(PVOID **)(v2 + 936);
+        v23 = (PVOID *)v2[117];
       }
-      if ( (*(_BYTE *)(v2 + 784) & 2) != 0 )
+      if ( (v2[98] & 2) != 0 )
       {
         ExFreePoolWithTag(v23[2], 0);
-        v23 = *(PVOID **)(v2 + 936);
+        v23 = (PVOID *)v2[117];
       }
-      if ( (*(_BYTE *)(v2 + 784) & 8) != 0 )
+      if ( (v2[98] & 8) != 0 )
       {
         ExFreePoolWithTag(v23[3], 0);
-        v23 = *(PVOID **)(v2 + 936);
+        v23 = (PVOID *)v2[117];
       }
-      if ( (*(_BYTE *)(v2 + 784) & 0x10) != 0 )
+      if ( (v2[98] & 0x10) != 0 )
       {
         ExFreePoolWithTag(v23[4], 0);
-        v23 = *(PVOID **)(v2 + 936);
+        v23 = (PVOID *)v2[117];
       }
-      if ( (*(_BYTE *)(v2 + 784) & 0x20) != 0 )
+      if ( (v2[98] & 0x20) != 0 )
       {
         ExFreePoolWithTag(v23[5], 0);
       }
-      if ( (*(_BYTE *)(v2 + 784) & 0x40) != 0 )
+      if ( (v2[98] & 0x40) != 0 )
       {
-        v45 = *(void **)(*(_QWORD *)(*(_QWORD *)(v2 + 936) + 48LL) + 32LL);
+        v45 = *(void **)(*(_QWORD *)(v2[117] + 48LL) + 32LL);
         if ( v45 )
         {
           ExFreePoolWithTag(v45, 'WBcT');
-          *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v2 + 936) + 48LL) + 32LL) = 0LL;
+          *(_QWORD *)(*(_QWORD *)(v2[117] + 48LL) + 32LL) = 0LL;
         }
-        ExFreePoolWithTag(*(PVOID *)(*(_QWORD *)(v2 + 936) + 48LL), 'WBcT');
+        ExFreePoolWithTag(*(PVOID *)(v2[117] + 48LL), 'WBcT');
       }
-      v46 = *(_QWORD *)(*(_QWORD *)(v2 + 936) + 56LL);
+      v46 = *(_QWORD *)(v2[117] + 56LL);
       if ( v46 )
       {
         v47 = *(void **)(v46 + 32);
         if ( v47 )
         {
           ExFreePoolWithTag(v47, 'WBcT');
-          *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v2 + 936) + 56LL) + 32LL) = 0LL;
+          *(_QWORD *)(*(_QWORD *)(v2[117] + 56LL) + 32LL) = 0LL;
         }
-        ExFreePoolWithTag(*(PVOID *)(*(_QWORD *)(v2 + 936) + 56LL), 'WBcT');
+        ExFreePoolWithTag(*(PVOID *)(v2[117] + 56LL), 'WBcT');
       }
-      ExFreePoolWithTag(*(PVOID *)(v2 + 936), 0);
-      *(_QWORD *)(v2 + 936) = 0LL;
+      ExFreePoolWithTag((PVOID)v2[117], 0);
+      v2[117] = 0LL;
     }
-    v24 = *(void **)(v2 + 944);
+    v24 = (void *)v2[118];
     if ( v24 )
     {
       ExFreePoolWithTag(v24, 0);
     }
-    v25 = *(_QWORD *)(v2 + 864);
+    v25 = v2[108];
     if ( v25 )
     {
       ObDereferenceSecurityDescriptor(v25, 1LL);
     }
-    ObfDereferenceObject(*(PVOID *)(v2 + 856));
-    v27 = *(_QWORD *)(v2 + 32);
+    ObfDereferenceObject((PVOID)v2[107]);
+    v27 = v2[4];
     if ( v27 )
     {
       v69[1] = 0LL;
@@ -549,20 +543,20 @@ LABEL_183:
       }
       NetioNcmTlObjectRequest((__int64)v69, 4LL);
     }
-    if ( *(_QWORD *)(v2 + 1128) )
+    if ( v2[141] )
     {
-      NetioNrtDisassociateContext(v2);
+      NetioNrtDisassociateContext((__int64)v2);
     }
-    v28 = *(_QWORD *)(v2 + 1120);
+    v28 = v2[140];
     if ( v28 )
     {
-      v29 = *(_QWORD *)(v2 + 16);
+      v29 = v2[2];
       v68[2] = 0LL;
       v68[1] = v28;
       v30 = *(_QWORD **)(v29 + 40);
       v31 = *(_QWORD *)(v29 + 48);
       v68[0] = v30;
-      v32 = *(__int64 (__fastcall **)())(v31 + 224);
+      v32 = *(__int64 (__fastcall **)(__int64 *))(v31 + 224);
       if ( v32 == IpNlpDereferenceCompartment )
       {
         if ( _InterlockedExchangeAdd(
@@ -590,17 +584,17 @@ LABEL_183:
         {
           IoQueueWorkItem(
             *(PIO_WORKITEM *)(v28 + 128),
-            IppCleanupCompartmentWorkerRoutine,
+            (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
             DelayedWorkQueue,
             (PVOID)v28);
         }
       }
       else
       {
-        ((void (__fastcall *)(_QWORD *))v32)(v68);
+        v32(v68);
       }
     }
-    v33 = *(_QWORD **)(v2 + 16);
+    v33 = (_QWORD *)v2[2];
     v34 = v33[2];
     if ( (_InterlockedExchangeAdd64(
             (volatile signed __int64 *)(*(_QWORD *)v34
@@ -611,7 +605,7 @@ LABEL_183:
     {
       InetCleanupAf((__int64)v33);
     }
-    v35 = *(_QWORD *)(v2 + 8);
+    v35 = v2[1];
     if ( !*(_DWORD *)(v35 + 16) )
     {
       goto LABEL_183;
@@ -646,7 +640,7 @@ LABEL_183:
     {
       PplpLazyInitializeLookasideList((__int64)TcpTcbPool, (__int64)(v36 + 64));
     }
-    ExFreeToLookasideListEx((PLOOKASIDE_LIST_EX)(v36 + 64), (PVOID)v2);
+    ExFreeToLookasideListEx((PLOOKASIDE_LIST_EX)(v36 + 64), v2);
   }
   while ( a1 );
 }

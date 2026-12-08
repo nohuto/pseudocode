@@ -105,7 +105,12 @@ void __fastcall RmpEnforcementOptimizeHost(__int64 a1, int a2)
   {
     HampHostReleaseLockExclusive((struct _RM_HAM_ACTIVITY_HOST *)(a1 + 56));
     v49 = 1;
-    RmHamHostActOnProcesses((struct _RM_ACTIVITY_HOST *)a1, 8193, 1, RmpActivityHostCommitSavingsCallback, &v49);
+    RmHamHostActOnProcesses(
+      (struct _RM_ACTIVITY_HOST *)a1,
+      8193,
+      1,
+      (int (*)(struct _RM_ACTIVITY_HOST *, void *, unsigned int, void *))RmpActivityHostCommitSavingsCallback,
+      &v49);
     v35 = v49;
     *(_DWORD *)(a1 + 1252) = *(_DWORD *)(a1 + 1252) & 0xFFFFFFEF | (16 * (v49 & 1));
     if ( !v35 )

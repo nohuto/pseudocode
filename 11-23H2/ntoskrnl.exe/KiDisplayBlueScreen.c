@@ -27,8 +27,8 @@ __int64 __fastcall KiDisplayBlueScreen(char a1)
   __int64 v5; // rdx
   char *v6; // rcx
   _OWORD *v7; // rax
-  __int64 v8; // rcx
-  char *v9; // rdx
+  __int64 Length; // rcx
+  char *Buffer; // rdx
   __int64 v10; // r8
   __int64 v11; // rdi
   _WORD *v12; // r9
@@ -44,7 +44,7 @@ __int64 __fastcall KiDisplayBlueScreen(char a1)
   char v23; // [rsp+48h] [rbp-C0h] BYREF
   int v24; // [rsp+4Ch] [rbp-BCh] BYREF
   NTSTRSAFE_PSTR ppszDestEnd; // [rsp+50h] [rbp-B8h] BYREF
-  NTSTRSAFE_PSTR ppszDestEnd_8[2]; // [rsp+58h] [rbp-B0h] BYREF
+  STRING ppszDestEnd_8; // [rsp+58h] [rbp-B0h] BYREF
   _OWORD v27[6]; // [rsp+68h] [rbp-A0h] BYREF
   char pszDest[16]; // [rsp+C8h] [rbp-40h] BYREF
   char v29; // [rsp+D8h] [rbp-30h] BYREF
@@ -52,9 +52,9 @@ __int64 __fastcall KiDisplayBlueScreen(char a1)
 
   memset(v27, 0, sizeof(v27));
   ppszDestEnd = 0LL;
-  v24 = KiBugCheckData;
+  v24 = KiBugCheckData[0];
   v23 = 1;
-  *(_OWORD *)ppszDestEnd_8 = 0LL;
+  ppszDestEnd_8 = 0LL;
   HeadlessDispatch(0xEu, 0LL, 0LL, 0LL, 0LL);
   HeadlessDispatch(1u, (__int64)&v23, 1LL, 0LL, 0LL);
   v2 = 4LL;
@@ -83,32 +83,32 @@ __int64 __fastcall KiDisplayBlueScreen(char a1)
     --v5;
   }
   while ( v5 );
-  if ( KeGetBugMessageText(KiBugCheckData, (__int64)ppszDestEnd_8) )
+  if ( KeGetBugMessageText(KiBugCheckData[0], &ppszDestEnd_8) )
   {
-    v9 = ppszDestEnd_8[1];
-    v8 = LOWORD(ppszDestEnd_8[0]);
+    Buffer = ppszDestEnd_8.Buffer;
+    Length = ppszDestEnd_8.Length;
   }
   else
   {
-    RtlStringCbPrintfExA(pszDest, 0xBuLL, &ppszDestEnd, 0LL, 0, "0x%08x", KiBugCheckData);
-    v8 = (unsigned __int16)ppszDestEnd;
-    LOWORD(v8) = (_WORD)ppszDestEnd - (unsigned __int16)pszDest;
-    v9 = pszDest;
+    RtlStringCbPrintfExA(pszDest, 0xBuLL, &ppszDestEnd, 0LL, 0, "0x%08x", LODWORD(KiBugCheckData[0]));
+    Length = (unsigned __int16)ppszDestEnd;
+    LOWORD(Length) = (_WORD)ppszDestEnd - (unsigned __int16)pszDest;
+    Buffer = pszDest;
   }
   v10 = 0LL;
   v11 = *((_QWORD *)&v27[1] + 1);
-  if ( (unsigned __int16)v8 >= (unsigned __int16)((WORD1(v27[1]) >> 1) - 1) )
+  if ( (unsigned __int16)Length >= (unsigned __int16)((WORD1(v27[1]) >> 1) - 1) )
   {
-    LOWORD(v8) = (WORD1(v27[1]) >> 1) - 1;
+    LOWORD(Length) = (WORD1(v27[1]) >> 1) - 1;
   }
-  if ( (_WORD)v8 )
+  if ( (_WORD)Length )
   {
     v12 = (_WORD *)*((_QWORD *)&v27[1] + 1);
-    v13 = (unsigned __int16)v8;
-    v10 = (unsigned __int16)v8;
+    v13 = (unsigned __int16)Length;
+    v10 = (unsigned __int16)Length;
     do
     {
-      v14 = *v9++;
+      v14 = *Buffer++;
       *v12++ = v14;
       --v13;
     }
@@ -118,9 +118,9 @@ __int64 __fastcall KiDisplayBlueScreen(char a1)
   LOWORD(v10) = 2 * v10;
   LOWORD(v27[1]) = v10;
   *(_WORD *)(v11 + 2 * v15) = 0;
-  InbvAcquireDisplayOwnership(v8, (__int64)v9, v10);
+  InbvAcquireDisplayOwnership(Length, (__int64)Buffer, v10);
   IoSaveBugCheckProgress(130);
-  v16 = KiBugCheckData;
+  v16 = KiBugCheckData[0];
   v27[0] = 0LL;
   BgpFwAcquireLock();
   if ( (dword_140C0E4B0 & 2) != 0 )

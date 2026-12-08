@@ -65,7 +65,7 @@ __int64 __fastcall DpiLiveMigrationWaitForFence(
   v10 = v23;
   if ( v23 >= 0 )
   {
-    VirtualGpuType = DpiFdoGetVirtualGpuType((__int64)a2);
+    VirtualGpuType = DpiFdoGetVirtualGpuType(a2);
     v13 = DxgkLiveMigrationWaitForFence(v22, VirtualGpuType, a3, a4, (__int64)Event, a5);
     v10 = v13;
     if ( v13 >= 0 )

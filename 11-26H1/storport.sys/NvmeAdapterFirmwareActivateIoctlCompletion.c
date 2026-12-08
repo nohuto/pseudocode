@@ -538,7 +538,11 @@ LABEL_44:
       }
       if ( IsNvmeFirmwareActivateWithoutResetEnabled((__int64)Context) && (*((_QWORD *)Context + 121) & 0x400LL) == 0 )
       {
-        IoQueueWorkItemEx(*((PIO_WORKITEM *)Context + 166), NvmeAdapterFirmwareUpdateIdentifyWorker, v65, Context);
+        IoQueueWorkItemEx(
+          *((PIO_WORKITEM *)Context + 166),
+          (PIO_WORKITEM_ROUTINE_EX)NvmeAdapterFirmwareUpdateIdentifyWorker,
+          v65,
+          Context);
         v67 = L"Queued identify update worker after firmware activation.";
 LABEL_106:
         StorEtwNvmeControllerEvent(
@@ -572,7 +576,7 @@ LABEL_106:
       *((_QWORD *)Context + 162) = a2;
       *((_QWORD *)Context + 164) = a2;
       Context[1320] = 0;
-      IoQueueWorkItemEx(v68, NvmeAdapterFirmwareActivateResetWorker, v65, Context + 1296);
+      IoQueueWorkItemEx(v68, (PIO_WORKITEM_ROUTINE_EX)NvmeAdapterFirmwareActivateResetWorker, v65, Context + 1296);
       v67 = L"Queued identify update worker after firmware activation (1).";
 LABEL_105:
       LOBYTE(v10) = 0;
@@ -649,7 +653,11 @@ LABEL_120:
       *((_QWORD *)Context + 162) = a2;
       *((_QWORD *)Context + 164) = a2;
       Context[1320] = (v64 & 0x1FE) == 32;
-      IoQueueWorkItemEx(v71, NvmeAdapterFirmwareActivateResetWorker, DelayedWorkQueue, Context + 1296);
+      IoQueueWorkItemEx(
+        v71,
+        (PIO_WORKITEM_ROUTINE_EX)NvmeAdapterFirmwareActivateResetWorker,
+        DelayedWorkQueue,
+        Context + 1296);
       v67 = L"Queued controller reset after firmware activation (2).";
       goto LABEL_105;
     }
@@ -716,7 +724,7 @@ LABEL_121:
     *((_QWORD *)Context + 121) &= ~0x400uLL;
     *((_QWORD *)Context + 121) &= ~0x800000uLL;
     _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)&a2->Type + 4256LL), 3u);
-    NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)Context, (__int64)a2);
+    NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)Context, a2);
     ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(v7 + 152));
     v22 = StorEtwLoggingEnabled == 0;
     *(_BYTE *)(v9 + 141) = -84;

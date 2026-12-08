@@ -17,18 +17,18 @@
  */
 
 void __fastcall tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(
-        __int64 *a1)
+        _EVENT_DATA_DESCRIPTOR *a1)
 {
-  __int64 v2; // rcx
+  ULONGLONG Ptr; // rcx
   std::_Ref_count_base *v3; // rcx
 
-  v2 = *a1;
-  if ( v2 )
+  Ptr = a1->Ptr;
+  if ( Ptr )
   {
-    tip::details::test_common_data<1>::end_update(v2 + 8);
-    std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset(a1);
+    tip::details::test_common_data<1>::end_update(Ptr + 8);
+    std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset((tagRECT *)a1);
   }
-  v3 = (std::_Ref_count_base *)a1[1];
+  v3 = *(std::_Ref_count_base **)&a1->Size;
   if ( v3 )
   {
     std::_Ref_count_base::_Decref(v3);

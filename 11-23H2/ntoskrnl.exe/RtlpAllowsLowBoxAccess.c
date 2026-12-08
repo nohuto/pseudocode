@@ -37,17 +37,17 @@ char __fastcall RtlpAllowsLowBoxAccess(__int64 a1)
   __int128 v19; // [rsp+D8h] [rbp-30h]
   __int128 v20; // [rsp+E8h] [rbp-20h]
   __int64 v21; // [rsp+F8h] [rbp-10h]
-  _DWORD v22[4]; // [rsp+100h] [rbp-8h] BYREF
+  GENERIC_MAPPING v22; // [rsp+100h] [rbp-8h] BYREF
   char v23; // [rsp+110h] [rbp+8h] BYREF
 
   LODWORD(v12[0]) = 0;
   v11 = 0;
   v1 = (*(_BYTE *)(a1 + 38) & 2) == 0;
-  v22[0] = 0x20000;
+  v22.GenericRead = 0x20000;
   memset(&v17, 0, sizeof(v17));
-  v22[1] = 196608;
-  v22[2] = 0x20000;
-  v22[3] = 2031616;
+  v22.GenericWrite = 196608;
+  v22.GenericExecute = 0x20000;
+  v22.GenericAll = 2031616;
   v18 = 0LL;
   v21 = 0LL;
   v19 = 0LL;
@@ -98,7 +98,7 @@ char __fastcall RtlpAllowsLowBoxAccess(__int64 a1)
          0x20000u,
          0,
          &v15,
-         v22,
+         &v22,
          KeGetCurrentThread()->PreviousMode,
          &v11,
          (int *)v12);

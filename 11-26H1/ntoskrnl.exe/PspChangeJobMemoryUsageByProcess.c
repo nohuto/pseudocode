@@ -73,7 +73,7 @@ char __fastcall PspChangeJobMemoryUsageByProcess(char a1, __int64 a2, __int64 a3
   }
   if ( v38 )
   {
-    v9 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v38 + 1264), 0LL);
+    v9 = (AutoBoost *)KeAbPreAcquire(v38 + 1264, 0LL, 0LL, (struct _KLOCK_ENTRIES *)a4);
     v11 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v38 + 1264), 0LL) )
     {
@@ -115,7 +115,7 @@ char __fastcall PspChangeJobMemoryUsageByProcess(char a1, __int64 a2, __int64 a3
     {
       if ( v17 != v12 )
       {
-        v18 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v17 + 1264), 0LL);
+        v18 = (AutoBoost *)KeAbPreAcquire(v17 + 1264, 0LL, 0LL, (struct _KLOCK_ENTRIES *)a4);
         v20 = v18;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 1264), 0LL) )
         {
@@ -181,7 +181,12 @@ char __fastcall PspChangeJobMemoryUsageByProcess(char a1, __int64 a2, __int64 a3
       {
         v26 = v5 > 0;
       }
-      if ( (v24 & 0x200) != 0 && v22 > *(_QWORD *)(v17 + 696) && v5 > 0 || v26 )
+      a4 = 512LL;
+      if ( (v24 & 0x200) != 0 && v22 > *(_QWORD *)(v17 + 696) && v5 > 0 )
+      {
+        break;
+      }
+      if ( v26 )
       {
         break;
       }
@@ -289,6 +294,7 @@ LABEL_51:
       _InterlockedOr((volatile signed __int32 *)(a3 + 496), 0x20u);
       PspSendJobNotification(v17, 10LL, *(_QWORD *)(a3 + 464), 1);
       v25 = v41;
+      a4 = 512LL;
       v5 = a2;
     }
     if ( !v8 )

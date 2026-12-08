@@ -34,7 +34,7 @@ __int64 __fastcall NtfsGetRetrievalPointerBase(__int64 a1, _IRP *a2)
   MasterIrp = a2->AssociatedIrp.MasterIrp;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v15,
                        v13,
                        (__int64)&v16,

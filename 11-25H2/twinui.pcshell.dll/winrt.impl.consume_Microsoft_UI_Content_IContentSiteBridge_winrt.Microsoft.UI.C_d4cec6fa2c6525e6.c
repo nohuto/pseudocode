@@ -11,38 +11,39 @@
 
 // Hidden C++ exception states: #wind=1
 void __fastcall winrt::impl::consume_Microsoft_UI_Content_IContentSiteBridge<winrt::Microsoft::UI::Content::DesktopChildSiteBridge>::OverrideScale(
-        __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *))
+        __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
+        __int64 a2)
 {
-  __int64 (__fastcall ***v1)(_QWORD, void *, __int64 *); // rcx
-  signed int v2; // eax
-  __int64 v3; // rbx
-  signed int v4; // eax
-  signed int v5; // [rsp+20h] [rbp-50h] BYREF
-  __int64 v6; // [rsp+28h] [rbp-48h] BYREF
-  unsigned int v7; // [rsp+30h] [rbp-40h] BYREF
-  __int128 v8; // [rsp+38h] [rbp-38h]
-  __int64 v9; // [rsp+48h] [rbp-28h] BYREF
+  __int64 (__fastcall ***v2)(_QWORD, void *, __int64 *); // rcx
+  signed int v3; // eax
+  __int64 v4; // rbx
+  signed int v5; // eax
+  signed int v6; // [rsp+20h] [rbp-50h] BYREF
+  __int64 v7; // [rsp+28h] [rbp-48h] BYREF
+  unsigned int v8; // [rsp+30h] [rbp-40h] BYREF
+  __int128 v9; // [rsp+38h] [rbp-38h]
+  __int64 v10; // [rsp+48h] [rbp-28h] BYREF
 
-  v1 = *a1;
-  if ( v1 )
+  v2 = *a1;
+  if ( v2 )
   {
-    v9 = 0LL;
-    v2 = (**v1)(v1, &winrt::impl::guid_v<winrt::Microsoft::UI::Content::IContentSiteBridge>, &v9);
-    v3 = v9;
-    v6 = v9;
+    v10 = 0LL;
+    v3 = (**v2)(v2, &winrt::impl::guid_v<winrt::Microsoft::UI::Content::IContentSiteBridge>, &v10);
+    v4 = v10;
+    v7 = v10;
   }
   else
   {
-    v2 = 0;
-    v6 = 0LL;
-    v3 = 0LL;
+    v3 = 0;
+    v7 = 0LL;
+    v4 = 0LL;
   }
-  v7 = 0;
-  v8 = 0LL;
-  winrt::check_hresult(&v5, v2, &v7);
-  v7 = 0;
-  v8 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 80LL))(v3);
-  winrt::check_hresult(&v5, v4, &v7);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
+  v8 = 0;
+  v9 = 0LL;
+  winrt::check_hresult(&v6, v3, &v8);
+  v8 = 0;
+  v9 = 0LL;
+  v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v4 + 80LL))(v4);
+  winrt::check_hresult(&v6, v5, &v8);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
 }

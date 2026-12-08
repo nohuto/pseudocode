@@ -174,8 +174,8 @@ LABEL_53:
     if ( byte_1401257C0 && (*((_DWORD *)NdisFilterHandle + 210) & 2) != 0 )
     {
       PktMonClientNblDrop(
-        (__int64)NdisFilterHandle + 784,
-        (__int64)v33,
+        (_PKTMON_COMPONENT_CONTEXT *)((char *)NdisFilterHandle + 784),
+        v33,
         *((_DWORD *)NdisFilterHandle + 209),
         v34,
         v59,
@@ -469,7 +469,7 @@ LABEL_17:
     }
   }
   v24 = *((_QWORD *)NdisFilterHandle + 78);
-  if ( (void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int))v24 == ndisFilterSendNetBufferLists )
+  if ( (void (__fastcall *)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int))v24 == ndisFilterSendNetBufferLists )
   {
     v25 = *((_QWORD *)NdisFilterHandle + 57);
     v26 = *((_QWORD *)NdisFilterHandle + 4);

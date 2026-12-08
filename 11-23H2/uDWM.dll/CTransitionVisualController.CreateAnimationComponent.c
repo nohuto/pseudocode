@@ -92,7 +92,7 @@ __int64 __fastcall CTransitionVisualController::CreateAnimationComponent(
   int Brush; // eax
   CTransitionVisualController *v44; // rcx
   const struct tagRECT *v45; // r9
-  __int64 v46; // rdx
+  struct CWindowData *v46; // rdx
   const struct tagRECT *v47; // r8
   char v48; // di
   CAnimationComponent *v49; // r12
@@ -138,8 +138,8 @@ __int64 __fastcall CTransitionVisualController::CreateAnimationComponent(
   int v90; // eax
   __int64 v91; // rcx
   int v92; // edx
-  __int64 v93; // r9
-  __int64 v94; // rdx
+  tagRECT *v93; // r9
+  struct CWindowData *v94; // rdx
   const struct tagRECT *v95; // r9
   char v96; // r8
   struct CVisual *v97; // rdx
@@ -553,25 +553,25 @@ LABEL_263:
     {
       v84 = v83;
     }
-    v93 = (__int64)v50;
+    v93 = v50;
     if ( !v50 )
     {
-      v93 = (__int64)WindowDataByHwnd + 48;
+      v93 = (tagRECT *)((char *)WindowDataByHwnd + 48);
     }
     if ( v40 )
     {
-      v94 = *(_QWORD *)(*(_QWORD *)&v136.left + 24LL);
+      v94 = *(struct CWindowData **)(*(_QWORD *)&v136.left + 24LL);
     }
     else
     {
-      v94 = (__int64)WindowDataByHwnd;
+      v94 = WindowDataByHwnd;
     }
     v49 = v118;
     if ( (int)CTransitionVisualController::GetIconicThumbnailRepresentation(
                 (__int64)&v133,
-                v94,
+                (__int64)v94,
                 (__int64)v118,
-                v93,
+                (__int64)v93,
                 v84,
                 &v133) >= 0 )
     {
@@ -605,15 +605,15 @@ LABEL_237:
     {
       v85 = (CTransitionVisualController **)*((_QWORD *)WindowDataByHwnd + 67);
       v44 = *v85;
-      v46 = *((_QWORD *)*v85 + 3);
+      v46 = (struct CWindowData *)*((_QWORD *)*v85 + 3);
     }
     else
     {
-      v46 = (__int64)WindowDataByHwnd;
+      v46 = WindowDataByHwnd;
     }
     if ( (int)CTransitionVisualController::GetSurfaceFromThumbnail(
                 (__int64)v44,
-                v46,
+                (__int64)v46,
                 *((_DWORD *)WindowDataByHwnd + 170),
                 v45,
                 v107,

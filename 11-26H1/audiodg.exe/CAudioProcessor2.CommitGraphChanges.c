@@ -356,7 +356,7 @@ LABEL_74:
     }
     ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveHead(v21);
   }
-  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((__int64)v3 + 136);
+  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((LPCRITICAL_SECTION)((char *)v3 + 136));
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)v3 + 352));
   v29 = (__int64 **)*((_QWORD *)v3 + 6 * (*((unsigned __int16 *)v3 + 172) ^ 1LL) + 29);
   if ( v29 )

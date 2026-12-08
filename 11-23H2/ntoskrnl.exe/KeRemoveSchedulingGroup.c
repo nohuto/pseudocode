@@ -127,7 +127,7 @@ LABEL_13:
     KiAssignSchedulingGroupWeights(*((_DWORD *)a1 + 1) & 1, 0, v14);
   }
 LABEL_15:
-  KxReleaseQueuedSpinLock((signed __int64)&v23);
+  KxReleaseQueuedSpinLock(&v23);
   OldIrql = v23.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -141,7 +141,7 @@ LABEL_15:
       SchedulerAssist[5] &= v21;
       if ( v22 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -17,54 +17,50 @@ __int64 __fastcall DxgkSetKernelDisplayPolicy(int a1, int a2)
 {
   DXGGLOBAL *Global; // rax
   struct DXGSESSIONDATA *SessionData; // rax
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  struct DXGSESSIONDATA *v8; // rdi
+  struct DXGSESSIONDATA *v6; // rdi
+  int v7; // ebx
+  int v8; // ebx
   int v9; // ebx
   int v10; // ebx
-  int v11; // ebx
-  int v12; // ebx
-  bool v13; // bl
+  BOOL v11; // ebx
   __int64 CurrentProcess; // rax
   unsigned int ProcessSessionId; // eax
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // rax
-  unsigned int v19; // eax
-  _BYTE v21[32]; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v14; // rax
+  unsigned int v15; // eax
+  _BYTE v17[32]; // [rsp+50h] [rbp-28h] BYREF
 
   Global = DXGGLOBAL::GetGlobal();
   SessionData = DXGGLOBAL::GetSessionData(Global);
-  v8 = SessionData;
+  v6 = SessionData;
   if ( !SessionData )
   {
-    CurrentProcess = PsGetCurrentProcess(v7, v6);
+    CurrentProcess = PsGetCurrentProcess();
     ProcessSessionId = PsGetProcessSessionId(CurrentProcess);
     WdLogSingleEntry1(1LL, ProcessSessionId);
     WdLogGlobalForLineNumber = 35;
-    v18 = PsGetCurrentProcess(v17, v16);
-    v19 = PsGetProcessSessionId(v18);
+    v14 = PsGetCurrentProcess();
+    v15 = PsGetProcessSessionId(v14);
     DxgkLogInternalTriageEvent(
       0LL,
       262146LL,
       0xFFFFFFFFLL,
       L"Called DxgkSetKernelDisplayPolicy without session data in session 0x%I64x",
-      v19,
+      v15,
       0LL,
       0LL,
       0LL,
       0LL);
     return 3221226581LL;
   }
-  v9 = a1 - 1;
-  if ( !v9 )
+  v7 = a1 - 1;
+  if ( !v7 )
   {
     if ( a2 )
     {
-      DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v21, (struct _KTHREAD **)SessionData + 2375, 0);
-      DXGAUTOPUSHLOCK::AcquireExclusive((DXGAUTOPUSHLOCK *)v21);
-      *((_BYTE *)v8 + 18992) = 1;
-      DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v21);
+      DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v17, (struct _KTHREAD **)SessionData + 2375, 0);
+      DXGAUTOPUSHLOCK::AcquireExclusive((DXGAUTOPUSHLOCK *)v17);
+      *((_BYTE *)v6 + 18992) = 1;
+      DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v17);
     }
     else
     {
@@ -72,31 +68,31 @@ __int64 __fastcall DxgkSetKernelDisplayPolicy(int a1, int a2)
     }
     return 0LL;
   }
-  v10 = v9 - 1;
-  if ( !v10 )
+  v8 = v7 - 1;
+  if ( !v8 )
   {
     *((_BYTE *)SessionData + 18499) = a2 == 0;
     return 0LL;
   }
-  v11 = v10 - 1;
-  if ( !v11 )
+  v9 = v8 - 1;
+  if ( !v9 )
   {
     *((_BYTE *)SessionData + 18498) = a2 == 0;
     return 0LL;
   }
-  v12 = v11 - 1;
-  if ( !v12 )
+  v10 = v9 - 1;
+  if ( !v10 )
   {
-    v13 = a2 != 0;
+    v11 = a2 != 0;
     if ( *((_BYTE *)SessionData + 18993) != (a2 != 0) )
     {
-      *((_BYTE *)SessionData + 18993) = v13;
+      *((_BYTE *)SessionData + 18993) = v11;
       DispBrokerClient::DisconnectDisplayBroker((struct DXGSESSIONDATA *)((char *)SessionData + 18984));
     }
-    *((_BYTE *)v8 + 18500) = v13;
+    *((_BYTE *)v6 + 18500) = v11;
     return 0LL;
   }
-  if ( v12 == 1 )
+  if ( v10 == 1 )
   {
     *((_BYTE *)SessionData + 18501) = a2 != 0;
     return 0LL;

@@ -20,7 +20,7 @@ void __fastcall ExeDataCache::DeleteCachedExeData(ExeDataCache *this, unsigned _
   v8 = a2;
   AcquireSRWLockExclusive((PSRWLOCK)this);
   std::_Tree<std::_Tmap_traits<HWND__ *,ExeData,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,ExeData>>,0>>::_Find_lower_bound<HWND__ *>(
-    (__int64 *)this + 1,
+    (RTL_SRWLOCK *)this + 1,
     (__int64)v6,
     &v8);
   if ( !*((_BYTE *)v7 + 25) && a2 >= v7[4] && v7 != *v4 )

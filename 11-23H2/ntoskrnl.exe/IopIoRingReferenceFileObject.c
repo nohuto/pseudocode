@@ -33,7 +33,7 @@ __int64 __fastcall IopIoRingReferenceFileObject(
   }
   if ( a5 )
   {
-    return ObReferenceFileObjectForWrite((ULONG_PTR)v8, a4, a7, (int *)a8);
+    return ObReferenceFileObjectForWrite((ULONG_PTR)v8, a4, a7, a8);
   }
   else
   {

@@ -57,7 +57,7 @@ __int64 __fastcall RaidGetTcgProperties(__int64 a1, char *a2)
   char v19; // [rsp+D0h] [rbp-88h]
   const char *v20; // [rsp+D8h] [rbp-80h]
   const char *v21; // [rsp+E0h] [rbp-78h]
-  __int128 v22; // [rsp+F0h] [rbp-68h] BYREF
+  UNICODE_STRING v22; // [rsp+F0h] [rbp-68h] BYREF
   __int128 v23; // [rsp+100h] [rbp-58h] BYREF
 
   v2 = *(_DWORD *)a1;
@@ -160,7 +160,7 @@ LABEL_15:
         {
           *(_BYTE *)(v9 + 111) |= 0x10u;
         }
-        RaidDriverGetName(*(_QWORD *)(v9 + 16), (__int64)&v22);
+        RaidDriverGetName(*(_QWORD *)(v9 + 16), &v22);
         if ( (byte_1C0093A07 & 4) != 0 )
         {
           if ( v4 )
@@ -175,11 +175,11 @@ LABEL_15:
           }
           else
           {
-            v15 = (const char *)&unk_1C0082FE6;
+            v15 = byte_1C0082FE6;
             v16 = -1;
-            v20 = (const char *)&unk_1C0082FE6;
+            v20 = byte_1C0082FE6;
             v17 = &v23;
-            v21 = (const char *)&unk_1C0082FE6;
+            v21 = byte_1C0082FE6;
             v13 = -1;
             v14 = -1;
           }
@@ -193,7 +193,7 @@ LABEL_15:
             v13,
             (__int64)v17,
             v9 + 5000,
-            *((const wchar_t **)&v22 + 1),
+            v22.Buffer,
             v15,
             v21,
             v20,

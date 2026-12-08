@@ -50,7 +50,7 @@ __int64 __fastcall NtUserFunctionalizeDisplayConfig(
   unsigned int ULongFromUser; // [rsp+30h] [rbp-A8h] BYREF
   unsigned int v32; // [rsp+34h] [rbp-A4h]
   _DWORD v33[2]; // [rsp+38h] [rbp-A0h] BYREF
-  __int64 *v34; // [rsp+40h] [rbp-98h]
+  volatile void *v34; // [rsp+40h] [rbp-98h]
   struct DISPLAYCONFIG_PATH_INFO_INTERNAL *v35; // [rsp+48h] [rbp-90h]
   int v36; // [rsp+50h] [rbp-88h]
   int v37; // [rsp+54h] [rbp-84h]
@@ -74,7 +74,9 @@ __int64 __fastcall NtUserFunctionalizeDisplayConfig(
   {
     v14 = -1073741823;
 LABEL_39:
-    if ( a4 && (unsigned int)DrvNeedDisplayStateCheck(&v39) && !(unsigned int)DrvIsDisplayStateCurrent(1LL, &v39) )
+    if ( a4
+      && (unsigned int)DrvNeedDisplayStateCheck((struct _GUID *)&v39)
+      && !(unsigned int)DrvIsDisplayStateCurrent(1LL, (struct _GUID *)&v39) )
     {
       v14 = -1071774921;
     }
@@ -121,7 +123,7 @@ LABEL_39:
     ExRaiseStatus(STATUS_INVALID_PARAMETER);
   }
   v22 = (__int64 *)a3;
-  v34 = (__int64 *)a3;
+  v34 = a3;
   v23 = v9;
   v38 = (__int64 *)v9;
   v24 = 0;
@@ -174,7 +176,9 @@ LABEL_39:
     v14 = -1073741790;
     goto LABEL_39;
   }
-  if ( a4 && (unsigned int)DrvNeedDisplayStateCheck(&v39) && !(unsigned int)DrvIsDisplayStateCurrent(1LL, &v39) )
+  if ( a4
+    && (unsigned int)DrvNeedDisplayStateCheck((struct _GUID *)&v39)
+    && !(unsigned int)DrvIsDisplayStateCurrent(1LL, (struct _GUID *)&v39) )
   {
     v14 = -1071774921;
     goto LABEL_39;

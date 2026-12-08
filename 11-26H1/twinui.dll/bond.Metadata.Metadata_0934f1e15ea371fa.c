@@ -20,7 +20,7 @@ bond::Metadata *__fastcall bond::Metadata::Metadata(bond::Metadata *this, const 
   *((_QWORD *)this + 12) = *((_QWORD *)a2 + 12);
   *((_QWORD *)this + 13) = *((_QWORD *)a2 + 13);
   std::string::string((_QWORD *)this + 14);
-  std::wstring::wstring((_QWORD *)this + 18);
+  std::wstring::wstring((RTL_SRWLOCK *)this + 18);
   *((_BYTE *)this + 176) = *((_BYTE *)a2 + 176);
   return this;
 }

@@ -18,10 +18,10 @@ __int64 __fastcall _lambda_fb189054ea513898645e6db750f42f18_::operator()(__int64
   __int64 v6; // rdi
   int (__fastcall *v7)(__int64, _QWORD, GUID *, __int64 *); // rbx
   __int64 *v8; // rax
-  __int64 v9; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   unsigned int v11; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+58h] [rbp+10h] BYREF
+  struct IUnknown v12; // [rsp+58h] [rbp+10h] BYREF
   __int64 v13; // [rsp+60h] [rbp+18h] BYREF
 
   v11 = 0;
@@ -32,19 +32,19 @@ __int64 __fastcall _lambda_fb189054ea513898645e6db750f42f18_::operator()(__int64
     RemoveRefCountWrappers<std::tuple<Microsoft::WRL::ComPtr<IApplicationView>> const &>((__int64)&v13, a1 + 16);
     for ( i = 0; i < v11; ++i )
     {
-      v12 = 0LL;
+      v12.lpVtbl = 0LL;
       v6 = *(_QWORD *)(a1 + 8);
       v7 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v6 + 32LL);
       v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v12);
       if ( v7(v6, i, &GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade, v8) >= 0 )
       {
-        (*(void (__fastcall **)(__int64, __int64))a1)(v12, v13);
+        (*(void (__fastcall **)(IUnknownVtbl *, __int64))a1)(v12.lpVtbl, v13);
       }
-      v9 = v12;
-      if ( v12 )
+      lpVtbl = v12.lpVtbl;
+      if ( v12.lpVtbl )
       {
-        v12 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+        v12.lpVtbl = 0LL;
+        (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
       }
     }
     return 0LL;

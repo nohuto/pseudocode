@@ -48,7 +48,7 @@ __int64 __fastcall PspSetProcessPriorityClass(__int64 a1, unsigned __int8 a2, un
       a2 = *(_BYTE *)(v8 + 1100);
     }
     ExReleaseFastResourceShared(v8 + 56, (ULONG_PTR)v12);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
   *(_BYTE *)(a1 + 839) = a2;
   return 0LL;

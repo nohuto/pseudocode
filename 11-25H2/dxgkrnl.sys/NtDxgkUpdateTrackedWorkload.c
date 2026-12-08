@@ -44,7 +44,7 @@ __int64 __fastcall NtDxgkUpdateTrackedWorkload(struct DXGDEVICE *a1)
   int DeviceStateInternal; // eax
   struct DXGDEVICE *v18; // rdx
   int v19; // eax
-  volatile void *v20; // rcx
+  char *v20; // rcx
   DXGTRACKEDWORKLOAD *v21[2]; // [rsp+50h] [rbp-468h] BYREF
   int Source; // [rsp+60h] [rbp-458h] BYREF
   _BYTE v23[16]; // [rsp+68h] [rbp-450h] BYREF
@@ -180,7 +180,7 @@ __int64 __fastcall NtDxgkUpdateTrackedWorkload(struct DXGDEVICE *a1)
           v20 = (char *)a1 + 592;
           if ( (unsigned __int64)a1 + 592 >= MmUserProbeAddress )
           {
-            v20 = (volatile void *)MmUserProbeAddress;
+            v20 = (char *)MmUserProbeAddress;
           }
           RtlCopyVolatileMemory(v20, &Source, 4uLL);
           goto LABEL_14;

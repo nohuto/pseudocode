@@ -22,11 +22,11 @@ char __fastcall KiAdjustCoreIsolationReasonThread(struct _KTHREAD *a1, char a2, 
   volatile unsigned __int8 CoreIsolationReasons; // dl
   char v9; // al
   volatile unsigned __int8 v10; // dl
-  BOOL v11; // r15d
+  _BOOL8 v11; // r15
   char v12; // al
   struct _KPRCB *CurrentPrcb; // r13
   struct _KPRCB *v14; // r12
-  struct _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // rsi
+  _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // rsi
   char v16; // r14
   unsigned __int64 v17; // rcx
   bool v18; // al
@@ -68,7 +68,7 @@ char __fastcall KiAdjustCoreIsolationReasonThread(struct _KTHREAD *a1, char a2, 
   }
   v24 = 0LL;
   v12 = KiAcquireThreadStateLockForWrite(
-          (__int64)a1,
+          a1,
           (__int64 *)&v22,
           (unsigned __int64 *)&v25,
           &v23,
@@ -83,8 +83,8 @@ char __fastcall KiAdjustCoreIsolationReasonThread(struct _KTHREAD *a1, char a2, 
     if ( v18 )
     {
       StaticRescheduleContext = CurrentPrcb->StaticRescheduleContext;
-      memset_0(StaticRescheduleContext, 0, sizeof(struct _KI_RESCHEDULE_CONTEXT));
-      KiStartRescheduleContext((__int64)StaticRescheduleContext, &v25, (__int64)a1);
+      memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
+      KiStartRescheduleContext(StaticRescheduleContext, &v25, (__int64)a1);
       KiSetThreadIsolationWidthUnsafe((__int64)a1, v11);
       v19 = KiAdjustRescheduleContextForIsolationWidthChange(StaticRescheduleContext, v14, a1, v11);
       v20 = (struct _SINGLE_LIST_ENTRY *)v28;
@@ -120,7 +120,7 @@ LABEL_16:
       }
       while ( v4 < StaticRescheduleContext->ProcessorCount );
     }
-    KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
   }
   return v27;
 }

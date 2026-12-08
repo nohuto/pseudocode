@@ -8,11 +8,11 @@
  *     EtwWriteEx
  */
 
-void __fastcall EtwTraceThreadWorkOnBehalfUpdate(__int64 a1, __int64 a2)
+void __fastcall EtwTraceThreadWorkOnBehalfUpdate(__int64 a1, _ETHREAD *a2)
 {
   __int64 v3; // rax
   int v4; // eax
-  int v5; // eax
+  int UniqueThread; // eax
   __int64 v6; // rcx
   int v7; // [rsp+40h] [rbp-48h] BYREF
   int v8; // [rsp+44h] [rbp-44h] BYREF
@@ -45,13 +45,13 @@ void __fastcall EtwTraceThreadWorkOnBehalfUpdate(__int64 a1, __int64 a2)
       *(_QWORD *)&UserData.Size = 4LL;
       if ( a2 )
       {
-        v5 = *(_DWORD *)(a2 + 1296);
+        UniqueThread = (int)a2->Cid.UniqueThread;
       }
       else
       {
-        v5 = 0;
+        UniqueThread = 0;
       }
-      v8 = v5;
+      v8 = UniqueThread;
       v11 = 4LL;
       v10 = &v8;
       EtwWriteEx(EtwpPsProvRegHandle, &ThreadWorkOnBehalfUpdate, 0LL, 1u, 0LL, 0LL, 2u, &UserData);

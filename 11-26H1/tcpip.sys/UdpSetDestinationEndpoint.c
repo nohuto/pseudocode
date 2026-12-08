@@ -47,7 +47,7 @@ __int64 __fastcall UdpSetDestinationEndpoint(PKSPIN_LOCK SpinLock, SOCKADDR *a, 
   KSPIN_LOCK v24; // r13
   int v25; // ebx
   __int64 *v26; // rcx
-  __int64 (__fastcall *v27)(); // rax
+  __int64 (__fastcall *v27)(__int64 *, __int64); // rax
   int v28; // eax
   __int64 (__fastcall *v29)(__int64); // rax
   int PathInformation; // eax
@@ -265,14 +265,14 @@ LABEL_22:
   v26 = *(__int64 **)(v10 + 40);
   v71[19] = __PAIR64__(v54, v56);
   v71[16] = v68;
-  v27 = *(__int64 (__fastcall **)())(*(_QWORD *)(v10 + 48) + 64LL);
+  v27 = *(__int64 (__fastcall **)(__int64 *, __int64))(*(_QWORD *)(v10 + 48) + 64LL);
   if ( v27 == IpNlpJoinPath )
   {
     v28 = IppJoinPath(*v26, (__int64)v71);
   }
   else
   {
-    v28 = ((__int64 (__fastcall *)(__int64 *, _QWORD *))v27)(v26, v71);
+    v28 = v27(v26, (__int64)v71);
   }
   v9 = v71[15];
   v7 = v28;

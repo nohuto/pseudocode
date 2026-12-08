@@ -12,7 +12,7 @@
 void __fastcall Ipv4pPathMtuDiscoveryTimeout(__int64 a1, __int64 a2, __int64 a3)
 {
   char v3; // bp
-  unsigned int v7; // edi
+  int v7; // edi
   unsigned int v8; // r8d
   __int64 v9; // r15
   unsigned int v10; // r8d

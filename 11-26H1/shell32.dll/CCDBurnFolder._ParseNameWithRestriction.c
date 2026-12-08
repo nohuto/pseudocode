@@ -40,10 +40,10 @@ __int64 __fastcall CCDBurnFolder::_ParseNameWithRestriction(
       return (unsigned int)v9;
     }
   }
-  v9 = BindCtx_AddObjectParam_1((__int64)ppbc);
+  v9 = BindCtx_AddObjectParam_1(ppbc);
   if ( v9 < 0 )
   {
-    SafeRelease<IUpdatableItemSet>((__int64 *)&ppbc);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppbc);
   }
   else
   {

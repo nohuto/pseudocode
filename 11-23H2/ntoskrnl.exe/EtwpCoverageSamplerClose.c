@@ -32,7 +32,7 @@ void __fastcall EtwpCoverageSamplerClose(__int64 a1, __int64 a2, __int64 a3, __i
     qword_140C31D08 = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&EtwpCovSampGlobals, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&EtwpCovSampGlobals);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EtwpCovSampGlobals);
     }
     KeAbPostRelease((ULONG_PTR)&EtwpCovSampGlobals);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

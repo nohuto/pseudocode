@@ -18,7 +18,7 @@ __int64 __fastcall WindowEventDispatcher::TerminateApp(WindowEventDispatcher *th
 
   v7 = a2;
   v2 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v5,
+                     (struct tagRECT *)v5,
                      (__int64)this - 24,
                      (__int64)&v7);
   v3 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_0416af504263cdf2899427440ca143d8___(v2);

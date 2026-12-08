@@ -23,7 +23,7 @@ __int64 __fastcall InitializeSystemEffectsInterface(
         enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 a6)
 {
   bool v10; // cl
-  GUID *v11; // rax
+  struct _GUID *v11; // rax
   __int64 v12; // rdx
   __int64 v13; // rcx
   int APOProcessingHostInstance; // edi
@@ -107,7 +107,8 @@ LABEL_13:
       clsid = v32.APOInit.clsid;
       v19 = 56LL;
       v25 = 56;
-      *(_OWORD *)&v27[1] = *(_OWORD *)&v32.pAPOEndpointProperties;
+      *(_QWORD *)&v27[1] = v32.pAPOEndpointProperties;
+      *(_QWORD *)&v27[3] = v32.pAPOSystemEffectsProperties;
       pReserved = v32.pReserved;
       pDeviceCollection = v32.pDeviceCollection;
       v18 = (APOInitSystemEffects2 *)&v25;

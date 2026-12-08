@@ -13,13 +13,13 @@
 void __fastcall MiAddSpecialPurposeMemoryComplete(__int64 *a1, volatile signed __int64 **a2, int a3)
 {
   __int64 v3; // rsi
-  volatile signed __int64 *v5; // rbx
+  _EX_RUNDOWN_REF *v5; // rbx
   struct _KTHREAD *CurrentThread; // rax
 
   if ( a3 < 0 )
   {
     v3 = *a1;
-    v5 = *a2;
+    v5 = (_EX_RUNDOWN_REF *)*a2;
     if ( (_InterlockedExchangeAdd64(*a2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v5);

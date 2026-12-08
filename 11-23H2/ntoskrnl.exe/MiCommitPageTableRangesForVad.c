@@ -50,7 +50,7 @@ __int64 __fastcall MiCommitPageTableRangesForVad(__int64 a1)
   v8 = 0LL;
   _disable();
   AbEntrySummary = v7->AbEntrySummary;
-  if ( v7->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)v7)) != 0 )
+  if ( v7->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, v7)) != 0 )
   {
     _BitScanForward(&v10, AbEntrySummary);
     v20 = v10;
@@ -124,7 +124,7 @@ __int64 __fastcall MiCommitPageTableRangesForVad(__int64 a1)
   while ( v16 );
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v6);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v6);
   }
   KeAbPostRelease(v6);
   if ( CurrentThread->SpecialApcDisable++ == -1

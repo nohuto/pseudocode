@@ -85,7 +85,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
         void *a14,
         UINT a15)
 {
-  DXG_GUEST_VIRTUALGPU_VMBUS *v17; // rsi
+  DXGDEVICE *v17; // rsi
   char *v18; // r12
   __int64 v19; // rcx
   __int64 v20; // rcx

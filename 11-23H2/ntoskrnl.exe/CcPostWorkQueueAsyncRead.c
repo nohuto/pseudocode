@@ -23,7 +23,7 @@ void __fastcall CcPostWorkQueueAsyncRead(PSLIST_ENTRY ListEntry, __int64 a2)
   unsigned __int64 *v7; // rbp
   __int64 v8; // rdi
   char v9; // r14
-  _QWORD *v10; // rax
+  PSLIST_ENTRY *v10; // rax
   char ShouldSpinAsyncReadWorkerThread; // al
   _QWORD *v12; // r10
   __int64 v13; // r14
@@ -33,7 +33,7 @@ void __fastcall CcPostWorkQueueAsyncRead(PSLIST_ENTRY ListEntry, __int64 a2)
   _DWORD *PoolWithTagFromNode; // rax
   _DWORD *v18; // r14
   __int64 v19; // rdx
-  _QWORD *v20; // rax
+  PSLIST_ENTRY *v20; // rax
   __int64 v21; // [rsp+30h] [rbp-48h]
   char v22; // [rsp+80h] [rbp+8h]
   int v23; // [rsp+90h] [rbp+18h]
@@ -68,8 +68,8 @@ void __fastcall CcPostWorkQueueAsyncRead(PSLIST_ENTRY ListEntry, __int64 a2)
       v19 = v13 + *(_QWORD *)(v8 + 264);
       if ( *(_QWORD *)v19 != v19 || *(_DWORD *)(v15 + *v16) >= (unsigned int)CcMaxNumberCompleteAsyncReadExWorkItems )
       {
-        v20 = *(_QWORD **)(v19 + 8);
-        if ( *v20 != v19 )
+        v20 = *(PSLIST_ENTRY **)(v19 + 8);
+        if ( *v20 != (PSLIST_ENTRY)v19 )
         {
 LABEL_32:
           __fastfail(3u);
@@ -135,8 +135,8 @@ LABEL_11:
   }
   v9 = 0;
   ExAcquirePushLockExclusiveEx(v7, 0);
-  v10 = *(_QWORD **)(a2 + 8);
-  if ( *v10 != a2 )
+  v10 = *(PSLIST_ENTRY **)(a2 + 8);
+  if ( *v10 != (PSLIST_ENTRY)a2 )
   {
     goto LABEL_32;
   }

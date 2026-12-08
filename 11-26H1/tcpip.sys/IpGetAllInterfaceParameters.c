@@ -100,7 +100,11 @@ __int64 __fastcall IpGetAllInterfaceParameters(__int64 a1)
       {
         __fastfail(0xEu);
       }
-      IoQueueWorkItem((PIO_WORKITEM)i[10], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, i - 6);
+      IoQueueWorkItem(
+        (PIO_WORKITEM)i[10],
+        (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+        DelayedWorkQueue,
+        i - 6);
     }
   }
 LABEL_15:

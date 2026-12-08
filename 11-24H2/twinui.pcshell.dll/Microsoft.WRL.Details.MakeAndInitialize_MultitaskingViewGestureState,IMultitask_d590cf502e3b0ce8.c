@@ -29,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<MultitaskingViewGe
     v4 = MultitaskingViewGestureState::MultitaskingViewGestureState((MultitaskingViewGestureState *)v2);
     v3 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IMultitaskingViewGestureState,IMultitaskingViewGestureStateInternal,Microsoft::WRL::FtmBase>>(
            (__int64)v4,
-           (__int64)&GUID_2e123451_6a45_4fbf_bcb0_36d47e161041,
+           &GUID_2e123451_6a45_4fbf_bcb0_36d47e161041,
            (void **)a1);
     if ( v4 )
     {

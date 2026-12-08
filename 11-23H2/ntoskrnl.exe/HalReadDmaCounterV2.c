@@ -25,7 +25,7 @@ __int64 __fastcall HalReadDmaCounterV2(__int64 a1)
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock(v2, &LockHandle);
   v3 = (*(__int64 (__fastcall **)(_QWORD))(DmaDispatch + 56))(*(_QWORD *)(a1 + 432));
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

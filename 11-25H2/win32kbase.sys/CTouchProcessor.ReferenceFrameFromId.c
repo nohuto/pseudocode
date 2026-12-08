@@ -20,7 +20,7 @@ const struct CPointerInputFrame *__fastcall CTouchProcessor::ReferenceFrameFromI
   char v4; // bl
   char v5; // dl
   char v6; // r8
-  _QWORD *v7; // rsi
+  const struct CPointerInputFrame *v7; // rsi
   struct tagTHREADINFO *v8; // rdi
   __int64 v9; // r8
   __int64 v10; // r9
@@ -71,7 +71,9 @@ const struct CPointerInputFrame *__fastcall CTouchProcessor::ReferenceFrameFromI
       NonConstMsgData = CTouchProcessor::GetNonConstMsgData((CTouchProcessor *)ThreadPointerHookData, v12);
       if ( NonConstMsgData )
       {
-        v7 = CTouchProcessor::ReferenceFrame((__int64)this, *((_DWORD *)NonConstMsgData + 7));
+        v7 = (const struct CPointerInputFrame *)CTouchProcessor::ReferenceFrame(
+                                                  (__int64)this,
+                                                  *((_DWORD *)NonConstMsgData + 7));
       }
     }
   }
@@ -98,5 +100,5 @@ const struct CPointerInputFrame *__fastcall CTouchProcessor::ReferenceFrameFromI
       (GUID *)&WPP_75b61cfbdfe03d1e7ee052dfd10a24f6_Traceguids);
   }
   CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded(v16);
-  return (const struct CPointerInputFrame *)v7;
+  return v7;
 }

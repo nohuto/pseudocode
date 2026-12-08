@@ -28,16 +28,15 @@ char __fastcall _lambda_6bc2a757313ab37e766f9d0f904bfdba_::operator()(__int64 **
   WCHAR *v14; // rax
   __int64 v15; // rax
   bool v16; // di
-  _WORD *v17; // r8
+  __int64 *v17; // r8
   __int64 *v18; // rax
   HSTRING string; // [rsp+20h] [rbp-60h] BYREF
   HSTRING v21; // [rsp+28h] [rbp-58h] BYREF
-  __int64 v22; // [rsp+30h] [rbp-50h] BYREF
-  const void *v23[4]; // [rsp+38h] [rbp-48h] BYREF
-  const void *v24[4]; // [rsp+58h] [rbp-28h] BYREF
+  HSTRING_HEADER v22; // [rsp+30h] [rbp-50h] BYREF
+  const void *v23[4]; // [rsp+58h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
 
-  LODWORD(v22) = 0;
+  LODWORD(v22.Reserved.Reserved1) = 0;
   v21 = 0LL;
   string = 0LL;
   v6 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)a3 + 56LL);
@@ -67,14 +66,14 @@ char __fastcall _lambda_6bc2a757313ab37e766f9d0f904bfdba_::operator()(__int64 **
       (int)string);
   }
   StringRawBuffer = (WCHAR *)WindowsGetStringRawBuffer(v21, 0LL);
-  v11 = std::wstring::wstring((__int64)v24, StringRawBuffer);
+  v11 = std::wstring::wstring((__int64)v23, StringRawBuffer);
   v12 = 1;
-  LODWORD(v22) = 1;
+  LODWORD(v22.Reserved.Reserved1) = 1;
   v16 = 0;
   if ( !std::wstring::compare((__int64)(*a1 + 29), v11) )
   {
     v14 = (WCHAR *)WindowsGetStringRawBuffer(string, 0LL);
-    v15 = std::wstring::wstring((__int64)v23, v14);
+    v15 = std::wstring::wstring((__int64)&v22.Reserved.Reserved2[8], v14);
     v12 = 3;
     if ( !std::wstring::compare((__int64)(*a1 + 25), v15) )
     {
@@ -84,18 +83,18 @@ char __fastcall _lambda_6bc2a757313ab37e766f9d0f904bfdba_::operator()(__int64 **
   if ( (v12 & 2) != 0 )
   {
     v12 &= ~2u;
-    std::wstring::_Tidy(v23, 1, 0LL);
+    std::wstring::_Tidy((const void **)&v22.Reserved.Reserved2[8], 1, 0LL);
   }
   if ( (v12 & 1) != 0 )
   {
-    std::wstring::_Tidy(v24, 1, 0LL);
+    std::wstring::_Tidy(v23, 1, 0LL);
   }
   if ( v16 )
   {
     v17 = *a1 + 21;
     if ( (unsigned __int64)(*a1)[24] >= 8 )
     {
-      v17 = *(_WORD **)v17;
+      v17 = (__int64 *)*v17;
     }
     v18 = CreativeFramework::Actions::SwapStartTileService::CreateTargetedContentTileIdentifier(v13, &v22, v17, a2);
     wil::com_ptr_t<Windows::Foundation::Collections::IIterable<Windows::Foundation::Collections::IKeyValuePair<_GUID,Windows::ApplicationModel::Background::IBackgroundTaskRegistration *> *>,wil::err_exception_policy>::operator=(

@@ -18,10 +18,10 @@
 void __fastcall MiReleaseWalkLocks(__int64 a1)
 {
   unsigned __int64 v1; // rdx
-  __int64 v3; // rdi
+  _MMSUPPORT_FULL *v3; // rdi
 
   v1 = *(_QWORD *)(a1 + 48);
-  v3 = *(_QWORD *)(a1 + 24);
+  v3 = *(_MMSUPPORT_FULL **)(a1 + 24);
   if ( v1 )
   {
     MiUnlockPageTableInternal(*(_QWORD *)(a1 + 24), v1);
@@ -29,8 +29,7 @@ void __fastcall MiReleaseWalkLocks(__int64 a1)
   }
   if ( (*(_DWORD *)a1 & 4) != 0 )
   {
-    LOBYTE(v1) = *(_BYTE *)(a1 + 7);
-    MiUnlockWorkingSetShared(v3, v1);
+    MiUnlockWorkingSetShared((__int64)v3, *(_BYTE *)(a1 + 7));
   }
   else
   {

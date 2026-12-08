@@ -26,7 +26,7 @@ __int64 __fastcall MiProbeLeafPteAccess(__int64 a1, _DWORD *a2)
   int v2; // r14d
   __int64 v3; // rbx
   int v4; // ebp
-  ULONG_PTR v5; // r13
+  unsigned __int64 v5; // r13
   _DWORD *v6; // r8
   int v7; // r15d
   unsigned __int64 v9; // rax
@@ -175,7 +175,7 @@ LABEL_19:
     if ( (v3 & 0x42) == 0 && v4 == 1 && !MiOkToSetPteDirtyForNotValidFault(v3, v5) )
     {
       MiUnlockProbePacketWorkingSet(a1);
-      v21 = MmAccessFault(2uLL, v5);
+      v21 = MmAccessFault(2uLL, v5, 0, 0LL);
       MiLockProbePacketWorkingSet(a1);
       if ( v21 < 0 )
       {
